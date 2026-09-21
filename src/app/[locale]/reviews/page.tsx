@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { GuideLink } from '@/components/site/guides/guide-link'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
@@ -151,6 +152,7 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
             <p className="max-w-3xl text-pretty">{tHome('portalNote')}</p>
             <p className="whitespace-nowrap">{tHome('asOf')}</p>
           </div>
+          <GuideLink id="immonation-experiences" className="mt-6" />
         </div>
       </section>
 

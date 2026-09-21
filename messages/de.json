@@ -2518,6 +2518,11 @@
       "title": "Zeigen, was in einem leeren Raum steckt",
       "text": "Leere oder in die Jahre gekommene Räume lassen offen, wie sie sich nutzen lassen. Mit KI-Visualisierung zeigen wir dieselbe Aufnahme eingerichtet – ohne dass etwas geliefert, aufgebaut oder renoviert wird. Jede Visualisierung ist gekennzeichnet und steht neben dem Originalfoto: Ziehen Sie den Regler, um beide zu vergleichen.",
       "cta": "Alle {count} Vorher-Nachher-Beispiele"
+    },
+    "guides": {
+      "title": "Ratgeber – Antworten für Ihren Verkauf",
+      "more": "Mehr erfahren",
+      "contextLabel": "Ratgeber: {title}"
     }
   },
   "SalesProcess": {

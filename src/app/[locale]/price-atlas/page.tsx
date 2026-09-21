@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { GuideLink } from '@/components/site/guides/guide-link'
 import { ArrowDown } from 'lucide-react'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -126,6 +127,7 @@ export default async function PriceAtlasPage({ params }: { params: Promise<{ loc
               </p>
 
               <DataProvenance source={t('source')} />
+              <GuideLink id="property-prices-nuremberg-2026" className="mt-6" />
             </div>
           </section>
 

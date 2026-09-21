@@ -38,6 +38,7 @@ const CLIENT_TOPIC_ANCHORS = [
   'regionen',
   'angebote',
   'wissen',
+  'ratgeber',
   'immobilien-assistent',
   'wer-wir-sind',
   'unternehmensgruppe',

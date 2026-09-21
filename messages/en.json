@@ -2511,6 +2511,11 @@
       "title": "Show what an empty room can become",
       "text": "Empty or dated rooms leave buyers guessing how they could be used. With AI visualisation we show the same photograph furnished – nothing is delivered, set up, or renovated. Every visualisation is labelled and shown next to the original photograph: drag the slider to compare the two.",
       "cta": "All {count} before-and-after examples"
+    },
+    "guides": {
+      "title": "Guides – answers for your sale",
+      "more": "Read more",
+      "contextLabel": "Guide: {title}"
     }
   },
   "SalesProcess": {

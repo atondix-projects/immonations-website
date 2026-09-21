@@ -713,3 +713,26 @@ test('PDF-G-09 serves the guide pages as server-rendered HTML with FAQ schema', 
     expect(html).toContain('"@type":"BreadcrumbList"')
   }
 })
+
+test('PDF-G-10 links all seven guides from the homepage, none from the menu', async ({ page }) => {
+  await page.goto('/de')
+
+  const cards = page.locator('#wissen #ratgeber li a')
+  await expect(cards).toHaveCount(7)
+  await expect(page.locator('#ratgeber')).toContainText('Ratgeber – Antworten für Ihren Verkauf')
+  await expect(cards.first()).toHaveAttribute('href', '/de/immobilienpreise-nuernberg-2026')
+
+  const menuLinks = await page
+    .locator('header a')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''))
+  expect(menuLinks.filter((href) => href.includes('spekulationssteuer'))).toEqual([])
+
+  for (const [path, target] of [
+    ['/de/preisatlas', '/de/immobilienpreise-nuernberg-2026'],
+    ['/de/ki-visualisierung-home-staging', '/de/sanierungsbeduerftige-immobilie-verkaufen'],
+    ['/de/bewertungen', '/de/immonation-erfahrungen'],
+  ] as const) {
+    await page.goto(path)
+    await expect(page.locator(`main a[href="${target}"]`).first()).toBeAttached()
+  }
+})

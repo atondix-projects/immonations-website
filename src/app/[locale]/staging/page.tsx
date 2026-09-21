@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { GuideLink } from '@/components/site/guides/guide-link'
 import {
   ArrowUpRight,
   Eye,
@@ -144,6 +145,7 @@ export default async function StagingPage({ params }: { params: Promise<{ locale
       <section className="border-border bg-muted/45 border-y py-10 md:py-12">
         <div className={CONTAINER}>
           <p className="max-w-[88ch] text-[17px] leading-[1.75] text-pretty">{t('answer')}</p>
+          <GuideLink id="sell-renovation-property" className="mt-5" />
         </div>
       </section>
 

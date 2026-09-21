@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { GuideLink } from '@/components/site/guides/guide-link'
 import { ArrowUpRight, BadgeCheck, Star } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
@@ -238,9 +239,12 @@ export async function Reviews({ compact = false }: { compact?: boolean }) {
 
           {compact ? (
             <div className="mt-6 flex flex-wrap items-center justify-between gap-x-10 gap-y-3">
-              <Link href="/reviews" className={SECTION_LINK}>
-                {t('allProfilesLink')}
-              </Link>
+              <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+                <Link href="/reviews" className={SECTION_LINK}>
+                  {t('allProfilesLink')}
+                </Link>
+                <GuideLink id="immonation-experiences" />
+              </div>
               <p className="text-muted-foreground text-xs whitespace-nowrap">{t('asOf')}</p>
             </div>
           ) : (

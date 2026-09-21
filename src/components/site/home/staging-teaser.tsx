@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { VisualizationCompare } from '@/components/site/staging/visualization-compare'
 import { HOME_TEASER_PAIR, PAIR_SLUGS } from '@/components/site/staging/visualization-pairs'
+import { GuideLink } from '@/components/site/guides/guide-link'
 import { CONTAINER, SectionHeader } from './section-shell'
 
 /**
@@ -66,6 +67,7 @@ export async function StagingTeaser() {
             <p className="text-muted-foreground mt-6 max-w-[46ch] text-[13px] leading-[1.7] text-pretty">
               {pageT('compare.disclaimer')}
             </p>
+            <GuideLink id="sell-renovation-property" className="mt-5" />
           </div>
         </div>
       </div>
