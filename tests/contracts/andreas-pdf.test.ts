@@ -208,6 +208,14 @@ describe('Andreas PDF contracts', () => {
     )
   })
 
+  it('PDF-R3-A7 files the formerly mis-sorted references under the right category', () => {
+    const byId = new Map(listAllReferences().map((reference) => [reference.id, reference]))
+    // Wohnung im Mehrparteienhaus, im Verkauft-Clip als „ETW" geführt.
+    expect(byId.get('herzogenaurach-schuetzengraben')?.category).toBe('apartment')
+    // Bestandsgebäude im Gewerbeumfeld, im Verkauft-Clip als „Gewerbegrundstück".
+    expect(byId.get('zirndorf-carl-benz')?.category).toBe('commercial')
+  })
+
   it('PDF-R-03 renders the reference review block from the Google-capable provider', () => {
     const feedbackReviews = readFileSync(
       join(ROOT, 'src', 'components', 'site', 'home', 'feedback-reviews.tsx'),

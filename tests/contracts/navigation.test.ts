@@ -45,6 +45,7 @@ describe('navigation contract', () => {
         'engagement',
         'group',
         'careers',
+        'district-demand',
         'partners',
         'referrers-company',
         'contact',

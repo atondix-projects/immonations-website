@@ -17,6 +17,7 @@ import { Reviews } from '@/components/site/home/reviews'
 import { CustomerStories } from '@/components/site/home/customer-stories'
 import { CompanyGroup } from '@/components/site/home/company-group'
 import { GuideTeasers } from '@/components/site/home/guide-teasers'
+import { NewBuildAccess } from '@/components/site/home/new-build-access'
 import { ContactBooking } from '@/components/site/home/contact-booking'
 import { NextStepSwitcher } from '@/components/site/home/next-step-switcher'
 import { ValuationCta } from '@/components/site/home/valuation-cta'
@@ -181,6 +182,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <HomeChapter id="local">
         <RegionPreview locale={locale} />
         <CurrentProperties locale={locale} compact />
+        <NewBuildAccess />
       </HomeChapter>
 
       <HomeChapter id="company">

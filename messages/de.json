@@ -2509,9 +2509,13 @@
     "financing": {
       "eyebrow": "Finanzierung",
       "title": "Erst rechnen, dann besichtigen",
-      "text": "Wer seine Rate kennt, sucht gezielter und verhandelt ruhiger. Der Bauzinsrechner unseres Partners Dr. Klein liefert die Größenordnung sofort — mit tagesaktuellen Konditionen aus einem breiten Bankenvergleich.",
-      "cta": "Zur Finanzierung",
-      "disclaimer": "Unverbindliche Orientierung, kein Finanzierungsangebot. Verbindliche Konditionen ergeben sich erst nach Prüfung Ihrer Unterlagen durch die finanzierende Bank."
+      "text": "Wer seine Rate kennt, sucht gezielter und verhandelt ruhiger. Auf unserer Finanzierungsseite rechnen Sie mit den Werkzeugen unseres Partners Dr. Klein – mit tagesaktuellen Konditionen aus einem breiten Bankenvergleich.",
+      "points": [
+        "Bauzinsrechner: Ihre monatliche Rate",
+        "Hauskreditrechner: Ihr finanzieller Rahmen",
+        "Bauzinschart: die aktuelle Zinsentwicklung"
+      ],
+      "cta": "Zur Finanzierung"
     },
     "staging": {
       "eyebrow": "KI-Visualisierung & Home Staging",
@@ -2523,6 +2527,30 @@
       "title": "Ratgeber – Antworten für Ihren Verkauf",
       "more": "Mehr erfahren",
       "contextLabel": "Ratgeber: {title}"
+    },
+    "newBuild": {
+      "eyebrow": "Neubau · Exklusiver Vertriebszugang",
+      "title": "Neubauwohnungen aus erster Hand – von ausgewählten Bauträgern",
+      "text": "Wir haben Zugang zu zahlreichen Neubauprojekten in der Region – arbeiten aber bewusst nur mit ausgewählten, renommierten Bauträgern zusammen, mit denen wir durchweg positive Erfahrungen gemacht haben. Für unsere Kunden haben wir einen besonderen Service verhandelt: Wir verfügen über den Vertriebszugang zu Neubauvorhaben in der Region – meist Projekte mit über 100 Einheiten – und wickeln den Verkauf der Einheiten für Sie ab.",
+      "tiles": [
+        {
+          "title": "Reserviertes Kontingent",
+          "text": "Bei diesen Projekten ist uns ein festes Kontingent an Einheiten für den Vertrieb an unsere Kunden reserviert."
+        },
+        {
+          "title": "Passend zu Ihnen",
+          "text": "Für Eigennutzer und Kapitalanleger sichern wir uns gezielt Terrassen- und Penthousewohnungen sowie 1- bis 3-Zimmer-Wohnungen von 25 bis 80 m²."
+        },
+        {
+          "title": "Zwei Kompetenzen vereint",
+          "text": "Bauträger-Erfahrung in Wohnraum und steuerlicher Gestaltung für Kapitalanlagen – plus unser Vertriebs- und Marktwissen, welche Immobilie zu Ihnen passt."
+        }
+      ],
+      "jointTitle": "Beratung & Verkauf gemeinsam",
+      "jointText": "Beratung und Verkauf erfolgen gemeinsam: Der Ansprechpartner des Bauträgers stellt die Vorzüge des Projekts vor, während wir Sie durch den gesamten Prozess begleiten und Sie mit dem passenden Bauträger und seinem Projekt zusammenbringen. So verbinden sich zwei Kräfte – die Erfahrung des Bauträgers in Herstellung und steuerlicher Gestaltung und unser Vertriebswissen, welche Immobilie für Sie die beste ist. Wir arbeiten mit mehreren renommierten Bauträgern mit jeweils über 200 Mio. € Neubauvolumen; die konkreten Projekte besprechen wir aus Diskretionsgründen im persönlichen Gespräch.",
+      "closing": "Sie suchen eine Neubau-Immobilie in Zirndorf, Fürth, Nürnberg, Erlangen oder Forchheim? Kontaktieren Sie uns – wir prüfen gemeinsam, ob wir Ihnen ein passendes Objekt anbieten können.",
+      "primary": "Neubau-Anfrage stellen",
+      "secondary": "Erstgespräch buchen"
     }
   },
   "SalesProcess": {
@@ -4685,10 +4713,10 @@
       },
       {
         "id": "zirndorf-carl-benz",
-        "title": "Reihenmittelhaus in Zirndorf",
-        "type": "Reihenmittelhaus",
+        "title": "Gewerbeimmobilie in Zirndorf",
+        "type": "Gewerbeimmobilie",
         "location": "Zirndorf",
-        "alt": "Referenzfoto eines Reihenmittelhauses in Zirndorf"
+        "alt": "Referenzfoto einer Gewerbeimmobilie in Zirndorf"
       },
       {
         "id": "zirndorf-gutenbergstrasse",
@@ -4713,10 +4741,10 @@
       },
       {
         "id": "herzogenaurach-schuetzengraben",
-        "title": "Einfamilienhaus in Herzogenaurach",
-        "type": "Einfamilienhaus",
+        "title": "Eigentumswohnung in Herzogenaurach",
+        "type": "Eigentumswohnung",
         "location": "Herzogenaurach",
-        "alt": "Referenzfoto eines Einfamilienhauses in Herzogenaurach"
+        "alt": "Referenzfoto einer Eigentumswohnung in Herzogenaurach"
       },
       {
         "id": "hagenbuechach-hausaeckern",

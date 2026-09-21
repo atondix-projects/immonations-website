@@ -447,6 +447,16 @@ const DEFINITIONS: NavigationGroupDefinition[] = [
         '/careers',
         'briefcase',
       ),
+      // Runde 3: Reiter 03 über „Partnermakler" — führt direkt zu den Stadtteilen mit Suchprofilen.
+      link(
+        'district-demand',
+        'Nachfrage nach Stadtteil',
+        'Demand by district',
+        'Suchprofile für jeden Stadtteil',
+        'Buyer profiles for every district',
+        { pathname: '/buyer-search', hash: 'stadtteile' },
+        'search',
+      ),
       link(
         'partners',
         'Partnermakler',

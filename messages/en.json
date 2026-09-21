@@ -2502,9 +2502,13 @@
     "financing": {
       "eyebrow": "Financing",
       "title": "Run the numbers before you view",
-      "text": "Knowing your instalment sharpens the search and steadies the negotiation. The mortgage calculator from our partner Dr. Klein gives you the range straight away — with daily conditions from a broad bank comparison.",
-      "cta": "Explore financing",
-      "disclaimer": "Non-binding orientation, not a financing offer. Binding conditions only follow once the lending bank has reviewed your documents."
+      "text": "Knowing your monthly rate makes your search more focused and your negotiations calmer. On our financing page you can calculate with the tools of our partner Dr. Klein – with up-to-date terms from a broad comparison of banks.",
+      "points": [
+        "Construction interest calculator: your monthly rate",
+        "Home loan calculator: your financial scope",
+        "Interest rate chart: the current trend"
+      ],
+      "cta": "Explore financing"
     },
     "staging": {
       "eyebrow": "AI visualisation & home staging",
@@ -2516,6 +2520,30 @@
       "title": "Guides – answers for your sale",
       "more": "Read more",
       "contextLabel": "Guide: {title}"
+    },
+    "newBuild": {
+      "eyebrow": "New builds · Exclusive sales access",
+      "title": "New-build flats first-hand – from selected developers",
+      "text": "We have access to numerous new-build projects in the region – but deliberately work only with selected, renowned developers with whom we have had consistently positive experiences. For our clients we have negotiated a special service: we hold the sales access to new-build developments in the region – mostly projects with more than 100 units – and handle the sale of the units for you.",
+      "tiles": [
+        {
+          "title": "Reserved allocation",
+          "text": "On these projects, a fixed allocation of units is reserved for us to sell to our clients."
+        },
+        {
+          "title": "Matched to you",
+          "text": "For owner-occupiers and investors, we specifically secure terrace and penthouse flats as well as 1- to 3-room flats from 25 to 80 m²."
+        },
+        {
+          "title": "Two areas of expertise combined",
+          "text": "The developer’s experience in housing and in tax structuring for investments – plus our sales and market knowledge of which property suits you."
+        }
+      ],
+      "jointTitle": "Advice and sale together",
+      "jointText": "Advice and sale happen together: the developer’s contact presents the project’s advantages, while we guide you through the entire process and bring you together with the right developer and project. This combines two strengths – the developer’s experience in construction and tax structuring, and our sales knowledge of which property is best for you. We work with several renowned developers, each with more than €200 million in new-build volume; for reasons of discretion, we discuss the specific projects in a personal conversation.",
+      "closing": "Looking for a new-build property in Zirndorf, Fürth, Nuremberg, Erlangen or Forchheim? Get in touch – together we will check whether we can offer you a suitable property.",
+      "primary": "Send a new-build enquiry",
+      "secondary": "Book an initial consultation"
     }
   },
   "SalesProcess": {
@@ -4678,10 +4706,10 @@
       },
       {
         "id": "zirndorf-carl-benz",
-        "title": "Mid-terrace home in Zirndorf",
-        "type": "Mid-terrace home",
+        "title": "Commercial property in Zirndorf",
+        "type": "Commercial property",
         "location": "Zirndorf",
-        "alt": "Reference photograph of a mid-terrace home in Zirndorf"
+        "alt": "Reference photograph of a commercial property in Zirndorf"
       },
       {
         "id": "zirndorf-gutenbergstrasse",
@@ -4706,10 +4734,10 @@
       },
       {
         "id": "herzogenaurach-schuetzengraben",
-        "title": "Single-family home in Herzogenaurach",
-        "type": "Single-family home",
+        "title": "Condominium in Herzogenaurach",
+        "type": "Condominium",
         "location": "Herzogenaurach",
-        "alt": "Reference photograph of a single-family home in Herzogenaurach"
+        "alt": "Reference photograph of a condominium in Herzogenaurach"
       },
       {
         "id": "hagenbuechach-hausaeckern",
