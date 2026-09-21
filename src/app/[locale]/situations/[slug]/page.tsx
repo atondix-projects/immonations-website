@@ -30,7 +30,7 @@ export async function generateMetadata({
     locale,
     path: routeRecord.internal,
     localizedPaths: routeRecord.paths,
-    title: `${guide.title} | Immonation`,
+    title: guide.title,
     description: guide.description,
   })
 }

@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
 import { SITE } from '@/lib/seo/site'
-import { buildMetadata } from '@/lib/seo/metadata'
+import { BRAND_TITLE_TEMPLATE, buildMetadata } from '@/lib/seo/metadata'
 import { JsonLd } from '@/components/site/json-ld'
 import { organization, website } from '@/lib/seo/jsonld'
 import { SiteHeader } from '@/components/site/site-header'
@@ -49,7 +49,7 @@ export async function generateMetadata({
     locale,
     path: '/',
     title: t('name'),
-    titleTemplate: `%s · ${t('name')}`,
+    titleTemplate: BRAND_TITLE_TEMPLATE,
     description: t('description'),
   })
 }

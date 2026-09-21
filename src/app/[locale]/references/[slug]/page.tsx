@@ -108,7 +108,7 @@ export async function generateMetadata({
     locale,
     path: route.internal,
     localizedPaths: route.paths,
-    title: `${reference.title[locale]} | Immonation`,
+    title: reference.title[locale],
     description: reference.description[locale],
     image: `${SITE.url}${reference.media[0].src}`,
   })

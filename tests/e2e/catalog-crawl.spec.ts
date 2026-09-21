@@ -37,6 +37,11 @@ test('every published catalog URL is canonical, indexable, bilingual and in the 
         expect(html, `${path} should not be noindex`).not.toMatch(
           /<meta[^>]+name="robots"[^>]+noindex/i,
         )
+        const documentTitle = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? ''
+        expect(
+          documentTitle.match(new RegExp(SITE.name, 'gi')),
+          `${path} <title> should name the brand exactly once: ${documentTitle}`,
+        ).toHaveLength(1)
         const renderedDocument = html.replace(/<script[\s\S]*?<\/script>/g, '')
         expect(
           renderedDocument.match(/<footer[^>]*data-site-footer/g),

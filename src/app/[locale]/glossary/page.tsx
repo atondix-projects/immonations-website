@@ -64,7 +64,7 @@ export async function generateMetadata({
     locale,
     path: '/glossary',
     localizedPaths: { de: '/lexikon', en: '/glossary' },
-    title: `${copy.title} | Immonation`,
+    title: copy.title,
     description: copy.description,
   })
 }

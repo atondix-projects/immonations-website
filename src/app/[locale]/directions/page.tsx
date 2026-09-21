@@ -136,7 +136,7 @@ export async function generateMetadata({
     locale,
     path: '/directions',
     localizedPaths: { de: '/anfahrt', en: '/directions' },
-    title: `${copy.title} | Immonation`,
+    title: copy.title,
     description: copy.lede,
   })
 }

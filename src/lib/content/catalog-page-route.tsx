@@ -33,7 +33,7 @@ export function createCatalogMetadata(id: CatalogPageId) {
       locale,
       path: routeRecord.internal,
       localizedPaths: routeRecord.paths,
-      title: `${content.title} | Immonation`,
+      title: content.title,
       description: content.description,
       noindex: isRouteNoindex(routeRecord),
     })
