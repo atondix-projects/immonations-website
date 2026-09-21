@@ -15,7 +15,7 @@ import { SocialMedia } from '@/components/site/home/social-media'
 import { FinancingTeaser } from '@/components/site/home/financing-teaser'
 import { Reviews } from '@/components/site/home/reviews'
 import { CustomerStories } from '@/components/site/home/customer-stories'
-import { Partners } from '@/components/site/home/partners'
+import { CompanyGroup } from '@/components/site/home/company-group'
 import { ContactBooking } from '@/components/site/home/contact-booking'
 import { NextStepSwitcher } from '@/components/site/home/next-step-switcher'
 import { ValuationCta } from '@/components/site/home/valuation-cta'
@@ -185,7 +185,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <HomeChapter id="company">
         <OwnerKnowledge />
         <CompanyOverview />
-        <Partners compact />
+        <CompanyGroup compact />
         <CollaborationPaths compact />
       </HomeChapter>
 

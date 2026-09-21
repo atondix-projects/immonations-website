@@ -71,7 +71,7 @@ for (const locale of ['de', 'en'] as const) {
     // Headline and valuation entry are part of the first frame, not the end of the story.
     await expect(heroStory.locator('h1')).toBeInViewport()
     await expect(heroStory.locator('form:visible')).toBeInViewport()
-    await expect(page.locator('[data-hero-video="placeholder"]:visible')).toBeVisible()
+    await expect(page.locator('[data-hero-video]:visible')).toBeVisible()
     await expect(page.locator('[data-home-chapter="hero"]')).not.toContainText('300+')
 
     await finishHeroStory(page)
@@ -134,7 +134,7 @@ test('homepage hero keeps valuation and video responsive without horizontal over
 
     const hero = page.locator('[data-home-hero-story]')
     const formBox = await hero.locator('form:visible').boundingBox()
-    const videoBox = await hero.locator('[data-hero-video="placeholder"]:visible').boundingBox()
+    const videoBox = await hero.locator('[data-hero-video]:visible').boundingBox()
     const hasHorizontalOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
     )

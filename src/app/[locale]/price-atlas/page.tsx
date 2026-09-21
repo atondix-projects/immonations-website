@@ -1,10 +1,14 @@
 import type { Metadata } from 'next'
+import { ArrowDown } from 'lucide-react'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { DataProvenance } from '@/components/site/data-provenance'
 import { JsonLd } from '@/components/site/json-ld'
 import { PriceAtlas } from '@/components/site/price-atlas/price-atlas'
+import { AtlasValuation } from '@/components/site/price-atlas/atlas-valuation'
+import { AtlasValuationProvider } from '@/components/site/price-atlas/atlas-valuation-context'
+import { ATLAS_VALUATION_ID } from '@/components/site/price-atlas/atlas-valuation-id'
 import { CtaBand } from '@/components/site/templates/cta-band'
 import { FaqSection, type FaqItem } from '@/components/site/templates/faq-section'
 import { PageHero } from '@/components/site/templates/page-hero'
@@ -93,27 +97,42 @@ export default async function PriceAtlasPage({ params }: { params: Promise<{ loc
             <p className="max-w-[86ch] text-[17px] leading-[1.75] text-pretty">
               {t('answer', { districts: coverage.districts, cities: coverage.cities })}
             </p>
+            {/* Sprungmarke für alle, die direkt bewerten wollen — der Atlas bleibt
+                trotzdem die erste Antwort der Seite (CLAUDE.md §8). */}
+            <a
+              href={`#${ATLAS_VALUATION_ID}`}
+              className="text-brand-700 hover:text-brand-800 mt-4 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4"
+            >
+              {t('valuation.jumpLink')}
+              <ArrowDown className="size-4" aria-hidden="true" />
+            </a>
           </div>
         </section>
 
-        <section id="atlas" className="py-14 md:py-20">
-          <div className={CONTAINER}>
-            <p className={EYEBROW}>{t('atlas.eyebrow')}</p>
-            <h2 className="hyphens-headline mt-4 max-w-[20ch] font-serif text-[2.1rem] leading-[1.06] font-medium tracking-[-0.025em] text-balance md:text-[2.9rem]">
-              {t('atlas.heading')}
-            </h2>
+        <AtlasValuationProvider>
+          <section id="atlas" className="py-14 md:py-20">
+            <div className={CONTAINER}>
+              <p className={EYEBROW}>{t('atlas.eyebrow')}</p>
+              <h2 className="hyphens-headline mt-4 max-w-[20ch] font-serif text-[2.1rem] leading-[1.06] font-medium tracking-[-0.025em] text-balance md:text-[2.9rem]">
+                {t('atlas.heading')}
+              </h2>
 
-            <div className="mt-10">
-              <PriceAtlas groups={groups} />
+              <div className="mt-10">
+                <PriceAtlas groups={groups} />
+              </div>
+
+              <p className="border-brand-600 text-muted-foreground mt-12 max-w-[80ch] border-l-2 pl-5 text-[14px] leading-[1.7] text-pretty">
+                {t('note')}
+              </p>
+
+              <DataProvenance source={t('source')} />
             </div>
+          </section>
 
-            <p className="border-brand-600 text-muted-foreground mt-12 max-w-[80ch] border-l-2 pl-5 text-[14px] leading-[1.7] text-pretty">
-              {t('note')}
-            </p>
-
-            <DataProvenance source={t('source')} />
+          <div className={`${CONTAINER} pb-14 md:pb-20`}>
+            <AtlasValuation groups={groups} />
           </div>
-        </section>
+        </AtlasValuationProvider>
 
         <section className="border-border border-t py-16 md:py-24">
           <div className={CONTAINER}>
@@ -144,7 +163,7 @@ export default async function PriceAtlasPage({ params }: { params: Promise<{ loc
         <CtaBand
           title={t('cta.title')}
           text={t('cta.text')}
-          primary={{ label: t('cta.label'), href: '/property-valuation' }}
+          primary={{ label: t('cta.label'), href: '/appointment' }}
           secondary={{ label: t('cta.secondaryLabel'), href: '/locations' }}
         />
       </div>

@@ -14,8 +14,8 @@ import { routing } from '@/i18n/routing'
 import {
   getCuratedReview,
   GOOGLE_PROFILE,
-  PUBLISHED_GOOGLE_RATING,
-  PUBLISHED_GOOGLE_REVIEW_COUNT,
+  formatGoogleRating,
+  getGoogleRatingSummary,
   type DisplayReview,
 } from '@/lib/content/google-reviews'
 import { VIRTUAL_TOUR_REVIEW_IDS } from '@/lib/content/virtual-tour'
@@ -79,9 +79,8 @@ export default async function VirtualTourPage({ params }: { params: Promise<{ lo
   const reviews = VIRTUAL_TOUR_REVIEW_IDS.map((id) => getCuratedReview(id)).filter(
     (review): review is DisplayReview => Boolean(review),
   )
-  const rating = new Intl.NumberFormat(locale === 'de' ? 'de-DE' : 'en-GB', {
-    minimumFractionDigits: 1,
-  }).format(PUBLISHED_GOOGLE_RATING)
+  const googleRating = await getGoogleRatingSummary()
+  const rating = formatGoogleRating(googleRating.rating, locale)
 
   const pageUrl = `${SITE.url}/${locale}${localizePath('/virtual-tour', locale)}`
 
@@ -169,7 +168,7 @@ export default async function VirtualTourPage({ params }: { params: Promise<{ lo
           eyebrow: t('voices.eyebrow'),
           title: t('voices.title'),
           intro: t('voices.intro'),
-          rating: t('voices.rating', { rating, count: PUBLISHED_GOOGLE_REVIEW_COUNT }),
+          rating: t('voices.rating', { rating, count: googleRating.reviewCount }),
           fullReview: t('voices.fullReview'),
           source: t('voices.source'),
           allReviews: t('voices.allReviews'),

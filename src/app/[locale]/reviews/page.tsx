@@ -15,7 +15,11 @@ import { PageHero } from '@/components/site/templates/page-hero'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import { REAL_REVIEWS_POST_SLUG } from '@/lib/content/blog'
-import { formatReviewDate, listTestimonialReviews } from '@/lib/content/google-reviews'
+import {
+  formatGoogleRating,
+  formatReviewDate,
+  listTestimonialReviews,
+} from '@/lib/content/google-reviews'
 import { listReviewPortalUrls } from '@/lib/content/review-portals'
 import { listOriginalReviewScreenshots } from '@/lib/content/review-screenshots'
 import { listReferencesByPropertyType } from '@/lib/content/references'
@@ -64,12 +68,19 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
   const referencesT = await getTranslations('ReferencesPage')
   const { reviews, live, rating, reviewCount } = await listTestimonialReviews()
   const faq = t.raw('faq.items') as FaqItem[]
-  const portals = tHome.raw('portals') as ReviewPortal[]
-  const headline = tHome.raw('headline') as Headline
+  const ratingLabel = formatGoogleRating(rating, language)
+  const headline: Headline = {
+    ...(tHome.raw('headline') as Headline),
+    rating: ratingLabel,
+    count: tHome('headline.count', { count: reviewCount }),
+  }
+  // The Google card shows the same live figures as the headline.
+  const portals = (tHome.raw('portals') as ReviewPortal[]).map((portal) =>
+    portal.id === 'google' ? { ...portal, rating: headline.rating, basis: headline.count } : portal,
+  )
   const stats = tHome.raw('stats') as Stat[]
   const publicPath = localizePath('/reviews', language)
   const pageUrl = `${SITE.url}/${language}${publicPath}`
-  const ratingLabel = language === 'de' ? rating.toString().replace('.', ',') : rating.toFixed(1)
   const provenexpert = portals.find((portal) => portal.id === 'provenexpert')
   const screenshots = listOriginalReviewScreenshots(language)
   const wall = reviews.map((item): WallReview => ({

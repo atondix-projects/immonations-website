@@ -44,7 +44,7 @@ const ATLAS_CATEGORY: Partial<Record<PropertyTypeId, PriceAtlasCategory>> = {
  * Zustandsfaktoren auf die €/m²-Spanne. Bewusst flach gehalten — die Spanne
  * soll eine Größenordnung zeigen, keine Bewertung simulieren.
  */
-const CONDITION_FACTORS: Record<string, number> = {
+export const CONDITION_FACTORS: Record<string, number> = {
   'first-occupancy': 1.1,
   renovated: 1.05,
   maintained: 1.0,

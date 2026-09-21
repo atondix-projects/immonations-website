@@ -1199,7 +1199,7 @@
           "On the social media page and the home page we embed posts from our own TikTok, Instagram and YouTube channels. These embeds are loaded only once you explicitly start a video (two-click solution). The preview images are served from our own server; until you click, no connection to the platforms is established. When you start a video, your IP address as well as browser and device information are transmitted to the respective provider, and that provider may store or read information on your device. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), which you give by starting a video or via \"Enable all videos\" and can withdraw at any time with effect for the future by clearing the stored choice in your browser.",
           "The providers are TikTok Technology Limited (Ireland), Meta Platforms Ireland Limited (Instagram) and Google Ireland Limited (YouTube). Transfers to third countries, in particular the United States and, in TikTok’s case, also China, cannot be ruled out. YouTube videos are embedded via youtube-nocookie.com in privacy-enhanced mode. The providers’ privacy notices apply: TikTok (https://www.tiktok.com/legal/privacy-policy), Instagram (https://privacycenter.instagram.com/policy) and Google (https://policies.google.com/privacy).",
           "The 360° tour is likewise loaded only after a click. Links to Google, Trustpilot, Instagram, TikTok and Facebook lead to external providers with their own privacy policies.",
-          "The testimonials page retrieves current public Google reviews server-side through the Elfsight review feed already used by Immonation. Profile images can load directly from Google, which transfers your IP address to Google. Elfsight's privacy policy (https://elfsight.com/privacy-policy/) applies to the feed; Google's privacy policy (https://policies.google.com/privacy) applies to profile images and destination links."
+          "We retrieve current public Google reviews, the overall rating and the review count server-side, directly from our own business profile through the Google Business Profile API, and cache them on our server. No visitor data is sent to Google for this. Reviewer profile images can load directly from Google, which transfers your IP address to Google. Google's privacy policy (https://policies.google.com/privacy) applies to profile images and destination links."
         ]
       },
       {
@@ -2008,7 +2008,7 @@
       "headline": {
         "platform": "Google",
         "rating": "4.9",
-        "count": "230reviews",
+        "count": "{count} reviews",
         "link": "Read all Google reviews"
       },
       "stats": [
@@ -2043,7 +2043,7 @@
           "name": "Google",
           "rating": "4.9",
           "scale": "/ 5",
-          "basis": "230reviews",
+          "basis": "230 reviews",
           "kind": "direct"
         },
         {
@@ -2199,33 +2199,18 @@
         }
       ]
     },
-    "partners": {
-      "eyebrow": "Network & group",
-      "title": "Verified partners and combined real-estate expertise",
-      "text": "We clearly separate external relationships from the companies in the Immonation group, making every role in the network easy to understand.",
-      "partnerGroupLabel": "Partners & market presence",
-      "companyGroupLabel": "Immonation company group",
+    "companyGroup": {
+      "eyebrow": "Company group",
+      "title": "Four companies, combined property expertise",
+      "text": "Immonation GmbH is part of a group of legally independent companies. Brokerage, holding, acquisition and project development, and revitalisation are clearly separated.",
+      "link": "Explore the company group",
       "items": [
         {
-          "id": "dr-klein",
-          "name": "Dr. Klein",
-          "role": "Financing partner",
-          "alt": "Dr. Klein logo"
+          "id": "immonation",
+          "name": "Immonation GmbH",
+          "role": "Estate agency and marketing",
+          "alt": "Immonation GmbH logo"
         },
-        {
-          "id": "immowelt",
-          "name": "immowelt",
-          "role": "Business Partner and property portal",
-          "alt": "immowelt Business Partner logo"
-        },
-        {
-          "id": "tsv-zirndorf",
-          "name": "TSV Zirndorf Athletics",
-          "role": "Sponsor of Eni Kuske and Amelie Giese",
-          "alt": "TSV Zirndorf athlete Eni Kuske competing in hurdles"
-        }
-      ],
-      "groupItems": [
         {
           "id": "capital-holding",
           "name": "Immonation Capital Holding GmbH",
@@ -2241,7 +2226,7 @@
         {
           "id": "dream-living",
           "name": "Dream Living GmbH",
-          "role": "Revitalization",
+          "role": "Revitalisation",
           "alt": "Dream Living GmbH logo"
         }
       ]
@@ -3009,7 +2994,7 @@
       "golocal": "golocal"
     },
     "attribution": {
-      "live": "Immonation's existing review feed returns current public Google reviews. These are merged with documented original quotes and sorted by date. The texts appear in their original language.",
+      "live": "Current public Google reviews come directly from Immonation GmbH's Google business profile. These are merged with documented original quotes and sorted by date. The texts appear in their original language.",
       "curated": "The original voices shown are taken from documented public reviews and sorted by date. The complete current set remains readable on the linked profiles."
     },
     "screenshots": {
@@ -3089,7 +3074,7 @@
     },
     "allLink": "View all reviews on Google Maps",
     "attribution": {
-      "live": "Immonation's existing review feed returns current public Google reviews. These are merged with documented original reviews and then ordered by publication date. Review text is shown in its original language.",
+      "live": "Current public Google reviews come directly from Immonation GmbH's Google business profile. These are merged with documented original reviews and then ordered by publication date. Review text is shown in its original language.",
       "curated": "These original accounts come from documented public reviews and are ordered by publication date. The complete current set is available on Google Maps."
     },
     "faq": {
@@ -3101,7 +3086,7 @@
         },
         {
           "question": "How are the reviews selected?",
-          "answer": "Immonation's existing review feed returns current public Google reviews. We add documented original reviews and order the combined list by date."
+          "answer": "Current public Google reviews come directly from Immonation GmbH's Google business profile. We add documented original reviews and order the combined list by date."
         },
         {
           "question": "Where can I read every Google review?",
@@ -5038,7 +5023,8 @@
         "sample": "Properties",
         "example": "Example: {area} m² of living space in {district} works out at €{median} at the median — the range runs from €{low} to €{high}. Where a specific property sits within it depends on condition, layout, and specification.",
         "thinDataNote": "Only {count} properties are recorded for {district}. The range is an indication, not a reliable statement — for an assessment, use the city-level figures instead.",
-        "districtLink": "Open the {district} district page"
+        "districtLink": "Open the {district} district page",
+        "valuate": "Value a property in {district}"
       }
     },
     "method": {
@@ -5089,10 +5075,82 @@
       ]
     },
     "cta": {
-      "title": "What is your property actually worth?",
-      "text": "The atlas sets the direction. The reliable figure comes from the property itself — free and without obligation.",
-      "label": "Start a valuation",
+      "title": "The reliable figure comes from a visit.",
+      "text": "The atlas sets the direction, the quick valuation gives a first range. In a personal appointment we value your property on site — free and without obligation.",
+      "label": "Book an appointment",
       "secondaryLabel": "View locations"
+    },
+    "valuation": {
+      "jumpLink": "Go straight to the free quick valuation",
+      "eyebrow": "Quick valuation",
+      "title": "What is your property worth?",
+      "lede": "A first estimate in one minute: enter a few key details and see a price range for your location straight away —",
+      "ledeFree": "no sign-up and no contact details.",
+      "method": "The range is derived from the median price per square metre in the chosen district and adjusted for condition and energy efficiency class. It is a guide — we determine a reliable value in person, on site.",
+      "open": "Value my property",
+      "close": "Close",
+      "progressLabel": "Quick valuation progress",
+      "stepAnnouncement": "Step {current} of {total}: {step}",
+      "steps": {
+        "location": "Location",
+        "property": "Property",
+        "details": "Details",
+        "result": "Result"
+      },
+      "choose": "Please choose",
+      "chooseCityFirst": "Choose a city first",
+      "optional": "optional",
+      "next": "Next",
+      "back": "Back",
+      "edit": "Change details",
+      "showResult": "Show valuation",
+      "category": {
+        "apartment": "Apartment",
+        "house": "House"
+      },
+      "units": {
+        "sqm": "m²"
+      },
+      "fields": {
+        "city": "City",
+        "district": "District",
+        "category": "What type of property is it?",
+        "area": "Living area",
+        "plotArea": "Plot size",
+        "constructionYear": "Year built",
+        "condition": "Condition",
+        "energyClass": "Energy efficiency class"
+      },
+      "placeholders": {
+        "area": "e.g. 85",
+        "plotArea": "e.g. 400",
+        "constructionYear": "e.g. 1994"
+      },
+      "hints": {
+        "energyClass": "Shown on the energy performance certificate."
+      },
+      "errors": {
+        "area": "Please enter a living area between {min} and {max} m²."
+      },
+      "result": {
+        "context": "{district}, {city} · {category} · {area} m²",
+        "title": "Your estimated price range",
+        "labels": {
+          "low": "Lower bound",
+          "mid": "Middle value",
+          "high": "Upper bound"
+        },
+        "perSqm": "€{value}/m²",
+        "basis": "Basis: median price per square metre in {district}, adjusted for the stated condition.",
+        "basisWithEnergy": "Basis: median price per square metre in {district}, adjusted for condition and energy efficiency class ({energyClass}).",
+        "thinData": "Only a few comparable properties are available for {district}, so the range is broader than elsewhere — which makes a personal valuation all the more worthwhile.",
+        "disclaimerLead": "Please note:",
+        "disclaimer": "This quick valuation is a first orientation based on the price atlas district figures — not a binding valuation. Layout, fit-out, position within the building, micro-location and current demand cannot be captured by an online calculation. We determine a reliable value in person, on site.",
+        "forwardTitle": "Request a free detailed valuation",
+        "forwardText": "We take a detailed look at your property and get back to you with a well-founded, personal assessment. The details you have entered are carried over.",
+        "forwardButton": "Continue to detailed valuation",
+        "unavailable": "No district figures are available for this combination. Please check your details."
+      }
     }
   },
   "SocialEmbed": {

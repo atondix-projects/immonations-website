@@ -46,7 +46,7 @@ export async function FeedbackReviews({
   return (
     <section
       id={anchorId}
-      data-review-source={live ? 'review-feed' : 'curated-fallback'}
+      data-review-source={live ? 'google-business-profile' : 'curated-fallback'}
       className={cn('bg-background scroll-mt-24 py-16 md:py-24', className)}
     >
       <div className={CONTAINER}>

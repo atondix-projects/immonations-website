@@ -875,12 +875,13 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
       ],
       faq: [
         {
-          question: 'Schließe ich mit der gesamten Gruppe einen Vertrag?',
-          answer: 'Nein. Maßgeblich ist die im Angebot oder Vertrag benannte Gesellschaft.',
+          question: 'Welche Gesellschaft ist für meinen Immobilienverkauf zuständig?',
+          answer:
+            'Vermittlung, Bewertung und Vermarktung liegen bei der Immonation GmbH. Die übrigen Gesellschaften sind für Holding, Ankauf und Projektentwicklung sowie Revitalisierung zuständig.',
         },
         {
-          question: 'Sind externe Partner Teil der Gruppe?',
-          answer: 'Nicht automatisch. Kooperationen werden getrennt ausgewiesen.',
+          question: 'Schließe ich mit der gesamten Gruppe einen Vertrag?',
+          answer: 'Nein. Maßgeblich ist die im Angebot oder Vertrag benannte Gesellschaft.',
         },
         {
           question: 'Wer ist mein Ansprechpartner?',
@@ -907,12 +908,13 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
       ],
       faq: [
         {
-          question: 'Do I contract with the entire group?',
-          answer: 'No. The relevant entity is the company named in the proposal or agreement.',
+          question: 'Which company handles my property sale?',
+          answer:
+            'Brokerage, valuation, and marketing sit with Immonation GmbH. The other companies cover the holding, acquisition and project development, and revitalisation.',
         },
         {
-          question: 'Are external partners part of the group?',
-          answer: 'Not automatically. Cooperations are presented separately.',
+          question: 'Do I contract with the entire group?',
+          answer: 'No. The relevant entity is the company named in the proposal or agreement.',
         },
         {
           question: 'Who is my contact?',

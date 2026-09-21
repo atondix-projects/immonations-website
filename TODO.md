@@ -217,6 +217,49 @@ person can close. Run `python scripts/content-governance-report.py` for the curr
     manifest but not the files and `scripts/verify-ek-source-assets.py` cannot reproduce the
     hash check. Choosing that location is an open decision.
 
+## Client change rounds 3–5 + 7 guide pages (received 2026-09-21)
+
+Full plan with the status of each item, the registration recipe, verification and the asset brief:
+`assets/new-plan/IMPLEMENTATION_PLAN.md` (gitignored, like all of `assets/`). Decisions taken
+2026-09-21: the 7 pages ship in DE **and** EN; the missing table columns (Makler, Bedarfsausweis) come verbatim from
+the updated `assets/Immonation_Master_Prototyp.html` (2026-09-21); the price atlas + valuation tool counts as done; keep
+"eigener Architekt" (client confirmation); the review figures on `/immonation-erfahrungen` use the
+PDF as written (4,9/230, 300+ on 10 portals); Runde 3 Teil B stays a roadmap. Assets resolved:
+group logos come from `assets/Logos Unternehnemensgruppe/`; `/reviews` reuses an existing
+testimonial video; `/video` reuses `nuernberg-woernitzstrasse.mp4` (approved); the engagement
+image stays a placeholder. Awards, "rund 60 Exemplare" and the new-build figures are confirmed as
+written.
+
+- [ ] Commit the current WIP (price atlas valuation and the intro video are both done, company-group rename, live review figures).
+- [ ] **Company group:** remove Dream Living completely (`company-group.tsx`, `messages/*`,
+  `public/images/group/dream-living.webp`, `/group`, `llms*.txt`, JSON-LD). Put in the three
+  Runde 4 texts (DE + EN). Make the homepage graphic an org chart.
+- [ ] **`/reviews` in the new order:** customer video → portal profiles → overview block (300+ · 10 portals ·
+  5,0 · Maklersieger) → Google reviews. Remove `ReviewScreenshotGallery`.
+- [ ] **`/ai` (Immobilien-KI):** expand with the core message and the disclaimer from Runde 4, plus FAQ.
+- [ ] **7 guide pages** (DE slug → content from the PDF, no menu entry, own meta, `FAQPage` +
+  `BreadcrumbList`): `/spekulationssteuer-immobilie`, `/immobilie-verkaufen-ohne-makler`,
+  `/immobilienpreise-nuernberg-2026` (table from `price-atlas-data.ts`),
+  `/energieausweis-pflicht-kosten`, `/immobilie-verkaufen-checkliste-unterlagen`,
+  `/sanierungsbeduerftige-immobilie-verkaufen`, `/immonation-erfahrungen`. Register them in
+  `pathnames.ts` + `route-catalog.ts`, and add them to `llms.txt` / `llms-full.txt`.
+- [ ] **Homepage guide section** „Ratgeber – Antworten für Ihren Verkauf" with 7 cards, right after
+  the new-build section (as in the prototype), plus contextual links (prices ↔ price atlas,
+  renovation ↔ staging, Erfahrungen ↔ reviews).
+- [ ] **Homepage new-build section** "Neubau – exklusiver Vertriebszugang" (Runde 5; never name a
+  developer, no menu entry).
+- [ ] **`/engagement`:** block "Kindern eine Krankheit erklären" with a link to schutzfuerkinder.de and an image placeholder.
+- [ ] **Homepage:** a more visual KPI strip, a calmer background for "Darum Immonation", and the financing block cut down to a teaser.
+- [ ] **Navigation:** "Nachfrage nach Stadtteil / Suchprofile" as item 03 in the Immonation menu, above Partnermakler.
+- [ ] **References:** audit the mis-sorted objects (apartment/house/commercial/investment).
+- [ ] **`/video`:** expand it and embed a reference video. **Selling situations:** write real guide copy.
+- [ ] Tests in the existing `PDF-*` scheme (`PDF-R3-…`, `PDF-R4-…`, `PDF-R5-…`, `PDF-G-…`) in
+  `tests/e2e/andreas-pdf.spec.ts` / `tests/contracts/andreas-pdf.test.ts`. Also a contract test
+  asserting that the `/immonation-erfahrungen` figures match the `google-reviews.ts` fallback.
+- [ ] **Roadmap (Runde 3 Teil B, not scheduled):** property type × city landing pages (~20),
+  10–15 cornerstone articles, individual text for the 119 district pages, an annual market
+  report, a `RealEstateAgent`/`VideoObject`/`RealEstateListing` schema, and author bylines.
+
 ## P2 — product decisions (taken 2026-09-03)
 
 All four were decided on 2026-09-03. They are now scoped work, not open questions. None should

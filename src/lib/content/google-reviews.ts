@@ -1,3 +1,10 @@
+import { unstable_cache } from 'next/cache'
+import {
+  fetchGoogleBusinessReviews,
+  readGoogleBusinessConfig,
+  type GoogleBusinessReview,
+  type GoogleBusinessReviewSnapshot,
+} from './google-business-reviews'
 import { PUBLIC_TESTIMONIALS } from './public-testimonials'
 
 /**
@@ -7,19 +14,17 @@ import { PUBLIC_TESTIMONIALS } from './public-testimonials'
 export const GOOGLE_PROFILE = 'https://www.google.com/maps?cid=3199252424447906498'
 
 /**
- * Redaktionell freigegebene Google-Kennzahl. Der Review-Feed liefert einzelne
- * Stimmen, aber keine belastbare Gesamtzahl.
+ * Redaktionell freigegebene Google-Kennzahl. Fallback, solange die Google
+ * Business Profile API keine aktuellen Werte liefert.
  */
 export const PUBLISHED_GOOGLE_RATING = 4.9
 export const PUBLISHED_GOOGLE_REVIEW_COUNT = 230
 
-const REVIEW_SOURCE_ID = 'ChIJcaa2LZBXn0cRwlIGMiEHZiw'
-const REVIEW_FEED_URL = new URL('https://service-reviews-ultimate.elfsight.com/data/reviews')
-REVIEW_FEED_URL.searchParams.append('uris[]', REVIEW_SOURCE_ID)
-REVIEW_FEED_URL.searchParams.set('filter_content', 'text_required')
-REVIEW_FEED_URL.searchParams.set('min_rating', '4')
-REVIEW_FEED_URL.searchParams.set('page_length', '100')
-REVIEW_FEED_URL.searchParams.set('order', 'date')
+/** Live-Bewertungen werden höchstens alle drei Stunden neu abgerufen. */
+const REVIEW_REVALIDATE_SECONDS = 10_800
+export const GOOGLE_REVIEWS_CACHE_TAG = 'google-reviews'
+const MIN_LIVE_RATING = 4
+const MIN_QUOTE_LENGTH = 24
 
 export type ReviewSource = 'google' | 'golocal'
 export type DatePrecision = 'day' | 'month'
@@ -44,17 +49,6 @@ export type TestimonialReviews = {
   live: boolean
   rating: number
   reviewCount: number
-}
-
-type ReviewFeedEntry = {
-  id?: string
-  supplier?: string
-  reviewer_name?: string
-  reviewer_picture_url?: string
-  rating?: number
-  text?: string
-  url?: string
-  published_at?: number
 }
 
 /**
@@ -287,7 +281,7 @@ export function mergeReviews(
   const merged: DisplayReview[] = []
 
   for (const item of [...live, ...curated]) {
-    if (item.quote.length < 24) continue
+    if (item.quote.length < MIN_QUOTE_LENGTH) continue
     const key = fingerprint(item)
     if (seen.has(key)) continue
     seen.add(key)
@@ -313,94 +307,99 @@ export function formatReviewDate(item: DisplayReview, locale: 'de' | 'en') {
   }).format(date)
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null
-}
-
-function asFeedEntry(value: unknown): ReviewFeedEntry | null {
-  if (!isRecord(value)) return null
-  return {
-    id: typeof value.id === 'string' ? value.id : undefined,
-    supplier: typeof value.supplier === 'string' ? value.supplier : undefined,
-    reviewer_name: typeof value.reviewer_name === 'string' ? value.reviewer_name : undefined,
-    reviewer_picture_url:
-      typeof value.reviewer_picture_url === 'string' ? value.reviewer_picture_url : undefined,
-    rating: typeof value.rating === 'number' ? value.rating : undefined,
-    text: typeof value.text === 'string' ? value.text : undefined,
-    url: typeof value.url === 'string' ? value.url : undefined,
-    published_at: typeof value.published_at === 'number' ? value.published_at : undefined,
-  }
-}
-
-function readFeedEntries(value: unknown): ReviewFeedEntry[] {
-  if (!isRecord(value)) return []
-  const result = isRecord(value.result) ? value.result : null
-  const entries = result && Array.isArray(result.data) ? result.data : []
-  return entries.flatMap((entry) => {
-    const parsed = asFeedEntry(entry)
-    return parsed ? [parsed] : []
-  })
-}
-
-function toLiveReview(entry: ReviewFeedEntry, index: number): DisplayReview | null {
-  const rating = entry.rating === 4 || entry.rating === 5 ? entry.rating : null
-  const quote = collapse(entry.text ?? '')
-  const author = entry.reviewer_name?.trim()
-  const publishedOn = entry.published_at
-    ? new Date(entry.published_at * 1000).toISOString().slice(0, 10)
-    : null
-  if (!rating || !author || quote.length < 24 || !publishedOn) return null
+function toLiveReview(entry: GoogleBusinessReview): DisplayReview | null {
+  const quote = collapse(entry.comment)
+  if (entry.rating < MIN_LIVE_RATING || quote.length < MIN_QUOTE_LENGTH) return null
 
   return {
-    id: `google-feed-${entry.id ?? `${publishedOn}-${index}`}`,
-    author,
+    id: `google-${entry.id}`,
+    author: entry.author,
     quote,
-    rating,
+    rating: entry.rating === 5 ? 5 : 4,
     source: 'google',
-    sourceUrl: entry.url?.startsWith('https://') ? entry.url : GOOGLE_PROFILE,
-    publishedOn,
+    // The API exposes no public per-review link; the profile lists them all.
+    sourceUrl: GOOGLE_PROFILE,
+    publishedOn: entry.publishedOn,
     datePrecision: 'day',
-    authorPhotoUrl: entry.reviewer_picture_url?.startsWith('https://')
-      ? entry.reviewer_picture_url
-      : undefined,
+    authorPhotoUrl: entry.authorPhotoUrl,
     isLiveGoogle: true,
   }
 }
 
-async function fetchGoogleReviewFeed(): Promise<DisplayReview[] | null> {
+/**
+ * Cached across requests. Errors are thrown inside the cache callback so a
+ * failed request is never stored and the next render retries.
+ */
+const loadCachedSnapshot = unstable_cache(
+  async (): Promise<GoogleBusinessReviewSnapshot | null> => {
+    const config = readGoogleBusinessConfig()
+    return config ? fetchGoogleBusinessReviews(config) : null
+  },
+  ['google-business-reviews'],
+  { revalidate: REVIEW_REVALIDATE_SECONDS, tags: [GOOGLE_REVIEWS_CACHE_TAG] },
+)
+
+async function loadGoogleSnapshot(): Promise<GoogleBusinessReviewSnapshot | null> {
   try {
-    const response = await fetch(REVIEW_FEED_URL, {
-      headers: { accept: 'application/json' },
-      signal: AbortSignal.timeout(8_000),
-      next: { revalidate: 10_800 },
-    })
-
-    if (!response.ok) {
-      console.error(`Review feed failed: ${response.status}`)
-      return null
-    }
-
-    const reviews = readFeedEntries(await response.json()).flatMap((entry, index) => {
-      if (entry.supplier !== 'google') return []
-      const item = toLiveReview(entry, index)
-      return item ? [item] : []
-    })
-    return reviews.length > 0 ? reviews : null
+    return await loadCachedSnapshot()
   } catch (error) {
-    console.error('Review feed request failed', error)
+    console.error('Google Business Profile reviews unavailable; using curated reviews', error)
     return null
   }
 }
 
+export type GoogleRatingSummary = {
+  rating: number
+  reviewCount: number
+  live: boolean
+}
+
+function toRatingSummary(snapshot: GoogleBusinessReviewSnapshot | null): GoogleRatingSummary {
+  const averageRating = snapshot?.averageRating ?? 0
+  const totalReviewCount = snapshot?.totalReviewCount ?? 0
+
+  if (averageRating > 0 && totalReviewCount > 0) {
+    return {
+      rating: Math.round(averageRating * 10) / 10,
+      reviewCount: totalReviewCount,
+      live: true,
+    }
+  }
+
+  return {
+    rating: PUBLISHED_GOOGLE_RATING,
+    reviewCount: PUBLISHED_GOOGLE_REVIEW_COUNT,
+    live: false,
+  }
+}
+
+/** Aktuelle Google-Gesamtbewertung, mit redaktionellem Fallback. */
+export async function getGoogleRatingSummary(): Promise<GoogleRatingSummary> {
+  return toRatingSummary(await loadGoogleSnapshot())
+}
+
+/** `4,9` / `4.9` — always one decimal, so a perfect score reads `5,0`. */
+export function formatGoogleRating(rating: number, locale: 'de' | 'en') {
+  return new Intl.NumberFormat(locale === 'en' ? 'en-GB' : 'de-DE', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(rating)
+}
+
 export async function listTestimonialReviews(): Promise<TestimonialReviews> {
-  const live = await fetchGoogleReviewFeed()
-  const reviews = mergeReviews(live ?? [], [...CURATED_GOOGLE_REVIEWS, ...fromPublicTestimonials()])
+  const snapshot = await loadGoogleSnapshot()
+  const live = (snapshot?.reviews ?? []).flatMap((entry) => {
+    const item = toLiveReview(entry)
+    return item ? [item] : []
+  })
+  const reviews = mergeReviews(live, [...CURATED_GOOGLE_REVIEWS, ...fromPublicTestimonials()])
+  const { rating, reviewCount } = toRatingSummary(snapshot)
 
   return {
     reviews,
-    live: live !== null,
-    rating: PUBLISHED_GOOGLE_RATING,
-    reviewCount: PUBLISHED_GOOGLE_REVIEW_COUNT,
+    live: live.length > 0,
+    rating,
+    reviewCount,
   }
 }
 

@@ -8,6 +8,7 @@ import { useRouter } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 import { estimateValue } from '@/lib/valuation/estimate'
 import { LOCATION_FIELDS, PROPERTY_FIELDS } from '@/lib/valuation/fields'
+import { readSeedAnswers } from '@/lib/valuation/seed'
 import { fieldsForStep, visibleFields } from '@/lib/valuation/steps'
 import {
   PROPERTY_TYPE_IDS,
@@ -55,7 +56,8 @@ export function ValuationWizard() {
 
   const [propertyType, setPropertyType] = useState<PropertyTypeId | null>(initialType)
   const [step, setStep] = useState(initialType ? 1 : 0)
-  const [answers, setAnswers] = useState<Answers>({})
+  // Vorbelegung aus der Preisatlas-Kurzbewertung — ebenfalls geprüft.
+  const [answers, setAnswers] = useState<Answers>(() => readSeedAnswers(searchParams))
   const [errors, setErrors] = useState<FieldErrors>({})
   const [typeError, setTypeError] = useState(false)
   const [submitted, setSubmitted] = useState(false)

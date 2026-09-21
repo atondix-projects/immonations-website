@@ -15,7 +15,14 @@ import { Link } from '@/i18n/navigation'
 import { ImmonationMark } from '@/components/site/brand/immonation-mark'
 import { ValuationEntryBar } from '@/components/site/valuation/valuation-entry-bar'
 import { HeroHouse } from './hero-house'
+import { HOME_INTRO_VIDEO } from '@/lib/content/home-intro-video'
 import { HeroIntroVideo } from './hero-intro-video'
+import {
+  toHouseProgress,
+  toVideoProgress,
+  useStageGeometry,
+  interpolateVideoBox,
+} from './hero-scroll-choreography'
 import { EASE, RevealTitle, STAGE_DELAYS, getRise } from './hero-motion'
 
 type HeroPhase = 'logo' | 'fold' | 'house'
@@ -72,7 +79,9 @@ function getReducedMotionPreference() {
 
 /**
  * Homepage hero: headline, valuation entry and intro video are there from the
- * first frame; only the house on the right is told through the scroll.
+ * first frame. Pinned, the scroll first builds the house on the right, then grows the
+ * intro video into a large frame while copy and house step back
+ * (see `hero-scroll-choreography.ts`).
  */
 export function HomeHeroStory() {
   const t = useTranslations('Home.hero')
@@ -80,6 +89,8 @@ export function HomeHeroStory() {
   const sectionRef = useRef<HTMLElement>(null)
   const pinRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
+  const gridRef = useRef<HTMLDivElement>(null)
+  const videoSlotRef = useRef<HTMLDivElement>(null)
   const reduceMotion = useSyncExternalStore(
     subscribeToReducedMotion,
     getReducedMotionPreference,
@@ -92,12 +103,44 @@ export function HomeHeroStory() {
     readProgress(position, sectionRef.current, pinRef.current, stageRef.current),
   )
   const smoothProgress = useSpring(scrollProgress, PROGRESS_SPRING)
+  const geometry = useStageGeometry(pinRef, videoSlotRef, gridRef)
   const builtHouse = useMotionValue(1)
-  const progress = reduceMotion ? builtHouse : smoothProgress
+  const houseProgress = useTransform(() =>
+    toHouseProgress(smoothProgress.get(), geometry.get().pinned),
+  )
+  const progress = reduceMotion ? builtHouse : houseProgress
   const hintOpacity = useTransform(scrollProgress, [0, 0.08], [1, 0])
 
+  // Act 2 — 0 until the house stands, 1 once the video fills its frame.
+  const videoProgress = useTransform(() =>
+    toVideoProgress(smoothProgress.get(), geometry.get().pinned),
+  )
+  const copyScale = useTransform(videoProgress, [0, 1], [1, 0.9])
+  const copyX = useTransform(videoProgress, [0, 1], [0, -36])
+  const copyY = useTransform(videoProgress, [0, 1], [0, -12])
+  const copyOpacity = useTransform(videoProgress, [0, 1], [1, 0.1])
+  const houseScale = useTransform(videoProgress, [0, 1], [1, 0.58])
+  const houseX = useTransform(videoProgress, [0, 1], ['0%', '24%'])
+  const houseY = useTransform(videoProgress, [0, 1], ['0%', '-14%'])
+  const houseOpacity = useTransform(videoProgress, [0, 1], [1, 0.12])
+  const captionOpacity = useTransform(videoProgress, [0, 0.35], [1, 0])
+  const captionY = useTransform(videoProgress, [0, 0.35], [0, 24])
+  const videoX = useTransform(() => interpolateVideoBox(geometry.get(), videoProgress.get()).x)
+  const videoY = useTransform(() => interpolateVideoBox(geometry.get(), videoProgress.get()).y)
+  // Width, not scale: play button and label keep their size while the frame grows.
+  // The tile is absolutely positioned, so the resize never reflows its neighbours.
+  const videoWidth = useTransform(() => {
+    const box = geometry.get()
+    return box.pinned ? `${interpolateVideoBox(box, videoProgress.get()).width}px` : '100%'
+  })
+  const videoShadow = useTransform(
+    videoProgress,
+    [0, 1],
+    ['0 0px 0px -40px rgba(0,0,0,0)', '0 48px 120px -32px rgba(0,0,0,0.85)'],
+  )
+
   useMotionValueEvent(scrollProgress, 'change', (value) => {
-    const nextPhase = getHeroPhase(value)
+    const nextPhase = getHeroPhase(toHouseProgress(value, geometry.get().pinned))
     setPhase((currentPhase) => (currentPhase === nextPhase ? currentPhase : nextPhase))
   })
 
@@ -105,7 +148,7 @@ export function HomeHeroStory() {
     <section
       ref={sectionRef}
       aria-labelledby={titleId}
-      className="bg-surface-dark hero-pin:h-[165svh] relative -mt-[var(--header-height)]"
+      className="bg-surface-dark hero-pin:h-[250svh] relative -mt-[var(--header-height)]"
       data-home-hero-story
       data-hero-phase={reduceMotion ? 'house' : phase}
     >
@@ -121,8 +164,14 @@ export function HomeHeroStory() {
 
         {/* Beide Spalten gleich hoch: oben Headline und Haus, unten schliessen Formular
             und Video auf einer Linie ab. */}
-        <div className="relative mx-auto grid h-full w-full max-w-[1320px] content-center gap-x-12 gap-y-14 px-6 pt-[calc(var(--header-height)+2.75rem)] pb-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:px-10 lg:pb-10 xl:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)]">
-          <div className="flex min-w-0 flex-col gap-8 lg:justify-between">
+        <div
+          ref={gridRef}
+          className="relative mx-auto grid h-full w-full max-w-[1320px] content-center gap-x-12 gap-y-14 px-6 pt-[calc(var(--header-height)+2.75rem)] pb-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:px-10 lg:pb-10 xl:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)]"
+        >
+          <motion.div
+            className="flex min-w-0 origin-left flex-col gap-8 lg:justify-between"
+            style={{ scale: copyScale, x: copyX, y: copyY, opacity: copyOpacity }}
+          >
             <div className="flex flex-col gap-5">
               <div className="flex items-center gap-2.5">
                 {/* Gleiches CI-Element wie vor den Sektions-Eyebrows — ein Marker sitewide. */}
@@ -169,22 +218,27 @@ export function HomeHeroStory() {
             <motion.div {...getRise(reduceMotion, STAGE_DELAYS.ctas)}>
               <ValuationEntryBar />
             </motion.div>
-          </div>
+          </motion.div>
 
           <motion.div
             ref={stageRef}
             className="flex min-w-0 flex-col gap-6 lg:justify-between"
             {...getRise(reduceMotion, STAGE_DELAYS.eyebrow)}
           >
-            <HeroHouse
-              progress={progress}
-              idPrefix="home-hero"
-              // Capped by the height left over for the house once header, caption row and
-              // video are placed, so short screens keep air under the header.
-              className="mx-auto w-full max-w-[min(68svh,calc((100svh-21rem)*1.09))]"
-            />
+            <motion.div style={{ scale: houseScale, x: houseX, y: houseY, opacity: houseOpacity }}>
+              <HeroHouse
+                progress={progress}
+                idPrefix="home-hero"
+                // Capped by the height left over for the house once header, caption row and
+                // video are placed, so short screens keep air under the header.
+                className="mx-auto w-full max-w-[min(68svh,calc((100svh-21rem)*1.09))]"
+              />
+            </motion.div>
             <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-              <div className="min-w-0 flex-1">
+              <motion.div
+                className="min-w-0 flex-1"
+                style={{ opacity: captionOpacity, y: captionY }}
+              >
                 <p className="font-serif text-xl leading-snug text-balance text-white xl:text-2xl">
                   {t('storyTitle')}
                 </p>
@@ -202,8 +256,19 @@ export function HomeHeroStory() {
                     {t('scrollHint')}
                   </motion.span>
                 </div>
+              </motion.div>
+              {/* The slot keeps the tile's place in flow; the tile itself grows out of it. */}
+              <div
+                ref={videoSlotRef}
+                className="relative aspect-video w-full max-w-[440px] shrink-0 sm:w-56 xl:w-64"
+              >
+                <motion.div
+                  className="absolute top-0 left-0 w-full"
+                  style={{ x: videoX, y: videoY, width: videoWidth, boxShadow: videoShadow }}
+                >
+                  <HeroIntroVideo media={HOME_INTRO_VIDEO} />
+                </motion.div>
               </div>
-              <HeroIntroVideo className="w-full max-w-[440px] shrink-0 sm:w-56 xl:w-64" />
             </div>
           </motion.div>
         </div>

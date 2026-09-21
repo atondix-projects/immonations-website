@@ -53,7 +53,10 @@ test('PDF-R-03 renders provider-backed review text without screenshots', async (
   await page.goto('/de/referenzen')
 
   const section = page.locator('#kundenstimmen-bewertungen')
-  await expect(section).toHaveAttribute('data-review-source', /review-feed|curated-fallback/)
+  await expect(section).toHaveAttribute(
+    'data-review-source',
+    /google-business-profile|curated-fallback/,
+  )
   await expect(section.locator('img[src*="/images/reviews/"]')).toHaveCount(0)
 
   const carousel = section.getByRole('region')
@@ -130,24 +133,27 @@ for (const viewport of VIEWPORTS) {
 }
 
 for (const viewport of VIEWPORTS) {
-  test(`PDF-S-04 preserves the documented partner set on ${viewport.name}`, async ({ page }) => {
+  test(`PDF-S-04 shows the company group without external partners on ${viewport.name}`, async ({
+    page,
+  }) => {
     await page.setViewportSize(viewport)
     await page.goto('/de')
 
-    const partners = page.locator('#partner')
-    await expect(partners).toContainText('Dr. Klein')
-    await expect(partners).toContainText('immowelt')
-    await expect(partners).toContainText('TSV Zirndorf Leichtathletik')
-    await expect(partners).toContainText('Immonation Capital Holding GmbH')
-    await expect(partners).toContainText('IN Beteiligungs GmbH')
-    await expect(partners).toContainText('Dream Living GmbH')
-    await expect(partners.locator('img')).toHaveCount(6)
-    await expect(partners.locator('img[alt=""]')).toHaveCount(0)
-    await expect(partners.locator('a[target="_blank"][rel="noreferrer"]')).toHaveCount(3)
+    const group = page.locator('#unternehmensgruppe')
+    await expect(page.locator('#partner')).toHaveCount(0)
+    await expect(group).toContainText('Immonation GmbH')
+    await expect(group).toContainText('Immonation Capital Holding GmbH')
+    await expect(group).toContainText('IN Beteiligungs GmbH')
+    await expect(group).toContainText('Dream Living GmbH')
+    await expect(group).not.toContainText('Dr. Klein')
+    await expect(group).not.toContainText('immowelt')
+    await expect(group).not.toContainText('TSV Zirndorf')
+    await expect(group.locator('img')).toHaveCount(4)
+    await expect(group.locator('img[alt=""]')).toHaveCount(0)
 
     const evidenceDirectory = join(process.cwd(), 'output', 'verification', 'PDF-S-04')
     mkdirSync(evidenceDirectory, { recursive: true })
-    await partners.screenshot({ path: join(evidenceDirectory, `${viewport.name}.png`) })
+    await group.screenshot({ path: join(evidenceDirectory, `${viewport.name}.png`) })
   })
 }
 

@@ -15,6 +15,7 @@ import { routing } from '@/i18n/routing'
 import {
   formatReviewDate,
   GOOGLE_PROFILE,
+  formatGoogleRating,
   listTestimonialReviews,
 } from '@/lib/content/google-reviews'
 import { breadcrumbList, faqPage } from '@/lib/seo/jsonld'
@@ -99,7 +100,7 @@ export default async function TestimonialsPage({
           </h1>
           <p className="text-muted-foreground mx-auto mt-6 max-w-[54ch] text-[17px] leading-[1.75] text-pretty">
             {t('lede', {
-              rating: language === 'de' ? rating.toString().replace('.', ',') : rating.toFixed(1),
+              rating: formatGoogleRating(rating, language),
               count: String(reviewCount),
             })}
           </p>
