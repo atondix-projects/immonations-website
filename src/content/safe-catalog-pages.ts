@@ -760,15 +760,21 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
   ),
   video: define(
     {
-      title: 'Immobilienvideo als Teil der Präsentation',
-      lede: 'Ein Objektvideo übersetzt Raum, Lage und Nutzung in eine klare Erzählung. Es ergänzt Fotos, Grundrisse und 360°-Tour.',
+      title: 'Immobilien werden inszeniert, nicht nur inseriert',
+      lede: 'Ein Objektvideo übersetzt Raum, Lage und Nutzung in eine klare Erzählung. Es ergänzt Fotos, Grundrisse und 360°-Rundgang – als Film für die Website und als Kurzvideo für Social Media.',
       answer:
-        'Vor dem Dreh werden Zielgruppe, Kernaussage, sensible Bereiche und Formate festgelegt. Nach Aufnahme und Schnitt prüft der Eigentümer die Fassung vor der Veröffentlichung.',
-      sectionTitles: ['Konzept & Aufnahme', 'Schnitt & Freigabe', 'Varianten & Verteilung'],
+        'Video-Marketing heißt bei Immonation: Wir drehen die Immobilie als Film, schneiden daraus Hochformat-Clips für Instagram, TikTok und YouTube Shorts und spielen beides dort aus, wo die passenden Käufer suchen. Vor dem Dreh legen wir Zielgruppe, Kernaussage und sensible Bereiche fest; vor der Veröffentlichung gibt der Eigentümer jede Fassung frei.',
+      sectionTitles: [
+        'Warum Video verkauft',
+        'Konzept & Aufnahme',
+        'Schnitt & Freigabe',
+        'Kurzvideos & Reichweite',
+      ],
       sectionTexts: [
-        'Dramaturgie, Motive, Licht und Privatsphäre werden aus dem Objekt abgeleitet.',
-        'Langfassung, Hochformat und kurze Ausschnitte entstehen aus geprüftem Material.',
-        'Jeder freigegebene Kanal erhält ein geeignetes Format in einer konsistenten Objektgeschichte.',
+        'Käufer entscheiden emotional. Ein Film zeigt Raumfolge, Licht und Wohngefühl, die ein Foto nicht transportiert – und filtert Interessenten vor, bevor sie zur Besichtigung kommen.',
+        'Dramaturgie, Motive, Licht und Privatsphäre werden aus dem Objekt abgeleitet. Wie genau Lage und private Bereiche zu sehen sind, legen Sie vor dem Dreh mit uns fest.',
+        'Aus geprüftem Material entstehen Langfassung, Hochformat und kurze Ausschnitte. Der Eigentümer sieht jede Fassung vor der Veröffentlichung.',
+        '9:16-Cuts laufen auf Instagram, TikTok und YouTube Shorts sowie auf der Website und erreichen so auch Käufer, die (noch) nicht aktiv in Portalen suchen.',
       ],
       faq: [
         {
@@ -784,31 +790,57 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
           question: 'Ersetzt Video Fotos und Pläne?',
           answer: 'Nein. Es ergänzt sie um Bewegung, Raumfolge und Atmosphäre.',
         },
+        {
+          question: 'Wo wird das Video gezeigt?',
+          answer:
+            'Auf der Website, im Exposé und als Kurzvideo auf Instagram, TikTok und YouTube Shorts – jeweils nur auf den Kanälen, die Sie freigeben.',
+        },
+        {
+          question: 'Ist die Lage im Video erkennbar?',
+          answer:
+            'Nur so genau, wie Sie es freigeben. Straßennamen, Hausnummern und private Details lassen wir auf Wunsch weg.',
+        },
       ],
     },
     {
-      title: 'Property video as part of the presentation',
-      lede: 'A property video turns space, location, and use into a clear story. It complements photography, plans, and 360° tours.',
+      title: 'Properties are staged, not just listed',
+      lede: 'A property video turns space, location, and use into a clear story. It complements photography, floor plans, and the 360° tour – as a film for the website and as short clips for social media.',
       answer:
-        'Audience, central message, sensitive areas, and formats are agreed before filming. The owner reviews the edit before publication.',
-      sectionTitles: ['Concept & capture', 'Edit & approval', 'Variants & distribution'],
+        'At Immonation, video marketing means we film the property, cut vertical clips for Instagram, TikTok, and YouTube Shorts, and publish both where the right buyers are looking. Before filming we agree the audience, the central message, and sensitive areas; before publication the owner approves every edit.',
+      sectionTitles: [
+        'Why video sells',
+        'Concept & capture',
+        'Edit & approval',
+        'Short clips & reach',
+      ],
       sectionTexts: [
-        'Story, imagery, light, and privacy follow the property.',
-        'Long-form, vertical, and short edits are made from checked footage.',
-        'Each approved channel receives a suitable format within one consistent property story.',
+        'Buyers decide emotionally. A film shows the flow of rooms, the light, and the feel of living there in a way a photo cannot – and pre-qualifies prospects before they come to a viewing.',
+        'Story, imagery, light, and privacy follow the property. How much of the location and private areas can be seen is agreed with you before filming.',
+        'Long-form, vertical, and short edits are made from checked footage. The owner sees every edit before publication.',
+        '9:16 cuts run on Instagram, TikTok, and YouTube Shorts as well as on the website, reaching buyers who are not (yet) searching the portals.',
       ],
       faq: [
         {
-          question: 'Does every property receive a video?',
-          answer: 'That depends on the property, audience, approval, and appropriate strategy.',
+          question: 'Does every property get a video?',
+          answer: 'That depends on the property, audience, approval, and a sensible strategy.',
         },
         {
-          question: 'Who approves it?',
-          answer: 'The owner reviews the edit and channels before publication.',
+          question: 'Who approves the video?',
+          answer: 'The owner reviews the edit and the channels before publication.',
         },
         {
-          question: 'Does video replace photographs and plans?',
-          answer: 'No. It adds movement, sequence, and atmosphere.',
+          question: 'Does video replace photos and plans?',
+          answer: 'No. It adds movement, the flow of rooms, and atmosphere.',
+        },
+        {
+          question: 'Where is the video shown?',
+          answer:
+            'On the website, in the exposé, and as short clips on Instagram, TikTok, and YouTube Shorts – only on the channels you approve.',
+        },
+        {
+          question: 'Can the location be identified in the video?',
+          answer:
+            'Only as precisely as you approve. We leave out street names, house numbers, and private details on request.',
         },
       ],
     },

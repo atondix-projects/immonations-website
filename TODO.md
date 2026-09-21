@@ -230,30 +230,34 @@ testimonial video; `/video` reuses `nuernberg-woernitzstrasse.mp4` (approved); t
 image stays a placeholder. Awards, "rund 60 Exemplare" and the new-build figures are confirmed as
 written.
 
-- [ ] Commit the current WIP (price atlas valuation and the intro video are both done, company-group rename, live review figures).
-- [ ] **Company group:** remove Dream Living completely (`company-group.tsx`, `messages/*`,
+- [x] Commit the current WIP (price atlas valuation and the intro video are both done, company-group rename, live review figures).
+- [x] **Company group:** remove Dream Living completely (`company-group.tsx`, `messages/*`,
   `public/images/group/dream-living.webp`, `/group`, `llms*.txt`, JSON-LD). Put in the three
   Runde 4 texts (DE + EN). Make the homepage graphic an org chart.
-- [ ] **`/reviews` in the new order:** customer video → portal profiles → overview block (300+ · 10 portals ·
+- [x] **`/reviews` in the new order:** customer video → portal profiles → overview block (300+ · 10 portals ·
   5,0 · Maklersieger) → Google reviews. Remove `ReviewScreenshotGallery`.
-- [ ] **`/ai` (Immobilien-KI):** expand with the core message and the disclaimer from Runde 4, plus FAQ.
-- [ ] **7 guide pages** (DE slug → content from the PDF, no menu entry, own meta, `FAQPage` +
+- [x] **`/ai` (Immobilien-KI):** expand with the core message and the disclaimer from Runde 4, plus FAQ.
+- [x] **7 guide pages** (DE slug → content from the PDF, no menu entry, own meta, `FAQPage` +
   `BreadcrumbList`): `/spekulationssteuer-immobilie`, `/immobilie-verkaufen-ohne-makler`,
   `/immobilienpreise-nuernberg-2026` (table from `price-atlas-data.ts`),
   `/energieausweis-pflicht-kosten`, `/immobilie-verkaufen-checkliste-unterlagen`,
   `/sanierungsbeduerftige-immobilie-verkaufen`, `/immonation-erfahrungen`. Register them in
   `pathnames.ts` + `route-catalog.ts`, and add them to `llms.txt` / `llms-full.txt`.
-- [ ] **Homepage guide section** „Ratgeber – Antworten für Ihren Verkauf" with 7 cards, right after
+- [x] **Homepage guide section** „Ratgeber – Antworten für Ihren Verkauf" with 7 cards, right after
   the new-build section (as in the prototype), plus contextual links (prices ↔ price atlas,
   renovation ↔ staging, Erfahrungen ↔ reviews).
-- [ ] **Homepage new-build section** "Neubau – exklusiver Vertriebszugang" (Runde 5; never name a
+- [x] **Homepage new-build section** "Neubau – exklusiver Vertriebszugang" (Runde 5; never name a
   developer, no menu entry).
-- [ ] **`/engagement`:** block "Kindern eine Krankheit erklären" with a link to schutzfuerkinder.de and an image placeholder.
-- [ ] **Homepage:** a more visual KPI strip, a calmer background for "Darum Immonation", and the financing block cut down to a teaser.
-- [ ] **Navigation:** "Nachfrage nach Stadtteil / Suchprofile" as item 03 in the Immonation menu, above Partnermakler.
-- [ ] **References:** audit the mis-sorted objects (apartment/house/commercial/investment).
-- [ ] **`/video`:** expand it and embed a reference video. **Selling situations:** write real guide copy.
-- [ ] Tests in the existing `PDF-*` scheme (`PDF-R3-…`, `PDF-R4-…`, `PDF-R5-…`, `PDF-G-…`) in
+- [x] **`/engagement`:** block "Kindern eine Krankheit erklären" with a link to schutzfuerkinder.de and an image placeholder.
+- [x] **Homepage:** a more visual KPI strip, a calmer background for "Darum Immonation", and the financing block cut down to a teaser.
+- [x] **Navigation:** "Nachfrage nach Stadtteil / Suchprofile" as item 03 in the Immonation menu, above Partnermakler.
+- [x] **References:** Herzogenaurach Schützengraben → apartment, Zirndorf Carl-Benz-Straße → commercial.
+  - [ ] **Confirm with the client:** Zirndorf Gutenbergstraße and Zirndorf Marienbader Str. are filed
+    as mid-terrace and single-family home; the photos do not settle it (attic maisonette / apartment-style
+    entrance with intercom).
+- [x] **`/video`:** expanded, with the Wörnitzstraße tour as the reference video.
+- [ ] **Selling situations (Runde 3):** the 12 situation pages still need real guide copy.
+- [x] Tests in the existing `PDF-*` scheme (`PDF-R3-…`, `PDF-R4-…`, `PDF-R5-…`, `PDF-G-…`) in
   `tests/e2e/andreas-pdf.spec.ts` / `tests/contracts/andreas-pdf.test.ts`. Also a contract test
   asserting that the `/immonation-erfahrungen` figures match the `google-reviews.ts` fallback.
 - [ ] **Roadmap (Runde 3 Teil B, not scheduled):** property type × city landing pages (~20),

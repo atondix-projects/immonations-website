@@ -736,3 +736,42 @@ test('PDF-G-10 links all seven guides from the homepage, none from the menu', as
     await expect(page.locator(`main a[href="${target}"]`).first()).toBeAttached()
   }
 })
+
+test('PDF-R5-B shows the new-build section on the homepage without naming developers', async ({
+  page,
+}) => {
+  await page.goto('/de')
+  const section = page.locator('#neubau')
+  await expect(section).toContainText('Neubau · Exklusiver Vertriebszugang')
+  await expect(section).toContainText('über 200 Mio. € Neubauvolumen')
+  await expect(section.locator('a[href="/de/kontakt"]')).toHaveCount(1)
+  await expect(section.locator('a[href="/de/termin"]')).toHaveCount(1)
+  await expect(page.locator('header a[href*="neubau"]')).toHaveCount(0)
+})
+
+test('PDF-R5-A adds the "Schutz für Kinder" block with a labelled image placeholder', async ({
+  page,
+}) => {
+  await page.goto('/de/engagement')
+  const block = page.locator('#kindern-eine-krankheit-erklaeren')
+  await expect(block).toContainText('rund 60 Exemplare')
+  await expect(
+    block.locator('a[href="https://www.schutzfuerkinder.de/index.html#books"]'),
+  ).toHaveAttribute('rel', /noopener/)
+  await expect(block.locator('[data-image-placeholder]')).toContainText('Abbildung folgt')
+})
+
+test('PDF-R3-A4 keeps financing a compact teaser without an embedded calculator', async ({
+  page,
+}) => {
+  await page.goto('/de')
+  const teaser = page.locator('#finanzierung')
+  await expect(teaser.locator('iframe')).toHaveCount(0)
+  await expect(teaser.locator('a[href="/de/finanzierung"]')).toHaveCount(1)
+})
+
+test('PDF-R3-A6 plays a reference video on the video-marketing page', async ({ page }) => {
+  await page.goto('/de/video')
+  await expect(page.locator('#objektvideo')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Warum Video verkauft' })).toBeVisible()
+})
