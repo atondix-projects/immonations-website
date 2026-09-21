@@ -64,6 +64,18 @@ Der Ratgeber-Hub liegt unter `/de/news` beziehungsweise `/en/news`. Er enthaelt 
 
 Das Immobilienlexikon unter `/de/lexikon` beziehungsweise `/en/glossary` enthaelt 77 servergerenderte Fachbegriffe zu Verkauf, Bewertung, Grundbuch und Finanzierung. Die englischen Eintraege sind fachlich angepasste Erklaerungen. Ein barrierearmer A-bis-Z-Filter veraendert nur die sichtbare Auswahl; alle Begriffe stehen ohne JavaScript in alphabetischer Lesereihenfolge bereit.
 
+### Ratgeber-Seiten (Stand September 2026)
+
+Sieben Ratgeber beantworten die haeufigsten Fragen vor einem Verkauf. Jede Seite gibt die Antwort zuerst, fuehrt Fakten als Listen und Tabellen und endet mit einem FAQ.
+
+- Immobilienpreise Nuernberg 2026 (`/de/immobilienpreise-nuernberg-2026`): Eigentumswohnungen in Nuernberg liegen 2026 je nach Lage grob zwischen rund 2.290 und 5.980 EUR/m2 - von Werderau und Rangierbahnhof bis Erlenstegen und St. Johannis. Quelle ist der Immonation-Preisatlas auf Basis beurkundeter Abschluesse.
+- Spekulationssteuer (`/de/spekulationssteuer-immobilie`): Gewinne aus privaten Immobilienverkaeufen sind nach zehn Jahren Haltedauer steuerfrei (Paragraf 23 EStG), ebenso bei Eigennutzung im Verkaufsjahr und den beiden Vorjahren. Erben uebernehmen die Frist des Erblassers. Freigrenze 1.000 EUR pro Jahr seit 2024.
+- Energieausweis (`/de/energieausweis-pflicht-kosten`): Pflicht bei Verkauf nach GEG, Vorlage spaetestens bei der Besichtigung. Verbrauchsausweis ca. 50-100 EUR, Bedarfsausweis ca. 300-500 EUR, zehn Jahre gueltig; Bussgeld bis 10.000 EUR.
+- Unterlagen-Checkliste (`/de/immobilie-verkaufen-checkliste-unterlagen`): Immer Grundbuchauszug, Lageplan/Flurkarte, Energieausweis und Objektfotos; dazu je Objektart (Haus, Eigentumswohnung, Mehrfamilienhaus, Grundstueck) eigene Unterlagen.
+- Ohne Makler verkaufen (`/de/immobilie-verkaufen-ohne-makler`): Ablauf des Privatverkaufs in sieben Schritten, typische Fehler und ein ehrlicher Vergleich von Privatverkauf und Verkauf mit Immonation.
+- Sanierungsbeduerftig verkaufen (`/de/sanierungsbeduerftige-immobilie-verkaufen`): In der Regel lohnt sich der Verkauf ohne Vollsanierung; entscheidend sind Zielgruppe, ehrlich eingepreister Sanierungsstau und sichtbar gemachtes Potenzial (KI-Visualisierung).
+- Immonation Erfahrungen (`/de/immonation-erfahrungen`): 4,9 von 5 bei Google aus 230 Bewertungen, ueber 300 Bewertungen auf zehn Portalen, verifiziertes Maklersieger-Profil.
+
 ### Referenzen und Kundenstimmen
 
 Der Referenz-Hub liegt unter `/de/referenzen` beziehungsweise `/en/references`. Er zeigt 29 archivierte Immobilien aus Adelsdorf, Deining, Erlangen, Forchheim, Fuerth, Hagenbuechach, Heroldsbach, Herzogenaurach, Langenzenn, Nuernberg, Oberasbach, Schwabach und Zirndorf mit echten Objektfotos. Jede Karte fuehrt zu einer bilingualen Geschichte unter `/de/referenzen/{slug}` beziehungsweise `/en/references/{slug}` mit Ausgangslage, Vorgehen, freigegebenem Ergebnis und – soweit vorhanden – freigegebener Originalbewertung. Fuer 26 dokumentierte Faelle werden die bestaetigten Anfrage-, Besichtigungs-, Dauer- und Ergebniskennzahlen veroeffentlicht. Exakte Strassenadressen werden nicht oeffentlich genannt; jeder Datensatz fuehrt Quellen, Bildrechte, Ortsfreigabe, Textfreigabe und das letzte Review-Datum.

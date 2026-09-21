@@ -57,4 +57,30 @@ export const PATHNAMES = {
   '/html-sitemap': { de: '/sitemap', en: '/sitemap' },
   '/seo': { de: '/seo', en: '/seo' },
   '/properties/[slug]': { de: '/objekt/[slug]', en: '/property/[slug]' },
+  // Ratgeber-Seiten (Kundenvorlage September 2026) — bewusst ohne Menüeintrag.
+  '/speculation-tax': { de: '/spekulationssteuer-immobilie', en: '/speculation-tax-property' },
+  '/sell-without-agent': {
+    de: '/immobilie-verkaufen-ohne-makler',
+    en: '/sell-property-without-agent',
+  },
+  '/property-prices-nuremberg-2026': {
+    de: '/immobilienpreise-nuernberg-2026',
+    en: '/property-prices-nuremberg-2026',
+  },
+  '/energy-certificate': {
+    de: '/energieausweis-pflicht-kosten',
+    en: '/energy-certificate-requirements-cost',
+  },
+  '/documents-checklist': {
+    de: '/immobilie-verkaufen-checkliste-unterlagen',
+    en: '/sell-property-documents-checklist',
+  },
+  '/sell-renovation-property': {
+    de: '/sanierungsbeduerftige-immobilie-verkaufen',
+    en: '/sell-property-in-need-of-renovation',
+  },
+  '/immonation-experiences': {
+    de: '/immonation-erfahrungen',
+    en: '/immonation-reviews-experiences',
+  },
 } as const

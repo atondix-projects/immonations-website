@@ -5298,5 +5298,16 @@
       "primary": "Start a free valuation",
       "secondary": "Book an initial consultation"
     }
+  },
+  "GuidePage": {
+    "eyebrow": "Guide",
+    "breadcrumbHome": "Home",
+    "toc": "On this page",
+    "updated": "Updated on {date}",
+    "faqTitle": "Frequently asked questions",
+    "related": "Read on",
+    "ctaPrimary": "Free initial assessment",
+    "ctaSecondary": "Book an initial consultation",
+    "priceSource": "Source: Immonation price atlas based on notarised sales, as of September 2026."
   }
 }

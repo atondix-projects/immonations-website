@@ -28,6 +28,16 @@
 - [Kontakt](https://www.immonationgmbh.de/de/kontakt) · [Contact](https://www.immonationgmbh.de/en/contact)
 - [HTML-Sitemap](https://www.immonationgmbh.de/de/sitemap) · [XML-Sitemap](https://www.immonationgmbh.de/sitemap.xml)
 
+## Ratgeber
+
+- [Immobilienpreise Nürnberg 2026](https://www.immonationgmbh.de/de/immobilienpreise-nuernberg-2026) · [Property prices Nuremberg 2026](https://www.immonationgmbh.de/en/property-prices-nuremberg-2026)
+- [Spekulationssteuer beim Immobilienverkauf](https://www.immonationgmbh.de/de/spekulationssteuer-immobilie) · [Speculation tax on property sales](https://www.immonationgmbh.de/en/speculation-tax-property)
+- [Energieausweis: Pflicht, Bedarf vs. Verbrauch, Kosten](https://www.immonationgmbh.de/de/energieausweis-pflicht-kosten) · [Energy certificate: requirements and costs](https://www.immonationgmbh.de/en/energy-certificate-requirements-cost)
+- [Unterlagen-Checkliste je Objektart](https://www.immonationgmbh.de/de/immobilie-verkaufen-checkliste-unterlagen) · [Document checklist by property type](https://www.immonationgmbh.de/en/sell-property-documents-checklist)
+- [Immobilie verkaufen ohne Makler](https://www.immonationgmbh.de/de/immobilie-verkaufen-ohne-makler) · [Selling without an agent](https://www.immonationgmbh.de/en/sell-property-without-agent)
+- [Sanierungsbedürftige Immobilie verkaufen](https://www.immonationgmbh.de/de/sanierungsbeduerftige-immobilie-verkaufen) · [Selling a property in need of renovation](https://www.immonationgmbh.de/en/sell-property-in-need-of-renovation)
+- [Immonation Erfahrungen](https://www.immonationgmbh.de/de/immonation-erfahrungen) · [Immonation reviews and experiences](https://www.immonationgmbh.de/en/immonation-reviews-experiences)
+
 ## Struktur
 
 - Objektarten: `/de/objektart/{slug}` ↔ `/en/property-type/{slug}`

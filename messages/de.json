@@ -5305,5 +5305,16 @@
       "primary": "Kostenlose Bewertung starten",
       "secondary": "Erstgespräch vereinbaren"
     }
+  },
+  "GuidePage": {
+    "eyebrow": "Ratgeber",
+    "breadcrumbHome": "Start",
+    "toc": "Auf dieser Seite",
+    "updated": "Aktualisiert am {date}",
+    "faqTitle": "Häufige Fragen",
+    "related": "Weiterlesen",
+    "ctaPrimary": "Kostenlose Ersteinschätzung",
+    "ctaSecondary": "Erstgespräch buchen",
+    "priceSource": "Quelle: Immonation-Preisatlas auf Basis beurkundeter Abschlüsse, Stand September 2026."
   }
 }

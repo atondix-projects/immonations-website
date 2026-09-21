@@ -695,3 +695,21 @@ test('PDF-R4-A5 states the AI core message and its limits in both languages', as
     await expect(page.locator('#main-content')).toContainText(limit)
   }
 })
+
+test('PDF-G-09 serves the guide pages as server-rendered HTML with FAQ schema', async ({
+  request,
+}) => {
+  for (const [path, heading] of [
+    ['/de/immobilienpreise-nuernberg-2026', 'Immobilienpreise Nürnberg 2026 im Überblick'],
+    ['/en/sell-property-without-agent', 'Private sale or agent – honestly weighed up'],
+  ] as const) {
+    const response = await request.get(path)
+    const html = await response.text()
+
+    expect(response.ok()).toBe(true)
+    expect(html).toContain(heading)
+    expect(html).toMatch(/<table[\s>]/)
+    expect(html).toContain('"@type":"FAQPage"')
+    expect(html).toContain('"@type":"BreadcrumbList"')
+  }
+})

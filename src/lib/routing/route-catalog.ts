@@ -67,6 +67,27 @@ const STATIC_ROUTES: StaticRouteDefinition[] = [
   route('social', '/social', 4, 'published', 0.4, 'monthly'),
   route('html-sitemap', '/html-sitemap', 4, 'published', 0.3, 'monthly'),
   route('seo', '/seo', 4, 'noindex', 0, 'yearly'),
+  route('guide:speculation-tax', '/speculation-tax', 1, 'published', 0.7, 'monthly'),
+  route('guide:sell-without-agent', '/sell-without-agent', 1, 'published', 0.7, 'monthly'),
+  route(
+    'guide:property-prices-nuremberg-2026',
+    '/property-prices-nuremberg-2026',
+    1,
+    'published',
+    0.7,
+    'monthly',
+  ),
+  route('guide:energy-certificate', '/energy-certificate', 1, 'published', 0.7, 'monthly'),
+  route('guide:documents-checklist', '/documents-checklist', 1, 'published', 0.7, 'monthly'),
+  route(
+    'guide:sell-renovation-property',
+    '/sell-renovation-property',
+    1,
+    'published',
+    0.7,
+    'monthly',
+  ),
+  route('guide:immonation-experiences', '/immonation-experiences', 1, 'published', 0.6, 'monthly'),
 ]
 
 const PROPERTY_TYPES = [

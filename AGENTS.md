@@ -71,7 +71,7 @@ When you create a new route in `src/app/[locale]/...`:
 
 1. Export `generateMetadata` using `buildMetadata` from `@/lib/seo/metadata`. Pass `path`, `locale`, `title`, `description`. Add `localizedPaths` if the URL slug differs across locales.
 2. Render structured data with `<JsonLd data={...} />` from `@/components/site/json-ld`. Use the builders in `@/lib/seo/jsonld` (`organization`, `website`, `breadcrumbList`, `faqPage`, `article`, `service`, `localBusiness`).
-3. Register the canonical internal path in `src/lib/seo/routes.ts` so the sitemap picks it up. Dynamic routes (services, blog) are sourced from the content libraries automatically.
+3. Register the canonical internal path in `STATIC_ROUTES` in `src/lib/routing/route-catalog.ts` so the sitemap picks it up. Dynamic routes (services, blog) are sourced from the content libraries automatically.
 4. If the URL differs by locale, add the mapping to `routing.pathnames` in `src/i18n/routing.ts`. Never create parallel `[locale]/de-route/` and `[locale]/en-route/` folders — one canonical filesystem route + pathnames table.
 5. Add translations to `messages/{de,en}.json`. Both locales required.
 6. For service pages, include a FAQ block and emit `faqPage()` JSON-LD — this is the AEO win.

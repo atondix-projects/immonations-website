@@ -16,6 +16,11 @@ type BuildMetadataInput = {
   description: string
   /** Override `<title>` template at the route level. Use sparingly. */
   titleTemplate?: string
+  /**
+   * Render `title` verbatim, bypassing the layout's `%s · Immonation` template. For
+   * client-supplied SEO titles that already carry the brand.
+   */
+  absoluteTitle?: boolean
   /** Override OG image absolute URL. Defaults to the locale-level opengraph-image route handler. */
   image?: string
   noindex?: boolean
@@ -24,7 +29,17 @@ type BuildMetadataInput = {
 }
 
 export function buildMetadata(input: BuildMetadataInput): Metadata {
-  const { locale, path, title, description, titleTemplate, image, noindex, localizedPaths } = input
+  const {
+    locale,
+    path,
+    title,
+    description,
+    titleTemplate,
+    absoluteTitle,
+    image,
+    noindex,
+    localizedPaths,
+  } = input
 
   const localePath = (loc: string) => {
     const localeKey = loc as (typeof routing.locales)[number]
@@ -44,7 +59,11 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
 
   return {
     metadataBase: new URL(SITE.url),
-    title: titleTemplate ? { default: title, template: titleTemplate } : title,
+    title: absoluteTitle
+      ? { absolute: title }
+      : titleTemplate
+        ? { default: title, template: titleTemplate }
+        : title,
     description,
     alternates: {
       canonical,
