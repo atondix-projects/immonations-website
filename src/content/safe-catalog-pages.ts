@@ -169,11 +169,6 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
             'Nein. Er liefert allgemeine Orientierung. Eine belastbare Einschätzung entsteht erst aus Objekt, Lage, Zustand und Nachfrage.',
         },
         {
-          question: 'Werden meine Fragen gespeichert?',
-          answer:
-            'Die Vorschau auf dieser Seite übermittelt und speichert keine Eingaben. Die technische Ausgestaltung der finalen Version wird vor dem Livegang festgelegt.',
-        },
-        {
           question: 'Kann die KI einen Termin buchen?',
           answer:
             'Nein. Für eine verbindliche Beratung nutzen Sie den persönlichen Kontakt oder die Terminabstimmung.',
@@ -210,11 +205,6 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
           question: 'Does the assistant provide a binding valuation?',
           answer:
             'No. It offers general orientation. A robust assessment combines the property, location, condition, and demand.',
-        },
-        {
-          question: 'Are my questions stored?',
-          answer:
-            'The preview on this page does not transmit or store inputs. The final technical setup will be defined before launch.',
         },
         {
           question: 'Can the AI book an appointment?',

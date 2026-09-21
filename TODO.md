@@ -265,7 +265,10 @@ written.
 All four were decided on 2026-09-03. They are now scoped work, not open questions. None should
 start before the P0 blockers they depend on are closed.
 
-- [ ] **Build the Immonation Assistant, full version with lead capture.** Answers grounded in the
+- [ ] **Build the Immonation Assistant, full version with lead capture.** **Launch gate (2026-09-21):** `/ki` and the
+  homepage teaser now describe the assistant as a finished product (no "preview"/"demo" wording), on
+  the owner's word that it ships before the site is released. Do not release the site with the
+  demo still behind that copy. Answers grounded in the
   approved corpus only (FAQ registries, the 77-entry glossary, catalog pages, `llms-full.txt`),
   with an explicit refusal boundary outside it, plus qualification and routing into the existing
   valuation and contact flows.

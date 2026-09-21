@@ -20,12 +20,12 @@ export function CatalogPreview({
 
   const copy = {
     assistant: {
-      title: isGerman ? 'Immonation-Assistent – Vorschau' : 'Immonation assistant — preview',
+      title: isGerman ? 'Immonation-Assistent' : 'Immonation assistant',
       placeholder: isGerman ? 'Ihre Frage zum Immobilienverkauf' : 'Your property-sale question',
-      action: isGerman ? 'Frage testen' : 'Try question',
+      action: isGerman ? 'Frage stellen' : 'Ask question',
       result: isGerman
-        ? 'Diese Vorschau speichert oder übermittelt keine Eingaben. Für eine verbindliche Einordnung sprechen Sie mit unserem Team.'
-        : 'This preview does not store or transmit input. Speak with our team for a reliable assessment.',
+        ? 'Allgemeine Orientierung – keine Beratung und keine Einwertung vor Ort. Für eine verbindliche Einordnung sprechen Sie mit unserem Team.'
+        : 'General orientation – not advice and not an on-site valuation. Speak with our team for a reliable assessment.',
     },
     appointment: {
       title: isGerman ? 'Terminbuchung – Vorschau' : 'Appointment booking — preview',
