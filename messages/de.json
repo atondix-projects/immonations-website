@@ -127,8 +127,8 @@
     },
     "group": {
       "eyebrow": "Unternehmensgruppe",
-      "title": "Vier Gesellschaften. Klare Zuständigkeiten.",
-      "text": "Die Immonation GmbH gehört zu einer Gruppe aus vier rechtlich eigenständigen Gesellschaften. Vermittlung, Holding, Ankauf und Projektentwicklung sowie Revitalisierung sind klar voneinander getrennt.",
+      "title": "Drei Gesellschaften. Klare Zuständigkeiten.",
+      "text": "Die Immonation GmbH gehört zu einer Gruppe aus drei rechtlich eigenständigen Gesellschaften: der operativen Immonation GmbH, der vermögensverwaltenden IN Beteiligungs GmbH und der Immonation Capital Holding GmbH als Muttergesellschaft.",
       "link": "Unternehmensgruppe ansehen",
       "imageAlt": "Northdata-Netzwerkdarstellung der Immonation GmbH und verbundener Gesellschaften",
       "caption": "Öffentlich dargestellte Verbindungen im Unternehmensnetzwerk.",
@@ -2183,58 +2183,33 @@
       "metricsNote": "Aufrufe laut Plattform, teils gerundet, Stand {date}.",
       "clipNote": "Je Kanal der meistgesehene Objektbeitrag, direkt hier abspielbar. Aufrufe laut Plattform, teils gerundet, Stand {date}."
     },
-    "group": {
-      "eyebrow": "Unternehmensgruppe",
-      "title": "Die Immonation-Gruppe: mehr als Vermittlung",
-      "intro": "Hinter der Immonation GmbH steht eine Unternehmensgruppe mit gebündelter Kompetenz — von Vermittlung und professioneller Vermarktung über Projektentwicklung bis zum Investment.",
-      "link": "Mehr über uns →",
-      "companies": [
-        {
-          "name": "Immonation Capital Holding GmbH",
-          "role": "Dachgesellschaft",
-          "text": "Bündelt Immobilienvermittlung, professionelle Vermarktung, Projektentwicklung und Investment unter einem Dach."
-        },
-        {
-          "name": "IN Beteiligungs GmbH",
-          "role": "Ankauf & Projektentwicklung",
-          "text": "Erwirbt und entwickelt Objekte mit Fokus auf Wertsteigerung und nachhaltige Nutzung."
-        },
-        {
-          "name": "Dream Living GmbH",
-          "role": "Revitalisierung",
-          "text": "Saniert renovierungsbedürftige Bestandsimmobilien und schafft Mehrwert für Bewohner und Quartiere."
-        }
-      ]
-    },
     "companyGroup": {
       "eyebrow": "Unternehmensgruppe",
-      "title": "Vier Gesellschaften, gebündelte Immobilienkompetenz",
-      "text": "Die Immonation GmbH gehört zu einer Gruppe rechtlich eigenständiger Gesellschaften. Vermittlung, Holding, Ankauf und Projektentwicklung sowie Revitalisierung sind klar voneinander getrennt.",
+      "title": "Drei Gesellschaften, gebündelte Immobilienkompetenz",
+      "text": "Drei Gesellschaften bilden die Immonation-Gruppe – von der operativen Vermittlung über die vermögensverwaltende Gesellschaft bis zur Muttergesellschaft.",
       "link": "Unternehmensgruppe ansehen",
+      "subsidiariesLabel": "Beteiligungen der Holding",
       "items": [
-        {
-          "id": "immonation",
-          "name": "Immonation GmbH",
-          "role": "Immobilienvermittlung und Vermarktung",
-          "alt": "Logo der Immonation GmbH"
-        },
         {
           "id": "capital-holding",
           "name": "Immonation Capital Holding GmbH",
-          "role": "Dachgesellschaft",
+          "role": "Muttergesellschaft",
+          "text": "Bündelt die Beteiligungen, verantwortet die strategische Ausrichtung und stellt kaufmännische, rechtliche und finanzielle Infrastruktur bereit.",
           "alt": "Logo der Immonation Capital Holding GmbH"
+        },
+        {
+          "id": "immonation",
+          "name": "Immonation GmbH",
+          "role": "Operative Gesellschaft",
+          "text": "Vermittelt Grundstücke, Eigentumswohnungen und Häuser – und kauft, entwickelt und verkauft als einzige operative Gesellschaft der Gruppe auch selbst.",
+          "alt": "Logo der Immonation GmbH"
         },
         {
           "id": "in-beteiligung",
           "name": "IN Beteiligungs GmbH",
-          "role": "Ankauf und Projektentwicklung",
+          "role": "Vermögensverwaltende Gesellschaft",
+          "text": "Erwirbt Immobilien mit Entwicklungspotenzial in der Metropolregion Nürnberg für den langfristigen Bestand – mit dem Ziel, bezahlbaren Wohnraum zu schaffen.",
           "alt": "Logo der IN Beteiligungs GmbH"
-        },
-        {
-          "id": "dream-living",
-          "name": "Dream Living GmbH",
-          "role": "Revitalisierung",
-          "alt": "Logo der Dream Living GmbH"
         }
       ]
     },
@@ -2499,7 +2474,7 @@
           },
           {
             "title": "Unternehmensgruppe",
-            "text": "Spezialisierte Gesellschaften für Vermittlung, Ankauf, Entwicklung und Revitalisierung.",
+            "text": "Spezialisierte Gesellschaften für Vermittlung, Vermögensverwaltung und strategische Steuerung.",
             "link": "Gruppe ansehen"
           },
           {
@@ -3003,10 +2978,6 @@
     "attribution": {
       "live": "Aktuelle öffentliche Google-Bewertungen kommen direkt aus dem Google-Unternehmensprofil der Immonation GmbH. Diese werden mit dokumentierten Originalzitaten zusammengeführt und nach Datum sortiert. Die Texte erscheinen in ihrer Originalsprache.",
       "curated": "Die gezeigten Originalstimmen stammen aus dokumentierten öffentlichen Bewertungen und werden nach Datum sortiert. Der vollständige aktuelle Bestand bleibt auf den verlinkten Profilen nachlesbar."
-    },
-    "screenshots": {
-      "title": "So stehen die Bewertungen im Original",
-      "note": "Unbearbeitete Ausschnitte öffentlicher Google-Profile, jeweils einem dokumentierten Verkauf zugeordnet."
     },
     "seals": {
       "title": "Geprüfte Makler-Siegel",

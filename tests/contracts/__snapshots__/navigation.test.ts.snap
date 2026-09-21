@@ -341,7 +341,7 @@ exports[`navigation contract > locks the full bilingual navigation content 1`] =
         "label": "Engagement",
       },
       {
-        "description": "4 Gesellschaften",
+        "description": "3 Gesellschaften",
         "hiddenFromList": false,
         "href": "/group",
         "icon": "building",
@@ -726,7 +726,7 @@ exports[`navigation contract > locks the full bilingual navigation content 2`] =
         "label": "Community",
       },
       {
-        "description": "Four companies",
+        "description": "Three companies",
         "hiddenFromList": false,
         "href": "/group",
         "icon": "building",

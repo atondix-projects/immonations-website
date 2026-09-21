@@ -30,6 +30,20 @@ function listFilesRecursive(dir: string): string[] {
 }
 
 describe('Andreas PDF contracts', () => {
+  it('PDF-R4-A2 removes Dream Living from every public surface', () => {
+    const surfaces = [
+      ...listFilesRecursive(join(ROOT, 'src')),
+      ...listFilesRecursive(join(ROOT, 'messages')),
+      ...listFilesRecursive(join(ROOT, 'public')).filter((file) => /\.(txt|json|xml)$/i.test(file)),
+    ]
+    const offenders = surfaces.filter((file) =>
+      /dream[- ]?living/i.test(readFileSync(file, 'utf-8')),
+    )
+
+    expect(offenders.map((file) => relative(ROOT, file))).toEqual([])
+    expect(existsSync(join(ROOT, 'public/images/group/dream-living.webp'))).toBe(false)
+  })
+
   it('PDF-W-02 keeps the trademark certificate out of public website surfaces', () => {
     expect(existsSync(join(ROOT, 'public', 'downloads', 'Zertifikat-Marke-Immonation.pdf'))).toBe(
       false,

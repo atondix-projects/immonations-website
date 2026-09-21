@@ -40,7 +40,7 @@ const CLIENT_TOPIC_ANCHORS = [
   'wissen',
   'immobilien-assistent',
   'wer-wir-sind',
-  'partner',
+  'unternehmensgruppe',
   'zusammenarbeiten',
   'faq',
   'bewertung',

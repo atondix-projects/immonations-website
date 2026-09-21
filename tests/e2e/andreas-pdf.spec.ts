@@ -144,11 +144,12 @@ for (const viewport of VIEWPORTS) {
     await expect(group).toContainText('Immonation GmbH')
     await expect(group).toContainText('Immonation Capital Holding GmbH')
     await expect(group).toContainText('IN Beteiligungs GmbH')
-    await expect(group).toContainText('Dream Living GmbH')
+    // PDF-R4-A2: Dream Living left the group in client round 4.
+    await expect(group).not.toContainText('Dream Living')
     await expect(group).not.toContainText('Dr. Klein')
     await expect(group).not.toContainText('immowelt')
     await expect(group).not.toContainText('TSV Zirndorf')
-    await expect(group.locator('img')).toHaveCount(4)
+    await expect(group.locator('img')).toHaveCount(3)
     await expect(group.locator('img[alt=""]')).toHaveCount(0)
 
     const evidenceDirectory = join(process.cwd(), 'output', 'verification', 'PDF-S-04')
@@ -660,3 +661,37 @@ for (const viewport of VIEWPORTS) {
     expect(ctaBackground).not.toBe(footerBackground)
   })
 }
+
+test('PDF-R4-A4 orders the reviews page: video, profiles, overview, Google reviews', async ({
+  page,
+}) => {
+  await page.goto('/de/bewertungen')
+
+  const sections = ['#kundenvideo', '#portale', '#uebersicht', '#stimmen']
+  const tops: number[] = []
+  for (const selector of sections) {
+    const section = page.locator(selector)
+    await expect(section).toHaveCount(1)
+    tops.push(await section.evaluate((element) => element.getBoundingClientRect().top))
+  }
+  expect(tops).toEqual([...tops].sort((a, b) => a - b))
+
+  await expect(page.locator('#uebersicht')).toContainText('300+')
+  await expect(page.locator('#uebersicht')).toContainText('Maklersieger')
+  await expect(page.getByText('So stehen die Bewertungen im Original')).toHaveCount(0)
+})
+
+test('PDF-R4-A5 states the AI core message and its limits in both languages', async ({ page }) => {
+  for (const [path, message, limit] of [
+    [
+      '/de/ki',
+      'eigene Immobilien-KI entwickelt',
+      'ersetzt keine Beratung und keine Einwertung vor Ort',
+    ],
+    ['/en/ai', 'our own property AI', 'does not replace advice or an on-site valuation'],
+  ] as const) {
+    await page.goto(path)
+    await expect(page.locator('#main-content')).toContainText(message)
+    await expect(page.locator('#main-content')).toContainText(limit)
+  }
+})

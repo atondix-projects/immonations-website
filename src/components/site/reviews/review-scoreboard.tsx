@@ -1,10 +1,12 @@
 import Image from 'next/image'
 import { ArrowUpRight, Star } from 'lucide-react'
 import { AnimatedNumber } from '@/components/site/animated-number'
-import { GOOGLE_PROFILE } from '@/lib/content/review-portals'
+import { GOOGLE_PROFILE, MAKLER_SIEGER_PROFILE } from '@/lib/content/review-portals'
 
 type Headline = { platform: string; rating: string; count: string; link: string }
 type Stat = { value: string; label: string }
+/** Viertes Element der Übersicht (Runde 4): das verifizierte Maklersieger-Profil. */
+type Seal = { label: string; alt: string; open: string }
 
 export function ReviewScoreboard({
   headline,
@@ -12,12 +14,14 @@ export function ReviewScoreboard({
   ratingSuffix,
   claimTitle,
   claimText,
+  seal,
 }: {
   headline: Headline
   stats: Stat[]
   ratingSuffix: string
   claimTitle: string
   claimText: string
+  seal?: Seal
 }) {
   return (
     <div className="border-border grid gap-px overflow-hidden border bg-neutral-300 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)_minmax(16rem,0.85fr)]">
@@ -84,7 +88,35 @@ export function ReviewScoreboard({
         <p className="font-serif text-[1.85rem] leading-[1.12] font-medium tracking-[-0.03em] text-balance md:text-[2.15rem]">
           {claimTitle}
         </p>
-        <p className="text-sm leading-relaxed text-pretty text-white/75">{claimText}</p>
+        <div className="flex flex-col gap-5">
+          <p className="text-sm leading-relaxed text-pretty text-white/75">{claimText}</p>
+          {seal ? (
+            <a
+              href={MAKLER_SIEGER_PROFILE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-4 border-t border-white/20 pt-5 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+            >
+              <span className="flex h-14 w-24 shrink-0 items-center justify-center bg-white p-2">
+                <Image
+                  src="/images/reviews/maklersieger-badge.svg"
+                  alt={seal.alt}
+                  width={300}
+                  height={100}
+                  unoptimized
+                  className="h-full w-auto object-contain"
+                />
+              </span>
+              <span className="flex flex-col gap-1">
+                <span className="text-sm font-semibold">{seal.label}</span>
+                <span className="inline-flex items-center gap-1 text-xs text-white/75 group-hover:text-white">
+                  {seal.open}
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </span>
+              </span>
+            </a>
+          ) : null}
+        </div>
       </div>
     </div>
   )

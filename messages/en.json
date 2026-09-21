@@ -127,8 +127,8 @@
     },
     "group": {
       "eyebrow": "Company group",
-      "title": "Four companies. Clear responsibilities.",
-      "text": "Immonation GmbH is part of a group of four legally independent companies. Brokerage, holding, acquisition and project development, and revitalisation are clearly separated.",
+      "title": "Three companies. Clear responsibilities.",
+      "text": "Immonation GmbH is part of a group of three legally independent companies: the operating Immonation GmbH, the asset-holding IN Beteiligungs GmbH and Immonation Capital Holding GmbH as the parent company.",
       "link": "Explore the company group",
       "imageAlt": "Northdata network diagram showing Immonation GmbH and connected companies",
       "caption": "Publicly displayed relationships in the company network.",
@@ -2176,58 +2176,33 @@
       "metricsNote": "View counts as reported by each platform, partly rounded, as of {date}.",
       "clipNote": "The most-watched property post per channel, playable right here. View counts as reported by each platform, partly rounded, as of {date}."
     },
-    "group": {
-      "eyebrow": "Company group",
-      "title": "The Immonation group: more than brokerage",
-      "intro": "Behind Immonation GmbH stands a group with complementary expertise — from brokerage and professional marketing to project development and investment.",
-      "link": "More about us →",
-      "companies": [
-        {
-          "name": "Immonation Capital Holding GmbH",
-          "role": "Holding company",
-          "text": "Bundles real-estate brokerage, professional marketing, project development, and investment under one roof."
-        },
-        {
-          "name": "IN Beteiligungs GmbH",
-          "role": "Acquisition & project development",
-          "text": "Acquires and develops properties with a focus on value appreciation and sustainable use."
-        },
-        {
-          "name": "Dream Living GmbH",
-          "role": "Revitalization",
-          "text": "Renovates properties in need of modernization, creating value for residents and neighborhoods."
-        }
-      ]
-    },
     "companyGroup": {
       "eyebrow": "Company group",
-      "title": "Four companies, combined property expertise",
-      "text": "Immonation GmbH is part of a group of legally independent companies. Brokerage, holding, acquisition and project development, and revitalisation are clearly separated.",
+      "title": "Three companies, combined property expertise",
+      "text": "Three companies make up the Immonation group – from the operating brokerage through the asset-holding company to the parent company.",
       "link": "Explore the company group",
+      "subsidiariesLabel": "Holdings of the parent company",
       "items": [
-        {
-          "id": "immonation",
-          "name": "Immonation GmbH",
-          "role": "Estate agency and marketing",
-          "alt": "Immonation GmbH logo"
-        },
         {
           "id": "capital-holding",
           "name": "Immonation Capital Holding GmbH",
-          "role": "Holding company",
+          "role": "Parent company",
+          "text": "Holds the group's stakes, sets the strategic direction and provides commercial, legal and financial infrastructure.",
           "alt": "Immonation Capital Holding GmbH logo"
+        },
+        {
+          "id": "immonation",
+          "name": "Immonation GmbH",
+          "role": "Operating company",
+          "text": "Brokers land, condominiums and houses – and, as the group's only operating company, also buys, develops and sells property itself.",
+          "alt": "Immonation GmbH logo"
         },
         {
           "id": "in-beteiligung",
           "name": "IN Beteiligungs GmbH",
-          "role": "Acquisition and project development",
+          "role": "Asset-holding company",
+          "text": "Acquires properties with development potential in the Nuremberg metropolitan region to hold for the long term – with the aim of creating affordable housing.",
           "alt": "IN Beteiligungs GmbH logo"
-        },
-        {
-          "id": "dream-living",
-          "name": "Dream Living GmbH",
-          "role": "Revitalisation",
-          "alt": "Dream Living GmbH logo"
         }
       ]
     },
@@ -2492,7 +2467,7 @@
           },
           {
             "title": "Company group",
-            "text": "Specialist companies for brokerage, acquisition, development, and revitalisation.",
+            "text": "Specialist companies for brokerage, asset management, and strategic control.",
             "link": "Explore the group"
           },
           {
@@ -2996,10 +2971,6 @@
     "attribution": {
       "live": "Current public Google reviews come directly from Immonation GmbH's Google business profile. These are merged with documented original quotes and sorted by date. The texts appear in their original language.",
       "curated": "The original voices shown are taken from documented public reviews and sorted by date. The complete current set remains readable on the linked profiles."
-    },
-    "screenshots": {
-      "title": "How the reviews read in the original",
-      "note": "Unedited excerpts from public Google profiles, each matched to a documented sale."
     },
     "seals": {
       "title": "Verified agent seals",
