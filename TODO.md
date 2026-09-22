@@ -252,11 +252,11 @@ written.
 - [x] **Homepage:** a more visual KPI strip, a calmer background for "Darum Immonation", and the financing block cut down to a teaser.
 - [x] **Navigation:** "Nachfrage nach Stadtteil / Suchprofile" as item 03 in the Immonation menu, above Partnermakler.
 - [x] **References:** Herzogenaurach Schützengraben → apartment, Zirndorf Carl-Benz-Straße → commercial.
-  - [ ] **Confirm with the client:** Zirndorf Gutenbergstraße and Zirndorf Marienbader Str. are filed
-    as mid-terrace and single-family home; the photos do not settle it (attic maisonette / apartment-style
-    entrance with intercom).
+  - [x] Zirndorf Gutenbergstraße (mid-terrace) and Marienbader Str. (single-family home) confirmed as
+    filed by the project owner (2026-09-22).
 - [x] **`/video`:** expanded, with the Wörnitzstraße tour as the reference video.
-- [ ] **Selling situations (Runde 3):** the 12 situation pages still need real guide copy.
+- [ ] **Selling situations (Runde 3):** the 12 situation pages still need real guide copy. On hold: the project
+  owner is clarifying source copy with the client (2026-09-22).
 - [x] Tests in the existing `PDF-*` scheme (`PDF-R3-…`, `PDF-R4-…`, `PDF-R5-…`, `PDF-G-…`) in
   `tests/e2e/andreas-pdf.spec.ts` / `tests/contracts/andreas-pdf.test.ts`. Also a contract test
   asserting that the `/immonation-erfahrungen` figures match the `google-reviews.ts` fallback.
