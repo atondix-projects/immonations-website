@@ -58,6 +58,15 @@ export type GuideId =
   | 'documents-checklist'
   | 'sell-renovation-property'
   | 'immonation-experiences'
+  | 'sales-process'
+  | 'valuation-methods'
+  | 'agent-commission'
+  | 'sell-inherited-property'
+  | 'sell-in-divorce'
+  | 'early-repayment-penalty'
+  | 'notary-appointment'
+  | 'sell-rented-apartment'
+  | 'purchase-costs'
 
 export type GuideDefinition = {
   id: GuideId

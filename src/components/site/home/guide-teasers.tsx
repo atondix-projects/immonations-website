@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
-import { GUIDES } from '@/content/guides'
+import { HOME_GUIDES } from '@/content/guides'
 import { Link } from '@/i18n/navigation'
 
 /**
@@ -19,7 +19,7 @@ export async function GuideTeasers() {
         {t('title')}
       </h3>
       <ul className="mt-8 grid gap-px bg-neutral-900/10 sm:grid-cols-2 lg:grid-cols-4">
-        {GUIDES.map((guide) => {
+        {HOME_GUIDES.map((guide) => {
           const copy = guide.copy[locale]
           return (
             // Sieben Karten: die erste (Preise Nürnberg) spannt zwei Spalten, damit

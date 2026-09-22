@@ -31,8 +31,26 @@ function define(
   return { de: localize(de, 'de'), en: localize(en, 'en'), ctaHref }
 }
 
-const guides = (slugs: string[]) =>
-  slugs.map((slug) => ({ pathname: '/situations/[slug]' as const, params: { slug } }))
+/**
+ * Situation pages that defer to a full guide (`CANONICAL_TARGETS` in the route catalog):
+ * the hub links the guide directly instead of a page whose canonical points elsewhere.
+ */
+export const GUIDE_FOR_SITUATION: Readonly<Record<string, NavigationHref>> = {
+  sanierung: '/sell-renovation-property',
+  renovation: '/sell-renovation-property',
+  erbfall: '/sell-inherited-property',
+  inheritance: '/sell-inherited-property',
+  trennung: '/sell-in-divorce',
+  separation: '/sell-in-divorce',
+  kapitalanlage: '/sell-rented-apartment',
+  'investment-property': '/sell-rented-apartment',
+}
+
+const guides = (slugs: string[]): NavigationHref[] =>
+  slugs.map(
+    (slug) =>
+      GUIDE_FOR_SITUATION[slug] ?? { pathname: '/situations/[slug]' as const, params: { slug } },
+  )
 
 export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinition>> = {
   'buyer-search': define(

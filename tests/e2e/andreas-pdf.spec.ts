@@ -737,6 +737,30 @@ test('PDF-G-10 links all seven guides from the homepage, none from the menu', as
   }
 })
 
+test('PDF-G-15 makes the cornerstone guides the main pages for their selling situations', async ({
+  page,
+  request,
+}) => {
+  for (const [situation, guide] of [
+    ['/de/nische/erbfall', '/de/erbimmobilie-verkaufen'],
+    ['/de/nische/trennung', '/de/immobilie-verkaufen-scheidung'],
+    ['/en/selling-situation/investment-property', '/en/sell-rented-apartment'],
+  ] as const) {
+    const html = await (await request.get(situation)).text()
+    expect(html, situation).toMatch(
+      new RegExp(`<link rel="canonical" href="https://[^"]+${guide}"`),
+    )
+    expect(html, situation).not.toContain('"@type":"Service"')
+    await page.goto(situation)
+    await expect(page.locator(`#main-content a[href="${guide}"]`).first()).toBeAttached()
+  }
+
+  const html = await (await request.get('/de/maklerprovision-bayern')).text()
+  expect(html).toContain('Von der Immonation Redaktion')
+  expect(html).toContain('"author":{"@type":"Organization","name":"Immonation Redaktion"}')
+  expect(html).toContain('"@type":"FAQPage"')
+})
+
 test('PDF-R5-B shows the new-build section on the homepage without naming developers', async ({
   page,
 }) => {

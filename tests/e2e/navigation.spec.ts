@@ -40,14 +40,15 @@ test('locale switching follows the translated route identity', async ({ page }) 
 })
 
 test('representative dynamic pages expose canonical and hreflang metadata', async ({ page }) => {
-  await page.goto('/de/nische/trennung')
+  // `trennung` defers to its guide since Phase C; `umzug` still stands on its own.
+  await page.goto('/de/nische/umzug')
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
-    /\/de\/nische\/trennung$/,
+    /\/de\/nische\/umzug$/,
   )
   await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute(
     'href',
-    /\/en\/selling-situation\/separation$/,
+    /\/en\/selling-situation\/relocation$/,
   )
 
   const response = await page.goto('/de/nische/unbekannt')

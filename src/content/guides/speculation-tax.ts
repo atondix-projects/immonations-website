@@ -132,10 +132,7 @@ export const SPECULATION_TAX: GuideDefinition = {
         },
       ],
       related: [
-        {
-          label: 'Erbimmobilie verkaufen',
-          href: { pathname: '/situations/[slug]', params: { slug: 'erbfall' } },
-        },
+        { label: 'Erbimmobilie verkaufen', href: '/sell-inherited-property' },
         { label: 'Unterlagen-Checkliste für den Verkauf', href: '/documents-checklist' },
         { label: 'Begriffe im Immobilienlexikon', href: '/glossary' },
       ],
@@ -266,10 +263,7 @@ export const SPECULATION_TAX: GuideDefinition = {
         },
       ],
       related: [
-        {
-          label: 'Selling an inherited property',
-          href: { pathname: '/situations/[slug]', params: { slug: 'inheritance' } },
-        },
+        { label: 'Selling an inherited property', href: '/sell-inherited-property' },
         { label: 'Document checklist for the sale', href: '/documents-checklist' },
         { label: 'Terms in the property glossary', href: '/glossary' },
       ],

@@ -7,6 +7,7 @@ import { CatalogPage } from '@/components/site/templates/catalog-page'
 import { routing } from '@/i18n/routing'
 import { getSituationGuide, listAllSituationGuides } from '@/lib/content/situations'
 import { GuideLink } from '@/components/site/guides/guide-link'
+import { GUIDES } from '@/content/guides'
 import { getCanonicalTarget, getRouteById } from '@/lib/routing/route-catalog'
 import { localizePath } from '@/lib/seo/routes'
 import { breadcrumbList, faqPage, service } from '@/lib/seo/jsonld'
@@ -57,6 +58,7 @@ export default async function SituationPage({
   const isGerman = locale === 'de'
   // Verweist diese Seite auf einen stärkeren Ratgeber, steht der Link direkt unter der Antwort.
   const canonicalTarget = getCanonicalTarget(routeRecord.id)
+  const targetGuide = GUIDES.find((entry) => entry.internal === canonicalTarget)
 
   return (
     <>
@@ -66,13 +68,18 @@ export default async function SituationPage({
             { name: isGerman ? 'Start' : 'Home', url: `${SITE.url}/${locale}` },
             { name: guide.title, url },
           ]),
-          service({
-            locale,
-            url,
-            name: guide.title,
-            description: guide.description,
-            areaServed: 'Metropolregion Nürnberg',
-          }),
+          // Verweist die Seite auf einen Ratgeber, trägt nur dieser das Service-Schema.
+          ...(canonicalTarget
+            ? []
+            : [
+                service({
+                  locale,
+                  url,
+                  name: guide.title,
+                  description: guide.description,
+                  areaServed: 'Metropolregion Nürnberg',
+                }),
+              ]),
           faqPage(guide.faq),
         ]}
       />
@@ -93,9 +100,9 @@ export default async function SituationPage({
         }))}
         faq={guide.faq}
         preview={
-          canonicalTarget === '/sell-renovation-property' ? (
+          targetGuide ? (
             <div className="mx-auto w-full max-w-[1240px] px-6 pt-10 lg:px-10">
-              <GuideLink id="sell-renovation-property" />
+              <GuideLink id={targetGuide.id} />
             </div>
           ) : undefined
         }

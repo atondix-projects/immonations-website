@@ -145,6 +145,8 @@ export function article(input: {
   dateModified?: string
   image?: string
   authorName?: string
+  /** An editorial team rather than a named person, e.g. "Immonation Redaktion". */
+  authorType?: 'Person' | 'Organization'
 }): Thing {
   return {
     ...ctx,
@@ -155,7 +157,7 @@ export function article(input: {
     image: input.image,
     datePublished: input.datePublished,
     dateModified: input.dateModified ?? input.datePublished,
-    author: { '@type': 'Person', name: input.authorName ?? SITE.legalName },
+    author: { '@type': input.authorType ?? 'Person', name: input.authorName ?? SITE.legalName },
     publisher: { '@id': `${SITE.url}/#organization` },
     mainEntityOfPage: { '@type': 'WebPage', '@id': input.url },
   }
