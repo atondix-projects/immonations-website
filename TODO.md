@@ -6,9 +6,10 @@ This is the only active project TODO. Add new work here only after confirming th
 already implemented. Source records under `docs/source-material/` may describe historical gaps or
 publication gates; they are evidence, not parallel backlogs.
 
-Current baseline (2026-09-05): format check, lint, typecheck and the production build
-(426 static pages) pass. 90 of 91 unit tests pass; the two contract suites that read
-`assets/` are the exception — see the environment note below.
+Current baseline (2026-09-22, branch `feat/local-sale-pages`): format check, lint, typecheck,
+all 235 unit/contract tests (28 files), the production build (463 static pages) and the full
+Playwright suite (80 tests) pass. `assets/` is present on this checkout again, so the two asset
+suites pass too — the environment note below still applies to fresh clones.
 
 > **Environment note (2026-09-05).** `node_modules` is pnpm-managed and no `package-lock.json`
 > is tracked. `pnpm-lock.yaml` was removed from the repository on request and is now
@@ -122,8 +123,8 @@ items below remain open.
   (`src/lib/content/drklein-tools.ts`); der Listener bleibt bestehen und übernimmt automatisch,
   sobald Dr. Klein die Gegenstelle nachliefert. Bei Dr. Klein anfragen, ob sie das Parent-Skript
   bereitstellen — dann fallen die Festhöhen weg.
-- [ ] **Datenschutzerklärung um Dr. Klein ergänzen.** Auf `/financing` und der Startseite laufen
-  jetzt eingebettete Dr. Klein Module (Bauzinschart, Bauzinsrechner, Hauskreditrechner,
+- [ ] **Datenschutzerklärung um Dr. Klein ergänzen.** Auf `/financing` laufen
+  eingebettete Dr. Klein Module (seit 2026-09-21 nicht mehr auf der Startseite) (Bauzinschart, Bauzinsrechner, Hauskreditrechner,
   Online-Banner). Sie laden erst nach Einwilligung, übertragen dann aber IP-Adresse und
   Gerätedaten an `immonation-gmbh.drklein-plattform.de`. `CookieConsent.text` nennt sie bereits
   in beiden Sprachen; der Abschnitt zu externen Medien in `LegalPrivacy` noch nicht. Muss mit in
@@ -262,9 +263,13 @@ written.
 - [x] Tests in the existing `PDF-*` scheme (`PDF-R3-…`, `PDF-R4-…`, `PDF-R5-…`, `PDF-G-…`) in
   `tests/e2e/andreas-pdf.spec.ts` / `tests/contracts/andreas-pdf.test.ts`. Also a contract test
   asserting that the `/immonation-erfahrungen` figures match the `google-reviews.ts` fallback.
-- [ ] **Roadmap (Runde 3 Teil B, not scheduled):** property type × city landing pages (~20),
-  10–15 cornerstone articles, individual text for the 119 district pages, an annual market
-  report, a `RealEstateAgent`/`VideoObject`/`RealEstateListing` schema, and author bylines.
+- [ ] **Roadmap (Runde 3 Teil B)** — plan: `assets/new-plan/PLAN_money-pages-and-guides.md`.
+  - [x] Phase A: 15 local sale pages (5 cities × Haus/Wohnung/Grundstück) with data gate, hidden.
+  - [x] Phase B draft: local texts for 14 pages (Grundstück Forchheim has no land values).
+  - [ ] Phase B review → publish (sitemap, `llms.txt`, links from city hubs).
+  - [ ] Phase C: 10 cornerstone guides; Erbe/Scheidung/vermietete Wohnung become main pages.
+  - [ ] Not scheduled: individual text for the 119 district pages, annual market report,
+    `RealEstateAgent`/`RealEstateListing` schema, named author bylines. (VideoObject: done.)
 
 ## P2 — product decisions (taken 2026-09-03)
 
