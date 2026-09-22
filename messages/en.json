@@ -5342,5 +5342,108 @@
     "ctaPrimary": "Free initial assessment",
     "ctaSecondary": "Book an initial consultation",
     "priceSource": "Source: Immonation price atlas based on notarised sales, as of September 2026."
+  },
+  "LocalSalePage": {
+    "eyebrow": "Selling property in {city}",
+    "types": {
+      "house": {
+        "name": "house",
+        "plural": "Houses",
+        "title": "Selling a house in {city}",
+        "your": "your house"
+      },
+      "apartment": {
+        "name": "flat",
+        "plural": "Flats",
+        "title": "Selling a flat in {city}",
+        "your": "your flat"
+      },
+      "land": {
+        "name": "plot",
+        "plural": "Plots",
+        "title": "Selling land in {city}",
+        "your": "your plot"
+      }
+    },
+    "metaTitle": "Sell a {type} in {city} – prices, buyers, process",
+    "metaDescriptionPrices": "Selling a {type} in {city}: {plural} achieve €{low}–{high}/m² depending on the district, €{median}/m² on median. Figures from notarised sales, active buyers, one dedicated contact.",
+    "metaDescriptionLand": "Selling land in {city}: standard land values of €{min}–{max}/m², building rights and utilities assessed properly – with an on-site valuation and one dedicated contact.",
+    "metaDescriptionPlain": "Selling a {type} in {city}: a realistic price assessment, targeted marketing and one dedicated contact up to the notary appointment.",
+    "answerPrices": "{plural} in {city} achieve around €{low} to €{high} per m² in 2026, depending on the district, with a median of €{median} per m². The figures come from notarised sales. Immonation values {your} on site, markets it in a targeted way and supports you up to the notary appointment.",
+    "answerLand": "Building land in {city} has standard land values of around €{min} to €{max} per m² (source: {source}). What your plot actually achieves depends on its shape, building rights and utilities – we clarify this on site and market your plot to vetted buyers.",
+    "answerPlain": "What {your} in {city} achieves depends on location, condition and demand. Immonation values it on site, markets it in a targeted way and supports you up to the notary appointment.",
+    "prices": {
+      "title": "What does a {type} in {city} cost?",
+      "titleApartment": "What does a flat in {city} cost?",
+      "titleLand": "What is a plot in {city} worth?",
+      "intro": "Prices per square metre by district – the most and least expensive locations in {city}:",
+      "district": "District",
+      "range": "€/m² from – to",
+      "median": "Median €/m²",
+      "source": "Source: Immonation price atlas based on {count} notarised sales, as of September 2026.",
+      "landRange": "Standard land values in {city}: €{min}–{max}/m²",
+      "landSource": "Source: {source}. Standard land values are official guide values per zone, not a price promise.",
+      "landNoData": "We have no reliable standard land value range for {city}. We look up the value for your address on BORIS Bayern during the initial consultation.",
+      "atlasLink": "All districts in the price atlas",
+      "landLink": "Standard land values explained"
+    },
+    "local": {
+      "title": "The {type} market in {city}"
+    },
+    "buyers": {
+      "title": "Who is searching in {city} right now",
+      "intro": "{count, plural, one {One active buyer profile is} other {# active buyer profiles are}} explicitly searching in {city} – discreetly, and contact only happens after your approval.",
+      "budget": "Budget up to {amount}",
+      "link": "All buyer profiles by district"
+    },
+    "sold": {
+      "title": "Sold in {city}",
+      "titleNearby": "Sold in the region",
+      "nearbyNote": "We have not yet published a reference of this property type in {city}; these sales are in the region.",
+      "clips": "{count, plural, one {One “sold” clip} other {# “sold” clips}} from {city} on social media",
+      "link": "All references"
+    },
+    "process": {
+      "title": "How we sell {your}",
+      "steps": [
+        "On-site valuation with comparable figures from notarised sales",
+        "Checking documents and obtaining anything missing",
+        "Marketing with exposé, photos and – where useful – video and a 360° tour",
+        "Screening buyers in advance, negotiating and supporting you up to the notary appointment"
+      ],
+      "guideLink": "Guide: selling a {type}",
+      "checklistLink": "Document checklist"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "price": {
+        "q": "What does a {type} in {city} cost?",
+        "qApartment": "What does a flat in {city} cost?",
+        "aPrices": "Depending on the district, around €{low} to €{high} per m², with a median of €{median} per m² (price atlas, notarised sales). We determine the value of your property on site free of charge.",
+        "aLand": "Standard land values in {city} are around €{min} to €{max} per m². The achievable price also depends on the plot’s shape, building rights and utilities.",
+        "aPlain": "That depends on location, condition and demand. We determine the value on site free of charge."
+      },
+      "buyers": {
+        "q": "Are there buyers in {city} for {your}?",
+        "a": "{count, plural, one {One buyer profile is} other {# buyer profiles are}} currently searching explicitly in {city}. If your property fits, we arrange contact discreetly with you."
+      },
+      "cost": {
+        "q": "What does the valuation cost?",
+        "a": "The initial assessment and the on-site valuation are free of charge and non-binding."
+      },
+      "discreet": {
+        "q": "Can I sell discreetly in {city}?",
+        "a": "Yes. On request we market without a public listing – directly to vetted buyers."
+      }
+    },
+    "related": "Read on",
+    "cityHub": "Estate agent for {city}",
+    "cta": {
+      "title": "What is {your} in {city} worth?",
+      "text": "A free initial assessment – with comparable figures from notarised sales in {city}.",
+      "primary": "Free initial assessment",
+      "secondary": "Book an initial consultation"
+    },
+    "breadcrumbHome": "Home"
   }
 }

@@ -1,0 +1,84 @@
+import { describe, expect, it } from 'vitest'
+import deMessages from '../../messages/de.json'
+import { LOCAL_SALE_PAGES, type LocalSaleLocale } from '@/content/local-sales'
+import { getNavigation } from '@/content/navigation'
+import { PATHNAMES } from '@/i18n/pathnames'
+import {
+  buildLocalSaleData,
+  localSaleReadiness,
+  type LandValueRow,
+} from '@/lib/content/local-sales'
+import {
+  getRouteById,
+  isRouteNoindex,
+  listIndexableRoutes,
+  PUBLISHED_LOCAL_SALES,
+} from '@/lib/routing/route-catalog'
+
+const LOCALES: readonly LocalSaleLocale[] = ['de', 'en']
+const LAND_ROWS = deMessages.LandValuePage.values.rows as LandValueRow[]
+
+function readiness(id: (typeof LOCAL_SALE_PAGES)[number]['id']) {
+  const page = LOCAL_SALE_PAGES.find((entry) => entry.id === id)
+  if (!page) throw new Error(id)
+  return localSaleReadiness(buildLocalSaleData(page, 'de', LAND_ROWS))
+}
+
+describe('local sale pages (Runde 3, B2)', () => {
+  it('covers 5 cities × Haus, Wohnung, Grundstück with keyword URLs', () => {
+    expect(LOCAL_SALE_PAGES).toHaveLength(15)
+    expect(LOCAL_SALE_PAGES.map((page) => page.slugs.de)).toContain('haus-verkaufen-nuernberg')
+    expect(LOCAL_SALE_PAGES.map((page) => page.slugs.en)).toContain('sell-house-nuremberg')
+    for (const locale of LOCALES) {
+      const slugs = LOCAL_SALE_PAGES.map((page) => page.slugs[locale])
+      expect(new Set(slugs).size).toBe(slugs.length)
+      for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9-]+$/)
+    }
+  })
+
+  it('never collides with an existing single-segment URL', () => {
+    const existing = new Set<string>()
+    for (const [internal, value] of Object.entries(PATHNAMES)) {
+      if (internal.includes('[')) continue
+      const paths = typeof value === 'string' ? [value] : Object.values(value)
+      for (const path of paths) existing.add(path.replace(/^\//, ''))
+    }
+    for (const page of LOCAL_SALE_PAGES) {
+      expect(existing.has(page.slugs.de), page.slugs.de).toBe(false)
+      expect(existing.has(page.slugs.en), page.slugs.en).toBe(false)
+    }
+  })
+
+  it('registers every page in the route catalog and keeps it out of the menu', () => {
+    const hrefs = LOCALES.flatMap((locale) =>
+      getNavigation(locale).flatMap((group) =>
+        group.links.map((link) => JSON.stringify(link.href)),
+      ),
+    )
+    for (const page of LOCAL_SALE_PAGES) {
+      const record = getRouteById(`local-sale:${page.id}`)
+      expect(record?.paths).toEqual({ de: `/${page.slugs.de}`, en: `/${page.slugs.en}` })
+      expect(hrefs.some((href) => href.includes(page.slugs.de))).toBe(false)
+    }
+  })
+
+  it('publishes only pages that pass the thin-content gate', () => {
+    for (const id of PUBLISHED_LOCAL_SALES) {
+      expect(readiness(id), id).toEqual({ ready: true, missing: [] })
+    }
+    const indexable = new Set(listIndexableRoutes().map((record) => record.id))
+    for (const page of LOCAL_SALE_PAGES) {
+      const record = getRouteById(`local-sale:${page.id}`)
+      const published = PUBLISHED_LOCAL_SALES.includes(page.id)
+      expect(record && isRouteNoindex(record), page.id).toBe(!published)
+      expect(indexable.has(`local-sale:${page.id}`)).toBe(published)
+    }
+  })
+
+  it('records what each page still needs before it can go live', () => {
+    const coverage = Object.fromEntries(
+      LOCAL_SALE_PAGES.map((page) => [page.id, readiness(page.id).missing.join(', ') || 'ready']),
+    )
+    expect(coverage).toMatchSnapshot()
+  })
+})

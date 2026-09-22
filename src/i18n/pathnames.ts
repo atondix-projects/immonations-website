@@ -79,6 +79,9 @@ export const PATHNAMES = {
     de: '/sanierungsbeduerftige-immobilie-verkaufen',
     en: '/sell-property-in-need-of-renovation',
   },
+  // Objektart × Stadt (Runde 3, B2): flache Keyword-URLs wie /de/haus-verkaufen-nuernberg.
+  // next-intl prüft statische Pfade vor dynamischen, bestehende Seiten bleiben unberührt.
+  '/[localSale]': '/[localSale]',
   '/immonation-experiences': {
     de: '/immonation-erfahrungen',
     en: '/immonation-reviews-experiences',

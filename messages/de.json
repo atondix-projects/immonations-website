@@ -5349,5 +5349,108 @@
     "ctaPrimary": "Kostenlose Ersteinschätzung",
     "ctaSecondary": "Erstgespräch buchen",
     "priceSource": "Quelle: Immonation-Preisatlas auf Basis beurkundeter Abschlüsse, Stand September 2026."
+  },
+  "LocalSalePage": {
+    "eyebrow": "Immobilie verkaufen in {city}",
+    "types": {
+      "house": {
+        "name": "Haus",
+        "plural": "Häuser",
+        "title": "Haus verkaufen in {city}",
+        "your": "Ihr Haus"
+      },
+      "apartment": {
+        "name": "Wohnung",
+        "plural": "Wohnungen",
+        "title": "Wohnung verkaufen in {city}",
+        "your": "Ihre Wohnung"
+      },
+      "land": {
+        "name": "Grundstück",
+        "plural": "Grundstücke",
+        "title": "Grundstück verkaufen in {city}",
+        "your": "Ihr Grundstück"
+      }
+    },
+    "metaTitle": "{type} verkaufen {city} – Preise, Käufer, Ablauf",
+    "metaDescriptionPrices": "{type} verkaufen in {city}: {plural} erzielen je nach Stadtteil {low}–{high} €/m², im Mittel {median} €/m². Werte aus beurkundeten Abschlüssen, aktive Suchkunden, fester Ansprechpartner.",
+    "metaDescriptionLand": "Grundstück verkaufen in {city}: Bodenrichtwerte von {min}–{max} €/m², Baurecht und Erschließung richtig einordnen – mit Bewertung vor Ort und festem Ansprechpartner.",
+    "metaDescriptionPlain": "{type} verkaufen in {city}: realistische Preiseinschätzung, gezielte Vermarktung und ein fester Ansprechpartner bis zum Notartermin.",
+    "answerPrices": "{plural} in {city} erzielen 2026 je nach Stadtteil rund {low} bis {high} €/m², im Mittel {median} €/m². Die Werte stammen aus beurkundeten Abschlüssen. Immonation bewertet {your} vor Ort, vermarktet gezielt und begleitet Sie bis zum Notartermin.",
+    "answerLand": "Bauland in {city} liegt bei Bodenrichtwerten von rund {min} bis {max} €/m² (Quelle: {source}). Was Ihr Grundstück tatsächlich erzielt, hängt von Zuschnitt, Baurecht und Erschließung ab – das klären wir vor Ort und vermarkten Ihr Grundstück an geprüfte Käufer.",
+    "answerPlain": "Was {your} in {city} erzielt, hängt von Lage, Zustand und Nachfrage ab. Immonation bewertet vor Ort, vermarktet gezielt und begleitet Sie bis zum Notartermin.",
+    "prices": {
+      "title": "Was kostet ein {type} in {city}?",
+      "titleApartment": "Was kostet eine Wohnung in {city}?",
+      "titleLand": "Was ist ein Grundstück in {city} wert?",
+      "intro": "Quadratmeterpreise nach Stadtteil – die teuersten und die günstigsten Lagen in {city}:",
+      "district": "Stadtteil",
+      "range": "€/m² von – bis",
+      "median": "Median €/m²",
+      "source": "Quelle: Immonation-Preisatlas auf Basis von {count} beurkundeten Abschlüssen, Stand September 2026.",
+      "landRange": "Bodenrichtwerte in {city}: {min}–{max} €/m²",
+      "landSource": "Quelle: {source}. Bodenrichtwerte sind amtliche Orientierungswerte je Richtwertgebiet, keine Preiszusage.",
+      "landNoData": "Für {city} liegt uns keine belastbare Bodenrichtwert-Spanne vor. Den Wert für Ihre Adresse schlagen wir im Erstgespräch bei BORIS Bayern nach.",
+      "atlasLink": "Alle Stadtteile im Preisatlas",
+      "landLink": "Bodenrichtwerte erklärt"
+    },
+    "local": {
+      "title": "Der Markt für {plural} in {city}"
+    },
+    "buyers": {
+      "title": "Wer in {city} gerade sucht",
+      "intro": "{count, plural, one {Ein aktives Suchprofil sucht} other {# aktive Suchprofile suchen}} ausdrücklich in {city} – diskret, und der Kontakt entsteht erst nach Ihrer Freigabe.",
+      "budget": "Budget bis {amount}",
+      "link": "Alle Suchprofile nach Stadtteil"
+    },
+    "sold": {
+      "title": "Verkauft in {city}",
+      "titleNearby": "Verkauft in der Region",
+      "nearbyNote": "In {city} haben wir noch keine eigene Referenz dieser Objektart veröffentlicht; diese Verkäufe liegen in der Region.",
+      "clips": "{count, plural, one {Ein Verkauft-Clip} other {# Verkauft-Clips}} aus {city} auf Social Media",
+      "link": "Alle Referenzen"
+    },
+    "process": {
+      "title": "So verkaufen wir {your}",
+      "steps": [
+        "Bewertung vor Ort mit Vergleichswerten aus beurkundeten Abschlüssen",
+        "Unterlagen prüfen und Fehlendes beschaffen",
+        "Vermarktung mit Exposé, Fotos und – wo sinnvoll – Video und 360°-Rundgang",
+        "Käufer vorab prüfen, verhandeln und bis zum Notartermin begleiten"
+      ],
+      "guideLink": "Leitfaden: {type} verkaufen",
+      "checklistLink": "Unterlagen-Checkliste"
+    },
+    "faq": {
+      "title": "Häufige Fragen",
+      "price": {
+        "q": "Was kostet ein {type} in {city}?",
+        "qApartment": "Was kostet eine Wohnung in {city}?",
+        "aPrices": "Je nach Stadtteil rund {low} bis {high} €/m², im Mittel {median} €/m² (Preisatlas, beurkundete Abschlüsse). Den Wert Ihrer Immobilie ermitteln wir kostenlos vor Ort.",
+        "aLand": "Die Bodenrichtwerte in {city} liegen bei rund {min} bis {max} €/m². Der erzielbare Preis hängt zusätzlich von Zuschnitt, Baurecht und Erschließung ab.",
+        "aPlain": "Das hängt von Lage, Zustand und Nachfrage ab. Den Wert ermitteln wir kostenlos vor Ort."
+      },
+      "buyers": {
+        "q": "Gibt es in {city} Käufer für {your}?",
+        "a": "Aktuell {count, plural, one {sucht ein Suchprofil} other {suchen # Suchprofile}} ausdrücklich in {city}. Passt Ihre Immobilie, stimmen wir den Kontakt diskret mit Ihnen ab."
+      },
+      "cost": {
+        "q": "Was kostet die Bewertung?",
+        "a": "Die Ersteinschätzung und die Bewertung vor Ort sind kostenlos und unverbindlich."
+      },
+      "discreet": {
+        "q": "Kann ich in {city} diskret verkaufen?",
+        "a": "Ja. Auf Wunsch vermarkten wir ohne öffentliches Inserat – direkt an geprüfte Suchkunden."
+      }
+    },
+    "related": "Weiterlesen",
+    "cityHub": "Immobilienmakler für {city}",
+    "cta": {
+      "title": "Was ist {your} in {city} wert?",
+      "text": "Kostenlose Ersteinschätzung – mit Vergleichswerten aus beurkundeten Abschlüssen in {city}.",
+      "primary": "Kostenlose Ersteinschätzung",
+      "secondary": "Erstgespräch buchen"
+    },
+    "breadcrumbHome": "Start"
   }
 }

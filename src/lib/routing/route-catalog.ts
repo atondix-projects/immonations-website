@@ -1,4 +1,5 @@
 import { PATHNAMES } from '@/i18n/pathnames'
+import { LOCAL_SALE_PAGES, type LocalSalePage } from '@/content/local-sales'
 import { REFERENCE_IDS } from '@/lib/content/references'
 
 export type CatalogLocale = 'de' | 'en'
@@ -302,7 +303,25 @@ function staticRecord(definition: StaticRouteDefinition): RouteRecord {
   }
 }
 
+/**
+ * Lokale Verkaufsseiten, die freigegeben sind. Alle übrigen bleiben `phased` (noindex, nicht
+ * in der Sitemap). `tests/contracts/local-sales.test.ts` lässt nur Seiten zu, die die
+ * Veröffentlichungsschranke in `localSaleReadiness` bestehen.
+ */
+export const PUBLISHED_LOCAL_SALES: readonly LocalSalePage['id'][] = []
+
 const DYNAMIC_ROUTES: RouteRecord[] = [
+  ...LOCAL_SALE_PAGES.map((page) =>
+    dynamicRoute(
+      `local-sale:${page.id}`,
+      '/[localSale]',
+      { localSale: page.slugs.de },
+      { en: { localSale: page.slugs.en } },
+      3,
+      0.8,
+      PUBLISHED_LOCAL_SALES.includes(page.id) ? 'published' : 'phased',
+    ),
+  ),
   ...PROPERTY_TYPES.map(([de, en]) =>
     dynamicRoute(`property-type:${de}`, '/sell/[slug]', { slug: de }, { en: { slug: en } }, 1, 0.8),
   ),
