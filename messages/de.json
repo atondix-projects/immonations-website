@@ -127,8 +127,8 @@
     },
     "group": {
       "eyebrow": "Unternehmensgruppe",
-      "title": "Vier Gesellschaften. Klare Zuständigkeiten.",
-      "text": "Die Immonation GmbH gehört zu einer Gruppe aus vier rechtlich eigenständigen Gesellschaften. Vermittlung, Holding, Ankauf und Projektentwicklung sowie Revitalisierung sind klar voneinander getrennt.",
+      "title": "Drei Gesellschaften. Klare Zuständigkeiten.",
+      "text": "Die Immonation GmbH gehört zu einer Gruppe aus drei rechtlich eigenständigen Gesellschaften: der operativen Immonation GmbH, der vermögensverwaltenden IN Beteiligungs GmbH und der Immonation Capital Holding GmbH als Muttergesellschaft.",
       "link": "Unternehmensgruppe ansehen",
       "imageAlt": "Northdata-Netzwerkdarstellung der Immonation GmbH und verbundener Gesellschaften",
       "caption": "Öffentlich dargestellte Verbindungen im Unternehmensnetzwerk.",
@@ -147,7 +147,7 @@
   },
   "PartnerAgentsPage": {
     "metadata": {
-      "title": "Partnermakler werden in Nürnberg, Fürth & Erlangen | Immonation",
+      "title": "Partnermakler werden in Nürnberg, Fürth & Erlangen",
       "description": "Partnermakler bei Immonation: keine monatliche Gebühr, Abrechnung nur im Erfolgsfall, zwei Vergütungsmodelle und das komplette Vermarktungspaket von 360°-Tour bis Kaufvertrag.",
       "keywords": [
         "Partnermakler werden",
@@ -1087,7 +1087,7 @@
   },
   "FaqPage": {
     "metadata": {
-      "title": "Häufige Fragen zum Immobilienverkauf | Immonation Nürnberg",
+      "title": "Häufige Fragen zum Immobilienverkauf in Nürnberg",
       "description": "Provision, Ablauf, Unterlagen, Dauer, Steuern: die wichtigsten Fragen zum Immobilienverkauf in Nürnberg, Fürth, Erlangen & Zirndorf – klar beantwortet von Immonation."
     },
     "eyebrow": "Ressourcen",
@@ -1197,7 +1197,7 @@
           "Auf der Social-Media-Seite und der Startseite binden wir Beiträge unserer eigenen Kanäle bei TikTok, Instagram und YouTube ein. Diese Einbettungen werden erst geladen, wenn Sie ein Video ausdrücklich starten (Zwei-Klick-Lösung). Die Vorschaubilder liegen auf unserem eigenen Server; bis zu Ihrem Klick wird keine Verbindung zu den Plattformen aufgebaut. Starten Sie ein Video, werden Ihre IP-Adresse, Browser- und Geräteinformationen an den jeweiligen Anbieter übertragen, und der Anbieter kann Informationen auf Ihrem Endgerät speichern oder auslesen. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie mit dem Start des Videos oder über „Alle Videos aktivieren“ erteilen und jederzeit für die Zukunft widerrufen können, indem Sie die gespeicherte Auswahl in Ihrem Browser löschen.",
           "Anbieter sind TikTok Technology Limited (Irland), Meta Platforms Ireland Limited (Instagram) und Google Ireland Limited (YouTube). Eine Übermittlung in Drittländer, insbesondere in die USA und im Fall von TikTok auch nach China, ist dabei nicht ausgeschlossen. YouTube-Videos binden wir über youtube-nocookie.com im erweiterten Datenschutzmodus ein. Es gelten die Datenschutzhinweise der Anbieter: TikTok (https://www.tiktok.com/legal/privacy-policy), Instagram (https://privacycenter.instagram.com/policy) und Google (https://policies.google.com/privacy).",
           "Der 360°-Rundgang wird ebenfalls erst nach Klick geladen. Links zu Google, Trustpilot, Instagram, TikTok und Facebook führen zu externen Anbietern mit eigenen Datenschutzbestimmungen.",
-          "Auf der Kundenstimmen-Seite werden aktuelle öffentliche Google-Bewertungen serverseitig über den bereits von Immonation eingesetzten Elfsight-Review-Feed abgerufen. Profilbilder können direkt von Google eingebunden werden; dabei wird Ihre IP-Adresse an Google übertragen. Für den Feed gelten die Datenschutzbestimmungen von Elfsight (https://elfsight.com/privacy-policy/), für Profilbilder und Ziellinks die Datenschutzerklärung von Google (https://policies.google.com/privacy)."
+          "Aktuelle öffentliche Google-Bewertungen, die Gesamtbewertung und die Anzahl der Bewertungen rufen wir serverseitig direkt über die Google Business Profile API unseres eigenen Unternehmensprofils ab und zwischenspeichern sie auf unserem Server. Beim Abruf werden keine Daten von Websitebesuchern an Google übermittelt. Profilbilder der Rezensenten können direkt von Google eingebunden werden; dabei wird Ihre IP-Adresse an Google übertragen. Für Profilbilder und Ziellinks gilt die Datenschutzerklärung von Google (https://policies.google.com/privacy)."
         ]
       },
       {
@@ -2015,7 +2015,7 @@
       "headline": {
         "platform": "Google",
         "rating": "4,9",
-        "count": "230Bewertungen",
+        "count": "{count} Bewertungen",
         "link": "Alle Google-Bewertungen lesen"
       },
       "stats": [
@@ -2050,7 +2050,7 @@
           "name": "Google",
           "rating": "4,9",
           "scale": "/ 5",
-          "basis": "230Bewertungen",
+          "basis": "230 Bewertungen",
           "kind": "direct"
         },
         {
@@ -2183,73 +2183,33 @@
       "metricsNote": "Aufrufe laut Plattform, teils gerundet, Stand {date}.",
       "clipNote": "Je Kanal der meistgesehene Objektbeitrag, direkt hier abspielbar. Aufrufe laut Plattform, teils gerundet, Stand {date}."
     },
-    "group": {
+    "companyGroup": {
       "eyebrow": "Unternehmensgruppe",
-      "title": "Die Immonation-Gruppe: mehr als Vermittlung",
-      "intro": "Hinter der Immonation GmbH steht eine Unternehmensgruppe mit gebündelter Kompetenz — von Vermittlung und professioneller Vermarktung über Projektentwicklung bis zum Investment.",
-      "link": "Mehr über uns →",
-      "companies": [
-        {
-          "name": "Immonation Capital Holding GmbH",
-          "role": "Dachgesellschaft",
-          "text": "Bündelt Immobilienvermittlung, professionelle Vermarktung, Projektentwicklung und Investment unter einem Dach."
-        },
-        {
-          "name": "IN Beteiligungs GmbH",
-          "role": "Ankauf & Projektentwicklung",
-          "text": "Erwirbt und entwickelt Objekte mit Fokus auf Wertsteigerung und nachhaltige Nutzung."
-        },
-        {
-          "name": "Dream Living GmbH",
-          "role": "Revitalisierung",
-          "text": "Saniert renovierungsbedürftige Bestandsimmobilien und schafft Mehrwert für Bewohner und Quartiere."
-        }
-      ]
-    },
-    "partners": {
-      "eyebrow": "Netzwerk & Gruppe",
-      "title": "Verifizierte Partner und gebündelte Immobilienkompetenz",
-      "text": "Wir trennen externe Kooperationen klar von den Gesellschaften der Immonation-Gruppe. So bleibt sichtbar, wer welche Rolle im Netzwerk übernimmt.",
-      "partnerGroupLabel": "Partner & Marktpräsenz",
-      "companyGroupLabel": "Immonation-Unternehmensgruppe",
+      "title": "Drei Gesellschaften, gebündelte Immobilienkompetenz",
+      "text": "Drei Gesellschaften bilden die Immonation-Gruppe – von der operativen Vermittlung über die vermögensverwaltende Gesellschaft bis zur Muttergesellschaft.",
+      "link": "Unternehmensgruppe ansehen",
+      "subsidiariesLabel": "Beteiligungen der Holding",
       "items": [
-        {
-          "id": "dr-klein",
-          "name": "Dr. Klein",
-          "role": "Finanzierungspartner",
-          "alt": "Logo von Dr. Klein"
-        },
-        {
-          "id": "immowelt",
-          "name": "immowelt",
-          "role": "Business Partner und Immobilienportal",
-          "alt": "immowelt Business Partner Logo"
-        },
-        {
-          "id": "tsv-zirndorf",
-          "name": "TSV Zirndorf Leichtathletik",
-          "role": "Förderpartner von Eni Kuske und Amelie Giese",
-          "alt": "Eni Kuske vom TSV Zirndorf beim Hürdenlauf"
-        }
-      ],
-      "groupItems": [
         {
           "id": "capital-holding",
           "name": "Immonation Capital Holding GmbH",
-          "role": "Dachgesellschaft",
+          "role": "Muttergesellschaft",
+          "text": "Bündelt die Beteiligungen, verantwortet die strategische Ausrichtung und stellt kaufmännische, rechtliche und finanzielle Infrastruktur bereit.",
           "alt": "Logo der Immonation Capital Holding GmbH"
+        },
+        {
+          "id": "immonation",
+          "name": "Immonation GmbH",
+          "role": "Operative Gesellschaft",
+          "text": "Vermittelt Grundstücke, Eigentumswohnungen und Häuser – und kauft, entwickelt und verkauft als einzige operative Gesellschaft der Gruppe auch selbst.",
+          "alt": "Logo der Immonation GmbH"
         },
         {
           "id": "in-beteiligung",
           "name": "IN Beteiligungs GmbH",
-          "role": "Ankauf und Projektentwicklung",
+          "role": "Vermögensverwaltende Gesellschaft",
+          "text": "Erwirbt Immobilien mit Entwicklungspotenzial in der Metropolregion Nürnberg für den langfristigen Bestand – mit dem Ziel, bezahlbaren Wohnraum zu schaffen.",
           "alt": "Logo der IN Beteiligungs GmbH"
-        },
-        {
-          "id": "dream-living",
-          "name": "Dream Living GmbH",
-          "role": "Revitalisierung",
-          "alt": "Logo der Dream Living GmbH"
         }
       ]
     },
@@ -2514,7 +2474,7 @@
           },
           {
             "title": "Unternehmensgruppe",
-            "text": "Spezialisierte Gesellschaften für Vermittlung, Ankauf, Entwicklung und Revitalisierung.",
+            "text": "Spezialisierte Gesellschaften für Vermittlung, Vermögensverwaltung und strategische Steuerung.",
             "link": "Gruppe ansehen"
           },
           {
@@ -2549,15 +2509,48 @@
     "financing": {
       "eyebrow": "Finanzierung",
       "title": "Erst rechnen, dann besichtigen",
-      "text": "Wer seine Rate kennt, sucht gezielter und verhandelt ruhiger. Der Bauzinsrechner unseres Partners Dr. Klein liefert die Größenordnung sofort — mit tagesaktuellen Konditionen aus einem breiten Bankenvergleich.",
-      "cta": "Zur Finanzierung",
-      "disclaimer": "Unverbindliche Orientierung, kein Finanzierungsangebot. Verbindliche Konditionen ergeben sich erst nach Prüfung Ihrer Unterlagen durch die finanzierende Bank."
+      "text": "Wer seine Rate kennt, sucht gezielter und verhandelt ruhiger. Auf unserer Finanzierungsseite rechnen Sie mit den Werkzeugen unseres Partners Dr. Klein – mit tagesaktuellen Konditionen aus einem breiten Bankenvergleich.",
+      "points": [
+        "Bauzinsrechner: Ihre monatliche Rate",
+        "Hauskreditrechner: Ihr finanzieller Rahmen",
+        "Bauzinschart: die aktuelle Zinsentwicklung"
+      ],
+      "cta": "Zur Finanzierung"
     },
     "staging": {
       "eyebrow": "KI-Visualisierung & Home Staging",
       "title": "Zeigen, was in einem leeren Raum steckt",
       "text": "Leere oder in die Jahre gekommene Räume lassen offen, wie sie sich nutzen lassen. Mit KI-Visualisierung zeigen wir dieselbe Aufnahme eingerichtet – ohne dass etwas geliefert, aufgebaut oder renoviert wird. Jede Visualisierung ist gekennzeichnet und steht neben dem Originalfoto: Ziehen Sie den Regler, um beide zu vergleichen.",
       "cta": "Alle {count} Vorher-Nachher-Beispiele"
+    },
+    "guides": {
+      "title": "Ratgeber – Antworten für Ihren Verkauf",
+      "more": "Mehr erfahren",
+      "contextLabel": "Ratgeber: {title}"
+    },
+    "newBuild": {
+      "eyebrow": "Neubau · Exklusiver Vertriebszugang",
+      "title": "Neubauwohnungen aus erster Hand – von ausgewählten Bauträgern",
+      "text": "Wir haben Zugang zu zahlreichen Neubauprojekten in der Region – arbeiten aber bewusst nur mit ausgewählten, renommierten Bauträgern zusammen, mit denen wir durchweg positive Erfahrungen gemacht haben. Für unsere Kunden haben wir einen besonderen Service verhandelt: Wir verfügen über den Vertriebszugang zu Neubauvorhaben in der Region – meist Projekte mit über 100 Einheiten – und wickeln den Verkauf der Einheiten für Sie ab.",
+      "tiles": [
+        {
+          "title": "Reserviertes Kontingent",
+          "text": "Bei diesen Projekten ist uns ein festes Kontingent an Einheiten für den Vertrieb an unsere Kunden reserviert."
+        },
+        {
+          "title": "Passend zu Ihnen",
+          "text": "Für Eigennutzer und Kapitalanleger sichern wir uns gezielt Terrassen- und Penthousewohnungen sowie 1- bis 3-Zimmer-Wohnungen von 25 bis 80 m²."
+        },
+        {
+          "title": "Zwei Kompetenzen vereint",
+          "text": "Bauträger-Erfahrung in Wohnraum und steuerlicher Gestaltung für Kapitalanlagen – plus unser Vertriebs- und Marktwissen, welche Immobilie zu Ihnen passt."
+        }
+      ],
+      "jointTitle": "Beratung & Verkauf gemeinsam",
+      "jointText": "Beratung und Verkauf erfolgen gemeinsam: Der Ansprechpartner des Bauträgers stellt die Vorzüge des Projekts vor, während wir Sie durch den gesamten Prozess begleiten und Sie mit dem passenden Bauträger und seinem Projekt zusammenbringen. So verbinden sich zwei Kräfte – die Erfahrung des Bauträgers in Herstellung und steuerlicher Gestaltung und unser Vertriebswissen, welche Immobilie für Sie die beste ist. Wir arbeiten mit mehreren renommierten Bauträgern mit jeweils über 200 Mio. € Neubauvolumen; die konkreten Projekte besprechen wir aus Diskretionsgründen im persönlichen Gespräch.",
+      "closing": "Sie suchen eine Neubau-Immobilie in Zirndorf, Fürth, Nürnberg, Erlangen oder Forchheim? Kontaktieren Sie uns – wir prüfen gemeinsam, ob wir Ihnen ein passendes Objekt anbieten können.",
+      "primary": "Neubau-Anfrage stellen",
+      "secondary": "Erstgespräch buchen"
     }
   },
   "SalesProcess": {
@@ -2986,7 +2979,7 @@
   },
   "ReviewsPage": {
     "metadata": {
-      "title": "Bewertungen auf 10 Portalen | Immonation",
+      "title": "Bewertungen auf 10 Portalen",
       "description": "Immonation ist auf zehn Bewertungsportalen mit mehr als 300 Stimmen vertreten. 4,9 von 5 auf Google, plus Trustpilot, Immowelt und sieben weitere öffentliche Profile."
     },
     "eyebrow": "Bewertungen",
@@ -3016,12 +3009,8 @@
       "golocal": "golocal"
     },
     "attribution": {
-      "live": "Der bestehende Immonation-Review-Feed liefert aktuelle öffentliche Google-Bewertungen. Diese werden mit dokumentierten Originalzitaten zusammengeführt und nach Datum sortiert. Die Texte erscheinen in ihrer Originalsprache.",
+      "live": "Aktuelle öffentliche Google-Bewertungen kommen direkt aus dem Google-Unternehmensprofil der Immonation GmbH. Diese werden mit dokumentierten Originalzitaten zusammengeführt und nach Datum sortiert. Die Texte erscheinen in ihrer Originalsprache.",
       "curated": "Die gezeigten Originalstimmen stammen aus dokumentierten öffentlichen Bewertungen und werden nach Datum sortiert. Der vollständige aktuelle Bestand bleibt auf den verlinkten Profilen nachlesbar."
-    },
-    "screenshots": {
-      "title": "So stehen die Bewertungen im Original",
-      "note": "Unbearbeitete Ausschnitte öffentlicher Google-Profile, jeweils einem dokumentierten Verkauf zugeordnet."
     },
     "seals": {
       "title": "Geprüfte Makler-Siegel",
@@ -3075,7 +3064,7 @@
   },
   "TestimonialsPage": {
     "metadata": {
-      "title": "Kundenstimmen und Erfahrungen | Immonation",
+      "title": "Kundenstimmen und Erfahrungen",
       "description": "Originale Kundenbewertungen zur Zusammenarbeit mit Immonation beim Immobilienverkauf in der Metropolregion Nürnberg."
     },
     "eyebrow": "Kundenstimmen",
@@ -3096,7 +3085,7 @@
     },
     "allLink": "Alle Bewertungen auf Google Maps ansehen",
     "attribution": {
-      "live": "Der bestehende Immonation-Review-Feed liefert aktuelle öffentliche Google-Bewertungen. Diese werden mit dokumentierten Originalstimmen zusammengeführt und anschließend nach Veröffentlichungsdatum sortiert. Die Texte erscheinen in ihrer Originalsprache.",
+      "live": "Aktuelle öffentliche Google-Bewertungen kommen direkt aus dem Google-Unternehmensprofil der Immonation GmbH. Diese werden mit dokumentierten Originalstimmen zusammengeführt und anschließend nach Veröffentlichungsdatum sortiert. Die Texte erscheinen in ihrer Originalsprache.",
       "curated": "Die gezeigten Originalstimmen stammen aus dokumentierten öffentlichen Bewertungen und werden nach Veröffentlichungsdatum sortiert. Der vollständige aktuelle Bestand ist auf Google Maps einsehbar."
     },
     "faq": {
@@ -3108,7 +3097,7 @@
         },
         {
           "question": "Wie werden die Bewertungen ausgewählt?",
-          "answer": "Der bestehende Immonation-Review-Feed liefert aktuelle öffentliche Google-Bewertungen. Ergänzend zeigen wir dokumentierte Originalbewertungen; die gemeinsame Liste wird nach Datum sortiert."
+          "answer": "Aktuelle öffentliche Google-Bewertungen kommen direkt aus dem Google-Unternehmensprofil der Immonation GmbH. Ergänzend zeigen wir dokumentierte Originalbewertungen; die gemeinsame Liste wird nach Datum sortiert."
         },
         {
           "question": "Wo kann ich alle Google-Bewertungen lesen?",
@@ -3353,7 +3342,7 @@
   },
   "LandValuePage": {
     "metadata": {
-      "title": "Bodenrichtwert Nürnberg, Fürth & Erlangen 2026 | Immonation",
+      "title": "Bodenrichtwert Nürnberg, Fürth & Erlangen 2026",
       "description": "Aktuelle Bodenrichtwerte für Nürnberg, Fürth, Erlangen, Zirndorf & Schwabach – was sie aussagen und was Ihr Grundstück wirklich wert ist."
     },
     "hero": {
@@ -3999,7 +3988,7 @@
   },
   "SellerHubPage": {
     "metadata": {
-      "title": "Immobilie verkaufen | Immonation",
+      "title": "Immobilie verkaufen",
       "description": "Haus, Wohnung, Grundstück oder Mehrfamilienhaus verkaufen: fundierte Bewertung, klare Strategie und Premium-Vermarktung in der Region Nürnberg."
     },
     "eyebrow": "Für Eigentümer",
@@ -4148,7 +4137,7 @@
   },
   "RecruitingPage": {
     "metadata": {
-      "title": "Immobilienmakler werden | Immonation",
+      "title": "Immobilienmakler werden",
       "description": "Als Immobilienmakler oder freier Vertriebspartner mit Immonation in der Metropolregion Nürnberg arbeiten: Aufgaben, Zusammenarbeit und Bewerbung."
     },
     "eyebrow": "Makler-Karriere",
@@ -4724,10 +4713,10 @@
       },
       {
         "id": "zirndorf-carl-benz",
-        "title": "Reihenmittelhaus in Zirndorf",
-        "type": "Reihenmittelhaus",
+        "title": "Gewerbeimmobilie in Zirndorf",
+        "type": "Gewerbeimmobilie",
         "location": "Zirndorf",
-        "alt": "Referenzfoto eines Reihenmittelhauses in Zirndorf"
+        "alt": "Referenzfoto einer Gewerbeimmobilie in Zirndorf"
       },
       {
         "id": "zirndorf-gutenbergstrasse",
@@ -4752,10 +4741,10 @@
       },
       {
         "id": "herzogenaurach-schuetzengraben",
-        "title": "Einfamilienhaus in Herzogenaurach",
-        "type": "Einfamilienhaus",
+        "title": "Eigentumswohnung in Herzogenaurach",
+        "type": "Eigentumswohnung",
         "location": "Herzogenaurach",
-        "alt": "Referenzfoto eines Einfamilienhauses in Herzogenaurach"
+        "alt": "Referenzfoto einer Eigentumswohnung in Herzogenaurach"
       },
       {
         "id": "hagenbuechach-hausaeckern",
@@ -4992,7 +4981,7 @@
   },
   "PriceAtlasPage": {
     "metadata": {
-      "title": "Immobilien-Preisatlas Metropolregion Nürnberg | Immonation",
+      "title": "Immobilien-Preisatlas Metropolregion Nürnberg",
       "description": "Quadratmeterpreise für {districts} Stadtteile in Nürnberg, Fürth, Erlangen, Zirndorf und Forchheim — als Spanne mit Median, getrennt nach Eigentumswohnungen und Häusern."
     },
     "hero": {
@@ -5045,7 +5034,8 @@
         "sample": "Objekte",
         "example": "Beispiel: {area} m² Wohnfläche ergeben in {district} rechnerisch {median} € zum Median — die Spanne reicht von {low} € bis {high} €. Wo eine konkrete Immobilie darin liegt, entscheiden Zustand, Zuschnitt und Ausstattung.",
         "thinDataNote": "Für {district} liegen nur {count} Objekte vor. Die Spanne ist ein Anhaltspunkt, keine belastbare Aussage — für eine Einschätzung sollte hier auf die Stadtebene zurückgegriffen werden.",
-        "districtLink": "Stadtteilseite {district} öffnen"
+        "districtLink": "Stadtteilseite {district} öffnen",
+        "valuate": "Stadtteil {district} bewerten"
       }
     },
     "method": {
@@ -5096,10 +5086,82 @@
       ]
     },
     "cta": {
-      "title": "Was ist Ihre Immobilie wirklich wert?",
-      "text": "Der Atlas gibt die Richtung vor. Die belastbare Zahl entsteht am Objekt — kostenlos und unverbindlich.",
-      "label": "Bewertung starten",
+      "title": "Die belastbare Zahl entsteht vor Ort.",
+      "text": "Der Atlas gibt die Richtung vor, die Kurzbewertung eine erste Spanne. Im persönlichen Termin bewerten wir Ihre Immobilie am Objekt — kostenlos und unverbindlich.",
+      "label": "Termin vereinbaren",
       "secondaryLabel": "Standorte ansehen"
+    },
+    "valuation": {
+      "jumpLink": "Direkt zur kostenlosen Kurzbewertung",
+      "eyebrow": "Kurzbewertung",
+      "title": "Was ist Ihre Immobilie wert?",
+      "lede": "In einer Minute zur ersten Einschätzung: ein paar Eckdaten eingeben und sofort eine Preisspanne für Ihre Lage sehen —",
+      "ledeFree": "ohne Anmeldung und ohne Kontaktdaten.",
+      "method": "Die Spanne wird aus dem Median der Quadratmeterpreise des gewählten Stadtteils abgeleitet und an Zustand und Energieeffizienzklasse angepasst. Sie ist eine Orientierung — den belastbaren Wert ermitteln wir persönlich vor Ort.",
+      "open": "Meine Immobilie bewerten",
+      "close": "Schließen",
+      "progressLabel": "Fortschritt der Kurzbewertung",
+      "stepAnnouncement": "Schritt {current} von {total}: {step}",
+      "steps": {
+        "location": "Lage",
+        "property": "Objekt",
+        "details": "Details",
+        "result": "Ergebnis"
+      },
+      "choose": "Bitte wählen",
+      "chooseCityFirst": "Zuerst Stadt wählen",
+      "optional": "optional",
+      "next": "Weiter",
+      "back": "Zurück",
+      "edit": "Angaben ändern",
+      "showResult": "Bewertung anzeigen",
+      "category": {
+        "apartment": "Eigentumswohnung",
+        "house": "Haus"
+      },
+      "units": {
+        "sqm": "m²"
+      },
+      "fields": {
+        "city": "Stadt",
+        "district": "Stadtteil",
+        "category": "Um welche Art Immobilie geht es?",
+        "area": "Wohnfläche",
+        "plotArea": "Grundstücksfläche",
+        "constructionYear": "Baujahr",
+        "condition": "Zustand",
+        "energyClass": "Energieeffizienzklasse"
+      },
+      "placeholders": {
+        "area": "z. B. 85",
+        "plotArea": "z. B. 400",
+        "constructionYear": "z. B. 1994"
+      },
+      "hints": {
+        "energyClass": "Steht im Energieausweis."
+      },
+      "errors": {
+        "area": "Bitte eine Wohnfläche zwischen {min} und {max} m² angeben."
+      },
+      "result": {
+        "context": "{district}, {city} · {category} · {area} m²",
+        "title": "Ihre geschätzte Preisspanne",
+        "labels": {
+          "low": "Untere Grenze",
+          "mid": "Mittlerer Wert",
+          "high": "Obere Grenze"
+        },
+        "perSqm": "{value} €/m²",
+        "basis": "Grundlage: Median der Quadratmeterpreise in {district}, angepasst an den angegebenen Zustand.",
+        "basisWithEnergy": "Grundlage: Median der Quadratmeterpreise in {district}, angepasst an Zustand und Energieeffizienzklasse ({energyClass}).",
+        "thinData": "Für {district} liegen nur wenige Vergleichsobjekte vor. Die Spanne ist deshalb grober als in anderen Stadtteilen — umso mehr lohnt sich eine persönliche Einwertung.",
+        "disclaimerLead": "Bitte beachten:",
+        "disclaimer": "Diese Kurzbewertung ist eine erste Orientierung auf Basis der Stadtteilwerte des Preisatlas — keine verbindliche Bewertung. Zuschnitt, Ausstattung, Lage im Gebäude, Mikrolage und die aktuelle Nachfrage kann eine Onlineberechnung nicht erfassen. Den belastbaren Wert ermitteln wir persönlich vor Ort.",
+        "forwardTitle": "Kostenlose ausführliche Einwertung anfordern",
+        "forwardText": "Wir sehen uns Ihre Immobilie im Detail an und melden uns mit einer fundierten, persönlichen Einschätzung. Ihre bisherigen Angaben werden übernommen.",
+        "forwardButton": "Zur ausführlichen Einwertung",
+        "unavailable": "Für diese Kombination liegen keine Stadtteilwerte vor. Bitte die Angaben prüfen."
+      }
     }
   },
   "SocialEmbed": {
@@ -5275,6 +5337,135 @@
       "text": "Wir klären Wert, Zielgruppe und die passende Präsentation Ihrer Immobilie – persönlich und unverbindlich.",
       "primary": "Kostenlose Bewertung starten",
       "secondary": "Erstgespräch vereinbaren"
+    }
+  },
+  "GuidePage": {
+    "eyebrow": "Ratgeber",
+    "breadcrumbHome": "Start",
+    "toc": "Auf dieser Seite",
+    "updated": "Aktualisiert am {date}",
+    "faqTitle": "Häufige Fragen",
+    "related": "Weiterlesen",
+    "ctaPrimary": "Kostenlose Ersteinschätzung",
+    "ctaSecondary": "Erstgespräch buchen",
+    "priceSource": "Quelle: Immonation-Preisatlas auf Basis beurkundeter Abschlüsse, Stand September 2026."
+  },
+  "LocalSalePage": {
+    "eyebrow": "Immobilie verkaufen in {city}",
+    "types": {
+      "house": {
+        "name": "Haus",
+        "plural": "Häuser",
+        "title": "Haus verkaufen in {city}",
+        "your": "Ihr Haus"
+      },
+      "apartment": {
+        "name": "Wohnung",
+        "plural": "Wohnungen",
+        "title": "Wohnung verkaufen in {city}",
+        "your": "Ihre Wohnung"
+      },
+      "land": {
+        "name": "Grundstück",
+        "plural": "Grundstücke",
+        "title": "Grundstück verkaufen in {city}",
+        "your": "Ihr Grundstück"
+      }
+    },
+    "metaTitle": "{type} verkaufen {city} – Preise, Käufer, Ablauf",
+    "metaDescriptionPrices": "{type} verkaufen in {city}: {plural} erzielen je nach Stadtteil {low}–{high} €/m², im Median der Stadtteile {median} €/m². Werte aus beurkundeten Abschlüssen{buyers, select, yes {, aktive Suchkunden} other {}}, fester Ansprechpartner.",
+    "metaDescriptionLand": "Grundstück verkaufen in {city}: Bodenrichtwerte von {min}–{max} €/m², Baurecht und Erschließung richtig einordnen – mit Bewertung vor Ort und festem Ansprechpartner.",
+    "metaDescriptionPlain": "{type} verkaufen in {city}: realistische Preiseinschätzung, gezielte Vermarktung und ein fester Ansprechpartner bis zum Notartermin.",
+    "answerPrices": "{plural} in {city} erzielen 2026 je nach Stadtteil rund {low} bis {high} €/m², im Median der Stadtteile {median} €/m². Die Werte stammen aus beurkundeten Abschlüssen. Immonation bewertet {your} vor Ort, vermarktet gezielt und begleitet Sie bis zum Notartermin.",
+    "answerLand": "Bauland in {city} liegt bei Bodenrichtwerten von rund {min} bis {max} €/m² (Quelle: {source}). Was Ihr Grundstück tatsächlich erzielt, hängt von Zuschnitt, Baurecht und Erschließung ab – das klären wir vor Ort und vermarkten Ihr Grundstück an geprüfte Käufer.",
+    "answerPlain": "Was {your} in {city} erzielt, hängt von Lage, Zustand und Nachfrage ab. Immonation bewertet vor Ort, vermarktet gezielt und begleitet Sie bis zum Notartermin.",
+    "prices": {
+      "title": "Was kostet ein {type} in {city}?",
+      "titleApartment": "Was kostet eine Wohnung in {city}?",
+      "titleLand": "Was ist ein Grundstück in {city} wert?",
+      "intro": "Quadratmeterpreise nach Stadtteil – die teuersten und die günstigsten Lagen in {city}:",
+      "district": "Stadtteil",
+      "range": "€/m² von – bis",
+      "median": "Median €/m²",
+      "source": "Quelle: Immonation-Preisatlas auf Basis von {count} beurkundeten Abschlüssen, Stand September 2026.",
+      "landRange": "Bodenrichtwerte in {city}: {min}–{max} €/m²",
+      "landSource": "Quelle: {source}. Bodenrichtwerte sind amtliche Orientierungswerte je Richtwertgebiet, keine Preiszusage.",
+      "landNoData": "Für {city} liegt uns keine belastbare Bodenrichtwert-Spanne vor. Den Wert für Ihre Adresse schlagen wir im Erstgespräch bei BORIS Bayern nach.",
+      "atlasLink": "Alle Stadtteile im Preisatlas",
+      "landLink": "Bodenrichtwerte erklärt",
+      "gap": "Dazwischen {count} weitere Stadtteile – alle im Preisatlas"
+    },
+    "local": {
+      "title": "Der Markt für {plural} in {city}"
+    },
+    "buyers": {
+      "title": "Wer in {city} gerade sucht",
+      "intro": "{count, plural, one {Ein aktives Suchprofil sucht} other {# aktive Suchprofile suchen}} ausdrücklich in {city} – diskret, und der Kontakt entsteht erst nach Ihrer Freigabe.",
+      "budget": "Budget bis {amount}",
+      "link": "Alle Suchprofile nach Stadtteil"
+    },
+    "sold": {
+      "title": "Verkauft in {city}",
+      "titleNearby": "Verkauft in der Region",
+      "nearbyNote": "In {city} haben wir noch keine eigene Referenz dieser Objektart veröffentlicht; diese Verkäufe liegen in der Region.",
+      "clips": "{count, plural, one {Ein Verkauft-Clip} other {# Verkauft-Clips}} aus {city} auf Social Media",
+      "link": "Alle Referenzen"
+    },
+    "process": {
+      "title": "So verkaufen wir {your}",
+      "steps": [
+        "Bewertung vor Ort mit Vergleichswerten aus beurkundeten Abschlüssen",
+        "Unterlagen prüfen und Fehlendes beschaffen",
+        "Vermarktung mit Exposé, Fotos und – wo sinnvoll – Video und 360°-Rundgang",
+        "Käufer vorab prüfen, verhandeln und bis zum Notartermin begleiten"
+      ],
+      "guideLink": "Leitfaden: {type} verkaufen",
+      "checklistLink": "Unterlagen-Checkliste",
+      "stepsLand": [
+        "Bewertung vor Ort mit Bodenrichtwert, Zuschnitt, Baurecht und Erschließung",
+        "Bebauungsplan, Grundbuch und Lageplan prüfen und Fehlendes beschaffen",
+        "Vermarktung mit Exposé, Lageplan und Luftbildern an Bauträger und private Bauherren",
+        "Käufer vorab prüfen, verhandeln und bis zum Notartermin begleiten"
+      ]
+    },
+    "faq": {
+      "title": "Häufige Fragen",
+      "price": {
+        "q": "Was kostet ein {type} in {city}?",
+        "qApartment": "Was kostet eine Wohnung in {city}?",
+        "aPrices": "Je nach Stadtteil rund {low} bis {high} €/m², im Median der Stadtteile {median} €/m² (Preisatlas, beurkundete Abschlüsse). Den Wert Ihrer Immobilie ermitteln wir kostenlos vor Ort.",
+        "aLand": "Die Bodenrichtwerte in {city} liegen bei rund {min} bis {max} €/m². Der erzielbare Preis hängt zusätzlich von Zuschnitt, Baurecht und Erschließung ab.",
+        "aPlain": "Das hängt von Lage, Zustand und Nachfrage ab. Den Wert ermitteln wir kostenlos vor Ort."
+      },
+      "buyers": {
+        "q": "Gibt es in {city} Käufer für {your}?",
+        "a": "Aktuell {count, plural, one {sucht ein Suchprofil} other {suchen # Suchprofile}} ausdrücklich in {city}. Passt Ihre Immobilie, stimmen wir den Kontakt diskret mit Ihnen ab."
+      },
+      "cost": {
+        "q": "Was kostet die Bewertung?",
+        "a": "Die Ersteinschätzung und die Bewertung vor Ort sind kostenlos und unverbindlich."
+      },
+      "discreet": {
+        "q": "Kann ich in {city} diskret verkaufen?",
+        "a": "Ja. Auf Wunsch vermarkten wir ohne öffentliches Inserat – direkt an geprüfte Suchkunden."
+      }
+    },
+    "cityHub": "Immobilienmakler für {city}",
+    "cta": {
+      "title": "Was ist {your} in {city} wert?",
+      "text": "Kostenlose Ersteinschätzung – mit Vergleichswerten aus beurkundeten Abschlüssen in {city}.",
+      "primary": "Kostenlose Ersteinschätzung",
+      "secondary": "Erstgespräch buchen",
+      "textLand": "Kostenlose Ersteinschätzung – mit Bodenrichtwert und Baurecht für Ihr Grundstück in {city}."
+    },
+    "breadcrumbHome": "Start",
+    "cityLinks": {
+      "title": "Nach Objektart verkaufen in {city}",
+      "also": "Außerdem in {city}"
+    },
+    "serviceType": "Immobilienvermittlung",
+    "typeLinks": {
+      "title": "{type} verkaufen in anderen Städten"
     }
   }
 }

@@ -10,6 +10,7 @@ import { PageHero } from '@/components/site/templates/page-hero'
 import { SoldVideoReel } from '@/components/site/sold/sold-video-reel'
 import { HandoverPolaroidWall } from '@/components/site/handover/handover-polaroid-wall'
 import { TestimonialSpotlight } from '@/components/site/testimonial-spotlight'
+import { LocalSaleLinks } from '@/components/site/local-sales/local-sale-links'
 import { ReferenceContextSection } from '@/components/site/references/reference-context-section'
 import { routing } from '@/i18n/routing'
 import { getLocation, listAllLocations } from '@/lib/content/locations'
@@ -130,6 +131,7 @@ export default async function LocationPage({
               </li>
             ))}
           </ul>
+          <LocalSaleLinks city={location.slug} locale={locale} className="mt-10" />
         </div>
       </section>
 

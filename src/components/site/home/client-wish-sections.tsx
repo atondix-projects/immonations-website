@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import type { ReactNode } from 'react'
 import {
   ArrowUpRight,
   BadgeCheck,
@@ -24,6 +25,7 @@ import { connection } from 'next/server'
 import { CatalogPreview } from '@/components/site/catalog-preview'
 import { AtlasTeaserPanel } from '@/components/site/price-atlas/atlas-teaser-panel'
 import { FaqSection } from '@/components/site/templates/faq-section'
+import { GuideLink } from '@/components/site/guides/guide-link'
 import { VideoDialog, type VideoCaptionTrack } from '@/components/site/video-dialog'
 import { OnOfficeImage } from '@/components/site/properties/onoffice-image'
 import { Link } from '@/i18n/navigation'
@@ -335,13 +337,13 @@ export async function PriceAtlasTeaser({ locale }: { locale: Locale }) {
           <p className="text-muted-foreground mt-6 max-w-[60ch] text-[17px] leading-[1.7]">
             {t('text')}
           </p>
-          <Link
-            href="/price-atlas"
-            className={`${SECTION_LINK} mt-7 inline-flex items-center gap-2`}
-          >
-            {t('link')}
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </Link>
+          <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <Link href="/price-atlas" className={`${SECTION_LINK} inline-flex items-center gap-2`}>
+              {t('link')}
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
+            <GuideLink id="property-prices-nuremberg-2026" />
+          </div>
           <dl className="mt-10 grid gap-px bg-neutral-900/10 sm:grid-cols-2">
             {points.map((point) => (
               <div key={point.title} className="bg-background p-5">
@@ -416,7 +418,8 @@ const KNOWLEDGE_ICONS = [Newspaper, LibraryBig, CircleHelp, BookOpenText] as con
 
 type LinkedCard = { title: string; text: string; link: string }
 
-export async function OwnerKnowledge() {
+/** `children`: Ratgeber-Karten, die im selben Block unter den Wissens-Einstiegen stehen. */
+export async function OwnerKnowledge({ children }: { children?: ReactNode } = {}) {
   const t = await getTranslations('Home.clientSections.knowledge')
   const items = t.raw('items') as LinkedCard[]
 
@@ -450,6 +453,7 @@ export async function OwnerKnowledge() {
             )
           })}
         </ul>
+        {children}
       </div>
     </section>
   )

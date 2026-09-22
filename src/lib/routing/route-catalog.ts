@@ -1,4 +1,5 @@
 import { PATHNAMES } from '@/i18n/pathnames'
+import { LOCAL_SALE_PAGES, type LocalSalePage } from '@/content/local-sales'
 import { REFERENCE_IDS } from '@/lib/content/references'
 
 export type CatalogLocale = 'de' | 'en'
@@ -67,6 +68,27 @@ const STATIC_ROUTES: StaticRouteDefinition[] = [
   route('social', '/social', 4, 'published', 0.4, 'monthly'),
   route('html-sitemap', '/html-sitemap', 4, 'published', 0.3, 'monthly'),
   route('seo', '/seo', 4, 'noindex', 0, 'yearly'),
+  route('guide:speculation-tax', '/speculation-tax', 1, 'published', 0.7, 'monthly'),
+  route('guide:sell-without-agent', '/sell-without-agent', 1, 'published', 0.7, 'monthly'),
+  route(
+    'guide:property-prices-nuremberg-2026',
+    '/property-prices-nuremberg-2026',
+    1,
+    'published',
+    0.7,
+    'monthly',
+  ),
+  route('guide:energy-certificate', '/energy-certificate', 1, 'published', 0.7, 'monthly'),
+  route('guide:documents-checklist', '/documents-checklist', 1, 'published', 0.7, 'monthly'),
+  route(
+    'guide:sell-renovation-property',
+    '/sell-renovation-property',
+    1,
+    'published',
+    0.7,
+    'monthly',
+  ),
+  route('guide:immonation-experiences', '/immonation-experiences', 1, 'published', 0.6, 'monthly'),
 ]
 
 const PROPERTY_TYPES = [
@@ -281,6 +303,43 @@ function staticRecord(definition: StaticRouteDefinition): RouteRecord {
   }
 }
 
+/**
+ * Lokale Verkaufsseiten, die freigegeben sind. Alle übrigen bleiben `phased` (noindex, nicht
+ * in der Sitemap). `tests/contracts/local-sales.test.ts` lässt nur Seiten zu, die die
+ * Veröffentlichungsschranke in `localSaleReadiness` bestehen.
+ */
+export const PUBLISHED_LOCAL_SALES: readonly LocalSalePage['id'][] = [
+  // Freigegeben 2026-09-22 (Texte geprüft). Grundstück Forchheim fehlt: keine Bodenrichtwerte.
+  'house-nuernberg',
+  'apartment-nuernberg',
+  'land-nuernberg',
+  'house-fuerth',
+  'apartment-fuerth',
+  'land-fuerth',
+  'house-erlangen',
+  'apartment-erlangen',
+  'land-erlangen',
+  'house-zirndorf',
+  'apartment-zirndorf',
+  'land-zirndorf',
+  'house-forchheim',
+  'apartment-forchheim',
+]
+
+/** Lokale Verkaufsseiten als feste Einträge — ihre Pfade stehen einzeln in `PATHNAMES`. */
+const LOCAL_SALE_ROUTES: RouteRecord[] = LOCAL_SALE_PAGES.map((page) =>
+  staticRecord(
+    route(
+      `local-sale:${page.id}`,
+      page.internal as keyof typeof PATHNAMES,
+      3,
+      PUBLISHED_LOCAL_SALES.includes(page.id) ? 'published' : 'phased',
+      0.8,
+      'monthly',
+    ),
+  ),
+)
+
 const DYNAMIC_ROUTES: RouteRecord[] = [
   ...PROPERTY_TYPES.map(([de, en]) =>
     dynamicRoute(`property-type:${de}`, '/sell/[slug]', { slug: de }, { en: { slug: en } }, 1, 0.8),
@@ -321,6 +380,7 @@ const DYNAMIC_ROUTES: RouteRecord[] = [
 
 export const ROUTE_CATALOG: readonly RouteRecord[] = [
   ...STATIC_ROUTES.map(staticRecord),
+  ...LOCAL_SALE_ROUTES,
   ...DYNAMIC_ROUTES,
 ]
 
@@ -332,9 +392,25 @@ export function getRouteByPath(locale: CatalogLocale, path: string) {
   return ROUTE_CATALOG.find((routeRecord) => routeRecord.paths[locale] === path)
 }
 
+/**
+ * Pages that overlap a stronger page and defer to it: their canonical and hreflang point at
+ * the target, and they stay out of the sitemap. Decided 2026-09-22 — the 154-word
+ * situation page "Sanierung" competes with the full guide on the same search intent.
+ */
+export const CANONICAL_TARGETS: Readonly<Record<string, keyof typeof PATHNAMES>> = {
+  'situation:sanierung': '/sell-renovation-property',
+}
+
+export function getCanonicalTarget(id: string): keyof typeof PATHNAMES | undefined {
+  return CANONICAL_TARGETS[id]
+}
+
 export function listIndexableRoutes() {
   return ROUTE_CATALOG.filter(
-    (routeRecord) => routeRecord.status === 'published' && routeRecord.indexing === 'index',
+    (routeRecord) =>
+      routeRecord.status === 'published' &&
+      routeRecord.indexing === 'index' &&
+      !CANONICAL_TARGETS[routeRecord.id],
   )
 }
 

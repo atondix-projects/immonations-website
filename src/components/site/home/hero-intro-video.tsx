@@ -56,30 +56,35 @@ export function HeroIntroVideo({
   }
 
   return (
-    <VideoDialog
-      src={media.src}
-      poster={media.poster}
-      width={media.width}
-      height={media.height}
-      title={t('videoTitle')}
-      fallback={t('videoFallback')}
-      labels={{
-        play: tDialog('play'),
-        close: tDialog('close'),
-        transcript: tDialog('transcript'),
-      }}
-      captions={media.captions}
-      transcript={media.transcript}
-      preview="loop"
-      className={cn('aspect-video w-full', className)}
-      posterSizes="(min-width: 1280px) 280px, (min-width: 1024px) 410px, 100vw"
-      overlay={
-        <span className="absolute inset-x-0 bottom-0 z-10 p-4 text-left sm:p-5">
-          <span className="text-brand-200 block text-[10px] font-semibold tracking-[0.18em] uppercase">
-            {t('videoLabel')}
+    <div className={cn('w-full', className)} data-hero-video="media">
+      <VideoDialog
+        src={media.src}
+        poster={media.poster}
+        width={media.width}
+        height={media.height}
+        title={t('videoTitle')}
+        fallback={t('videoFallback')}
+        labels={{
+          play: tDialog('play'),
+          close: tDialog('close'),
+          transcript: tDialog('transcript'),
+        }}
+        captions={media.captions}
+        transcript={media.transcript}
+        // Standbild statt Schleife: das Vorstellungsvideo dauert gut zwei Minuten. Eine
+        // Vorschau-Schleife würde es schon beim Laden der Startseite puffern.
+        preview="image"
+        className="aspect-video w-full"
+        // Angeheftet wächst die Kachel auf bis zu 1080 px — das Poster ist dafür bemessen.
+        posterSizes="(min-width: 1024px) 1080px, 100vw"
+        overlay={
+          <span className="absolute inset-x-0 bottom-0 z-10 p-4 text-left sm:p-5">
+            <span className="text-brand-200 block text-[10px] font-semibold tracking-[0.18em] uppercase">
+              {t('videoLabel')}
+            </span>
           </span>
-        </span>
-      }
-    />
+        }
+      />
+    </div>
   )
 }

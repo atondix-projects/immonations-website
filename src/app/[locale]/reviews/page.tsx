@@ -1,23 +1,27 @@
 import type { Metadata } from 'next'
+import { GuideLink } from '@/components/site/guides/guide-link'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { JsonLd } from '@/components/site/json-ld'
 import { ReviewPortalGrid, type ReviewPortal } from '@/components/site/home/review-portals'
 import { ReviewScoreboard } from '@/components/site/reviews/review-scoreboard'
-import { ReviewScreenshotGallery } from '@/components/site/reviews/review-screenshots'
 import { ReviewSeals } from '@/components/site/reviews/review-seals'
 import { ReferenceProofRail } from '@/components/site/references/reference-proof-rail'
 import { ReviewWall, type WallReview } from '@/components/site/reviews/review-wall'
+import { TestimonialSpotlight } from '@/components/site/testimonial-spotlight'
 import { CtaBand } from '@/components/site/templates/cta-band'
 import { FaqSection, type FaqItem } from '@/components/site/templates/faq-section'
 import { PageHero } from '@/components/site/templates/page-hero'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import { REAL_REVIEWS_POST_SLUG } from '@/lib/content/blog'
-import { formatReviewDate, listTestimonialReviews } from '@/lib/content/google-reviews'
+import {
+  formatGoogleRating,
+  formatReviewDate,
+  listTestimonialReviews,
+} from '@/lib/content/google-reviews'
 import { listReviewPortalUrls } from '@/lib/content/review-portals'
-import { listOriginalReviewScreenshots } from '@/lib/content/review-screenshots'
 import { listReferencesByPropertyType } from '@/lib/content/references'
 import { breadcrumbList, faqPage, realEstateAgent } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
@@ -64,14 +68,21 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
   const referencesT = await getTranslations('ReferencesPage')
   const { reviews, live, rating, reviewCount } = await listTestimonialReviews()
   const faq = t.raw('faq.items') as FaqItem[]
-  const portals = tHome.raw('portals') as ReviewPortal[]
-  const headline = tHome.raw('headline') as Headline
+  const ratingLabel = formatGoogleRating(rating, language)
+  const headline: Headline = {
+    ...(tHome.raw('headline') as Headline),
+    rating: ratingLabel,
+    count: tHome('headline.count', { count: reviewCount }),
+  }
+  // The Google card shows the same live figures as the headline.
+  const portals = (tHome.raw('portals') as ReviewPortal[]).map((portal) =>
+    portal.id === 'google' ? { ...portal, rating: headline.rating, basis: headline.count } : portal,
+  )
   const stats = tHome.raw('stats') as Stat[]
   const publicPath = localizePath('/reviews', language)
   const pageUrl = `${SITE.url}/${language}${publicPath}`
-  const ratingLabel = language === 'de' ? rating.toString().replace('.', ',') : rating.toFixed(1)
   const provenexpert = portals.find((portal) => portal.id === 'provenexpert')
-  const screenshots = listOriginalReviewScreenshots(language)
+  const maklersieger = t.raw('seals.maklersieger') as SealCopy
   const wall = reviews.map((item): WallReview => ({
     id: item.id,
     author: item.author,
@@ -116,17 +127,8 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
         </div>
       </section>
 
-      <section className="py-16 md:py-24">
-        <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-7 lg:px-12">
-          <ReviewScoreboard
-            headline={headline}
-            stats={stats}
-            ratingSuffix={tHome('ratingSuffix')}
-            claimTitle={t('claimTitle')}
-            claimText={t('claimText')}
-          />
-        </div>
-      </section>
+      {/* Runde 4: Die Seite beginnt mit einem Kundenvideo. */}
+      <TestimonialSpotlight id="markus-burkhard" anchorId="kundenvideo" />
 
       <section id="portale" className="border-border bg-muted/45 border-y py-16 md:py-24">
         <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-7 lg:px-12">
@@ -150,6 +152,20 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
             <p className="max-w-3xl text-pretty">{tHome('portalNote')}</p>
             <p className="whitespace-nowrap">{tHome('asOf')}</p>
           </div>
+          <GuideLink id="immonation-experiences" className="mt-6" />
+        </div>
+      </section>
+
+      <section id="uebersicht" className="py-16 md:py-24">
+        <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-7 lg:px-12">
+          <ReviewScoreboard
+            headline={headline}
+            stats={stats}
+            ratingSuffix={tHome('ratingSuffix')}
+            claimTitle={t('claimTitle')}
+            claimText={t('claimText')}
+            seal={{ label: maklersieger.title, alt: maklersieger.alt, open: maklersieger.open }}
+          />
         </div>
       </section>
 
@@ -194,17 +210,11 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
         </div>
       </section>
 
-      <ReviewScreenshotGallery
-        screenshots={screenshots}
-        title={t('screenshots.title')}
-        note={t('screenshots.note')}
-      />
-
       <ReviewSeals
         title={t('seals.title')}
         intro={t('seals.intro')}
         note={t('seals.note')}
-        maklersieger={t.raw('seals.maklersieger') as SealCopy}
+        maklersieger={maklersieger}
         maklersiegel={t.raw('seals.maklersiegel') as SealCopy}
         provenexpert={{
           ...(t.raw('seals.provenexpert') as SealCopy),

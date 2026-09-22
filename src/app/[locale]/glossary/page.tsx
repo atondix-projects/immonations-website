@@ -64,7 +64,7 @@ export async function generateMetadata({
     locale,
     path: '/glossary',
     localizedPaths: { de: '/lexikon', en: '/glossary' },
-    title: `${copy.title} | Immonation`,
+    title: copy.title,
     description: copy.description,
   })
 }
@@ -79,7 +79,7 @@ export default async function GlossaryPage({ params }: { params: Promise<{ local
   if (!route) notFound()
   const pageUrl = `${SITE.url}/${locale}${route.paths[locale]}`
   return (
-    <main className="bg-background">
+    <div className="bg-background">
       <JsonLd
         data={[
           breadcrumbList([
@@ -109,6 +109,6 @@ export default async function GlossaryPage({ params }: { params: Promise<{ local
         text={copy.ctaText}
         primary={{ label: copy.ctaLabel, href: '/property-valuation' }}
       />
-    </main>
+    </div>
   )
 }

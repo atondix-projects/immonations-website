@@ -6,7 +6,9 @@ import { JsonLd } from '@/components/site/json-ld'
 import { CatalogPage } from '@/components/site/templates/catalog-page'
 import { routing } from '@/i18n/routing'
 import { getSituationGuide, listAllSituationGuides } from '@/lib/content/situations'
-import { getRouteById } from '@/lib/routing/route-catalog'
+import { GuideLink } from '@/components/site/guides/guide-link'
+import { getCanonicalTarget, getRouteById } from '@/lib/routing/route-catalog'
+import { localizePath } from '@/lib/seo/routes'
 import { breadcrumbList, faqPage, service } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { SITE } from '@/lib/seo/site'
@@ -26,11 +28,15 @@ export async function generateMetadata({
   if (!guide) notFound()
   const routeRecord = getRouteById(`situation:${guide.translationKey}`)
   if (!routeRecord) notFound()
+  const canonicalTarget = getCanonicalTarget(routeRecord.id)
   return buildMetadata({
     locale,
     path: routeRecord.internal,
     localizedPaths: routeRecord.paths,
-    title: `${guide.title} | Immonation`,
+    canonicalPaths: canonicalTarget
+      ? { de: localizePath(canonicalTarget, 'de'), en: localizePath(canonicalTarget, 'en') }
+      : undefined,
+    title: guide.title,
     description: guide.description,
   })
 }
@@ -49,6 +55,8 @@ export default async function SituationPage({
   if (!routeRecord) notFound()
   const url = `${SITE.url}/${locale}${routeRecord.paths[locale]}`
   const isGerman = locale === 'de'
+  // Verweist diese Seite auf einen stärkeren Ratgeber, steht der Link direkt unter der Antwort.
+  const canonicalTarget = getCanonicalTarget(routeRecord.id)
 
   return (
     <>
@@ -84,6 +92,13 @@ export default async function SituationPage({
             : 'This step is clarified before marketing and documented transparently for everyone involved.',
         }))}
         faq={guide.faq}
+        preview={
+          canonicalTarget === '/sell-renovation-property' ? (
+            <div className="mx-auto w-full max-w-[1240px] px-6 pt-10 lg:px-10">
+              <GuideLink id="sell-renovation-property" />
+            </div>
+          ) : undefined
+        }
         cta={{
           title: isGerman
             ? 'Ihre Situation vertraulich besprechen'

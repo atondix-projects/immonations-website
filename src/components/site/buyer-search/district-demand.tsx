@@ -29,7 +29,7 @@ export function DistrictDemandSection({
   copy: DistrictDemandCopy
 }) {
   return (
-    <section className="bg-surface-dark py-18 text-white md:py-28">
+    <section id="stadtteile" className="bg-surface-dark scroll-mt-24 py-18 text-white md:py-28">
       <div className={CONTAINER}>
         <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
           <div>

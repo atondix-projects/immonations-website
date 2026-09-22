@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { GuideLink } from '@/components/site/guides/guide-link'
 import { ArrowUpRight, BadgeCheck, Star } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
@@ -11,6 +12,7 @@ import {
   type TestimonialId,
   type TestimonialStory,
 } from '@/lib/content/testimonials'
+import { formatGoogleRating, getGoogleRatingSummary } from '@/lib/content/google-reviews'
 import { AnimatedNumber } from '@/components/site/animated-number'
 import { ReviewRotator, type TestimonialVideoSlide } from './review-rotator'
 import { GOOGLE_PROFILE, ReviewPortalGrid, type ReviewPortal } from './review-portals'
@@ -54,9 +56,17 @@ export async function Reviews({ compact = false }: { compact?: boolean }) {
   const tVideo = await getTranslations('VideoDialog')
   const locale = await getLocale()
   const language = locale === 'en' ? 'en' : 'de'
-  const headline = t.raw('headline') as Headline
+  const googleRating = await getGoogleRatingSummary()
+  const headline: Headline = {
+    ...(t.raw('headline') as Headline),
+    rating: formatGoogleRating(googleRating.rating, language),
+    count: t('headline.count', { count: googleRating.reviewCount }),
+  }
   const stats = t.raw('stats') as Stat[]
-  const portals = t.raw('portals') as ReviewPortal[]
+  // The Google card shows the same live figures as the headline.
+  const portals = (t.raw('portals') as ReviewPortal[]).map((portal) =>
+    portal.id === 'google' ? { ...portal, rating: headline.rating, basis: headline.count } : portal,
+  )
   const visiblePortals = compact
     ? portals.filter((portal) => portal.kind === 'direct').slice(0, 5)
     : portals
@@ -229,9 +239,12 @@ export async function Reviews({ compact = false }: { compact?: boolean }) {
 
           {compact ? (
             <div className="mt-6 flex flex-wrap items-center justify-between gap-x-10 gap-y-3">
-              <Link href="/reviews" className={SECTION_LINK}>
-                {t('allProfilesLink')}
-              </Link>
+              <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+                <Link href="/reviews" className={SECTION_LINK}>
+                  {t('allProfilesLink')}
+                </Link>
+                <GuideLink id="immonation-experiences" />
+              </div>
               <p className="text-muted-foreground text-xs whitespace-nowrap">{t('asOf')}</p>
             </div>
           ) : (

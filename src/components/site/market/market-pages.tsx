@@ -40,7 +40,7 @@ export function MarketOverviewPage({ locale }: { locale: Locale }) {
   const labels = copy.labels
 
   return (
-    <main className="bg-background">
+    <div className="bg-background">
       <PageHero eyebrow={copy.hero.eyebrow} title={copy.hero.title} lede={copy.hero.lede} />
 
       <section className="border-border bg-muted/45 border-y py-10 md:py-12">
@@ -264,7 +264,7 @@ export function MarketOverviewPage({ locale }: { locale: Locale }) {
         primary={{ label: copy.cta.valuation, href: '/property-valuation' }}
         secondary={{ label: copy.cta.cityLink, href: '/locations' }}
       />
-    </main>
+    </div>
   )
 }
 
@@ -350,7 +350,7 @@ export function MarketDataPage({ locale }: { locale: Locale }) {
   const otherFactors = copy.factors.cards.slice(2)
 
   return (
-    <main data-market-data-report className="bg-background">
+    <div data-market-data-report className="bg-background">
       <PageHero
         eyebrow={copy.hero.eyebrow}
         title={copy.hero.title}
@@ -590,7 +590,7 @@ export function MarketDataPage({ locale }: { locale: Locale }) {
         primary={{ label: copy.cta.primary, href: '/property-valuation' }}
         secondary={{ label: copy.cta.secondary, href: '/appointment' }}
       />
-    </main>
+    </div>
   )
 }
 

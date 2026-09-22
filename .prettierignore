@@ -5,3 +5,5 @@ pnpm-lock.yaml
 public
 *.md
 *.mdx
+
+.claude/worktrees/

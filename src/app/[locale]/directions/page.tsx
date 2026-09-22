@@ -136,7 +136,7 @@ export async function generateMetadata({
     locale,
     path: '/directions',
     localizedPaths: { de: '/anfahrt', en: '/directions' },
-    title: `${copy.title} | Immonation`,
+    title: copy.title,
     description: copy.lede,
   })
 }
@@ -149,7 +149,7 @@ export default async function DirectionsPage({ params }: { params: Promise<{ loc
   const url = `${SITE.url}/${locale}${locale === 'de' ? '/anfahrt' : '/directions'}`
   const icons = [Car, Bus, Bike, Route]
   return (
-    <main className="bg-background">
+    <div className="bg-background">
       <JsonLd
         data={[
           breadcrumbList([
@@ -244,6 +244,6 @@ export default async function DirectionsPage({ params }: { params: Promise<{ loc
         text={copy.ctaText}
         primary={{ label: copy.cta, href: '/contact' }}
       />
-    </main>
+    </div>
   )
 }

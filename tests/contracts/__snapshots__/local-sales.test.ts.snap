@@ -1,0 +1,21 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`local sale pages (Runde 3, B2) > records what each page still needs before it can go live 1`] = `
+{
+  "apartment-erlangen": "ready",
+  "apartment-forchheim": "ready",
+  "apartment-fuerth": "ready",
+  "apartment-nuernberg": "ready",
+  "apartment-zirndorf": "ready",
+  "house-erlangen": "ready",
+  "house-forchheim": "ready",
+  "house-fuerth": "ready",
+  "house-nuernberg": "ready",
+  "house-zirndorf": "ready",
+  "land-erlangen": "ready",
+  "land-forchheim": "land-value, local-text",
+  "land-fuerth": "ready",
+  "land-nuernberg": "ready",
+  "land-zirndorf": "ready",
+}
+`;

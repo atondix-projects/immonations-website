@@ -35,7 +35,7 @@ export default async function HtmlSitemapPage({ params }: { params: Promise<{ lo
         }
 
   return (
-    <main className="bg-background">
+    <div className="bg-background">
       <PageHero eyebrow={labels.eyebrow} title={labels.title} lede={labels.lede} />
       <div className="mx-auto w-full max-w-[1240px] px-6 py-16 lg:px-10">
         {[...groups.entries()].map(([phase, routes]) => (
@@ -58,6 +58,6 @@ export default async function HtmlSitemapPage({ params }: { params: Promise<{ lo
           </section>
         ))}
       </div>
-    </main>
+    </div>
   )
 }

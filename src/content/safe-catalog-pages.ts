@@ -138,26 +138,35 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
   ),
   ai: define(
     {
-      title: 'Fragen Sie den Immonation-Assistenten',
-      lede: 'Antworten zu Verkauf, Bewertung, Ablauf, Provision und Finanzierung – rund um die Uhr als erste Orientierung.',
+      title: 'Unsere eigene Immobilien-KI',
+      lede: 'Wir haben eine eigene Immobilien-KI entwickelt, die Ihre Fragen rund um den Verkauf beantwortet und Ihnen zeigt, worauf es beim Verkauf Ihrer Immobilie wirklich ankommt.',
       answer:
-        'Die Demo zeigt, wie häufige Fragen strukturiert eingeordnet werden können. Sie ersetzt keine persönliche, rechtliche oder steuerliche Beratung und ist nicht mit unseren internen Systemen verbunden.',
-      sectionTitles: ['Bewertung & Preis', 'Verkaufsprozess', 'Persönlicher Termin'],
+        'Wir haben eine eigene Immobilien-KI entwickelt, die Ihre Fragen rund um den Verkauf beantwortet und Ihnen zeigt, worauf es beim Verkauf Ihrer Immobilie wirklich ankommt. So erhalten Sie schnell eine erste Orientierung, wie ein Verkauf ablaufen sollte. Die KI ersetzt keine Beratung und keine Einwertung vor Ort.',
+      sectionTitles: [
+        'Was die Immobilien-KI kann',
+        'Was sie bewusst nicht ersetzt',
+        'Der nächste Schritt: das persönliche Gespräch',
+      ],
       sectionTexts: [
-        'Der Assistent erklärt, welche Faktoren den Wert beeinflussen und warum ein Klickwert keine persönliche Bewertung ersetzt.',
-        'Fragen zu Unterlagen, Vermarktung, Käufersuche, Besichtigungen und Notar werden in den passenden Prozessschritt eingeordnet.',
-        'Wenn es konkret wird, führt der nächste Schritt zum persönlichen Gespräch mit unserem Team.',
+        'Sie beantwortet typische Fragen zu Bewertung, Unterlagen, Vermarktung, Besichtigungen, Provision und Notartermin und ordnet jede Frage dem passenden Schritt im Verkaufsprozess zu. So sehen Sie rund um die Uhr, worauf es bei Ihrer Immobilie ankommt.',
+        'Die KI ersetzt keine Beratung und keine Einwertung vor Ort. Sie dient der Orientierung und Klarstellung, wie ein Verkauf ablaufen sollte. Sie nennt keinen verbindlichen Wert und gibt keine Rechts- oder Steuerberatung.',
+        'Für den konkreten Ablauf und eine fundierte Einwertung, die tatsächlich zu Ihrer Immobilie passt, empfehlen wir das persönliche Gespräch mit uns – so lernen Sie unseren Verkaufsprozess genau kennen.',
       ],
       faq: [
+        {
+          question: 'Was kann ich die Immobilien-KI fragen?',
+          answer:
+            'Alles rund um den Verkauf – zum Beispiel: Was ist meine Immobilie wert? Wie hoch ist die Provision? Wie läuft der Verkauf ab? Kann ich diskret verkaufen?',
+        },
+        {
+          question: 'Ersetzt die KI die Bewertung vor Ort?',
+          answer:
+            'Nein. Die KI dient der Orientierung. Eine fundierte Einwertung, die zu Ihrer Immobilie passt, entsteht erst im persönlichen Gespräch und bei der Besichtigung.',
+        },
         {
           question: 'Erteilt der Assistent eine verbindliche Bewertung?',
           answer:
             'Nein. Er liefert allgemeine Orientierung. Eine belastbare Einschätzung entsteht erst aus Objekt, Lage, Zustand und Nachfrage.',
-        },
-        {
-          question: 'Werden meine Fragen gespeichert?',
-          answer:
-            'Die Vorschau übermittelt und speichert keine Eingaben. Die konkrete technische Ausgestaltung der finalen Version wird vor dem Livegang festgelegt.',
         },
         {
           question: 'Kann die KI einen Termin buchen?',
@@ -167,26 +176,35 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
       ],
     },
     {
-      title: 'Ask the Immonation assistant',
-      lede: 'Answers about sales, valuation, process, commission, and finance – available around the clock as a first orientation.',
+      title: 'Our own property AI',
+      lede: 'We have developed our own property AI that answers your questions about selling and shows you what really matters when you sell your property.',
       answer:
-        'The demo shows how common questions can be structured. It does not replace personal, legal, or tax advice and is not connected to our internal systems.',
-      sectionTitles: ['Valuation & price', 'The sales process', 'A personal conversation'],
+        'We have developed our own property AI that answers your questions about selling and shows you what really matters when you sell your property. It gives you a quick first orientation on how a sale should run. The AI does not replace advice or an on-site valuation.',
+      sectionTitles: [
+        'What the property AI can do',
+        'What it deliberately does not replace',
+        'The next step: a personal conversation',
+      ],
       sectionTexts: [
-        'The assistant explains which factors influence value and why a click-based estimate cannot replace a personal valuation.',
-        'Questions about documents, marketing, buyer searches, viewings, and the notary are placed into the appropriate process step.',
-        'When the situation becomes specific, the next step is a personal conversation with our team.',
+        'It answers typical questions about valuation, documents, marketing, viewings, commission, and the notary appointment, and places each question in the right step of the sales process. That way you can see around the clock what matters for your property.',
+        'The AI does not replace advice or an on-site valuation. It is there for orientation and to clarify how a sale should run. It does not give a binding value and does not provide legal or tax advice.',
+        'For the specific process and a sound valuation that genuinely fits your property, we recommend a personal conversation with us – that is how you get to know our sales process in detail.',
       ],
       faq: [
+        {
+          question: 'What can I ask the property AI?',
+          answer:
+            'Anything about selling – for example: What is my property worth? How high is the commission? How does the sale work? Can I sell discreetly?',
+        },
+        {
+          question: 'Does the AI replace the on-site valuation?',
+          answer:
+            'No. The AI is for orientation. A sound valuation that fits your property only comes from a personal conversation and a viewing.',
+        },
         {
           question: 'Does the assistant provide a binding valuation?',
           answer:
             'No. It offers general orientation. A robust assessment combines the property, location, condition, and demand.',
-        },
-        {
-          question: 'Are my questions stored?',
-          answer:
-            'The preview does not transmit or store inputs. The final technical setup will be defined before launch.',
         },
         {
           question: 'Can the AI book an appointment?',
@@ -742,15 +760,21 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
   ),
   video: define(
     {
-      title: 'Immobilienvideo als Teil der Präsentation',
-      lede: 'Ein Objektvideo übersetzt Raum, Lage und Nutzung in eine klare Erzählung. Es ergänzt Fotos, Grundrisse und 360°-Tour.',
+      title: 'Immobilien werden inszeniert, nicht nur inseriert',
+      lede: 'Ein Objektvideo übersetzt Raum, Lage und Nutzung in eine klare Erzählung. Es ergänzt Fotos, Grundrisse und 360°-Rundgang – als Film für die Website und als Kurzvideo für Social Media.',
       answer:
-        'Vor dem Dreh werden Zielgruppe, Kernaussage, sensible Bereiche und Formate festgelegt. Nach Aufnahme und Schnitt prüft der Eigentümer die Fassung vor der Veröffentlichung.',
-      sectionTitles: ['Konzept & Aufnahme', 'Schnitt & Freigabe', 'Varianten & Verteilung'],
+        'Video-Marketing heißt bei Immonation: Wir drehen die Immobilie als Film, schneiden daraus Hochformat-Clips für Instagram, TikTok und YouTube Shorts und spielen beides dort aus, wo die passenden Käufer suchen. Vor dem Dreh legen wir Zielgruppe, Kernaussage und sensible Bereiche fest; vor der Veröffentlichung gibt der Eigentümer jede Fassung frei.',
+      sectionTitles: [
+        'Warum Video verkauft',
+        'Konzept & Aufnahme',
+        'Schnitt & Freigabe',
+        'Kurzvideos & Reichweite',
+      ],
       sectionTexts: [
-        'Dramaturgie, Motive, Licht und Privatsphäre werden aus dem Objekt abgeleitet.',
-        'Langfassung, Hochformat und kurze Ausschnitte entstehen aus geprüftem Material.',
-        'Jeder freigegebene Kanal erhält ein geeignetes Format in einer konsistenten Objektgeschichte.',
+        'Käufer entscheiden emotional. Ein Film zeigt Raumfolge, Licht und Wohngefühl, die ein Foto nicht transportiert – und filtert Interessenten vor, bevor sie zur Besichtigung kommen.',
+        'Dramaturgie, Motive, Licht und Privatsphäre werden aus dem Objekt abgeleitet. Wie genau Lage und private Bereiche zu sehen sind, legen Sie vor dem Dreh mit uns fest.',
+        'Aus geprüftem Material entstehen Langfassung, Hochformat und kurze Ausschnitte. Der Eigentümer sieht jede Fassung vor der Veröffentlichung.',
+        '9:16-Cuts laufen auf Instagram, TikTok und YouTube Shorts sowie auf der Website und erreichen so auch Käufer, die (noch) nicht aktiv in Portalen suchen.',
       ],
       faq: [
         {
@@ -766,31 +790,57 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
           question: 'Ersetzt Video Fotos und Pläne?',
           answer: 'Nein. Es ergänzt sie um Bewegung, Raumfolge und Atmosphäre.',
         },
+        {
+          question: 'Wo wird das Video gezeigt?',
+          answer:
+            'Auf der Website, im Exposé und als Kurzvideo auf Instagram, TikTok und YouTube Shorts – jeweils nur auf den Kanälen, die Sie freigeben.',
+        },
+        {
+          question: 'Ist die Lage im Video erkennbar?',
+          answer:
+            'Nur so genau, wie Sie es freigeben. Straßennamen, Hausnummern und private Details lassen wir auf Wunsch weg.',
+        },
       ],
     },
     {
-      title: 'Property video as part of the presentation',
-      lede: 'A property video turns space, location, and use into a clear story. It complements photography, plans, and 360° tours.',
+      title: 'Properties are staged, not just listed',
+      lede: 'A property video turns space, location, and use into a clear story. It complements photography, floor plans, and the 360° tour – as a film for the website and as short clips for social media.',
       answer:
-        'Audience, central message, sensitive areas, and formats are agreed before filming. The owner reviews the edit before publication.',
-      sectionTitles: ['Concept & capture', 'Edit & approval', 'Variants & distribution'],
+        'At Immonation, video marketing means we film the property, cut vertical clips for Instagram, TikTok, and YouTube Shorts, and publish both where the right buyers are looking. Before filming we agree the audience, the central message, and sensitive areas; before publication the owner approves every edit.',
+      sectionTitles: [
+        'Why video sells',
+        'Concept & capture',
+        'Edit & approval',
+        'Short clips & reach',
+      ],
       sectionTexts: [
-        'Story, imagery, light, and privacy follow the property.',
-        'Long-form, vertical, and short edits are made from checked footage.',
-        'Each approved channel receives a suitable format within one consistent property story.',
+        'Buyers decide emotionally. A film shows the flow of rooms, the light, and the feel of living there in a way a photo cannot – and pre-qualifies prospects before they come to a viewing.',
+        'Story, imagery, light, and privacy follow the property. How much of the location and private areas can be seen is agreed with you before filming.',
+        'Long-form, vertical, and short edits are made from checked footage. The owner sees every edit before publication.',
+        '9:16 cuts run on Instagram, TikTok, and YouTube Shorts as well as on the website, reaching buyers who are not (yet) searching the portals.',
       ],
       faq: [
         {
-          question: 'Does every property receive a video?',
-          answer: 'That depends on the property, audience, approval, and appropriate strategy.',
+          question: 'Does every property get a video?',
+          answer: 'That depends on the property, audience, approval, and a sensible strategy.',
         },
         {
-          question: 'Who approves it?',
-          answer: 'The owner reviews the edit and channels before publication.',
+          question: 'Who approves the video?',
+          answer: 'The owner reviews the edit and the channels before publication.',
         },
         {
-          question: 'Does video replace photographs and plans?',
-          answer: 'No. It adds movement, sequence, and atmosphere.',
+          question: 'Does video replace photos and plans?',
+          answer: 'No. It adds movement, the flow of rooms, and atmosphere.',
+        },
+        {
+          question: 'Where is the video shown?',
+          answer:
+            'On the website, in the exposé, and as short clips on Instagram, TikTok, and YouTube Shorts – only on the channels you approve.',
+        },
+        {
+          question: 'Can the location be identified in the video?',
+          answer:
+            'Only as precisely as you approve. We leave out street names, house numbers, and private details on request.',
         },
       ],
     },
@@ -858,29 +908,28 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
   group: define(
     {
       title: 'Die Gesellschaften der Immonation-Gruppe',
-      lede: 'Vier rechtlich eigenständige Gesellschaften werden mit ihren öffentlich beschriebenen Rollen gezeigt. Vertragspartner und Ansprechpartner bleiben ausdrücklich benannt.',
+      lede: 'Drei rechtlich eigenständige Gesellschaften bilden die Immonation-Gruppe – von der operativen Vermittlung über die vermögensverwaltende Gesellschaft bis zur Muttergesellschaft. Vertragspartner und Ansprechpartner bleiben ausdrücklich benannt.',
       answer:
-        'Zur Gruppe gehören Immonation GmbH, Immonation Capital Holding GmbH, IN Beteiligungs GmbH und Dream Living GmbH. Die Profile beschreiben öffentlich kommunizierte Schwerpunkte, nicht den gesamten Immobilienlebenszyklus.',
+        'Zur Gruppe gehören die Immonation GmbH als operative Gesellschaft, die IN Beteiligungs GmbH als vermögensverwaltende Gesellschaft und die Immonation Capital Holding GmbH als Muttergesellschaft. Ihr Ansprechpartner für Bewertung und Verkauf ist die Immonation GmbH.',
       sectionTitles: [
-        'Immonation GmbH',
-        'Immonation Capital Holding GmbH',
-        'IN Beteiligungs GmbH',
-        'Dream Living GmbH',
+        'Immonation GmbH – operative Gesellschaft',
+        'IN Beteiligungs GmbH – vermögensverwaltende Gesellschaft',
+        'Immonation Capital Holding GmbH – Muttergesellschaft',
       ],
       sectionTexts: [
-        'Immobilienvermittlung, Bewertung und Vermarktungsbegleitung.',
-        'Öffentlich als Mutter- und Holdinggesellschaft der Gruppe beschrieben.',
-        'Öffentlich mit Immobilienankauf und Projektentwicklung beschrieben.',
-        'Öffentlich mit der Revitalisierung renovierungsbedürftiger Immobilien beschrieben.',
+        'Die Immonation ist die operative Gesellschaft der Gruppe und auf die Vermittlung von bebauten und unbebauten Grundstücken sowie von Eigentumswohnungen und Häusern spezialisiert. Als einzige operative Gesellschaft der Gruppe kauft, entwickelt und verkauft die Immonation darüber hinaus auch selbst Immobilien.',
+        'Die IN Beteiligung ist als vermögensverwaltende Gesellschaft tätig und erwirbt in der Metropolregion Nürnberg Immobilien mit Entwicklungspotenzial für den langfristigen Bestand. Die Objekte im Eigenbestand werden projektweise modernisiert und energetisch aufgewertet. Ziel der Gesellschaft ist es, bezahlbaren Wohnraum in der Region bereitzustellen – im Vordergrund steht dabei nicht die maximale Rendite, sondern, wie schon bei der Immonation, die maximale Zufriedenheit.',
+        'Die Immonation Capital Holding ist die Muttergesellschaft der Gruppe und bündelt die Beteiligungen an der Immonation und der IN Beteiligung. Sie verantwortet die strategische Ausrichtung, steuert das Beteiligungsportfolio und stellt den operativen Gesellschaften die kaufmännische, rechtliche und finanzielle Infrastruktur bereit. Zugleich ist die Holding aktiv auf der Suche nach Beteiligungen und Partnerschaften, die unser Kernprodukt sinnvoll erweitern – etwa in angrenzenden Feldern rund um Immobilie, Finanzierung und Dienstleistung.',
       ],
       faq: [
         {
-          question: 'Schließe ich mit der gesamten Gruppe einen Vertrag?',
-          answer: 'Nein. Maßgeblich ist die im Angebot oder Vertrag benannte Gesellschaft.',
+          question: 'Welche Gesellschaft ist für meinen Immobilienverkauf zuständig?',
+          answer:
+            'Vermittlung, Bewertung und Vermarktung liegen bei der Immonation GmbH. Die IN Beteiligungs GmbH hält eigenen Immobilienbestand, die Immonation Capital Holding GmbH ist die Muttergesellschaft der Gruppe.',
         },
         {
-          question: 'Sind externe Partner Teil der Gruppe?',
-          answer: 'Nicht automatisch. Kooperationen werden getrennt ausgewiesen.',
+          question: 'Schließe ich mit der gesamten Gruppe einen Vertrag?',
+          answer: 'Nein. Maßgeblich ist die im Angebot oder Vertrag benannte Gesellschaft.',
         },
         {
           question: 'Wer ist mein Ansprechpartner?',
@@ -890,29 +939,28 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
     },
     {
       title: 'The companies in the Immonation group',
-      lede: 'Four legally independent companies are shown with publicly described roles. The contracting entity and contact remain explicit.',
+      lede: 'Three legally independent companies make up the Immonation group – from the operating brokerage through the asset-holding company to the parent company. The contracting entity and contact remain explicit.',
       answer:
-        'The group comprises Immonation GmbH, Immonation Capital Holding GmbH, IN Beteiligungs GmbH, and Dream Living GmbH. The profiles describe published areas of focus, not the entire property lifecycle.',
+        'The group comprises Immonation GmbH as the operating company, IN Beteiligungs GmbH as the asset-holding company, and Immonation Capital Holding GmbH as the parent company. Your contact for valuation and sale is Immonation GmbH.',
       sectionTitles: [
-        'Immonation GmbH',
-        'Immonation Capital Holding GmbH',
-        'IN Beteiligungs GmbH',
-        'Dream Living GmbH',
+        'Immonation GmbH – operating company',
+        'IN Beteiligungs GmbH – asset-holding company',
+        'Immonation Capital Holding GmbH – parent company',
       ],
       sectionTexts: [
-        'Estate agency, valuation, and marketing support.',
-        'Publicly described as the parent and holding company.',
-        'Publicly described as focusing on acquisition and project development.',
-        'Publicly described as revitalising properties in need of renovation.',
+        'Immonation is the group’s operating company and specialises in brokering developed and undeveloped land as well as condominiums and houses. As the group’s only operating company, Immonation also buys, develops, and sells properties itself.',
+        'IN Beteiligung operates as an asset-holding company and acquires properties with development potential in the Nuremberg metropolitan region to hold for the long term. The properties it holds are modernised and upgraded for energy efficiency project by project. The company’s aim is to provide affordable housing in the region – the focus is not on maximum return but, as at Immonation, on maximum satisfaction.',
+        'Immonation Capital Holding is the group’s parent company and holds the stakes in Immonation and IN Beteiligung. It is responsible for the strategic direction, manages the investment portfolio, and provides the operating companies with commercial, legal, and financial infrastructure. The holding is also actively looking for investments and partnerships that sensibly extend our core product – for example in adjacent fields around property, financing, and services.',
       ],
       faq: [
         {
-          question: 'Do I contract with the entire group?',
-          answer: 'No. The relevant entity is the company named in the proposal or agreement.',
+          question: 'Which company handles my property sale?',
+          answer:
+            'Brokerage, valuation, and marketing sit with Immonation GmbH. IN Beteiligungs GmbH holds its own property portfolio, and Immonation Capital Holding GmbH is the parent company of the group.',
         },
         {
-          question: 'Are external partners part of the group?',
-          answer: 'Not automatically. Cooperations are presented separately.',
+          question: 'Do I contract with the entire group?',
+          answer: 'No. The relevant entity is the company named in the proposal or agreement.',
         },
         {
           question: 'Who is my contact?',
@@ -988,18 +1036,18 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
   engagement: define(
     {
       title: 'Engagement, das man nachsehen kann',
-      lede: 'Immonation unterstützt Sport und Bildung dort, wo es sichtbar ankommt — regional in Zirndorf und weltweit in Uganda. Jeder Partner hat die Zusammenarbeit selbst öffentlich gemacht, Sie können also alles nachlesen.',
+      lede: 'Immonation unterstützt Sport, Bildung und Familien dort, wo es sichtbar ankommt — regional in Zirndorf, weltweit in Uganda und mit dem Projekt „Schutz für Kinder“. Die Quellen sind auf dieser Seite verlinkt.',
       answer:
-        'Zwei Vorhaben tragen dieses Engagement. Seit Dezember 2025 ist Immonation Partner der Leichtathletikabteilung des TSV Zirndorf und fördert die Bundeskadertalente Eni Kuske und Amelie Giese sowie die gesamte Nachwuchsarbeit. Im April 2026 kam die Bildungsarbeit der Organisation Pateka in Uganda dazu, deren Schulgebühren Immonation mitträgt. Beide Partner haben die Zusammenarbeit selbst öffentlich gemacht — die Quellen sind auf dieser Seite verlinkt.',
+        'Drei Vorhaben tragen dieses Engagement. Seit Dezember 2025 ist Immonation Partner der Leichtathletikabteilung des TSV Zirndorf und fördert die Bundeskadertalente Eni Kuske und Amelie Giese sowie die gesamte Nachwuchsarbeit. Im April 2026 kam die Bildungsarbeit der Organisation Pateka in Uganda dazu, deren Schulgebühren Immonation mitträgt. Außerdem hat Immonation rund 60 Exemplare der Aufklärungs-Auslage „Kindern eine Krankheit erklären“ des Projekts „Schutz für Kinder“ gesponsert. TSV Zirndorf und Pateka haben die Zusammenarbeit selbst öffentlich gemacht — die Quellen sind auf dieser Seite verlinkt.',
       sectionTitles: [
         'TSV Zirndorf Leichtathletik',
         'Bildungsunterstützung in Uganda',
-        'Alles aus erster Hand',
+        'Kindern eine Krankheit erklären',
       ],
       sectionTexts: [
         'Partner der Leichtathletikabteilung seit Dezember 2025 — mit Athletensponsoring für Eni Kuske und Amelie Giese und einer Zuwendung an die Nachwuchsarbeit.',
         'Seit April 2026 trägt Immonation die Schulgebühren der Organisation Pateka mit — von Pateka selbst öffentlich dokumentiert.',
-        'Jede Angabe hier stammt vom Partner selbst und ist verlinkt. Bilder und Filme zeigen wir nur mit Freigabe — bei jungen Athletinnen selbstverständlich.',
+        'Rund 60 gesponserte Exemplare der Aufklärungs-Auslage des Projekts „Schutz für Kinder“ — für Familien, in denen eine Diagnose alles verändert.',
       ],
       faq: [
         {
@@ -1010,7 +1058,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         {
           question: 'Woher stammen die Angaben auf dieser Seite?',
           answer:
-            'Von den Partnern selbst: dem TSV Zirndorf und der Organisation Pateka. Beide Bekanntgaben sind hier verlinkt, Zahlen nennen wir nur, wenn sie dort stehen.',
+            'Die Angaben zu TSV Zirndorf und Pateka stammen von den Partnern selbst; beide Bekanntgaben sind hier verlinkt. Das Sponsoring für „Schutz für Kinder“ beschreiben wir selbst und verlinken das Projekt.',
         },
         {
           question: 'Wie werden Bildrechte behandelt?',
@@ -1021,18 +1069,18 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
     },
     {
       title: 'Support you can look up',
-      lede: 'Immonation backs sport and education where it visibly lands — locally in Zirndorf and internationally in Uganda. Every partner made the collaboration public themselves, so you can read all of it first-hand.',
+      lede: 'Immonation backs sport, education and families where it visibly lands — locally in Zirndorf, internationally in Uganda and through the “Schutz für Kinder” project. The sources are linked on this page.',
       answer:
-        'Two commitments carry this work. Since December 2025 Immonation has been a partner of the athletics division at TSV Zirndorf, backing national squad talents Eni Kuske and Amelie Giese along with the entire youth programme. In April 2026 education support in Uganda joined it: Immonation helps cover school fees through the organisation Pateka. Both partners made the collaboration public themselves — the sources are linked on this page.',
+        'Three commitments carry this work. Since December 2025 Immonation has been a partner of the athletics division at TSV Zirndorf, backing national squad talents Eni Kuske and Amelie Giese along with the entire youth programme. In April 2026 education support in Uganda joined it: Immonation helps cover school fees through the organisation Pateka. Immonation has also sponsored around 60 copies of the information booklet “Kindern eine Krankheit erklären” from the “Schutz für Kinder” project. TSV Zirndorf and Pateka made the collaboration public themselves — the sources are linked on this page.',
       sectionTitles: [
         'TSV Zirndorf Athletics',
         'Education support in Uganda',
-        'Everything first-hand',
+        'Explaining an illness to children',
       ],
       sectionTexts: [
         'Partner of the athletics division since December 2025 — with athlete sponsorship for Eni Kuske and Amelie Giese and a contribution to the youth programme.',
         'Since April 2026 Immonation helps cover school fees through the organisation Pateka — documented publicly by Pateka themselves.',
-        'Every statement here comes from the partner and is linked. Photos and films appear only with permission — for young athletes, as a matter of course.',
+        'Around 60 sponsored copies of the “Schutz für Kinder” information booklet — for families in which a diagnosis changes everything.',
       ],
       faq: [
         {
@@ -1043,7 +1091,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         {
           question: 'Where do the details on this page come from?',
           answer:
-            'From the partners themselves: TSV Zirndorf and the organisation Pateka. Both announcements are linked here, and figures appear only where the source states them.',
+            'The details on TSV Zirndorf and Pateka come from the partners themselves; both announcements are linked here. We describe the “Schutz für Kinder” sponsorship ourselves and link to the project.',
         },
         {
           question: 'How are image rights handled?',

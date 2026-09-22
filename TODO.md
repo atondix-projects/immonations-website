@@ -6,9 +6,10 @@ This is the only active project TODO. Add new work here only after confirming th
 already implemented. Source records under `docs/source-material/` may describe historical gaps or
 publication gates; they are evidence, not parallel backlogs.
 
-Current baseline (2026-09-05): format check, lint, typecheck and the production build
-(426 static pages) pass. 90 of 91 unit tests pass; the two contract suites that read
-`assets/` are the exception — see the environment note below.
+Current baseline (2026-09-22, branch `feat/local-sale-pages`): format check, lint, typecheck,
+all 235 unit/contract tests (28 files), the production build (463 static pages) and the full
+Playwright suite (80 tests) pass. `assets/` is present on this checkout again, so the two asset
+suites pass too — the environment note below still applies to fresh clones.
 
 > **Environment note (2026-09-05).** `node_modules` is pnpm-managed and no `package-lock.json`
 > is tracked. `pnpm-lock.yaml` was removed from the repository on request and is now
@@ -52,7 +53,7 @@ items below remain open.
     and both films, for the public site in DE + EN.
   - [x] **TSV videos — audio reviewed 2026-09-03.** Nothing said in either film contradicts the
     confidentiality agreement or the claims on the page.
-  - [ ] **Objektvideo Wörnitzstraße — confirm the location precision.** The 38 s property tour on
+  - [x] **Objektvideo Wörnitzstraße — approved as it stands by the project owner (2026-09-22).** The 38 s property tour on
     `/social` (`public/videos/property-tours/nuernberg-woernitzstrasse.mp4`) carries a burnt-in
     title card naming Großreuth bei Schweinau, and the house number is briefly legible in the
     opening shot. The reference record publishes at `city-area`, and the page copy stays at
@@ -79,8 +80,8 @@ items below remain open.
   Profilraster ausschließlich clientseitig hinter Consent- und Bot-Prüfung, Instagram verlangt
   für Profilinhalte ein Login. Wenn Beiträge mit mehr Reichweite gewünscht sind, genügen
   URL + Aufrufzahl je Beitrag — Eintrag in `POSTS` und `pnpm social:thumbnails`, fertig.
-  Der vierte YouTube-Short (`qx4Q31CrpM0`, 147 Aufrufe) stünde vor diesen dreien, bleibt aber
-  bis zur Ortsgenauigkeits-Freigabe für die Wörnitzstraße zurückgehalten (Punkt oben).
+  Der vierte YouTube-Short (`qx4Q31CrpM0`, 147 Aufrufe) stünde vor diesen dreien; die
+  Wörnitzstraße ist seit 2026-09-22 freigegeben, er kann also aufgenommen werden.
 - [ ] **Stichtag der Aufrufzahlen vereinheitlichen.** `SOCIAL_METRICS_CAPTURED_ON` steht auf
   2026-09-04 und wird an der Wand als „Stand" ausgewiesen. Die Zahlen der drei zuletzt
   aufgenommenen YouTube-Videos wurden am 2026-09-05 abgelesen. Die Angabe ist damit
@@ -122,8 +123,8 @@ items below remain open.
   (`src/lib/content/drklein-tools.ts`); der Listener bleibt bestehen und übernimmt automatisch,
   sobald Dr. Klein die Gegenstelle nachliefert. Bei Dr. Klein anfragen, ob sie das Parent-Skript
   bereitstellen — dann fallen die Festhöhen weg.
-- [ ] **Datenschutzerklärung um Dr. Klein ergänzen.** Auf `/financing` und der Startseite laufen
-  jetzt eingebettete Dr. Klein Module (Bauzinschart, Bauzinsrechner, Hauskreditrechner,
+- [ ] **Datenschutzerklärung um Dr. Klein ergänzen.** Auf `/financing` laufen
+  eingebettete Dr. Klein Module (seit 2026-09-21 nicht mehr auf der Startseite) (Bauzinschart, Bauzinsrechner, Hauskreditrechner,
   Online-Banner). Sie laden erst nach Einwilligung, übertragen dann aber IP-Adresse und
   Gerätedaten an `immonation-gmbh.drklein-plattform.de`. `CookieConsent.text` nennt sie bereits
   in beiden Sprachen; der Abschnitt zu externen Medien in `LegalPrivacy` noch nicht. Muss mit in
@@ -217,12 +218,71 @@ person can close. Run `python scripts/content-governance-report.py` for the curr
     manifest but not the files and `scripts/verify-ek-source-assets.py` cannot reproduce the
     hash check. Choosing that location is an open decision.
 
+## Client change rounds 3–5 + 7 guide pages (received 2026-09-21)
+
+Full plan with the status of each item, the registration recipe, verification and the asset brief:
+`assets/new-plan/IMPLEMENTATION_PLAN.md` (gitignored, like all of `assets/`). Decisions taken
+2026-09-21: the 7 pages ship in DE **and** EN; the missing table columns (Makler, Bedarfsausweis) come verbatim from
+the updated `assets/Immonation_Master_Prototyp.html` (2026-09-21); the price atlas + valuation tool counts as done; keep
+"eigener Architekt" (client confirmation); the review figures on `/immonation-erfahrungen` use the
+PDF as written (4,9/230, 300+ on 10 portals); confirmed 2026-09-22: the company is
+"IN Beteiligungs GmbH", the English translations are approved, and the legal facts in the guides
+have been checked; Runde 3 Teil B stays a roadmap. Assets resolved:
+group logos come from `assets/Logos Unternehnemensgruppe/`; `/reviews` reuses an existing
+testimonial video; `/video` reuses `nuernberg-woernitzstrasse.mp4` (approved); the engagement
+image stays a placeholder. Awards, "rund 60 Exemplare" and the new-build figures are confirmed as
+written.
+
+- [x] Commit the current WIP (price atlas valuation and the intro video are both done, company-group rename, live review figures).
+- [x] **Company group:** remove Dream Living completely (`company-group.tsx`, `messages/*`,
+  `public/images/group/dream-living.webp`, `/group`, `llms*.txt`, JSON-LD). Put in the three
+  Runde 4 texts (DE + EN). Make the homepage graphic an org chart.
+- [x] **`/reviews` in the new order:** customer video → portal profiles → overview block (300+ · 10 portals ·
+  5,0 · Maklersieger) → Google reviews. Remove `ReviewScreenshotGallery`.
+- [x] **`/ai` (Immobilien-KI):** expand with the core message and the disclaimer from Runde 4, plus FAQ.
+- [x] **7 guide pages** (DE slug → content from the PDF, no menu entry, own meta, `FAQPage` +
+  `BreadcrumbList`): `/spekulationssteuer-immobilie`, `/immobilie-verkaufen-ohne-makler`,
+  `/immobilienpreise-nuernberg-2026` (table from `price-atlas-data.ts`),
+  `/energieausweis-pflicht-kosten`, `/immobilie-verkaufen-checkliste-unterlagen`,
+  `/sanierungsbeduerftige-immobilie-verkaufen`, `/immonation-erfahrungen`. Register them in
+  `pathnames.ts` + `route-catalog.ts`, and add them to `llms.txt` / `llms-full.txt`.
+- [x] **Homepage guide section** „Ratgeber – Antworten für Ihren Verkauf" with 7 cards, right after
+  the new-build section (as in the prototype), plus contextual links (prices ↔ price atlas,
+  renovation ↔ staging, Erfahrungen ↔ reviews).
+- [x] **Homepage new-build section** "Neubau – exklusiver Vertriebszugang" (Runde 5; never name a
+  developer, no menu entry).
+- [x] **`/engagement`:** block "Kindern eine Krankheit erklären" with a link to schutzfuerkinder.de and an image placeholder.
+- [x] **Homepage:** a more visual KPI strip, a calmer background for "Darum Immonation", and the financing block cut down to a teaser.
+- [x] **Navigation:** "Nachfrage nach Stadtteil / Suchprofile" as item 03 in the Immonation menu, above Partnermakler.
+- [x] **References:** Herzogenaurach Schützengraben → apartment, Zirndorf Carl-Benz-Straße → commercial.
+  - [x] Zirndorf Gutenbergstraße (mid-terrace) and Marienbader Str. (single-family home) confirmed as
+    filed by the project owner (2026-09-22).
+- [x] **`/video`:** expanded, with the Wörnitzstraße tour as the reference video.
+- [ ] **Selling situations (Runde 3):** the 12 situation pages still need real guide copy. On hold: the project
+  owner is clarifying source copy with the client (2026-09-22).
+- [x] Tests in the existing `PDF-*` scheme (`PDF-R3-…`, `PDF-R4-…`, `PDF-R5-…`, `PDF-G-…`) in
+  `tests/e2e/andreas-pdf.spec.ts` / `tests/contracts/andreas-pdf.test.ts`. Also a contract test
+  asserting that the `/immonation-erfahrungen` figures match the `google-reviews.ts` fallback.
+- [ ] **Roadmap (Runde 3 Teil B)** — plan: `assets/new-plan/PLAN_money-pages-and-guides.md`.
+  - [x] Phase A: 15 local sale pages (5 cities × Haus/Wohnung/Grundstück) with data gate, hidden.
+  - [x] Phase B draft: local texts for 14 pages (Grundstück Forchheim has no land values).
+  - [x] Phase B review → publish: 14 pages live (sitemap, `llms.txt`, city-hub and cross-city
+    links); review fixes 2026-09-22 (15 static pathnames, texts server-only, three unbacked
+    claims removed, land-specific process/CTA).
+  - [ ] Grundstück Forchheim stays hidden until a Bodenrichtwert range for Forchheim is sourced.
+  - [ ] Phase C: 10 cornerstone guides; Erbe/Scheidung/vermietete Wohnung become main pages.
+  - [ ] Not scheduled: individual text for the 119 district pages, annual market report,
+    `RealEstateAgent`/`RealEstateListing` schema, named author bylines. (VideoObject: done.)
+
 ## P2 — product decisions (taken 2026-09-03)
 
 All four were decided on 2026-09-03. They are now scoped work, not open questions. None should
 start before the P0 blockers they depend on are closed.
 
-- [ ] **Build the Immonation Assistant, full version with lead capture.** Answers grounded in the
+- [ ] **Build the Immonation Assistant, full version with lead capture.** **Launch gate (2026-09-21):** `/ki` and the
+  homepage teaser now describe the assistant as a finished product (no "preview"/"demo" wording), on
+  the owner's word that it ships before the site is released. Do not release the site with the
+  demo still behind that copy. Answers grounded in the
   approved corpus only (FAQ registries, the 77-entry glossary, catalog pages, `llms-full.txt`),
   with an explicit refusal boundary outside it, plus qualification and routing into the existing
   valuation and contact flows.

@@ -193,7 +193,7 @@ When you add a new sub-page under `src/app/[locale]/...`:
    ]} />
    ```
 3. **Update `routing.pathnames`** in `src/i18n/routing.ts` if the URL slug differs by locale.
-4. **Update `STATIC_ROUTES`** in `src/lib/seo/routes.ts` so the sitemap picks the page up. (Dynamic routes — blog posts, services — are sourced automatically via `listAllPosts` / `listAllServices`.)
+4. **Update `STATIC_ROUTES`** in `src/lib/routing/route-catalog.ts` so the sitemap picks the page up (`src/lib/seo/routes.ts` only exports `localizePath`). (Dynamic routes — blog posts, services — are sourced automatically via `listAllPosts` / `listAllServices`.)
 5. **Add translation keys** to both `messages/de.json` and `messages/en.json`.
 6. **Service pages**: include a FAQ section and emit `faqPage()` JSON-LD. This is the AEO win.
 7. **`params` is async in Next.js 16** — always `const { locale } = await params`.

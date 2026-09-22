@@ -190,8 +190,17 @@ export async function AwardsContent({ locale }: { locale: Locale }) {
   )
 }
 
-export async function VideoContent() {
-  return <PremiumMarketing />
+/**
+ * `/video`: Runde 3 wünscht ein Referenzvideo. Es läuft derselbe freigegebene
+ * Objektfilm wie auf `/social` (Wörnitzstraße) — vor der Leistungsübersicht.
+ */
+export async function VideoContent({ locale }: { locale: Locale }) {
+  return (
+    <>
+      <PropertyTourSection locale={locale} />
+      <PremiumMarketing />
+    </>
+  )
 }
 
 export async function SocialContent({ locale }: { locale: Locale }) {

@@ -127,8 +127,8 @@
     },
     "group": {
       "eyebrow": "Company group",
-      "title": "Four companies. Clear responsibilities.",
-      "text": "Immonation GmbH is part of a group of four legally independent companies. Brokerage, holding, acquisition and project development, and revitalisation are clearly separated.",
+      "title": "Three companies. Clear responsibilities.",
+      "text": "Immonation GmbH is part of a group of three legally independent companies: the operating Immonation GmbH, the asset-holding IN Beteiligungs GmbH and Immonation Capital Holding GmbH as the parent company.",
       "link": "Explore the company group",
       "imageAlt": "Northdata network diagram showing Immonation GmbH and connected companies",
       "caption": "Publicly displayed relationships in the company network.",
@@ -147,7 +147,7 @@
   },
   "PartnerAgentsPage": {
     "metadata": {
-      "title": "Become a partner agent in Nuremberg, Fürth & Erlangen | Immonation",
+      "title": "Become a partner agent in Nuremberg, Fürth & Erlangen",
       "description": "Partner with Immonation without a monthly fee. Choose from two success-based compensation models and use our complete property marketing package.",
       "keywords": [
         "become a partner estate agent",
@@ -1087,7 +1087,7 @@
   },
   "FaqPage": {
     "metadata": {
-      "title": "Frequently asked questions about selling property | Immonation Nuremberg",
+      "title": "Frequently asked questions about selling property in Nuremberg",
       "description": "Commission, process, documents, timelines, taxes: the most important questions about selling property in Nuremberg, Fürth, Erlangen & Zirndorf — answered clearly by Immonation."
     },
     "eyebrow": "Resources",
@@ -1199,7 +1199,7 @@
           "On the social media page and the home page we embed posts from our own TikTok, Instagram and YouTube channels. These embeds are loaded only once you explicitly start a video (two-click solution). The preview images are served from our own server; until you click, no connection to the platforms is established. When you start a video, your IP address as well as browser and device information are transmitted to the respective provider, and that provider may store or read information on your device. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), which you give by starting a video or via \"Enable all videos\" and can withdraw at any time with effect for the future by clearing the stored choice in your browser.",
           "The providers are TikTok Technology Limited (Ireland), Meta Platforms Ireland Limited (Instagram) and Google Ireland Limited (YouTube). Transfers to third countries, in particular the United States and, in TikTok’s case, also China, cannot be ruled out. YouTube videos are embedded via youtube-nocookie.com in privacy-enhanced mode. The providers’ privacy notices apply: TikTok (https://www.tiktok.com/legal/privacy-policy), Instagram (https://privacycenter.instagram.com/policy) and Google (https://policies.google.com/privacy).",
           "The 360° tour is likewise loaded only after a click. Links to Google, Trustpilot, Instagram, TikTok and Facebook lead to external providers with their own privacy policies.",
-          "The testimonials page retrieves current public Google reviews server-side through the Elfsight review feed already used by Immonation. Profile images can load directly from Google, which transfers your IP address to Google. Elfsight's privacy policy (https://elfsight.com/privacy-policy/) applies to the feed; Google's privacy policy (https://policies.google.com/privacy) applies to profile images and destination links."
+          "We retrieve current public Google reviews, the overall rating and the review count server-side, directly from our own business profile through the Google Business Profile API, and cache them on our server. No visitor data is sent to Google for this. Reviewer profile images can load directly from Google, which transfers your IP address to Google. Google's privacy policy (https://policies.google.com/privacy) applies to profile images and destination links."
         ]
       },
       {
@@ -2008,7 +2008,7 @@
       "headline": {
         "platform": "Google",
         "rating": "4.9",
-        "count": "230reviews",
+        "count": "{count} reviews",
         "link": "Read all Google reviews"
       },
       "stats": [
@@ -2043,7 +2043,7 @@
           "name": "Google",
           "rating": "4.9",
           "scale": "/ 5",
-          "basis": "230reviews",
+          "basis": "230 reviews",
           "kind": "direct"
         },
         {
@@ -2176,73 +2176,33 @@
       "metricsNote": "View counts as reported by each platform, partly rounded, as of {date}.",
       "clipNote": "The most-watched property post per channel, playable right here. View counts as reported by each platform, partly rounded, as of {date}."
     },
-    "group": {
+    "companyGroup": {
       "eyebrow": "Company group",
-      "title": "The Immonation group: more than brokerage",
-      "intro": "Behind Immonation GmbH stands a group with complementary expertise — from brokerage and professional marketing to project development and investment.",
-      "link": "More about us →",
-      "companies": [
-        {
-          "name": "Immonation Capital Holding GmbH",
-          "role": "Holding company",
-          "text": "Bundles real-estate brokerage, professional marketing, project development, and investment under one roof."
-        },
-        {
-          "name": "IN Beteiligungs GmbH",
-          "role": "Acquisition & project development",
-          "text": "Acquires and develops properties with a focus on value appreciation and sustainable use."
-        },
-        {
-          "name": "Dream Living GmbH",
-          "role": "Revitalization",
-          "text": "Renovates properties in need of modernization, creating value for residents and neighborhoods."
-        }
-      ]
-    },
-    "partners": {
-      "eyebrow": "Network & group",
-      "title": "Verified partners and combined real-estate expertise",
-      "text": "We clearly separate external relationships from the companies in the Immonation group, making every role in the network easy to understand.",
-      "partnerGroupLabel": "Partners & market presence",
-      "companyGroupLabel": "Immonation company group",
+      "title": "Three companies, combined property expertise",
+      "text": "Three companies make up the Immonation group – from the operating brokerage through the asset-holding company to the parent company.",
+      "link": "Explore the company group",
+      "subsidiariesLabel": "Holdings of the parent company",
       "items": [
-        {
-          "id": "dr-klein",
-          "name": "Dr. Klein",
-          "role": "Financing partner",
-          "alt": "Dr. Klein logo"
-        },
-        {
-          "id": "immowelt",
-          "name": "immowelt",
-          "role": "Business Partner and property portal",
-          "alt": "immowelt Business Partner logo"
-        },
-        {
-          "id": "tsv-zirndorf",
-          "name": "TSV Zirndorf Athletics",
-          "role": "Sponsor of Eni Kuske and Amelie Giese",
-          "alt": "TSV Zirndorf athlete Eni Kuske competing in hurdles"
-        }
-      ],
-      "groupItems": [
         {
           "id": "capital-holding",
           "name": "Immonation Capital Holding GmbH",
-          "role": "Holding company",
+          "role": "Parent company",
+          "text": "Holds the group's stakes, sets the strategic direction and provides commercial, legal and financial infrastructure.",
           "alt": "Immonation Capital Holding GmbH logo"
+        },
+        {
+          "id": "immonation",
+          "name": "Immonation GmbH",
+          "role": "Operating company",
+          "text": "Brokers land, condominiums and houses – and, as the group's only operating company, also buys, develops and sells property itself.",
+          "alt": "Immonation GmbH logo"
         },
         {
           "id": "in-beteiligung",
           "name": "IN Beteiligungs GmbH",
-          "role": "Acquisition and project development",
+          "role": "Asset-holding company",
+          "text": "Acquires properties with development potential in the Nuremberg metropolitan region to hold for the long term – with the aim of creating affordable housing.",
           "alt": "IN Beteiligungs GmbH logo"
-        },
-        {
-          "id": "dream-living",
-          "name": "Dream Living GmbH",
-          "role": "Revitalization",
-          "alt": "Dream Living GmbH logo"
         }
       ]
     },
@@ -2507,7 +2467,7 @@
           },
           {
             "title": "Company group",
-            "text": "Specialist companies for brokerage, acquisition, development, and revitalisation.",
+            "text": "Specialist companies for brokerage, asset management, and strategic control.",
             "link": "Explore the group"
           },
           {
@@ -2542,15 +2502,48 @@
     "financing": {
       "eyebrow": "Financing",
       "title": "Run the numbers before you view",
-      "text": "Knowing your instalment sharpens the search and steadies the negotiation. The mortgage calculator from our partner Dr. Klein gives you the range straight away — with daily conditions from a broad bank comparison.",
-      "cta": "Explore financing",
-      "disclaimer": "Non-binding orientation, not a financing offer. Binding conditions only follow once the lending bank has reviewed your documents."
+      "text": "Knowing your monthly rate makes your search more focused and your negotiations calmer. On our financing page you can calculate with the tools of our partner Dr. Klein – with up-to-date terms from a broad comparison of banks.",
+      "points": [
+        "Construction interest calculator: your monthly rate",
+        "Home loan calculator: your financial scope",
+        "Interest rate chart: the current trend"
+      ],
+      "cta": "Explore financing"
     },
     "staging": {
       "eyebrow": "AI visualisation & home staging",
       "title": "Show what an empty room can become",
       "text": "Empty or dated rooms leave buyers guessing how they could be used. With AI visualisation we show the same photograph furnished – nothing is delivered, set up, or renovated. Every visualisation is labelled and shown next to the original photograph: drag the slider to compare the two.",
       "cta": "All {count} before-and-after examples"
+    },
+    "guides": {
+      "title": "Guides – answers for your sale",
+      "more": "Read more",
+      "contextLabel": "Guide: {title}"
+    },
+    "newBuild": {
+      "eyebrow": "New builds · Exclusive sales access",
+      "title": "New-build flats first-hand – from selected developers",
+      "text": "We have access to numerous new-build projects in the region – but deliberately work only with selected, renowned developers with whom we have had consistently positive experiences. For our clients we have negotiated a special service: we hold the sales access to new-build developments in the region – mostly projects with more than 100 units – and handle the sale of the units for you.",
+      "tiles": [
+        {
+          "title": "Reserved allocation",
+          "text": "On these projects, a fixed allocation of units is reserved for us to sell to our clients."
+        },
+        {
+          "title": "Matched to you",
+          "text": "For owner-occupiers and investors, we specifically secure terrace and penthouse flats as well as 1- to 3-room flats from 25 to 80 m²."
+        },
+        {
+          "title": "Two areas of expertise combined",
+          "text": "The developer’s experience in housing and in tax structuring for investments – plus our sales and market knowledge of which property suits you."
+        }
+      ],
+      "jointTitle": "Advice and sale together",
+      "jointText": "Advice and sale happen together: the developer’s contact presents the project’s advantages, while we guide you through the entire process and bring you together with the right developer and project. This combines two strengths – the developer’s experience in construction and tax structuring, and our sales knowledge of which property is best for you. We work with several renowned developers, each with more than €200 million in new-build volume; for reasons of discretion, we discuss the specific projects in a personal conversation.",
+      "closing": "Looking for a new-build property in Zirndorf, Fürth, Nuremberg, Erlangen or Forchheim? Get in touch – together we will check whether we can offer you a suitable property.",
+      "primary": "Send a new-build enquiry",
+      "secondary": "Book an initial consultation"
     }
   },
   "SalesProcess": {
@@ -2979,7 +2972,7 @@
   },
   "ReviewsPage": {
     "metadata": {
-      "title": "Reviews on 10 platforms | Immonation",
+      "title": "Reviews on 10 platforms",
       "description": "Immonation is present on ten review platforms with more than 300 voices. 4.9 out of 5 on Google, plus Trustpilot, Immowelt and seven further public profiles."
     },
     "eyebrow": "Reviews",
@@ -3009,12 +3002,8 @@
       "golocal": "golocal"
     },
     "attribution": {
-      "live": "Immonation's existing review feed returns current public Google reviews. These are merged with documented original quotes and sorted by date. The texts appear in their original language.",
+      "live": "Current public Google reviews come directly from Immonation GmbH's Google business profile. These are merged with documented original quotes and sorted by date. The texts appear in their original language.",
       "curated": "The original voices shown are taken from documented public reviews and sorted by date. The complete current set remains readable on the linked profiles."
-    },
-    "screenshots": {
-      "title": "How the reviews read in the original",
-      "note": "Unedited excerpts from public Google profiles, each matched to a documented sale."
     },
     "seals": {
       "title": "Verified agent seals",
@@ -3068,7 +3057,7 @@
   },
   "TestimonialsPage": {
     "metadata": {
-      "title": "Client testimonials and reviews | Immonation",
+      "title": "Client testimonials and reviews",
       "description": "Original client reviews about working with Immonation on property sales across the Nuremberg metropolitan region."
     },
     "eyebrow": "Client testimonials",
@@ -3089,7 +3078,7 @@
     },
     "allLink": "View all reviews on Google Maps",
     "attribution": {
-      "live": "Immonation's existing review feed returns current public Google reviews. These are merged with documented original reviews and then ordered by publication date. Review text is shown in its original language.",
+      "live": "Current public Google reviews come directly from Immonation GmbH's Google business profile. These are merged with documented original reviews and then ordered by publication date. Review text is shown in its original language.",
       "curated": "These original accounts come from documented public reviews and are ordered by publication date. The complete current set is available on Google Maps."
     },
     "faq": {
@@ -3101,7 +3090,7 @@
         },
         {
           "question": "How are the reviews selected?",
-          "answer": "Immonation's existing review feed returns current public Google reviews. We add documented original reviews and order the combined list by date."
+          "answer": "Current public Google reviews come directly from Immonation GmbH's Google business profile. We add documented original reviews and order the combined list by date."
         },
         {
           "question": "Where can I read every Google review?",
@@ -3346,7 +3335,7 @@
   },
   "LandValuePage": {
     "metadata": {
-      "title": "Standard land values Nuremberg, Fürth & Erlangen 2026 | Immonation",
+      "title": "Standard land values Nuremberg, Fürth & Erlangen 2026",
       "description": "How official standard land values work for Nuremberg, Fürth, Erlangen, Zirndorf & Schwabach — what they mean and what your plot is really worth."
     },
     "hero": {
@@ -3992,7 +3981,7 @@
   },
   "SellerHubPage": {
     "metadata": {
-      "title": "Sell a property | Immonation",
+      "title": "Sell a property",
       "description": "Sell a house, apartment, land, or apartment building with sound valuation, clear strategy, and premium marketing in the Nuremberg region."
     },
     "eyebrow": "For owners",
@@ -4141,7 +4130,7 @@
   },
   "RecruitingPage": {
     "metadata": {
-      "title": "Become a real-estate agent | Immonation",
+      "title": "Become a real-estate agent",
       "description": "Work with Immonation as a real-estate agent or independent sales partner in the Nuremberg metropolitan region: role, collaboration, and application."
     },
     "eyebrow": "Agent career",
@@ -4717,10 +4706,10 @@
       },
       {
         "id": "zirndorf-carl-benz",
-        "title": "Mid-terrace home in Zirndorf",
-        "type": "Mid-terrace home",
+        "title": "Commercial property in Zirndorf",
+        "type": "Commercial property",
         "location": "Zirndorf",
-        "alt": "Reference photograph of a mid-terrace home in Zirndorf"
+        "alt": "Reference photograph of a commercial property in Zirndorf"
       },
       {
         "id": "zirndorf-gutenbergstrasse",
@@ -4745,10 +4734,10 @@
       },
       {
         "id": "herzogenaurach-schuetzengraben",
-        "title": "Single-family home in Herzogenaurach",
-        "type": "Single-family home",
+        "title": "Condominium in Herzogenaurach",
+        "type": "Condominium",
         "location": "Herzogenaurach",
-        "alt": "Reference photograph of a single-family home in Herzogenaurach"
+        "alt": "Reference photograph of a condominium in Herzogenaurach"
       },
       {
         "id": "hagenbuechach-hausaeckern",
@@ -4985,7 +4974,7 @@
   },
   "PriceAtlasPage": {
     "metadata": {
-      "title": "Property price atlas, Nuremberg metropolitan region | Immonation",
+      "title": "Property price atlas, Nuremberg metropolitan region",
       "description": "Square-metre prices for {districts} districts across Nuremberg, Fürth, Erlangen, Zirndorf, and Forchheim — as a range with median, split by apartments and houses."
     },
     "hero": {
@@ -5038,7 +5027,8 @@
         "sample": "Properties",
         "example": "Example: {area} m² of living space in {district} works out at €{median} at the median — the range runs from €{low} to €{high}. Where a specific property sits within it depends on condition, layout, and specification.",
         "thinDataNote": "Only {count} properties are recorded for {district}. The range is an indication, not a reliable statement — for an assessment, use the city-level figures instead.",
-        "districtLink": "Open the {district} district page"
+        "districtLink": "Open the {district} district page",
+        "valuate": "Value a property in {district}"
       }
     },
     "method": {
@@ -5089,10 +5079,82 @@
       ]
     },
     "cta": {
-      "title": "What is your property actually worth?",
-      "text": "The atlas sets the direction. The reliable figure comes from the property itself — free and without obligation.",
-      "label": "Start a valuation",
+      "title": "The reliable figure comes from a visit.",
+      "text": "The atlas sets the direction, the quick valuation gives a first range. In a personal appointment we value your property on site — free and without obligation.",
+      "label": "Book an appointment",
       "secondaryLabel": "View locations"
+    },
+    "valuation": {
+      "jumpLink": "Go straight to the free quick valuation",
+      "eyebrow": "Quick valuation",
+      "title": "What is your property worth?",
+      "lede": "A first estimate in one minute: enter a few key details and see a price range for your location straight away —",
+      "ledeFree": "no sign-up and no contact details.",
+      "method": "The range is derived from the median price per square metre in the chosen district and adjusted for condition and energy efficiency class. It is a guide — we determine a reliable value in person, on site.",
+      "open": "Value my property",
+      "close": "Close",
+      "progressLabel": "Quick valuation progress",
+      "stepAnnouncement": "Step {current} of {total}: {step}",
+      "steps": {
+        "location": "Location",
+        "property": "Property",
+        "details": "Details",
+        "result": "Result"
+      },
+      "choose": "Please choose",
+      "chooseCityFirst": "Choose a city first",
+      "optional": "optional",
+      "next": "Next",
+      "back": "Back",
+      "edit": "Change details",
+      "showResult": "Show valuation",
+      "category": {
+        "apartment": "Apartment",
+        "house": "House"
+      },
+      "units": {
+        "sqm": "m²"
+      },
+      "fields": {
+        "city": "City",
+        "district": "District",
+        "category": "What type of property is it?",
+        "area": "Living area",
+        "plotArea": "Plot size",
+        "constructionYear": "Year built",
+        "condition": "Condition",
+        "energyClass": "Energy efficiency class"
+      },
+      "placeholders": {
+        "area": "e.g. 85",
+        "plotArea": "e.g. 400",
+        "constructionYear": "e.g. 1994"
+      },
+      "hints": {
+        "energyClass": "Shown on the energy performance certificate."
+      },
+      "errors": {
+        "area": "Please enter a living area between {min} and {max} m²."
+      },
+      "result": {
+        "context": "{district}, {city} · {category} · {area} m²",
+        "title": "Your estimated price range",
+        "labels": {
+          "low": "Lower bound",
+          "mid": "Middle value",
+          "high": "Upper bound"
+        },
+        "perSqm": "€{value}/m²",
+        "basis": "Basis: median price per square metre in {district}, adjusted for the stated condition.",
+        "basisWithEnergy": "Basis: median price per square metre in {district}, adjusted for condition and energy efficiency class ({energyClass}).",
+        "thinData": "Only a few comparable properties are available for {district}, so the range is broader than elsewhere — which makes a personal valuation all the more worthwhile.",
+        "disclaimerLead": "Please note:",
+        "disclaimer": "This quick valuation is a first orientation based on the price atlas district figures — not a binding valuation. Layout, fit-out, position within the building, micro-location and current demand cannot be captured by an online calculation. We determine a reliable value in person, on site.",
+        "forwardTitle": "Request a free detailed valuation",
+        "forwardText": "We take a detailed look at your property and get back to you with a well-founded, personal assessment. The details you have entered are carried over.",
+        "forwardButton": "Continue to detailed valuation",
+        "unavailable": "No district figures are available for this combination. Please check your details."
+      }
     }
   },
   "SocialEmbed": {
@@ -5268,6 +5330,135 @@
       "text": "We clarify the value, target audience and right presentation for your property – personally and without obligation.",
       "primary": "Start a free valuation",
       "secondary": "Book an initial consultation"
+    }
+  },
+  "GuidePage": {
+    "eyebrow": "Guide",
+    "breadcrumbHome": "Home",
+    "toc": "On this page",
+    "updated": "Updated on {date}",
+    "faqTitle": "Frequently asked questions",
+    "related": "Read on",
+    "ctaPrimary": "Free initial assessment",
+    "ctaSecondary": "Book an initial consultation",
+    "priceSource": "Source: Immonation price atlas based on notarised sales, as of September 2026."
+  },
+  "LocalSalePage": {
+    "eyebrow": "Selling property in {city}",
+    "types": {
+      "house": {
+        "name": "house",
+        "plural": "Houses",
+        "title": "Selling a house in {city}",
+        "your": "your house"
+      },
+      "apartment": {
+        "name": "flat",
+        "plural": "Flats",
+        "title": "Selling a flat in {city}",
+        "your": "your flat"
+      },
+      "land": {
+        "name": "plot",
+        "plural": "Plots",
+        "title": "Selling land in {city}",
+        "your": "your plot"
+      }
+    },
+    "metaTitle": "Sell a {type} in {city} – prices, buyers, process",
+    "metaDescriptionPrices": "Selling a {type} in {city}: {plural} achieve €{low}–{high}/m² depending on the district, with a district median of €{median}/m². Figures from notarised sales{buyers, select, yes {, active buyers} other {}}, one dedicated contact.",
+    "metaDescriptionLand": "Selling land in {city}: standard land values of €{min}–{max}/m², building rights and utilities assessed properly – with an on-site valuation and one dedicated contact.",
+    "metaDescriptionPlain": "Selling a {type} in {city}: a realistic price assessment, targeted marketing and one dedicated contact up to the notary appointment.",
+    "answerPrices": "{plural} in {city} achieve around €{low} to €{high} per m² in 2026, depending on the district, with a district median of €{median} per m². The figures come from notarised sales. Immonation values {your} on site, markets it in a targeted way and supports you up to the notary appointment.",
+    "answerLand": "Building land in {city} has standard land values of around €{min} to €{max} per m² (source: {source}). What your plot actually achieves depends on its shape, building rights and utilities – we clarify this on site and market your plot to vetted buyers.",
+    "answerPlain": "What {your} in {city} achieves depends on location, condition and demand. Immonation values it on site, markets it in a targeted way and supports you up to the notary appointment.",
+    "prices": {
+      "title": "What does a {type} in {city} cost?",
+      "titleApartment": "What does a flat in {city} cost?",
+      "titleLand": "What is a plot in {city} worth?",
+      "intro": "Prices per square metre by district – the most and least expensive locations in {city}:",
+      "district": "District",
+      "range": "€/m² from – to",
+      "median": "Median €/m²",
+      "source": "Source: Immonation price atlas based on {count} notarised sales, as of September 2026.",
+      "landRange": "Standard land values in {city}: €{min}–{max}/m²",
+      "landSource": "Source: {source}. Standard land values are official guide values per zone, not a price promise.",
+      "landNoData": "We have no reliable standard land value range for {city}. We look up the value for your address on BORIS Bayern during the initial consultation.",
+      "atlasLink": "All districts in the price atlas",
+      "landLink": "Standard land values explained",
+      "gap": "{count} more districts in between – all in the price atlas"
+    },
+    "local": {
+      "title": "The {type} market in {city}"
+    },
+    "buyers": {
+      "title": "Who is searching in {city} right now",
+      "intro": "{count, plural, one {One active buyer profile is} other {# active buyer profiles are}} explicitly searching in {city} – discreetly, and contact only happens after your approval.",
+      "budget": "Budget up to {amount}",
+      "link": "All buyer profiles by district"
+    },
+    "sold": {
+      "title": "Sold in {city}",
+      "titleNearby": "Sold in the region",
+      "nearbyNote": "We have not yet published a reference of this property type in {city}; these sales are in the region.",
+      "clips": "{count, plural, one {One “sold” clip} other {# “sold” clips}} from {city} on social media",
+      "link": "All references"
+    },
+    "process": {
+      "title": "How we sell {your}",
+      "steps": [
+        "On-site valuation with comparable figures from notarised sales",
+        "Checking documents and obtaining anything missing",
+        "Marketing with exposé, photos and – where useful – video and a 360° tour",
+        "Screening buyers in advance, negotiating and supporting you up to the notary appointment"
+      ],
+      "guideLink": "Guide: selling a {type}",
+      "checklistLink": "Document checklist",
+      "stepsLand": [
+        "On-site valuation covering the standard land value, plot shape, planning rights and utilities",
+        "Checking the development plan, land register and site plan and obtaining anything missing",
+        "Marketing with exposé, site plan and aerial images to developers and private builders",
+        "Screening buyers in advance, negotiating and supporting you up to the notary appointment"
+      ]
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "price": {
+        "q": "What does a {type} in {city} cost?",
+        "qApartment": "What does a flat in {city} cost?",
+        "aPrices": "Depending on the district, around €{low} to €{high} per m², with a district median of €{median} per m² (price atlas, notarised sales). We determine the value of your property on site free of charge.",
+        "aLand": "Standard land values in {city} are around €{min} to €{max} per m². The achievable price also depends on the plot’s shape, building rights and utilities.",
+        "aPlain": "That depends on location, condition and demand. We determine the value on site free of charge."
+      },
+      "buyers": {
+        "q": "Are there buyers in {city} for {your}?",
+        "a": "{count, plural, one {One buyer profile is} other {# buyer profiles are}} currently searching explicitly in {city}. If your property fits, we arrange contact discreetly with you."
+      },
+      "cost": {
+        "q": "What does the valuation cost?",
+        "a": "The initial assessment and the on-site valuation are free of charge and non-binding."
+      },
+      "discreet": {
+        "q": "Can I sell discreetly in {city}?",
+        "a": "Yes. On request we market without a public listing – directly to vetted buyers."
+      }
+    },
+    "cityHub": "Estate agent for {city}",
+    "cta": {
+      "title": "What is {your} in {city} worth?",
+      "text": "A free initial assessment – with comparable figures from notarised sales in {city}.",
+      "primary": "Free initial assessment",
+      "secondary": "Book an initial consultation",
+      "textLand": "A free initial assessment – with the standard land value and planning rights for your plot in {city}."
+    },
+    "breadcrumbHome": "Home",
+    "cityLinks": {
+      "title": "Sell by property type in {city}",
+      "also": "Also in {city}"
+    },
+    "serviceType": "Real estate brokerage",
+    "typeLinks": {
+      "title": "Selling a {type} in other cities"
     }
   }
 }

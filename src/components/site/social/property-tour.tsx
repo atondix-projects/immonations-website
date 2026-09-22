@@ -1,4 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
+import { videoObjectFor } from '@/lib/content/video-metadata'
+import { JsonLd } from '@/components/site/json-ld'
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
@@ -34,12 +36,20 @@ export async function PropertyTourSection({ locale }: { locale: Locale }) {
     [t('facts.length'), t('facts.lengthValue', { seconds: video.durationSeconds })],
   ] as const
 
+  const videoLd = videoObjectFor(video.src, {
+    locale,
+    name: `${t('videoTitle')}: ${title}`,
+    description: t('text'),
+    thumbnail: video.poster,
+  })
+
   return (
     <section
       id="objektvideo"
       aria-labelledby="objektvideo-title"
       className="border-border bg-muted/45 scroll-mt-24 border-y py-16 md:py-24"
     >
+      {videoLd ? <JsonLd data={videoLd} /> : null}
       <div className={CONTAINER}>
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(17rem,0.85fr)] lg:gap-16 xl:gap-20">
           <div>

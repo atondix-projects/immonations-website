@@ -1,0 +1,98 @@
+import type { PriceAtlasCityId } from '@/lib/content/price-atlas'
+
+/**
+ * Objektart × Stadt — lokale Verkaufsseiten (Kundenvorlage Runde 3, Teil B2).
+ *
+ * Entscheidung 2026-09-22: fünf Städte des Preisatlas × Haus, Wohnung, Grundstück = 15 Seiten.
+ * Die Seiten tragen vor allem Daten, die es nur für diese Stadt und Objektart gibt
+ * (Preisatlas, Bodenrichtwert, eigene Verkäufe, Suchprofile). Der einzige frei geschriebene
+ * Teil ist der lokale Text in `./copy.ts`; solange er fehlt, bleibt die Seite unveröffentlicht
+ * (`src/lib/content/local-sales.ts` → `localSaleReadiness`).
+ *
+ * Diese Datei bleibt bewusst klein und ohne Texte: Der Routenkatalog importiert sie, und der
+ * landet über den Sprachumschalter im Client-Bundle. Die Texte liest nur der Server (`./copy.ts`).
+ */
+
+export type LocalSaleLocale = 'de' | 'en'
+export type LocalSaleCity = Extract<
+  PriceAtlasCityId,
+  'nuernberg' | 'fuerth' | 'erlangen' | 'zirndorf' | 'forchheim'
+>
+export type LocalSaleType = 'house' | 'apartment' | 'land'
+
+export const LOCAL_SALE_CITIES: readonly LocalSaleCity[] = [
+  'nuernberg',
+  'fuerth',
+  'erlangen',
+  'zirndorf',
+  'forchheim',
+]
+export const LOCAL_SALE_TYPES: readonly LocalSaleType[] = ['house', 'apartment', 'land']
+
+export const LOCAL_SALE_CITY_NAMES: Record<LocalSaleCity, Record<LocalSaleLocale, string>> = {
+  nuernberg: { de: 'Nürnberg', en: 'Nuremberg' },
+  fuerth: { de: 'Fürth', en: 'Fürth' },
+  erlangen: { de: 'Erlangen', en: 'Erlangen' },
+  zirndorf: { de: 'Zirndorf', en: 'Zirndorf' },
+  forchheim: { de: 'Forchheim', en: 'Forchheim' },
+}
+
+/** Stadt-Slug in englischen URLs (ohne Umlaute, „Nuremberg" statt „Nürnberg"). */
+const CITY_SLUG_EN: Record<LocalSaleCity, string> = {
+  nuernberg: 'nuremberg',
+  fuerth: 'fuerth',
+  erlangen: 'erlangen',
+  zirndorf: 'zirndorf',
+  forchheim: 'forchheim',
+}
+
+const TYPE_SLUG: Record<LocalSaleType, Record<LocalSaleLocale, string>> = {
+  house: { de: 'haus', en: 'house' },
+  apartment: { de: 'wohnung', en: 'apartment' },
+  land: { de: 'grundstueck', en: 'land' },
+}
+
+export type LocalSaleCopy = {
+  /** Handgeschriebener Absatz zum lokalen Markt für genau diese Stadt und Objektart. */
+  localText: string
+  /** Zusätzliche, stadtspezifische Fragen über die datengestützten FAQ hinaus. */
+  faq?: readonly { question: string; answer: string }[]
+}
+
+export type LocalSalePage = {
+  id: `${LocalSaleType}-${LocalSaleCity}`
+  city: LocalSaleCity
+  type: LocalSaleType
+  slugs: Record<LocalSaleLocale, string>
+  /** Interner Routenschlüssel in `PATHNAMES` (= deutscher Slug). */
+  internal: `/${string}`
+}
+
+export const LOCAL_SALE_PAGES: readonly LocalSalePage[] = LOCAL_SALE_CITIES.flatMap((city) =>
+  LOCAL_SALE_TYPES.map((type): LocalSalePage => {
+    const id = `${type}-${city}` as const
+    return {
+      id,
+      city,
+      type,
+      slugs: {
+        de: `${TYPE_SLUG[type].de}-verkaufen-${city}`,
+        en: `sell-${TYPE_SLUG[type].en}-${CITY_SLUG_EN[city]}`,
+      },
+      internal: `/${TYPE_SLUG[type].de}-verkaufen-${city}`,
+    }
+  }),
+)
+
+/**
+ * Seite zum Routenparameter. next-intl schreibt `/en/sell-house-nuremberg` intern auf den
+ * Schlüssel `/haus-verkaufen-nuernberg` um, deshalb ist der Parameter in beiden Sprachen der
+ * deutsche Slug.
+ */
+export function getLocalSalePageByInternalSlug(slug: string): LocalSalePage | undefined {
+  return LOCAL_SALE_PAGES.find((page) => page.slugs.de === slug)
+}
+
+export function getLocalSalePage(id: LocalSalePage['id']): LocalSalePage | undefined {
+  return LOCAL_SALE_PAGES.find((page) => page.id === id)
+}

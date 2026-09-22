@@ -108,7 +108,7 @@ export async function generateMetadata({
     locale,
     path: route.internal,
     localizedPaths: route.paths,
-    title: `${reference.title[locale]} | Immonation`,
+    title: reference.title[locale],
     description: reference.description[locale],
     image: `${SITE.url}${reference.media[0].src}`,
   })
@@ -138,7 +138,7 @@ export default async function ReferenceDetailPage({
     .slice(0, 3)
 
   return (
-    <main className="bg-background">
+    <div className="bg-background">
       <JsonLd
         data={[
           breadcrumbList([
@@ -312,6 +312,6 @@ export default async function ReferenceDetailPage({
         text={copy.ctaText}
         primary={{ label: copy.cta, href: '/property-valuation' }}
       />
-    </main>
+    </div>
   )
 }

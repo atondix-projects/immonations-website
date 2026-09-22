@@ -309,7 +309,7 @@ exports[`navigation contract > locks the full bilingual navigation content 1`] =
         "label": "Verkaufte Objekte",
       },
       {
-        "description": "4,9 aus 223",
+        "description": "4,9 aus 230",
         "hiddenFromList": false,
         "href": "/reviews",
         "icon": "star",
@@ -333,7 +333,7 @@ exports[`navigation contract > locks the full bilingual navigation content 1`] =
         "label": "Auszeichnungen",
       },
       {
-        "description": "TSV Zirndorf & Uganda",
+        "description": "TSV Zirndorf, Uganda & Schutz für Kinder",
         "hiddenFromList": false,
         "href": "/engagement",
         "icon": "heart",
@@ -341,7 +341,7 @@ exports[`navigation contract > locks the full bilingual navigation content 1`] =
         "label": "Engagement",
       },
       {
-        "description": "4 Gesellschaften",
+        "description": "3 Gesellschaften",
         "hiddenFromList": false,
         "href": "/group",
         "icon": "building",
@@ -355,6 +355,17 @@ exports[`navigation contract > locks the full bilingual navigation content 1`] =
         "icon": "briefcase",
         "id": "careers",
         "label": "Karriere",
+      },
+      {
+        "description": "Suchprofile für jeden Stadtteil",
+        "hiddenFromList": false,
+        "href": {
+          "hash": "stadtteile",
+          "pathname": "/buyer-search",
+        },
+        "icon": "search",
+        "id": "district-demand",
+        "label": "Nachfrage nach Stadtteil",
       },
       {
         "description": "Geprüfte Partner – zwei Modelle",
@@ -694,7 +705,7 @@ exports[`navigation contract > locks the full bilingual navigation content 2`] =
         "label": "Sold properties",
       },
       {
-        "description": "4.9 out of 223",
+        "description": "4.9 out of 230",
         "hiddenFromList": false,
         "href": "/reviews",
         "icon": "star",
@@ -718,7 +729,7 @@ exports[`navigation contract > locks the full bilingual navigation content 2`] =
         "label": "Awards",
       },
       {
-        "description": "TSV Zirndorf and Uganda",
+        "description": "TSV Zirndorf, Uganda & Schutz für Kinder",
         "hiddenFromList": false,
         "href": "/engagement",
         "icon": "heart",
@@ -726,7 +737,7 @@ exports[`navigation contract > locks the full bilingual navigation content 2`] =
         "label": "Community",
       },
       {
-        "description": "Four companies",
+        "description": "Three companies",
         "hiddenFromList": false,
         "href": "/group",
         "icon": "building",
@@ -740,6 +751,17 @@ exports[`navigation contract > locks the full bilingual navigation content 2`] =
         "icon": "briefcase",
         "id": "careers",
         "label": "Careers",
+      },
+      {
+        "description": "Buyer profiles for every district",
+        "hiddenFromList": false,
+        "href": {
+          "hash": "stadtteile",
+          "pathname": "/buyer-search",
+        },
+        "icon": "search",
+        "id": "district-demand",
+        "label": "Demand by district",
       },
       {
         "description": "Verified partners — two models",

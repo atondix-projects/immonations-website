@@ -45,7 +45,7 @@ test('PDF-R-01 exposes exactly four reference-category filters in both languages
   await expect(page.locator('#referenzen')).toContainText('Gewerbe')
 
   await page.goto('/de/referenzen/fuerth-mehrfamilienhaus')
-  await expect(page.getByRole('main').last()).toContainText(/Investment · Fürth/)
+  await expect(page.locator('#main-content')).toContainText(/Investment · Fürth/)
 })
 
 test('PDF-R-03 renders provider-backed review text without screenshots', async ({ page }) => {
@@ -53,7 +53,10 @@ test('PDF-R-03 renders provider-backed review text without screenshots', async (
   await page.goto('/de/referenzen')
 
   const section = page.locator('#kundenstimmen-bewertungen')
-  await expect(section).toHaveAttribute('data-review-source', /review-feed|curated-fallback/)
+  await expect(section).toHaveAttribute(
+    'data-review-source',
+    /google-business-profile|curated-fallback/,
+  )
   await expect(section.locator('img[src*="/images/reviews/"]')).toHaveCount(0)
 
   const carousel = section.getByRole('region')
@@ -130,24 +133,28 @@ for (const viewport of VIEWPORTS) {
 }
 
 for (const viewport of VIEWPORTS) {
-  test(`PDF-S-04 preserves the documented partner set on ${viewport.name}`, async ({ page }) => {
+  test(`PDF-S-04 shows the company group without external partners on ${viewport.name}`, async ({
+    page,
+  }) => {
     await page.setViewportSize(viewport)
     await page.goto('/de')
 
-    const partners = page.locator('#partner')
-    await expect(partners).toContainText('Dr. Klein')
-    await expect(partners).toContainText('immowelt')
-    await expect(partners).toContainText('TSV Zirndorf Leichtathletik')
-    await expect(partners).toContainText('Immonation Capital Holding GmbH')
-    await expect(partners).toContainText('IN Beteiligungs GmbH')
-    await expect(partners).toContainText('Dream Living GmbH')
-    await expect(partners.locator('img')).toHaveCount(6)
-    await expect(partners.locator('img[alt=""]')).toHaveCount(0)
-    await expect(partners.locator('a[target="_blank"][rel="noreferrer"]')).toHaveCount(3)
+    const group = page.locator('#unternehmensgruppe')
+    await expect(page.locator('#partner')).toHaveCount(0)
+    await expect(group).toContainText('Immonation GmbH')
+    await expect(group).toContainText('Immonation Capital Holding GmbH')
+    await expect(group).toContainText('IN Beteiligungs GmbH')
+    // PDF-R4-A2: Dream Living left the group in client round 4.
+    await expect(group).not.toContainText('Dream Living')
+    await expect(group).not.toContainText('Dr. Klein')
+    await expect(group).not.toContainText('immowelt')
+    await expect(group).not.toContainText('TSV Zirndorf')
+    await expect(group.locator('img')).toHaveCount(3)
+    await expect(group.locator('img[alt=""]')).toHaveCount(0)
 
     const evidenceDirectory = join(process.cwd(), 'output', 'verification', 'PDF-S-04')
     mkdirSync(evidenceDirectory, { recursive: true })
-    await partners.screenshot({ path: join(evidenceDirectory, `${viewport.name}.png`) })
+    await group.screenshot({ path: join(evidenceDirectory, `${viewport.name}.png`) })
   })
 }
 
@@ -654,3 +661,117 @@ for (const viewport of VIEWPORTS) {
     expect(ctaBackground).not.toBe(footerBackground)
   })
 }
+
+test('PDF-R4-A4 orders the reviews page: video, profiles, overview, Google reviews', async ({
+  page,
+}) => {
+  await page.goto('/de/bewertungen')
+
+  const sections = ['#kundenvideo', '#portale', '#uebersicht', '#stimmen']
+  const tops: number[] = []
+  for (const selector of sections) {
+    const section = page.locator(selector)
+    await expect(section).toHaveCount(1)
+    tops.push(await section.evaluate((element) => element.getBoundingClientRect().top))
+  }
+  expect(tops).toEqual([...tops].sort((a, b) => a - b))
+
+  await expect(page.locator('#uebersicht')).toContainText('300+')
+  await expect(page.locator('#uebersicht')).toContainText('Maklersieger')
+  await expect(page.getByText('So stehen die Bewertungen im Original')).toHaveCount(0)
+})
+
+test('PDF-R4-A5 states the AI core message and its limits in both languages', async ({ page }) => {
+  for (const [path, message, limit] of [
+    [
+      '/de/ki',
+      'eigene Immobilien-KI entwickelt',
+      'ersetzt keine Beratung und keine Einwertung vor Ort',
+    ],
+    ['/en/ai', 'our own property AI', 'does not replace advice or an on-site valuation'],
+  ] as const) {
+    await page.goto(path)
+    await expect(page.locator('#main-content')).toContainText(message)
+    await expect(page.locator('#main-content')).toContainText(limit)
+  }
+})
+
+test('PDF-G-09 serves the guide pages as server-rendered HTML with FAQ schema', async ({
+  request,
+}) => {
+  for (const [path, heading] of [
+    ['/de/immobilienpreise-nuernberg-2026', 'Immobilienpreise Nürnberg 2026 im Überblick'],
+    ['/en/sell-property-without-agent', 'Private sale or agent – honestly weighed up'],
+  ] as const) {
+    const response = await request.get(path)
+    const html = await response.text()
+
+    expect(response.ok()).toBe(true)
+    expect(html).toContain(heading)
+    expect(html).toMatch(/<table[\s>]/)
+    expect(html).toContain('"@type":"FAQPage"')
+    expect(html).toContain('"@type":"BreadcrumbList"')
+  }
+})
+
+test('PDF-G-10 links all seven guides from the homepage, none from the menu', async ({ page }) => {
+  await page.goto('/de')
+
+  const cards = page.locator('#wissen #ratgeber li a')
+  await expect(cards).toHaveCount(7)
+  await expect(page.locator('#ratgeber')).toContainText('Ratgeber – Antworten für Ihren Verkauf')
+  await expect(cards.first()).toHaveAttribute('href', '/de/immobilienpreise-nuernberg-2026')
+
+  const menuLinks = await page
+    .locator('header a')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''))
+  expect(menuLinks.filter((href) => href.includes('spekulationssteuer'))).toEqual([])
+
+  for (const [path, target] of [
+    ['/de/preisatlas', '/de/immobilienpreise-nuernberg-2026'],
+    ['/de/ki-visualisierung-home-staging', '/de/sanierungsbeduerftige-immobilie-verkaufen'],
+    ['/de/bewertungen', '/de/immonation-erfahrungen'],
+  ] as const) {
+    await page.goto(path)
+    await expect(page.locator(`main a[href="${target}"]`).first()).toBeAttached()
+  }
+})
+
+test('PDF-R5-B shows the new-build section on the homepage without naming developers', async ({
+  page,
+}) => {
+  await page.goto('/de')
+  const section = page.locator('#neubau')
+  await expect(section).toContainText('Neubau · Exklusiver Vertriebszugang')
+  await expect(section).toContainText('über 200 Mio. € Neubauvolumen')
+  await expect(section.locator('a[href="/de/kontakt"]')).toHaveCount(1)
+  await expect(section.locator('a[href="/de/termin"]')).toHaveCount(1)
+  await expect(page.locator('header a[href*="neubau"]')).toHaveCount(0)
+})
+
+test('PDF-R5-A adds the "Schutz für Kinder" block with a labelled image placeholder', async ({
+  page,
+}) => {
+  await page.goto('/de/engagement')
+  const block = page.locator('#kindern-eine-krankheit-erklaeren')
+  await expect(block).toContainText('rund 60 Exemplare')
+  await expect(
+    block.locator('a[href="https://www.schutzfuerkinder.de/index.html#books"]'),
+  ).toHaveAttribute('rel', /noopener/)
+  await expect(block.locator('[data-image-placeholder]')).toContainText('Abbildung folgt')
+})
+
+test('PDF-R3-A4 keeps financing a compact teaser without an embedded calculator', async ({
+  page,
+}) => {
+  await page.goto('/de')
+  const teaser = page.locator('#finanzierung')
+  await expect(teaser.locator('iframe')).toHaveCount(0)
+  await expect(teaser.locator('a[href="/de/finanzierung"]')).toHaveCount(1)
+})
+
+test('PDF-R3-A6 plays a reference video on the video-marketing page', async ({ page }) => {
+  await page.goto('/de/video')
+  await expect(page.locator('#objektvideo')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Warum Video verkauft' })).toBeVisible()
+})

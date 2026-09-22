@@ -1,4 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
+import { videoObjectFor } from '@/lib/content/video-metadata'
+import { JsonLd } from '@/components/site/json-ld'
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
@@ -95,12 +97,20 @@ export async function TsvZirndorf({ locale }: { locale: Locale }) {
 
   const facts = copy.facts.map((fact) => (fact.detail ? fact : { ...fact, detail: athleteDetail }))
 
+  const videoLd = videoObjectFor(TSV_SPONSORING_VIDEO.src, {
+    locale,
+    name: TSV_SPONSORING_VIDEO.title[locale],
+    description: TSV_SPONSORING_VIDEO.caption[locale],
+    thumbnail: TSV_SPONSORING_VIDEO.poster,
+  })
+
   return (
     <section
       id="tsv-zirndorf"
       aria-labelledby="tsv-zirndorf-heading"
       className="border-border scroll-mt-24 border-t py-16 md:py-24"
     >
+      {videoLd ? <JsonLd data={videoLd} /> : null}
       <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
         <p className="text-brand-700 font-mono text-[11px] tracking-[0.2em] uppercase">
           {copy.eyebrow}

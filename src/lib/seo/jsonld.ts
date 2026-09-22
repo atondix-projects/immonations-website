@@ -161,6 +161,39 @@ export function article(input: {
   }
 }
 
+/** ISO 8601 duration, e.g. 38 s → `PT38S`, 150 s → `PT2M30S`. */
+function isoDuration(totalSeconds: number): string {
+  const seconds = Math.round(totalSeconds)
+  const minutes = Math.floor(seconds / 60)
+  const rest = seconds % 60
+  return `PT${minutes ? `${minutes}M` : ''}${rest || !minutes ? `${rest}S` : ''}`
+}
+
+export function videoObject(input: {
+  locale: string
+  name: string
+  description: string
+  /** Absolute URLs. */
+  thumbnailUrl: string
+  contentUrl: string
+  /** ISO date. */
+  uploadDate: string
+  durationSeconds: number
+}): Thing {
+  return {
+    ...ctx,
+    '@type': 'VideoObject',
+    inLanguage: input.locale,
+    name: input.name,
+    description: input.description,
+    thumbnailUrl: input.thumbnailUrl,
+    contentUrl: input.contentUrl,
+    uploadDate: input.uploadDate,
+    duration: isoDuration(input.durationSeconds),
+    publisher: { '@id': `${SITE.url}/#organization` },
+  }
+}
+
 export function service(input: {
   locale: string
   url: string

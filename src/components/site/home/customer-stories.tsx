@@ -1,6 +1,8 @@
 import Image from 'next/image'
+import { videoObjectFor } from '@/lib/content/video-metadata'
+import { JsonLd } from '@/components/site/json-ld'
 import { Play } from 'lucide-react'
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { cn } from '@/lib/utils'
 import { VideoDialog } from '@/components/site/video-dialog'
 import {
@@ -17,6 +19,19 @@ export async function CustomerStories() {
   const tTestimonials = await getTranslations('Testimonials')
   const tVideo = await getTranslations('VideoDialog')
   const items = homeStories(tTestimonials.raw('items') as TestimonialStory[])
+  const locale = await getLocale()
+  const videoLd = items.flatMap((item) => {
+    const video = item.video ? testimonialVideo(item.id) : null
+    const ld = video
+      ? videoObjectFor(video.src, {
+          locale,
+          name: `${item.name}: ${item.context}`,
+          description: item.quote,
+          thumbnail: testimonialImage(item.id),
+        })
+      : null
+    return ld ? [ld] : []
+  })
   const videoLabels = {
     play: tVideo('play'),
     close: tVideo('close'),
@@ -25,6 +40,7 @@ export async function CustomerStories() {
 
   return (
     <section id="kundenstimmen" className="bg-background scroll-mt-24 py-18 md:py-28">
+      {videoLd.length ? <JsonLd data={videoLd} /> : null}
       <div className={CONTAINER}>
         <div className="mb-12 grid gap-6 md:mb-16 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:gap-20">
           <div>

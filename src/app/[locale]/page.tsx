@@ -5,6 +5,8 @@ import { routing } from '@/i18n/routing'
 import { SITE } from '@/lib/seo/site'
 import { faqPage, localBusiness } from '@/lib/seo/jsonld'
 import { JsonLd } from '@/components/site/json-ld'
+import { HOME_INTRO_VIDEO } from '@/lib/content/home-intro-video'
+import { videoObjectFor } from '@/lib/content/video-metadata'
 import { HomeHeroStory } from '@/components/site/home/home-hero-story'
 import { Awards } from '@/components/site/home/awards'
 import { TrustProof } from '@/components/site/home/trust-proof'
@@ -15,7 +17,9 @@ import { SocialMedia } from '@/components/site/home/social-media'
 import { FinancingTeaser } from '@/components/site/home/financing-teaser'
 import { Reviews } from '@/components/site/home/reviews'
 import { CustomerStories } from '@/components/site/home/customer-stories'
-import { Partners } from '@/components/site/home/partners'
+import { CompanyGroup } from '@/components/site/home/company-group'
+import { GuideTeasers } from '@/components/site/home/guide-teasers'
+import { NewBuildAccess } from '@/components/site/home/new-build-access'
 import { ContactBooking } from '@/components/site/home/contact-booking'
 import { NextStepSwitcher } from '@/components/site/home/next-step-switcher'
 import { ValuationCta } from '@/components/site/home/valuation-cta'
@@ -71,6 +75,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     const reference = referenceItems.find((item) => item.id === id)
     return reference ? [reference] : []
   })
+  const introVideoLd = videoObjectFor(HOME_INTRO_VIDEO.src, {
+    locale,
+    name: t('hero.videoTitle'),
+    description: t('hero.videoLabel'),
+    thumbnail: HOME_INTRO_VIDEO.poster,
+  })
   const homeFaqItems = toFaqSectionItems(
     selectFaqsForPage(locale, 'sell', {
       forceIds: ['valuation-cost-free', 'broker-cost-nuremberg', 'sale-duration', 'discreet-sale'],
@@ -88,6 +98,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             address: { ...SITE.address },
           }),
           faqPage(homeFaqItems),
+          ...(introVideoLd ? [introVideoLd] : []),
         ]}
       />
 
@@ -180,12 +191,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <HomeChapter id="local">
         <RegionPreview locale={locale} />
         <CurrentProperties locale={locale} compact />
+        <NewBuildAccess />
       </HomeChapter>
 
       <HomeChapter id="company">
-        <OwnerKnowledge />
+        <OwnerKnowledge>
+          <GuideTeasers />
+        </OwnerKnowledge>
         <CompanyOverview />
-        <Partners compact />
+        <CompanyGroup compact />
         <CollaborationPaths compact />
       </HomeChapter>
 

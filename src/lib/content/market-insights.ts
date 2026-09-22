@@ -398,7 +398,7 @@ export type MarketDataCopy = {
 const MARKET_DATA_COPY: Record<Locale, MarketDataCopy> = {
   de: {
     metadata: {
-      title: 'Immobilienpreise Nürnberg, Fürth & Erlangen 2026 – echte Abschlüsse | Immonation',
+      title: 'Immobilienpreise Nürnberg, Fürth & Erlangen 2026 – echte Abschlüsse',
       description:
         'Echte beurkundete Immobilienverkäufe aus der Metropolregion Nürnberg: Preiskorridore für Häuser, Spannen für Eigentumswohnungen und ausgewählte Stadtteil-Transaktionen.',
     },
@@ -659,7 +659,7 @@ const MARKET_DATA_COPY: Record<Locale, MarketDataCopy> = {
   },
   en: {
     metadata: {
-      title: 'Property prices Nuremberg, Fürth & Erlangen 2026 — real sales | Immonation',
+      title: 'Property prices Nuremberg, Fürth & Erlangen 2026 — real sales',
       description:
         'Real notarised property sales from the Nuremberg metropolitan region: price ranges for houses, apartment ranges, and selected district-level transactions.',
     },
@@ -962,7 +962,7 @@ export const MARKET_OVERVIEW_COPY: Record<
 > = {
   de: {
     metadata: {
-      title: 'Immobilienmarkt – Kaufpreise €/m² | Immonation',
+      title: 'Immobilienmarkt – Kaufpreise €/m²',
       description:
         'Kaufpreise, regionale Einordnung und wertbestimmende Faktoren für Immobilien in Nürnberg, Fürth, Erlangen, Zirndorf und Schwabach.',
     },
@@ -1098,7 +1098,7 @@ export const MARKET_OVERVIEW_COPY: Record<
   },
   en: {
     metadata: {
-      title: 'Property market — prices per m² | Immonation',
+      title: 'Property market — prices per m²',
       description:
         'Purchase prices, regional context, and value factors for property in Nuremberg, Fürth, Erlangen, Zirndorf, and Schwabach.',
     },

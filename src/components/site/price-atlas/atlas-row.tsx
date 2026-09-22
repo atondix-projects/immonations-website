@@ -1,10 +1,11 @@
 'use client'
 
-import { ChevronDown } from 'lucide-react'
+import { ArrowDown, ChevronDown } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { getBand, type PriceAtlasEntry, type PriceTier } from '@/lib/content/price-atlas'
 import { cn } from '@/lib/utils'
+import { useAtlasValuation } from './atlas-valuation-context'
 import { formatValue } from './format'
 
 /** Referenzfläche für das Rechenbeispiel im Detailbereich. */
@@ -35,6 +36,7 @@ export function AtlasRow({
 }) {
   const locale = useLocale()
   const t = useTranslations('PriceAtlasPage')
+  const valuation = useAtlasValuation()
   const band = getBand(entry, scale)
   const panelId = `${rowId}-detail`
   const unit = t('atlas.unit')
@@ -138,17 +140,35 @@ export function AtlasRow({
                 })}
           </p>
 
-          {entry.districtLink ? (
-            <Link
-              href={{
-                pathname: '/districts/[city]/[slug]',
-                params: { city: entry.city, slug: entry.districtLink.slug },
-              }}
-              className="text-brand-700 hover:text-brand-800 mt-5 inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
-            >
-              {t('atlas.detail.districtLink', { district: entry.districtLink.name })}
-            </Link>
-          ) : null}
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+            {valuation ? (
+              <button
+                type="button"
+                onClick={() =>
+                  valuation.requestValuation({
+                    city: entry.city,
+                    district: entry.district,
+                    category: entry.category,
+                  })
+                }
+                className="bg-brand-700 hover:bg-brand-800 inline-flex min-h-10 items-center gap-2 px-4 text-sm font-semibold text-white transition-colors active:translate-y-px"
+              >
+                {t('atlas.detail.valuate', { district: entry.district })}
+                <ArrowDown className="size-4" aria-hidden="true" />
+              </button>
+            ) : null}
+            {entry.districtLink ? (
+              <Link
+                href={{
+                  pathname: '/districts/[city]/[slug]',
+                  params: { city: entry.city, slug: entry.districtLink.slug },
+                }}
+                className="text-brand-700 hover:text-brand-800 inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
+              >
+                {t('atlas.detail.districtLink', { district: entry.districtLink.name })}
+              </Link>
+            ) : null}
+          </div>
         </div>
       ) : null}
     </li>

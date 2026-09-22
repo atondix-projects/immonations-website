@@ -57,4 +57,79 @@ export const PATHNAMES = {
   '/html-sitemap': { de: '/sitemap', en: '/sitemap' },
   '/seo': { de: '/seo', en: '/seo' },
   '/properties/[slug]': { de: '/objekt/[slug]', en: '/property/[slug]' },
+  // Ratgeber-Seiten (Kundenvorlage September 2026) — bewusst ohne Menüeintrag.
+  '/speculation-tax': { de: '/spekulationssteuer-immobilie', en: '/speculation-tax-property' },
+  '/sell-without-agent': {
+    de: '/immobilie-verkaufen-ohne-makler',
+    en: '/sell-property-without-agent',
+  },
+  '/property-prices-nuremberg-2026': {
+    de: '/immobilienpreise-nuernberg-2026',
+    en: '/property-prices-nuremberg-2026',
+  },
+  '/energy-certificate': {
+    de: '/energieausweis-pflicht-kosten',
+    en: '/energy-certificate-requirements-cost',
+  },
+  '/documents-checklist': {
+    de: '/immobilie-verkaufen-checkliste-unterlagen',
+    en: '/sell-property-documents-checklist',
+  },
+  '/sell-renovation-property': {
+    de: '/sanierungsbeduerftige-immobilie-verkaufen',
+    en: '/sell-property-in-need-of-renovation',
+  },
+  // Objektart × Stadt (Runde 3, B2). Bewusst 15 feste Einträge statt eines dynamischen
+  // '/[localSale]': Ein Platzhalter für ein einzelnes Segment würde next-intls Weiterleitung
+  // interner Pfade (z. B. /de/property-valuation → /de/bewertung) aushebeln. Der interne
+  // Schlüssel ist der deutsche Slug; `tests/contracts/local-sales.test.ts` hält die Liste
+  // synchron zu `src/content/local-sales`.
+  '/haus-verkaufen-nuernberg': { de: '/haus-verkaufen-nuernberg', en: '/sell-house-nuremberg' },
+  '/wohnung-verkaufen-nuernberg': {
+    de: '/wohnung-verkaufen-nuernberg',
+    en: '/sell-apartment-nuremberg',
+  },
+  '/grundstueck-verkaufen-nuernberg': {
+    de: '/grundstueck-verkaufen-nuernberg',
+    en: '/sell-land-nuremberg',
+  },
+  '/haus-verkaufen-fuerth': { de: '/haus-verkaufen-fuerth', en: '/sell-house-fuerth' },
+  '/wohnung-verkaufen-fuerth': { de: '/wohnung-verkaufen-fuerth', en: '/sell-apartment-fuerth' },
+  '/grundstueck-verkaufen-fuerth': { de: '/grundstueck-verkaufen-fuerth', en: '/sell-land-fuerth' },
+  '/haus-verkaufen-erlangen': { de: '/haus-verkaufen-erlangen', en: '/sell-house-erlangen' },
+  '/wohnung-verkaufen-erlangen': {
+    de: '/wohnung-verkaufen-erlangen',
+    en: '/sell-apartment-erlangen',
+  },
+  '/grundstueck-verkaufen-erlangen': {
+    de: '/grundstueck-verkaufen-erlangen',
+    en: '/sell-land-erlangen',
+  },
+  '/haus-verkaufen-zirndorf': { de: '/haus-verkaufen-zirndorf', en: '/sell-house-zirndorf' },
+  '/wohnung-verkaufen-zirndorf': {
+    de: '/wohnung-verkaufen-zirndorf',
+    en: '/sell-apartment-zirndorf',
+  },
+  '/grundstueck-verkaufen-zirndorf': {
+    de: '/grundstueck-verkaufen-zirndorf',
+    en: '/sell-land-zirndorf',
+  },
+  '/haus-verkaufen-forchheim': { de: '/haus-verkaufen-forchheim', en: '/sell-house-forchheim' },
+  '/wohnung-verkaufen-forchheim': {
+    de: '/wohnung-verkaufen-forchheim',
+    en: '/sell-apartment-forchheim',
+  },
+  '/grundstueck-verkaufen-forchheim': {
+    de: '/grundstueck-verkaufen-forchheim',
+    en: '/sell-land-forchheim',
+  },
+  '/immonation-experiences': {
+    de: '/immonation-erfahrungen',
+    en: '/immonation-reviews-experiences',
+  },
 } as const
+
+/** Interne Pfade ohne dynamisches Segment — die darf `Link` als einfachen String bekommen. */
+export type StaticPathname = {
+  [K in keyof typeof PATHNAMES]: K extends `${string}[${string}` ? never : K
+}[keyof typeof PATHNAMES]

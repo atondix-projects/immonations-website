@@ -409,11 +409,14 @@ const REFERENCE_SEEDS = [
     citySlug: 'zirndorf',
     city: city('Zirndorf'),
     area: city('Zirndorf'),
-    type: 'townhouse',
-    typeLabel: city('Reihenmittelhaus', 'Mid-terrace home'),
-    title: city('Reihenmittelhaus in Zirndorf', 'Mid-terrace home in Zirndorf'),
+    // Runde 3: war als Reihenmittelhaus eingeordnet. Die Aufnahmen zeigen ein
+    // Bestandsgebäude auf großem Grundstück im Gewerbeumfeld; der Verkauft-Clip
+    // führt es als „Gewerbegrundstück Zirndorf".
+    type: 'commercial',
+    typeLabel: city('Gewerbeimmobilie', 'Commercial property'),
+    title: city('Gewerbeimmobilie in Zirndorf', 'Commercial property in Zirndorf'),
     feature: city('Regional vermarktet', 'Marketed regionally'),
-    tags: ['regional', 'house', 'family'],
+    tags: ['regional', 'commercial'],
   },
   {
     id: 'zirndorf-gutenbergstrasse',
@@ -457,11 +460,13 @@ const REFERENCE_SEEDS = [
     citySlug: 'herzogenaurach',
     city: city('Herzogenaurach'),
     area: city('Herzogenaurach'),
-    type: 'house',
-    typeLabel: city('Einfamilienhaus', 'Single-family home'),
-    title: city('Einfamilienhaus in Herzogenaurach', 'Single-family home in Herzogenaurach'),
+    // Runde 3: war als Einfamilienhaus eingeordnet. Die Aufnahmen zeigen eine
+    // Wohnung in einem Mehrparteienhaus; der Verkauft-Clip führt sie als „ETW".
+    type: 'apartment',
+    typeLabel: city('Eigentumswohnung', 'Condominium'),
+    title: city('Eigentumswohnung in Herzogenaurach', 'Condominium in Herzogenaurach'),
     feature: city('Präzise lokale Positionierung', 'Precise local positioning'),
-    tags: ['family', 'house', 'regional'],
+    tags: ['apartment', 'regional'],
   },
   {
     id: 'hagenbuechach-hausaeckern',

@@ -7,4 +7,4 @@ import { AiContent } from '@/components/site/prototype-page-content'
 
 export const generateMetadata = createCatalogMetadata('ai')
 export const generateStaticParams = generatePrototypeStaticParams
-export default createPrototypePage('ai', (locale) => <AiContent locale={locale} />, false)
+export default createPrototypePage('ai', (locale) => <AiContent locale={locale} />)
