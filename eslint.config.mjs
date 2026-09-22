@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     'build/**',
     'next-env.d.ts',
     'src/components/ui/**',
+    // Git worktrees that Claude Code sessions check out inside the project.
+    '.claude/worktrees/**',
   ]),
 ])
 

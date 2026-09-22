@@ -68,3 +68,6 @@ next-env.d.ts
 
 # lockfile (deliberately not tracked)
 pnpm-lock.yaml
+
+# Git worktrees created by Claude Code sessions
+.claude/worktrees/
