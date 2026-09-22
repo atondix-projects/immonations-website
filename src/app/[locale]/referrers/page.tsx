@@ -59,7 +59,7 @@ export default async function ReferrersPage({ params }: { params: Promise<{ loca
   const pageUrl = `${SITE.url}/${locale}${localizePath('/referrers', locale)}`
 
   return (
-    <main className="bg-background">
+    <div className="bg-background">
       <JsonLd
         data={[
           breadcrumbList([
@@ -172,6 +172,6 @@ export default async function ReferrersPage({ params }: { params: Promise<{ loca
         primary={{ label: t('cta.primary'), href: '/property-valuation' }}
         secondary={{ label: t('cta.secondary'), href: '/contact' }}
       />
-    </main>
+    </div>
   )
 }

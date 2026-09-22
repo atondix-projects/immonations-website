@@ -309,7 +309,7 @@ exports[`navigation contract > locks the full bilingual navigation content 1`] =
         "label": "Verkaufte Objekte",
       },
       {
-        "description": "4,9 aus 223",
+        "description": "4,9 aus 230",
         "hiddenFromList": false,
         "href": "/reviews",
         "icon": "star",
@@ -333,7 +333,7 @@ exports[`navigation contract > locks the full bilingual navigation content 1`] =
         "label": "Auszeichnungen",
       },
       {
-        "description": "TSV Zirndorf & Uganda",
+        "description": "TSV Zirndorf, Uganda & Schutz für Kinder",
         "hiddenFromList": false,
         "href": "/engagement",
         "icon": "heart",
@@ -705,7 +705,7 @@ exports[`navigation contract > locks the full bilingual navigation content 2`] =
         "label": "Sold properties",
       },
       {
-        "description": "4.9 out of 223",
+        "description": "4.9 out of 230",
         "hiddenFromList": false,
         "href": "/reviews",
         "icon": "star",
@@ -729,7 +729,7 @@ exports[`navigation contract > locks the full bilingual navigation content 2`] =
         "label": "Awards",
       },
       {
-        "description": "TSV Zirndorf and Uganda",
+        "description": "TSV Zirndorf, Uganda & Schutz für Kinder",
         "hiddenFromList": false,
         "href": "/engagement",
         "icon": "heart",

@@ -77,7 +77,7 @@ export default async function LocationsPage({ params }: { params: Promise<{ loca
     }))
 
   return (
-    <main className="bg-background">
+    <div className="bg-background">
       <JsonLd
         data={[
           breadcrumbList([
@@ -154,6 +154,6 @@ export default async function LocationsPage({ params }: { params: Promise<{ loca
         primary={{ label: t('cta.primary'), href: '/property-valuation' }}
         secondary={{ label: t('cta.secondary'), href: '/sell' }}
       />
-    </main>
+    </div>
   )
 }

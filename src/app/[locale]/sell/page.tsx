@@ -62,7 +62,7 @@ export default async function SellerHubPage({ params }: { params: Promise<{ loca
   const pageUrl = `${SITE.url}/${locale}${localizePath('/sell', locale)}`
 
   return (
-    <main className="bg-background">
+    <div className="bg-background">
       <JsonLd
         data={breadcrumbList([
           { name: nav('home'), url: `${SITE.url}/${locale}` },
@@ -187,6 +187,6 @@ export default async function SellerHubPage({ params }: { params: Promise<{ loca
         primary={{ label: t('cta.primary'), href: '/property-valuation' }}
         secondary={{ label: t('cta.secondary'), href: '/contact' }}
       />
-    </main>
+    </div>
   )
 }

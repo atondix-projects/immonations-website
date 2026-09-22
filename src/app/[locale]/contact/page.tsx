@@ -88,7 +88,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   ]
 
   return (
-    <main className="bg-background">
+    <div className="bg-background">
       <JsonLd
         data={[
           breadcrumbList([
@@ -225,6 +225,6 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         primary={{ label: t('cta.primary'), href: '/property-valuation' }}
         secondary={{ label: t('cta.secondary'), href: '/faq' }}
       />
-    </main>
+    </div>
   )
 }

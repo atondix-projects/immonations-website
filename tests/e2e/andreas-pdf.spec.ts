@@ -45,7 +45,7 @@ test('PDF-R-01 exposes exactly four reference-category filters in both languages
   await expect(page.locator('#referenzen')).toContainText('Gewerbe')
 
   await page.goto('/de/referenzen/fuerth-mehrfamilienhaus')
-  await expect(page.getByRole('main').last()).toContainText(/Investment · Fürth/)
+  await expect(page.locator('#main-content')).toContainText(/Investment · Fürth/)
 })
 
 test('PDF-R-03 renders provider-backed review text without screenshots', async ({ page }) => {

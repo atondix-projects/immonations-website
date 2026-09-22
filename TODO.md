@@ -52,7 +52,7 @@ items below remain open.
     and both films, for the public site in DE + EN.
   - [x] **TSV videos — audio reviewed 2026-09-03.** Nothing said in either film contradicts the
     confidentiality agreement or the claims on the page.
-  - [ ] **Objektvideo Wörnitzstraße — confirm the location precision.** The 38 s property tour on
+  - [x] **Objektvideo Wörnitzstraße — approved as it stands by the project owner (2026-09-22).** The 38 s property tour on
     `/social` (`public/videos/property-tours/nuernberg-woernitzstrasse.mp4`) carries a burnt-in
     title card naming Großreuth bei Schweinau, and the house number is briefly legible in the
     opening shot. The reference record publishes at `city-area`, and the page copy stays at
@@ -79,8 +79,8 @@ items below remain open.
   Profilraster ausschließlich clientseitig hinter Consent- und Bot-Prüfung, Instagram verlangt
   für Profilinhalte ein Login. Wenn Beiträge mit mehr Reichweite gewünscht sind, genügen
   URL + Aufrufzahl je Beitrag — Eintrag in `POSTS` und `pnpm social:thumbnails`, fertig.
-  Der vierte YouTube-Short (`qx4Q31CrpM0`, 147 Aufrufe) stünde vor diesen dreien, bleibt aber
-  bis zur Ortsgenauigkeits-Freigabe für die Wörnitzstraße zurückgehalten (Punkt oben).
+  Der vierte YouTube-Short (`qx4Q31CrpM0`, 147 Aufrufe) stünde vor diesen dreien; die
+  Wörnitzstraße ist seit 2026-09-22 freigegeben, er kann also aufgenommen werden.
 - [ ] **Stichtag der Aufrufzahlen vereinheitlichen.** `SOCIAL_METRICS_CAPTURED_ON` steht auf
   2026-09-04 und wird an der Wand als „Stand" ausgewiesen. Die Zahlen der drei zuletzt
   aufgenommenen YouTube-Videos wurden am 2026-09-05 abgelesen. Die Angabe ist damit
@@ -224,7 +224,9 @@ Full plan with the status of each item, the registration recipe, verification an
 2026-09-21: the 7 pages ship in DE **and** EN; the missing table columns (Makler, Bedarfsausweis) come verbatim from
 the updated `assets/Immonation_Master_Prototyp.html` (2026-09-21); the price atlas + valuation tool counts as done; keep
 "eigener Architekt" (client confirmation); the review figures on `/immonation-erfahrungen` use the
-PDF as written (4,9/230, 300+ on 10 portals); Runde 3 Teil B stays a roadmap. Assets resolved:
+PDF as written (4,9/230, 300+ on 10 portals); confirmed 2026-09-22: the company is
+"IN Beteiligungs GmbH", the English translations are approved, and the legal facts in the guides
+have been checked; Runde 3 Teil B stays a roadmap. Assets resolved:
 group logos come from `assets/Logos Unternehnemensgruppe/`; `/reviews` reuses an existing
 testimonial video; `/video` reuses `nuernberg-woernitzstrasse.mp4` (approved); the engagement
 image stays a placeholder. Awards, "rund 60 Exemplare" and the new-build figures are confirmed as

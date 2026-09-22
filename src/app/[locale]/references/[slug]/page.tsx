@@ -138,7 +138,7 @@ export default async function ReferenceDetailPage({
     .slice(0, 3)
 
   return (
-    <main className="bg-background">
+    <div className="bg-background">
       <JsonLd
         data={[
           breadcrumbList([
@@ -312,6 +312,6 @@ export default async function ReferenceDetailPage({
         text={copy.ctaText}
         primary={{ label: copy.cta, href: '/property-valuation' }}
       />
-    </main>
+    </div>
   )
 }

@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { join, relative } from 'node:path'
+import { join, relative, sep } from 'node:path'
 import { createElement, type ComponentType, type ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { NextIntlClientProvider } from 'next-intl'
@@ -30,6 +30,15 @@ function listFilesRecursive(dir: string): string[] {
 }
 
 describe('Andreas PDF contracts', () => {
+  it('renders exactly one <main> landmark per page (the layout)', () => {
+    const offenders = listFilesRecursive(join(ROOT, 'src'))
+      .filter((file) => file.endsWith('.tsx'))
+      .filter((file) => /<main[ >]/.test(readFileSync(file, 'utf-8')))
+      .map((file) => relative(ROOT, file).split(sep).join('/'))
+
+    expect(offenders).toEqual(['src/app/[locale]/layout.tsx'])
+  })
+
   it('PDF-R4-A2 removes Dream Living from every public surface', () => {
     const surfaces = [
       ...listFilesRecursive(join(ROOT, 'src')),

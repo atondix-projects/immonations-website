@@ -63,7 +63,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const path = localizePath('/about', locale)
 
   return (
-    <main className="bg-background">
+    <div className="bg-background">
       <JsonLd
         data={[
           breadcrumbList([
@@ -240,6 +240,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         text={t('cta.text')}
         primary={{ label: t('cta.label'), href: '/contact' }}
       />
-    </main>
+    </div>
   )
 }

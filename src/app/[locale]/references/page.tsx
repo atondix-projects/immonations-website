@@ -60,7 +60,7 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
   const storyLocale = locale as 'de' | 'en'
 
   return (
-    <main className="bg-background">
+    <div className="bg-background">
       <JsonLd
         data={[
           breadcrumbList([
@@ -180,6 +180,6 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
         primary={{ label: t('cta.primary'), href: '/property-valuation' }}
         secondary={{ label: t('cta.secondary'), href: '/contact' }}
       />
-    </main>
+    </div>
   )
 }

@@ -51,7 +51,7 @@ export default async function DownloadsPage({ params }: { params: Promise<{ loca
   const downloadsUrl = `${SITE.url}/${locale}${localizePath('/downloads', locale)}`
 
   return (
-    <main className="bg-background">
+    <div className="bg-background">
       <JsonLd
         data={[
           breadcrumbList([
@@ -92,6 +92,6 @@ export default async function DownloadsPage({ params }: { params: Promise<{ loca
           <HandbookRequestForm />
         </div>
       </section>
-    </main>
+    </div>
   )
 }

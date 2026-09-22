@@ -47,7 +47,7 @@ export function PrototypePageShell({
           faqPage(content.faq),
         ]}
       />
-      <main className="bg-background">
+      <div className="bg-background">
         <PageHero eyebrow={content.eyebrow} title={content.title} lede={content.lede} />
         <section className="border-border bg-muted/45 border-y py-10 md:py-12">
           <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
@@ -108,7 +108,7 @@ export function PrototypePageShell({
           text={content.ctaText}
           primary={{ label: content.ctaLabel, href: content.ctaHref }}
         />
-      </main>
+      </div>
     </>
   )
 }

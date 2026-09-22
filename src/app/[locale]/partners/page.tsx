@@ -46,7 +46,6 @@ export async function generateMetadata({
         en: localizePath('/partners', 'en'),
       },
     }),
-    title: { absolute: t('metadata.title') },
     keywords: t.raw('metadata.keywords') as string[],
   }
 }
@@ -115,7 +114,7 @@ export default async function PartnerAgentsPage({
   const pageUrl = `${SITE.url}/${locale}${localizePath('/partners', locale)}`
 
   return (
-    <main className="bg-background">
+    <div className="bg-background">
       <JsonLd
         data={[
           breadcrumbList([
@@ -268,6 +267,6 @@ export default async function PartnerAgentsPage({
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }
