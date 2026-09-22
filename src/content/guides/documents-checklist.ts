@@ -117,6 +117,13 @@ export const DOCUMENTS_CHECKLIST: GuideDefinition = {
         },
         { label: 'Energieausweis: Pflicht, Varianten, Kosten', href: '/energy-certificate' },
         { label: 'Immobilie verkaufen ohne Makler', href: '/sell-without-agent' },
+        {
+          label: 'Verkauf vorbereiten: Unterlagen in die richtige Reihenfolge bringen',
+          href: {
+            pathname: '/blog/[slug]',
+            params: { slug: 'immobilienverkauf-vorbereiten-unterlagen' },
+          },
+        },
       ],
       cta: {
         title: 'Unterlagen unvollständig? Kein Grund zu warten.',
@@ -229,6 +236,10 @@ export const DOCUMENTS_CHECKLIST: GuideDefinition = {
         },
         { label: 'Energy certificate: requirements, types, costs', href: '/energy-certificate' },
         { label: 'Selling without an agent', href: '/sell-without-agent' },
+        {
+          label: 'Preparing a sale: putting documents in the right order',
+          href: { pathname: '/blog/[slug]', params: { slug: 'prepare-property-sale-documents' } },
+        },
       ],
       cta: {
         title: 'Documents incomplete? No reason to wait.',

@@ -9,7 +9,12 @@ import {
   PUBLISHED_GOOGLE_REVIEW_COUNT,
 } from '@/lib/content/google-reviews'
 import { getPriceAtlasCoverage, getPriceAtlasGroup } from '@/lib/content/price-atlas'
-import { getRouteById, isRouteNoindex } from '@/lib/routing/route-catalog'
+import {
+  getCanonicalTarget,
+  getRouteById,
+  isRouteNoindex,
+  listIndexableRoutes,
+} from '@/lib/routing/route-catalog'
 
 const LOCALES: readonly GuideLocale[] = ['de', 'en']
 
@@ -65,8 +70,8 @@ describe('guide pages (PDF-G)', () => {
     (guide) => {
       for (const locale of LOCALES) {
         const copy = guide.copy[locale]
-        expect(copy.metaTitle).toMatch(/ \| Immonation$/)
-        expect(copy.metaTitle.match(/Immonation/g)?.length ?? 0).toBeLessThanOrEqual(2)
+        // Brand exactly once: as the client's "| Immonation" suffix, or at the start.
+        expect(copy.metaTitle.match(/Immonation/g)).toHaveLength(1)
         expect(copy.metaDescription.length).toBeGreaterThan(80)
         expect(copy.faq).toHaveLength(CLIENT_BRIEF[guide.id].faq)
       }
@@ -120,6 +125,13 @@ describe('guide pages (PDF-G)', () => {
       `${rating.replace('.', ',')} von 5 aus ${PUBLISHED_GOOGLE_REVIEW_COUNT}`,
     )
     expect(english).toContain(`${rating} out of 5 from ${PUBLISHED_GOOGLE_REVIEW_COUNT}`)
+  })
+
+  it('PDF-G-11 lets the thin "Sanierung" situation page defer to the renovation guide', () => {
+    expect(getCanonicalTarget('situation:sanierung')).toBe('/sell-renovation-property')
+    const indexable = listIndexableRoutes().map((routeRecord) => routeRecord.id)
+    expect(indexable).not.toContain('situation:sanierung')
+    expect(indexable).toContain('guide:sell-renovation-property')
   })
 
   it('PDF-G-08 lists every guide in llms.txt and llms-full.txt', () => {

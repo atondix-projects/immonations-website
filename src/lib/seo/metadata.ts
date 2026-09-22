@@ -26,6 +26,11 @@ type BuildMetadataInput = {
   noindex?: boolean
   /** Optional per-locale path overrides (used when the URL slug differs by locale). */
   localizedPaths?: Partial<Record<(typeof routing.locales)[number], string>>
+  /**
+   * Public per-locale paths of a stronger page this one defers to. Canonical and hreflang
+   * then point there instead of at this URL (see `CANONICAL_TARGETS` in the route catalog).
+   */
+  canonicalPaths?: Partial<Record<(typeof routing.locales)[number], string>>
 }
 
 /**
@@ -56,6 +61,7 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
     image,
     noindex,
     localizedPaths,
+    canonicalPaths,
   } = input
   const namesBrand = absoluteTitle || titleNamesBrand(title)
   // A route that defines its own template (the layout) keeps it; only leaf titles go absolute.
@@ -64,7 +70,7 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
 
   const localePath = (loc: string) => {
     const localeKey = loc as (typeof routing.locales)[number]
-    const override = localizedPaths?.[localeKey]
+    const override = canonicalPaths?.[localeKey] ?? localizedPaths?.[localeKey]
     return `/${loc}${override ?? localizePath(path, localeKey)}`.replace(/\/$/, '') || `/${loc}`
   }
 

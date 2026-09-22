@@ -1,4 +1,6 @@
 import { Clock3, Volume2 } from 'lucide-react'
+import { videoObjectFor } from '@/lib/content/video-metadata'
+import { JsonLd } from '@/components/site/json-ld'
 import { getTranslations } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
 import { VideoDialog } from '@/components/site/video-dialog'
@@ -44,12 +46,20 @@ export async function TsvFeedbackSpotlight({ locale }: { locale: Locale }) {
   const tVideo = await getTranslations('VideoDialog')
   const t = await getTranslations('BlogPost')
 
+  const videoLd = videoObjectFor(TSV_FEEDBACK_VIDEO.src, {
+    locale,
+    name: TSV_FEEDBACK_VIDEO.title[locale],
+    description: TSV_FEEDBACK_VIDEO.caption[locale],
+    thumbnail: TSV_FEEDBACK_VIDEO.poster,
+  })
+
   return (
     <section
       id="tsv-feedback"
       aria-labelledby="tsv-feedback-heading"
       className="bg-surface-dark scroll-mt-24 border-y border-white/10 py-16 md:py-24"
     >
+      {videoLd ? <JsonLd data={videoLd} /> : null}
       <div className="mx-auto grid w-full max-w-[1240px] gap-10 px-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:px-10">
         {/* Das Hochformat bekommt eine gedeckelte Spalte statt der halben
             Sektionsbreite — 1080×1920 auf 50 % Breite wäre höher als der

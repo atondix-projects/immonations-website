@@ -1,5 +1,7 @@
 import Image from 'next/image'
-import { getTranslations } from 'next-intl/server'
+import { videoObjectFor } from '@/lib/content/video-metadata'
+import { JsonLd } from '@/components/site/json-ld'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { cn } from '@/lib/utils'
 import { VideoDialog } from '@/components/site/video-dialog'
 import {
@@ -45,6 +47,15 @@ export async function TestimonialSpotlight({
   const video = story.video ? testimonialVideo(id) : null
   const image = testimonialImage(id)
   const coverClass = testimonialCoverClass(id)
+  const locale = await getLocale()
+  const videoLd = video
+    ? videoObjectFor(video.src, {
+        locale,
+        name: `${story.name}: ${story.context}`,
+        description: story.quote,
+        thumbnail: image,
+      })
+    : null
 
   return (
     <section
@@ -55,6 +66,7 @@ export async function TestimonialSpotlight({
         className,
       )}
     >
+      {videoLd ? <JsonLd data={videoLd} /> : null}
       <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
         <p className="text-primary text-[12px] font-semibold tracking-[0.16em] uppercase">
           {t('spotlightEyebrow')}

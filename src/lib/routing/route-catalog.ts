@@ -353,9 +353,25 @@ export function getRouteByPath(locale: CatalogLocale, path: string) {
   return ROUTE_CATALOG.find((routeRecord) => routeRecord.paths[locale] === path)
 }
 
+/**
+ * Pages that overlap a stronger page and defer to it: their canonical and hreflang point at
+ * the target, and they stay out of the sitemap. Decided 2026-09-22 — the 154-word
+ * situation page "Sanierung" competes with the full guide on the same search intent.
+ */
+export const CANONICAL_TARGETS: Readonly<Record<string, keyof typeof PATHNAMES>> = {
+  'situation:sanierung': '/sell-renovation-property',
+}
+
+export function getCanonicalTarget(id: string): keyof typeof PATHNAMES | undefined {
+  return CANONICAL_TARGETS[id]
+}
+
 export function listIndexableRoutes() {
   return ROUTE_CATALOG.filter(
-    (routeRecord) => routeRecord.status === 'published' && routeRecord.indexing === 'index',
+    (routeRecord) =>
+      routeRecord.status === 'published' &&
+      routeRecord.indexing === 'index' &&
+      !CANONICAL_TARGETS[routeRecord.id],
   )
 }
 

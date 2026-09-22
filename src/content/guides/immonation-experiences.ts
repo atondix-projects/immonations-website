@@ -21,7 +21,8 @@ export const IMMONATION_EXPERIENCES: GuideDefinition = {
     de: {
       shortTitle: 'Immonation Erfahrungen',
       title: 'Immonation Erfahrungen – echte Bewertungen und Ergebnisse',
-      metaTitle: 'Immonation Erfahrungen – echte Bewertungen & Ergebnisse | Immonation',
+      // Ohne „| Immonation“: der Titel beginnt bereits mit der Marke (Marke genau einmal).
+      metaTitle: 'Immonation Erfahrungen – echte Bewertungen & Ergebnisse',
       metaDescription:
         'Immonation Erfahrungen: 4,9/5 bei Google, über 300 Bewertungen auf 10 Portalen, echte Kundenstimmen und unabhängige Auszeichnungen.',
       lede: 'Bevor Sie Ihre Immobilie in fremde Hände geben, wollen Sie wissen, mit wem Sie es zu tun haben. Hier finden Sie unsere Bewertungen, echte Kundenstimmen und nachprüfbare Ergebnisse – transparent und aus unabhängigen Quellen.',
@@ -141,7 +142,7 @@ export const IMMONATION_EXPERIENCES: GuideDefinition = {
     en: {
       shortTitle: 'Immonation reviews',
       title: 'Immonation reviews and experiences – real ratings and results',
-      metaTitle: 'Immonation reviews & experiences – real ratings and results | Immonation',
+      metaTitle: 'Immonation reviews & experiences – real ratings and results',
       metaDescription:
         'Immonation reviews: 4.9/5 on Google, more than 300 reviews on 10 portals, real client testimonials and independent awards.',
       lede: 'Before you put your property into someone else’s hands, you want to know who you are dealing with. Here you will find our reviews, real client testimonials and verifiable results – transparent and from independent sources.',
