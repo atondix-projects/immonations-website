@@ -5366,10 +5366,10 @@
       }
     },
     "metaTitle": "Sell a {type} in {city} – prices, buyers, process",
-    "metaDescriptionPrices": "Selling a {type} in {city}: {plural} achieve €{low}–{high}/m² depending on the district, €{median}/m² on median. Figures from notarised sales, active buyers, one dedicated contact.",
+    "metaDescriptionPrices": "Selling a {type} in {city}: {plural} achieve €{low}–{high}/m² depending on the district, with a district median of €{median}/m². Figures from notarised sales{buyers, select, yes {, active buyers} other {}}, one dedicated contact.",
     "metaDescriptionLand": "Selling land in {city}: standard land values of €{min}–{max}/m², building rights and utilities assessed properly – with an on-site valuation and one dedicated contact.",
     "metaDescriptionPlain": "Selling a {type} in {city}: a realistic price assessment, targeted marketing and one dedicated contact up to the notary appointment.",
-    "answerPrices": "{plural} in {city} achieve around €{low} to €{high} per m² in 2026, depending on the district, with a median of €{median} per m². The figures come from notarised sales. Immonation values {your} on site, markets it in a targeted way and supports you up to the notary appointment.",
+    "answerPrices": "{plural} in {city} achieve around €{low} to €{high} per m² in 2026, depending on the district, with a district median of €{median} per m². The figures come from notarised sales. Immonation values {your} on site, markets it in a targeted way and supports you up to the notary appointment.",
     "answerLand": "Building land in {city} has standard land values of around €{min} to €{max} per m² (source: {source}). What your plot actually achieves depends on its shape, building rights and utilities – we clarify this on site and market your plot to vetted buyers.",
     "answerPlain": "What {your} in {city} achieves depends on location, condition and demand. Immonation values it on site, markets it in a targeted way and supports you up to the notary appointment.",
     "prices": {
@@ -5385,7 +5385,8 @@
       "landSource": "Source: {source}. Standard land values are official guide values per zone, not a price promise.",
       "landNoData": "We have no reliable standard land value range for {city}. We look up the value for your address on BORIS Bayern during the initial consultation.",
       "atlasLink": "All districts in the price atlas",
-      "landLink": "Standard land values explained"
+      "landLink": "Standard land values explained",
+      "gap": "{count} more districts in between – all in the price atlas"
     },
     "local": {
       "title": "The {type} market in {city}"
@@ -5412,14 +5413,20 @@
         "Screening buyers in advance, negotiating and supporting you up to the notary appointment"
       ],
       "guideLink": "Guide: selling a {type}",
-      "checklistLink": "Document checklist"
+      "checklistLink": "Document checklist",
+      "stepsLand": [
+        "On-site valuation covering the standard land value, plot shape, planning rights and utilities",
+        "Checking the development plan, land register and site plan and obtaining anything missing",
+        "Marketing with exposé, site plan and aerial images to developers and private builders",
+        "Screening buyers in advance, negotiating and supporting you up to the notary appointment"
+      ]
     },
     "faq": {
       "title": "Frequently asked questions",
       "price": {
         "q": "What does a {type} in {city} cost?",
         "qApartment": "What does a flat in {city} cost?",
-        "aPrices": "Depending on the district, around €{low} to €{high} per m², with a median of €{median} per m² (price atlas, notarised sales). We determine the value of your property on site free of charge.",
+        "aPrices": "Depending on the district, around €{low} to €{high} per m², with a district median of €{median} per m² (price atlas, notarised sales). We determine the value of your property on site free of charge.",
         "aLand": "Standard land values in {city} are around €{min} to €{max} per m². The achievable price also depends on the plot’s shape, building rights and utilities.",
         "aPlain": "That depends on location, condition and demand. We determine the value on site free of charge."
       },
@@ -5436,18 +5443,22 @@
         "a": "Yes. On request we market without a public listing – directly to vetted buyers."
       }
     },
-    "related": "Read on",
     "cityHub": "Estate agent for {city}",
     "cta": {
       "title": "What is {your} in {city} worth?",
       "text": "A free initial assessment – with comparable figures from notarised sales in {city}.",
       "primary": "Free initial assessment",
-      "secondary": "Book an initial consultation"
+      "secondary": "Book an initial consultation",
+      "textLand": "A free initial assessment – with the standard land value and planning rights for your plot in {city}."
     },
     "breadcrumbHome": "Home",
     "cityLinks": {
       "title": "Sell by property type in {city}",
       "also": "Also in {city}"
+    },
+    "serviceType": "Real estate brokerage",
+    "typeLinks": {
+      "title": "Selling a {type} in other cities"
     }
   }
 }

@@ -266,7 +266,10 @@ written.
 - [ ] **Roadmap (Runde 3 Teil B)** — plan: `assets/new-plan/PLAN_money-pages-and-guides.md`.
   - [x] Phase A: 15 local sale pages (5 cities × Haus/Wohnung/Grundstück) with data gate, hidden.
   - [x] Phase B draft: local texts for 14 pages (Grundstück Forchheim has no land values).
-  - [ ] Phase B review → publish (sitemap, `llms.txt`, links from city hubs).
+  - [x] Phase B review → publish: 14 pages live (sitemap, `llms.txt`, city-hub and cross-city
+    links); review fixes 2026-09-22 (15 static pathnames, texts server-only, three unbacked
+    claims removed, land-specific process/CTA).
+  - [ ] Grundstück Forchheim stays hidden until a Bodenrichtwert range for Forchheim is sourced.
   - [ ] Phase C: 10 cornerstone guides; Erbe/Scheidung/vermietete Wohnung become main pages.
   - [ ] Not scheduled: individual text for the 119 district pages, annual market report,
     `RealEstateAgent`/`RealEstateListing` schema, named author bylines. (VideoObject: done.)

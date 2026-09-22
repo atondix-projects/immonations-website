@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import deMessages from '../../messages/de.json'
 import { LOCAL_SALE_CITIES, LOCAL_SALE_PAGES, type LocalSaleLocale } from '@/content/local-sales'
+import { getLocalSaleCopy } from '@/content/local-sales/copy'
 import { getNavigation } from '@/content/navigation'
 import { getPriceAtlasGroup } from '@/lib/content/price-atlas'
 import { PATHNAMES } from '@/i18n/pathnames'
@@ -41,8 +42,10 @@ describe('local sale pages (Runde 3, B2)', () => {
 
   it('never collides with an existing single-segment URL', () => {
     const existing = new Set<string>()
+    const own = new Set(LOCAL_SALE_PAGES.map((page) => page.internal as string))
     for (const [internal, value] of Object.entries(PATHNAMES)) {
-      if (internal.includes('[')) continue
+      if (internal.includes('[') || own.has(internal)) continue
+      existing.add(internal.replace(/^\//, ''))
       const paths = typeof value === 'string' ? [value] : Object.values(value)
       for (const path of paths) existing.add(path.replace(/^\//, ''))
     }
@@ -108,10 +111,30 @@ describe('local sale pages (Runde 3, B2)', () => {
 
   it('has local text in both languages for every page that has copy', () => {
     for (const page of LOCAL_SALE_PAGES) {
-      if (!page.copy) continue
+      const copy = getLocalSaleCopy(page.id)
+      if (!copy) continue
       for (const locale of LOCALES) {
-        expect(page.copy[locale].localText.length, `${page.id} ${locale}`).toBeGreaterThan(300)
+        expect(copy[locale].localText.length, `${page.id} ${locale}`).toBeGreaterThan(300)
       }
+    }
+  })
+
+  it('keeps the local texts out of the registry the client bundle imports', () => {
+    const registry = readFileSync(join(process.cwd(), 'src/content/local-sales/index.ts'), 'utf-8')
+    expect(registry).not.toMatch(/from '\.\/copy'/)
+    for (const page of LOCAL_SALE_PAGES) expect(Object.keys(page)).not.toContain('copy')
+  })
+
+  it('gives every page its own static entry in PATHNAMES', () => {
+    // Ein dynamisches `/[localSale]` fängt in next-intl jede Weiterleitung von internen
+    // Pfaden wie /de/property-valuation ab — deshalb stehen die 15 Pfade einzeln da.
+    expect(Object.keys(PATHNAMES)).not.toContain('/[localSale]')
+    for (const page of LOCAL_SALE_PAGES) {
+      expect(page.internal).toBe(`/${page.slugs.de}`)
+      expect(PATHNAMES[page.internal as keyof typeof PATHNAMES], page.id).toEqual({
+        de: `/${page.slugs.de}`,
+        en: `/${page.slugs.en}`,
+      })
     }
   })
 

@@ -13,7 +13,7 @@ import {
   type LocalSaleData,
 } from '@/lib/content/local-sales'
 import { referenceImage } from '@/lib/content/references'
-import { LocalSaleLinks } from './local-sale-links'
+import { LocalSaleLinks, LocalSaleTypeLinks } from './local-sale-links'
 import { getRouteById } from '@/lib/routing/route-catalog'
 import { breadcrumbList, faqPage, service } from '@/lib/seo/jsonld'
 import { SITE } from '@/lib/seo/site'
@@ -40,10 +40,23 @@ function formatNumber(value: number, locale: LocalSaleLocale) {
   return new Intl.NumberFormat(locale === 'de' ? 'de-DE' : 'en-GB').format(value)
 }
 
+function formatCurrency(value: number, locale: LocalSaleLocale) {
+  return new Intl.NumberFormat(locale === 'de' ? 'de-DE' : 'en-GB', {
+    style: 'currency',
+    currency: 'EUR',
+    maximumFractionDigits: 0,
+  }).format(value)
+}
+
+/** Teuerste und günstigste Lagen; `hidden` zählt die Stadtteile dazwischen. */
 function priceRows(data: LocalSaleData) {
   const entries = data.atlas.entries
-  if (entries.length <= PRICE_ROWS_EACH_END * 2) return entries
-  return [...entries.slice(0, PRICE_ROWS_EACH_END), ...entries.slice(-PRICE_ROWS_EACH_END)]
+  if (entries.length <= PRICE_ROWS_EACH_END * 2) return { top: entries, bottom: [], hidden: 0 }
+  return {
+    top: entries.slice(0, PRICE_ROWS_EACH_END),
+    bottom: entries.slice(-PRICE_ROWS_EACH_END),
+    hidden: entries.length - PRICE_ROWS_EACH_END * 2,
+  }
 }
 
 export async function LocalSalePage({
@@ -112,8 +125,24 @@ export async function LocalSalePage({
       : []),
     { question: t('faq.cost.q'), answer: t('faq.cost.a') },
     { question: t('faq.discreet.q', vars), answer: t('faq.discreet.a') },
-    ...(page.copy?.[locale].faq ?? []),
+    ...(data.copy?.[locale].faq ?? []),
   ]
+
+  const rows = priceRows(data)
+  const renderRow = (entry: LocalSaleData['atlas']['entries'][number]) => (
+    <tr key={entry.district} className="even:bg-muted/50">
+      <th
+        scope="row"
+        className="border-border border-t px-4 py-3 text-left font-semibold text-neutral-900"
+      >
+        {entry.district}
+      </th>
+      <td className={TD}>
+        {n(entry.low)} – {n(entry.high)}
+      </td>
+      <td className={TD}>{n(entry.median)}</td>
+    </tr>
+  )
 
   const url = `${SITE.url}/${locale}/${page.slugs[locale]}`
   const hasCityHub = Boolean(getRouteById(`city:${page.city}`))
@@ -132,7 +161,7 @@ export async function LocalSalePage({
             name: title,
             description: answer,
             areaServed: data.cityName,
-            serviceType: 'Immobilienvermittlung',
+            serviceType: t('serviceType'),
           }),
           faqPage(faq),
         ]}
@@ -182,20 +211,18 @@ export async function LocalSalePage({
                     </tr>
                   </thead>
                   <tbody>
-                    {priceRows(data).map((entry) => (
-                      <tr key={entry.district} className="even:bg-muted/50">
-                        <th
-                          scope="row"
-                          className="border-border border-t px-4 py-3 text-left font-semibold text-neutral-900"
+                    {rows.top.map(renderRow)}
+                    {rows.hidden ? (
+                      <tr>
+                        <td
+                          colSpan={3}
+                          className="border-border text-muted-foreground border-t px-4 py-2.5 text-center text-sm"
                         >
-                          {entry.district}
-                        </th>
-                        <td className={TD}>
-                          {n(entry.low)} – {n(entry.high)}
+                          {t('prices.gap', { count: rows.hidden })}
                         </td>
-                        <td className={TD}>{n(entry.median)}</td>
                       </tr>
-                    ))}
+                    ) : null}
+                    {rows.bottom.map(renderRow)}
                   </tbody>
                 </table>
               </div>
@@ -210,10 +237,10 @@ export async function LocalSalePage({
           )}
         </section>
 
-        {page.copy ? (
+        {data.copy ? (
           <section id="markt" className="flex max-w-[82ch] scroll-mt-28 flex-col gap-5">
             <h2 className={H2}>{t('local.title', vars)}</h2>
-            <p className={TEXT}>{page.copy[locale].localText}</p>
+            <p className={TEXT}>{data.copy[locale].localText}</p>
           </section>
         ) : null}
 
@@ -232,7 +259,7 @@ export async function LocalSalePage({
                     {profile.headline[locale]}
                   </p>
                   <p className="text-muted-foreground text-sm">
-                    {t('buyers.budget', { amount: `${formatNumber(profile.budgetMax, locale)} €` })}
+                    {t('buyers.budget', { amount: formatCurrency(profile.budgetMax, locale) })}
                     {' · '}
                     {profile.districts.map((district) => district.name).join(', ')}
                   </p>
@@ -297,14 +324,16 @@ export async function LocalSalePage({
         <section id="ablauf" className="flex max-w-[82ch] scroll-mt-28 flex-col gap-5">
           <h2 className={H2}>{t('process.title', vars)}</h2>
           <ol className="border-border flex flex-col border-t">
-            {(t.raw('process.steps') as string[]).map((step, index) => (
-              <li key={step} className="border-border flex gap-5 border-b py-4">
-                <span className="text-brand-700 w-7 shrink-0 font-mono text-sm leading-[1.9] tabular-nums">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span className="text-[17px] leading-[1.65] text-neutral-800">{step}</span>
-              </li>
-            ))}
+            {(t.raw(page.type === 'land' ? 'process.stepsLand' : 'process.steps') as string[]).map(
+              (step, index) => (
+                <li key={step} className="border-border flex gap-5 border-b py-4">
+                  <span className="text-brand-700 w-7 shrink-0 font-mono text-sm leading-[1.9] tabular-nums">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-[17px] leading-[1.65] text-neutral-800">{step}</span>
+                </li>
+              ),
+            )}
           </ol>
           <div className="flex flex-wrap gap-x-8 gap-y-3">
             <Link
@@ -336,12 +365,18 @@ export async function LocalSalePage({
 
       <div className={`${CONTAINER} pb-16 md:pb-20`}>
         <LocalSaleLinks city={page.city} locale={locale} excludeId={page.id} />
+        <LocalSaleTypeLinks
+          type={page.type}
+          locale={locale}
+          excludeId={page.id}
+          className="mt-10"
+        />
       </div>
 
       <FaqSection title={t('faq.title')} items={faq} />
       <CtaBand
         title={t('cta.title', vars)}
-        text={t('cta.text', vars)}
+        text={page.type === 'land' ? t('cta.textLand', vars) : t('cta.text', vars)}
         primary={{ label: t('cta.primary'), href: '/property-valuation' }}
         secondary={{ label: t('cta.secondary'), href: '/appointment' }}
       />

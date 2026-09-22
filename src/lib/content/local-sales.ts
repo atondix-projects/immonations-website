@@ -1,9 +1,11 @@
 import {
   LOCAL_SALE_CITY_NAMES,
+  type LocalSaleCopy,
   type LocalSaleLocale,
   type LocalSalePage,
   type LocalSaleType,
 } from '@/content/local-sales'
+import { getLocalSaleCopy } from '@/content/local-sales/copy'
 import { listBuyerProfileRecords, type BuyerProfileRecord } from '@/lib/content/buyer-profiles'
 import { getPriceAtlasGroup, type PriceAtlasEntry } from '@/lib/content/price-atlas'
 import { listAllReferences, type ReferenceRecord } from '@/lib/content/references'
@@ -14,6 +16,8 @@ export type LandValueRow = { city: string; min: number; max: number; source: str
 
 export type LocalSaleData = {
   page: LocalSalePage
+  /** Freigegebener lokaler Text (beide Sprachen) oder `null`. */
+  copy: Record<LocalSaleLocale, LocalSaleCopy> | null
   cityName: string
   /** Preisatlas-Werte (Haus/Wohnung) — teuerste zuerst. Bei Grundstücken leer. */
   atlas: {
@@ -41,6 +45,8 @@ const REFERENCE_CATEGORY: Record<LocalSaleType, ReferenceRecord['category'] | nu
   land: null,
 }
 
+// Verkauft-Clips zählen dagegen auch das Zirndorfer Gewerbegrundstück: Es belegt einen
+// tatsächlichen Grundstücksverkauf in der Stadt, auch wenn es kein privates Bauland war.
 const CLIP_TYPES: Record<LocalSaleType, readonly SoldVideo['type'][]> = {
   house: ['efh', 'dhh', 'rmh', 'townhouse'],
   apartment: ['etw'],
@@ -106,6 +112,7 @@ export function buildLocalSaleData(
 
   return {
     page,
+    copy: getLocalSaleCopy(page.id),
     cityName: LOCAL_SALE_CITY_NAMES[page.city][locale],
     atlas,
     landValue:
@@ -138,7 +145,7 @@ export function localSaleReadiness(data: LocalSaleData): LocalSaleReadiness {
     data.page.type === 'land' ? data.landValue !== null : data.atlas.entries.length > 0
   if (!hasPrices) missing.push(data.page.type === 'land' ? 'land-value' : 'price-atlas')
 
-  if (!data.page.copy) missing.push('local-text')
+  if (!data.copy) missing.push('local-text')
 
   const localProof =
     (data.references.nearby ? 0 : data.references.items.length) +

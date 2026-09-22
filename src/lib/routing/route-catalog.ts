@@ -326,18 +326,21 @@ export const PUBLISHED_LOCAL_SALES: readonly LocalSalePage['id'][] = [
   'apartment-forchheim',
 ]
 
-const DYNAMIC_ROUTES: RouteRecord[] = [
-  ...LOCAL_SALE_PAGES.map((page) =>
-    dynamicRoute(
+/** Lokale Verkaufsseiten als feste Einträge — ihre Pfade stehen einzeln in `PATHNAMES`. */
+const LOCAL_SALE_ROUTES: RouteRecord[] = LOCAL_SALE_PAGES.map((page) =>
+  staticRecord(
+    route(
       `local-sale:${page.id}`,
-      '/[localSale]',
-      { localSale: page.slugs.de },
-      { en: { localSale: page.slugs.en } },
+      page.internal as keyof typeof PATHNAMES,
       3,
-      0.8,
       PUBLISHED_LOCAL_SALES.includes(page.id) ? 'published' : 'phased',
+      0.8,
+      'monthly',
     ),
   ),
+)
+
+const DYNAMIC_ROUTES: RouteRecord[] = [
   ...PROPERTY_TYPES.map(([de, en]) =>
     dynamicRoute(`property-type:${de}`, '/sell/[slug]', { slug: de }, { en: { slug: en } }, 1, 0.8),
   ),
@@ -377,6 +380,7 @@ const DYNAMIC_ROUTES: RouteRecord[] = [
 
 export const ROUTE_CATALOG: readonly RouteRecord[] = [
   ...STATIC_ROUTES.map(staticRecord),
+  ...LOCAL_SALE_ROUTES,
   ...DYNAMIC_ROUTES,
 ]
 

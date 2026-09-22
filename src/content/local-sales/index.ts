@@ -1,5 +1,4 @@
 import type { PriceAtlasCityId } from '@/lib/content/price-atlas'
-import { LOCAL_SALE_COPY } from './copy'
 
 /**
  * Objektart × Stadt — lokale Verkaufsseiten (Kundenvorlage Runde 3, Teil B2).
@@ -7,8 +6,11 @@ import { LOCAL_SALE_COPY } from './copy'
  * Entscheidung 2026-09-22: fünf Städte des Preisatlas × Haus, Wohnung, Grundstück = 15 Seiten.
  * Die Seiten tragen vor allem Daten, die es nur für diese Stadt und Objektart gibt
  * (Preisatlas, Bodenrichtwert, eigene Verkäufe, Suchprofile). Der einzige frei geschriebene
- * Teil ist `localText`; solange er fehlt, bleibt die Seite unveröffentlicht
+ * Teil ist der lokale Text in `./copy.ts`; solange er fehlt, bleibt die Seite unveröffentlicht
  * (`src/lib/content/local-sales.ts` → `localSaleReadiness`).
+ *
+ * Diese Datei bleibt bewusst klein und ohne Texte: Der Routenkatalog importiert sie, und der
+ * landet über den Sprachumschalter im Client-Bundle. Die Texte liest nur der Server (`./copy.ts`).
  */
 
 export type LocalSaleLocale = 'de' | 'en'
@@ -62,15 +64,9 @@ export type LocalSalePage = {
   city: LocalSaleCity
   type: LocalSaleType
   slugs: Record<LocalSaleLocale, string>
-  /** Redaktioneller Text je Sprache; `null`, solange er noch nicht geschrieben/freigegeben ist. */
-  copy: Record<LocalSaleLocale, LocalSaleCopy> | null
+  /** Interner Routenschlüssel in `PATHNAMES` (= deutscher Slug). */
+  internal: `/${string}`
 }
-
-/**
- * Freigegebene Texte je Seite. Phase B trägt sie hier ein; eine Seite ohne Eintrag
- * rendert ohne lokalen Absatz und bleibt `phased` (noindex, nicht in der Sitemap).
- */
-const COPY = LOCAL_SALE_COPY
 
 export const LOCAL_SALE_PAGES: readonly LocalSalePage[] = LOCAL_SALE_CITIES.flatMap((city) =>
   LOCAL_SALE_TYPES.map((type): LocalSalePage => {
@@ -83,16 +79,18 @@ export const LOCAL_SALE_PAGES: readonly LocalSalePage[] = LOCAL_SALE_CITIES.flat
         de: `${TYPE_SLUG[type].de}-verkaufen-${city}`,
         en: `sell-${TYPE_SLUG[type].en}-${CITY_SLUG_EN[city]}`,
       },
-      copy: COPY[id] ?? null,
+      internal: `/${TYPE_SLUG[type].de}-verkaufen-${city}`,
     }
   }),
 )
 
-export function getLocalSalePageBySlug(
-  locale: LocalSaleLocale,
-  slug: string,
-): LocalSalePage | undefined {
-  return LOCAL_SALE_PAGES.find((page) => page.slugs[locale] === slug)
+/**
+ * Seite zum Routenparameter. next-intl schreibt `/en/sell-house-nuremberg` intern auf den
+ * Schlüssel `/haus-verkaufen-nuernberg` um, deshalb ist der Parameter in beiden Sprachen der
+ * deutsche Slug.
+ */
+export function getLocalSalePageByInternalSlug(slug: string): LocalSalePage | undefined {
+  return LOCAL_SALE_PAGES.find((page) => page.slugs.de === slug)
 }
 
 export function getLocalSalePage(id: LocalSalePage['id']): LocalSalePage | undefined {

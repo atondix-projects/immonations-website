@@ -31,6 +31,8 @@ const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 const PROGRESS_SPRING = { stiffness: 140, damping: 30, mass: 0.5, restDelta: 0.0005 } as const
 /** Unpinned, the story completes once the stage centre reaches the viewport centre. */
 const MIN_FLOW_TRAVEL = 0.45
+/** Act-2 progress past which the faded copy column stops taking focus and clicks. */
+const COPY_INERT_FROM = 0.5
 
 function getHeroPhase(progress: number): HeroPhase {
   if (progress < 0.03) return 'logo'
@@ -139,6 +141,14 @@ export function HomeHeroStory() {
     ['0 0px 0px -40px rgba(0,0,0,0)', '0 48px 120px -32px rgba(0,0,0,0.85)'],
   )
 
+  // Once the video covers the stage the copy column is only a faint backdrop: take the
+  // form out of the tab order so keyboard users never land in fields they cannot see.
+  const [copyInert, setCopyInert] = useState(false)
+  useMotionValueEvent(videoProgress, 'change', (value) => {
+    const next = value > COPY_INERT_FROM
+    setCopyInert((current) => (current === next ? current : next))
+  })
+
   useMotionValueEvent(scrollProgress, 'change', (value) => {
     const nextPhase = getHeroPhase(toHouseProgress(value, geometry.get().pinned))
     setPhase((currentPhase) => (currentPhase === nextPhase ? currentPhase : nextPhase))
@@ -171,6 +181,7 @@ export function HomeHeroStory() {
           <motion.div
             className="flex min-w-0 origin-left flex-col gap-8 lg:justify-between"
             style={{ scale: copyScale, x: copyX, y: copyY, opacity: copyOpacity }}
+            inert={copyInert}
           >
             <div className="flex flex-col gap-5">
               <div className="flex items-center gap-2.5">

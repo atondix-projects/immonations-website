@@ -116,3 +116,27 @@ test('buyer mega menu uses the compact variation', async ({ page }) => {
     maxDiffPixels: 100,
   })
 })
+
+test('local sale pages keep internal-path redirects intact', async ({ request }) => {
+  // Regression: ein dynamisches `/[localSale]` in PATHNAMES fing diese Weiterleitungen ab.
+  const cases = [
+    ['/de/property-valuation', '/de/bewertung'],
+    ['/en/haus-verkaufen-nuernberg', '/en/sell-house-nuremberg'],
+  ] as const
+  for (const [from, to] of cases) {
+    const response = await request.get(from, { maxRedirects: 0 })
+    expect([307, 308], from).toContain(response.status())
+    expect(new URL(response.headers().location ?? '', 'http://x').pathname, from).toBe(to)
+  }
+  for (const path of ['/de/haus-verkaufen-nuernberg', '/en/sell-house-nuremberg']) {
+    expect((await request.get(path)).status(), path).toBe(200)
+  }
+})
+
+test('Forchheim local pages are linked from the other cities', async ({ page }) => {
+  await page.goto('/de/haus-verkaufen-nuernberg')
+  await expect(page.getByRole('link', { name: 'Haus verkaufen in Forchheim' })).toHaveAttribute(
+    'href',
+    '/de/haus-verkaufen-forchheim',
+  )
+})

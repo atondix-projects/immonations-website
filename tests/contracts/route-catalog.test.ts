@@ -89,10 +89,6 @@ describe('route catalog contract', () => {
     const dynamicTemplates = Object.values(PATHNAMES)
       .flatMap((value) => (typeof value === 'string' ? [value] : [value.de, value.en]))
       .filter((value) => value.includes('['))
-      // `/[localSale]` matches every single-segment path by design; only its 15 enumerated
-      // slugs exist (`dynamicParams = false`), and `local-sales.test.ts` checks that none of
-      // them equals a static path. Static routes win in next-intl and Next either way.
-      .filter((value) => value !== '/[localSale]')
       .map(
         (template) =>
           new RegExp(

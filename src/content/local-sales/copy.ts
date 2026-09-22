@@ -8,7 +8,7 @@ import type { LocalSaleCopy, LocalSaleLocale, LocalSalePage } from './index'
  * Stadtbeschreibung in `src/lib/content/locations.ts`. Zahlen stehen bewusst in den Tabellen,
  * nicht im Fließtext, damit Text und Daten nicht auseinanderlaufen.
  */
-export const LOCAL_SALE_COPY: Partial<
+const LOCAL_SALE_COPY: Partial<
   Record<LocalSalePage['id'], Record<LocalSaleLocale, LocalSaleCopy>>
 > = {
   'house-nuernberg': {
@@ -34,11 +34,11 @@ export const LOCAL_SALE_COPY: Partial<
   'land-nuernberg': {
     de: {
       localText:
-        'Bauland in Nürnberg ist knapp, und die Spanne der Bodenrichtwerte ist groß: Zwischen einfachen Randlagen und gefragten innerstädtischen Richtwertgebieten liegt ein Vielfaches. Was ein Grundstück tatsächlich erzielt, entscheidet sich aber erst am Baurecht – Bebauungsplan oder Einfügen nach § 34 BauGB, mögliche Geschossfläche, Erschließung und eventuelle Baulasten. Käufer sind häufig Familien, die selbst bauen wollen, oder Bauträger, die mehrere Einheiten planen; beide rechnen unterschiedlich. Wir klären vor dem Marktstart, was auf Ihrem Grundstück zulässig ist, und bieten es der Käufergruppe an, für die es den höchsten Wert hat.',
+        'Die Spanne der Bodenrichtwerte in Nürnberg ist groß: Zwischen einfachen Randlagen und gefragten innerstädtischen Richtwertgebieten liegt ein Vielfaches. Was ein Grundstück tatsächlich erzielt, entscheidet sich aber erst am Baurecht – Bebauungsplan oder Einfügen nach § 34 BauGB, mögliche Geschossfläche, Erschließung und eventuelle Baulasten. Käufer sind häufig Familien, die selbst bauen wollen, oder Bauträger, die mehrere Einheiten planen; beide rechnen unterschiedlich. Wir klären vor dem Marktstart, was auf Ihrem Grundstück zulässig ist, und bieten es der Käufergruppe an, für die es den höchsten Wert hat.',
     },
     en: {
       localText:
-        'Building land in Nuremberg is scarce, and the range of standard land values is wide: popular inner-city zones are worth a multiple of simple outlying areas. What a plot actually achieves, however, depends on its building rights – a development plan or fitting in under Section 34 of the Building Code, the permitted floor area, utilities and any encumbrances. Buyers are often families who want to build themselves or developers planning several units, and the two calculate differently. Before marketing starts we clarify what is permitted on your plot and offer it to the buyer group for which it is worth the most.',
+        'The range of standard land values in Nuremberg is wide: popular inner-city zones are worth a multiple of simple outlying areas. What a plot actually achieves, however, depends on its building rights – a development plan or fitting in under Section 34 of the Building Code, the permitted floor area, utilities and any encumbrances. Buyers are often families who want to build themselves or developers planning several units, and the two calculate differently. Before marketing starts we clarify what is permitted on your plot and offer it to the buyer group for which it is worth the most.',
     },
   },
   'house-fuerth': {
@@ -114,11 +114,11 @@ export const LOCAL_SALE_COPY: Partial<
   'apartment-zirndorf': {
     de: {
       localText:
-        'Der Zirndorfer Wohnungsmarkt ist überschaubar und stabil. Pinderpark, das Zentrum und Weiherhof liegen vorn; Banderbach, Weinzierlein und Wintersdorf am unteren Ende – die Spanne ist deutlich enger als in Nürnberg. Gefragt sind Wohnungen für Menschen, die in Zirndorf bleiben wollen: etwa Ehepaare, die nach dem Auszug der Kinder eine kleinere Wohnung in Zirndorf oder Leichendorf suchen. Wir haben in Zirndorf bereits Wohnungen verkauft, sitzen selbst vor Ort und beschaffen fehlende WEG-Unterlagen direkt bei der Hausverwaltung.',
+        'Auf dem Zirndorfer Wohnungsmarkt liegen Pinderpark, das Zentrum und Weiherhof vorn; Banderbach, Weinzierlein und Wintersdorf am unteren Ende – die Spanne ist deutlich enger als in Nürnberg. Gefragt sind Wohnungen für Menschen, die in Zirndorf bleiben wollen: etwa Ehepaare, die nach dem Auszug der Kinder eine kleinere Wohnung in Zirndorf oder Leichendorf suchen. Wir haben in Zirndorf bereits Wohnungen verkauft, sitzen selbst vor Ort und beschaffen fehlende WEG-Unterlagen direkt bei der Hausverwaltung.',
     },
     en: {
       localText:
-        'The Zirndorf flat market is manageable and stable. Pinderpark, the centre and Weiherhof are at the top; Banderbach, Weinzierlein and Wintersdorf at the lower end – the range is much narrower than in Nuremberg. Demand comes from people who want to stay in Zirndorf, such as couples looking for a smaller flat in Zirndorf or Leichendorf once their children have moved out. We have already sold flats in Zirndorf, are based here ourselves and obtain missing owners’ association documents directly from the property manager.',
+        'On the Zirndorf flat market, Pinderpark, the centre and Weiherhof are at the top; Banderbach, Weinzierlein and Wintersdorf at the lower end – the range is much narrower than in Nuremberg. Demand comes from people who want to stay in Zirndorf, such as couples looking for a smaller flat in Zirndorf or Leichendorf once their children have moved out. We have already sold flats in Zirndorf, are based here ourselves and obtain missing owners’ association documents directly from the property manager.',
     },
   },
   'land-zirndorf': {
@@ -134,11 +134,11 @@ export const LOCAL_SALE_COPY: Partial<
   'house-forchheim': {
     de: {
       localText:
-        'Forchheim ist unter unseren fünf Städten der günstigste Hausmarkt – mit einer vergleichsweise engen Spanne zwischen den Lagen. Innenstadt, Jägersburg und Ost führen, Reuth, Burk und Bammersdorf liegen am unteren Ende. Für den Preis entscheiden deshalb weniger große Lageunterschiede als Zustand, Grundstück und Energiestandard. Wir haben in Forchheim bereits ein Townhouse verkauft und sprechen neben Käufern aus Forchheim selbst auch Familien an, die aus dem teureren Erlangen ins Umland ausweichen.',
+        'Forchheim ist unter unseren fünf Städten der günstigste Hausmarkt – mit einer vergleichsweise engen Spanne zwischen den Lagen. Innenstadt, Jägersburg und Ost führen, Reuth, Burk und Bammersdorf liegen am unteren Ende. Für den Preis entscheiden deshalb weniger große Lageunterschiede als Zustand, Grundstück und Energiestandard. Wir haben in Forchheim bereits ein Townhouse verkauft und sprechen Käufer aus Forchheim und der Region an.',
     },
     en: {
       localText:
-        'Of our five cities, Forchheim is the most affordable housing market – with a comparatively narrow range between locations. The city centre, Jägersburg and Ost lead, while Reuth, Burk and Bammersdorf are at the lower end. So condition, plot and energy standard matter more to the price than big differences in location. We have already sold a townhouse in Forchheim and, besides buyers from Forchheim itself, approach families who move out from more expensive Erlangen into the surrounding area.',
+        'Of our five cities, Forchheim is the most affordable housing market – with a comparatively narrow range between locations. The city centre, Jägersburg and Ost lead, while Reuth, Burk and Bammersdorf are at the lower end. So condition, plot and energy standard matter more to the price than big differences in location. We have already sold a townhouse in Forchheim and approach buyers from Forchheim and the surrounding region.',
     },
   },
   'apartment-forchheim': {
@@ -151,4 +151,11 @@ export const LOCAL_SALE_COPY: Partial<
         'For flats too, Forchheim is the most affordable of our five markets. The city centre, Jägersburg and Buckenhofen are at the top, Süd, Reuth-West and Bammersdorf at the bottom. The gap to Erlangen makes Forchheim attractive for owner-occupiers and investors alike, who get more space for their money there. We have already sold a condominium in Buckenhofen; what drives the price is the location within the town, the condition of the flat and the common property, and complete owners’ association documents.',
     },
   },
+}
+
+/** Freigegebener lokaler Text einer Seite, oder `null`, solange keiner vorliegt. Nur serverseitig. */
+export function getLocalSaleCopy(
+  id: LocalSalePage['id'],
+): Record<LocalSaleLocale, LocalSaleCopy> | null {
+  return LOCAL_SALE_COPY[id] ?? null
 }

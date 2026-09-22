@@ -79,11 +79,57 @@ export const PATHNAMES = {
     de: '/sanierungsbeduerftige-immobilie-verkaufen',
     en: '/sell-property-in-need-of-renovation',
   },
-  // Objektart × Stadt (Runde 3, B2): flache Keyword-URLs wie /de/haus-verkaufen-nuernberg.
-  // next-intl prüft statische Pfade vor dynamischen, bestehende Seiten bleiben unberührt.
-  '/[localSale]': '/[localSale]',
+  // Objektart × Stadt (Runde 3, B2). Bewusst 15 feste Einträge statt eines dynamischen
+  // '/[localSale]': Ein Platzhalter für ein einzelnes Segment würde next-intls Weiterleitung
+  // interner Pfade (z. B. /de/property-valuation → /de/bewertung) aushebeln. Der interne
+  // Schlüssel ist der deutsche Slug; `tests/contracts/local-sales.test.ts` hält die Liste
+  // synchron zu `src/content/local-sales`.
+  '/haus-verkaufen-nuernberg': { de: '/haus-verkaufen-nuernberg', en: '/sell-house-nuremberg' },
+  '/wohnung-verkaufen-nuernberg': {
+    de: '/wohnung-verkaufen-nuernberg',
+    en: '/sell-apartment-nuremberg',
+  },
+  '/grundstueck-verkaufen-nuernberg': {
+    de: '/grundstueck-verkaufen-nuernberg',
+    en: '/sell-land-nuremberg',
+  },
+  '/haus-verkaufen-fuerth': { de: '/haus-verkaufen-fuerth', en: '/sell-house-fuerth' },
+  '/wohnung-verkaufen-fuerth': { de: '/wohnung-verkaufen-fuerth', en: '/sell-apartment-fuerth' },
+  '/grundstueck-verkaufen-fuerth': { de: '/grundstueck-verkaufen-fuerth', en: '/sell-land-fuerth' },
+  '/haus-verkaufen-erlangen': { de: '/haus-verkaufen-erlangen', en: '/sell-house-erlangen' },
+  '/wohnung-verkaufen-erlangen': {
+    de: '/wohnung-verkaufen-erlangen',
+    en: '/sell-apartment-erlangen',
+  },
+  '/grundstueck-verkaufen-erlangen': {
+    de: '/grundstueck-verkaufen-erlangen',
+    en: '/sell-land-erlangen',
+  },
+  '/haus-verkaufen-zirndorf': { de: '/haus-verkaufen-zirndorf', en: '/sell-house-zirndorf' },
+  '/wohnung-verkaufen-zirndorf': {
+    de: '/wohnung-verkaufen-zirndorf',
+    en: '/sell-apartment-zirndorf',
+  },
+  '/grundstueck-verkaufen-zirndorf': {
+    de: '/grundstueck-verkaufen-zirndorf',
+    en: '/sell-land-zirndorf',
+  },
+  '/haus-verkaufen-forchheim': { de: '/haus-verkaufen-forchheim', en: '/sell-house-forchheim' },
+  '/wohnung-verkaufen-forchheim': {
+    de: '/wohnung-verkaufen-forchheim',
+    en: '/sell-apartment-forchheim',
+  },
+  '/grundstueck-verkaufen-forchheim': {
+    de: '/grundstueck-verkaufen-forchheim',
+    en: '/sell-land-forchheim',
+  },
   '/immonation-experiences': {
     de: '/immonation-erfahrungen',
     en: '/immonation-reviews-experiences',
   },
 } as const
+
+/** Interne Pfade ohne dynamisches Segment — die darf `Link` als einfachen String bekommen. */
+export type StaticPathname = {
+  [K in keyof typeof PATHNAMES]: K extends `${string}[${string}` ? never : K
+}[keyof typeof PATHNAMES]
