@@ -45,7 +45,7 @@ export async function generateMetadata({
   return buildMetadata({
     locale,
     path: `/properties/${slug}`,
-    title: `${title} | Immonation`,
+    title,
     description:
       listing.description || `${listing.title}, ${listing.postalCode} ${listing.location}`.trim(),
   })

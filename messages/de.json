@@ -147,7 +147,7 @@
   },
   "PartnerAgentsPage": {
     "metadata": {
-      "title": "Partnermakler werden in Nürnberg, Fürth & Erlangen | Immonation",
+      "title": "Partnermakler werden in Nürnberg, Fürth & Erlangen",
       "description": "Partnermakler bei Immonation: keine monatliche Gebühr, Abrechnung nur im Erfolgsfall, zwei Vergütungsmodelle und das komplette Vermarktungspaket von 360°-Tour bis Kaufvertrag.",
       "keywords": [
         "Partnermakler werden",
@@ -1087,7 +1087,7 @@
   },
   "FaqPage": {
     "metadata": {
-      "title": "Häufige Fragen zum Immobilienverkauf | Immonation Nürnberg",
+      "title": "Häufige Fragen zum Immobilienverkauf in Nürnberg",
       "description": "Provision, Ablauf, Unterlagen, Dauer, Steuern: die wichtigsten Fragen zum Immobilienverkauf in Nürnberg, Fürth, Erlangen & Zirndorf – klar beantwortet von Immonation."
     },
     "eyebrow": "Ressourcen",
@@ -2979,7 +2979,7 @@
   },
   "ReviewsPage": {
     "metadata": {
-      "title": "Bewertungen auf 10 Portalen | Immonation",
+      "title": "Bewertungen auf 10 Portalen",
       "description": "Immonation ist auf zehn Bewertungsportalen mit mehr als 300 Stimmen vertreten. 4,9 von 5 auf Google, plus Trustpilot, Immowelt und sieben weitere öffentliche Profile."
     },
     "eyebrow": "Bewertungen",
@@ -3064,7 +3064,7 @@
   },
   "TestimonialsPage": {
     "metadata": {
-      "title": "Kundenstimmen und Erfahrungen | Immonation",
+      "title": "Kundenstimmen und Erfahrungen",
       "description": "Originale Kundenbewertungen zur Zusammenarbeit mit Immonation beim Immobilienverkauf in der Metropolregion Nürnberg."
     },
     "eyebrow": "Kundenstimmen",
@@ -3342,7 +3342,7 @@
   },
   "LandValuePage": {
     "metadata": {
-      "title": "Bodenrichtwert Nürnberg, Fürth & Erlangen 2026 | Immonation",
+      "title": "Bodenrichtwert Nürnberg, Fürth & Erlangen 2026",
       "description": "Aktuelle Bodenrichtwerte für Nürnberg, Fürth, Erlangen, Zirndorf & Schwabach – was sie aussagen und was Ihr Grundstück wirklich wert ist."
     },
     "hero": {
@@ -3988,7 +3988,7 @@
   },
   "SellerHubPage": {
     "metadata": {
-      "title": "Immobilie verkaufen | Immonation",
+      "title": "Immobilie verkaufen",
       "description": "Haus, Wohnung, Grundstück oder Mehrfamilienhaus verkaufen: fundierte Bewertung, klare Strategie und Premium-Vermarktung in der Region Nürnberg."
     },
     "eyebrow": "Für Eigentümer",
@@ -4137,7 +4137,7 @@
   },
   "RecruitingPage": {
     "metadata": {
-      "title": "Immobilienmakler werden | Immonation",
+      "title": "Immobilienmakler werden",
       "description": "Als Immobilienmakler oder freier Vertriebspartner mit Immonation in der Metropolregion Nürnberg arbeiten: Aufgaben, Zusammenarbeit und Bewerbung."
     },
     "eyebrow": "Makler-Karriere",
@@ -4981,7 +4981,7 @@
   },
   "PriceAtlasPage": {
     "metadata": {
-      "title": "Immobilien-Preisatlas Metropolregion Nürnberg | Immonation",
+      "title": "Immobilien-Preisatlas Metropolregion Nürnberg",
       "description": "Quadratmeterpreise für {districts} Stadtteile in Nürnberg, Fürth, Erlangen, Zirndorf und Forchheim — als Spanne mit Median, getrennt nach Eigentumswohnungen und Häusern."
     },
     "hero": {
