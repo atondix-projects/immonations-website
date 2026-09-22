@@ -49,6 +49,27 @@ const CLIP_TYPES: Record<LocalSaleType, readonly SoldVideo['type'][]> = {
 
 const NEARBY_LIMIT = 3
 
+/**
+ * Reihenfolge, in der Referenzen aus anderen Orten als „in der Region" einspringen — die
+ * nächstgelegenen zuerst, damit Fürth nicht mit einem Objekt aus Forchheim beginnt.
+ */
+const NEARBY_TOWNS: Record<LocalSalePage['city'], readonly string[]> = {
+  nuernberg: ['fuerth', 'zirndorf', 'oberasbach', 'erlangen', 'schwabach', 'langenzenn'],
+  fuerth: ['zirndorf', 'nuernberg', 'oberasbach', 'langenzenn', 'erlangen'],
+  erlangen: ['herzogenaurach', 'nuernberg', 'fuerth', 'forchheim', 'hagenbuechach'],
+  zirndorf: ['oberasbach', 'fuerth', 'nuernberg', 'langenzenn', 'hagenbuechach'],
+  forchheim: ['erlangen', 'heroldsbach', 'adelsdorf', 'herzogenaurach', 'nuernberg'],
+}
+
+function byProximity(city: LocalSalePage['city']) {
+  const order = NEARBY_TOWNS[city]
+  const rank = (slug: string) => {
+    const index = order.indexOf(slug)
+    return index === -1 ? order.length : index
+  }
+  return (a: ReferenceRecord, b: ReferenceRecord) => rank(a.citySlug) - rank(b.citySlug)
+}
+
 export function buildLocalSaleData(
   page: LocalSalePage,
   locale: LocalSaleLocale,
@@ -78,7 +99,10 @@ export function buildLocalSaleData(
   const references =
     local.length > 0
       ? { items: local, nearby: false }
-      : { items: sameCategory.slice(0, NEARBY_LIMIT), nearby: sameCategory.length > 0 }
+      : {
+          items: [...sameCategory].sort(byProximity(page.city)).slice(0, NEARBY_LIMIT),
+          nearby: sameCategory.length > 0,
+        }
 
   return {
     page,
@@ -102,6 +126,10 @@ export type LocalSaleReadiness = { ready: boolean; missing: readonly string[] }
  * Veröffentlichungsschranke gegen dünne Seiten (Runde 3, B1): Eine Seite geht nur live,
  * wenn sie eigene Preisdaten, den freigegebenen lokalen Text und mindestens einen lokalen
  * Beleg (eigener Verkauf, Verkauft-Clip oder Suchprofil in genau dieser Stadt) hat.
+ *
+ * Grundstücke (Entscheidung 2026-09-22): Der lokale Beleg entfällt — für Bauland gibt es
+ * kaum eigene Verkäufe oder Suchprofile. Die Bodenrichtwert-Spanne bleibt Pflicht, weil die
+ * Seite ohne sie keinen Preisteil hätte.
  */
 export function localSaleReadiness(data: LocalSaleData): LocalSaleReadiness {
   const missing: string[] = []
@@ -116,7 +144,7 @@ export function localSaleReadiness(data: LocalSaleData): LocalSaleReadiness {
     (data.references.nearby ? 0 : data.references.items.length) +
     data.soldClips.length +
     data.buyerProfiles.length
-  if (localProof === 0) missing.push('local-proof')
+  if (localProof === 0 && data.page.type !== 'land') missing.push('local-proof')
 
   return { ready: missing.length === 0, missing }
 }

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import deMessages from '../../messages/de.json'
-import { LOCAL_SALE_PAGES, type LocalSaleLocale } from '@/content/local-sales'
+import { LOCAL_SALE_CITIES, LOCAL_SALE_PAGES, type LocalSaleLocale } from '@/content/local-sales'
 import { getNavigation } from '@/content/navigation'
+import { getPriceAtlasGroup } from '@/lib/content/price-atlas'
 import { PATHNAMES } from '@/i18n/pathnames'
 import {
   buildLocalSaleData,
@@ -72,6 +73,43 @@ describe('local sale pages (Runde 3, B2)', () => {
       const published = PUBLISHED_LOCAL_SALES.includes(page.id)
       expect(record && isRouteNoindex(record), page.id).toBe(!published)
       expect(indexable.has(`local-sale:${page.id}`)).toBe(published)
+    }
+  })
+
+  it('keeps the comparative claims in the local texts true to the data', () => {
+    const median = (city: (typeof LOCAL_SALE_CITIES)[number], type: 'house' | 'apartment') =>
+      getPriceAtlasGroup(city, type).cityMedian ?? 0
+    const others = (city: string) => LOCAL_SALE_CITIES.filter((entry) => entry !== city)
+
+    // „Häuser erzielen hier im Median mehr als in jeder anderen Stadt unseres Preisatlas" (Erlangen)
+    for (const city of others('erlangen')) {
+      expect(median('erlangen', 'house')).toBeGreaterThan(median(city, 'house'))
+      expect(median('erlangen', 'apartment')).toBeGreaterThan(median(city, 'apartment'))
+    }
+    // „Forchheim ist … der günstigste Hausmarkt / der günstigste unserer fünf Märkte"
+    for (const city of others('forchheim')) {
+      expect(median('forchheim', 'house')).toBeLessThan(median(city, 'house'))
+      expect(median('forchheim', 'apartment')).toBeLessThan(median(city, 'apartment'))
+    }
+    // „fast doppelt so hoch" (Nürnberg, Häuser: teuerste vs. günstigste Lagen)
+    const nbg = getPriceAtlasGroup('nuernberg', 'house').entries
+    const ratio = (nbg[0]?.median ?? 0) / (nbg[nbg.length - 1]?.median ?? 1)
+    expect(ratio).toBeGreaterThan(1.7)
+    expect(ratio).toBeLessThan(2)
+    // Bodenrichtwerte: Erlangen am höchsten, Zirndorf unter Nürnberg, Fürth und Erlangen
+    const land = Object.fromEntries(LAND_ROWS.map((row) => [row.city, row]))
+    expect(land.Erlangen?.max).toBe(Math.max(...LAND_ROWS.map((row) => row.max)))
+    for (const city of ['Nürnberg', 'Fürth', 'Erlangen']) {
+      expect(land.Zirndorf?.max ?? 0).toBeLessThan(land[city]?.max ?? 0)
+    }
+  })
+
+  it('has local text in both languages for every page that has copy', () => {
+    for (const page of LOCAL_SALE_PAGES) {
+      if (!page.copy) continue
+      for (const locale of LOCALES) {
+        expect(page.copy[locale].localText.length, `${page.id} ${locale}`).toBeGreaterThan(300)
+      }
     }
   })
 

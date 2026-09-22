@@ -1,4 +1,5 @@
 import type { PriceAtlasCityId } from '@/lib/content/price-atlas'
+import { LOCAL_SALE_COPY } from './copy'
 
 /**
  * Objektart × Stadt — lokale Verkaufsseiten (Kundenvorlage Runde 3, Teil B2).
@@ -69,7 +70,7 @@ export type LocalSalePage = {
  * Freigegebene Texte je Seite. Phase B trägt sie hier ein; eine Seite ohne Eintrag
  * rendert ohne lokalen Absatz und bleibt `phased` (noindex, nicht in der Sitemap).
  */
-const COPY: Partial<Record<LocalSalePage['id'], Record<LocalSaleLocale, LocalSaleCopy>>> = {}
+const COPY = LOCAL_SALE_COPY
 
 export const LOCAL_SALE_PAGES: readonly LocalSalePage[] = LOCAL_SALE_CITIES.flatMap((city) =>
   LOCAL_SALE_TYPES.map((type): LocalSalePage => {
