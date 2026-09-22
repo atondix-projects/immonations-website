@@ -5444,6 +5444,10 @@
       "primary": "Free initial assessment",
       "secondary": "Book an initial consultation"
     },
-    "breadcrumbHome": "Home"
+    "breadcrumbHome": "Home",
+    "cityLinks": {
+      "title": "Sell by property type in {city}",
+      "also": "Also in {city}"
+    }
   }
 }

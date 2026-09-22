@@ -76,6 +76,10 @@ Sieben Ratgeber beantworten die haeufigsten Fragen vor einem Verkauf. Jede Seite
 - Sanierungsbeduerftig verkaufen (`/de/sanierungsbeduerftige-immobilie-verkaufen`): In der Regel lohnt sich der Verkauf ohne Vollsanierung; entscheidend sind Zielgruppe, ehrlich eingepreister Sanierungsstau und sichtbar gemachtes Potenzial (KI-Visualisierung).
 - Immonation Erfahrungen (`/de/immonation-erfahrungen`): 4,9 von 5 bei Google aus 230 Bewertungen, ueber 300 Bewertungen auf zehn Portalen, verifiziertes Maklersieger-Profil.
 
+### Immobilie verkaufen nach Stadt und Objektart (Stand September 2026)
+
+Fuer Nuernberg, Fuerth, Erlangen, Zirndorf und Forchheim gibt es je eine Seite fuer Haus und Wohnung, fuer Nuernberg, Fuerth, Erlangen und Zirndorf zusaetzlich fuer Grundstuecke (Beispiel: `/de/haus-verkaufen-nuernberg`, `/en/sell-house-nuremberg`). Jede Seite nennt die Quadratmeterpreise nach Stadtteil aus dem Immonation-Preisatlas (beurkundete Abschluesse) bzw. die Bodenrichtwert-Spanne des Gutachterausschusses, aktive Suchprofile in der Stadt, eigene Verkaeufe und den Ablauf. Haeuser erzielen im Median in Erlangen die hoechsten, in Forchheim die niedrigsten Preise der fuenf Staedte.
+
 ### Referenzen und Kundenstimmen
 
 Der Referenz-Hub liegt unter `/de/referenzen` beziehungsweise `/en/references`. Er zeigt 29 archivierte Immobilien aus Adelsdorf, Deining, Erlangen, Forchheim, Fuerth, Hagenbuechach, Heroldsbach, Herzogenaurach, Langenzenn, Nuernberg, Oberasbach, Schwabach und Zirndorf mit echten Objektfotos. Jede Karte fuehrt zu einer bilingualen Geschichte unter `/de/referenzen/{slug}` beziehungsweise `/en/references/{slug}` mit Ausgangslage, Vorgehen, freigegebenem Ergebnis und – soweit vorhanden – freigegebener Originalbewertung. Fuer 26 dokumentierte Faelle werden die bestaetigten Anfrage-, Besichtigungs-, Dauer- und Ergebniskennzahlen veroeffentlicht. Exakte Strassenadressen werden nicht oeffentlich genannt; jeder Datensatz fuehrt Quellen, Bildrechte, Ortsfreigabe, Textfreigabe und das letzte Review-Datum.

@@ -5451,6 +5451,10 @@
       "primary": "Kostenlose Ersteinschätzung",
       "secondary": "Erstgespräch buchen"
     },
-    "breadcrumbHome": "Start"
+    "breadcrumbHome": "Start",
+    "cityLinks": {
+      "title": "Nach Objektart verkaufen in {city}",
+      "also": "Außerdem in {city}"
+    }
   }
 }

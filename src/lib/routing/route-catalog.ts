@@ -308,7 +308,23 @@ function staticRecord(definition: StaticRouteDefinition): RouteRecord {
  * in der Sitemap). `tests/contracts/local-sales.test.ts` lässt nur Seiten zu, die die
  * Veröffentlichungsschranke in `localSaleReadiness` bestehen.
  */
-export const PUBLISHED_LOCAL_SALES: readonly LocalSalePage['id'][] = []
+export const PUBLISHED_LOCAL_SALES: readonly LocalSalePage['id'][] = [
+  // Freigegeben 2026-09-22 (Texte geprüft). Grundstück Forchheim fehlt: keine Bodenrichtwerte.
+  'house-nuernberg',
+  'apartment-nuernberg',
+  'land-nuernberg',
+  'house-fuerth',
+  'apartment-fuerth',
+  'land-fuerth',
+  'house-erlangen',
+  'apartment-erlangen',
+  'land-erlangen',
+  'house-zirndorf',
+  'apartment-zirndorf',
+  'land-zirndorf',
+  'house-forchheim',
+  'apartment-forchheim',
+]
 
 const DYNAMIC_ROUTES: RouteRecord[] = [
   ...LOCAL_SALE_PAGES.map((page) =>

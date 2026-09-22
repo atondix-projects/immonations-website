@@ -13,6 +13,7 @@ import {
   type LocalSaleData,
 } from '@/lib/content/local-sales'
 import { referenceImage } from '@/lib/content/references'
+import { LocalSaleLinks } from './local-sale-links'
 import { getRouteById } from '@/lib/routing/route-catalog'
 import { breadcrumbList, faqPage, service } from '@/lib/seo/jsonld'
 import { SITE } from '@/lib/seo/site'
@@ -331,6 +332,10 @@ export async function LocalSalePage({
             ) : null}
           </div>
         </section>
+      </div>
+
+      <div className={`${CONTAINER} pb-16 md:pb-20`}>
+        <LocalSaleLinks city={page.city} locale={locale} excludeId={page.id} />
       </div>
 
       <FaqSection title={t('faq.title')} items={faq} />

@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import deMessages from '../../messages/de.json'
 import { LOCAL_SALE_CITIES, LOCAL_SALE_PAGES, type LocalSaleLocale } from '@/content/local-sales'
@@ -110,6 +112,16 @@ describe('local sale pages (Runde 3, B2)', () => {
       for (const locale of LOCALES) {
         expect(page.copy[locale].localText.length, `${page.id} ${locale}`).toBeGreaterThan(300)
       }
+    }
+  })
+
+  it('lists every published page in llms.txt', () => {
+    const llms = readFileSync(join(process.cwd(), 'public/llms.txt'), 'utf-8')
+    for (const page of LOCAL_SALE_PAGES.filter((entry) =>
+      PUBLISHED_LOCAL_SALES.includes(entry.id),
+    )) {
+      expect(llms).toContain(`/de/${page.slugs.de}`)
+      expect(llms).toContain(`/en/${page.slugs.en}`)
     }
   })
 
