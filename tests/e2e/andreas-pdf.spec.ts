@@ -376,11 +376,13 @@ for (const path of METADATA_SAMPLE) {
       .evaluateAll((links) => links.map((link) => link.getAttribute('href')))
     const html = await page.content()
 
-    expect(canonical).toMatch(/^https:\/\/immonationgmbh\.de\//)
+    expect(canonical).toMatch(/^https:\/\/www\.immonationgmbh\.de\//)
     expect(openGraphUrl).toBe(canonical)
-    expect(openGraphImage).toMatch(/^https:\/\/immonationgmbh\.de\//)
+    expect(openGraphImage).toMatch(/^https:\/\/www\.immonationgmbh\.de\//)
     expect(alternates.length).toBeGreaterThanOrEqual(2)
-    expect(alternates.every((href) => href?.startsWith('https://immonationgmbh.de/'))).toBe(true)
+    expect(alternates.every((href) => href?.startsWith('https://www.immonationgmbh.de/'))).toBe(
+      true,
+    )
     expect(html).not.toMatch(/localhost|127\.0\.0\.1|vercel\.app/i)
 
     const imageResponse = await page.request.get(new URL(openGraphImage!).pathname)

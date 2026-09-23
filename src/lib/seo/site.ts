@@ -1,7 +1,8 @@
 import { routing } from '@/i18n/routing'
 
 export const SITE = {
-  url: 'https://immonationgmbh.de',
+  /** Kanonische Produktionsdomain (mit www, bestätigt am 2026-09-23) — Basis aller absoluten URLs. */
+  url: 'https://www.immonationgmbh.de',
   name: 'Immonation',
   legalName: 'Immonation GmbH',
   defaultLocale: routing.defaultLocale,
