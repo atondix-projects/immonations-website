@@ -203,9 +203,12 @@ items below remain open.
 - [x] Add CI for format check, lint, typecheck, unit tests, production build, and the Playwright suite.
   `.github/workflows/ci.yml` runs on every PR and on `main` (2026-09-23). It skips the two
   `assets/` suites (see the environment note). Verified in a fresh clone without `assets/`,
-  lockfile or `node_modules`: every step passes, Playwright 84/84 (one earlier run had a single
-  timeout on "glossary remains complete without JavaScript" that passed in isolation and on the
-  next full run).
+  lockfile or `node_modules`, and green on GitHub. The runner (`ubuntu-24.04`) and
+  `@playwright/test` (1.62.1, exact) are pinned so the `*-chromium-linux.png` screenshot baselines
+  stay valid without a lockfile — bump both deliberately and regenerate the Linux baselines from a
+  CI run. The no-JavaScript glossary test now waits for `domcontentloaded`: with JS off, Chromium
+  loads lazy images eagerly and the `load` event intermittently timed out (a CI probe showed
+  `/_next/image` answering normally on Linux, so visitors are not affected).
 - [ ] Complete WCAG 2.2 AA review with keyboard, screen-reader, zoom, reduced-motion, and form-error
   checks; resolve all findings.
 - [ ] Run production-like cross-browser/device regression and verify metadata, canonicals, hreflang,

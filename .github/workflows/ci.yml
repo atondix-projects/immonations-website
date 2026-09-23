@@ -51,19 +51,6 @@ jobs:
       - name: Production build
         run: pnpm build
 
-      # Diagnostic: does the image optimizer answer for PNGs on Linux? The footer seal
-      # hung once in Playwright. Remove this step once the cause is settled.
-      - name: Probe image optimizer
-        run: |
-          node scripts/start-standalone.mjs --port 3200 > probe-server.log 2>&1 &
-          for i in $(seq 1 30); do curl -s -o /dev/null http://localhost:3200/en && break; sleep 1; done
-          for img in images/reviews/seals/makler-siegel.png images/partners/dr-klein-partnermakler.png images/reviews/portals/kennstdueinen.png videos/home/website-intro-poster.webp; do
-            enc=$(printf '%s' "/$img" | sed 's|/|%2F|g')
-            curl -s -o /dev/null --max-time 20 -w "$img w=384 -> %{http_code} in %{time_total}s (%{size_download} B)\n" "http://localhost:3200/_next/image?url=$enc&w=384&q=75" || echo "$img -> timed out"
-          done
-          cat probe-server.log
-          kill %1 || true
-
       - name: Install Playwright browser
         run: pnpm exec playwright install --with-deps chromium
 

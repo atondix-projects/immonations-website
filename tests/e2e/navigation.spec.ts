@@ -70,7 +70,9 @@ test('glossary is server rendered and its alphabet filter is accessible', async 
 test('glossary remains complete without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false })
   const page = await context.newPage()
-  await page.goto('/en/glossary')
+  // Without JavaScript, Chromium loads lazy images eagerly, so waiting for `load` would tie this
+  // server-rendering check to every footer image. The document is all it needs.
+  await page.goto('/en/glossary', { waitUntil: 'domcontentloaded' })
   await expect(page.locator('article')).toHaveCount(77)
   await expect(page.getByRole('heading', { name: 'Fixed-interest period' })).toBeVisible()
   await context.close()
