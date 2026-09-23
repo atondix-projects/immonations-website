@@ -1,4 +1,5 @@
 import type { Locale } from '@/i18n/routing'
+import { getLocationHubCopy, type LocationHubSlug } from '@/content/locations/copy'
 
 export type LocationGuide = {
   locale: Locale
@@ -119,12 +120,13 @@ const cityFacts = {
       ],
     },
   },
-} as const
+} as const satisfies Record<LocationHubSlug, unknown>
 
 function createLocation(locale: Locale, slug: keyof typeof cityFacts): LocationGuide {
   const city = cityFacts[slug]
   const localized = city[locale]
   const isGerman = locale === 'de'
+  const hubCopy = getLocationHubCopy(slug, locale)
 
   return {
     locale,
@@ -139,70 +141,8 @@ function createLocation(locale: Locale, slug: keyof typeof cityFacts): LocationG
       ? `Immonation begleitet Eigentümer in ${city.name} mit Vor-Ort-Bewertung, einer objektbezogenen Verkaufsstrategie, Premium-Vermarktung und einem festen Ansprechpartner bis zum Notartermin.`
       : `Immonation supports owners in ${city.name} with an on-site valuation, property-specific sales strategy, premium marketing, and one dedicated contact through the notary appointment.`,
     localFocus: [...localized.focuses],
-    sections: isGerman
-      ? [
-          {
-            heading: `Immobilien in ${city.name} richtig einordnen`,
-            body: `Für eine belastbare Einschätzung betrachten wir nicht nur die Stadt, sondern die konkrete Straße, das Umfeld, die Objektart, den Zustand und die aktuelle Zielgruppe. Allgemeine Quadratmeterpreise ersetzen diese Prüfung nicht.`,
-          },
-          {
-            heading: 'Vom Marktwert zur Verkaufsstrategie',
-            body: 'Eine Bewertung beantwortet die Preisfrage; die Strategie klärt Zielgruppe, Unterlagen, Präsentation, Reichweite und Zeitplan. Beides wird vor dem Vermarktungsstart aufeinander abgestimmt.',
-          },
-          {
-            heading: 'Persönlich in der Metropolregion begleitet',
-            body: `Das Team in Zirndorf koordiniert Objektaufnahme, Medien, Interessentenprüfung, Besichtigungen und Vertragsvorbereitung. Eigentümer in ${city.name} behalten dabei einen festen Ansprechpartner.`,
-          },
-        ]
-      : [
-          {
-            heading: `Assessing property in ${city.name}`,
-            body: 'A reliable assessment considers the specific street, surroundings, property type, condition, and current buyer group. General square-metre figures do not replace that review.',
-          },
-          {
-            heading: 'From market value to sales strategy',
-            body: 'A valuation addresses price; the strategy defines buyers, documents, presentation, reach, and timing. Both are aligned before marketing begins.',
-          },
-          {
-            heading: 'Personal support across the metropolitan region',
-            body: `The Zirndorf team coordinates property onboarding, media, prospect qualification, viewings, and contract preparation. Owners in ${city.name} retain one dedicated contact.`,
-          },
-        ],
-    faq: isGerman
-      ? [
-          {
-            question: `Wie bewertet Immonation eine Immobilie in ${city.name}?`,
-            answer:
-              'Wir verbinden Unterlagen, Vergleichswerte und Marktnachfrage mit einer persönlichen Vor-Ort-Einschätzung von Zustand, Ausstattung und Mikrolage.',
-          },
-          {
-            question: `Welche Immobilien vermittelt Immonation in ${city.name}?`,
-            answer:
-              'Wir begleiten insbesondere den Verkauf von Häusern, Eigentumswohnungen, Grundstücken und Mehrfamilienhäusern. Die konkrete Eignung klären wir im Erstgespräch.',
-          },
-          {
-            question: 'Was ist der erste Schritt?',
-            answer:
-              'Starten Sie mit einer unverbindlichen Bewertung oder einem kurzen Gespräch zu Objekt, Zeitplan und Verkaufsziel.',
-          },
-        ]
-      : [
-          {
-            question: `How does Immonation value a property in ${city.name}?`,
-            answer:
-              'We combine documents, comparable evidence, and demand with an on-site assessment of condition, finish, and micro-location.',
-          },
-          {
-            question: `Which properties does Immonation sell in ${city.name}?`,
-            answer:
-              'We primarily support sales of houses, apartments, land, and apartment buildings. We confirm the fit in an initial conversation.',
-          },
-          {
-            question: 'What is the first step?',
-            answer:
-              'Start with a non-binding valuation or a short conversation about the property, timing, and your sales objective.',
-          },
-        ],
+    sections: [...hubCopy.sections],
+    faq: [...hubCopy.faq],
   }
 }
 
