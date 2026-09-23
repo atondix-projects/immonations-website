@@ -157,24 +157,30 @@ export const CLAIM_REGISTRY: Record<ClaimId, Provenance> = {
   'trust:buyer-network': {
     owner: 'unassigned',
     state: 'unverified',
-    note: 'TODO.md P0: the 8,000+ figure conflicts with the 5,000+ recorded during research.',
+    note:
+      'Client statement, owner-confirmed 2026-09-23 as the source; no external evidence. ' +
+      'Research had recorded 5,000+; the site publishes 8,000+.',
   },
   'trust:annual-sales': {
     owner: 'unassigned',
     state: 'unverified',
-    note: 'TODO.md P0: 40 versus 60+ annual sales is unreconciled across the site.',
+    note:
+      'Client statement, owner-confirmed 2026-09-23 as the source; no external evidence. ' +
+      'The older 40 figure no longer appears anywhere; the site publishes 60+.',
   },
   'trust:transaction-volume': {
     owner: 'unassigned',
     state: 'unverified',
-    note: 'TODO.md P0: the 30 million euro transaction volume has no dated source on file.',
+    note:
+      'Client statement, owner-confirmed 2026-09-23 as the source; no dated external source. ' +
+      'Covers the 30 million euro transaction volume.',
   },
   'trust:floor-area-statistic': {
     owner: 'unassigned',
     state: 'unverified',
     note:
-      'The "fast jede zweite Immobilie" floor-area claim is drawn from the client brief and has ' +
-      'no external source. Left in place; flagged for the P0 claims pass.',
+      'Client statement, owner-confirmed 2026-09-23 as the source; no external evidence. ' +
+      'The "fast jede zweite Immobilie" floor-area claim comes from the client brief.',
   },
 }
 
