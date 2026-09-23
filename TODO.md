@@ -1,30 +1,27 @@
 # Outstanding work
 
-Last audited: 2026-09-05.
+Last audited: 2026-09-23.
 
 This is the only active project TODO. Add new work here only after confirming that it is not
 already implemented. Source records under `docs/source-material/` may describe historical gaps or
 publication gates; they are evidence, not parallel backlogs.
 
-Current baseline (2026-09-22, branch `feat/local-sale-pages`): format check, lint, typecheck,
-all 235 unit/contract tests (28 files), the production build (463 static pages) and the full
-Playwright suite (80 tests) pass. `assets/` is present on this checkout again, so the two asset
-suites pass too — the environment note below still applies to fresh clones.
+Current baseline (2026-09-23, `main`): format check, lint, typecheck, all 282 unit/contract tests
+(29 files), the production build (481 static pages) and the full Playwright suite (84 tests) pass.
+`python scripts/verify-ek-source-assets.py docs/source-material/asset-manifest.csv .` reconciles all
+108 manifest rows and matches all 104 curated files by size and SHA-256.
 
-> **Environment note (2026-09-05).** `node_modules` is pnpm-managed and no `package-lock.json`
-> is tracked. `pnpm-lock.yaml` was removed from the repository on request and is now
-> gitignored, so no lockfile is committed: a fresh clone resolves transitive versions afresh
-> and is not guaranteed to reproduce this tree. Install with pnpm only — an npm install here
-> recreates the split that previously pruned `node_modules` and broke `next build`.
+> **Environment note (fresh clones).** `node_modules` is pnpm-managed and no lockfile is tracked:
+> `pnpm-lock.yaml` was removed on request and is gitignored, so a fresh clone resolves transitive
+> versions afresh and is not guaranteed to reproduce this tree. Install with pnpm only — an npm
+> install recreates the split that previously pruned `node_modules` and broke `next build`.
 >
-> Open instead: **`assets/` is absent from this checkout.** The directory is gitignored, so a
-> clone never carries it, and it is no longer present here either. Two contract suites read it
-> directly and therefore fail — `tests/contracts/brand-assets.test.ts` (cannot open the logo
-> master) and `tests/contracts/reference-catalog.test.ts` (cannot find the 29 reference source
-> folders). Neither failure is a code regression: both assert the presence of gitignored input.
-> Restoring the library makes both pass again. This is the acute form of the P1 item "Archive
-> the library durably" below — until it is resolved, nobody can reproduce the asset checks, and
-> `pnpm brand:assets` and `pnpm references:derivatives` cannot run at all.
+> `assets/` is gitignored, so a clone never carries it. Without it, two contract suites fail —
+> `tests/contracts/brand-assets.test.ts` (logo master) and `tests/contracts/reference-catalog.test.ts`
+> (the 29 reference source folders) — and `pnpm brand:assets` / `pnpm references:derivatives`
+> cannot run. Neither failure is a code regression. This is why the P1 item "Archive the library
+> durably" below matters, and why CI (P0, release engineering) needs a decision on how it gets
+> `assets/` and a lockfile before it can run the full suite.
 
 The repository ships a complete bilingual prototype, but it is not production-cleared while the
 items below remain open.
@@ -231,7 +228,7 @@ person can close. Run `python scripts/content-governance-report.py` for the curr
   bell, presentation, notary) carries an optional `captions` field that is passed at the call
   site — so a supplied WebVTT file renders with no code change. Alt text was already systematic,
   and AI visualizations were already labelled with the label baked into the image.
-  - [ ] **Supply WebVTT caption files** for the 14 videos that carry an audio track (measured
+  - [ ] **Supply WebVTT caption files** for the 12 videos that carry an audio track (measured
     with ffprobe, not assumed — the AI-visualization clips and the 18 sold-property clips are
     silent and need none). This is the WCAG 1.2.2 gap.
   - [ ] **Full transcripts are only half-wired.** `VideoDialog` has the disclosure and the
