@@ -49,15 +49,17 @@ items below remain open.
     `Home.virtualTour.p1`, `Home.virtualTour.stats[0]` and `PartnerAgentsPage.package.items[0]`
     (DE + EN), which no longer contradicts "wo sinnvoll — Video und 360°-Rundgang" on the local sale
     pages and `/verkaufen`.
-  - [ ] **Static figures still drift once the Google API is live.** `/bewertungen`, the homepage
-    reviews section and `/rundgang` render `getGoogleRatingSummary()`, while `Home.proof.items[0]`,
-    `AboutPage.companyProfile.stats[2]`, `Home.reviews.portals[0].basis` and
-    `ReviewsPage.metadata.description` carry the published figure as literal text. They agree today
-    and the contract test keeps them agreeing, but a live value would not reach them —
-    `ReviewsPage.faq` interpolates `{rating}`/`{count}` and is the pattern to copy.
-  - [ ] **One more universal promise, same shape as the 360° one:** `FinancingPage.appraisal`
-    ("Jede unserer Immobilien ist vorab von der Bank bewertet" / "Every property we market is
-    appraised by the bank beforehand"). Confirm it holds for every property or soften it.
+  - [x] **Every Google figure now renders from `getGoogleRatingSummary()`** (2026-09-23).
+    `Home.proof.items[0]`, `AboutPage.companyProfile.stats[2]`, `Home.reviews.portals[0]` and
+    `ReviewsPage.metadata.description` carry `{rating}`/`{count}` placeholders, and the "Stand …"
+    line derives from `checkedAt` in `provenance.ts` (it reads "live von Google" as soon as the API
+    answers). `tests/contracts/google-rating.test.ts` fails if a figure is typed back into the copy;
+    an e2e test checks the visible text on `/de`, `/en`, `/de/ueber` and `/de/bewertungen`.
+    Still literal by design: the menu teaser in `src/content/navigation.ts`, which is bundled for
+    the client and would otherwise make every page dynamic; it derives from the published constant.
+  - [x] **`FinancingPage.appraisal` stays as written** — "Jede unserer Immobilien ist vorab von der
+    Bank bewertet" / "Every property we market is appraised by the bank beforehand" holds for every
+    property (owner, 2026-09-23).
   - [ ] **Claims with no external source**, unchanged and knowingly published: 8.000+ Suchkunden
     (`trust:buyer-network`), 60+ Verkäufe and 30 Mio. € Volumen (`trust:annual-sales`,
     `trust:transaction-volume`), "fast jede zweite Immobilie" (`FloorPlansPage.problem.title`,

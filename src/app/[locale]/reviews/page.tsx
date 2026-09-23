@@ -19,6 +19,7 @@ import { REAL_REVIEWS_POST_SLUG } from '@/lib/content/blog'
 import {
   formatGoogleRating,
   formatReviewDate,
+  getGoogleRatingSummary,
   listTestimonialReviews,
 } from '@/lib/content/google-reviews'
 import { listReviewPortalUrls } from '@/lib/content/review-portals'
@@ -44,12 +45,15 @@ export async function generateMetadata({
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   const t = await getTranslations({ locale, namespace: 'ReviewsPage' })
+  const googleRating = await getGoogleRatingSummary()
 
   return buildMetadata({
     locale,
     path: '/reviews',
     title: t('metadata.title'),
-    description: t('metadata.description'),
+    description: t('metadata.description', {
+      rating: formatGoogleRating(googleRating.rating, locale === 'en' ? 'en' : 'de'),
+    }),
     localizedPaths: {
       de: localizePath('/reviews', 'de'),
       en: localizePath('/reviews', 'en'),
@@ -108,7 +112,9 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
             locale: language,
             url: pageUrl,
             name: SITE.legalName,
-            description: t('metadata.description'),
+            description: t('metadata.description', {
+              rating: ratingLabel,
+            }),
             ratingValue: rating,
             reviewCount,
             sameAs: listReviewPortalUrls(),

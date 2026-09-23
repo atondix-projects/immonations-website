@@ -1,4 +1,9 @@
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
+import {
+  formatGoogleCheckedAt,
+  formatGoogleRating,
+  getGoogleRatingSummary,
+} from '@/lib/content/google-reviews'
 import {
   getReferenceDetail,
   referenceImage,
@@ -56,10 +61,22 @@ const PERSON_IDS = [
 ] as const satisfies readonly TestimonialId[]
 
 export async function TrustProof() {
-  const [t, references] = await Promise.all([
+  const [t, references, locale, googleRating] = await Promise.all([
     getTranslations('Home'),
     getTranslations('ReferencesPage'),
+    getLocale(),
+    getGoogleRatingSummary(),
   ])
+  const language = locale === 'en' ? 'en' : 'de'
+  // Die Bewertungskachel trägt die Live-Zahl, sobald die Google-API antwortet; sonst die
+  // freigegebene Kennzahl mit ihrem Prüfdatum. Beides kommt aus derselben Quelle.
+  const ratingValues = {
+    rating: formatGoogleRating(googleRating.rating, language),
+    count: googleRating.reviewCount,
+    asOf: googleRating.live
+      ? t('proof.googleLive')
+      : t('proof.googleAsOf', { date: formatGoogleCheckedAt(language) }),
+  }
   const proof = t.raw('proof.items') as ProofItem[]
   const referenceItems = references.raw('items') as ReferenceItem[]
   const referencesById = new Map(referenceItems.map((item) => [item.id, item]))
@@ -147,6 +164,12 @@ export async function TrustProof() {
 
   const proofItems = proof.map((item, index) => ({
     ...item,
+    ...(index === 0
+      ? {
+          value: t('proof.items.0.value', ratingValues),
+          label: t('proof.items.0.label', ratingValues),
+        }
+      : {}),
     exampleLabel: exampleLabels[index] ?? '',
     examples: examplesByIndex[index] ?? [],
   }))

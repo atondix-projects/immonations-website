@@ -116,8 +116,8 @@
           "label": "jährliches Transaktionsvolumen"
         },
         {
-          "value": "4,9 / 5",
-          "label": "bei 223 Google-Bewertungen"
+          "value": "{rating} / 5",
+          "label": "bei {count} Google-Bewertungen"
         },
         {
           "value": "60 km",
@@ -1654,8 +1654,8 @@
       },
       "items": [
         {
-          "value": "4,9 / 5",
-          "label": "bei 223 Google-Bewertungen · Stand September 2026"
+          "value": "{rating} / 5",
+          "label": "bei {count} Google-Bewertungen · {asOf}"
         },
         {
           "value": "60+",
@@ -1669,7 +1669,9 @@
           "value": "8.000+",
           "label": "registrierte Suchkunden"
         }
-      ]
+      ],
+      "googleAsOf": "Stand {date}",
+      "googleLive": "live von Google"
     },
     "awards": {
       "eyebrow": "Ausgezeichnet & geprüft",
@@ -2048,9 +2050,9 @@
         {
           "id": "google",
           "name": "Google",
-          "rating": "4,9",
+          "rating": "{rating}",
           "scale": "/ 5",
-          "basis": "223 Bewertungen",
+          "basis": "{count} Bewertungen",
           "kind": "direct"
         },
         {
@@ -2980,7 +2982,7 @@
   "ReviewsPage": {
     "metadata": {
       "title": "Bewertungen auf 10 Portalen",
-      "description": "Immonation ist auf zehn Bewertungsportalen mit mehr als 300 Stimmen vertreten. 4,9 von 5 auf Google, plus Trustpilot, Immowelt und sieben weitere öffentliche Profile."
+      "description": "Immonation ist auf zehn Bewertungsportalen mit mehr als 300 Stimmen vertreten. {rating} von 5 auf Google, plus Trustpilot, Immowelt und sieben weitere öffentliche Profile."
     },
     "eyebrow": "Bewertungen",
     "title": "Mehr als 300 Bewertungen auf zehn Portalen",

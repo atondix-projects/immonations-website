@@ -7,6 +7,7 @@ import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
 import { JsonLd } from '@/components/site/json-ld'
 import { breadcrumbList, organization } from '@/lib/seo/jsonld'
+import { formatGoogleRating, getGoogleRatingSummary } from '@/lib/content/google-reviews'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { PageHero } from '@/components/site/templates/page-hero'
 import { CtaBand } from '@/components/site/templates/cta-band'
@@ -59,7 +60,21 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const t = await getTranslations('AboutPage')
   const nav = await getTranslations('Nav')
   const values = t.raw('values.items') as ValueItem[]
-  const companyStats = t.raw('companyProfile.stats') as StatItem[]
+  const googleRating = await getGoogleRatingSummary()
+  const language = locale === 'en' ? 'en' : 'de'
+  const ratingValues = {
+    rating: formatGoogleRating(googleRating.rating, language),
+    count: googleRating.reviewCount,
+  }
+  const companyStats = (t.raw('companyProfile.stats') as StatItem[]).map((stat, index) =>
+    // Index 2 ist die Google-Kachel — sie trägt die Live-Zahl, alle anderen bleiben Text.
+    index === 2
+      ? {
+          value: t('companyProfile.stats.2.value', ratingValues),
+          label: t('companyProfile.stats.2.label', ratingValues),
+        }
+      : stat,
+  )
   const path = localizePath('/about', locale)
 
   return (

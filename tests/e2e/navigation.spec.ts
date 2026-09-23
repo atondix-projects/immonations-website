@@ -141,3 +141,20 @@ test('Forchheim local pages are linked from the other cities', async ({ page }) 
     '/de/haus-verkaufen-forchheim',
   )
 })
+
+test('the Google figures render from one source, never as raw placeholders', async ({ page }) => {
+  // Die Kennzahl steht als Platzhalter in `messages` und wird serverseitig aus
+  // `getGoogleRatingSummary()` gefüllt. Geprüft wird der sichtbare Text, nicht das HTML:
+  // next-intl serialisiert die Rohtexte zusätzlich für Client-Komponenten.
+  for (const [path, figure] of [
+    ['/de', '223 Google-Bewertungen'],
+    ['/en', '223 Google reviews'],
+    ['/de/ueber', '223 Google-Bewertungen'],
+    ['/de/bewertungen', '4,9'],
+  ] as const) {
+    await page.goto(path)
+    const text = await page.locator('body').innerText()
+    expect(text, path).toContain(figure)
+    expect(text, path).not.toMatch(/\{(rating|count|asOf)\}/)
+  }
+})

@@ -52,6 +52,24 @@ describe('published Google rating', () => {
     }
   })
 
+  it('keeps the live surfaces on placeholders rather than typed figures', () => {
+    // Diese vier Flächen rendern `getGoogleRatingSummary()`; stünde die Zahl im Text,
+    // bliebe sie stehen, sobald die Google-API echte Werte liefert.
+    for (const messages of [deMessages, enMessages]) {
+      const proof = messages.Home.proof.items[0]!
+      const about = messages.AboutPage.companyProfile.stats[2]!
+      const portal = messages.Home.reviews.portals[0]!
+      expect(proof.value).toContain('{rating}')
+      expect(proof.label).toContain('{count}')
+      expect(proof.label).toContain('{asOf}')
+      expect(about.value).toContain('{rating}')
+      expect(about.label).toContain('{count}')
+      expect(portal.rating).toContain('{rating}')
+      expect(portal.basis).toContain('{count}')
+      expect(messages.ReviewsPage.metadata.description).toContain('{rating}')
+    }
+  })
+
   it('states the rating itself consistently', () => {
     const german = PUBLISHED_GOOGLE_RATING.toFixed(1).replace('.', ',')
     const english = PUBLISHED_GOOGLE_RATING.toFixed(1)
