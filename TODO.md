@@ -36,8 +36,40 @@ items below remain open.
 - [ ] Verify the public business data: legal/contact details, the `info@immonations.de` address,
   office hours, directions, phone number, service area, and every production environment value.
 - [ ] Reconcile and date every numerical claim, especially the Google rating/review count, 8,000+
-  buyer network, 40 versus 60+ annual sales, 30 million euro transaction volume, marketing duration,
-  and reference outcomes. Remove any claim that cannot be evidenced.
+  buyer network, 30 million euro transaction volume, marketing duration, and reference outcomes.
+  Remove any claim that cannot be evidenced. Audited 2026-09-23 against every user-facing string
+  (`messages/*.json`, `src/content/**`, `src/lib/content/**`, the 16 guides, the 14 local texts and
+  the `llms` files); what is left:
+  - [ ] **Google review count contradicts itself.** `PUBLISHED_GOOGLE_REVIEW_COUNT` is 230 and the
+    guides, `llms-full.txt`, the homepage and `/bewertungen` follow it, but four strings still say
+    223: `src/content/faqs/entries.ts:781,786` and `src/lib/content/market-insights.ts:583-584,844-845`.
+    `docs/requirements-decisions.md` records "mehr als 220 beziehungsweise konkret 223". Needs the
+    owner to name the live figure — a review count only grows, so 223 is probably an older reading,
+    but nothing on file says so.
+  - [ ] **The as-of date disagrees with the registry.** `Home.proof.items[0].label` says "Stand
+    August 2026"; `trust:google-rating` in `provenance.ts` records `checkedAt: 2026-07-06`. One date,
+    stated once.
+  - [ ] **Static figures drift once the Google API is live.** `/bewertungen`, the homepage reviews
+    section and `/rundgang` render `getGoogleRatingSummary()`, but `Home.proof.items[0]`,
+    `AboutPage.companyProfile.stats[2]`, `Home.reviews.portals[0].basis`,
+    `ReviewsPage.metadata.description` and `src/content/navigation.ts:400-401` hardcode 4,9 / 230.
+    `ReviewsPage.faq` already interpolates `{rating}`/`{count}` — same treatment. (Finding 4 of the
+    PR #1 review.)
+  - [ ] **"Jedes Objekt erhält einen 360°-Rundgang"** (`Home.virtualTour.p1` DE + EN,
+    `PartnerAgentsPage.package.items[0]` DE + EN) contradicts "wo sinnvoll — Video und 360°-Rundgang"
+    (`LocalSalePage.process.steps[2]`, `/verkaufen`). The content handoff lists universal video/360°
+    promises as unsafe. Decide which is true and say it in one voice.
+  - [ ] **Claims with no external source**, unchanged and knowingly published: 8.000+ Suchkunden
+    (`trust:buyer-network`), 60+ Verkäufe and 30 Mio. € Volumen (`trust:annual-sales`,
+    `trust:transaction-volume`), "fast jede zweite Immobilie" (`FloorPlansPage.problem.title`,
+    `trust:floor-area-statistic`), "sechs bis zwölf Wochen" (FAQ, `/social` stat). All are the
+    client's own statements; the owner confirmed on 2026-09-23 that the client's word is the source.
+  - [x] Settled since `docs/requirements-decisions.md` was written (2026-07-05): "40 versus 60+"
+    (no `40` claim remains anywhere), the in-house engineer (confirmed, and no contradicting
+    "Spezialistennetzwerk" string survives), the group companies incl. "IN Beteiligungs GmbH"
+    (owner, 2026-09-22), and the awards, which each carry issuer, year and method on `/auszeichnungen`
+    (F.A.Z. names the supplement of 11 March 2026 with QuantiQuest; Capital names the IIB Institut).
+    Award **logo rights** stay open under the permissions item below.
 - [ ] Keep the 36 buyer search profiles on `/suchkunden` and the district pages current
   (`src/lib/content/buyer-profile-records/`). Published as real profiles on the project owner's
   confirmation (2026-09-11), not traced to individual OnOffice records; `buyer-search:profiles` in
