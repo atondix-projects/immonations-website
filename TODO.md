@@ -6,8 +6,9 @@ This is the only active project TODO. Add new work here only after confirming th
 already implemented. Source records under `docs/source-material/` may describe historical gaps or
 publication gates; they are evidence, not parallel backlogs.
 
-Current baseline (2026-09-23, `main`): format check, lint, typecheck, all 282 unit/contract tests
-(29 files), the production build (481 static pages) and the full Playwright suite (84 tests) pass.
+Current baseline (2026-09-23): format check, lint, typecheck, all 285 unit/contract tests
+(30 files), the production build (481 static pages) and the full Playwright suite (84 tests) pass,
+locally and in CI (`.github/workflows/ci.yml`).
 `python scripts/verify-ek-source-assets.py docs/source-material/asset-manifest.csv .` reconciles all
 108 manifest rows and matches all 104 curated files by size and SHA-256.
 
@@ -20,8 +21,10 @@ Current baseline (2026-09-23, `main`): format check, lint, typecheck, all 282 un
 > `tests/contracts/brand-assets.test.ts` (logo master) and `tests/contracts/reference-catalog.test.ts`
 > (the 29 reference source folders) — and `pnpm brand:assets` / `pnpm references:derivatives`
 > cannot run. Neither failure is a code regression. This is why the P1 item "Archive the library
-> durably" below matters, and why CI (P0, release engineering) needs a decision on how it gets
-> `assets/` and a lockfile before it can run the full suite.
+> durably" below matters. CI (`.github/workflows/ci.yml`) therefore runs with
+> `SKIP_ASSET_SUITES=1`, which `vitest.config.ts` uses to leave exactly those two suites out; locally
+> they always run. Without a lockfile, CI resolves versions afresh: a clean clone on 2026-09-23
+> picked up Playwright 1.63.0 where this tree has 1.62.1.
 
 The repository ships a complete bilingual prototype, but it is not production-cleared while the
 items below remain open.
@@ -32,6 +35,16 @@ items below remain open.
 
 - [ ] Verify the public business data: legal/contact details, the `info@immonations.de` address,
   office hours, directions, phone number, service area, and every production environment value.
+  - [x] **Imprint filled from the live imprint on immonationgmbh.de** (2026-09-23): managing
+    director Erman Karabacak, HRB 19278, § 34c permit and supervisory authority IHK für München und
+    Oberbayern. The VAT-ID section is removed (owner, 2026-09-23): the live site's
+    "Ust-Id-Nr: 218/129/21891" is a tax-number format, not a `DE…` VAT ID. Add it back once the
+    real VAT ID is supplied. The register court "Amtsgericht Fürth" is not stated on the live
+    imprint; it is the court for the Fürth district, where Zirndorf lies. The link to the EU
+    online-dispute-resolution platform is removed: the platform was shut down on 20 July 2025
+    (Regulation (EU) 2024/3228). The VSBG statement stays.
+  - [ ] **Hosting and Resend in `LegalPrivacy`** still carry bracketed placeholders (hosting
+    provider and DPA, Resend details and DPA). The host is not decided yet (owner, 2026-09-23).
 - [ ] Reconcile and date every numerical claim, especially the Google rating/review count, 8,000+
   buyer network, 30 million euro transaction volume, marketing duration, and reference outcomes.
   Remove any claim that cannot be evidenced. Audited 2026-09-23 against every user-facing string
@@ -131,7 +144,9 @@ items below remain open.
   Immonations eigene Veröffentlichung; unsere Beschriftung bleibt bei Ortsteil-Genauigkeit.
   Zusammen mit den Straßennamen in den YouTube-Titeln (Punkt oben) einmal mit den Verkäufern
   klären.
-- [ ] **Refresh the social view counts.** `src/lib/content/social-channels.ts` holds a hand-taken
+- [ ] **Refresh the social view counts.** Deferred (owner, 2026-09-23) until all three platforms
+  can be read on the same day — only YouTube is readable without a login.
+  `src/lib/content/social-channels.ts` holds a hand-taken
   snapshot from 2026-09-04 (`SOCIAL_METRICS_CAPTURED_ON`, rendered as an as-of date on both the
   homepage teaser and `/social`). Numbers go stale; agree a refresh cadence, or replace the file
   with a fetch. Two open product decisions recorded there: only property videos are listed (the
@@ -153,12 +168,11 @@ items below remain open.
   (`src/lib/content/drklein-tools.ts`); der Listener bleibt bestehen und übernimmt automatisch,
   sobald Dr. Klein die Gegenstelle nachliefert. Bei Dr. Klein anfragen, ob sie das Parent-Skript
   bereitstellen — dann fallen die Festhöhen weg.
-- [ ] **Datenschutzerklärung um Dr. Klein ergänzen.** Auf `/financing` laufen
-  eingebettete Dr. Klein Module (seit 2026-09-21 nicht mehr auf der Startseite) (Bauzinschart, Bauzinsrechner, Hauskreditrechner,
-  Online-Banner). Sie laden erst nach Einwilligung, übertragen dann aber IP-Adresse und
-  Gerätedaten an `immonation-gmbh.drklein-plattform.de`. `CookieConsent.text` nennt sie bereits
-  in beiden Sprachen; der Abschnitt zu externen Medien in `LegalPrivacy` noch nicht. Muss mit in
-  die nächste juristische Prüfung (die letzte ist von 2026-09-03).
+- [x] **Datenschutzerklärung um Dr. Klein ergänzen** (2026-09-23). `LegalPrivacy` nennt im
+  Abschnitt „Externe Inhalte“ (DE + EN) die Dr. Klein Privatkunden AG (Hansestraße 14, 23558 Lübeck,
+  laut drklein.de/impressum), die vier Module auf `/financing`, das Laden erst nach Einwilligung
+  oder Einzelfreigabe, die übertragenen Daten, die Rechtsgrundlage und den Link zur Dr. Klein
+  Datenschutzerklärung. Muss mit in die nächste juristische Prüfung (die letzte ist von 2026-09-03).
 - [ ] **Platz des Partner-Logins prüfen.** Der Login-Link steht am Fuß von `/financing`, richtet
   sich aber an Kooperationspartner und Tippgeber, nicht an Kaufinteressenten. `/referrers` oder
   `/partners` wäre womöglich der bessere Ort. Bewusst nicht genutzt: das von Dr. Klein
@@ -186,7 +200,12 @@ items below remain open.
 
 ### Release engineering
 
-- [ ] Add CI for format check, lint, typecheck, unit tests, production build, and the Playwright suite.
+- [x] Add CI for format check, lint, typecheck, unit tests, production build, and the Playwright suite.
+  `.github/workflows/ci.yml` runs on every PR and on `main` (2026-09-23). It skips the two
+  `assets/` suites (see the environment note). Verified in a fresh clone without `assets/`,
+  lockfile or `node_modules`: every step passes, Playwright 84/84 (one earlier run had a single
+  timeout on "glossary remains complete without JavaScript" that passed in isolation and on the
+  next full run).
 - [ ] Complete WCAG 2.2 AA review with keyboard, screen-reader, zoom, reduced-motion, and form-error
   checks; resolve all findings.
 - [ ] Run production-like cross-browser/device regression and verify metadata, canonicals, hreflang,
@@ -217,7 +236,12 @@ person can close. Run `python scripts/content-governance-report.py` for the curr
   recorded as `provisional` under `locations:city-hubs` rather than pulled from the index.
   `isRouteNoindex()` is now the single path from the route catalog to the robots tag; the
   district route and the generic catalog route previously branched on different fields.
-  - [ ] **Write real local content** for the five city hubs so the templated sections go away.
+  - [x] **Write real local content** for the five city hubs (2026-09-23). Sections and FAQs are
+    hand-written per city in `src/content/locations/copy.ts`, built only from the price atlas,
+    buyer profiles, references and testimonials; `tests/contracts/location-hubs.test.ts` fails if
+    two cities share a heading or question again. Title, description and the answer line are
+    still one sentence pattern. `locations:city-hubs` stays `provisional` until the client has
+    read the copy.
 - [x] Replace provisional ground-value and price-atlas data with dated sources and visible
   methodology. `/land-value` no longer ships its internal to-do note or "Entwurf" badges to
   visitors, `/market` no longer calls its own figures "aus dem Prototyp", and the previously
@@ -236,12 +260,12 @@ person can close. Run `python scripts/content-governance-report.py` for the curr
     yet, so nothing renders it. Add a `transcript` field alongside `captions` when the wording
     is available.
 - [x] Measure which situational seller topics warrant distinct pages. The governance report
-  compares the 12 situational routes against the article library; none is currently supported
-  by an article.
+  compares the 12 situational routes against the article library and the guides they defer to
+  (`CANONICAL_TARGETS`): four are covered by a guide, eight have neither.
   - [ ] **Write the articles**, and define news/newsletter ownership. `/magazine` is a static
     one-issue flipbook with no cadence or owner, and there is no newsletter anywhere in `src/`.
-  - [ ] **Give articles a per-person byline** — all eight currently say "Immonation Redaktion" /
-    "Immonation Editorial".
+  - [x] **Bylines stay editorial** — "Immonation Redaktion" / "Immonation Editorial" is the decided
+    byline (owner, 2026-09-23); the governance report now only flags a missing author.
 - [x] Reconcile the source asset manifest with `assets/media-library/`. The governance report
   checks every curated destination; all 104 are present on this checkout.
   - [ ] **Archive the library durably.** `assets/` is gitignored, so a fresh clone has the
@@ -309,7 +333,7 @@ written.
     figure is the client's own claim, not a measurement, and stays where it already is (FAQ,
     homepage figure) rather than carrying a page of its own.
   - [ ] Not scheduled: individual text for the 119 district pages, annual market report,
-    `RealEstateAgent`/`RealEstateListing` schema, named (person) author bylines. (VideoObject: done.)
+    `RealEstateAgent`/`RealEstateListing` schema, (VideoObject: done; per-person bylines decided against, 2026-09-23.)
 
 ## P2 — product decisions (taken 2026-09-03)
 
