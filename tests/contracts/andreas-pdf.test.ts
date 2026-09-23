@@ -96,7 +96,7 @@ describe('Andreas PDF contracts', () => {
   })
 
   it('PDF-T-02 uses the production origin for generated absolute URLs', () => {
-    expect(SITE.url).toBe('https://immonationgmbh.de')
+    expect(SITE.url).toBe('https://www.immonationgmbh.de')
     expect(JSON.stringify(SITE)).not.toMatch(/localhost|127\.0\.0\.1|vercel\.app/i)
   })
 
