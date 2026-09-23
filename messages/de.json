@@ -117,7 +117,7 @@
         },
         {
           "value": "4,9 / 5",
-          "label": "bei 230 Google-Bewertungen"
+          "label": "bei 223 Google-Bewertungen"
         },
         {
           "value": "60 km",
@@ -237,7 +237,7 @@
         {
           "tag": "360°",
           "title": "Virtuelle Tour",
-          "text": "Ein professioneller 360°-Rundgang für jedes Objekt. Interessenten gehen vorab durch die Immobilie. Das filtert unpassende Anfragen heraus und macht Ihre Besichtigungstermine deutlich effizienter."
+          "text": "Ein professioneller 360°-Rundgang ist für jedes Objekt möglich. Interessenten gehen vorab durch die Immobilie. Das filtert unpassende Anfragen heraus und macht Ihre Besichtigungstermine deutlich effizienter."
         },
         {
           "tag": "Social Media",
@@ -1655,7 +1655,7 @@
       "items": [
         {
           "value": "4,9 / 5",
-          "label": "bei 230 Google-Bewertungen · Stand August 2026"
+          "label": "bei 223 Google-Bewertungen · Stand September 2026"
         },
         {
           "value": "60+",
@@ -1958,7 +1958,7 @@
     "virtualTour": {
       "eyebrow": "Digitale Vermarktung",
       "title": "Die virtuelle Besichtigung: überzeugen, bevor jemand vor Ort ist",
-      "p1": "Jedes Objekt erhält bei uns einen professionellen 360°-Rundgang. Interessenten besichtigen Ihre Immobilie zuerst digital — realistisch, jederzeit und von überall. Vor Ort erscheinen nur noch Menschen, die wirklich kaufen wollen.",
+      "p1": "Ein professioneller 360°-Rundgang ist für jedes Objekt möglich. Interessenten besichtigen Ihre Immobilie zuerst digital — realistisch, jederzeit und von überall. Vor Ort erscheinen nur noch Menschen, die wirklich kaufen wollen.",
       "bullets": [
         {
           "title": "Weniger Vor-Ort-Termine",
@@ -1980,7 +1980,7 @@
       "stats": [
         {
           "value": "360°",
-          "label": "Rundgang bei jedem Objekt"
+          "label": "Rundgang für jedes Objekt möglich"
         },
         {
           "value": "8.000+",
@@ -2050,7 +2050,7 @@
           "name": "Google",
           "rating": "4,9",
           "scale": "/ 5",
-          "basis": "230 Bewertungen",
+          "basis": "223 Bewertungen",
           "kind": "direct"
         },
         {

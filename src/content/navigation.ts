@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react'
 import type { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { PUBLISHED_GOOGLE_RATING, PUBLISHED_GOOGLE_REVIEW_COUNT } from '@/lib/content/google-rating'
 
 export type NavigationHref = ComponentProps<typeof Link>['href']
 export type NavigationIcon =
@@ -397,8 +398,8 @@ const DEFINITIONS: NavigationGroupDefinition[] = [
         'reviews',
         'Bewertungen',
         'Reviews',
-        '4,9 aus 230',
-        '4.9 out of 230',
+        `${PUBLISHED_GOOGLE_RATING.toFixed(1).replace('.', ',')} aus ${PUBLISHED_GOOGLE_REVIEW_COUNT}`,
+        `${PUBLISHED_GOOGLE_RATING.toFixed(1)} out of ${PUBLISHED_GOOGLE_REVIEW_COUNT}`,
         '/reviews',
         'star',
       ),

@@ -40,25 +40,24 @@ items below remain open.
   Remove any claim that cannot be evidenced. Audited 2026-09-23 against every user-facing string
   (`messages/*.json`, `src/content/**`, `src/lib/content/**`, the 16 guides, the 14 local texts and
   the `llms` files); what is left:
-  - [ ] **Google review count contradicts itself.** `PUBLISHED_GOOGLE_REVIEW_COUNT` is 230 and the
-    guides, `llms-full.txt`, the homepage and `/bewertungen` follow it, but four strings still say
-    223: `src/content/faqs/entries.ts:781,786` and `src/lib/content/market-insights.ts:583-584,844-845`.
-    `docs/requirements-decisions.md` records "mehr als 220 beziehungsweise konkret 223". Needs the
-    owner to name the live figure — a review count only grows, so 223 is probably an older reading,
-    but nothing on file says so.
-  - [ ] **The as-of date disagrees with the registry.** `Home.proof.items[0].label` says "Stand
-    August 2026"; `trust:google-rating` in `provenance.ts` records `checkedAt: 2026-07-06`. One date,
-    stated once.
-  - [ ] **Static figures drift once the Google API is live.** `/bewertungen`, the homepage reviews
-    section and `/rundgang` render `getGoogleRatingSummary()`, but `Home.proof.items[0]`,
-    `AboutPage.companyProfile.stats[2]`, `Home.reviews.portals[0].basis`,
-    `ReviewsPage.metadata.description` and `src/content/navigation.ts:400-401` hardcode 4,9 / 230.
-    `ReviewsPage.faq` already interpolates `{rating}`/`{count}` — same treatment. (Finding 4 of the
-    PR #1 review.)
-  - [ ] **"Jedes Objekt erhält einen 360°-Rundgang"** (`Home.virtualTour.p1` DE + EN,
-    `PartnerAgentsPage.package.items[0]` DE + EN) contradicts "wo sinnvoll — Video und 360°-Rundgang"
-    (`LocalSalePage.process.steps[2]`, `/verkaufen`). The content handoff lists universal video/360°
-    promises as unsafe. Decide which is true and say it in one voice.
+  - [x] **Google review count unified on 223** (owner, 2026-09-23). `src/lib/content/google-rating.ts`
+    holds the figure, `provenance.ts` dates it, the menu derives it, and
+    `tests/contracts/google-rating.test.ts` fails if any message, FAQ, market report, guide or
+    `llms` file names a different count or rating. The homepage as-of date now reads September 2026,
+    matching `checkedAt`.
+  - [x] **360°-Rundgang is now stated as possible for every property** (owner, 2026-09-23) in
+    `Home.virtualTour.p1`, `Home.virtualTour.stats[0]` and `PartnerAgentsPage.package.items[0]`
+    (DE + EN), which no longer contradicts "wo sinnvoll — Video und 360°-Rundgang" on the local sale
+    pages and `/verkaufen`.
+  - [ ] **Static figures still drift once the Google API is live.** `/bewertungen`, the homepage
+    reviews section and `/rundgang` render `getGoogleRatingSummary()`, while `Home.proof.items[0]`,
+    `AboutPage.companyProfile.stats[2]`, `Home.reviews.portals[0].basis` and
+    `ReviewsPage.metadata.description` carry the published figure as literal text. They agree today
+    and the contract test keeps them agreeing, but a live value would not reach them —
+    `ReviewsPage.faq` interpolates `{rating}`/`{count}` and is the pattern to copy.
+  - [ ] **One more universal promise, same shape as the 360° one:** `FinancingPage.appraisal`
+    ("Jede unserer Immobilien ist vorab von der Bank bewertet" / "Every property we market is
+    appraised by the bank beforehand"). Confirm it holds for every property or soften it.
   - [ ] **Claims with no external source**, unchanged and knowingly published: 8.000+ Suchkunden
     (`trust:buyer-network`), 60+ Verkäufe and 30 Mio. € Volumen (`trust:annual-sales`,
     `trust:transaction-volume`), "fast jede zweite Immobilie" (`FloorPlansPage.problem.title`,
