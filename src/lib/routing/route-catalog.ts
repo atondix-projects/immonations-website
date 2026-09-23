@@ -89,6 +89,29 @@ const STATIC_ROUTES: StaticRouteDefinition[] = [
     'monthly',
   ),
   route('guide:immonation-experiences', '/immonation-experiences', 1, 'published', 0.6, 'monthly'),
+  route('guide:sales-process', '/sales-process', 1, 'published', 0.7, 'monthly'),
+  route('guide:valuation-methods', '/valuation-methods', 1, 'published', 0.7, 'monthly'),
+  route('guide:agent-commission', '/agent-commission', 1, 'published', 0.7, 'monthly'),
+  route(
+    'guide:sell-inherited-property',
+    '/sell-inherited-property',
+    1,
+    'published',
+    0.7,
+    'monthly',
+  ),
+  route('guide:sell-in-divorce', '/sell-in-divorce', 1, 'published', 0.7, 'monthly'),
+  route(
+    'guide:early-repayment-penalty',
+    '/early-repayment-penalty',
+    1,
+    'published',
+    0.7,
+    'monthly',
+  ),
+  route('guide:notary-appointment', '/notary-appointment', 1, 'published', 0.7, 'monthly'),
+  route('guide:sell-rented-apartment', '/sell-rented-apartment', 1, 'published', 0.7, 'monthly'),
+  route('guide:purchase-costs', '/purchase-costs', 1, 'published', 0.7, 'monthly'),
 ]
 
 const PROPERTY_TYPES = [
@@ -394,11 +417,14 @@ export function getRouteByPath(locale: CatalogLocale, path: string) {
 
 /**
  * Pages that overlap a stronger page and defer to it: their canonical and hreflang point at
- * the target, and they stay out of the sitemap. Decided 2026-09-22 — the 154-word
- * situation page "Sanierung" competes with the full guide on the same search intent.
+ * the target, and they stay out of the sitemap. Decided 2026-09-22 — the short situation
+ * pages compete with the full guides on the same search intent, so the guide is the main page.
  */
 export const CANONICAL_TARGETS: Readonly<Record<string, keyof typeof PATHNAMES>> = {
   'situation:sanierung': '/sell-renovation-property',
+  'situation:erbfall': '/sell-inherited-property',
+  'situation:trennung': '/sell-in-divorce',
+  'situation:kapitalanlage': '/sell-rented-apartment',
 }
 
 export function getCanonicalTarget(id: string): keyof typeof PATHNAMES | undefined {

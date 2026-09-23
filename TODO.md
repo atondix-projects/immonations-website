@@ -270,9 +270,13 @@ written.
     links); review fixes 2026-09-22 (15 static pathnames, texts server-only, three unbacked
     claims removed, land-specific process/CTA).
   - [ ] Grundstück Forchheim stays hidden until a Bodenrichtwert range for Forchheim is sourced.
-  - [ ] Phase C: 10 cornerstone guides; Erbe/Scheidung/vermietete Wohnung become main pages.
+  - [x] Phase C: 9 cornerstone guides (G1–G9) live, byline "Immonation Redaktion" on all 16 guides;
+    `/nische/erbfall`, `/nische/trennung`, `/nische/kapitalanlage` defer to their guides (canonical,
+    guide link, no Service schema) and the situations hub links the guides directly.
+  - [ ] G10 "Wie lange dauert ein Immobilienverkauf?" (optional) — needs provenance for the
+    6–12 weeks claim before it can be written.
   - [ ] Not scheduled: individual text for the 119 district pages, annual market report,
-    `RealEstateAgent`/`RealEstateListing` schema, named author bylines. (VideoObject: done.)
+    `RealEstateAgent`/`RealEstateListing` schema, named (person) author bylines. (VideoObject: done.)
 
 ## P2 — product decisions (taken 2026-09-03)
 

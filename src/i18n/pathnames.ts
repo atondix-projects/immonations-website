@@ -79,6 +79,25 @@ export const PATHNAMES = {
     de: '/sanierungsbeduerftige-immobilie-verkaufen',
     en: '/sell-property-in-need-of-renovation',
   },
+  // Grundlagen-Ratgeber (Runde 3 Teil B, Phase C).
+  '/sales-process': { de: '/ablauf-immobilienverkauf', en: '/property-sale-process' },
+  '/valuation-methods': { de: '/immobilie-bewerten-verfahren', en: '/property-valuation-methods' },
+  '/agent-commission': { de: '/maklerprovision-bayern', en: '/estate-agent-commission-bavaria' },
+  '/sell-inherited-property': { de: '/erbimmobilie-verkaufen', en: '/sell-inherited-property' },
+  '/sell-in-divorce': { de: '/immobilie-verkaufen-scheidung', en: '/sell-property-divorce' },
+  '/early-repayment-penalty': {
+    de: '/vorfaelligkeitsentschaedigung',
+    en: '/early-repayment-penalty-property-sale',
+  },
+  '/notary-appointment': {
+    de: '/notartermin-kaufvertrag',
+    en: '/notary-appointment-purchase-contract',
+  },
+  '/sell-rented-apartment': { de: '/vermietete-wohnung-verkaufen', en: '/sell-rented-apartment' },
+  '/purchase-costs': {
+    de: '/kaufnebenkosten-grunderwerbsteuer',
+    en: '/purchase-costs-property-transfer-tax',
+  },
   // Objektart × Stadt (Runde 3, B2). Bewusst 15 feste Einträge statt eines dynamischen
   // '/[localSale]': Ein Platzhalter für ein einzelnes Segment würde next-intls Weiterleitung
   // interner Pfade (z. B. /de/property-valuation → /de/bewertung) aushebeln. Der interne

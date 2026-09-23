@@ -1,7 +1,14 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { GUIDES, getGuide, type GuideBlock, type GuideLocale } from '@/content/guides'
+import {
+  GUIDES,
+  HOME_GUIDES,
+  getGuide,
+  type GuideBlock,
+  type GuideId,
+  type GuideLocale,
+} from '@/content/guides'
 import { getNavigation } from '@/content/navigation'
 import { PATHNAMES } from '@/i18n/pathnames'
 import {
@@ -9,7 +16,9 @@ import {
   PUBLISHED_GOOGLE_REVIEW_COUNT,
 } from '@/lib/content/google-reviews'
 import { getPriceAtlasCoverage, getPriceAtlasGroup } from '@/lib/content/price-atlas'
+import { GUIDE_FOR_SITUATION } from '@/content/safe-catalog-pages'
 import {
+  CANONICAL_TARGETS,
   getCanonicalTarget,
   getRouteById,
   isRouteNoindex,
@@ -29,6 +38,24 @@ const CLIENT_BRIEF = {
   'immonation-experiences': { de: '/immonation-erfahrungen', faq: 4 },
 } as const
 
+/** Grundlagen-Ratgeber G1–G9 laut `assets/new-plan/PLAN_money-pages-and-guides.md`. */
+const CORNERSTONE_BRIEF = {
+  'sales-process': { de: '/ablauf-immobilienverkauf', faq: 4 },
+  'valuation-methods': { de: '/immobilie-bewerten-verfahren', faq: 4 },
+  'agent-commission': { de: '/maklerprovision-bayern', faq: 4 },
+  'sell-inherited-property': { de: '/erbimmobilie-verkaufen', faq: 4 },
+  'sell-in-divorce': { de: '/immobilie-verkaufen-scheidung', faq: 4 },
+  'early-repayment-penalty': { de: '/vorfaelligkeitsentschaedigung', faq: 4 },
+  'notary-appointment': { de: '/notartermin-kaufvertrag', faq: 4 },
+  'sell-rented-apartment': { de: '/vermietete-wohnung-verkaufen', faq: 4 },
+  'purchase-costs': { de: '/kaufnebenkosten-grunderwerbsteuer', faq: 4 },
+} as const
+
+const BRIEF: Record<GuideId, { de: string; faq: number }> = {
+  ...CLIENT_BRIEF,
+  ...CORNERSTONE_BRIEF,
+}
+
 function textOf(block: GuideBlock): string {
   switch (block.kind) {
     case 'paragraph':
@@ -42,13 +69,14 @@ function textOf(block: GuideBlock): string {
 }
 
 describe('guide pages (PDF-G)', () => {
-  it('PDF-G-01 publishes exactly the seven guides from the client brief', () => {
-    expect(GUIDES.map((guide) => guide.id).sort()).toEqual(Object.keys(CLIENT_BRIEF).sort())
+  it('PDF-G-01 publishes the seven client guides on the homepage plus the cornerstone guides', () => {
+    expect(HOME_GUIDES.map((guide) => guide.id).sort()).toEqual(Object.keys(CLIENT_BRIEF).sort())
+    expect(GUIDES.map((guide) => guide.id).sort()).toEqual(Object.keys(BRIEF).sort())
   })
 
   it.each(GUIDES)('PDF-G-02 registers $id on the client route and in the sitemap', (guide) => {
     const pathname = PATHNAMES[guide.internal]
-    expect(pathname).toMatchObject({ de: CLIENT_BRIEF[guide.id].de })
+    expect(pathname).toMatchObject({ de: BRIEF[guide.id].de })
 
     const record = getRouteById(`guide:${guide.id}`)
     expect(record?.status).toBe('published')
@@ -73,7 +101,7 @@ describe('guide pages (PDF-G)', () => {
         // Brand exactly once: as the client's "| Immonation" suffix, or at the start.
         expect(copy.metaTitle.match(/Immonation/g)).toHaveLength(1)
         expect(copy.metaDescription.length).toBeGreaterThan(80)
-        expect(copy.faq).toHaveLength(CLIENT_BRIEF[guide.id].faq)
+        expect(copy.faq).toHaveLength(BRIEF[guide.id].faq)
       }
     },
   )
@@ -127,11 +155,54 @@ describe('guide pages (PDF-G)', () => {
     expect(english).toContain(`${rating} out of 5 from ${PUBLISHED_GOOGLE_REVIEW_COUNT}`)
   })
 
-  it('PDF-G-11 lets the thin "Sanierung" situation page defer to the renovation guide', () => {
-    expect(getCanonicalTarget('situation:sanierung')).toBe('/sell-renovation-property')
+  it.each([
+    ['sanierung', 'sell-renovation-property'],
+    ['erbfall', 'sell-inherited-property'],
+    ['trennung', 'sell-in-divorce'],
+    ['kapitalanlage', 'sell-rented-apartment'],
+  ] as const)('PDF-G-11 lets the situation page "%s" defer to the %s guide', (situation, id) => {
+    expect(getCanonicalTarget(`situation:${situation}`)).toBe(`/${id}`)
     const indexable = listIndexableRoutes().map((routeRecord) => routeRecord.id)
-    expect(indexable).not.toContain('situation:sanierung')
-    expect(indexable).toContain('guide:sell-renovation-property')
+    expect(indexable).not.toContain(`situation:${situation}`)
+    expect(indexable).toContain(`guide:${id}`)
+  })
+
+  it('PDF-G-14 sends the situations hub straight to the guide for every deferred page', () => {
+    for (const [situation, target] of Object.entries(CANONICAL_TARGETS)) {
+      const slug = situation.replace('situation:', '')
+      expect(GUIDE_FOR_SITUATION[slug], slug).toBe(target)
+    }
+    const mapped = new Set(Object.values(GUIDE_FOR_SITUATION))
+    expect([...mapped].sort()).toEqual([...new Set(Object.values(CANONICAL_TARGETS))].sort())
+  })
+
+  it('PDF-G-12 never links a guide back to a situation page that defers to a guide', () => {
+    const deferred = ['sanierung', 'renovation', 'erbfall', 'inheritance', 'trennung', 'separation']
+      .concat(['kapitalanlage', 'investment-property'])
+      .map((slug) => `"slug":"${slug}"`)
+    for (const guide of GUIDES) {
+      const json = JSON.stringify(guide.copy)
+      for (const needle of deferred) expect(json, guide.id).not.toContain(needle)
+    }
+  })
+
+  it('PDF-G-13 resolves every internal guide link to a registered route', () => {
+    for (const guide of GUIDES) {
+      for (const locale of LOCALES) {
+        const copy = guide.copy[locale]
+        const hrefs = [
+          ...copy.related.map((entry) => entry.href),
+          ...copy.sections.flatMap((section) =>
+            section.blocks.flatMap((block) => (block.kind === 'link' ? [block.href] : [])),
+          ),
+        ]
+        for (const href of hrefs) {
+          const pathname = typeof href === 'string' ? href : href.pathname
+          if (typeof pathname === 'string' && pathname.startsWith('http')) continue
+          expect(Object.keys(PATHNAMES), `${guide.id} ${locale}`).toContain(pathname)
+        }
+      }
+    }
   })
 
   it('PDF-G-08 lists every guide in llms.txt and llms-full.txt', () => {

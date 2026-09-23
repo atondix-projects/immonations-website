@@ -22,7 +22,7 @@ function formatDate(iso: string, locale: GuideLocale) {
 }
 
 /**
- * Gemeinsame Vorlage der sieben Ratgeber-Seiten: Antwort zuerst (Hero-Lede),
+ * Gemeinsame Vorlage aller Ratgeber-Seiten: Antwort zuerst (Hero-Lede),
  * dann Frage-Überschriften mit serverseitig gerenderten Listen und Tabellen,
  * FAQ, Querverweise und Abschluss-CTA. JSON-LD: BreadcrumbList, Article, FAQPage.
  */
@@ -47,6 +47,8 @@ export async function GuidePage({ id, locale }: { id: GuideId; locale: GuideLoca
             description: copy.metaDescription,
             datePublished: guide.updated,
             dateModified: guide.updated,
+            authorName: t('author'),
+            authorType: 'Organization',
           }),
           faqPage([...copy.faq]),
         ]}
@@ -72,7 +74,8 @@ export async function GuidePage({ id, locale }: { id: GuideId; locale: GuideLoca
                 </li>
               ))}
             </ol>
-            <p className="text-muted-foreground mt-6 text-xs">
+            <p className="text-muted-foreground mt-6 flex flex-col gap-1 text-xs">
+              <span>{t('byline', { author: t('author') })}</span>
               <time dateTime={guide.updated}>
                 {t('updated', { date: formatDate(guide.updated, locale) })}
               </time>

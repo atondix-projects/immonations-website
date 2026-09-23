@@ -5341,7 +5341,9 @@
     "related": "Read on",
     "ctaPrimary": "Free initial assessment",
     "ctaSecondary": "Book an initial consultation",
-    "priceSource": "Source: Immonation price atlas based on notarised sales, as of September 2026."
+    "priceSource": "Source: Immonation price atlas based on notarised sales, as of September 2026.",
+    "author": "Immonation editorial team",
+    "byline": "By the {author}"
   },
   "LocalSalePage": {
     "eyebrow": "Selling property in {city}",

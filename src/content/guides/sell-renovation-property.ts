@@ -111,10 +111,7 @@ export const SELL_RENOVATION_PROPERTY: GuideDefinition = {
       ],
       related: [
         { label: 'KI-Visualisierung & digitales Home Staging', href: '/staging' },
-        {
-          label: 'Verkaufsanlass Sanierung',
-          href: { pathname: '/situations/[slug]', params: { slug: 'sanierung' } },
-        },
+        { label: 'Immobilie richtig bewerten', href: '/valuation-methods' },
         { label: 'Energieausweis: Pflicht, Varianten, Kosten', href: '/energy-certificate' },
       ],
       cta: {
@@ -222,10 +219,7 @@ export const SELL_RENOVATION_PROPERTY: GuideDefinition = {
       ],
       related: [
         { label: 'AI visualisation & digital home staging', href: '/staging' },
-        {
-          label: 'Selling situation: renovation',
-          href: { pathname: '/situations/[slug]', params: { slug: 'renovation' } },
-        },
+        { label: 'Valuing a property correctly', href: '/valuation-methods' },
         { label: 'Energy certificate: requirements, types, costs', href: '/energy-certificate' },
       ],
       cta: {

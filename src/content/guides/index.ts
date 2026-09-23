@@ -5,6 +5,15 @@ import { PROPERTY_PRICES_NUREMBERG_2026 } from './property-prices-nuremberg-2026
 import { SELL_RENOVATION_PROPERTY } from './sell-renovation-property'
 import { SELL_WITHOUT_AGENT } from './sell-without-agent'
 import { SPECULATION_TAX } from './speculation-tax'
+import { SALES_PROCESS } from './sales-process'
+import { VALUATION_METHODS } from './valuation-methods'
+import { AGENT_COMMISSION } from './agent-commission'
+import { SELL_INHERITED_PROPERTY } from './sell-inherited-property'
+import { SELL_IN_DIVORCE } from './sell-in-divorce'
+import { EARLY_REPAYMENT_PENALTY } from './early-repayment-penalty'
+import { NOTARY_APPOINTMENT } from './notary-appointment'
+import { SELL_RENTED_APARTMENT } from './sell-rented-apartment'
+import { PURCHASE_COSTS } from './purchase-costs'
 import type { GuideDefinition, GuideId } from './types'
 
 export type * from './types'
@@ -15,7 +24,7 @@ export type * from './types'
  * Keine dieser Seiten steht im Menü — erreichbar über Startseite, Querverweise,
  * Sitemap und `llms.txt`.
  */
-export const GUIDES: readonly GuideDefinition[] = [
+export const HOME_GUIDES: readonly GuideDefinition[] = [
   PROPERTY_PRICES_NUREMBERG_2026,
   SPECULATION_TAX,
   ENERGY_CERTIFICATE,
@@ -24,6 +33,26 @@ export const GUIDES: readonly GuideDefinition[] = [
   SELL_RENOVATION_PROPERTY,
   IMMONATION_EXPERIENCES,
 ]
+
+/**
+ * Grundlagen-Ratgeber (Runde 3 Teil B, Phase C — `assets/new-plan/PLAN_money-pages-and-guides.md`).
+ * Nicht auf der Startseite; erreichbar über Querverweise der Ratgeber und Verkaufsanlass-Seiten,
+ * Sitemap und `llms.txt`. Erbe, Scheidung und vermietete Wohnung sind die Hauptseiten zu den
+ * gleichnamigen Verkaufsanlässen (`CANONICAL_TARGETS`).
+ */
+export const CORNERSTONE_GUIDES: readonly GuideDefinition[] = [
+  SALES_PROCESS,
+  VALUATION_METHODS,
+  AGENT_COMMISSION,
+  SELL_INHERITED_PROPERTY,
+  SELL_IN_DIVORCE,
+  EARLY_REPAYMENT_PENALTY,
+  NOTARY_APPOINTMENT,
+  SELL_RENTED_APARTMENT,
+  PURCHASE_COSTS,
+]
+
+export const GUIDES: readonly GuideDefinition[] = [...HOME_GUIDES, ...CORNERSTONE_GUIDES]
 
 export function getGuide(id: GuideId): GuideDefinition {
   const guide = GUIDES.find((entry) => entry.id === id)

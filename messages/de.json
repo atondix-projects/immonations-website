@@ -5348,7 +5348,9 @@
     "related": "Weiterlesen",
     "ctaPrimary": "Kostenlose Ersteinschätzung",
     "ctaSecondary": "Erstgespräch buchen",
-    "priceSource": "Quelle: Immonation-Preisatlas auf Basis beurkundeter Abschlüsse, Stand September 2026."
+    "priceSource": "Quelle: Immonation-Preisatlas auf Basis beurkundeter Abschlüsse, Stand September 2026.",
+    "author": "Immonation Redaktion",
+    "byline": "Von der {author}"
   },
   "LocalSalePage": {
     "eyebrow": "Immobilie verkaufen in {city}",
