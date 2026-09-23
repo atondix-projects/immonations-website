@@ -1130,33 +1130,26 @@
       },
       {
         "heading": "Vertreten durch",
-        "paragraphs": ["[Geschäftsführung — vor Launch ergänzen]"]
+        "paragraphs": ["Geschäftsführer: Erman Karabacak"]
       },
       {
         "heading": "Registereintrag",
-        "paragraphs": [
-          "Registergericht: Amtsgericht Fürth",
-          "Handelsregisternummer: HRB 19278 [vor Launch verifizieren]"
-        ]
-      },
-      {
-        "heading": "Umsatzsteuer-ID",
-        "paragraphs": ["Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: [vor Launch ergänzen]"]
+        "paragraphs": ["Registergericht: Amtsgericht Fürth", "Handelsregisternummer: HRB 19278"]
       },
       {
         "heading": "Aufsichtsbehörde",
         "paragraphs": [
-          "Erlaubnis nach § 34c GewO, erteilt durch die zuständige Behörde: [vor Launch ergänzen — z. B. Landratsamt Fürth]"
+          "Erlaubnis nach § 34c GewO, erteilt durch die IHK für München und Oberbayern, Max-Joseph-Straße 2, 80333 München, die zugleich zuständige Aufsichtsbehörde ist."
         ]
       },
       {
         "heading": "Streitschlichtung",
         "paragraphs": [
-          "Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: https://ec.europa.eu/consumers/odr. Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
+          "Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
         ]
       }
     ],
-    "note": "Platzhalter-Inhalte in eckigen Klammern werden vor Launch mit den geprüften Angaben von immonationgmbh.de ersetzt."
+    "note": "Stand: September 2026."
   },
   "LegalPrivacy": {
     "metadata": {
@@ -1196,6 +1189,7 @@
         "paragraphs": [
           "Auf der Social-Media-Seite und der Startseite binden wir Beiträge unserer eigenen Kanäle bei TikTok, Instagram und YouTube ein. Diese Einbettungen werden erst geladen, wenn Sie ein Video ausdrücklich starten (Zwei-Klick-Lösung). Die Vorschaubilder liegen auf unserem eigenen Server; bis zu Ihrem Klick wird keine Verbindung zu den Plattformen aufgebaut. Starten Sie ein Video, werden Ihre IP-Adresse, Browser- und Geräteinformationen an den jeweiligen Anbieter übertragen, und der Anbieter kann Informationen auf Ihrem Endgerät speichern oder auslesen. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie mit dem Start des Videos oder über „Alle Videos aktivieren“ erteilen und jederzeit für die Zukunft widerrufen können, indem Sie die gespeicherte Auswahl in Ihrem Browser löschen.",
           "Anbieter sind TikTok Technology Limited (Irland), Meta Platforms Ireland Limited (Instagram) und Google Ireland Limited (YouTube). Eine Übermittlung in Drittländer, insbesondere in die USA und im Fall von TikTok auch nach China, ist dabei nicht ausgeschlossen. YouTube-Videos binden wir über youtube-nocookie.com im erweiterten Datenschutzmodus ein. Es gelten die Datenschutzhinweise der Anbieter: TikTok (https://www.tiktok.com/legal/privacy-policy), Instagram (https://privacycenter.instagram.com/policy) und Google (https://policies.google.com/privacy).",
+          "Auf der Finanzierungsseite binden wir Module unseres Finanzierungspartners Dr. Klein Privatkunden AG, Hansestraße 14, 23558 Lübeck, ein: Bauzinschart, Bauzinsrechner, Hauskreditrechner und ein Online-Banner. Die Module werden von immonation-gmbh.drklein-plattform.de geladen – erst, wenn Sie ein Modul einzeln freigeben oder über „Alle erlauben“ in das Laden externer Medien eingewilligt haben. Bis dahin wird keine Verbindung zu Dr. Klein aufgebaut. Nach dem Laden werden Ihre IP-Adresse, Browser- und Geräteinformationen an Dr. Klein übertragen, Dr. Klein kann Informationen auf Ihrem Endgerät speichern oder auslesen, und Angaben, die Sie in einen Rechner eingeben, verarbeitet Dr. Klein innerhalb des Moduls. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie jederzeit für die Zukunft widerrufen können, indem Sie die gespeicherte Auswahl in Ihrem Browser löschen. Es gilt die Datenschutzerklärung von Dr. Klein (https://www.drklein.de/datenschutz.html).",
           "Der 360°-Rundgang wird ebenfalls erst nach Klick geladen. Links zu Google, Trustpilot, Instagram, TikTok und Facebook führen zu externen Anbietern mit eigenen Datenschutzbestimmungen.",
           "Aktuelle öffentliche Google-Bewertungen, die Gesamtbewertung und die Anzahl der Bewertungen rufen wir serverseitig direkt über die Google Business Profile API unseres eigenen Unternehmensprofils ab und zwischenspeichern sie auf unserem Server. Beim Abruf werden keine Daten von Websitebesuchern an Google übermittelt. Profilbilder der Rezensenten können direkt von Google eingebunden werden; dabei wird Ihre IP-Adresse an Google übertragen. Für Profilbilder und Ziellinks gilt die Datenschutzerklärung von Google (https://policies.google.com/privacy)."
         ]

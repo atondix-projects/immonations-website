@@ -8,12 +8,13 @@ Checks performed:
 
 1. Claims in `src/lib/content/provenance.ts` with no owner or no established source.
 2. Videos that carry sound but ship without a WebVTT caption track.
-3. Blog articles without a per-person byline.
+3. Blog articles without a byline (the editorial byline is the decided default).
 4. Asset-manifest reconciliation: which curated destinations are absent from this
    checkout. `assets/` is gitignored, so a fresh clone has the manifest but not the
    files. For full hash verification on a machine that does have them, use
    `scripts/verify-ek-source-assets.py`.
-5. Situational seller topics versus the article library, to show where distinct
+5. Situational seller topics versus the article library and the guides they defer
+   to, to show where distinct
    pages would beat overlapping thin content.
 
 Usage:  python scripts/content-governance-report.py
@@ -136,22 +137,23 @@ def report_captions() -> int:
 
 
 def report_article_owners() -> int:
-    """Blog articles without a real per-person byline."""
-    heading("3. Articles without a per-person byline")
+    """Blog articles without a byline.
+
+    The editorial byline ("Immonation Redaktion" / "Immonation Editorial") is the
+    decided byline (owner, 2026-09-23), so only a missing author counts as a gap.
+    """
+    heading("3. Articles without a byline")
 
     findings = 0
     for article in sorted((REPO / "content/blog").rglob("*.mdx")):
         text = article.read_text(encoding="utf-8")
-        author = re.search(r"^author:\s*(.+)$", text, re.MULTILINE)
-        value = author.group(1).strip().strip("'\"") if author else None
-        if value and value not in ("Immonation Redaktion", "Immonation Editorial"):
+        if re.search(r"^author:\s*\S", text, re.MULTILINE):
             continue
         findings += 1
-        rel = article.relative_to(REPO).as_posix()
-        bullet(f"{rel} — author: {value or 'missing'}")
+        bullet(f"{article.relative_to(REPO).as_posix()} — author: missing")
 
     if not findings:
-        bullet("none — every article names a person")
+        bullet("none — every article carries a byline")
     return findings
 
 
@@ -191,8 +193,8 @@ def report_asset_manifest() -> int:
 
 
 def report_topic_overlap() -> int:
-    """Situational seller routes versus the bilingual article library."""
-    heading("5. Situational seller topics versus the article library")
+    """Situational seller routes versus the bilingual article library and the guides."""
+    heading("5. Situational seller topics versus the article library and guides")
 
     catalog = (REPO / "src/lib/routing/route-catalog.ts").read_text(encoding="utf-8")
     # SITUATIONS is an array of [de, en] slug pairs; match to the closing bracket
@@ -207,12 +209,19 @@ def report_topic_overlap() -> int:
         if key:
             articles.setdefault(key.group(1).strip().strip("'\""), set()).add(locale)
 
-    bullet(f"{len(situations)} situational topics, {len(articles)} article topics")
+    # Situation pages that defer to a full guide (canonical + guide link) are covered by it.
+    guide_for = dict(re.findall(r"'situation:([a-z0-9-]+)':\s*'([^']+)'", catalog))
+
+    bullet(
+        f"{len(situations)} situational topics, {len(articles)} article topics, "
+        f"{len(guide_for)} covered by a guide"
+    )
 
     uncovered = [
         pair
         for pair in situations
-        if not any(any(slug in topic or topic in slug for slug in pair) for topic in articles)
+        if pair[0] not in guide_for
+        and not any(any(slug in topic or topic in slug for slug in pair) for topic in articles)
     ]
     for de_slug, en_slug in uncovered:
         bullet(f"no article supports /{de_slug} (en: /{en_slug})")

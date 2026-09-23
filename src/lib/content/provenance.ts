@@ -125,10 +125,11 @@ export const CLAIM_REGISTRY: Record<ClaimId, Provenance> = {
   'locations:city-hubs': {
     owner: 'content',
     state: 'provisional',
-    checkedAt: '2026-09-03',
+    checkedAt: '2026-09-23',
     note:
-      'Only the per-city context and focuses are hand-written; titles, sections and FAQs are one ' +
-      'template with the city name interpolated. Pages remain indexed pending real local content.',
+      'Sections and FAQs are hand-written per city (src/content/locations/copy.ts) from the price ' +
+      'atlas, buyer profiles and references; title, description and answer line stay templated. ' +
+      'Provisional until the client has read the new copy.',
   },
   'buyer-search:profiles': {
     owner: 'content',
