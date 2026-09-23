@@ -273,9 +273,11 @@ written.
   - [x] Phase C: 9 cornerstone guides (G1–G9) live, byline "Immonation Redaktion" on all 16 guides;
     `/nische/erbfall`, `/nische/trennung`, `/nische/kapitalanlage` defer to their guides (canonical,
     guide link, no Service schema) and the situations hub links the guides directly.
-  - [ ] G10 "Wie lange dauert ein Immobilienverkauf?" (optional) — ready to write: the owner
-    confirmed on 2026-09-23 that the client's own statement is the source for the 6–12 weeks
-    figure, so the page cites it as Immonation's own experience, not as market data.
+  - Dropped 2026-09-23: G10 "Wie lange dauert ein Immobilienverkauf?" was not on the client's
+    topic list (Runde 3 names 11 topics, three of which already existed) — it was a proposal of
+    ours to reach the lower end of the requested "10–15 Cornerstone-Artikel". The 6–12 weeks
+    figure is the client's own claim, not a measurement, and stays where it already is (FAQ,
+    homepage figure) rather than carrying a page of its own.
   - [ ] Not scheduled: individual text for the 119 district pages, annual market report,
     `RealEstateAgent`/`RealEstateListing` schema, named (person) author bylines. (VideoObject: done.)
 
