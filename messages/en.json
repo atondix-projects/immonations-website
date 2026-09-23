@@ -1130,35 +1130,29 @@
       },
       {
         "heading": "Represented by",
-        "paragraphs": ["[Managing directors — to be added before launch]"]
+        "paragraphs": ["Managing director: Erman Karabacak"]
       },
       {
         "heading": "Register entry",
         "paragraphs": [
           "Register court: Local court (Amtsgericht) Fürth",
-          "Commercial register number: HRB 19278 [verify before launch]"
-        ]
-      },
-      {
-        "heading": "VAT ID",
-        "paragraphs": [
-          "VAT identification number pursuant to § 27a UStG: [to be added before launch]"
+          "Commercial register number: HRB 19278"
         ]
       },
       {
         "heading": "Supervisory authority",
         "paragraphs": [
-          "License pursuant to § 34c GewO, issued by the competent authority: [to be added before launch]"
+          "Licence pursuant to § 34c GewO, issued by the IHK für München und Oberbayern (Munich and Upper Bavaria Chamber of Commerce and Industry), Max-Joseph-Straße 2, 80333 München, which is also the competent supervisory authority."
         ]
       },
       {
         "heading": "Dispute resolution",
         "paragraphs": [
-          "The European Commission provides a platform for online dispute resolution (ODR): https://ec.europa.eu/consumers/odr. We are not willing or obliged to participate in dispute resolution proceedings before a consumer arbitration board."
+          "We are not willing or obliged to participate in dispute resolution proceedings before a consumer arbitration board."
         ]
       }
     ],
-    "note": "Placeholder content in square brackets will be replaced with verified details from immonationgmbh.de before launch."
+    "note": "As of September 2026. The German version is authoritative."
   },
   "LegalPrivacy": {
     "metadata": {
@@ -1198,6 +1192,7 @@
         "paragraphs": [
           "On the social media page and the home page we embed posts from our own TikTok, Instagram and YouTube channels. These embeds are loaded only once you explicitly start a video (two-click solution). The preview images are served from our own server; until you click, no connection to the platforms is established. When you start a video, your IP address as well as browser and device information are transmitted to the respective provider, and that provider may store or read information on your device. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), which you give by starting a video or via \"Enable all videos\" and can withdraw at any time with effect for the future by clearing the stored choice in your browser.",
           "The providers are TikTok Technology Limited (Ireland), Meta Platforms Ireland Limited (Instagram) and Google Ireland Limited (YouTube). Transfers to third countries, in particular the United States and, in TikTok’s case, also China, cannot be ruled out. YouTube videos are embedded via youtube-nocookie.com in privacy-enhanced mode. The providers’ privacy notices apply: TikTok (https://www.tiktok.com/legal/privacy-policy), Instagram (https://privacycenter.instagram.com/policy) and Google (https://policies.google.com/privacy).",
+          "On the financing page we embed modules from our financing partner Dr. Klein Privatkunden AG, Hansestraße 14, 23558 Lübeck, Germany: a mortgage-rate chart, a mortgage calculator, a home-loan calculator and an online banner. The modules are loaded from immonation-gmbh.drklein-plattform.de – only once you release a module individually or have consented to loading external media via “Allow all”. Until then, no connection to Dr. Klein is made. Once loaded, your IP address and browser and device information are transmitted to Dr. Klein, Dr. Klein may store or read information on your device, and any details you enter into a calculator are processed by Dr. Klein within the module. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), which you can withdraw at any time with effect for the future by deleting the stored choice in your browser. Dr. Klein’s privacy policy applies (https://www.drklein.de/datenschutz.html).",
           "The 360° tour is likewise loaded only after a click. Links to Google, Trustpilot, Instagram, TikTok and Facebook lead to external providers with their own privacy policies.",
           "We retrieve current public Google reviews, the overall rating and the review count server-side, directly from our own business profile through the Google Business Profile API, and cache them on our server. No visitor data is sent to Google for this. Reviewer profile images can load directly from Google, which transfers your IP address to Google. Google's privacy policy (https://policies.google.com/privacy) applies to profile images and destination links."
         ]
