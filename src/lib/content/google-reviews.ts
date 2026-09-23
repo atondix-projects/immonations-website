@@ -13,12 +13,9 @@ import { PUBLIC_TESTIMONIALS } from './public-testimonials'
  */
 export const GOOGLE_PROFILE = 'https://www.google.com/maps?cid=3199252424447906498'
 
-/**
- * Redaktionell freigegebene Google-Kennzahl. Fallback, solange die Google
- * Business Profile API keine aktuellen Werte liefert.
- */
-export const PUBLISHED_GOOGLE_RATING = 4.9
-export const PUBLISHED_GOOGLE_REVIEW_COUNT = 230
+import { PUBLISHED_GOOGLE_RATING, PUBLISHED_GOOGLE_REVIEW_COUNT } from './google-rating'
+
+export { PUBLISHED_GOOGLE_RATING, PUBLISHED_GOOGLE_REVIEW_COUNT }
 
 /** Live-Bewertungen werden höchstens alle drei Stunden neu abgerufen. */
 const REVIEW_REVALIDATE_SECONDS = 10_800

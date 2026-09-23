@@ -147,8 +147,12 @@ export const CLAIM_REGISTRY: Record<ClaimId, Provenance> = {
     owner: 'content',
     state: 'verified',
     source: 'Google Business Profile',
-    checkedAt: '2026-07-06',
+    checkedAt: '2026-09-23',
     expiresAt: '2026-12-31',
+    note:
+      '4,9 von 5 aus 223 Bewertungen — vom Projektinhaber am 2026-09-23 als die zu ' +
+      'veröffentlichende Zahl bestätigt; zuvor standen 223 und 230 nebeneinander im Repo. ' +
+      'Sobald die Google-Business-Profile-API Werte liefert, ersetzt der Live-Wert die Angabe.',
   },
   'trust:buyer-network': {
     owner: 'unassigned',

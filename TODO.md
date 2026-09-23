@@ -36,8 +36,39 @@ items below remain open.
 - [ ] Verify the public business data: legal/contact details, the `info@immonations.de` address,
   office hours, directions, phone number, service area, and every production environment value.
 - [ ] Reconcile and date every numerical claim, especially the Google rating/review count, 8,000+
-  buyer network, 40 versus 60+ annual sales, 30 million euro transaction volume, marketing duration,
-  and reference outcomes. Remove any claim that cannot be evidenced.
+  buyer network, 30 million euro transaction volume, marketing duration, and reference outcomes.
+  Remove any claim that cannot be evidenced. Audited 2026-09-23 against every user-facing string
+  (`messages/*.json`, `src/content/**`, `src/lib/content/**`, the 16 guides, the 14 local texts and
+  the `llms` files); what is left:
+  - [x] **Google review count unified on 223** (owner, 2026-09-23). `src/lib/content/google-rating.ts`
+    holds the figure, `provenance.ts` dates it, the menu derives it, and
+    `tests/contracts/google-rating.test.ts` fails if any message, FAQ, market report, guide or
+    `llms` file names a different count or rating. The homepage as-of date now reads September 2026,
+    matching `checkedAt`.
+  - [x] **360°-Rundgang is now stated as possible for every property** (owner, 2026-09-23) in
+    `Home.virtualTour.p1`, `Home.virtualTour.stats[0]` and `PartnerAgentsPage.package.items[0]`
+    (DE + EN), which no longer contradicts "wo sinnvoll — Video und 360°-Rundgang" on the local sale
+    pages and `/verkaufen`.
+  - [ ] **Static figures still drift once the Google API is live.** `/bewertungen`, the homepage
+    reviews section and `/rundgang` render `getGoogleRatingSummary()`, while `Home.proof.items[0]`,
+    `AboutPage.companyProfile.stats[2]`, `Home.reviews.portals[0].basis` and
+    `ReviewsPage.metadata.description` carry the published figure as literal text. They agree today
+    and the contract test keeps them agreeing, but a live value would not reach them —
+    `ReviewsPage.faq` interpolates `{rating}`/`{count}` and is the pattern to copy.
+  - [ ] **One more universal promise, same shape as the 360° one:** `FinancingPage.appraisal`
+    ("Jede unserer Immobilien ist vorab von der Bank bewertet" / "Every property we market is
+    appraised by the bank beforehand"). Confirm it holds for every property or soften it.
+  - [ ] **Claims with no external source**, unchanged and knowingly published: 8.000+ Suchkunden
+    (`trust:buyer-network`), 60+ Verkäufe and 30 Mio. € Volumen (`trust:annual-sales`,
+    `trust:transaction-volume`), "fast jede zweite Immobilie" (`FloorPlansPage.problem.title`,
+    `trust:floor-area-statistic`), "sechs bis zwölf Wochen" (FAQ, `/social` stat). All are the
+    client's own statements; the owner confirmed on 2026-09-23 that the client's word is the source.
+  - [x] Settled since `docs/requirements-decisions.md` was written (2026-07-05): "40 versus 60+"
+    (no `40` claim remains anywhere), the in-house engineer (confirmed, and no contradicting
+    "Spezialistennetzwerk" string survives), the group companies incl. "IN Beteiligungs GmbH"
+    (owner, 2026-09-22), and the awards, which each carry issuer, year and method on `/auszeichnungen`
+    (F.A.Z. names the supplement of 11 March 2026 with QuantiQuest; Capital names the IIB Institut).
+    Award **logo rights** stay open under the permissions item below.
 - [ ] Keep the 36 buyer search profiles on `/suchkunden` and the district pages current
   (`src/lib/content/buyer-profile-records/`). Published as real profiles on the project owner's
   confirmation (2026-09-11), not traced to individual OnOffice records; `buyer-search:profiles` in
