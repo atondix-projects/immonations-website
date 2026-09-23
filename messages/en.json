@@ -116,8 +116,8 @@
           "label": "annual transaction volume"
         },
         {
-          "value": "4.9 / 5",
-          "label": "from 223 Google reviews"
+          "value": "{rating} / 5",
+          "label": "from {count} Google reviews"
         },
         {
           "value": "60 km",
@@ -1656,8 +1656,8 @@
       },
       "items": [
         {
-          "value": "4.9 / 5",
-          "label": "from 223 Google reviews · as of September 2026"
+          "value": "{rating} / 5",
+          "label": "from {count} Google reviews · {asOf}"
         },
         {
           "value": "60+",
@@ -1671,7 +1671,9 @@
           "value": "8,000+",
           "label": "registered search clients"
         }
-      ]
+      ],
+      "googleAsOf": "as of {date}",
+      "googleLive": "live from Google"
     },
     "awards": {
       "eyebrow": "Awarded & verified",
@@ -2041,9 +2043,9 @@
         {
           "id": "google",
           "name": "Google",
-          "rating": "4.9",
+          "rating": "{rating}",
           "scale": "/ 5",
-          "basis": "223 reviews",
+          "basis": "{count} reviews",
           "kind": "direct"
         },
         {
@@ -2973,7 +2975,7 @@
   "ReviewsPage": {
     "metadata": {
       "title": "Reviews on 10 platforms",
-      "description": "Immonation is present on ten review platforms with more than 300 voices. 4.9 out of 5 on Google, plus Trustpilot, Immowelt and seven further public profiles."
+      "description": "Immonation maintains profiles on ten review platforms with more than 300 reviews. {rating} out of 5 on Google, plus Trustpilot, Immowelt and seven further public profiles."
     },
     "eyebrow": "Reviews",
     "title": "More than 300 reviews across ten platforms",
