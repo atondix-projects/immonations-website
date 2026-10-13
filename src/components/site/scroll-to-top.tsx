@@ -39,7 +39,7 @@ export function ScrollToTop() {
       tabIndex={revealed ? 0 : -1}
       aria-hidden={!revealed}
       className={cn(
-        'bg-neutral-0 focus-visible:ring-brand-700 fixed right-4 bottom-4 z-30 grid size-12 place-items-center rounded-full border border-neutral-300 text-neutral-800 shadow-[0_16px_40px_-20px_rgba(38,36,34,0.6)] transition-[opacity,transform,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-neutral-500 focus-visible:ring-2 focus-visible:outline-none motion-reduce:transition-none sm:size-14',
+        'bg-neutral-0 focus-visible:ring-brand-700 fixed right-4 bottom-20 z-30 grid size-12 place-items-center rounded-full border border-neutral-300 text-neutral-800 shadow-[0_16px_40px_-20px_rgba(38,36,34,0.6)] transition-[opacity,transform,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-neutral-500 focus-visible:ring-2 focus-visible:outline-none motion-reduce:transition-none sm:size-14',
         revealed ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0',
       )}
     >

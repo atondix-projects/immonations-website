@@ -32,7 +32,16 @@ describe('onOffice provider contract', () => {
           anzahl_zimmer: '5',
           kaufpreis: '749000',
           status: '1',
+          veroeffentlichen: '1',
+          verkauft: '0',
           reserviert: '1',
+          baujahr: '2021',
+          anzahl_badezimmer: '1.00',
+          etage: '0',
+          hausgeld: '370.00',
+          fahrstuhl: ['personen'],
+          heizungsart: ['fussboden', 'waermepumpe'],
+          energieverbrauchskennwert: '28.50',
         },
       }),
     ).toMatchObject({
@@ -46,6 +55,13 @@ describe('onOffice provider contract', () => {
       livingArea: 145,
       rooms: 5,
       price: 749000,
+      constructionYear: 2021,
+      bathrooms: 1,
+      floor: 0,
+      monthlyCharges: 370,
+      hasLift: true,
+      heating: ['fussboden', 'waermepumpe'],
+      energyConsumption: 28.5,
     })
 
     expect(mapOnOfficeEstate({ id: 43, elements: { status: '0' } })).toBeNull()
@@ -69,6 +85,8 @@ describe('onOffice provider contract', () => {
                         objekttitel: 'Wohnung mit Balkon',
                         ort: 'Fürth',
                         status: '1',
+                        veroeffentlichen: '1',
+                        verkauft: '0',
                       },
                     },
                   ],
@@ -89,6 +107,17 @@ describe('onOffice provider contract', () => {
       { id: '7', externalId: 'WEB-7', status: 'available' },
     ])
     expect(fetcher).toHaveBeenCalledTimes(2)
+    const estateRequest = JSON.parse(String(fetcher.mock.calls[0]?.[1]?.body)) as {
+      request: { actions: Array<{ parameters: { data: string[]; filter: unknown } }> }
+    }
+    expect(estateRequest.request.actions[0]?.parameters.data).not.toEqual(
+      expect.arrayContaining(['objekttitel_lang', 'freitext']),
+    )
+    expect(estateRequest.request.actions[0]?.parameters.filter).toEqual({
+      status: [{ op: '=', val: 1 }],
+      veroeffentlichen: [{ op: '=', val: 1 }],
+      verkauft: [{ op: '=', val: 0 }],
+    })
     const imageRequest = JSON.parse(String(fetcher.mock.calls[1]?.[1]?.body)) as {
       request: { actions: Array<{ resourcetype: string; parameters: Record<string, unknown> }> }
     }
@@ -100,5 +129,43 @@ describe('onOffice provider contract', () => {
         publicationSetting: 'Homepage',
       },
     })
+  })
+
+  it('maps images returned as arrays of elements by the live API', async () => {
+    const response = (records: unknown[]) =>
+      new Response(
+        JSON.stringify({
+          status: { errorcode: 0 },
+          response: { results: [{ status: { errorcode: 0 }, data: { records } }] },
+        }),
+      )
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        response([
+          {
+            id: 7,
+            elements: { status: '1', veroeffentlichen: '1', verkauft: '0', objekttitel: 'Wohnung' },
+          },
+        ]),
+      )
+      .mockResolvedValueOnce(
+        response([
+          { id: 101, elements: [{ estateid: '7', url: 'https://image.onoffice.de/title.jpg' }] },
+          { id: 102, elements: [{ estateid: '7', url: 'https://image.onoffice.de/photo.jpg' }] },
+          { id: 103, elements: [{ estateid: '7', url: 'javascript:invalid' }] },
+        ]),
+      )
+    const provider = new OnOfficeApiProvider(
+      { token: 'token', secret: 'secret', apiUrl: 'https://api.onoffice.de/api/stable/api.php' },
+      fetcher,
+    )
+
+    await expect(provider.listEstates()).resolves.toMatchObject([
+      {
+        id: '7',
+        images: ['https://image.onoffice.de/title.jpg', 'https://image.onoffice.de/photo.jpg'],
+      },
+    ])
   })
 })

@@ -12,6 +12,7 @@ import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { CookieNotice } from '@/components/site/consent/cookie-notice'
 import { ScrollToTop } from '@/components/site/scroll-to-top'
+import { ChatWidget } from '@/components/site/chat/chat-widget'
 import '../globals.css'
 
 const jost = Jost({
@@ -89,6 +90,7 @@ export default async function LocaleLayout({
           <SiteFooter />
           <CookieNotice />
           <ScrollToTop />
+          <ChatWidget key={locale} />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -507,7 +507,8 @@
     "submitting": "Transferring enquiry …",
     "success": "onOffice confirmed your enquiry. We will contact you personally.",
     "error": "The transfer could not be confirmed. Please try again or contact us by phone.",
-    "privacyNote": "The details are stored in onOffice, our primary contact system, solely to process your enquiry."
+    "privacyNote": "The details are stored in onOffice, our primary contact system, solely to process your enquiry.",
+    "propertyEnquiry": "I am interested in property {reference} and would like further information and a viewing appointment."
   },
   "CookieConsent": {
     "label": "Cookie notice",
@@ -1201,6 +1202,14 @@
         "heading": "Your rights",
         "paragraphs": [
           "You have the right to access, rectification, erasure, restriction of processing, data portability, and objection (Art. 15–21 GDPR). You also have the right to lodge a complaint with the competent supervisory authority, the Bavarian State Office for Data Protection Supervision."
+        ]
+      },
+      {
+        "heading": "AI assistant (OpenRouter)",
+        "paragraphs": [
+          "The optional Immonation AI assistant sends data only after you select Start chat and submit a question. The question, a bounded conversation history, language, page you are viewing and relevant website or listing excerpts are sent through our server to OpenRouter and its selected AI provider. Do not enter confidential information, personal contact details or credentials. The assistant does not create onOffice contacts or book appointments.",
+          "Conversation history remains only in the open tab’s memory and is removed on reload or clearing. Our application does not store transcripts or write message content to operational logs. Abuse prevention uses bounded counters in server memory; an IP address supplied by a trusted reverse proxy may be used for up to one minute. Without that configuration, a shared limit applies.",
+          "Every AI request excludes providers without Zero Data Retention and denies data collection. If no eligible provider is available, no less restrictive route is used. These technical settings alone do not establish complete privacy compliance. Before production release, the controller must confirm the lawful basis, arrangements with OpenRouter and the actual provider, and any international data transfers."
         ]
       }
     ],
@@ -2237,6 +2246,7 @@
       "emptyTitle": "No property is publicly available right now",
       "emptyText": "Many properties are matched with registered buyers before publication. You are welcome to create a search request.",
       "priceOnRequest": "Price on request",
+      "rooms": "rooms",
       "status": {
         "available": "Available",
         "reserved": "Reserved"
@@ -4414,7 +4424,59 @@
     "relatedEyebrow": "Related local reference",
     "relatedTitle": "Related local reference",
     "relatedText": "Archived reference properties from the same city or region. These images do not belong to the current listing.",
-    "referenceLabel": "Archived reference"
+    "referenceLabel": "Archived reference",
+    "back": "All properties",
+    "reference": "Property reference",
+    "livingArea": "Living area",
+    "plotArea": "Plot area",
+    "rooms": "Rooms",
+    "bathrooms": "Bathrooms",
+    "year": "Built in",
+    "floor": "Floor",
+    "groundFloor": "Ground floor",
+    "balconies": "Balconies",
+    "lift": "Lift access",
+    "underfloor": "Underfloor heating",
+    "heatPump": "Heat pump",
+    "central": "Central heating",
+    "gas": "Gas heating",
+    "oil": "Oil heating",
+    "district": "District heating",
+    "overview": "At a glance",
+    "features": "Features & amenities",
+    "about": "About this property",
+    "equipment": "Fixtures & fittings",
+    "location": "The neighbourhood",
+    "energy": "Energy information",
+    "energyConsumption": "Energy consumption",
+    "energyDemand": "Energy demand",
+    "energyUnit": "kWh/(m²·year)",
+    "energyNote": "Values supplied with the listing. Ask us for the complete energy certificate.",
+    "originalNote": "The property owner’s full description is currently available in German. We can explain the details in English when you enquire.",
+    "viewingTitle": "See it for yourself.",
+    "viewingText": "Tell us a little about your search. We will confirm availability, answer your questions, and arrange a suitable viewing.",
+    "requestViewing": "Request a viewing",
+    "askQuestion": "Ask about this property",
+    "call": "Call our team",
+    "contactName": "Your Immonation team",
+    "contactLocation": "Local property expertise · Zirndorf",
+    "purchasePrice": "Purchase price",
+    "monthlyCharges": "Monthly service charges",
+    "buyerCommission": "Buyer commission",
+    "costsNote": "Please ask for the full breakdown of purchase costs and fees.",
+    "summary": "Explore this property’s photos, key facts, and available amenities below.",
+    "photosUnavailable": "Property photos are available on request.",
+    "gallery": {
+      "label": "Property photos",
+      "openPhoto": "Open photo {number}",
+      "photoAlt": "{title} — photo {number}",
+      "viewAll": "View all {count} photos",
+      "close": "Close photo viewer",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "counter": "{current} / {total}",
+      "instructions": "Use the left and right arrow keys to browse photos. Press Escape to close."
+    }
   },
   "ReferencesPage": {
     "metadata": {
@@ -5459,5 +5521,101 @@
     "typeLinks": {
       "title": "Selling a {type} in other cities"
     }
+  },
+  "PropertyListing": {
+    "types": {
+      "house": "House",
+      "apartment": "Apartment",
+      "land": "Land",
+      "office": "Office / practice",
+      "retail": "Retail property",
+      "industrial": "Industrial / warehouse property",
+      "hospitality": "Hospitality property",
+      "investment": "Investment property",
+      "parking": "Parking space",
+      "other": "Property",
+      "topFloorApartment": "Top-floor apartment",
+      "terraceApartment": "Terrace apartment",
+      "detachedHouse": "Detached house",
+      "semiDetachedHouse": "Semi-detached house",
+      "villa": "Villa",
+      "loft": "Loft",
+      "buildingLand": "Building plot"
+    },
+    "title": "{type} in {location}",
+    "roomTitle": "{rooms}-room {type} in {location}",
+    "rooms": "rooms",
+    "purchasePrice": "Purchase price",
+    "priceOnRequest": "Price on request",
+    "status": {
+      "available": "Available",
+      "reserved": "Reserved"
+    },
+    "home": "Home",
+    "properties": "Properties",
+    "keyFacts": "Key facts",
+    "viewing": "Viewing",
+    "viewingText": "Viewings are coordinated after reviewing your property requirements and financing.",
+    "statusTitle": "Property status",
+    "availableText": "The property is currently offered. Please confirm availability before travelling.",
+    "reservedText": "The property is reserved. Contact us to confirm availability or discuss similar properties.",
+    "ctaTitle": "Interested in this property?",
+    "ctaText": "We confirm availability and financing before arranging an appointment.",
+    "contact": "Contact us",
+    "originalDescription": "Original property description (German)",
+    "detailsOnRequest": "Contact us for a full description and further information about this property.",
+    "summary": "{title}. Contact Immonation for further information and viewing arrangements.",
+    "overviewTitle": "Current properties",
+    "financing": {
+      "eyebrow": "Financing",
+      "title": "Plan your financing before you view.",
+      "text": "Discuss your budget and financing options with us before arranging a viewing.",
+      "link": "Explore financing"
+    }
+  },
+  "Chat": {
+    "title": "Immonation AI assistant",
+    "launcher": "Ask Immo AI",
+    "open": "Open Immonation AI assistant",
+    "close": "Close assistant",
+    "subtitle": "A little clarity for your next move.",
+    "greeting": "What would you like to know?",
+    "notice": "Your messages are processed by an AI service. You can find the details in our privacy information.",
+    "privacy": "Privacy information",
+    "start": "Start chat",
+    "help": "Selling, valuing or finding a property? Ask us your question.",
+    "suggestions": {
+      "sell": "How does selling a property work?",
+      "properties": "Which properties are available?",
+      "contact": "How can I reach your team?",
+      "special": "What makes this property special?",
+      "facts": "What are the key property details?",
+      "viewing": "How can I view this property?"
+    },
+    "conversation": "Conversation",
+    "you": "You",
+    "assistant": "Immonation",
+    "sources": "Sources",
+    "thinking": "Let me take a look …",
+    "question": "Your question",
+    "clear": "Clear conversation",
+    "send": "Send",
+    "contact": "Talk to our team",
+    "appointment": "Arrange an appointment",
+    "errors": {
+      "limited": "The request limit has been reached. Please try later or contact our team.",
+      "timeout": "The answer is taking too long. Please try again or contact our team.",
+      "invalid": "This request cannot be processed. Please use a short question without confidential information.",
+      "unavailable": "The assistant is currently unavailable. Our team can help through the contact form."
+    },
+    "propertyGreeting": "Could this be your next home?",
+    "propertyHelp": "Ask about its highlights, the key details or arranging a viewing.",
+    "propertyContext": "Your questions about this property",
+    "pageContext": "Selling, valuing or finding your next home",
+    "thinkingSlow": "Just a moment, I’m still on it …",
+    "placeholder": "What would you like to know?",
+    "propertyPlaceholder": "Ask about this property …",
+    "inputHint": "Enter to send",
+    "answerNote": "AI answers can contain mistakes."
   }
 }

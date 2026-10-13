@@ -1,0 +1,183 @@
+import { expect, test } from '@playwright/test'
+
+for (const locale of ['de', 'en'] as const) {
+  for (const mobile of [false, true]) {
+    test(`assistant ${locale}, ${mobile ? 'mobile' : 'desktop'}: explicit start, citations, clear and keyboard close`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(
+        mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+      )
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      let calls = 0
+      await page.route('**/api/chat', async (route) => {
+        calls++
+        const body = route.request().postDataJSON()
+        expect(body.locale).toBe(locale)
+        expect(body.page).toBe(`/${locale}`)
+        expect(body.messages.at(-1).role).toBe('user')
+        await route.fulfill({
+          json: {
+            ok: true,
+            answer:
+              locale === 'de'
+                ? 'Unser Team hilft Ihnen beim Immobilienverkauf.'
+                : 'Our team helps you sell your property.',
+            sources: [
+              {
+                id: 'contact',
+                title: locale === 'de' ? 'Kontakt' : 'Contact',
+                url: locale === 'de' ? '/de/kontakt' : '/en/contact',
+              },
+            ],
+          },
+        })
+      })
+      await page.goto(`/${locale}`)
+      const launcher = page.getByRole('button', {
+        name: locale === 'de' ? 'Immonation KI-Assistent öffnen' : 'Open Immonation AI assistant',
+      })
+      await expect(launcher).toHaveCount(0)
+      await page
+        .getByRole('button', {
+          name: locale === 'de' ? 'Nur notwendige' : 'Necessary only',
+          exact: true,
+        })
+        .click()
+      await launcher.click()
+      const dialog = page.getByRole('dialog', {
+        name: locale === 'de' ? 'Immonation KI-Assistent' : 'Immonation AI assistant',
+      })
+      await expect(dialog).toBeVisible()
+      await expect(dialog.getByRole('textbox')).toHaveCount(0)
+      expect(calls).toBe(0)
+      await dialog
+        .getByRole('button', { name: locale === 'de' ? 'Chat starten' : 'Start chat', exact: true })
+        .click()
+      await expect(dialog.getByRole('textbox')).toBeFocused()
+      expect(calls).toBe(0)
+      await dialog
+        .getByRole('textbox')
+        .fill(
+          locale === 'de'
+            ? 'Wie hilft Immonation beim Verkauf?'
+            : 'How does Immonation help with selling?',
+        )
+      await dialog
+        .getByRole('button', { name: locale === 'de' ? 'Senden' : 'Send', exact: true })
+        .click()
+      await expect(dialog.getByRole('log')).toContainText(
+        locale === 'de' ? 'Unser Team hilft' : 'Our team helps',
+      )
+      await expect(dialog.getByRole('log').getByRole('link')).toHaveAttribute(
+        'href',
+        locale === 'de' ? '/de/kontakt' : '/en/contact',
+      )
+      expect(calls).toBe(1)
+      const bounds = await dialog.boundingBox()
+      expect(bounds!.x).toBeGreaterThanOrEqual(0)
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(mobile ? 390 : 1440)
+      expect(bounds!.y).toBeGreaterThanOrEqual(0)
+      const screenshotPath = `output/playwright/chat-${locale}-${mobile ? 'mobile' : 'desktop'}.png`
+      await page.screenshot({ path: screenshotPath })
+      await dialog
+        .getByRole('button', { name: locale === 'de' ? 'Verlauf löschen' : 'Clear conversation' })
+        .click()
+      await expect(dialog.getByRole('log')).toHaveCount(0)
+      await expect(
+        dialog.getByRole('button', { name: locale === 'de' ? 'Chat starten' : 'Start chat' }),
+      ).toBeVisible()
+      await page.keyboard.press('Escape')
+      await expect(dialog).not.toBeVisible()
+      await expect(launcher).toBeFocused()
+      await page.reload()
+      await launcher.click()
+      await expect(
+        dialog.getByRole('button', { name: locale === 'de' ? 'Chat starten' : 'Start chat' }),
+      ).toBeVisible()
+      expect(calls).toBe(1)
+    })
+  }
+}
+
+test('assistant displays rate limit and permits a clean retry without duplicate user turns', async ({
+  page,
+}) => {
+  await page.addInitScript(() => localStorage.setItem('immonation.consent.v1', 'necessary'))
+  let calls = 0
+  await page.route('**/api/chat', async (route) => {
+    calls++
+    if (calls === 1) return route.fulfill({ status: 429, json: { ok: false, code: 'limited' } })
+    expect(route.request().postDataJSON().messages).toHaveLength(1)
+    await route.fulfill({ json: { ok: true, answer: 'Public answer.', sources: [] } })
+  })
+  await page.goto('/en')
+  await page.getByRole('button', { name: 'Open Immonation AI assistant' }).click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('button', { name: 'Start chat' }).click()
+  await dialog.getByRole('textbox').fill('How do I contact Immonation?')
+  await dialog.getByRole('button', { name: 'Send', exact: true }).click()
+  await expect(dialog.getByRole('alert')).toContainText('request limit')
+  await expect(dialog.getByRole('textbox')).toHaveValue('How do I contact Immonation?')
+  await dialog.getByRole('button', { name: 'Send', exact: true }).click()
+  await expect(dialog.getByRole('log')).toContainText('Public answer.')
+})
+
+for (const reduced of [false, true]) {
+  test(`property-aware assistant shows an animated loading state, reduced motion ${reduced}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.emulateMedia({ reducedMotion: reduced ? 'reduce' : 'no-preference' })
+    await page.addInitScript(() => localStorage.setItem('immonation.consent.v1', 'necessary'))
+    let release: () => void = () => {}
+    const gate = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    await page.route('**/api/chat', async (route) => {
+      expect(route.request().postDataJSON().page).toBe('/en/property/in-607-1935')
+      await gate
+      await route.fulfill({
+        json: {
+          ok: true,
+          answer:
+            'This house offers six rooms and two balconies. ' +
+            'The description covers the layout, outdoor space, fittings and location. '.repeat(16),
+          sources: [
+            {
+              id: 'estate:en:in-607-1935',
+              title: 'House in Nürnberg Gaulnhofen',
+              url: '/en/property/in-607-1935',
+            },
+          ],
+        },
+      })
+    })
+    await page.goto('/en/property/in-607-1935')
+    await page.getByRole('button', { name: 'Open Immonation AI assistant' }).click()
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toContainText('Your questions about this property')
+    await expect(dialog).not.toContainText(/public information|Zero Data Retention|OpenRouter/)
+    await dialog.getByRole('button', { name: 'Start chat' }).click()
+    await dialog.getByRole('textbox').fill('What is so special about this property?')
+    await dialog.getByRole('textbox').press('Enter')
+    await expect(dialog.getByRole('status')).toContainText('Let me take a look')
+    await expect(dialog.getByRole('button', { name: 'Send', exact: true })).toBeDisabled()
+    const names = await dialog
+      .locator('.animate-chat-dot')
+      .evaluateAll((dots) => dots.map((dot) => getComputedStyle(dot).animationName))
+    expect(names.every((name) => (reduced ? name === 'none' : name === 'chat-dot'))).toBe(true)
+    await page.screenshot({
+      path: `output/playwright/chat-loading-${reduced ? 'reduced' : 'animated'}.png`,
+    })
+    release()
+    await expect(dialog.getByRole('log')).toContainText('six rooms and two balconies')
+    await expect(dialog.getByRole('status')).toHaveCount(0)
+    const answerStart = await dialog.locator('[data-chat-answer]').boundingBox()
+    const visiblePane = await dialog.locator('.overscroll-contain').boundingBox()
+    expect(answerStart!.y).toBeGreaterThanOrEqual(visiblePane!.y - 4)
+    await page.screenshot({
+      path: `output/playwright/chat-polished-${reduced ? 'reduced' : 'animated'}.png`,
+    })
+  })
+}

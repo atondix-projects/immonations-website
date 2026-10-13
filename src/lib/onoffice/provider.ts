@@ -19,7 +19,7 @@ type ProviderConfig = {
 
 type RawRecord = {
   id: string | number
-  elements?: Record<string, unknown>
+  elements?: Record<string, unknown> | Record<string, unknown>[]
 }
 
 type ApiResult = {
@@ -79,18 +79,30 @@ function slugPart(value: string) {
 function estateStatus(elements: Record<string, unknown>): EstateStatus | null {
   const status = text(elements.status).toLowerCase()
   if (!['1', 'aktiv', 'active', 'veroeffentlicht', 'veröffentlicht'].includes(status)) return null
+  // Defense in depth: never trust only the upstream publication filter.
+  const published = text(elements.veroeffentlichen).toLowerCase()
+  const sold = text(elements.verkauft).toLowerCase()
+  if (!['1', 'true', 'ja', 'yes'].includes(published)) return null
+  if (!['0', 'false', 'nein', 'no'].includes(sold)) return null
   const reserved = text(elements.reserviert).toLowerCase()
   return ['1', 'true', 'ja', 'yes'].includes(reserved) ? 'reserved' : 'available'
 }
 
 export function mapOnOfficeEstate(record: RawRecord): EstateListing | null {
+  if (
+    !/^\d+$/.test(String(record.id)) ||
+    Number(record.id) <= 0 ||
+    !Number.isSafeInteger(Number(record.id))
+  )
+    return null
+  if (Array.isArray(record.elements)) return null
   const elements = record.elements ?? {}
   const status = estateStatus(elements)
   if (!status) return null
 
   const id = String(record.id)
   const externalId = text(elements.objektnr_extern) || id
-  const title = text(elements.objekttitel) || text(elements.objekttitel_lang) || 'Immobilienangebot'
+  const title = text(elements.objekttitel) || 'Immobilienangebot'
   const location = text(elements.ort)
 
   return {
@@ -105,9 +117,25 @@ export function mapOnOfficeEstate(record: RawRecord): EstateListing | null {
     rooms: number(elements.anzahl_zimmer),
     price: number(elements.kaufpreis),
     status,
-    description: text(elements.freitext) || text(elements.objektbeschreibung),
+    description: text(elements.objektbeschreibung),
     images: [],
     updatedAt: text(elements.geaendert_am) || undefined,
+    constructionYear: number(elements.baujahr),
+    bathrooms: number(elements.anzahl_badezimmer),
+    floor: number(elements.etage),
+    plotArea: number(elements.grundstuecksflaeche),
+    monthlyCharges: number(elements.hausgeld),
+    buyerCommission: text(elements.aussen_courtage) || undefined,
+    balconyCount: number(elements.anzahl_balkone),
+    hasBalcony: ['1', 'true'].includes(text(elements.balkon)),
+    hasLift: Array.isArray(elements.fahrstuhl) && elements.fahrstuhl.includes('personen'),
+    heating: Array.isArray(elements.heizungsart)
+      ? elements.heizungsart.filter((value): value is string => typeof value === 'string')
+      : [],
+    energyConsumption: number(elements.energieverbrauchskennwert),
+    energyDemand: number(elements.endenergiebedarf),
+    equipmentDescription: text(elements.ausstatt_beschr) || undefined,
+    locationDescription: text(elements.lage) || undefined,
   }
 }
 
@@ -168,7 +196,6 @@ export class OnOfficeApiProvider implements OnOfficeProvider {
         'Id',
         'objektnr_extern',
         'objekttitel',
-        'objekttitel_lang',
         'ort',
         'plz',
         'objektart',
@@ -176,13 +203,32 @@ export class OnOfficeApiProvider implements OnOfficeProvider {
         'wohnflaeche',
         'anzahl_zimmer',
         'kaufpreis',
-        'freitext',
         'objektbeschreibung',
         'status',
         'reserviert',
+        'verkauft',
+        'veroeffentlichen',
         'geaendert_am',
+        'baujahr',
+        'anzahl_badezimmer',
+        'etage',
+        'grundstuecksflaeche',
+        'hausgeld',
+        'aussen_courtage',
+        'anzahl_balkone',
+        'balkon',
+        'fahrstuhl',
+        'heizungsart',
+        'energieverbrauchskennwert',
+        'endenergiebedarf',
+        'ausstatt_beschr',
+        'lage',
       ],
-      filter: { status: [{ op: '=', val: 1 }] },
+      filter: {
+        status: [{ op: '=', val: 1 }],
+        veroeffentlichen: [{ op: '=', val: 1 }],
+        verkauft: [{ op: '=', val: 0 }],
+      },
       listlimit: 24,
       listoffset: 0,
       sortby: { geaendert_am: 'DESC' },
@@ -203,11 +249,13 @@ export class OnOfficeApiProvider implements OnOfficeProvider {
       })
       const imagesByEstate = new Map<string, string[]>()
       for (const record of imageResult.data?.records ?? []) {
-        const elements = record.elements ?? {}
-        const estateId = text(elements.estateid)
-        const url = text(elements.url)
-        if (!estateId || !/^https:\/\//.test(url)) continue
-        imagesByEstate.set(estateId, [...(imagesByEstate.get(estateId) ?? []), url])
+        const images = Array.isArray(record.elements) ? record.elements : [record.elements ?? {}]
+        for (const elements of images) {
+          const estateId = text(elements.estateid)
+          const url = text(elements.url)
+          if (!estateId || !/^https:\/\//.test(url)) continue
+          imagesByEstate.set(estateId, [...(imagesByEstate.get(estateId) ?? []), url])
+        }
       }
       return estates.map((estate) => ({
         ...estate,

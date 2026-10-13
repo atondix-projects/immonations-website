@@ -507,7 +507,8 @@
     "submitting": "Anfrage wird übergeben …",
     "success": "Ihre Anfrage wurde von onOffice bestätigt. Wir melden uns persönlich bei Ihnen.",
     "error": "Die Übergabe konnte nicht bestätigt werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns telefonisch.",
-    "privacyNote": "Die Angaben werden ausschließlich zur Bearbeitung Ihrer Anfrage in unserem führenden Kontaktsystem onOffice gespeichert."
+    "privacyNote": "Die Angaben werden ausschließlich zur Bearbeitung Ihrer Anfrage in unserem führenden Kontaktsystem onOffice gespeichert.",
+    "propertyEnquiry": "Ich interessiere mich für die Immobilie {reference} und wünsche weitere Informationen sowie einen Besichtigungstermin."
   },
   "CookieConsent": {
     "label": "Cookie-Hinweis",
@@ -1198,6 +1199,14 @@
         "heading": "Ihre Rechte",
         "paragraphs": [
           "Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch (Art. 15–21 DSGVO). Außerdem besteht ein Beschwerderecht bei der zuständigen Aufsichtsbehörde, dem Bayerischen Landesamt für Datenschutzaufsicht."
+        ]
+      },
+      {
+        "heading": "KI-Assistent (OpenRouter)",
+        "paragraphs": [
+          "Der freiwillige Immonation KI-Assistent sendet erst nach Auswahl von „Chat starten“ und Absenden einer Frage die Frage, einen begrenzten Gesprächsverlauf, die Sprache, die aufgerufene Seite und passende Website- bzw. Angebotsauszüge über unseren Server an OpenRouter und den dort eingesetzten KI-Anbieter. Geben Sie keine vertraulichen Informationen, personenbezogenen Kontaktdaten oder Zugangsdaten ein. Der Assistent erstellt keine Kontakte in onOffice und bucht keine Termine.",
+          "Der Gesprächsverlauf wird nur im Arbeitsspeicher des geöffneten Tabs gehalten. Er wird beim Neuladen oder Löschen entfernt; unsere Anwendung speichert keine Gesprächsprotokolle und schreibt keine Nachrichteninhalte in Betriebslogs. Für Missbrauchsschutz werden begrenzte Zähler im Serverspeicher geführt; eine vom vertrauenswürdigen Reverse Proxy übermittelte IP-Adresse kann dafür bis zu einer Minute verwendet werden. Ohne diese Konfiguration gilt ein gemeinsames Limit.",
+          "Bei jeder KI-Anfrage werden Anbieter ohne Zero Data Retention ausgeschlossen und Datensammlung untersagt. Ist kein passender Anbieter verfügbar, wird keine weniger strenge Route verwendet. Diese technischen Einstellungen allein belegen keine vollständige Datenschutzkonformität. Vor Produktionsfreigabe sind die Rechtsgrundlage, die Vereinbarungen mit OpenRouter und dem tatsächlich eingesetzten Anbieter sowie gegebenenfalls internationale Datenübermittlungen durch den Verantwortlichen zu bestätigen."
         ]
       }
     ],
@@ -2243,6 +2252,7 @@
       "emptyTitle": "Derzeit ist kein Objekt öffentlich verfügbar",
       "emptyText": "Viele Immobilien werden bereits über vorgemerkte Suchkunden vermittelt. Legen Sie gern einen Suchauftrag an.",
       "priceOnRequest": "Preis auf Anfrage",
+      "rooms": "Zimmer",
       "status": {
         "available": "Verfügbar",
         "reserved": "Reserviert"
@@ -4420,7 +4430,59 @@
     "relatedEyebrow": "Ähnlich verkauft",
     "relatedTitle": "Ähnlich verkauft / lokale Referenz",
     "relatedText": "Archivierte Referenzobjekte aus derselben Stadt oder Region. Diese Bilder gehören nicht zur aktuellen Immobilie.",
-    "referenceLabel": "Archivierte Referenz"
+    "referenceLabel": "Archivierte Referenz",
+    "back": "Alle Immobilienangebote",
+    "reference": "Objektnummer",
+    "livingArea": "Wohnfläche",
+    "plotArea": "Grundstücksfläche",
+    "rooms": "Zimmer",
+    "bathrooms": "Badezimmer",
+    "year": "Baujahr",
+    "floor": "Etage",
+    "groundFloor": "Erdgeschoss",
+    "balconies": "Balkone",
+    "lift": "Aufzug",
+    "underfloor": "Fußbodenheizung",
+    "heatPump": "Wärmepumpe",
+    "central": "Zentralheizung",
+    "gas": "Gasheizung",
+    "oil": "Ölheizung",
+    "district": "Fernwärme",
+    "overview": "Auf einen Blick",
+    "features": "Ausstattung & Komfort",
+    "about": "Über diese Immobilie",
+    "equipment": "Ausstattung im Detail",
+    "location": "Lage & Umgebung",
+    "energy": "Energieinformationen",
+    "energyConsumption": "Energieverbrauch",
+    "energyDemand": "Energiebedarf",
+    "energyUnit": "kWh/(m²·Jahr)",
+    "energyNote": "Angaben aus dem Immobilienangebot. Den vollständigen Energieausweis erhalten Sie auf Anfrage.",
+    "originalNote": "",
+    "viewingTitle": "Lernen Sie Ihr neues Zuhause kennen.",
+    "viewingText": "Erzählen Sie uns von Ihrer Suche. Wir bestätigen die Verfügbarkeit, beantworten Ihre Fragen und vereinbaren einen passenden Besichtigungstermin.",
+    "requestViewing": "Besichtigung anfragen",
+    "askQuestion": "Fragen zur Immobilie",
+    "call": "Unser Team anrufen",
+    "contactName": "Ihr Immonation-Team",
+    "contactLocation": "Lokale Immobilienkompetenz · Zirndorf",
+    "purchasePrice": "Kaufpreis",
+    "monthlyCharges": "Monatliches Hausgeld",
+    "buyerCommission": "Käuferprovision",
+    "costsNote": "Die vollständige Übersicht der Kaufnebenkosten und Gebühren erhalten Sie auf Anfrage.",
+    "summary": "Entdecken Sie die Fotos, Eckdaten und Ausstattungsmerkmale dieser Immobilie.",
+    "photosUnavailable": "Objektfotos erhalten Sie auf Anfrage.",
+    "gallery": {
+      "label": "Objektfotos",
+      "openPhoto": "Foto {number} öffnen",
+      "photoAlt": "{title} — Foto {number}",
+      "viewAll": "Alle {count} Fotos ansehen",
+      "close": "Bildergalerie schließen",
+      "previous": "Vorheriges Foto",
+      "next": "Nächstes Foto",
+      "counter": "{current} / {total}",
+      "instructions": "Mit den Pfeiltasten links und rechts wechseln Sie das Foto. Mit Escape schließen Sie die Galerie."
+    }
   },
   "ReferencesPage": {
     "metadata": {
@@ -5465,5 +5527,101 @@
     "typeLinks": {
       "title": "{type} verkaufen in anderen Städten"
     }
+  },
+  "PropertyListing": {
+    "types": {
+      "house": "Haus",
+      "apartment": "Wohnung",
+      "land": "Grundstück",
+      "office": "Büro / Praxis",
+      "retail": "Einzelhandelsimmobilie",
+      "industrial": "Industrie- / Lagerimmobilie",
+      "hospitality": "Gastgewerbe",
+      "investment": "Renditeimmobilie",
+      "parking": "Stellplatz",
+      "other": "Immobilie",
+      "topFloorApartment": "Dachgeschosswohnung",
+      "terraceApartment": "Terrassenwohnung",
+      "detachedHouse": "Einfamilienhaus",
+      "semiDetachedHouse": "Doppelhaushälfte",
+      "villa": "Villa",
+      "loft": "Loft",
+      "buildingLand": "Baugrundstück"
+    },
+    "title": "{type} in {location}",
+    "roomTitle": "{rooms}-Zimmer-{type} in {location}",
+    "rooms": "Zimmer",
+    "purchasePrice": "Kaufpreis",
+    "priceOnRequest": "Preis auf Anfrage",
+    "status": {
+      "available": "Verfügbar",
+      "reserved": "Reserviert"
+    },
+    "home": "Start",
+    "properties": "Angebote",
+    "keyFacts": "Eckdaten",
+    "viewing": "Besichtigung",
+    "viewingText": "Besichtigungen werden nach Prüfung Ihrer Suchkriterien und Finanzierung koordiniert.",
+    "statusTitle": "Objektstatus",
+    "availableText": "Das Objekt wird aktuell angeboten. Verfügbarkeit bitte vor einer Anreise bestätigen.",
+    "reservedText": "Das Objekt ist reserviert. Sprechen Sie uns zur aktuellen Verfügbarkeit oder zu ähnlichen Immobilien an.",
+    "ctaTitle": "Interesse an diesem Objekt?",
+    "ctaText": "Wir prüfen Verfügbarkeit und Finanzierung vor dem Termin.",
+    "contact": "Kontakt aufnehmen",
+    "originalDescription": "Objektbeschreibung",
+    "detailsOnRequest": "Sprechen Sie uns für eine vollständige Beschreibung und weitere Informationen zu dieser Immobilie an.",
+    "summary": "{title}. Immonation informiert Sie zu weiteren Details und Besichtigungsterminen.",
+    "overviewTitle": "Aktuelle Immobilienangebote",
+    "financing": {
+      "eyebrow": "Finanzierung",
+      "title": "Finanzierung klären, bevor Sie besichtigen.",
+      "text": "Besprechen Sie mit uns Ihr Budget und Ihre Finanzierungsmöglichkeiten, bevor Sie einen Besichtigungstermin vereinbaren.",
+      "link": "Zur Finanzierung"
+    }
+  },
+  "Chat": {
+    "title": "Immonation KI-Assistent",
+    "launcher": "Frag Immo AI",
+    "open": "Immonation KI-Assistent öffnen",
+    "close": "Assistent schließen",
+    "subtitle": "Ein guter nächster Schritt beginnt hier.",
+    "greeting": "Was möchten Sie wissen?",
+    "notice": "Ihre Nachrichten werden von einem KI-Dienst verarbeitet. Informationen dazu finden Sie in unseren Datenschutzhinweisen.",
+    "privacy": "Datenschutzhinweise",
+    "start": "Chat starten",
+    "help": "Ob Verkauf, Bewertung oder Immobiliensuche: Stellen Sie uns Ihre Frage.",
+    "suggestions": {
+      "sell": "Wie läuft ein Immobilienverkauf ab?",
+      "properties": "Welche Immobilien sind im Angebot?",
+      "contact": "Wie erreiche ich Ihr Team?",
+      "special": "Was macht diese Immobilie besonders?",
+      "facts": "Was sind die wichtigsten Eckdaten?",
+      "viewing": "Wie kann ich diese Immobilie besichtigen?"
+    },
+    "conversation": "Chatverlauf",
+    "you": "Sie",
+    "assistant": "Immonation",
+    "sources": "Quellen",
+    "thinking": "Ich schaue für Sie nach …",
+    "question": "Ihre Frage",
+    "clear": "Verlauf löschen",
+    "send": "Senden",
+    "contact": "Mit dem Team sprechen",
+    "appointment": "Termin vereinbaren",
+    "errors": {
+      "limited": "Das Anfragelimit wurde erreicht. Bitte versuchen Sie es später oder kontaktieren Sie unser Team.",
+      "timeout": "Die Antwort dauert zu lange. Bitte versuchen Sie es erneut oder kontaktieren Sie unser Team.",
+      "invalid": "Diese Anfrage kann nicht verarbeitet werden. Bitte verwenden Sie eine kurze Frage ohne vertrauliche Angaben.",
+      "unavailable": "Der Assistent ist momentan nicht verfügbar. Unser Team hilft Ihnen über das Kontaktformular weiter."
+    },
+    "propertyGreeting": "Passt diese Immobilie zu Ihnen?",
+    "propertyHelp": "Fragen Sie nach den Besonderheiten, den Eckdaten oder einer Besichtigung.",
+    "propertyContext": "Ihre Fragen zu dieser Immobilie",
+    "pageContext": "Verkaufen, bewerten oder ein Zuhause finden",
+    "thinkingSlow": "Einen Moment noch, ich bin dran …",
+    "placeholder": "Was möchten Sie wissen?",
+    "propertyPlaceholder": "Ihre Frage zu dieser Immobilie …",
+    "inputHint": "Enter zum Senden",
+    "answerNote": "KI-Antworten können Fehler enthalten."
   }
 }

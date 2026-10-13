@@ -1,12 +1,20 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AlertCircle, Check, Send } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 
 export function PrototypeContactForm() {
   const t = useTranslations('ContactForm')
   const locale = useLocale()
+  const messageRef = useRef<HTMLTextAreaElement>(null)
+  const topicRef = useRef<HTMLSelectElement>(null)
+  useEffect(() => {
+    const reference = new URLSearchParams(window.location.search).get('property')
+    if (!reference || !/^[a-zA-Z0-9_-]{1,64}$/.test(reference)) return
+    if (messageRef.current) messageRef.current.value = t('propertyEnquiry', { reference })
+    if (topicRef.current) topicRef.current.selectedIndex = 2
+  }, [t])
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
 
   function resetStatus() {
@@ -15,6 +23,7 @@ export function PrototypeContactForm() {
 
   return (
     <form
+      id="enquiry"
       className="border-border bg-neutral-0 border p-6 sm:p-8"
       onSubmit={async (event) => {
         event.preventDefault()
@@ -81,6 +90,7 @@ export function PrototypeContactForm() {
         <label className="flex flex-col gap-2 text-sm font-semibold sm:col-span-2">
           {t('topic')}
           <select
+            ref={topicRef}
             name="topic"
             onChange={resetStatus}
             className="border-input focus:border-brand-700 min-h-12 border bg-white px-4 text-base outline-none"
@@ -93,6 +103,7 @@ export function PrototypeContactForm() {
         <label className="flex flex-col gap-2 text-sm font-semibold sm:col-span-2">
           {t('message')}
           <textarea
+            ref={messageRef}
             name="message"
             required
             minLength={5}

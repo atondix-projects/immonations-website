@@ -15,6 +15,20 @@ export type EstateListing = {
   description: string
   images: readonly string[]
   updatedAt?: string
+  constructionYear?: number
+  bathrooms?: number
+  floor?: number
+  plotArea?: number
+  monthlyCharges?: number
+  buyerCommission?: string
+  balconyCount?: number
+  hasBalcony?: boolean
+  hasLift?: boolean
+  heating?: readonly string[]
+  energyConsumption?: number
+  energyDemand?: number
+  equipmentDescription?: string
+  locationDescription?: string
 }
 
 export type LeadKind = 'contact' | 'valuation'
