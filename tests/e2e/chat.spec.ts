@@ -153,7 +153,8 @@ for (const reduced of [false, true]) {
         },
       })
     })
-    await page.goto('/en/property/in-607-1935')
+    // Served by the second web server, which reads listings from the mocked onOffice API.
+    await page.goto('http://localhost:3101/en/property/in-607-1935')
     await page.getByRole('button', { name: 'Open Immonation AI assistant' }).click()
     const dialog = page.getByRole('dialog')
     await expect(dialog).toContainText('Your questions about this property')
