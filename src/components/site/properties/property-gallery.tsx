@@ -19,34 +19,52 @@ export function PropertyGallery({ images, title }: { images: readonly string[]; 
   const t = useTranslations('PropertyDetailPage.gallery')
   const [active, setActive] = useState(0)
   if (!images.length) return null
+  // Keep the preview column to 1, 2 or 4 tiles so the desktop grid never shows an empty cell.
   const previews =
     images.length > 5
       ? [1, Math.floor(images.length / 3), Math.floor((images.length * 2) / 3), images.length - 1]
-      : images.slice(1).map((_, index) => index + 1)
+      : images.length === 4
+        ? [1, 2]
+        : images.slice(1).map((_, index) => index + 1)
   const move = (step: number) =>
     setActive((current) => (current + step + images.length) % images.length)
 
   return (
     <Sheet>
       <section aria-label={t('label')} className="relative">
-        <div className="grid gap-2 lg:grid-cols-[1.5fr_1fr]">
+        <div
+          className={cn(
+            'grid gap-2',
+            previews.length === 1 && 'grid-cols-2',
+            previews.length > 0 && 'lg:grid-cols-[1.5fr_1fr]',
+          )}
+        >
           <SheetTrigger
             onClick={() => setActive(0)}
             aria-label={t('openPhoto', { number: 1 })}
-            className="focus-visible:outline-primary group relative block aspect-[4/3] overflow-hidden bg-neutral-200 lg:aspect-auto lg:min-h-[480px]"
+            className={cn(
+              'focus-visible:outline-primary group relative block aspect-[4/3] overflow-hidden bg-neutral-200',
+              previews.length ? 'lg:aspect-auto lg:min-h-[480px]' : 'lg:aspect-[2/1]',
+            )}
           >
             <OnOfficeImage
               src={images[0]!}
               alt={t('photoAlt', { title, number: 1 })}
               priority
-              sizes="(min-width: 1024px) 740px, 100vw"
+              sizes={
+                previews.length > 1
+                  ? '(min-width: 1024px) 740px, 100vw'
+                  : previews.length
+                    ? '(min-width: 1024px) 740px, 50vw'
+                    : '(min-width: 1024px) 1160px, 100vw'
+              }
             />
             <span className="absolute right-4 bottom-4 flex size-11 items-center justify-center bg-white text-neutral-900">
               <Maximize2 className="size-5" aria-hidden="true" />
             </span>
           </SheetTrigger>
           {images.length > 1 ? (
-            <div className="grid grid-cols-2 gap-2">
+            <div className={cn('grid gap-2', previews.length > 1 && 'grid-cols-2')}>
               {previews.map((photoIndex, index) => (
                 <SheetTrigger
                   key={photoIndex}
@@ -67,13 +85,16 @@ export function PropertyGallery({ images, title }: { images: readonly string[]; 
             </div>
           ) : null}
         </div>
-        <SheetTrigger
-          onClick={() => setActive(0)}
-          className="border-border mt-3 inline-flex min-h-11 items-center gap-2 border bg-white px-4 text-sm font-semibold hover:bg-neutral-100 lg:absolute lg:right-4 lg:bottom-4 lg:mt-0"
-        >
-          <Images className="size-4" aria-hidden="true" />
-          {t('viewAll', { count: images.length })}
-        </SheetTrigger>
+        {images.length > 1 ? (
+          // Bottom-left on desktop: the bottom-right corner is where the fixed chat launcher sits.
+          <SheetTrigger
+            onClick={() => setActive(0)}
+            className="border-border mt-3 inline-flex min-h-11 items-center gap-2 border bg-white px-4 text-sm font-semibold hover:bg-neutral-100 lg:absolute lg:bottom-4 lg:left-4 lg:mt-0"
+          >
+            <Images className="size-4" aria-hidden="true" />
+            {t('viewAll', { count: images.length })}
+          </SheetTrigger>
+        ) : null}
       </section>
       <SheetContent
         side="bottom"

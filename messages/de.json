@@ -4441,6 +4441,7 @@
     "floor": "Etage",
     "groundFloor": "Erdgeschoss",
     "balconies": "Balkone",
+    "balconyCount": "{count, plural, one {# Balkon} other {# Balkone}}",
     "lift": "Aufzug",
     "underfloor": "Fußbodenheizung",
     "heatPump": "Wärmepumpe",
@@ -5581,7 +5582,7 @@
   },
   "Chat": {
     "title": "Immonation KI-Assistent",
-    "launcher": "Frag Immo AI",
+    "launcher": "Immo-KI fragen",
     "open": "Immonation KI-Assistent öffnen",
     "close": "Assistent schließen",
     "subtitle": "Ein guter nächster Schritt beginnt hier.",

@@ -4435,6 +4435,7 @@
     "floor": "Floor",
     "groundFloor": "Ground floor",
     "balconies": "Balconies",
+    "balconyCount": "{count, plural, one {# balcony} other {# balconies}}",
     "lift": "Lift access",
     "underfloor": "Underfloor heating",
     "heatPump": "Heat pump",

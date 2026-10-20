@@ -125,7 +125,7 @@ export default async function PropertyPage({
     listing.hasLift ? t('lift') : null,
     listing.hasBalcony
       ? listing.balconyCount
-        ? `${number.format(listing.balconyCount)} ${t('balconies')}`
+        ? t('balconyCount', { count: listing.balconyCount })
         : t('balconies')
       : null,
     ...(listing.heating ?? []).map((key) => heatingLabels[key]).filter(Boolean),
@@ -141,7 +141,9 @@ export default async function PropertyPage({
   })
   const commission =
     locale === 'en'
-      ? listing.buyerCommission?.replace(/(\d),(\d)/g, '$1.$2')
+      ? listing.buyerCommission
+          ?.replace(/(\d),(\d)/g, '$1.$2')
+          .replace(/inkl\.?\s*(?:gesetzl(?:icher|\.)?\s*)?MwSt\.?/gi, 'incl. VAT')
       : listing.buyerCommission
 
   return (
@@ -169,7 +171,7 @@ export default async function PropertyPage({
           },
         ]}
       />
-      <div className="mx-auto w-full max-w-[1320px] px-5 pt-8 sm:px-7 lg:px-12">
+      <div className="mx-auto w-full max-w-[1240px] px-6 pt-8 lg:px-10">
         <Link
           href="/buy"
           className="text-muted-foreground hover:text-primary inline-flex min-h-11 items-center gap-2 text-sm"
@@ -205,7 +207,7 @@ export default async function PropertyPage({
         )}
       </div>
 
-      <div className="mx-auto grid w-full max-w-[1320px] gap-12 px-5 pt-10 pb-16 sm:px-7 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14 lg:px-12 lg:pt-14 lg:pb-24">
+      <div className="mx-auto grid w-full max-w-[1240px] gap-12 px-6 pt-10 pb-16 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14 lg:px-10 lg:pt-14 lg:pb-24">
         <div className="min-w-0">
           <section aria-labelledby="property-facts">
             <h2 id="property-facts" className="font-serif text-3xl font-semibold">
@@ -345,7 +347,7 @@ export default async function PropertyPage({
         </aside>
       </div>
       <section className="bg-surface-dark text-white">
-        <div className="mx-auto flex w-full max-w-[1320px] flex-col justify-between gap-8 px-5 py-12 sm:px-7 lg:flex-row lg:items-center lg:px-12 lg:py-16">
+        <div className="mx-auto flex w-full max-w-[1240px] flex-col justify-between gap-8 px-6 py-12 lg:flex-row lg:items-center lg:px-10 lg:py-16">
           <div className="max-w-[65ch]">
             <h2 className="font-serif text-3xl font-semibold sm:text-4xl">{t('viewingTitle')}</h2>
             <p className="mt-4 text-base leading-relaxed text-white/80">{t('viewingText')}</p>
