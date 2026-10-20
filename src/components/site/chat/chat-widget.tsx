@@ -1,24 +1,35 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import {
-  ArrowRight,
-  ArrowUpRight,
-  MessageCircle,
-  RotateCcw,
-  Send,
-  ShieldCheck,
-  X,
-} from 'lucide-react'
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { ArrowRight, ArrowUpRight, RotateCcw, Send, X } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link, usePathname } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
 import { ImmonationMark } from '@/components/site/brand/immonation-mark'
 import { useConsentChoice, useIsHydrated } from '@/components/site/consent/use-consent'
 import type { ChatMessage, ChatSource } from '@/lib/chat/types'
+import { cn } from '@/lib/utils'
 
 type DisplayMessage = ChatMessage & { sources?: ChatSource[] }
-export function ChatWidget() {
+
+export type ChatControl = { open: () => void; close: () => void }
+
+/**
+ * The AI assistant's dialog. The launcher belongs to the caller (the corner dock): it opens
+ * the dialog through `controlRef`, follows its state through `onOpenChange` and names where
+ * focus returns on close. `intro` adds content to the start screen, such as the website tour.
+ */
+export function ChatWidget({
+  controlRef,
+  returnFocusRef,
+  intro,
+  onOpenChange,
+}: {
+  controlRef: RefObject<ChatControl | null>
+  returnFocusRef: RefObject<HTMLElement | null>
+  intro?: ReactNode
+  onOpenChange?: (open: boolean) => void
+}) {
   const t = useTranslations('Chat')
   const locale = useLocale()
   const pathname = usePathname()
@@ -26,7 +37,6 @@ export function ChatWidget() {
   const consent = useConsentChoice()
   const hydrated = useIsHydrated()
   const dialog = useRef<HTMLDialogElement>(null)
-  const launcher = useRef<HTMLButtonElement>(null)
   const start = useRef<HTMLButtonElement>(null)
   const input = useRef<HTMLTextAreaElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
@@ -40,6 +50,21 @@ export function ChatWidget() {
   const [slow, setSlow] = useState(false)
 
   useEffect(() => () => pending.current?.abort(), [])
+  useEffect(() => {
+    controlRef.current = {
+      open: () => {
+        if (window.matchMedia('(min-width: 640px)').matches) dialog.current?.show()
+        else dialog.current?.showModal()
+        setOpen(true)
+        onOpenChange?.(true)
+      },
+      // `onClose` below resets the state and returns focus.
+      close: () => dialog.current?.close(),
+    }
+    return () => {
+      controlRef.current = null
+    }
+  }, [controlRef, onOpenChange])
   useEffect(() => {
     if (!open) return
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -160,35 +185,21 @@ export function ChatWidget() {
   if (!hydrated || consent === null) return null
   return (
     <>
-      <Button
-        ref={launcher}
-        type="button"
-        aria-label={t('open')}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        aria-controls="immonation-chat"
-        onClick={() => {
-          if (window.matchMedia('(min-width: 640px)').matches) dialog.current?.show()
-          else dialog.current?.showModal()
-          setOpen(true)
-        }}
-        className="bg-brand-700 hover:bg-brand-800 fixed right-4 bottom-4 z-30 min-h-12 gap-3 rounded-none px-4 text-white transition-colors duration-150 motion-reduce:transition-none sm:right-6 sm:bottom-6"
-      >
-        <MessageCircle className="size-5" aria-hidden="true" />
-        <span>{t('launcher')}</span>
-        <ArrowUpRight className="size-4 opacity-70" aria-hidden="true" />
-      </Button>
       <dialog
         ref={dialog}
         id="immonation-chat"
         aria-labelledby="chat-title"
         aria-describedby="chat-description"
-        onClose={() => {
+        onClose={(event) => {
+          // React hands a nested dialog's `close` (the tour video) up the tree as well.
+          if (event.target !== event.currentTarget) return
           setOpen(false)
-          launcher.current?.focus()
+          onOpenChange?.(false)
+          returnFocusRef.current?.focus()
         }}
         onKeyDown={(event) => {
-          if (event.key === 'Escape') {
+          // A video overlay opened from the start screen handles its own Escape first.
+          if (event.key === 'Escape' && !event.defaultPrevented) {
             event.preventDefault()
             dialog.current?.close()
           }
@@ -202,7 +213,14 @@ export function ChatWidget() {
               <h2 id="chat-title" className="text-[15px] leading-snug font-semibold">
                 {t('title')}
               </h2>
-              <p id="chat-description" className="mt-1 text-xs leading-snug text-neutral-600">
+              {/* Only a property page needs context in the header; elsewhere the title says it. */}
+              <p
+                id="chat-description"
+                className={cn(
+                  'mt-1 text-xs leading-snug text-neutral-600',
+                  !propertyPage && 'sr-only',
+                )}
+              >
                 {propertyPage ? t('propertyContext') : t('subtitle')}
               </p>
             </div>
@@ -217,17 +235,17 @@ export function ChatWidget() {
             </Button>
           </header>
           {!started ? (
-            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-5">
-              <div className="my-auto py-3">
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-6">
+              <div className="my-auto">
                 <p className="max-w-[16ch] font-serif text-[30px] leading-[1.15] font-medium text-balance">
                   {propertyPage ? t('propertyGreeting') : t('greeting')}
                 </p>
                 <p className="mt-3 max-w-[34ch] text-sm leading-relaxed text-neutral-700">
                   {propertyPage ? t('propertyHelp') : t('help')}
                 </p>
+                {intro ? <div className="mt-5">{intro}</div> : null}
               </div>
-              <div className="mt-7 border-t border-neutral-200 pt-5">
-                <p className="text-sm leading-relaxed text-neutral-600">{t('notice')}</p>
+              <div className="mt-6">
                 <Button
                   ref={start}
                   type="button"
@@ -235,18 +253,23 @@ export function ChatWidget() {
                     setStarted(true)
                     requestAnimationFrame(() => input.current?.focus())
                   }}
-                  className="bg-brand-700 hover:bg-brand-800 mt-5 min-h-12 w-full justify-between rounded-none px-4 text-base text-white"
+                  className="bg-brand-700 hover:bg-brand-800 min-h-12 w-full justify-between rounded-none px-4 text-base text-white"
                 >
                   {t('start')}
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </Button>
-                <Link
-                  href="/privacy"
-                  className="hover:text-brand-700 mt-3 inline-flex min-h-11 items-center gap-2 text-sm text-neutral-600 underline-offset-4 hover:underline"
-                >
-                  <ShieldCheck className="size-4" aria-hidden="true" />
-                  {t('privacy')}
-                </Link>
+                <p className="mt-3 text-xs leading-relaxed text-neutral-500">
+                  {t.rich('notice', {
+                    privacy: (chunks) => (
+                      <Link
+                        href="/privacy"
+                        className="hover:text-brand-700 underline underline-offset-2"
+                      >
+                        {chunks}
+                      </Link>
+                    ),
+                  })}
+                </p>
               </div>
             </div>
           ) : (

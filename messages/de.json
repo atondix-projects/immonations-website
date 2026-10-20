@@ -1629,10 +1629,7 @@
       "ratingValue": "300+",
       "imageAlt": "Immobilienvermarktung der Immonation GmbH",
       "playWithAudio": "Film mit Ton starten",
-      "storyTitle": "Zuhause beginnt auf dieser Website.",
-      "scrollHint": "Scrollen",
       "videoLabel": "Persönliche Website-Tour",
-      "videoPending": "Video in Vorbereitung",
       "videoTitle": "Willkommen bei Immonation",
       "videoFallback": "Ihr Browser kann dieses Vorstellungsvideo nicht abspielen."
     },
@@ -5587,8 +5584,7 @@
     "close": "Assistent schließen",
     "subtitle": "Ein guter nächster Schritt beginnt hier.",
     "greeting": "Was möchten Sie wissen?",
-    "notice": "Ihre Nachrichten werden von einem KI-Dienst verarbeitet. Informationen dazu finden Sie in unseren Datenschutzhinweisen.",
-    "privacy": "Datenschutzhinweise",
+    "notice": "Ihre Nachrichten verarbeitet ein KI-Dienst. Mehr in unseren <privacy>Datenschutzhinweisen</privacy>.",
     "start": "Chat starten",
     "help": "Ob Verkauf, Bewertung oder Immobiliensuche: Stellen Sie uns Ihre Frage.",
     "suggestions": {
@@ -5624,5 +5620,18 @@
     "propertyPlaceholder": "Ihre Frage zu dieser Immobilie …",
     "inputHint": "Enter zum Senden",
     "answerNote": "KI-Antworten können Fehler enthalten."
+  },
+  "SiteTour": {
+    "eyebrow": "Website-Tour",
+    "title": "Finden Sie alles, was Sie suchen?",
+    "text": "Brauchen Sie Hilfe? Geschäftsführer Erman Karabacak zeigt Ihnen in gut zwei Minuten, wo Sie Bewertung, Preisatlas, Vermarktung und Kontakt finden.",
+    "duration": "2:07 Min.",
+    "close": "Hinweis schließen",
+    "later": "Das Video finden Sie später jederzeit unter „Immo-KI fragen“ wieder.",
+    "watch": "Website-Tour ansehen"
+  },
+  "CornerDock": {
+    "open": "Hilfe öffnen",
+    "close": "Hilfe schließen"
   }
 }

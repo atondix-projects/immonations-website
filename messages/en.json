@@ -1632,10 +1632,7 @@
       "ratingValue": "300+",
       "imageAlt": "Property marketing by Immonation GmbH",
       "playWithAudio": "Restart with sound",
-      "storyTitle": "Home starts right here.",
-      "scrollHint": "Scroll",
       "videoLabel": "Personal website tour",
-      "videoPending": "Video coming soon",
       "videoTitle": "Welcome to Immonation",
       "videoFallback": "Your browser cannot play this introduction video."
     },
@@ -5581,8 +5578,7 @@
     "close": "Close assistant",
     "subtitle": "A little clarity for your next move.",
     "greeting": "What would you like to know?",
-    "notice": "Your messages are processed by an AI service. You can find the details in our privacy information.",
-    "privacy": "Privacy information",
+    "notice": "Your messages are processed by an AI service. More in our <privacy>privacy information</privacy>.",
     "start": "Start chat",
     "help": "Selling, valuing or finding a property? Ask us your question.",
     "suggestions": {
@@ -5618,5 +5614,18 @@
     "propertyPlaceholder": "Ask about this property …",
     "inputHint": "Enter to send",
     "answerNote": "AI answers can contain mistakes."
+  },
+  "SiteTour": {
+    "eyebrow": "Website tour",
+    "title": "Finding everything you need?",
+    "text": "Need a hand? Managing director Erman Karabacak shows you in just over two minutes where to find valuation, the price atlas, marketing and contact.",
+    "duration": "2:07 min",
+    "close": "Close hint",
+    "later": "You can find the video again any time under “Ask Immo AI”.",
+    "watch": "Watch the website tour"
+  },
+  "CornerDock": {
+    "open": "Open help",
+    "close": "Close help"
   }
 }

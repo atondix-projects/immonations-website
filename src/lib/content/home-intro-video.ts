@@ -1,5 +1,6 @@
 /**
- * Vorstellungsvideo der Startseite: Geschäftsführer Erman Karabacak begrüßt die
+ * Vorstellungsvideo der Startseite — öffnet aus dem Website-Tour-Knopf unten rechts
+ * (`corner-dock/site-tour.tsx`). Geschäftsführer Erman Karabacak begrüßt die
  * Besucher und führt durch die Website — Bewertung, Preisatlas, Vermarktung,
  * KI-Visualisierung, Kundenstimmen, Auszeichnungen und Kontakt.
  *
@@ -15,9 +16,19 @@
  * hier unter `captions` eingetragen, eine Codeänderung ist nicht nötig.
  */
 
-import type { HeroIntroVideoMedia } from '@/components/site/home/hero-intro-video'
+import type { ReactNode } from 'react'
+import type { VideoCaptionTrack } from '@/components/site/video-dialog'
 
-export const HOME_INTRO_VIDEO: HeroIntroVideoMedia = {
+export type IntroVideoMedia = {
+  src: string
+  poster: string
+  width: number
+  height: number
+  captions?: readonly VideoCaptionTrack[]
+  transcript?: ReactNode
+}
+
+export const HOME_INTRO_VIDEO: IntroVideoMedia = {
   src: '/videos/home/website-intro.mp4',
   poster: '/videos/home/website-intro-poster.webp',
   width: 1280,

@@ -65,14 +65,10 @@ for (const locale of ['de', 'en'] as const) {
     const heroStory = page.locator('[data-home-hero-story]')
     await expect(page.locator('main h1')).toHaveCount(1)
     await expect(heroStory).toHaveAttribute('data-hero-phase', 'logo')
-    await expect(heroStory).toContainText(
-      locale === 'de' ? 'Zuhause beginnt auf dieser Website.' : 'Home starts right here.',
-    )
 
     // Headline and valuation entry are part of the first frame, not the end of the story.
     await expect(heroStory.locator('h1')).toBeInViewport()
     await expect(heroStory.locator('form:visible')).toBeInViewport()
-    await expect(page.locator('[data-hero-video]:visible')).toBeVisible()
     await expect(page.locator('[data-home-chapter="hero"]')).not.toContainText('300+')
 
     await finishHeroStory(page)
@@ -120,7 +116,7 @@ test('homepage shows the finished house when reduced motion is requested', async
   await expect(heroStory.locator('form:visible')).toBeVisible()
 })
 
-test('homepage hero keeps valuation and video responsive without horizontal overflow', async ({
+test('homepage hero keeps the valuation entry in view without horizontal overflow', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -134,24 +130,96 @@ test('homepage hero keeps valuation and video responsive without horizontal over
     await page.goto('/de')
 
     const hero = page.locator('[data-home-hero-story]')
-    const formBox = await hero.locator('form:visible').boundingBox()
-    const videoBox = await hero.locator('[data-hero-video]:visible').boundingBox()
+    await expect(hero.locator('form:visible')).toBeInViewport()
+    // The intro video moved out of the hero into the site-tour card.
+    await expect(hero.locator('video, [data-video-dialog]')).toHaveCount(0)
     const hasHorizontalOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
     )
-
-    expect(formBox).not.toBeNull()
-    expect(videoBox).not.toBeNull()
     expect(hasHorizontalOverflow).toBe(false)
-
-    if (!formBox || !videoBox) continue
-    // From lg the video sits under the house in the right column; below it, after the form.
-    if (viewport.width >= 1024) {
-      expect(videoBox.x).toBeGreaterThan(formBox.x + formBox.width)
-    } else {
-      expect(videoBox.y).toBeGreaterThan(formBox.y + formBox.height)
-    }
   }
+})
+
+test('corner dock is one help button that reveals the assistant and back-to-top', async ({
+  page,
+}) => {
+  await page.goto('/de')
+  await page.getByRole('button', { name: 'Nur notwendige' }).click()
+
+  const dock = page.locator('[data-corner-dock]')
+  const help = dock.getByRole('button', { name: 'Hilfe öffnen' })
+  const assistant = dock.getByRole('button', { name: 'Immonation KI-Assistent öffnen' })
+  const backToTop = dock.getByRole('button', { name: 'Zurück nach oben' })
+  const card = page.getByRole('region', { name: 'Finden Sie alles, was Sie suchen?' })
+
+  // The cookie button sat in the same corner: move the pointer off the dock first.
+  await page.mouse.move(0, 0)
+  // At rest only the one button shows; back-to-top exists only once there is a way back.
+  await expect(assistant).toBeHidden()
+  await expect(backToTop).toHaveCount(0)
+
+  // Reading on is no reason to interrupt: the tour card does not offer itself early.
+  await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 2, behavior: 'instant' }))
+  await page.waitForTimeout(3_000)
+  await expect(card).toBeHidden()
+
+  await help.hover()
+  await expect(assistant).toBeVisible()
+  await expect(backToTop).toBeVisible()
+  await page.mouse.move(0, 0)
+  await expect(assistant).toBeHidden()
+
+  // With a mouse the hover shows the options, so a click goes straight to the assistant.
+  await help.click()
+  const chat = page.getByRole('dialog', { name: 'Immonation KI-Assistent' })
+  await expect(chat).toBeVisible()
+
+  // After the first visit the tour lives on the assistant's start screen.
+  await chat.getByRole('button', { name: /Video abspielen/ }).click()
+  await expect(page.getByRole('dialog', { name: 'Willkommen bei Immonation' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog', { name: 'Willkommen bei Immonation' })).toBeHidden()
+  await expect(page.locator('dialog[open]:not(#immonation-chat)')).toHaveCount(0)
+  // Closing the video must leave the chat open and in charge of the next Escape.
+  await expect(chat).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(chat).toBeHidden()
+  await expect(help).toBeFocused()
+
+  // The circle closes what it opened: while the chat is up it shows ✕.
+  await help.click()
+  await expect(chat).toBeVisible()
+  await dock.getByRole('button', { name: 'Hilfe schließen' }).click()
+  await expect(chat).toBeHidden()
+  await expect(help).toBeFocused()
+
+  await help.hover()
+  await backToTop.click()
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+})
+
+test.describe('corner dock on touch screens', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } })
+
+  test('a tap opens the menu, a tap elsewhere closes it', async ({ page }) => {
+    await page.goto('/de')
+    await page.getByRole('button', { name: 'Nur notwendige' }).click()
+    const dock = page.locator('[data-corner-dock]')
+    const assistant = dock.getByRole('button', { name: 'Immonation KI-Assistent öffnen' })
+
+    await dock.getByRole('button', { name: 'Hilfe öffnen' }).tap()
+    await expect(dock.getByRole('button', { name: 'Hilfe schließen' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
+    await expect(assistant).toBeVisible()
+    await page.locator('main h1').tap()
+    await expect(assistant).toBeHidden()
+
+    await dock.getByRole('button', { name: 'Hilfe öffnen' }).tap()
+    await assistant.tap()
+    await expect(page.getByRole('dialog', { name: 'Immonation KI-Assistent' })).toBeVisible()
+  })
 })
 
 test('homepage header stays dark through the hero story and turns light afterwards', async ({

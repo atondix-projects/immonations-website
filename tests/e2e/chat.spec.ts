@@ -37,6 +37,10 @@ for (const locale of ['de', 'en'] as const) {
       const launcher = page.getByRole('button', {
         name: locale === 'de' ? 'Immonation KI-Assistent öffnen' : 'Open Immonation AI assistant',
       })
+      // The launcher sits in the corner dock's menu, behind the single help button.
+      const help = page.getByRole('button', {
+        name: locale === 'de' ? 'Hilfe öffnen' : 'Open help',
+      })
       await expect(launcher).toHaveCount(0)
       await page
         .getByRole('button', {
@@ -44,6 +48,7 @@ for (const locale of ['de', 'en'] as const) {
           exact: true,
         })
         .click()
+      await help.hover()
       await launcher.click()
       const dialog = page.getByRole('dialog', {
         name: locale === 'de' ? 'Immonation KI-Assistent' : 'Immonation AI assistant',
@@ -89,8 +94,9 @@ for (const locale of ['de', 'en'] as const) {
       ).toBeVisible()
       await page.keyboard.press('Escape')
       await expect(dialog).not.toBeVisible()
-      await expect(launcher).toBeFocused()
+      await expect(help).toBeFocused()
       await page.reload()
+      await help.hover()
       await launcher.click()
       await expect(
         dialog.getByRole('button', { name: locale === 'de' ? 'Chat starten' : 'Start chat' }),
@@ -112,6 +118,7 @@ test('assistant displays rate limit and permits a clean retry without duplicate 
     await route.fulfill({ json: { ok: true, answer: 'Public answer.', sources: [] } })
   })
   await page.goto('/en')
+  await page.getByRole('button', { name: 'Open help' }).hover()
   await page.getByRole('button', { name: 'Open Immonation AI assistant' }).click()
   const dialog = page.getByRole('dialog')
   await dialog.getByRole('button', { name: 'Start chat' }).click()
@@ -155,6 +162,7 @@ for (const reduced of [false, true]) {
     })
     // Served by the second web server, which reads listings from the mocked onOffice API.
     await page.goto('http://localhost:3101/en/property/in-607-1935')
+    await page.getByRole('button', { name: 'Open help' }).hover()
     await page.getByRole('button', { name: 'Open Immonation AI assistant' }).click()
     const dialog = page.getByRole('dialog')
     await expect(dialog).toContainText('Your questions about this property')

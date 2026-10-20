@@ -1,0 +1,53 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
+import { VideoDialog } from '@/components/site/video-dialog'
+import { HOME_INTRO_VIDEO } from '@/lib/content/home-intro-video'
+import { cn } from '@/lib/utils'
+
+/**
+ * The website tour as a preview tile: in the first-visit card, and for good on the Immo-KI
+ * start screen, where `labelled` names it on the tile because no copy stands beside it.
+ * Both open the same `VideoDialog` overlay.
+ */
+export function TourVideo({
+  labelled = false,
+  className,
+}: {
+  labelled?: boolean
+  className?: string
+}) {
+  const t = useTranslations('SiteTour')
+  const heroT = useTranslations('Home.hero')
+  const tDialog = useTranslations('VideoDialog')
+
+  return (
+    <VideoDialog
+      src={HOME_INTRO_VIDEO.src}
+      poster={HOME_INTRO_VIDEO.poster}
+      width={HOME_INTRO_VIDEO.width}
+      height={HOME_INTRO_VIDEO.height}
+      title={heroT('videoTitle')}
+      fallback={heroT('videoFallback')}
+      labels={{
+        play: tDialog('play'),
+        close: tDialog('close'),
+        transcript: tDialog('transcript'),
+      }}
+      captions={HOME_INTRO_VIDEO.captions}
+      transcript={HOME_INTRO_VIDEO.transcript}
+      // Standbild statt Schleife: das Video dauert gut zwei Minuten.
+      preview="image"
+      className={cn('aspect-video w-full', className)}
+      posterSizes="(min-width: 640px) 340px, 100vw"
+      overlay={
+        <span className="absolute inset-x-0 bottom-0 z-10 flex items-baseline justify-between gap-3 p-3 text-left">
+          {labelled ? <span className="text-sm font-semibold text-white">{t('watch')}</span> : null}
+          <span className="ml-auto font-mono text-[11px] text-white/90 tabular-nums">
+            {t('duration')}
+          </span>
+        </span>
+      }
+    />
+  )
+}
