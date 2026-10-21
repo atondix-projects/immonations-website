@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 for (const locale of ['de', 'en'] as const) {
   for (const mobile of [false, true]) {
-    test(`assistant ${locale}, ${mobile ? 'mobile' : 'desktop'}: opens straight into the chat, citations, clear and keyboard close`, async ({
+    test(`assistant ${locale}, ${mobile ? 'mobile' : 'desktop'}: opens straight into the chat, citations, guarded back and keyboard close`, async ({
       page,
     }) => {
       await page.setViewportSize(
@@ -86,11 +86,36 @@ for (const locale of ['de', 'en'] as const) {
       expect(bounds!.y).toBeGreaterThanOrEqual(0)
       const screenshotPath = `output/playwright/chat-${locale}-${mobile ? 'mobile' : 'desktop'}.png`
       await page.screenshot({ path: screenshotPath })
-      await dialog
-        .getByRole('button', { name: locale === 'de' ? 'Verlauf löschen' : 'Clear conversation' })
+      // Back ends the chat, so it warns first; "keep chatting" leaves the conversation intact.
+      const back = dialog.getByRole('button', {
+        name: locale === 'de' ? 'Zurück zur Übersicht' : 'Back to the overview',
+      })
+      const warning = dialog.getByRole('alertdialog', {
+        name: locale === 'de' ? 'Chat beenden?' : 'End this chat?',
+      })
+      await back.click()
+      await expect(warning).toBeVisible()
+      await warning
+        .getByRole('button', { name: locale === 'de' ? 'Weiter chatten' : 'Keep chatting' })
         .click()
-      await expect(dialog.getByRole('log')).toBeEmpty()
-      await expect(dialog.getByRole('textbox')).toBeFocused()
+      await expect(warning).toHaveCount(0)
+      await expect(dialog.getByRole('log')).toContainText(
+        locale === 'de' ? 'Unser Team hilft' : 'Our team helps',
+      )
+      await back.click()
+      await warning
+        .getByRole('button', { name: locale === 'de' ? 'Chat beenden' : 'End chat', exact: true })
+        .click()
+      const startButton = dialog.getByRole('button', {
+        name: locale === 'de' ? 'Chat starten' : 'Start chat',
+      })
+      await expect(startButton).toBeFocused()
+      await expect(dialog.getByRole('log')).toHaveCount(0)
+      // From the overview, an empty chat goes back without a warning.
+      await startButton.click()
+      await back.click()
+      await expect(warning).toHaveCount(0)
+      await expect(startButton).toBeVisible()
       await page.keyboard.press('Escape')
       await expect(dialog).not.toBeVisible()
       await expect(help).toBeFocused()

@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 
 /**
  * The website tour as a preview tile: in the first-visit card, and for good on the Immo-KI
- * empty chat, where `labelled` names it on the tile because no copy stands beside it.
+ * start screen, where `labelled` names it on the tile because no copy stands beside it.
  * Both open the same `VideoDialog` overlay.
  */
 export function TourVideo({

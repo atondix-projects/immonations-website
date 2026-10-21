@@ -29,7 +29,7 @@ const ITEM_MOTION =
  * and, once the visitor has scrolled, a back-to-top circle.
  *
  * The website tour pops up above it once (`FirstVisitTour`); after that the video sits on
- * the Immo-KI empty conversation. The container carries no transform, so the chat's non-modal
+ * the Immo-KI start screen. The container carries no transform, so the chat's non-modal
  * dialog (`position: fixed`) still positions against the viewport.
  */
 export function CornerDock() {
@@ -116,11 +116,12 @@ export function CornerDock() {
             chatControl.current?.close()
             return
           }
-          // With a mouse the hover already shows the options, so the click goes straight to
-          // the assistant. Touch screens have no hover: there the tap opens the menu.
+          // With a mouse the hover already shows the options, so the click opens the
+          // assistant's overview with the website tour. Touch screens have no hover: there
+          // the tap opens the menu.
           if (window.matchMedia(HOVER_POINTER_QUERY).matches) {
             setMenuOpen(false)
-            chatControl.current?.open()
+            chatControl.current?.open('start')
             return
           }
           setMenuOpen((current) => !current)
@@ -164,7 +165,8 @@ export function CornerDock() {
           aria-controls="immonation-chat"
           onClick={() => {
             setMenuOpen(false)
-            chatControl.current?.open()
+            // "Immo-KI fragen" means asking: straight into the conversation, no overview.
+            chatControl.current?.open('chat')
           }}
           className={cn(
             // Speech bubble: the corner nearest the dock button stays square, as its tail.
