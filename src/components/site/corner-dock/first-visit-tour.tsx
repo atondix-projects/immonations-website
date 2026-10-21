@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import { useMotionValueEvent, useScroll } from 'motion/react'
 import { useTranslations } from 'next-intl'
@@ -14,29 +14,26 @@ import {
   recordScroll,
   shouldOfferTour,
 } from '@/lib/site-tour/trigger'
+import {
+  canOfferTour,
+  isRetired,
+  readOfferRecord,
+  readOfferSession,
+  recordDismissed,
+  recordOffer,
+  writeOfferRecord,
+  writeOfferSession,
+} from '@/lib/site-tour/offer-policy'
 import { cn } from '@/lib/utils'
 import { TourVideo } from './tour-video'
 
-/** Once per visitor, ever: afterwards the tour lives on the Immo-KI start screen. */
-const OFFERED_STORAGE_KEY = 'immonation:site-tour-offered'
 /** Start of the tab session, so time on the site survives full page loads. */
 const SESSION_START_STORAGE_KEY = 'immonation:session-start'
 const CHECK_INTERVAL_MS = 2_000
 
-function readOffered() {
-  try {
-    return window.localStorage.getItem(OFFERED_STORAGE_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
-function markOffered() {
-  try {
-    window.localStorage.setItem(OFFERED_STORAGE_KEY, '1')
-  } catch {
-    // Storage blocked (private mode, site data off): the card may offer itself again.
-  }
+/** No unasked offer can follow (watched, or offered often enough): stop listening. */
+function readRetired() {
+  return isRetired(readOfferRecord(Date.now()), Date.now())
 }
 
 function readSessionStart() {
@@ -60,10 +57,11 @@ function isVisitorBusy() {
 }
 
 /**
- * The one unasked offer of the website tour: a card above the corner dock with the intro
- * video. It opens at most once per visitor — only after some time on the site and signs that
- * the visitor is not finding their way (`lib/site-tour/trigger.ts`) — and never takes focus.
- * From then on the video is part of the Immo-KI start screen.
+ * The unasked offer of the website tour: a card above the corner dock with the intro video.
+ * It opens only after some time on the site and signs that the visitor is not finding their
+ * way (`lib/site-tour/trigger.ts`), never takes focus, and comes back only as
+ * `lib/site-tour/offer-policy.ts` allows — not after the video was watched. The video always
+ * stays on the Immo-KI start screen.
  */
 export function FirstVisitTour({
   open,
@@ -80,7 +78,7 @@ export function FirstVisitTour({
   const cardId = useId()
   const titleId = useId()
   // `CornerDock` mounts only after hydration, so storage can be read during the first render.
-  const [offered, setOffered] = useState(readOffered)
+  const [retired, setRetired] = useState(readRetired)
   const [sessionStart] = useState(readSessionStart)
   const signals = useRef(INITIAL_TRIGGER_STATE)
   const { scrollY } = useScroll()
@@ -90,13 +88,13 @@ export function FirstVisitTour({
   }, [pathname])
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
-    if (offered) return
+    if (retired) return
     signals.current = recordScroll(signals.current, latest, Date.now(), window.innerHeight)
   })
 
   // Hesitation: no scroll, click or key for `IDLE_MS`.
   useEffect(() => {
-    if (offered) return
+    if (retired) return
     let timer = 0
     const restart = () => {
       window.clearTimeout(timer)
@@ -111,20 +109,42 @@ export function FirstVisitTour({
       window.clearTimeout(timer)
       events.forEach((name) => window.removeEventListener(name, restart))
     }
-  }, [offered])
+  }, [retired])
 
   // Time on the site keeps growing without any event, so the offer is checked on a clock.
   useEffect(() => {
-    if (offered) return
+    if (retired) return
     const interval = window.setInterval(() => {
       if (document.hidden || isVisitorBusy()) return
-      if (!shouldOfferTour(signals.current, Date.now() - sessionStart)) return
-      markOffered()
-      setOffered(true)
+      const now = Date.now()
+      const record = readOfferRecord(now)
+      // Watching happens elsewhere too (the assistant's start screen), so re-read each tick.
+      if (isRetired(record, now)) {
+        setRetired(true)
+        return
+      }
+      const session = readOfferSession()
+      if (!canOfferTour(record, session, now)) return
+      if (!shouldOfferTour(signals.current, now - sessionStart)) return
+      const next = recordOffer(record, session, now)
+      writeOfferRecord(next.record)
+      writeOfferSession(next.session)
+      // A second offer needs fresh signs of searching, not the ones that raised the first.
+      signals.current = recordPage(INITIAL_TRIGGER_STATE, pathname)
       onOpen()
     }, CHECK_INTERVAL_MS)
     return () => window.clearInterval(interval)
-  }, [offered, sessionStart, onOpen])
+  }, [retired, sessionStart, onOpen, pathname])
+
+  /** ✕ or Escape: a clear "no" for this visit (see the offer policy). */
+  const dismiss = useCallback(
+    (returnFocus: boolean) => {
+      const now = Date.now()
+      writeOfferRecord(recordDismissed(readOfferRecord(now), now))
+      onClose(returnFocus)
+    },
+    [onClose],
+  )
 
   // Bubble phase: while the video overlay is open it handles Escape first and marks the
   // event as handled, so one Escape closes the overlay and leaves the card in place.
@@ -134,12 +154,12 @@ export function FirstVisitTour({
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key !== 'Escape' || event.defaultPrevented) return
       const card = document.getElementById(cardId)
-      onClose(Boolean(card?.contains(document.activeElement)))
+      dismiss(Boolean(card?.contains(document.activeElement)))
     }
 
     document.addEventListener('keydown', handleKeyDown)
     return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [open, cardId, onClose])
+  }, [open, cardId, dismiss])
 
   return (
     // Positioned against the dock, so it sits above the dock button.
@@ -161,7 +181,7 @@ export function FirstVisitTour({
         </div>
         <button
           type="button"
-          onClick={() => onClose(true)}
+          onClick={() => dismiss(true)}
           aria-label={t('close')}
           className="focus-visible:ring-brand-700 -mt-2 -mr-2 grid size-10 shrink-0 place-items-center text-neutral-500 transition-colors hover:text-neutral-900 focus-visible:ring-2 focus-visible:outline-none motion-reduce:transition-none"
         >

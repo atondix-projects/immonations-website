@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl'
 import { VideoDialog } from '@/components/site/video-dialog'
 import { HOME_INTRO_VIDEO } from '@/lib/content/home-intro-video'
+import { markTourWatched } from '@/lib/site-tour/offer-policy'
 import { cn } from '@/lib/utils'
 
 /**
@@ -40,6 +41,8 @@ export function TourVideo({
       preview="image"
       // Klein in der Ecke: die Bildmitte gehört dem Gesicht des Sprechers.
       playAppearance="corner"
+      // Watched here or in the card: either way the card stops offering itself.
+      onOpen={markTourWatched}
       className={cn('aspect-video w-full', className)}
       posterSizes="(min-width: 640px) 340px, 100vw"
       overlay={

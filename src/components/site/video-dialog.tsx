@@ -91,6 +91,8 @@ type VideoDialogProps = {
    * Vorschauen mit einem Gesicht in der Bildmitte.
    */
   playAppearance?: 'brand' | 'reel' | 'corner'
+  /** Wird beim Öffnen des Overlays aufgerufen, etwa um „angesehen“ zu vermerken. */
+  onOpen?: () => void
 }
 
 export function VideoDialog({
@@ -110,6 +112,7 @@ export function VideoDialog({
   preview = 'image',
   overlay,
   playAppearance = 'brand',
+  onOpen,
 }: VideoDialogProps) {
   const [isOpen, setIsOpen] = useState(false)
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -187,7 +190,10 @@ export function VideoDialog({
     <>
       <button
         type="button"
-        onClick={() => setIsOpen(true)}
+        onClick={() => {
+          setIsOpen(true)
+          onOpen?.()
+        }}
         aria-label={`${labels.play}: ${title}`}
         data-video-dialog={isOpen ? 'open' : 'closed'}
         className={cn(
