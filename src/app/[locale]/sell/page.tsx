@@ -132,7 +132,7 @@ export default async function SellerHubPage({ params }: { params: Promise<{ loca
                         aria-hidden="true"
                       />
                     </div>
-                    <h3 className="mt-12 max-w-[18ch] font-serif text-2xl leading-tight font-semibold tracking-[-0.02em] text-balance md:text-3xl">
+                    <h3 className="mt-12 max-w-[18ch] font-serif text-2xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance md:text-3xl">
                       {guide.title}
                     </h3>
                     <p className="text-muted-foreground mt-4 max-w-[58ch] text-[15px] leading-[1.65] text-pretty">

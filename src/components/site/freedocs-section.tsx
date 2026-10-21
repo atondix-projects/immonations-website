@@ -50,7 +50,7 @@ export async function FreedocsSection() {
           <p className="text-primary text-[11px] font-semibold tracking-[0.18em] uppercase">
             {t('eyebrow')}
           </p>
-          <h2 className="mt-4 font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] md:text-[40px]">
+          <h2 className="mt-4 font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] md:text-[40px]">
             {t('title')}
           </h2>
           <p className="text-muted-foreground mt-5 text-[17px] leading-relaxed">{t('lede')}</p>

@@ -124,7 +124,7 @@ export async function ServicesOverview({ compact = false }: { compact?: boolean 
             <p className="text-brand-700 text-[11px] font-semibold tracking-[0.2em] uppercase">
               {t('eyebrow')}
             </p>
-            <h3 className="mt-4 max-w-[18ch] font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance md:text-[40px]">
+            <h3 className="mt-4 max-w-[18ch] font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance md:text-[40px]">
               {t('title')}
             </h3>
           </div>

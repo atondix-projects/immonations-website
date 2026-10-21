@@ -27,7 +27,7 @@ export function HandbookRequestForm() {
           {t('eyebrow')}
         </p>
       </div>
-      <h2 className="mt-4 font-serif text-3xl leading-tight font-semibold tracking-[-0.02em]">
+      <h2 className="mt-4 font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em]">
         {t('title')}
       </h2>
       <p className="text-muted-foreground mt-3 text-sm leading-relaxed">{t('text')}</p>

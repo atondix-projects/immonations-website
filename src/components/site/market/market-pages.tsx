@@ -28,7 +28,7 @@ import { DistrictTable, HouseCorridorTable } from './market-tables'
 
 const CONTAINER = 'mx-auto w-full max-w-[1320px] px-5 sm:px-7 lg:px-12'
 const EYEBROW = 'text-brand-700 text-[11px] font-semibold tracking-[0.22em] uppercase md:text-xs'
-const SUBHEAD = 'font-serif text-2xl leading-tight font-medium tracking-[-0.02em] md:text-3xl'
+const SUBHEAD = 'font-serif text-2xl leading-[1.12] font-medium tracking-[-0.02em] md:text-3xl'
 const TAG = 'text-brand-700 text-[13px] font-semibold'
 const PRIMARY_BUTTON =
   'bg-brand-600 hover:bg-brand-700 inline-flex min-h-12 items-center gap-2 px-6 py-3 text-sm font-semibold text-white transition-[background-color,transform] active:translate-y-px'

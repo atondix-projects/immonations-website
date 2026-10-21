@@ -277,7 +277,7 @@ export default async function BlogIndexPage({ params }: { params: Promise<{ loca
                     </time>
                     <Link
                       href={{ pathname: '/blog/[slug]', params: { slug: post.slug } }}
-                      className="hover:text-primary mt-3 block font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance transition-colors"
+                      className="hover:text-primary mt-3 block font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance transition-colors"
                     >
                       {post.title}
                     </Link>

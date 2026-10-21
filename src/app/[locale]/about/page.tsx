@@ -144,7 +144,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               <p className="text-brand-200 text-[11px] font-semibold tracking-[0.2em] uppercase md:text-xs">
                 {t('companyProfile.eyebrow')}
               </p>
-              <h2 className="mt-5 max-w-[18ch] font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance md:text-[42px]">
+              <h2 className="mt-5 max-w-[18ch] font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance md:text-[42px]">
                 {t('companyProfile.title')}
               </h2>
               <p className="mt-5 max-w-[62ch] text-[17px] leading-8 text-pretty text-neutral-300">
@@ -174,7 +174,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <span className="text-brand-700 font-mono text-xs tracking-[0.18em] uppercase">
               {t('group.eyebrow')}
             </span>
-            <h2 className="max-w-[18ch] font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance md:text-4xl">
+            <h2 className="max-w-[18ch] font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance md:text-4xl">
               {t('group.title')}
             </h2>
             <p className="text-muted-foreground max-w-[58ch] text-[17px] leading-8 text-pretty">
@@ -230,7 +230,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             className="group border-border hover:border-brand-300 grid gap-5 border p-7 transition-colors md:grid-cols-[1fr_auto] md:items-end md:p-9"
           >
             <div>
-              <h2 className="max-w-[24ch] font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance">
+              <h2 className="max-w-[24ch] font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance">
                 {t('partnerTrack.title')}
               </h2>
               <p className="text-muted-foreground mt-4 max-w-[70ch] leading-7 text-pretty">

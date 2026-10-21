@@ -52,7 +52,7 @@ export async function AppointmentContent({ locale }: { locale: Locale }) {
             {copy.eyebrow}
           </p>
           <div>
-            <h2 className="font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance md:text-4xl">
+            <h2 className="font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance md:text-4xl">
               {copy.title}
             </h2>
             <p className="text-muted-foreground mt-4 max-w-[66ch] text-[17px] leading-[1.7]">
@@ -174,7 +174,7 @@ export async function AwardsContent({ locale }: { locale: Locale }) {
             <p className="text-primary text-[11px] font-semibold tracking-[0.18em] uppercase">
               {copy.eyebrow}
             </p>
-            <h2 className="mt-4 font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance md:text-[40px]">
+            <h2 className="mt-4 font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance md:text-[40px]">
               {copy.title}
             </h2>
           </div>

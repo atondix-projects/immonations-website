@@ -87,7 +87,7 @@ export default async function ReferrersPage({ params }: { params: Promise<{ loca
 
       <section className="py-16 md:py-24">
         <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
-          <h2 className="max-w-[17ch] font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance md:text-[2.8rem]">
+          <h2 className="max-w-[17ch] font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance md:text-[2.8rem]">
             {t('process.title')}
           </h2>
           <ol className="border-border mt-10 grid border-y md:grid-cols-3 md:divide-x">
@@ -122,7 +122,7 @@ export default async function ReferrersPage({ params }: { params: Promise<{ loca
           <ReferrerIntake />
 
           <aside className="lg:sticky lg:top-28">
-            <h2 className="max-w-[15ch] font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance">
+            <h2 className="max-w-[15ch] font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance">
               {t('safeguards.title')}
             </h2>
             <ul className="border-border mt-7 divide-y border-y">

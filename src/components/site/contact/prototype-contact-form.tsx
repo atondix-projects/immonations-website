@@ -56,7 +56,7 @@ export function PrototypeContactForm() {
       <p className="text-brand-700 text-[10px] font-semibold tracking-[0.2em] uppercase">
         {t('eyebrow')}
       </p>
-      <h2 className="mt-3 font-serif text-3xl leading-tight font-medium tracking-[-0.02em]">
+      <h2 className="mt-3 font-serif text-3xl leading-[1.12] font-medium tracking-[-0.02em]">
         {t('title')}
       </h2>
       <p className="text-muted-foreground mt-3 text-sm leading-relaxed">{t('text')}</p>

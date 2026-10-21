@@ -205,7 +205,7 @@ export default async function PartnerAgentsPage({
                 <span className="text-brand-700 font-mono text-xs font-semibold tracking-[0.12em] uppercase">
                   {model.tag}
                 </span>
-                <h3 className="mt-5 font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance">
+                <h3 className="mt-5 font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance">
                   {model.title}
                 </h3>
                 <p className="text-muted-foreground mt-5 text-[15px] leading-[1.75] text-pretty">
@@ -242,7 +242,7 @@ export default async function PartnerAgentsPage({
 
           <div className="border-border mt-16 flex flex-col items-start justify-between gap-8 border-t pt-10 lg:flex-row lg:items-end">
             <div>
-              <h2 className="max-w-[20ch] font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance md:text-[2.6rem]">
+              <h2 className="max-w-[20ch] font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance md:text-[2.6rem]">
                 {t('closing.title')}
               </h2>
               <p className="text-muted-foreground mt-4 max-w-[58ch] leading-7">

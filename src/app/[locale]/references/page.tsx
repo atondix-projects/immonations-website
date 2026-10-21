@@ -140,7 +140,7 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
             <p className="text-primary mt-7 font-mono text-[11px] tracking-[0.18em] uppercase">
               {t('tour.eyebrow')}
             </p>
-            <h2 className="mt-3 font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance">
+            <h2 className="mt-3 font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance">
               {t('tour.title')}
             </h2>
             <p className="text-muted-foreground mt-5 text-[16px] leading-[1.65]">

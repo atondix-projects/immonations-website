@@ -296,7 +296,7 @@ export default async function BuyPage({ params }: { params: Promise<{ locale: st
         <div className={`${CONTAINER} grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center`}>
           <div>
             <p className={EYEBROW}>{tListing('financing.eyebrow')}</p>
-            <h2 className="mt-4 max-w-[18ch] font-serif text-3xl leading-tight font-medium tracking-[-0.02em] md:text-[2.8rem]">
+            <h2 className="mt-4 max-w-[18ch] font-serif text-3xl leading-[1.12] font-medium tracking-[-0.02em] md:text-[2.8rem]">
               {tListing('financing.title')}
             </h2>
           </div>
