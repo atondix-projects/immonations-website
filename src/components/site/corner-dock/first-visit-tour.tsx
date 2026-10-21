@@ -17,7 +17,7 @@ import {
 import { cn } from '@/lib/utils'
 import { TourVideo } from './tour-video'
 
-/** Once per visitor, ever: afterwards the tour lives on the Immo-KI start screen. */
+/** Once per visitor, ever: afterwards the tour lives in the empty Immo-KI chat. */
 const OFFERED_STORAGE_KEY = 'immonation:site-tour-offered'
 /** Start of the tab session, so time on the site survives full page loads. */
 const SESSION_START_STORAGE_KEY = 'immonation:session-start'
@@ -63,7 +63,7 @@ function isVisitorBusy() {
  * The one unasked offer of the website tour: a card above the corner dock with the intro
  * video. It opens at most once per visitor — only after some time on the site and signs that
  * the visitor is not finding their way (`lib/site-tour/trigger.ts`) — and never takes focus.
- * From then on the video is part of the Immo-KI start screen.
+ * From then on the video is part of the empty Immo-KI chat.
  */
 export function FirstVisitTour({
   open,

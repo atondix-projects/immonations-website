@@ -31,9 +31,9 @@ describe('site tour trigger', () => {
     const jitter = scrollThrough(INITIAL_TRIGGER_STATE, [600, 500, 1100, 1000])
     expect(jitter.reversals).toBe(0)
 
-    const searching = scrollThrough(INITIAL_TRIGGER_STATE, [600, 1200, 400, 1300, 200])
-    expect(searching.reversals).toBe(2)
-    // Capped: back-and-forth alone never reaches the threshold.
+    const searching = scrollThrough(INITIAL_TRIGGER_STATE, [600, 1200, 700, 1300, 800, 1400, 900])
+    // Capped at two: searching back and forth twice is enough, more adds nothing.
+    expect(searching.reversals).toBe(3)
     expect(uncertaintyScore(searching)).toBe(2)
   })
 
@@ -74,5 +74,15 @@ describe('site tour trigger', () => {
     expect(uncertaintyScore(uncertain)).toBe(3)
     expect(shouldOfferTour(uncertain, MIN_DWELL_MS - 1)).toBe(false)
     expect(shouldOfferTour(uncertain, MIN_DWELL_MS)).toBe(true)
+  })
+
+  it('offers itself on two different signals, but never on one alone', () => {
+    const scrolled = scrollThrough(INITIAL_TRIGGER_STATE, [500, 1000])
+    const hesitated = recordIdle(scrolled, VIEWPORT)
+    expect(shouldOfferTour(hesitated, MIN_DWELL_MS * 4)).toBe(false)
+
+    const hopped = ['/de', '/de/bewertung', '/de/kontakt'].reduce(recordPage, hesitated)
+    expect(uncertaintyScore(hopped)).toBe(2)
+    expect(shouldOfferTour(hopped, MIN_DWELL_MS)).toBe(true)
   })
 })
