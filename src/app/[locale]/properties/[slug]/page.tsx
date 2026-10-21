@@ -185,7 +185,7 @@ export default async function PropertyPage({
               <ImmonationMark className="h-5 shrink-0" />
               {status} · {type}
             </p>
-            <h1 className="mt-4 max-w-[26ch] font-serif text-4xl leading-[1.12] font-semibold text-balance wrap-break-word sm:text-5xl lg:text-[54px]">
+            <h1 className="mt-4 max-w-[26ch] font-serif text-4xl leading-[1.12] font-semibold tracking-[-0.025em] text-balance wrap-break-word sm:text-5xl lg:text-[54px]">
               {title}
             </h1>
             <p className="text-muted-foreground mt-4 flex items-center gap-2 text-base">
@@ -349,7 +349,9 @@ export default async function PropertyPage({
       <section className="bg-surface-dark text-white">
         <div className="mx-auto flex w-full max-w-[1240px] flex-col justify-between gap-8 px-6 py-12 lg:flex-row lg:items-center lg:px-10 lg:py-16">
           <div className="max-w-[65ch]">
-            <h2 className="font-serif text-3xl font-semibold sm:text-4xl">{t('viewingTitle')}</h2>
+            <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">
+              {t('viewingTitle')}
+            </h2>
             <p className="mt-4 text-base leading-relaxed text-white/80">{t('viewingText')}</p>
           </div>
           <Link

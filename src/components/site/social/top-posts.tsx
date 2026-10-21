@@ -67,7 +67,7 @@ export async function SocialTopPosts({ locale }: { locale: Locale }) {
               <dt className="text-muted-foreground text-[11px] font-semibold tracking-[0.16em] uppercase">
                 {t('statPosts')}
               </dt>
-              <dd className="mt-2 font-serif text-4xl font-semibold tabular-nums">
+              <dd className="mt-2 font-serif text-4xl font-semibold tracking-[-0.02em] tabular-nums">
                 {posts.length}
               </dd>
             </div>
@@ -75,7 +75,7 @@ export async function SocialTopPosts({ locale }: { locale: Locale }) {
               <dt className="text-muted-foreground text-[11px] font-semibold tracking-[0.16em] uppercase">
                 {t('statViews')}
               </dt>
-              <dd className="mt-2 font-serif text-4xl font-semibold tabular-nums">
+              <dd className="mt-2 font-serif text-4xl font-semibold tracking-[-0.02em] tabular-nums">
                 {formatSocialViews(totalFeaturedViews(), locale)}
               </dd>
             </div>

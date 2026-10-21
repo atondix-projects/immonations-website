@@ -44,7 +44,7 @@ export function RevealTitle({
       id={id}
       className={cn(
         // Size comes from the caller: each hero sizes its headline for its own layout.
-        'font-serif leading-[1.12] font-semibold tracking-[-0.005em] text-balance text-white',
+        'font-serif leading-[1.12] font-semibold tracking-[-0.02em] text-balance text-white',
         className,
       )}
     >

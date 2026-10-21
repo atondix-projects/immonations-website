@@ -93,7 +93,7 @@ export async function PropertyTypePaths({
         <div className="mb-8 flex flex-wrap items-end justify-between gap-6 md:mb-10">
           <div>
             <p className={EYEBROW}>{t('eyebrow')}</p>
-            <h3 className="mt-4 max-w-[18ch] font-serif text-3xl leading-tight font-semibold text-balance md:text-[40px]">
+            <h3 className="mt-4 max-w-[18ch] font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance md:text-[40px]">
               {t('title')}
             </h3>
           </div>
@@ -273,7 +273,7 @@ export async function VerifiedResults({ compact = false }: { compact?: boolean }
               <p className="text-brand-200 text-[11px] font-semibold tracking-[0.2em] uppercase md:text-xs">
                 {bellT('eyebrow')}
               </p>
-              <h3 className="mt-4 max-w-[18ch] font-serif text-3xl leading-tight font-medium text-balance text-white md:text-[40px]">
+              <h3 className="mt-4 max-w-[18ch] font-serif text-3xl leading-tight font-medium tracking-[-0.02em] text-balance text-white md:text-[40px]">
                 {bellT('title')}
               </h3>
             </div>
@@ -525,7 +525,7 @@ export async function CurrentProperties({
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-12">
           <div>
             <p className={EYEBROW}>{t('eyebrow')}</p>
-            <h3 className="mt-4 max-w-[18ch] font-serif text-3xl leading-tight font-semibold text-balance md:text-[40px]">
+            <h3 className="mt-4 max-w-[18ch] font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance md:text-[40px]">
               {t('title')}
             </h3>
           </div>
@@ -748,7 +748,7 @@ export async function CollaborationPaths({ compact = false }: { compact?: boolea
     >
       <div className={CONTAINER}>
         <p className={EYEBROW}>{t('eyebrow')}</p>
-        <h3 className="mt-4 mb-10 max-w-[22ch] font-serif text-3xl leading-tight font-semibold text-balance md:mb-12 md:text-[40px]">
+        <h3 className="mt-4 mb-10 max-w-[22ch] font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance md:mb-12 md:text-[40px]">
           {t('title')}
         </h3>
         <div className="grid gap-px bg-neutral-900/10 md:grid-cols-2">

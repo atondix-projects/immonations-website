@@ -22,7 +22,7 @@ export function TrademarkCertificate({ copy }: { copy: TrademarkCertificateCopy 
               {copy.eyebrow}
             </p>
           </div>
-          <h2 className="mt-4 font-serif text-3xl leading-tight font-semibold text-balance md:text-[40px]">
+          <h2 className="mt-4 font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance md:text-[40px]">
             {copy.title}
           </h2>
           <p className="text-muted-foreground mt-5 text-[17px] leading-relaxed">{copy.text}</p>

@@ -35,7 +35,8 @@ export function generateStaticParams() {
 
 const CONTAINER = 'mx-auto w-full max-w-[1240px] px-6 lg:px-10'
 const EYEBROW = 'text-primary text-[13px] font-semibold uppercase tracking-[0.22em]'
-const SECTION_TITLE = 'font-serif text-4xl font-semibold leading-[1.05] text-balance md:text-[58px]'
+const SECTION_TITLE =
+  'font-serif text-4xl font-semibold tracking-[-0.025em] leading-[1.05] text-balance md:text-[58px]'
 
 function ListingFacts({
   listing,

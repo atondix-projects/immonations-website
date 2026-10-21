@@ -52,7 +52,7 @@ export async function AppointmentContent({ locale }: { locale: Locale }) {
             {copy.eyebrow}
           </p>
           <div>
-            <h2 className="font-serif text-3xl leading-tight font-semibold text-balance md:text-4xl">
+            <h2 className="font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance md:text-4xl">
               {copy.title}
             </h2>
             <p className="text-muted-foreground mt-4 max-w-[66ch] text-[17px] leading-[1.7]">
@@ -111,7 +111,7 @@ export async function SoldContent({ locale }: { locale: Locale }) {
               <p className="text-primary text-[13px] font-semibold tracking-[0.16em] uppercase">
                 {isGerman ? 'Ausgewählte Abschlüsse' : 'Selected completions'}
               </p>
-              <h2 className="mt-3 max-w-[18ch] font-serif text-3xl leading-[1.12] font-semibold text-balance md:text-[42px]">
+              <h2 className="mt-3 max-w-[18ch] font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance md:text-[42px]">
                 {isGerman ? 'Ausgangslage, Weg und Ergebnis' : 'Starting point, route, and outcome'}
               </h2>
             </div>
@@ -174,7 +174,7 @@ export async function AwardsContent({ locale }: { locale: Locale }) {
             <p className="text-primary text-[11px] font-semibold tracking-[0.18em] uppercase">
               {copy.eyebrow}
             </p>
-            <h2 className="mt-4 font-serif text-3xl leading-tight font-semibold text-balance md:text-[40px]">
+            <h2 className="mt-4 font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance md:text-[40px]">
               {copy.title}
             </h2>
           </div>
@@ -233,7 +233,7 @@ export async function SocialContent({ locale }: { locale: Locale }) {
           <div className="grid gap-px bg-neutral-900/10 sm:grid-cols-3">
             {stats.map(([value, label]) => (
               <div key={label} className="bg-background p-7 md:p-9">
-                <p className="font-serif text-4xl font-semibold tabular-nums md:text-5xl">
+                <p className="font-serif text-4xl font-semibold tracking-[-0.025em] tabular-nums md:text-5xl">
                   {value}
                 </p>
                 <p className="text-muted-foreground mt-3 text-sm leading-[1.65]">{label}</p>

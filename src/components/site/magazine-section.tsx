@@ -36,7 +36,7 @@ export async function MagazineSection({
           <span className="text-[13px] font-semibold tracking-[0.14em] text-neutral-600 uppercase">
             {t('eyebrow')}
           </span>
-          <Heading className="mt-4 font-serif text-3xl leading-[1.12] font-semibold text-balance md:text-[42px]">
+          <Heading className="mt-4 font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance md:text-[42px]">
             {t('title')}
           </Heading>
           <p className="text-muted-foreground mt-5 max-w-[64ch] text-[17px] leading-[1.65] md:text-lg">

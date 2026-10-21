@@ -201,7 +201,7 @@ function ServiceBlueprint({
 
       {/* `pt-10` hält den Abstand auch dort, wo `mt-auto` durch hohe Medien (Video, Rundgang) auf 0 fällt. */}
       <div className="relative z-10 mt-auto pt-10">
-        <p className="max-w-[22ch] font-serif text-3xl leading-[1.08] font-semibold text-balance sm:text-4xl">
+        <p className="max-w-[22ch] font-serif text-3xl leading-[1.08] font-semibold tracking-[-0.02em] text-balance sm:text-4xl">
           {service.highlight}
         </p>
         <div className="mt-8 grid gap-px bg-white/12 sm:grid-cols-3">

@@ -25,7 +25,7 @@ export function ReferenceProofRail({
           <p className="text-primary text-[13px] font-semibold tracking-[0.16em] uppercase">
             {eyebrow}
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-semibold text-balance md:text-4xl">
+          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-[-0.02em] text-balance md:text-4xl">
             {title}
           </h2>
           <p className="text-muted-foreground mt-4 leading-[1.7]">{text}</p>

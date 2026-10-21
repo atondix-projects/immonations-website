@@ -148,7 +148,7 @@ export async function Awards({ compact = false }: { compact?: boolean }) {
         <div className="grid gap-5 lg:grid-cols-[0.82fr_1.18fr] lg:items-end">
           <div className="flex flex-col gap-3.5">
             <span className={EYEBROW}>{t('eyebrow')}</span>
-            <h3 className="max-w-[18ch] font-serif text-[1.625rem] leading-[1.12] font-semibold text-balance sm:text-3xl md:text-[40px]">
+            <h3 className="max-w-[18ch] font-serif text-[1.625rem] leading-[1.12] font-semibold tracking-[-0.02em] text-balance sm:text-3xl md:text-[40px]">
               {t('title')}
             </h3>
           </div>

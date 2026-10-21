@@ -110,7 +110,7 @@ export default async function SellerHubPage({ params }: { params: Promise<{ loca
               <p className="text-primary text-[12px] font-semibold tracking-[0.16em] uppercase">
                 {t('guides.eyebrow')}
               </p>
-              <h2 className="mt-3 font-serif text-3xl font-semibold text-balance md:text-[40px]">
+              <h2 className="mt-3 font-serif text-3xl font-semibold tracking-[-0.02em] text-balance md:text-[40px]">
                 {t('guides.title')}
               </h2>
             </div>

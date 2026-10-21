@@ -148,7 +148,7 @@ export function ValuationPage({
                 <AnimatedNumber
                   value={stat.value}
                   delay={index * 0.08}
-                  className="font-serif text-3xl font-semibold md:text-4xl"
+                  className="font-serif text-3xl font-semibold tracking-[-0.02em] md:text-4xl"
                 />
                 <p className="text-muted-foreground text-sm leading-snug">{stat.label}</p>
               </div>

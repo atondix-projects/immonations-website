@@ -169,7 +169,7 @@ export default async function BlogIndexPage({ params }: { params: Promise<{ loca
           <p className="text-primary text-[12px] font-semibold tracking-[0.16em] uppercase">
             {t('categories.eyebrow')}
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-semibold text-balance md:text-[40px]">
+          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-[-0.02em] text-balance md:text-[40px]">
             {t('categories.title')}
           </h2>
           <ul className="mt-10 grid gap-px bg-neutral-900/10 md:grid-cols-2 lg:grid-cols-3">
@@ -221,7 +221,7 @@ export default async function BlogIndexPage({ params }: { params: Promise<{ loca
             <p className="text-primary text-[12px] font-semibold tracking-[0.16em] uppercase">
               {t('decision.eyebrow')}
             </p>
-            <h2 className="mt-3 max-w-[14ch] font-serif text-3xl font-semibold text-balance md:text-[40px]">
+            <h2 className="mt-3 max-w-[14ch] font-serif text-3xl font-semibold tracking-[-0.02em] text-balance md:text-[40px]">
               {t('decision.title')}
             </h2>
             <p className="text-muted-foreground mt-5 max-w-[44ch] leading-7 text-pretty">
