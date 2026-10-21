@@ -18,6 +18,9 @@ export const STAGE_DELAYS = {
   rating: 0.92,
 } as const
 
+/** Press/hover feedback: critically damped spring, so it retargets from the live value when interrupted. */
+export const PRESS_SPRING = { type: 'spring', bounce: 0, duration: 0.3 } as const
+
 /** Rise-in: opacity + translateY, disabled entirely under prefers-reduced-motion. */
 export function getRise(reduceMotion: boolean, delay: number) {
   return {
