@@ -768,7 +768,7 @@ export async function CollaborationPaths({ compact = false }: { compact?: boolea
                     aria-hidden="true"
                   />
                 </div>
-                <h4 className="mt-10 max-w-[18ch] font-serif text-3xl leading-tight font-semibold">
+                <h4 className="mt-10 max-w-[18ch] font-serif text-3xl leading-tight font-semibold tracking-[-0.02em]">
                   {item.title}
                 </h4>
                 <p className="text-muted-foreground mt-4 max-w-[56ch] leading-[1.7]">{item.text}</p>

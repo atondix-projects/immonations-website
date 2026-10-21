@@ -416,7 +416,7 @@ export function PremiumMarketingSystem({
                 <span className="text-brand-600 text-xs font-semibold tracking-[0.15em] uppercase">
                   {service.kicker}
                 </span>
-                <h3 className="mt-4 max-w-[18ch] font-serif text-3xl leading-[1.1] font-semibold text-balance sm:text-[38px]">
+                <h3 className="mt-4 max-w-[18ch] font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.02em] text-balance sm:text-[38px]">
                   {service.title}
                 </h3>
                 <p className="mt-5 max-w-[62ch] text-[16px] leading-[1.7] text-pretty text-neutral-600">

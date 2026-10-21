@@ -122,7 +122,7 @@ export default async function BlogIndexPage({ params }: { params: Promise<{ loca
                 <p className="text-brand-300 text-[11px] font-semibold tracking-[0.18em] uppercase">
                   {t('featured.eyebrow')}
                 </p>
-                <p className="mt-8 max-w-[28ch] font-serif text-3xl leading-[1.08] font-medium text-balance md:text-[2.5rem]">
+                <p className="mt-8 max-w-[28ch] font-serif text-3xl leading-[1.08] font-medium tracking-[-0.02em] text-balance md:text-[2.5rem]">
                   {t('featured.title')}
                 </p>
                 <p className="mt-5 max-w-[42ch] text-sm leading-7 text-pretty text-white/65">
@@ -257,7 +257,7 @@ export default async function BlogIndexPage({ params }: { params: Promise<{ loca
       <section className="border-border border-t py-12 md:py-16">
         <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
           <div className="mb-8 flex items-end justify-between gap-6">
-            <h2 className="font-serif text-3xl font-semibold text-balance">
+            <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em] text-balance">
               {t('articles.title')}
             </h2>
             <span className="text-muted-foreground text-sm tabular-nums">
@@ -277,7 +277,7 @@ export default async function BlogIndexPage({ params }: { params: Promise<{ loca
                     </time>
                     <Link
                       href={{ pathname: '/blog/[slug]', params: { slug: post.slug } }}
-                      className="hover:text-primary mt-3 block font-serif text-3xl leading-tight font-semibold text-balance transition-colors"
+                      className="hover:text-primary mt-3 block font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance transition-colors"
                     >
                       {post.title}
                     </Link>

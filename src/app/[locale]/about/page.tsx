@@ -153,7 +153,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               <dl className="mt-10 grid grid-cols-2 gap-px bg-white/15 sm:grid-cols-4">
                 {companyStats.map((stat) => (
                   <div key={stat.label} className="bg-surface-dark min-w-0 p-5 md:p-6">
-                    <dt className="font-serif text-2xl leading-none font-semibold text-white md:text-3xl">
+                    <dt className="font-serif text-2xl leading-none font-semibold tracking-[-0.02em] text-white md:text-3xl">
                       {stat.value}
                     </dt>
                     <dd className="mt-3 text-xs leading-5 text-neutral-300">{stat.label}</dd>
@@ -230,7 +230,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             className="group border-border hover:border-brand-300 grid gap-5 border p-7 transition-colors md:grid-cols-[1fr_auto] md:items-end md:p-9"
           >
             <div>
-              <h2 className="max-w-[24ch] font-serif text-3xl leading-tight font-semibold text-balance">
+              <h2 className="max-w-[24ch] font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance">
                 {t('partnerTrack.title')}
               </h2>
               <p className="text-muted-foreground mt-4 max-w-[70ch] leading-7 text-pretty">

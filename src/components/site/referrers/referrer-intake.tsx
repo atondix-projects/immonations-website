@@ -75,7 +75,7 @@ export function ReferrerIntake() {
       <p className="text-brand-700 text-[11px] font-semibold tracking-[0.18em] uppercase">
         {t('label')}
       </p>
-      <h2 className="mt-4 max-w-[18ch] font-serif text-3xl leading-tight font-semibold text-balance md:text-[2.55rem]">
+      <h2 className="mt-4 max-w-[18ch] font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance md:text-[2.55rem]">
         {t('title')}
       </h2>
       <p className="text-muted-foreground mt-4 max-w-[65ch] leading-7 text-pretty">{t('text')}</p>

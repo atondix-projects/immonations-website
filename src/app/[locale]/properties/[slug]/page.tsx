@@ -210,7 +210,10 @@ export default async function PropertyPage({
       <div className="mx-auto grid w-full max-w-[1240px] gap-12 px-6 pt-10 pb-16 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14 lg:px-10 lg:pt-14 lg:pb-24">
         <div className="min-w-0">
           <section aria-labelledby="property-facts">
-            <h2 id="property-facts" className="font-serif text-3xl font-semibold">
+            <h2
+              id="property-facts"
+              className="font-serif text-3xl font-semibold tracking-[-0.02em]"
+            >
               {t('overview')}
             </h2>
             <dl className="border-border mt-6 grid grid-cols-2 gap-x-6 border-y sm:grid-cols-3">
@@ -227,7 +230,10 @@ export default async function PropertyPage({
           </section>
           {features.length ? (
             <section aria-labelledby="property-features" className="mt-10">
-              <h2 id="property-features" className="font-serif text-3xl font-semibold">
+              <h2
+                id="property-features"
+                className="font-serif text-3xl font-semibold tracking-[-0.02em]"
+              >
                 {t('features')}
               </h2>
               <ul className="mt-5 flex flex-wrap gap-3">
@@ -250,7 +256,9 @@ export default async function PropertyPage({
           ) : null}
           {descriptions.map((section) => (
             <section key={section.id} id={section.id} className="mt-10 scroll-mt-28">
-              <h2 className="font-serif text-3xl font-semibold">{section.title}</h2>
+              <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em]">
+                {section.title}
+              </h2>
               <div
                 lang="de"
                 className="text-muted-foreground mt-5 space-y-4 text-[17px] leading-[1.8]"
@@ -265,7 +273,9 @@ export default async function PropertyPage({
           ))}
           {listing.energyConsumption || listing.energyDemand ? (
             <section className="border-border mt-12 border-t pt-8">
-              <h2 className="font-serif text-3xl font-semibold">{t('energy')}</h2>
+              <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em]">
+                {t('energy')}
+              </h2>
               <dl className="mt-5 space-y-4">
                 {listing.energyConsumption ? (
                   <div className="flex flex-wrap justify-between gap-2">

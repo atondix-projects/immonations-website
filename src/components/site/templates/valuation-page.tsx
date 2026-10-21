@@ -101,7 +101,7 @@ export function ValuationPage({
 
       <section className="py-16 md:py-20">
         <div className={CONTAINER}>
-          <h2 className="font-serif text-3xl leading-tight font-semibold md:text-[38px]">
+          <h2 className="font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] md:text-[38px]">
             {features.title}
           </h2>
           <div className="mt-10 grid gap-10 md:grid-cols-2">
@@ -119,7 +119,7 @@ export function ValuationPage({
 
       <section className="border-border bg-muted border-y py-16 md:py-20">
         <div className={CONTAINER}>
-          <h2 className="font-serif text-3xl leading-tight font-semibold md:text-[38px]">
+          <h2 className="font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] md:text-[38px]">
             {steps.title}
           </h2>
           <ol className="mt-10 grid max-w-[760px] gap-8">

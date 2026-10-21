@@ -237,7 +237,7 @@ export function ChatWidget({
           {!started ? (
             <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-6">
               <div className="my-auto">
-                <p className="max-w-[16ch] font-serif text-[30px] leading-[1.15] font-medium text-balance">
+                <p className="max-w-[16ch] font-serif text-[30px] leading-[1.15] font-medium tracking-[-0.02em] text-balance">
                   {propertyPage ? t('propertyGreeting') : t('greeting')}
                 </p>
                 <p className="mt-3 max-w-[34ch] text-sm leading-relaxed text-neutral-700">
