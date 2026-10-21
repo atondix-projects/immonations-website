@@ -263,7 +263,8 @@ export function VideoDialog({
               transition={
                 shouldReduceMotion
                   ? { duration: 0.12 }
-                  : { type: 'spring', damping: 30, stiffness: 300 }
+                  : // Critically damped: a tap carries no momentum, so no overshoot.
+                    { type: 'spring', bounce: 0, duration: 0.35 }
               }
               className="relative flex max-h-full max-w-full flex-col items-center justify-center"
             >
