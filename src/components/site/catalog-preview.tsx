@@ -63,7 +63,7 @@ export function CatalogPreview({
         />
         <button
           type="submit"
-          className="bg-brand-600 hover:bg-brand-500 min-h-12 px-6 font-semibold transition-colors"
+          className="bg-brand-600 hover:bg-brand-500 min-h-12 px-6 font-semibold transition-colors active:translate-y-px"
         >
           {copy.action}
         </button>

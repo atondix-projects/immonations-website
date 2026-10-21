@@ -134,7 +134,7 @@ export function PrototypeContactForm() {
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="bg-brand-700 hover:bg-brand-800 mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 px-6 text-sm font-semibold text-white disabled:cursor-wait disabled:opacity-70"
+        className="bg-brand-700 hover:bg-brand-800 mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 px-6 text-sm font-semibold text-white active:translate-y-px disabled:cursor-wait disabled:opacity-70"
       >
         <Send className="size-4" aria-hidden="true" />
         {status === 'submitting' ? t('submitting') : t('submit')}

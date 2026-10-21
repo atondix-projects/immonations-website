@@ -50,7 +50,7 @@ function TourFrame({ url, labels }: { url: string; labels: TourOverlayLabels }) 
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-brand-700 hover:bg-brand-800 focus-visible:ring-brand-400 mt-2 inline-flex min-h-11 items-center gap-2 px-6 text-sm font-semibold text-white transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            className="bg-brand-700 hover:bg-brand-800 focus-visible:ring-brand-400 mt-2 inline-flex min-h-11 items-center gap-2 px-6 text-sm font-semibold text-white transition-colors focus-visible:ring-2 focus-visible:outline-none active:translate-y-px"
           >
             {labels.failedLinkLabel}
             <ArrowUpRight className="size-4" aria-hidden="true" />

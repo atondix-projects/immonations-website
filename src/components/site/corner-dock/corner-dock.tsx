@@ -129,7 +129,7 @@ export function CornerDock() {
         aria-expanded={menuOpen}
         aria-controls={menuId}
         className={cn(
-          'bg-brand-700 hover:bg-brand-800 focus-visible:ring-brand-400 grid size-14 place-items-center rounded-full text-white shadow-[0_16px_40px_-18px_rgba(38,36,34,0.7)] transition-[background-color,transform] duration-200 ease-out focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none',
+          'bg-brand-700 hover:bg-brand-800 focus-visible:ring-brand-400 grid size-14 place-items-center rounded-full text-white shadow-[0_16px_40px_-18px_rgba(38,36,34,0.7)] transition-[background-color,transform] duration-200 ease-out focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-95 motion-reduce:transition-none',
           revealOnHover && 'group-hover:scale-105',
         )}
       >

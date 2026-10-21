@@ -53,7 +53,7 @@ export function SocialConsentBar({ className }: { className?: string }) {
         <button
           type="button"
           onClick={() => storeConsentChoice('all')}
-          className="bg-brand-700 hover:bg-brand-800 focus-visible:ring-brand-500 inline-flex min-h-11 shrink-0 items-center justify-center px-5 text-[13px] font-semibold text-white transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+          className="bg-brand-700 hover:bg-brand-800 focus-visible:ring-brand-500 inline-flex min-h-11 shrink-0 items-center justify-center px-5 text-[13px] font-semibold text-white transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:translate-y-px"
         >
           {t('button')}
         </button>

@@ -251,7 +251,7 @@ export function ReferrerIntake() {
       <button
         type="submit"
         disabled={isPending}
-        className="bg-primary text-primary-foreground hover:bg-brand-700 focus-visible:outline-brand-700 mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 px-6 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-65 sm:w-auto"
+        className="bg-primary text-primary-foreground hover:bg-brand-700 focus-visible:outline-brand-700 mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 px-6 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 active:translate-y-px disabled:cursor-wait disabled:opacity-65 sm:w-auto"
       >
         {isPending ? (
           <LoaderCircle

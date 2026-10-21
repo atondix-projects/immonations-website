@@ -261,7 +261,7 @@ export async function VerifiedResults({ compact = false }: { compact?: boolean }
 
         <Link
           href="/property-valuation"
-          className="bg-brand-500 hover:bg-brand-600 focus-visible:ring-brand-400 mt-9 inline-flex items-center gap-2 px-7 py-4 text-sm font-semibold text-white transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none motion-reduce:transition-none"
+          className="bg-brand-500 hover:bg-brand-600 focus-visible:ring-brand-400 mt-9 inline-flex items-center gap-2 px-7 py-4 text-sm font-semibold text-white transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none active:translate-y-px motion-reduce:transition-none"
         >
           {t('cta')}
           <ArrowUpRight className="size-4" aria-hidden="true" />

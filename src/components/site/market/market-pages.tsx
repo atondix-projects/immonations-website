@@ -219,7 +219,7 @@ export function MarketOverviewPage({ locale }: { locale: Locale }) {
           <div className="mt-9 flex flex-wrap gap-3">
             <Link
               href="/market-data"
-              className="bg-brand-600 hover:bg-brand-700 inline-flex min-h-12 items-center gap-2 px-6 py-3 text-sm font-semibold text-white transition-colors"
+              className="bg-brand-600 hover:bg-brand-700 inline-flex min-h-12 items-center gap-2 px-6 py-3 text-sm font-semibold text-white transition-colors active:translate-y-px"
             >
               {copy.sellerPath.reportLabel}
               <ArrowRight className="size-4" aria-hidden="true" />

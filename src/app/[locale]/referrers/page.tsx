@@ -77,7 +77,7 @@ export default async function ReferrersPage({ params }: { params: Promise<{ loca
           <p className="max-w-[74ch] text-[17px] leading-[1.75] text-pretty">{t('answer')}</p>
           <a
             href="#tipp-geben"
-            className="bg-primary hover:bg-primary/90 focus-visible:outline-brand-700 inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="bg-primary hover:bg-primary/90 focus-visible:outline-brand-700 inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 active:translate-y-px"
           >
             {t('heroCta')}
             <ArrowDown className="size-4" aria-hidden="true" />

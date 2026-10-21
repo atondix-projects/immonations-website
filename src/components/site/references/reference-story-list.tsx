@@ -47,7 +47,7 @@ export async function ReferenceStoryList({ locale }: { locale: 'de' | 'en' }) {
         <div className="mt-10">
           <Link
             href="/sold"
-            className="bg-foreground text-background hover:bg-brand-800 inline-flex min-h-11 items-center gap-2 px-7 py-3 text-sm font-semibold transition-colors"
+            className="bg-foreground text-background hover:bg-brand-800 inline-flex min-h-11 items-center gap-2 px-7 py-3 text-sm font-semibold transition-colors active:translate-y-px"
           >
             {t('stories.viewSold')}
             <ArrowRight aria-hidden="true" className="size-4" />

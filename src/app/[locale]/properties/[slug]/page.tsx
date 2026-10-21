@@ -320,7 +320,7 @@ export default async function PropertyPage({
             <p className="text-muted-foreground mt-5 text-xs leading-relaxed">{t('costsNote')}</p>
             <Link
               href={enquiry}
-              className="bg-primary hover:bg-brand-700 mt-6 flex min-h-12 items-center justify-center gap-2 px-4 text-center text-sm font-semibold text-white transition-colors"
+              className="bg-primary hover:bg-brand-700 mt-6 flex min-h-12 items-center justify-center gap-2 px-4 text-center text-sm font-semibold text-white transition-colors active:translate-y-px"
             >
               {t('requestViewing')}
               <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
@@ -356,7 +356,7 @@ export default async function PropertyPage({
           </div>
           <Link
             href={enquiry}
-            className="bg-primary hover:bg-brand-700 inline-flex min-h-12 shrink-0 items-center justify-center gap-3 px-7 py-4 font-semibold"
+            className="bg-primary hover:bg-brand-700 inline-flex min-h-12 shrink-0 items-center justify-center gap-3 px-7 py-4 font-semibold active:translate-y-px"
           >
             {t('requestViewing')}
             <ArrowUpRight className="size-4" aria-hidden="true" />

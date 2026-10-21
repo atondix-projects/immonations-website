@@ -54,7 +54,7 @@ export function ChildIllnessEducation({ locale }: { locale: Locale }) {
             href={SCHUTZ_FUER_KINDER_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="focus-visible:ring-brand-500 mt-8 inline-flex min-h-12 items-center justify-center gap-2 bg-neutral-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-neutral-700 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+            className="focus-visible:ring-brand-500 mt-8 inline-flex min-h-12 items-center justify-center gap-2 bg-neutral-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-neutral-700 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:translate-y-px"
           >
             {copy.button}
             <ArrowUpRight className="size-4" aria-hidden="true" />

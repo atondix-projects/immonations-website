@@ -57,7 +57,7 @@ export default async function ValuationThankYouPage({
           <div className="mt-10 flex flex-wrap gap-3">
             <Link
               href="/contact"
-              className="bg-brand-700 hover:bg-brand-800 inline-flex min-h-12 items-center gap-2 px-6 text-sm font-semibold text-white"
+              className="bg-brand-700 hover:bg-brand-800 inline-flex min-h-12 items-center gap-2 px-6 text-sm font-semibold text-white active:translate-y-px"
             >
               <CalendarDays className="size-4" aria-hidden="true" />
               {t('contact')}
