@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { ArrowUp, MessageCircle, MessageCircleQuestionMark, X } from 'lucide-react'
+import { ArrowUp, CirclePlay, MessageCircle, MessageCircleQuestionMark, X } from 'lucide-react'
 import { useMotionValueEvent, useScroll } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { ChatWidget, type ChatControl } from '@/components/site/chat/chat-widget'
@@ -36,6 +36,7 @@ export function CornerDock() {
   const t = useTranslations('CornerDock')
   const footerT = useTranslations('Footer')
   const chatT = useTranslations('Chat')
+  const tourT = useTranslations('SiteTour')
   const locale = useLocale()
   const choice = useConsentChoice()
   const isHydrated = useIsHydrated()
@@ -177,6 +178,24 @@ export function CornerDock() {
         >
           <MessageCircle className="size-5" aria-hidden="true" />
           {chatT('launcher')}
+        </button>
+        {/* Touch only: a mouse click on the circle already opens this overview with the tour. */}
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="immonation-chat"
+          onClick={() => {
+            setMenuOpen(false)
+            chatControl.current?.open('start')
+          }}
+          className={cn(
+            'bg-neutral-0 focus-visible:ring-brand-700 flex min-h-12 items-center gap-2.5 rounded-2xl rounded-br-sm border border-neutral-300 py-2.5 pr-4 pl-3.5 text-sm font-semibold whitespace-nowrap text-neutral-900 shadow-[0_12px_32px_-18px_rgba(38,36,34,0.6)] focus-visible:ring-2 focus-visible:outline-none [@media(hover:hover)_and_(pointer:fine)]:hidden',
+            ITEM_MOTION,
+            itemState,
+          )}
+        >
+          <CirclePlay className="text-brand-700 size-5" aria-hidden="true" />
+          {tourT('watch')}
         </button>
       </div>
 

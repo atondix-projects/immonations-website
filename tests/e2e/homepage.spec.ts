@@ -150,7 +150,7 @@ test('corner dock is one help button that reveals the assistant and back-to-top'
   const help = dock.getByRole('button', { name: 'Hilfe öffnen' })
   const assistant = dock.getByRole('button', { name: 'Immonation KI-Assistent öffnen' })
   const backToTop = dock.getByRole('button', { name: 'Zurück nach oben' })
-  const card = page.getByRole('region', { name: 'Finden Sie alles, was Sie suchen?' })
+  const card = page.getByRole('region', { name: 'Die Website in zwei Minuten' })
 
   // The cookie button sat in the same corner: move the pointer off the dock first.
   await page.mouse.move(0, 0)
@@ -218,7 +218,15 @@ test.describe('corner dock on touch screens', () => {
 
     await dock.getByRole('button', { name: 'Hilfe öffnen' }).tap()
     await assistant.tap()
-    await expect(page.getByRole('dialog', { name: 'Immonation KI-Assistent' })).toBeVisible()
+    const chat = page.getByRole('dialog', { name: 'Immonation KI-Assistent' })
+    await expect(chat).toBeVisible()
+    await expect(chat.getByRole('textbox')).toBeVisible()
+    await chat.getByRole('button', { name: 'Assistent schließen' }).tap()
+
+    // Without hover, the menu itself leads to the tour on the assistant's start screen.
+    await dock.getByRole('button', { name: 'Hilfe öffnen' }).tap()
+    await dock.getByRole('button', { name: 'Website-Tour ansehen' }).tap()
+    await expect(chat.getByRole('button', { name: /Video abspielen/ })).toBeVisible()
   })
 })
 
