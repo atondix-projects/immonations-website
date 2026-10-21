@@ -113,15 +113,16 @@ const TESTIMONIAL_MEDIA = {
     },
     coverClass: 'object-[center_42%]',
     review: {
-      reviewer: 'Cyber 86',
+      reviewer: 'Sandra Börschlein',
       rating: 5,
       screenshot: {
-        src: '/images/reviews/google-customer-review.png',
-        width: 509,
-        height: 513,
+        // Aufnahme vom Google-Profil (2026-10-21), nicht aus den Kundendateien.
+        src: '/images/reviews/google-sandra-boerschlein.png',
+        width: 402,
+        height: 328,
         alt: {
-          de: 'Originale Google-Bewertung zur Kundenstimme von Sandra Börschlein',
-          en: "Original Google review attached to Sandra Börschlein's customer story",
+          de: 'Originale Google-Bewertung von Sandra Börschlein',
+          en: 'Original Google review by Sandra Börschlein',
         },
       },
     },
