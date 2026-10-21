@@ -29,7 +29,7 @@ const ITEM_MOTION =
  * and, once the visitor has scrolled, a back-to-top circle.
  *
  * The website tour pops up above it once (`FirstVisitTour`); after that the video sits on
- * the Immo-KI start screen. The container carries no transform, so the chat's non-modal
+ * the Immo-KI empty conversation. The container carries no transform, so the chat's non-modal
  * dialog (`position: fixed`) still positions against the viewport.
  */
 export function CornerDock() {

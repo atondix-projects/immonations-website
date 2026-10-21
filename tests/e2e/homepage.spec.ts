@@ -174,7 +174,7 @@ test('corner dock is one help button that reveals the assistant and back-to-top'
   const chat = page.getByRole('dialog', { name: 'Immonation KI-Assistent' })
   await expect(chat).toBeVisible()
 
-  // After the first visit the tour lives on the assistant's start screen.
+  // After the first visit the tour lives in the assistant's empty conversation.
   await chat.getByRole('button', { name: /Video abspielen/ }).click()
   await expect(page.getByRole('dialog', { name: 'Willkommen bei Immonation' })).toBeVisible()
   await page.keyboard.press('Escape')

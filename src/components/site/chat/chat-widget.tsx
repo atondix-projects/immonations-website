@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
-import { ArrowRight, ArrowUpRight, RotateCcw, Send, X } from 'lucide-react'
+import { ArrowUpRight, RotateCcw, Send, X } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link, usePathname } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
@@ -17,7 +17,8 @@ export type ChatControl = { open: () => void; close: () => void }
 /**
  * The AI assistant's dialog. The launcher belongs to the caller (the corner dock): it opens
  * the dialog through `controlRef`, follows its state through `onOpenChange` and names where
- * focus returns on close. `intro` adds content to the start screen, such as the website tour.
+ * focus returns on close. It opens straight into the conversation; `intro` adds content to the
+ * empty conversation, such as the website tour.
  */
 export function ChatWidget({
   controlRef,
@@ -37,12 +38,10 @@ export function ChatWidget({
   const consent = useConsentChoice()
   const hydrated = useIsHydrated()
   const dialog = useRef<HTMLDialogElement>(null)
-  const start = useRef<HTMLButtonElement>(null)
   const input = useRef<HTMLTextAreaElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const pending = useRef<AbortController | null>(null)
   const [open, setOpen] = useState(false)
-  const [started, setStarted] = useState(false)
   const [messages, setMessages] = useState<DisplayMessage[]>([])
   const [draft, setDraft] = useState('')
   const [busy, setBusy] = useState(false)
@@ -53,8 +52,12 @@ export function ChatWidget({
   useEffect(() => {
     controlRef.current = {
       open: () => {
-        if (window.matchMedia('(min-width: 640px)').matches) dialog.current?.show()
-        else dialog.current?.showModal()
+        // Desktop: straight into the question field. Phones keep focus on the dialog, so the
+        // keyboard does not cover the suggestions before the visitor has chosen to type.
+        if (window.matchMedia('(min-width: 640px)').matches) {
+          dialog.current?.show()
+          requestAnimationFrame(() => input.current?.focus())
+        } else dialog.current?.showModal()
         setOpen(true)
         onOpenChange?.(true)
       },
@@ -84,6 +87,11 @@ export function ChatWidget({
   useEffect(() => {
     const pane = scroller.current
     if (!open || !pane) return
+    // An empty conversation reads from the top: greeting, suggestions, then the tour.
+    if (messages.length === 0 && !error) {
+      pane.scrollTo({ top: 0, behavior: 'instant' })
+      return
+    }
     if (!busy && !error && messages.at(-1)?.role === 'assistant') {
       const replies = pane.querySelectorAll<HTMLElement>('[data-chat-answer]')
       const reply = replies.item(replies.length - 1)
@@ -109,13 +117,12 @@ export function ChatWidget({
     setMessages([])
     setDraft('')
     setError('')
-    setStarted(false)
-    requestAnimationFrame(() => start.current?.focus())
+    requestAnimationFrame(() => input.current?.focus())
   }
 
   async function send(content = draft) {
     const question = content.trim()
-    if (!started || !question || question.length > 2000 || pending.current) return
+    if (!question || question.length > 2000 || pending.current) return
     const controller = new AbortController()
     pending.current = controller
     const history: ChatMessage[] = [...messages, { role: 'user' as const, content: question }]
@@ -198,7 +205,7 @@ export function ChatWidget({
           returnFocusRef.current?.focus()
         }}
         onKeyDown={(event) => {
-          // A video overlay opened from the start screen handles its own Escape first.
+          // A video overlay opened from the empty conversation handles its own Escape first.
           if (event.key === 'Escape' && !event.defaultPrevented) {
             event.preventDefault()
             dialog.current?.close()
@@ -234,229 +241,199 @@ export function ChatWidget({
               <X className="size-5" aria-hidden="true" />
             </Button>
           </header>
-          {!started ? (
-            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-6">
-              <div className="my-auto">
-                <p className="max-w-[16ch] font-serif text-[30px] leading-[1.15] font-medium text-balance">
-                  {propertyPage ? t('propertyGreeting') : t('greeting')}
-                </p>
-                <p className="mt-3 max-w-[34ch] text-sm leading-relaxed text-neutral-700">
-                  {propertyPage ? t('propertyHelp') : t('help')}
-                </p>
-                {intro ? <div className="mt-5">{intro}</div> : null}
-              </div>
-              <div className="mt-6">
-                <Button
-                  ref={start}
-                  type="button"
-                  onClick={() => {
-                    setStarted(true)
-                    requestAnimationFrame(() => input.current?.focus())
-                  }}
-                  className="bg-brand-700 hover:bg-brand-800 min-h-12 w-full justify-between rounded-none px-4 text-base text-white"
-                >
-                  {t('start')}
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Button>
-                <p className="mt-3 text-xs leading-relaxed text-neutral-500">
-                  {t.rich('notice', {
-                    privacy: (chunks) => (
-                      <Link
-                        href="/privacy"
-                        className="hover:text-brand-700 underline underline-offset-2"
+          <>
+            <div
+              ref={scroller}
+              className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5"
+            >
+              {messages.length === 0 ? (
+                <div className="animate-chat-message motion-reduce:animate-none">
+                  <p className="max-w-[20ch] font-serif text-[26px] leading-tight font-medium text-balance">
+                    {propertyPage ? t('propertyGreeting') : t('greeting')}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-neutral-600">
+                    {propertyPage ? t('propertyHelp') : t('help')}
+                  </p>
+                  <div className="mt-6 divide-y divide-neutral-200 border-y border-neutral-200">
+                    {(propertyPage
+                      ? (['special', 'facts', 'viewing'] as const)
+                      : (['sell', 'properties', 'contact'] as const)
+                    ).map((key) => (
+                      <Button
+                        key={key}
+                        type="button"
+                        variant="ghost"
+                        onClick={() => void send(t(`suggestions.${key}`))}
+                        className="group hover:text-brand-700 min-h-14 w-full justify-between gap-4 rounded-none px-0 py-3 text-left text-sm whitespace-normal hover:bg-transparent"
                       >
-                        {chunks}
-                      </Link>
-                    ),
-                  })}
-                </p>
-              </div>
-            </div>
-          ) : (
-            <>
-              <div
-                ref={scroller}
-                className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5"
-              >
-                {messages.length === 0 ? (
-                  <div className="animate-chat-message motion-reduce:animate-none">
-                    <p className="max-w-[20ch] font-serif text-[26px] leading-tight font-medium text-balance">
-                      {propertyPage ? t('propertyGreeting') : t('greeting')}
-                    </p>
-                    <p className="mt-3 text-sm leading-relaxed text-neutral-600">
-                      {propertyPage ? t('propertyHelp') : t('help')}
-                    </p>
-                    <div className="mt-6 divide-y divide-neutral-200 border-y border-neutral-200">
-                      {(propertyPage
-                        ? (['special', 'facts', 'viewing'] as const)
-                        : (['sell', 'properties', 'contact'] as const)
-                      ).map((key) => (
-                        <Button
-                          key={key}
-                          type="button"
-                          variant="ghost"
-                          onClick={() => void send(t(`suggestions.${key}`))}
-                          className="group hover:text-brand-700 min-h-14 w-full justify-between gap-4 rounded-none px-0 py-3 text-left text-sm whitespace-normal hover:bg-transparent"
+                        <span>{t(`suggestions.${key}`)}</span>
+                        <ArrowUpRight
+                          className="size-4 shrink-0 text-neutral-500 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                          aria-hidden="true"
+                        />
+                      </Button>
+                    ))}
+                  </div>
+                  {intro ? <div className="mt-6">{intro}</div> : null}
+                  <p className="mt-4 text-xs leading-relaxed text-neutral-500">
+                    {t.rich('notice', {
+                      privacy: (chunks) => (
+                        <Link
+                          href="/privacy"
+                          className="hover:text-brand-700 underline underline-offset-2"
                         >
-                          <span>{t(`suggestions.${key}`)}</span>
-                          <ArrowUpRight
-                            className="size-4 shrink-0 text-neutral-500 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-                            aria-hidden="true"
-                          />
-                        </Button>
-                      ))}
-                    </div>
-                  </div>
-                ) : null}
-                <div
-                  role="log"
-                  aria-label={t('conversation')}
-                  aria-live="polite"
-                  aria-relevant="additions text"
-                  className="space-y-5"
-                >
-                  {messages.map((message, index) => (
-                    <div
-                      key={index}
-                      data-chat-answer={message.role === 'assistant' ? '' : undefined}
-                      className="animate-chat-message motion-reduce:animate-none"
-                    >
-                      {message.role === 'user' ? (
-                        <div className="ml-5 bg-neutral-100 px-3 py-2.5">
-                          <p className="sr-only">{t('you')}</p>
-                          <p className="text-[15px] leading-relaxed wrap-anywhere whitespace-pre-wrap">
-                            {message.content}
-                          </p>
-                        </div>
-                      ) : (
-                        <div>
-                          <div className="mb-2 flex items-center gap-2">
-                            <ImmonationMark className="h-5" />
-                            <p className="text-sm font-medium">{t('assistant')}</p>
-                          </div>
-                          <p className="text-[15px] leading-[1.65] wrap-anywhere whitespace-pre-wrap">
-                            {message.content}
-                          </p>
-                          {message.sources?.length ? (
-                            <div className="mt-3">
-                              <p className="text-sm text-neutral-600">{t('sources')}</p>
-                              <ul className="mt-1 space-y-1">
-                                {message.sources.map((source) => (
-                                  <li key={source.id}>
-                                    <a
-                                      href={source.url}
-                                      className="group text-brand-700 inline-flex items-start gap-2 py-1 text-sm leading-relaxed underline-offset-4 hover:underline"
-                                    >
-                                      <ArrowUpRight
-                                        className="mt-1 size-3.5 shrink-0"
-                                        aria-hidden="true"
-                                      />
-                                      <span>{source.title}</span>
-                                    </a>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          ) : null}
-                        </div>
-                      )}
-                    </div>
-                  ))}
+                          {chunks}
+                        </Link>
+                      ),
+                    })}
+                  </p>
                 </div>
-                {busy ? (
-                  <div
-                    role="status"
-                    className="animate-chat-message mt-6 motion-reduce:animate-none"
-                  >
-                    <div className="flex items-center gap-2">
-                      <ImmonationMark className="h-5" />
-                      <span className="text-sm font-medium">{t('assistant')}</span>
-                    </div>
-                    <div className="mt-3 flex items-center gap-3">
-                      <span aria-hidden="true" className="flex h-5 items-center gap-1.5">
-                        <span className="animate-chat-dot bg-brand-700 size-1.5 rounded-full motion-reduce:animate-none" />
-                        <span className="animate-chat-dot bg-brand-700 size-1.5 rounded-full [animation-delay:150ms] motion-reduce:animate-none" />
-                        <span className="animate-chat-dot bg-brand-700 size-1.5 rounded-full [animation-delay:300ms] motion-reduce:animate-none" />
-                      </span>
-                      <span className="text-sm leading-relaxed text-neutral-600">
-                        {slow ? t('thinkingSlow') : t('thinking')}
-                      </span>
-                    </div>
-                  </div>
-                ) : null}
-                {error ? (
-                  <div
-                    role="alert"
-                    className="animate-chat-message mt-5 bg-neutral-50 p-4 text-sm leading-relaxed text-neutral-700 motion-reduce:animate-none"
-                  >
-                    {error}
-                  </div>
-                ) : null}
-              </div>
-              <form
-                onSubmit={(event) => {
-                  event.preventDefault()
-                  void send()
-                }}
-                className="shrink-0 px-4 pt-3"
+              ) : null}
+              <div
+                role="log"
+                aria-label={t('conversation')}
+                aria-live="polite"
+                aria-relevant="additions text"
+                className="space-y-5"
               >
-                <div className="focus-within:border-brand-700 flex items-end gap-1 border border-neutral-300 bg-neutral-50 p-1 transition-colors duration-150 motion-reduce:transition-none">
-                  <label htmlFor="chat-question" className="sr-only">
-                    {t('question')}
-                  </label>
-                  <textarea
-                    ref={input}
-                    id="chat-question"
-                    value={draft}
-                    onChange={(event) => setDraft(event.target.value)}
-                    maxLength={2000}
-                    rows={1}
-                    disabled={busy}
-                    placeholder={propertyPage ? t('propertyPlaceholder') : t('placeholder')}
-                    onKeyDown={(event) => {
-                      if (
-                        event.key === 'Enter' &&
-                        !event.shiftKey &&
-                        !event.nativeEvent.isComposing
-                      ) {
-                        event.preventDefault()
-                        void send()
-                      }
-                    }}
-                    className="focus-visible:ring-brand-700 block field-sizing-content max-h-32 min-h-11 min-w-0 flex-1 resize-none bg-transparent px-2 py-2.5 text-base leading-6 text-neutral-900 outline-none placeholder:text-neutral-600 focus-visible:ring-2 focus-visible:ring-inset disabled:opacity-60"
-                  />
-                  <Button
-                    type="submit"
-                    aria-label={t('send')}
-                    disabled={busy || !draft.trim()}
-                    className="bg-brand-700 hover:bg-brand-800 size-11 shrink-0 rounded-none text-white disabled:bg-neutral-100 disabled:text-neutral-500 disabled:opacity-100"
+                {messages.map((message, index) => (
+                  <div
+                    key={index}
+                    data-chat-answer={message.role === 'assistant' ? '' : undefined}
+                    className="animate-chat-message motion-reduce:animate-none"
                   >
-                    {busy ? (
-                      <span
-                        aria-hidden="true"
-                        className="size-4 animate-spin rounded-full border-2 border-neutral-300 border-t-neutral-700 motion-reduce:animate-none"
-                      />
+                    {message.role === 'user' ? (
+                      <div className="ml-5 bg-neutral-100 px-3 py-2.5">
+                        <p className="sr-only">{t('you')}</p>
+                        <p className="text-[15px] leading-relaxed wrap-anywhere whitespace-pre-wrap">
+                          {message.content}
+                        </p>
+                      </div>
                     ) : (
-                      <Send className="size-4" aria-hidden="true" />
+                      <div>
+                        <div className="mb-2 flex items-center gap-2">
+                          <ImmonationMark className="h-5" />
+                          <p className="text-sm font-medium">{t('assistant')}</p>
+                        </div>
+                        <p className="text-[15px] leading-[1.65] wrap-anywhere whitespace-pre-wrap">
+                          {message.content}
+                        </p>
+                        {message.sources?.length ? (
+                          <div className="mt-3">
+                            <p className="text-sm text-neutral-600">{t('sources')}</p>
+                            <ul className="mt-1 space-y-1">
+                              {message.sources.map((source) => (
+                                <li key={source.id}>
+                                  <a
+                                    href={source.url}
+                                    className="group text-brand-700 inline-flex items-start gap-2 py-1 text-sm leading-relaxed underline-offset-4 hover:underline"
+                                  >
+                                    <ArrowUpRight
+                                      className="mt-1 size-3.5 shrink-0"
+                                      aria-hidden="true"
+                                    />
+                                    <span>{source.title}</span>
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ) : null}
+                      </div>
                     )}
-                  </Button>
+                  </div>
+                ))}
+              </div>
+              {busy ? (
+                <div role="status" className="animate-chat-message mt-6 motion-reduce:animate-none">
+                  <div className="flex items-center gap-2">
+                    <ImmonationMark className="h-5" />
+                    <span className="text-sm font-medium">{t('assistant')}</span>
+                  </div>
+                  <div className="mt-3 flex items-center gap-3">
+                    <span aria-hidden="true" className="flex h-5 items-center gap-1.5">
+                      <span className="animate-chat-dot bg-brand-700 size-1.5 rounded-full motion-reduce:animate-none" />
+                      <span className="animate-chat-dot bg-brand-700 size-1.5 rounded-full [animation-delay:150ms] motion-reduce:animate-none" />
+                      <span className="animate-chat-dot bg-brand-700 size-1.5 rounded-full [animation-delay:300ms] motion-reduce:animate-none" />
+                    </span>
+                    <span className="text-sm leading-relaxed text-neutral-600">
+                      {slow ? t('thinkingSlow') : t('thinking')}
+                    </span>
+                  </div>
                 </div>
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs text-neutral-600">{t('answerNote')}</p>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    aria-label={t('clear')}
-                    title={t('clear')}
-                    onClick={clear}
-                    className="size-11 shrink-0 rounded-none text-neutral-500"
-                  >
-                    <RotateCcw className="size-3.5" aria-hidden="true" />
-                  </Button>
+              ) : null}
+              {error ? (
+                <div
+                  role="alert"
+                  className="animate-chat-message mt-5 bg-neutral-50 p-4 text-sm leading-relaxed text-neutral-700 motion-reduce:animate-none"
+                >
+                  {error}
                 </div>
-              </form>
-            </>
-          )}
+              ) : null}
+            </div>
+            <form
+              onSubmit={(event) => {
+                event.preventDefault()
+                void send()
+              }}
+              className="shrink-0 px-4 pt-3"
+            >
+              <div className="focus-within:border-brand-700 flex items-end gap-1 border border-neutral-300 bg-neutral-50 p-1 transition-colors duration-150 motion-reduce:transition-none">
+                <label htmlFor="chat-question" className="sr-only">
+                  {t('question')}
+                </label>
+                <textarea
+                  ref={input}
+                  id="chat-question"
+                  value={draft}
+                  onChange={(event) => setDraft(event.target.value)}
+                  maxLength={2000}
+                  rows={1}
+                  disabled={busy}
+                  placeholder={propertyPage ? t('propertyPlaceholder') : t('placeholder')}
+                  onKeyDown={(event) => {
+                    if (
+                      event.key === 'Enter' &&
+                      !event.shiftKey &&
+                      !event.nativeEvent.isComposing
+                    ) {
+                      event.preventDefault()
+                      void send()
+                    }
+                  }}
+                  className="focus-visible:ring-brand-700 block field-sizing-content max-h-32 min-h-11 min-w-0 flex-1 resize-none bg-transparent px-2 py-2.5 text-base leading-6 text-neutral-900 outline-none placeholder:text-neutral-600 focus-visible:ring-2 focus-visible:ring-inset disabled:opacity-60"
+                />
+                <Button
+                  type="submit"
+                  aria-label={t('send')}
+                  disabled={busy || !draft.trim()}
+                  className="bg-brand-700 hover:bg-brand-800 size-11 shrink-0 rounded-none text-white disabled:bg-neutral-100 disabled:text-neutral-500 disabled:opacity-100"
+                >
+                  {busy ? (
+                    <span
+                      aria-hidden="true"
+                      className="size-4 animate-spin rounded-full border-2 border-neutral-300 border-t-neutral-700 motion-reduce:animate-none"
+                    />
+                  ) : (
+                    <Send className="size-4" aria-hidden="true" />
+                  )}
+                </Button>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs text-neutral-600">{t('answerNote')}</p>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  aria-label={t('clear')}
+                  title={t('clear')}
+                  onClick={clear}
+                  className="size-11 shrink-0 rounded-none text-neutral-500"
+                >
+                  <RotateCcw className="size-3.5" aria-hidden="true" />
+                </Button>
+              </div>
+            </form>
+          </>
           <footer className="flex shrink-0 items-center justify-between gap-2 border-t border-neutral-200 px-4 text-xs">
             <Link
               href="/contact"
