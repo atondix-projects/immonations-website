@@ -75,7 +75,7 @@
 - Einzelne Stimmen: `/de/stimme/{slug}` ↔ `/en/testimonial/{slug}`
 - Referenzgeschichten: `/de/referenzen/{slug}` ↔ `/en/references/{slug}`
 
-Der Referenz-Hub umfasst 29 archivierte Referenzobjekte aus 13 Orten. Jede Referenz ist nach Stadt, Objektart und Merkmal eingeordnet und besitzt drei optimierte Bilder, bilinguale Detailinhalte sowie eine getrennte Kennzeichnung gegenüber aktuellen Angeboten. Exakte Straßenadressen, nicht freigegebene Kennzahlen und ungeklärte Ergebnisvarianten werden nicht veröffentlicht.
+Der Referenz-Hub umfasst 31 archivierte Referenzobjekte aus 13 Orten. Jede Referenz ist nach Stadt, Objektart und Merkmal eingeordnet und besitzt drei optimierte Bilder, bilinguale Detailinhalte sowie eine getrennte Kennzeichnung gegenüber aktuellen Angeboten. Exakte Straßenadressen, nicht freigegebene Kennzahlen und ungeklärte Ergebnisvarianten werden nicht veröffentlicht.
 
 `/seo` ist nicht indexierbar. Die 103 Stadtteilpfade sind technisch vorbereitet, bleiben aber bis zur Prüfung individueller lokaler Fakten auf `noindex` und außerhalb der Sitemaps. Alle veröffentlichten Seiten besitzen kanonische URLs, reziproke Sprachalternativen und strukturierte Daten.
 

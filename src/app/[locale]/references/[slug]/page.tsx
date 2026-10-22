@@ -172,7 +172,7 @@ export default async function ReferenceDetailPage({
             </p>
           </div>
           <p className="max-w-[62ch] text-lg leading-[1.7] text-pretty lg:justify-self-end">
-            {reference.narrative.startingPoint[locale]}
+            {(reference.summary ?? reference.narrative.startingPoint)[locale]}
           </p>
         </div>
         <ReferenceDetailGallery reference={reference} locale={locale} />
