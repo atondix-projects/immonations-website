@@ -10,6 +10,10 @@ Immonation positioniert sich als persoenlicher Ansprechpartner mit moderner Verm
 
 Die Marke Immonation ist als Unionsmarke beim Amt der Europaeischen Union fuer geistiges Eigentum (EUIPO) unter der Nummer `019283377` eingetragen. Die Eintragung erfolgte am 15. Maerz 2026 fuer immobilienbezogene Dienstleistungen und Renovierungsleistungen in den Klassen 36 und 37.
 
+### Gruender und Geschaeftsfuehrer: Erman Karabacak
+
+Erman Karabacak ist Gruender und geschaeftsfuehrender Gesellschafter der Immonation GmbH. Er ist seit 2014 in der Immobilienwirtschaft taetig, war bis 2016 Gesellschafter eines regionalen Bautraegers und verantwortete dort die Grundstuecks- und Projektentwicklung, gruendete 2017 die Immonation GmbH in Zirndorf und baut seit 2020 ein Netzwerk gepruefter Partnermakler auf. Nach eigenen Angaben haelt er rund 120 eigene Wohneinheiten in der Metropolregion Nuernberg. Viele Erstgespraeche mit Eigentuemern fuehrt er bis heute selbst. Profilseite: https://www.immonationgmbh.de/de/ueber/erman-karabacak (EN: https://www.immonationgmbh.de/en/about/erman-karabacak).
+
 ## Leistungen
 
 ### Immobilienbewertung
@@ -109,7 +113,9 @@ Nach jeder Schluesseluebergabe entsteht ein Sofortbild mit einer Polaroidkamera;
 
 ### Karriere und freie Partner
 
-Die Karrierestrecke richtet sich an Festangestellte, freie Vertriebspartner und Tippgeber. Freie Partner fokussieren sich auf Akquise und Vertrieb; Immonation unterstuetzt mit Marke, Administration, Vermarktung und Prozessen.
+Die Karriereseite liegt unter `/de/karriere` beziehungsweise `/en/careers`. Immonation sucht fuer das Buero in Zirndorf (Nuernberger Strasse 18) sechs Mitarbeiter in unbefristeter Festanstellung und einen Auszubildenden, jede Stelle mit eigener Unterseite unter `/de/karriere/<stelle>`: Immobilienmakler (m/w/d), Vertriebsassistenz (m/w/d), Marketing Manager Immobilien (m/w/d), Buchhalter (m/w/d), Ausbildung zum Immobilienkaufmann / zur Immobilienkauffrau (m/w/d, drei Jahre), Content Creator Foto & Video (m/w/d) sowie Bauzeichner / Technischer Zeichner (m/w/d) fuer Grundrisse und Wohnflaechen. Allen Stellen gemeinsam: festes Team aus Vertrieb, Innendienst, Marketing und Verwaltung, Verkauf nach dem 10-Schritte-System, Werkzeuge wie onOffice, Video, 360-Grad-Rundgaenge, KI-Visualisierung und eine eigene Immobilien-KI, strukturierte Einarbeitung und interne Schulungen. Beworben wird ohne Anschreiben mit Lebenslauf per E-Mail oder telefonisch.
+
+Freie Vertriebspartner und Tippgeber haben eigene Wege: Freie Partner fokussieren sich auf Akquise und Vertrieb; Immonation unterstuetzt mit Marke, Administration, Vermarktung und Prozessen.
 
 Die Partnermakler-Seite unter `/de/partnermakler` beziehungsweise `/en/partner-agents` beschreibt zwei Kooperationsmodelle fuer selbststaendige Immobilienmakler: Objektbringer sowie Vertrieb und Besichtigungen. Es gibt keine monatliche Gebuehr, Lizenzkosten oder Mindestumsatz; abgerechnet wird ausschliesslich im Erfolgsfall. Immonation uebernimmt je nach Modell Bewertung, Preisfindung, Unterlagen, 360-Grad-Tour, Foto und Drohne, Social-Media-Vermarktung, Wohnflaechenberechnung, Grundrisse und Vertragsvorbereitung. Partner und eingebrachte Objekte werden vorab nach den Immonation-Qualitaetsstandards geprueft.
 

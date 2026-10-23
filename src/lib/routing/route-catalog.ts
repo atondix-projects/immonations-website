@@ -1,5 +1,6 @@
 import { PATHNAMES } from '@/i18n/pathnames'
 import { LOCAL_SALE_PAGES, type LocalSalePage } from '@/content/local-sales'
+import { JOBS } from '@/lib/content/jobs'
 import { REFERENCE_IDS } from '@/lib/content/references'
 
 export type CatalogLocale = 'de' | 'en'
@@ -48,6 +49,7 @@ const STATIC_ROUTES: StaticRouteDefinition[] = [
   route('faq', '/faq', 1, 'published', 0.7, 'monthly'),
   route('downloads', '/downloads', 1, 'published', 0.5, 'monthly'),
   route('about', '/about', 1, 'published', 0.6, 'monthly'),
+  route('about:erman-karabacak', '/about/erman-karabacak', 1, 'published', 0.6, 'monthly'),
   route('magazine', '/magazine', 1, 'published', 0.6, 'monthly'),
   route('references', '/references', 1, 'published', 0.8, 'monthly'),
   route('sold', '/sold', 1, 'published', 0.7, 'monthly'),
@@ -62,6 +64,7 @@ const STATIC_ROUTES: StaticRouteDefinition[] = [
   route('imprint', '/imprint', 1, 'published', 0.3, 'yearly'),
   route('privacy', '/privacy', 1, 'published', 0.3, 'yearly'),
   route('terms', '/terms', 1, 'published', 0.3, 'yearly'),
+  route('withdrawal', '/withdrawal', 1, 'published', 0.3, 'yearly'),
   route('directions', '/directions', 4, 'published', 0.4, 'yearly'),
   route('staging', '/staging', 1, 'published', 0.7, 'monthly'),
   route('video', '/video', 4, 'published', 0.5, 'monthly'),
@@ -398,6 +401,18 @@ const DYNAMIC_ROUTES: RouteRecord[] = [
   ),
   ...REFERENCE_IDS.map((slug) =>
     dynamicRoute(`reference:${slug}`, '/references/[slug]', { slug }, {}, 1, 0.7),
+  ),
+  // Besetzte Stellen bleiben erreichbar, fallen aber aus Index und Sitemap.
+  ...JOBS.map((job) =>
+    dynamicRoute(
+      `job:${job.id}`,
+      '/careers/[slug]',
+      { slug: job.slugs.de },
+      { en: { slug: job.slugs.en } },
+      1,
+      0.6,
+      job.status === 'open' ? 'published' : 'phased',
+    ),
   ),
 ]
 

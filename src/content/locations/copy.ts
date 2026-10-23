@@ -32,7 +32,7 @@ const LOCATION_HUB_COPY: Record<LocationHubSlug, Record<Locale, LocationHubCopy>
         },
         {
           heading: 'Was wir in Zirndorf verkauft haben',
-          body: 'In Zirndorf haben wir Einfamilienhäuser, ein Reihenmittelhaus, eine Gartenwohnung und eine Gewerbeimmobilie verkauft. Markus Burkhard erzählt weiter unten, wie sein Verkauf abgelaufen ist.',
+          body: 'In Zirndorf haben wir Einfamilienhäuser, ein Reihenmittelhaus, eine Gartenwohnung und eine Gewerbeimmobilie verkauft. Markus Burkhardt erzählt weiter unten, wie sein Verkauf abgelaufen ist.',
         },
       ],
       faq: [
@@ -65,7 +65,7 @@ const LOCATION_HUB_COPY: Record<LocationHubSlug, Record<Locale, LocationHubCopy>
         },
         {
           heading: 'What we have sold in Zirndorf',
-          body: 'In Zirndorf we have sold detached houses, a mid-terrace house, a garden flat and a commercial property. Further down, Markus Burkhard describes how his sale went.',
+          body: 'In Zirndorf we have sold detached houses, a mid-terrace house, a garden flat and a commercial property. Further down, Markus Burkhardt describes how his sale went.',
         },
       ],
       faq: [

@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { ImmonationMark } from '@/components/site/brand/immonation-mark'
+import { PROVENEXPERT_SEAL } from '@/lib/content/review-portals'
 
 const LINK_CLASSES =
   'text-[15px] leading-snug text-neutral-400 transition-colors hover:text-white focus-visible:text-white focus-visible:underline focus-visible:outline-none'
@@ -68,6 +69,22 @@ export async function SiteFooter() {
                 height={282}
                 className="h-16 w-auto object-contain"
               />
+              {/* Live von ProvenExpert, damit das Siegel neue Bewertungen selbst nachzieht. */}
+              <a
+                href={PROVENEXPERT_SEAL.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="focus-visible:ring-brand-500 focus-visible:ring-2 focus-visible:outline-none"
+              >
+                <Image
+                  src={PROVENEXPERT_SEAL.src}
+                  alt={t('badges.provenexpertAlt')}
+                  width={PROVENEXPERT_SEAL.width}
+                  height={PROVENEXPERT_SEAL.height}
+                  unoptimized
+                  className="h-28 w-auto"
+                />
+              </a>
             </div>
           </div>
 
@@ -201,7 +218,7 @@ export async function SiteFooter() {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="text-sm text-neutral-600">{t('copyright', { year })}</span>
           </div>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link
               href="/imprint"
               className="text-sm text-neutral-600 transition-colors hover:text-white"
@@ -219,6 +236,12 @@ export async function SiteFooter() {
               className="text-sm text-neutral-600 transition-colors hover:text-white"
             >
               {t('terms')}
+            </Link>
+            <Link
+              href="/withdrawal"
+              className="text-sm text-neutral-600 transition-colors hover:text-white"
+            >
+              {t('withdrawal')}
             </Link>
           </div>
         </div>

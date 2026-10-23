@@ -338,6 +338,38 @@ written.
   - [ ] Not scheduled: individual text for the 119 district pages, annual market report,
     `RealEstateAgent`/`RealEstateListing` schema, (VideoObject: done; per-person bylines decided against, 2026-09-23.)
 
+## Founder page Erman Karabacak (received 2026-10-22)
+
+Built at `/ueber/erman-karabacak` · `/about/erman-karabacak` from the client's HTML draft;
+copy in `FounderPage`, non-text facts in `src/lib/content/founder.ts`.
+
+- [x] **LinkedIn profile URL** → `FOUNDER.linkedinUrl` (supplied 2026-10-22); drives both
+  LinkedIn buttons and the Person `sameAs`.
+- Dropped 2026-10-23: the practice story „Aus reinem Boden wurde ein Zuhause" (the brief's
+  11th H2, with before/after photos). Its town and unit count were placeholders in the brief
+  and public research found neither, so the page ships with 10 H2. Re-adding it needs the
+  client's facts plus the copy from the original brief.
+- [ ] Client claims recorded as unverified in `provenance.ts`: ≈120 own residential units,
+  1,000+ LinkedIn contacts.
+- Deliberate deviations: the four-seal JPG is not used (F.A.Z./Capital seals are licensed, the
+  Capital seal reads „gültig bis 10/25") — the awards are a text list linking to
+  `/auszeichnungen`; the Google figure is the live/confirmed value (223 · 4,9), not „über 230";
+  the meta title ends „· Immonation" via the layout template instead of „| Immonation".
+
+## Karriere / Stellenangebote (received 2026-10-22, docx dated 2026-10-05)
+
+Hub `/karriere` · `/careers` plus seven job pages under `/karriere/[slug]` · `/careers/[slug]`
+with `JobPosting` JSON-LD; copy in `CareersPage`, records in `src/lib/content/jobs.ts`.
+
+- [ ] **Postings run until 2030-12-31** (`validThrough`; the jobs are advertised permanently,
+  decided 2026-10-23). When a position is filled, set it to `status: 'filled'`.
+- [ ] **WhatsApp number** for applications — none exists in the codebase; only email and phone
+  are offered.
+- Decided 2026-10-22 by the user: no Ansprechpartner block and no upload form — applications
+  go by email (job title in the subject) or phone. „Zertifizierte Wohnflächen" (Bauzeichner)
+  stays as the client wrote it. The old „Freie Vertriebspartner / 20 %
+  Provision" section was replaced by the docx copy, only the `/partnermakler` teaser remains.
+
 ## P2 — product decisions (taken 2026-09-03)
 
 All four were decided on 2026-09-03. They are now scoped work, not open questions. None should

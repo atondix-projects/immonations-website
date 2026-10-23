@@ -13,6 +13,7 @@
  */
 
 import type { VideoCaptionTrack } from '@/components/site/video-dialog'
+import type { ReferenceId } from '@/lib/content/references'
 
 type TestimonialVideo = {
   src: string
@@ -83,15 +84,15 @@ const TESTIMONIAL_MEDIA = {
       },
     },
   },
-  'markus-burkhard': {
-    image: '/images/testimonials/markus-burkhard.webp',
+  'markus-burkhardt': {
+    image: '/images/testimonials/markus-burkhardt.webp',
     video: {
-      src: '/videos/testimonials/markus-burkhard.mp4',
+      src: '/videos/testimonials/markus-burkhardt.mp4',
       ...PORTRAIT_VIDEO,
-      captions: germanCaptions('markus-burkhard'),
+      captions: germanCaptions('markus-burkhardt'),
     },
     review: {
-      reviewer: 'Markus Burkhard',
+      reviewer: 'Markus Burkhardt',
       rating: 5,
       screenshot: {
         src: '/images/reviews/google-markus-burkhardt.png',
@@ -127,12 +128,12 @@ const TESTIMONIAL_MEDIA = {
       },
     },
   },
-  'andres-gugel': {
-    image: '/images/testimonials/andres-gugel.webp',
+  'andreas-gugel': {
+    image: '/images/testimonials/andreas-gugel.webp',
     video: {
-      src: '/videos/testimonials/andres-gugel.mp4',
+      src: '/videos/testimonials/andreas-gugel.mp4',
       ...PORTRAIT_VIDEO,
-      captions: germanCaptions('andres-gugel'),
+      captions: germanCaptions('andreas-gugel'),
     },
     coverClass: 'object-[center_38%]',
   },
@@ -152,8 +153,8 @@ export const TESTIMONIAL_IDS = Object.keys(TESTIMONIAL_MEDIA) as TestimonialId[]
 export type StoryId =
   | 'viktor-emter'
   | 'sandra-boerschlein'
-  | 'markus-burkhard'
-  | 'andres-gugel'
+  | 'markus-burkhardt'
+  | 'andreas-gugel'
   | 'herr-sippel'
   | 'frau-hartmann'
 
@@ -161,8 +162,8 @@ export type StoryId =
 export const HOME_STORY_IDS = [
   'viktor-emter',
   'sandra-boerschlein',
-  'markus-burkhard',
-  'andres-gugel',
+  'markus-burkhardt',
+  'andreas-gugel',
 ] as const satisfies readonly StoryId[]
 
 /** Textinhalt einer Verkaufsgeschichte, gelesen aus `Testimonials.items`. */
@@ -222,7 +223,7 @@ export function homeStories(items: TestimonialStory[]): TestimonialStory[] {
 const SELLER_GUIDE_STORIES: Record<string, StoryId | null> = {
   'sell-house': 'herr-sippel',
   'sell-apartment': 'sandra-boerschlein',
-  'sell-land': 'andres-gugel',
+  'sell-land': 'andreas-gugel',
   'sell-apartment-building': null,
 }
 
@@ -236,7 +237,7 @@ export function storyForSellerGuide(translationKey: string): StoryId | null {
  * Material (Frau Berthold) besteht aus einem Foto ohne freigegebenen Text.
  */
 const LOCATION_STORIES: Record<string, StoryId | null> = {
-  zirndorf: 'markus-burkhard',
+  zirndorf: 'markus-burkhardt',
   nuernberg: 'frau-hartmann',
   erlangen: 'herr-sippel',
   fuerth: null,
@@ -245,4 +246,18 @@ const LOCATION_STORIES: Record<string, StoryId | null> = {
 
 export function storyForLocation(slug: string): StoryId | null {
   return LOCATION_STORIES[slug] ?? null
+}
+
+/**
+ * Kundenstimme zu genau dem verkauften Objekt einer Referenz. Nur eintragen,
+ * wenn feststeht, dass die Person dieses Objekt verkauft hat — Andreas Gugel
+ * ist der Verkäufer des Gewerbegrundstücks Carl-Benz-Straße in Zirndorf. Die
+ * Straße bleibt wie bei allen Referenzen aus dem öffentlichen Text heraus.
+ */
+const REFERENCE_STORIES: Partial<Record<ReferenceId, StoryId>> = {
+  'zirndorf-carl-benz': 'andreas-gugel',
+}
+
+export function storyForReference(id: ReferenceId): StoryId | null {
+  return REFERENCE_STORIES[id] ?? null
 }

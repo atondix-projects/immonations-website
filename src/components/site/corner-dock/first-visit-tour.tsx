@@ -168,7 +168,7 @@ export function FirstVisitTour({
       aria-labelledby={titleId}
       inert={!open}
       className={cn(
-        'bg-neutral-0 absolute right-0 bottom-full mb-3 w-[min(20rem,calc(100vw-2rem))] border border-neutral-200 p-4 text-neutral-900 shadow-[0_24px_60px_-28px_rgba(38,36,34,0.55)] transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none sm:p-5',
+        'bg-neutral-0 absolute right-0 bottom-full mb-3 w-[min(28rem,calc(100vw-2rem))] border border-neutral-200 p-4 text-neutral-900 shadow-[0_24px_60px_-28px_rgba(38,36,34,0.55)] transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none sm:p-5',
         open ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-2 opacity-0',
       )}
     >
