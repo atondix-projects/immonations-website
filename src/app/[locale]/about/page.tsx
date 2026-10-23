@@ -6,16 +6,19 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
 import { JsonLd } from '@/components/site/json-ld'
-import { breadcrumbList, organization } from '@/lib/seo/jsonld'
+import { breadcrumbList, faqPage, organization } from '@/lib/seo/jsonld'
 import { formatGoogleRating, getGoogleRatingSummary } from '@/lib/content/google-reviews'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { PageHero } from '@/components/site/templates/page-hero'
 import { CtaBand } from '@/components/site/templates/cta-band'
+import { FaqSection, type FaqItem } from '@/components/site/templates/faq-section'
+import { AboutHistory, AboutPlace, AboutProof } from '@/components/site/about/about-story-sections'
 import { SITE } from '@/lib/seo/site'
 import { localizePath } from '@/lib/seo/routes'
 import { Link } from '@/i18n/navigation'
 import { TrademarkCertificate } from '@/components/site/trademark-certificate'
 import { Awards } from '@/components/site/home/awards'
+import { FOUNDER } from '@/lib/content/founder'
 
 export const dynamic = 'force-static'
 
@@ -59,7 +62,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
   const t = await getTranslations('AboutPage')
   const nav = await getTranslations('Nav')
+  const founder = await getTranslations('FounderPage')
   const values = t.raw('values.items') as ValueItem[]
+  const faqItems = t.raw('faq.items') as FaqItem[]
   const googleRating = await getGoogleRatingSummary()
   const language = locale === 'en' ? 'en' : 'de'
   const ratingValues = {
@@ -86,16 +91,51 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             { name: nav('about'), url: `${SITE.url}/${locale}${path}` },
           ]),
           organization({ locale, url: SITE.url, name: SITE.legalName }),
+          faqPage(faqItems),
         ]}
       />
 
       <PageHero eyebrow={t('eyebrow')} title={t('title')} lede={t('lede')} />
 
-      <section className="border-border border-t py-12 md:py-16">
+      <section id="gruender" className="border-border border-t py-12 md:py-16">
         <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
-          <p className="text-muted-foreground max-w-[68ch] text-lg leading-8">{t('body')}</p>
+          <Link
+            href="/about/erman-karabacak"
+            className="group border-border hover:border-brand-300 grid items-center gap-6 border p-5 transition-colors sm:grid-cols-[140px_1fr_auto] md:gap-9 md:p-7"
+          >
+            <Image
+              src={FOUNDER.portrait.src}
+              alt={founder('hero.portraitAlt')}
+              width={FOUNDER.portrait.width}
+              height={FOUNDER.portrait.height}
+              sizes="140px"
+              className="h-auto w-[120px] bg-neutral-800 sm:w-full"
+            />
+            <div className="min-w-0">
+              <p className="text-brand-700 text-[11px] font-semibold tracking-[0.2em] uppercase">
+                {founder('aboutTeaser.eyebrow')}
+              </p>
+              <h2 className="mt-2 font-serif text-3xl leading-tight font-semibold">
+                {founder('aboutTeaser.title')}
+              </h2>
+              <p className="text-muted-foreground mt-3 max-w-[62ch] leading-7 text-pretty">
+                {founder('aboutTeaser.text')}
+              </p>
+            </div>
+            <span className="text-brand-700 inline-flex min-h-11 items-center gap-2 text-sm font-semibold">
+              {founder('aboutTeaser.link')}
+              <ArrowUpRight
+                className="size-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                aria-hidden="true"
+              />
+            </span>
+          </Link>
         </div>
       </section>
+
+      <AboutHistory />
+
+      <AboutProof />
 
       <section className="border-border bg-muted border-y py-16">
         <div className="mx-auto grid w-full max-w-[1240px] gap-10 px-6 md:grid-cols-3 lg:px-10">
@@ -169,7 +209,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         id="unternehmensgruppe"
         className="border-border bg-muted/45 border-b py-16 md:py-24"
       >
-        <div className="mx-auto grid w-full max-w-[1240px] items-center gap-10 px-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16 lg:px-10">
+        <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
           <div className="flex flex-col gap-4">
             <span className="text-brand-700 font-mono text-xs tracking-[0.18em] uppercase">
               {t('group.eyebrow')}
@@ -188,28 +228,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
-
-          <figure className="border-border bg-background overflow-hidden border p-2">
-            <Image
-              src="/images/partners/northdata-network.png"
-              alt={t('group.imageAlt')}
-              width={799}
-              height={333}
-              sizes="(min-width: 1024px) 56vw, 100vw"
-              className="h-auto w-full"
-            />
-            <figcaption className="text-muted-foreground flex flex-wrap justify-between gap-x-4 gap-y-1 border-t px-2 pt-3 text-xs leading-5">
-              <span>{t('group.caption')}</span>
-              <a
-                href="https://www.northdata.de/"
-                target="_blank"
-                rel="noreferrer"
-                className="text-brand-700 hover:text-brand-800 font-medium transition-colors"
-              >
-                {t('group.sourceLabel')}
-              </a>
-            </figcaption>
-          </figure>
         </div>
       </section>
 
@@ -250,10 +268,15 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
       <Awards compact />
 
+      <AboutPlace locale={language} />
+
+      <FaqSection title={t('faq.title')} items={faqItems} />
+
       <CtaBand
         title={t('cta.title')}
         text={t('cta.text')}
-        primary={{ label: t('cta.label'), href: '/contact' }}
+        primary={{ label: t('cta.primary'), href: '/property-valuation' }}
+        secondary={{ label: t('cta.secondary'), href: '/appointment' }}
       />
     </div>
   )

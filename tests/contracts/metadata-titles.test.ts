@@ -4,6 +4,13 @@ import type { Metadata } from 'next'
 import { describe, expect, it } from 'vitest'
 import de from '../../messages/de.json'
 import en from '../../messages/en.json'
+import { getAiPageCopy } from '@/content/ai-page'
+import { getAppointmentPageCopy } from '@/content/appointment-page'
+import { getLandValuePageCopy } from '@/content/land-value-page'
+import { getMagazinePageCopy } from '@/content/magazine-page'
+import { getAwardsPageCopy } from '@/content/awards-page'
+import { getGroupPageCopy } from '@/content/group-page'
+import { getWarningSignsPageCopy } from '@/content/warning-signs-page'
 import { getCatalogPage, type CatalogPageId } from '@/content/catalog-pages'
 import { listAllPosts } from '@/lib/content/blog'
 import { getMarketDataCopy, getMarketOverviewCopy } from '@/lib/content/market-insights'
@@ -44,7 +51,13 @@ const CATALOG_IDS: readonly CatalogPageId[] = [
   'seo',
 ]
 
-type TitleCase = { source: string; title: string; absoluteTitle?: boolean }
+type TitleCase = {
+  source: string
+  title: string
+  absoluteTitle?: boolean
+  /** Erwartete Nennungen von „Immonation" — >1 nur, wenn ein Firmenname sie zusätzlich trägt. */
+  brandMentions?: number
+}
 
 function brandCount(value: string): number {
   return value.match(new RegExp(SITE.name, 'gi'))?.length ?? 0
@@ -82,6 +95,39 @@ async function collectTitleCases(): Promise<TitleCase[]> {
     for (const id of CATALOG_IDS) {
       cases.push({ source: `catalog:${id}:${locale}`, title: getCatalogPage(id, locale).title })
     }
+    cases.push({
+      source: `appointment:${locale}`,
+      title: getAppointmentPageCopy(locale).metaTitle,
+      absoluteTitle: true,
+    })
+    cases.push({ source: `ai:${locale}`, title: getAiPageCopy(locale).metaTitle })
+    cases.push({
+      source: `warning-signs:${locale}`,
+      title: getWarningSignsPageCopy(locale).metaTitle,
+      absoluteTitle: true,
+    })
+    cases.push({
+      source: `land-value:${locale}`,
+      title: getLandValuePageCopy(locale).metaTitle,
+      absoluteTitle: true,
+    })
+    cases.push({
+      source: `magazine:${locale}`,
+      title: getMagazinePageCopy(locale).metaTitle,
+      absoluteTitle: true,
+    })
+    cases.push({
+      source: `awards:${locale}`,
+      title: getAwardsPageCopy(locale).metaTitle,
+      absoluteTitle: true,
+    })
+    // Kundentitel Seite 17 nennt die Marke und den Firmennamen „Immonation GmbH".
+    cases.push({
+      source: `group:${locale}`,
+      title: getGroupPageCopy(locale).metaTitle,
+      absoluteTitle: true,
+      brandMentions: 2,
+    })
     cases.push({ source: `market-data:${locale}`, title: getMarketDataCopy(locale).metadata.title })
     cases.push({
       source: `market-overview:${locale}`,
@@ -117,7 +163,7 @@ describe('metadata title contract', () => {
         twitter: String(metadata.twitter?.title),
       }
       return Object.entries(rendered)
-        .filter(([, value]) => brandCount(value) !== 1)
+        .filter(([, value]) => brandCount(value) !== (entry.brandMentions ?? 1))
         .map(([kind, value]) => `${entry.source} (${kind}): ${value}`)
     })
     expect(offenders).toEqual([])
@@ -153,7 +199,17 @@ describe('metadata title contract', () => {
     // Guide pages carry the client's meta titles verbatim (incl. "| Immonation") and
     // render them via `absoluteTitle`, so the brand still appears exactly once.
     const exemptDirs = [path.normalize('src/content/guides')]
-    const exempt = new Set([path.normalize('src/lib/seo/metadata.ts')])
+    // Same for the appointment, warning-signs, land-value, magazine, awards and group pages' client meta titles
+    // ("| Immonation …").
+    const exempt = new Set([
+      path.normalize('src/lib/seo/metadata.ts'),
+      path.normalize('src/content/appointment-page.ts'),
+      path.normalize('src/content/warning-signs-page.ts'),
+      path.normalize('src/content/land-value-page.ts'),
+      path.normalize('src/content/magazine-page.ts'),
+      path.normalize('src/content/awards-page.ts'),
+      path.normalize('src/content/group-page.ts'),
+    ])
     const suffix = new RegExp(`\\s[|·–—-]\\s*${SITE.name}\\b`)
     const offenders: string[] = []
 

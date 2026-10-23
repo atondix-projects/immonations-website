@@ -4,7 +4,25 @@ import type { Locale } from '@/i18n/routing'
 import { listBellVideos } from '@/lib/content/bell-videos'
 import { listSoldVideos } from '@/lib/content/sold-videos'
 import { listLocalizedReferences } from '@/lib/content/references'
-import { Awards } from './home/awards'
+import { getAiPageCopy } from '@/content/ai-page'
+import { getAppointmentPageCopy } from '@/content/appointment-page'
+import { getWarningSignsPageCopy } from '@/content/warning-signs-page'
+import { getMagazinePageCopy } from '@/content/magazine-page'
+import { getAwardsPageCopy } from '@/content/awards-page'
+import {
+  AppointmentContactPerson,
+  AppointmentConversation,
+  AppointmentFormats,
+} from './appointment/appointment-sections'
+import { AiExampleDialog, AiPrivacyAndHandover, AiScopeTable } from './ai/ai-sections'
+import {
+  WarningSignsComparison,
+  WarningSignsDamages,
+  WarningSignsNumbers,
+  WarningSignsPattern,
+  WarningSignsStatements,
+} from './warning-signs/warning-signs-sections'
+import { AwardsOverview, AwardsProofTimeline, AwardsWhy } from './awards/awards-page-sections'
 import { ContactBooking } from './home/contact-booking'
 import { DigitalAssistant } from './home/client-wish-sections'
 import { FeedbackReviews } from './home/feedback-reviews'
@@ -20,9 +38,41 @@ import { BellVideoWall } from './sold/bell-video-wall'
 import { SoldVideoReel } from './sold/sold-video-reel'
 import { CatalogPreview } from './catalog-preview'
 import { MagazineSection } from './magazine-section'
+import {
+  MagazineIssue,
+  MagazineLinks,
+  MagazineWhyAndPrint,
+} from './magazine/magazine-page-sections'
 
 export async function AiContent({ locale }: { locale: Locale }) {
-  return <DigitalAssistant locale={locale} />
+  const page = getAiPageCopy(locale)
+
+  // Kundenvorlage Seite 10: Chat sichtbar oben, darunter Beispiel-Dialog, Kann/Kann nicht,
+  // Datenschutz und Übergabe ans Team. FAQ und Abschluss-CTA kommen aus der Shell.
+  return (
+    <>
+      <DigitalAssistant locale={locale} />
+      <AiExampleDialog copy={page.dialog} />
+      <AiScopeTable copy={page.scope} />
+      <AiPrivacyAndHandover privacy={page.privacy} handover={page.handover} />
+    </>
+  )
+}
+
+export function WarningSignsContent({ locale }: { locale: Locale }) {
+  const page = getWarningSignsPageCopy(locale)
+
+  // Kundenvorlage Seite 11: Masche in vier Schritten → neun Warnsätze → vier Folgeschäden →
+  // Vergleich seriös/unseriös → Zahlen. FAQ (14) und Abschluss-CTA kommen aus der Shell.
+  return (
+    <>
+      <WarningSignsPattern copy={page.pattern} />
+      <WarningSignsStatements copy={page.statements} />
+      <WarningSignsDamages copy={page.damages} />
+      <WarningSignsComparison copy={page.comparison} />
+      <WarningSignsNumbers copy={page.numbers} />
+    </>
+  )
 }
 
 export async function AppointmentContent({ locale }: { locale: Locale }) {
@@ -39,9 +89,14 @@ export async function AppointmentContent({ locale }: { locale: Locale }) {
         text: 'The online preview shows the flow. Our team coordinates the actual appointment with you personally.',
       }
 
+  const page = getAppointmentPageCopy(locale)
+
+  // Reihenfolge nach Kundenvorlage: Formate → Buchungsvorschau → Ablauf/Vorbereitung →
+  // Ansprechpartner → Kontakt. FAQ und Abschluss-CTA kommen aus der Shell.
   return (
     <>
-      <section className="border-border border-b py-12 md:py-16">
+      <AppointmentFormats copy={page.formats} />
+      <section className="border-border border-y py-12 md:py-16">
         <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
           <CatalogPreview kind="appointment" locale={locale} />
         </div>
@@ -61,38 +116,25 @@ export async function AppointmentContent({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
+      <AppointmentConversation steps={page.steps} prepare={page.prepare} />
+      <AppointmentContactPerson copy={page.contact} />
       <ContactBooking />
     </>
   )
 }
 
-export async function MagazineContent() {
-  const t = await getTranslations('Magazine')
-  const points = t.raw('points') as Array<{ title: string; text: string }>
+export function MagazineContent({ locale }: { locale: Locale }) {
+  const page = getMagazinePageCopy(locale)
 
+  // Kundenvorlage Seite 14: Einleitung als Lede unter der H1, darunter das Blätterbuch,
+  // dann Inhaltsverzeichnis/Geschichten (sobald Ausgabe 02 vorliegt), „Warum ein Magazin?",
+  // „Gedruckt anfordern" und interne Links. FAQ und Abschluss-CTA kommen aus der Shell.
   return (
     <>
-      <MagazineSection />
-      <section className="border-border bg-muted/45 border-y py-16 md:py-24">
-        <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
-          <div className="grid gap-px bg-neutral-900/10 md:grid-cols-3">
-            {points.map((point, index) => (
-              <article
-                key={point.title}
-                className="bg-background flex min-h-56 flex-col p-7 md:p-9"
-              >
-                <span className="text-brand-700 font-mono text-xs tabular-nums">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h2 className="mt-7 font-serif text-2xl font-semibold">{point.title}</h2>
-                <p className="text-muted-foreground mt-4 text-[15px] leading-[1.75]">
-                  {point.text}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <MagazineSection showIntro={false} />
+      <MagazineIssue copy={page.issue} />
+      <MagazineWhyAndPrint why={page.why} print={page.print} />
+      <MagazineLinks copy={page.links} />
     </>
   )
 }
@@ -165,9 +207,16 @@ export async function AwardsContent({ locale }: { locale: Locale }) {
           'Studied at Nuremberg Institute of Technology Georg Simon Ohm, graduating in 2024 with a Bachelor of Arts.',
       }
 
+  const page = getAwardsPageCopy(locale)
+
+  // Kundenvorlage Seite 16: Einleitung als Lede unter der H1, dann Überblickstabelle,
+  // „Warum Auszeichnungen zählen", Nachweise als Zeitleiste, die bestehende Ingenieur-
+  // Qualifikation und interne Links. FAQ und Abschluss-CTA kommen aus der Shell.
   return (
     <>
-      <Awards />
+      <AwardsOverview copy={page.overview} />
+      <AwardsWhy copy={page.why} />
+      <AwardsProofTimeline copy={page.proof} awards={page.overview.rows} />
       <section className="border-border bg-muted/45 border-y py-16 md:py-24">
         <div className="mx-auto grid w-full max-w-[1240px] gap-10 px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:px-10">
           <div>
@@ -186,6 +235,7 @@ export async function AwardsContent({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
+      <MagazineLinks copy={page.links} />
     </>
   )
 }

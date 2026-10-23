@@ -68,13 +68,130 @@
   },
   "AboutPage": {
     "metadata": {
-      "title": "About Immonation",
-      "description": "Learn how Immonation GmbH and the Immonation company group support owners and buyers in Zirndorf, Nuremberg, Fürth, and Erlangen."
+      "title": "Who is Immonation? Owner-managed estate agent in Zirndorf near Nuremberg",
+      "description": "Immonation: owner-managed since 2017, no franchise, F.A.Z. TOP Makler 2026. More than 60 sales a year in Nuremberg, Fürth, Erlangen and the region – get to know us."
     },
     "eyebrow": "Immonation GmbH",
-    "title": "Real-estate advisory with local roots and digital reach.",
-    "lede": "Immonation supports owners, buyers, and investors in Zirndorf, Nuremberg, Fürth, Erlangen, and the surrounding region with valuation, marketing, and personal advisory.",
-    "body": "Our standard is a transparent process with defensible numbers, clear communication, and marketing that does more than place a standard listing.",
+    "title": "Who is Immonation?",
+    "lede": "Immonation is an owner-managed estate agent based in Zirndorf near Nuremberg. Since 2017 we have supported owners from the first valuation to the notary appointment – with a permanent team, clear processes and marketing that does more than a listing.",
+    "history": {
+      "title": "Our story",
+      "columns": {
+        "year": "Year",
+        "milestone": "Milestone"
+      },
+      "rows": [
+        {
+          "year": "2017",
+          "milestone": "Immonation GmbH founded in Zirndorf by Erman Karabacak"
+        },
+        {
+          "year": "2020",
+          "milestone": "Partner agent network established"
+        },
+        {
+          "year": "2021",
+          "milestone": "Deutscher Immobilienpreis (German Real Estate Award) from immowelt, Network category"
+        },
+        {
+          "year": "2024",
+          "milestone": "Capital Makler-Kompass: top agent in Nuremberg; immowelt Business Partner without interruption ever since"
+        },
+        {
+          "year": "March 2026",
+          "milestone": "F.A.Z. Institut: TOP Makler 2026"
+        },
+        {
+          "year": "15 March 2026",
+          "milestone": "Registered as an EU trade mark with the EUIPO"
+        }
+      ]
+    },
+    "links": {
+      "label": "More about us",
+      "awards": "Awards",
+      "references": "References",
+      "careers": "Careers"
+    },
+    "proof": {
+      "title": "How we work: proof instead of promises",
+      "items": [
+        {
+          "term": "Notarised, not claimed",
+          "text": "Every completed sale is documented by a notary – three binders from 2025 and 2026 alone."
+        },
+        {
+          "term": "The sales bell",
+          "text": "After every notarisation it rings in our office – and we report on it on video."
+        },
+        {
+          "term": "The Polaroid wall",
+          "text": "After every key handover we take an instant photo with the location."
+        }
+      ]
+    },
+    "office": {
+      "title": "Our office in Zirndorf",
+      "text": "Nürnberger Straße 18, 90513 Zirndorf. Monday to Friday 9 am to 6 pm, Saturday 10:30 am to 2 pm – and by appointment.",
+      "link": "Opening hours & directions"
+    },
+    "area": {
+      "title": "Where we work",
+      "text": "From Zirndorf we support owners within a radius of around 60 km: Nuremberg, Fürth, Erlangen, Zirndorf, Schwabach, Forchheim and the surrounding municipalities.",
+      "citiesLabel": "City pages",
+      "cities": [
+        {
+          "slug": "nuernberg",
+          "name": "Nuremberg"
+        },
+        {
+          "slug": "fuerth",
+          "name": "Fürth"
+        },
+        {
+          "slug": "erlangen",
+          "name": "Erlangen"
+        },
+        {
+          "slug": "zirndorf",
+          "name": "Zirndorf"
+        },
+        {
+          "slug": "schwabach",
+          "name": "Schwabach"
+        },
+        {
+          "name": "Forchheim"
+        }
+      ],
+      "allCities": "All cities"
+    },
+    "engagement": {
+      "title": "Community engagement",
+      "text": "We support sport, young people and education – at TSV Zirndorf and, together with the association Pateka, for schoolchildren in Uganda.",
+      "link": "Our community engagement"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "question": "Who is behind Immonation?",
+          "answer": "Immonation GmbH is an owner-managed estate agent based in Zirndorf, founded in 2017 by Erman Karabacak. Not a franchise, but an independent company with a permanent team."
+        },
+        {
+          "question": "Where does Immonation operate?",
+          "answer": "In the Nuremberg metropolitan region, within a radius of around 60 km."
+        },
+        {
+          "question": "Which group of companies does Immonation belong to?",
+          "answer": "The group comprises Immonation GmbH, IN Beteiligung GmbH and Immonation Capital Holding GmbH as the parent company."
+        },
+        {
+          "question": "How many properties does Immonation sell?",
+          "answer": "More than 60 a year, with an average transaction volume of around 30 million euros."
+        }
+      ]
+    },
     "trademark": {
       "eyebrow": "Trademark protection",
       "title": "Immonation is registered as a European Union trade mark.",
@@ -129,10 +246,7 @@
       "eyebrow": "Company group",
       "title": "Three companies. Clear responsibilities.",
       "text": "Immonation GmbH is part of a group of three legally independent companies: the operating Immonation GmbH, the asset-holding IN Beteiligungs GmbH and Immonation Capital Holding GmbH as the parent company.",
-      "link": "Explore the company group",
-      "imageAlt": "Northdata network diagram showing Immonation GmbH and connected companies",
-      "caption": "Publicly displayed relationships in the company network.",
-      "sourceLabel": "Source: Northdata"
+      "link": "Explore the company group"
     },
     "partnerTrack": {
       "title": "Selected partner agents extend our team",
@@ -142,7 +256,8 @@
     "cta": {
       "title": "Planning to sell or buy?",
       "text": "Start with a grounded first assessment and a clear view of the next steps.",
-      "label": "Contact us"
+      "primary": "Start the free valuation",
+      "secondary": "Book an initial call"
     }
   },
   "PartnerAgentsPage": {
@@ -3319,12 +3434,12 @@
   },
   "TestimonialsPage": {
     "metadata": {
-      "title": "Client testimonials and reviews",
-      "description": "Original client reviews about working with Immonation on property sales across the Nuremberg metropolitan region."
+      "title": "Client testimonials & experiences with Immonation | Estate agent Nuremberg",
+      "description": "Real experiences from owners who sold with Immonation – on video and in the original wording, with source and date. {rating} out of 5 stars on Google."
     },
     "eyebrow": "Client testimonials",
-    "title": "What property owners say about working with us.",
-    "lede": "{rating} out of 5 from {count} Google reviews: read documented original accounts from real property sales.",
+    "title": "Testimonials: what owners say about their sale",
+    "lede": "Hear and read how owners experienced selling with Immonation – unvarnished, with name, source and date. Every account can be checked in the original.",
     "source": {
       "google": "Google Maps",
       "golocal": "golocal"
@@ -3344,26 +3459,97 @@
       "curated": "These original accounts come from documented public reviews and are ordered by publication date. The complete current set is available on Google Maps."
     },
     "faq": {
-      "title": "Frequently asked questions about our reviews",
+      "title": "Frequently asked questions",
       "items": [
         {
-          "question": "Are these reviews genuine?",
-          "answer": "Yes. Every review shown comes from a documented public review profile. The reviewer name, source, and publication date appear with each review."
+          "question": "Are all the testimonials genuine?",
+          "answer": "Yes. Every account comes from a public profile or an approved interview and links to its source."
         },
         {
-          "question": "How are the reviews selected?",
-          "answer": "Current public Google reviews come directly from Immonation GmbH's Google business profile. We add documented original reviews and order the combined list by date."
+          "question": "Why don’t you show every review?",
+          "answer": "All Google reviews can be read in full via the link; here we show a selection with context."
         },
         {
-          "question": "Where can I read every Google review?",
-          "answer": "The link on this page opens the public Google Maps profile of Immonation GmbH, where the complete current set of reviews is available."
+          "question": "Can I speak to a former client?",
+          "answer": "On request, we put you in touch – provided the client agrees."
         }
       ]
+    },
+    "video": {
+      "title": "On video"
+    },
+    "situations": {
+      "title": "By situation",
+      "filters": {
+        "situation": "Situation",
+        "type": "Property type",
+        "place": "Location",
+        "all": "All",
+        "reset": "Reset filters"
+      },
+      "items": {
+        "private-attempt": "After a private-sale attempt",
+        "house-sale": "House sale",
+        "apartment-sale": "Apartment sale",
+        "multi-family-commercial": "Apartment building / commercial",
+        "inheritance": "Inheritance"
+      },
+      "types": {
+        "house": "House",
+        "apartment": "Apartment",
+        "land": "Land",
+        "commercial": "Commercial"
+      },
+      "listLabel": "Client testimonials",
+      "empty": "No testimonial has been published for this selection yet."
+    },
+    "voice": {
+      "objects": {
+        "viktor-emter": "Apartment",
+        "sandra-boerschlein": "Condominium",
+        "ella-stoss": "House",
+        "markus-burkhardt": "Maisonette",
+        "thomas-hermann": "Small apartment",
+        "markus-biegel": "Apartment building",
+        "andreas-gugel": "Commercial plot",
+        "herr-sippel": "Inherited semi-detached home"
+      },
+      "source": {
+        "google": "Google review",
+        "video": "Video interview",
+        "story": "Client story"
+      },
+      "openSource": "View the original",
+      "watchVideo": "Watch the video",
+      "reference": "View the reference",
+      "expand": "Read the full account",
+      "collapse": "Collapse account"
+    },
+    "highlights": {
+      "title": "What clients highlight most often",
+      "items": [
+        "Being easy to reach and kept regularly informed",
+        "Exposé, video and virtual tour",
+        "A structured process all the way to the notary",
+        "An honest price assessment"
+      ]
+    },
+    "feedback": {
+      "title": "Your opinion matters",
+      "text": "Have you sold with us? We would be glad to receive your review on Google.",
+      "button": "Write a review on Google"
+    },
+    "links": {
+      "label": "Read on",
+      "reviews": "Reviews",
+      "references": "References",
+      "valuation": "Free valuation"
     },
     "cta": {
       "title": "Could your sale become the next good story?",
       "text": "Start with a free valuation and get to know our process without obligation.",
-      "label": "Start a free valuation"
+      "label": "Start a free valuation",
+      "secondary": "Book an initial consultation"
     }
   },
   "StagingPage": {
@@ -3597,13 +3783,12 @@
   },
   "LandValuePage": {
     "metadata": {
-      "title": "Standard land values Nuremberg, Fürth & Erlangen 2026",
-      "description": "How official standard land values work for Nuremberg, Fürth, Erlangen, Zirndorf & Schwabach — what they mean and what your plot is really worth."
+      "description": "Standard land values in Nuremberg, Fürth, Erlangen, Zirndorf and Schwabach: where to find them, what they say about the value of your plot and why the sale price can differ."
     },
     "hero": {
       "eyebrow": "Property market",
-      "title": "Standard land values in the Nuremberg metropolitan region",
-      "lede": "The standard land value is the official starting point of every plot valuation — but never the result. We show what the current figures mean for your property in practice."
+      "title": "Standard land values in Nuremberg and the region",
+      "lede": "The standard land value is the average location value of one square metre of building land, determined by the appraisal committee from prices actually paid. It is a good starting point – but not the price your plot will achieve."
     },
     "answer": "The standard land value is an average location value per square metre of land, derived by the local appraisal committee from actual purchase contracts. It applies to a whole zone — not to your specific plot. Whether your plot sits above or below that level depends on shape, servicing, building rights, contamination risk, and demand.",
     "values": {
@@ -3668,20 +3853,20 @@
       "title": "Frequently asked questions about standard land values",
       "items": [
         {
-          "question": "What is the standard land value?",
-          "answer": "An official average location value per square metre of plot, determined by the appraisal committee from real purchase contracts. It provides orientation and is not a sale price."
-        },
-        {
           "question": "Where do I find the standard land value for my plot?",
-          "answer": "Via the BORIS Bayern portal or directly from the appraisal committee of the relevant city or district. We are happy to look up the value for your address in an initial consultation."
+          "answer": "Free of charge on BORIS Bayern or from the competent appraisal committee."
         },
         {
-          "question": "Is my plot worth the standard land value?",
-          "answer": "Not automatically. Plot shape, servicing, building rights, and demand can move the real value up or down — sometimes substantially. Two neighbouring plots can be worth different amounts."
+          "question": "Is the standard land value the sale price?",
+          "answer": "No. It is an average value; plot shape, building rights and the precise location change the price."
         },
         {
-          "question": "How often is the standard land value updated?",
-          "answer": "As a rule every two years as of 31 December; in many municipalities now annually. The appraisal committees publish the current values."
+          "question": "How often are standard land values updated?",
+          "answer": "In Bavaria, as a rule every two years."
+        },
+        {
+          "question": "Does the standard land value matter for property tax?",
+          "answer": "Not directly under Bavaria’s area-based model; what counts are the areas and their use."
         }
       ]
     },
@@ -3689,7 +3874,7 @@
       "title": "What is your plot really worth?",
       "text": "We put the official standard land value in context, assess building and location together, and give you a reliable estimate — free of charge and on site.",
       "primary": "Start the free valuation",
-      "secondary": "Arrange an initial consultation"
+      "secondary": "Book an initial call"
     }
   },
   "FinancingPage": {
@@ -3880,20 +4065,6 @@
     "title": "REVIER – the property magazine for greater Nuremberg",
     "text": "Selected, genuine sales from Nuremberg, Fürth, Erlangen, Zirndorf, and Forchheim – and the stories behind them. Flip through it like a printed magazine: click the left or right page, use the buttons, or press the arrow keys on your keyboard.",
     "cta": "Discuss your own sale",
-    "points": [
-      {
-        "title": "Completed projects",
-        "text": "Concrete examples instead of claims: properties, starting points, and outcomes from the region."
-      },
-      {
-        "title": "Our principles",
-        "text": "Realistic pricing, careful preparation, and marketing that qualifies buyers seriously."
-      },
-      {
-        "title": "Flip through online",
-        "text": "Read the issue directly by click, arrow keys, or fullscreen view."
-      }
-    ],
     "reader": {
       "label": "Flip through the REVIER online magazine",
       "previous": "Previous page",

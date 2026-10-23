@@ -685,12 +685,18 @@ test('PDF-R4-A4 orders the reviews page: video, profiles, overview, Google revie
 
 test('PDF-R4-A5 states the AI core message and its limits in both languages', async ({ page }) => {
   for (const [path, message, limit] of [
+    // Seit der Umsetzungsvorlage 10 (Oktober 2026) trägt die Seite Kernaussage und Grenzen in
+    // Intro und Tabelle „Was die KI kann – und was nicht".
     [
       '/de/ki',
-      'eigene Immobilien-KI entwickelt',
-      'ersetzt keine Beratung und keine Einwertung vor Ort',
+      'beantwortet Ihre Fragen zum Immobilienverkauf sofort',
+      'Eine verbindliche Bewertung ersetzen',
     ],
-    ['/en/ai', 'our own property AI', 'does not replace advice or an on-site valuation'],
+    [
+      '/en/ai',
+      'answers your questions about selling a property immediately',
+      'Replace a binding valuation',
+    ],
   ] as const) {
     await page.goto(path)
     await expect(page.locator('#main-content')).toContainText(message)

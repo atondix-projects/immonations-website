@@ -68,13 +68,130 @@
   },
   "AboutPage": {
     "metadata": {
-      "title": "Über Immonation",
-      "description": "Erfahren Sie, wie die Immonation GmbH und die Immonation-Unternehmensgruppe Eigentümer und Käufer in Zirndorf, Nürnberg, Fürth und Erlangen begleiten."
+      "title": "Wer ist Immonation? Inhabergeführter Immobilienmakler in Zirndorf bei Nürnberg",
+      "description": "Immonation: seit 2017 inhabergeführt, kein Franchise, F.A.Z. TOP Makler 2026. Über 60 Verkäufe pro Jahr in Nürnberg, Fürth, Erlangen und der Region – lernen Sie uns kennen."
     },
     "eyebrow": "Immonation GmbH",
-    "title": "Immobilienberatung, die lokal verwurzelt und digital stark ist.",
-    "lede": "Immonation begleitet Eigentümer, Käufer und Investoren in Zirndorf, Nürnberg, Fürth, Erlangen und der umliegenden Region mit Bewertung, Vermarktung und persönlicher Beratung.",
-    "body": "Unser Anspruch ist ein transparenter Prozess mit belastbaren Zahlen, klarer Kommunikation und Vermarktung, die mehr leistet als ein Standardinserat.",
+    "title": "Wer ist Immonation?",
+    "lede": "Immonation ist ein inhabergeführter Immobilienmakler aus Zirndorf bei Nürnberg. Seit 2017 begleiten wir Eigentümer von der ersten Bewertung bis zum Notartermin – mit einem festen Team, klaren Prozessen und Vermarktung, die mehr kann als ein Inserat.",
+    "history": {
+      "title": "Unsere Geschichte",
+      "columns": {
+        "year": "Jahr",
+        "milestone": "Meilenstein"
+      },
+      "rows": [
+        {
+          "year": "2017",
+          "milestone": "Gründung der Immonation GmbH in Zirndorf durch Erman Karabacak"
+        },
+        {
+          "year": "2020",
+          "milestone": "Aufbau des Partnermakler-Netzwerks"
+        },
+        {
+          "year": "2021",
+          "milestone": "Deutscher Immobilienpreis von immowelt, Kategorie Network"
+        },
+        {
+          "year": "2024",
+          "milestone": "Capital Makler-Kompass: Top-Makler Nürnberg; seitdem durchgehend immowelt Business Partner"
+        },
+        {
+          "year": "März 2026",
+          "milestone": "F.A.Z. Institut: TOP Makler 2026"
+        },
+        {
+          "year": "15.03.2026",
+          "milestone": "Eintragung als Unionsmarke beim EUIPO"
+        }
+      ]
+    },
+    "links": {
+      "label": "Mehr über uns",
+      "awards": "Auszeichnungen",
+      "references": "Referenzen",
+      "careers": "Karriere"
+    },
+    "proof": {
+      "title": "So arbeiten wir: Nachweise statt Versprechen",
+      "items": [
+        {
+          "term": "Beurkundet, nicht behauptet",
+          "text": "Jeder Abschluss ist notariell belegt – drei Ordner allein aus 2025 und 2026."
+        },
+        {
+          "term": "Die Verkaufsglocke",
+          "text": "Nach jeder Beurkundung läutet sie in unserem Büro – und wir berichten auf Video."
+        },
+        {
+          "term": "Die Polaroid-Wand",
+          "text": "Nach jeder Schlüsselübergabe entsteht ein Sofortbild mit dem Ort."
+        }
+      ]
+    },
+    "office": {
+      "title": "Unser Büro in Zirndorf",
+      "text": "Nürnberger Straße 18, 90513 Zirndorf. Montag bis Freitag 9 bis 18 Uhr, Samstag 10:30 bis 14 Uhr – und nach Vereinbarung.",
+      "link": "Öffnungszeiten & Anfahrt"
+    },
+    "area": {
+      "title": "Unser Wirkungsgebiet",
+      "text": "Von Zirndorf aus begleiten wir Eigentümer im Umkreis von rund 60 km: Nürnberg, Fürth, Erlangen, Zirndorf, Schwabach, Forchheim und die umliegenden Gemeinden.",
+      "citiesLabel": "Stadtseiten",
+      "cities": [
+        {
+          "slug": "nuernberg",
+          "name": "Nürnberg"
+        },
+        {
+          "slug": "fuerth",
+          "name": "Fürth"
+        },
+        {
+          "slug": "erlangen",
+          "name": "Erlangen"
+        },
+        {
+          "slug": "zirndorf",
+          "name": "Zirndorf"
+        },
+        {
+          "slug": "schwabach",
+          "name": "Schwabach"
+        },
+        {
+          "name": "Forchheim"
+        }
+      ],
+      "allCities": "Alle Städte"
+    },
+    "engagement": {
+      "title": "Engagement",
+      "text": "Wir fördern Sport, Jugend und Bildung – beim TSV Zirndorf und gemeinsam mit dem Verein Pateka für Schulkinder in Uganda.",
+      "link": "Unser Engagement"
+    },
+    "faq": {
+      "title": "Häufige Fragen",
+      "items": [
+        {
+          "question": "Wer steckt hinter Immonation?",
+          "answer": "Die Immonation GmbH ist ein inhabergeführter Immobilienmakler mit Sitz in Zirndorf, gegründet 2017 von Erman Karabacak. Kein Franchise, sondern ein eigenständiges Unternehmen mit festem Team."
+        },
+        {
+          "question": "Wo ist Immonation tätig?",
+          "answer": "In der Metropolregion Nürnberg im Umkreis von rund 60 km."
+        },
+        {
+          "question": "Zu welcher Unternehmensgruppe gehört Immonation?",
+          "answer": "Zur Gruppe gehören die Immonation GmbH, die IN Beteiligung GmbH und die Immonation Capital Holding GmbH als Muttergesellschaft."
+        },
+        {
+          "question": "Wie viele Immobilien verkauft Immonation?",
+          "answer": "Über 60 pro Jahr mit einem Transaktionsvolumen von durchschnittlich rund 30 Millionen Euro."
+        }
+      ]
+    },
     "trademark": {
       "eyebrow": "Markenschutz",
       "title": "Immonation ist als Unionsmarke eingetragen.",
@@ -129,10 +246,7 @@
       "eyebrow": "Unternehmensgruppe",
       "title": "Drei Gesellschaften. Klare Zuständigkeiten.",
       "text": "Die Immonation GmbH gehört zu einer Gruppe aus drei rechtlich eigenständigen Gesellschaften: der operativen Immonation GmbH, der vermögensverwaltenden IN Beteiligungs GmbH und der Immonation Capital Holding GmbH als Muttergesellschaft.",
-      "link": "Unternehmensgruppe ansehen",
-      "imageAlt": "Northdata-Netzwerkdarstellung der Immonation GmbH und verbundener Gesellschaften",
-      "caption": "Öffentlich dargestellte Verbindungen im Unternehmensnetzwerk.",
-      "sourceLabel": "Quelle: Northdata"
+      "link": "Unternehmensgruppe ansehen"
     },
     "partnerTrack": {
       "title": "Ausgewählte Partnermakler ergänzen unser Team",
@@ -142,7 +256,8 @@
     "cta": {
       "title": "Sie planen einen Verkauf oder Kauf?",
       "text": "Starten Sie mit einer fundierten Ersteinschätzung und einem klaren Blick auf die nächsten Schritte.",
-      "label": "Kontakt aufnehmen"
+      "primary": "Kostenlose Bewertung starten",
+      "secondary": "Erstgespräch buchen"
     }
   },
   "PartnerAgentsPage": {
@@ -3325,12 +3440,12 @@
   },
   "TestimonialsPage": {
     "metadata": {
-      "title": "Kundenstimmen und Erfahrungen",
-      "description": "Originale Kundenbewertungen zur Zusammenarbeit mit Immonation beim Immobilienverkauf in der Metropolregion Nürnberg."
+      "title": "Kundenstimmen & Erfahrungen mit Immonation | Immobilienmakler Nürnberg",
+      "description": "Echte Erfahrungen von Eigentümern, die mit Immonation verkauft haben – im Video und im Originaltext, mit Quelle und Datum. {rating} von 5 Sternen bei Google."
     },
     "eyebrow": "Kundenstimmen",
-    "title": "Was Eigentümer über die Zusammenarbeit sagen.",
-    "lede": "{rating} von 5 Sternen aus {count} Google-Bewertungen: Lesen Sie dokumentierte Originalstimmen aus echten Verkaufsprozessen.",
+    "title": "Kundenstimmen: Was Eigentümer über ihren Verkauf sagen",
+    "lede": "Hören und lesen Sie, wie Eigentümer ihren Verkauf mit Immonation erlebt haben – ungeschönt, mit Name, Quelle und Datum. Jede Stimme lässt sich im Original nachprüfen.",
     "source": {
       "google": "Google Maps",
       "golocal": "golocal"
@@ -3350,26 +3465,97 @@
       "curated": "Die gezeigten Originalstimmen stammen aus dokumentierten öffentlichen Bewertungen und werden nach Veröffentlichungsdatum sortiert. Der vollständige aktuelle Bestand ist auf Google Maps einsehbar."
     },
     "faq": {
-      "title": "Häufige Fragen zu unseren Kundenstimmen",
+      "title": "Häufige Fragen",
       "items": [
         {
-          "question": "Sind die Bewertungen echt?",
-          "answer": "Ja. Jede gezeigte Stimme stammt aus einem dokumentierten öffentlichen Bewertungsprofil. Name, Quelle und Veröffentlichungsdatum werden direkt an der Bewertung genannt."
+          "question": "Sind alle Kundenstimmen echt?",
+          "answer": "Ja. Jede Stimme stammt aus einem öffentlichen Profil oder einem freigegebenen Interview und ist mit Quelle verlinkt."
         },
         {
-          "question": "Wie werden die Bewertungen ausgewählt?",
-          "answer": "Aktuelle öffentliche Google-Bewertungen kommen direkt aus dem Google-Unternehmensprofil der Immonation GmbH. Ergänzend zeigen wir dokumentierte Originalbewertungen; die gemeinsame Liste wird nach Datum sortiert."
+          "question": "Warum zeigen Sie nicht alle Bewertungen?",
+          "answer": "Alle Google-Bewertungen sind über den Link vollständig einsehbar; hier zeigen wir eine Auswahl mit Kontext."
         },
         {
-          "question": "Wo kann ich alle Google-Bewertungen lesen?",
-          "answer": "Über den Link auf dieser Seite gelangen Sie direkt zum öffentlichen Google-Maps-Profil der Immonation GmbH mit dem vollständigen aktuellen Bewertungsbestand."
+          "question": "Kann ich mit einem früheren Kunden sprechen?",
+          "answer": "Auf Wunsch stellen wir den Kontakt her, wenn der Kunde zustimmt."
         }
       ]
+    },
+    "video": {
+      "title": "Im Video"
+    },
+    "situations": {
+      "title": "Nach Situation",
+      "filters": {
+        "situation": "Situation",
+        "type": "Objektart",
+        "place": "Ort",
+        "all": "Alle",
+        "reset": "Filter zurücksetzen"
+      },
+      "items": {
+        "private-attempt": "Nach privatem Verkaufsversuch",
+        "house-sale": "Hausverkauf",
+        "apartment-sale": "Wohnungsverkauf",
+        "multi-family-commercial": "Mehrfamilienhaus / Gewerbe",
+        "inheritance": "Erbe"
+      },
+      "types": {
+        "house": "Haus",
+        "apartment": "Wohnung",
+        "land": "Grundstück",
+        "commercial": "Gewerbe"
+      },
+      "listLabel": "Kundenstimmen",
+      "empty": "Für diese Auswahl ist noch keine Kundenstimme veröffentlicht."
+    },
+    "voice": {
+      "objects": {
+        "viktor-emter": "Wohnung",
+        "sandra-boerschlein": "Eigentumswohnung",
+        "ella-stoss": "Haus",
+        "markus-burkhardt": "Maisonette",
+        "thomas-hermann": "Kleine Wohnung",
+        "markus-biegel": "Mehrfamilienhaus",
+        "andreas-gugel": "Gewerbegrundstück",
+        "herr-sippel": "Geerbte Doppelhaushälfte"
+      },
+      "source": {
+        "google": "Google-Bewertung",
+        "video": "Video-Interview",
+        "story": "Kundengeschichte"
+      },
+      "openSource": "Original ansehen",
+      "watchVideo": "Video ansehen",
+      "reference": "Zur Referenz",
+      "expand": "Ganze Stimme lesen",
+      "collapse": "Stimme einklappen"
+    },
+    "highlights": {
+      "title": "Was Kunden besonders oft hervorheben",
+      "items": [
+        "Erreichbarkeit und regelmäßige Information",
+        "Exposé, Video und virtueller Rundgang",
+        "Strukturierter Ablauf bis zum Notar",
+        "Ehrliche Preiseinschätzung"
+      ]
+    },
+    "feedback": {
+      "title": "Ihre Meinung zählt",
+      "text": "Sie haben mit uns verkauft? Wir freuen uns über Ihre Bewertung bei Google.",
+      "button": "Bewertung bei Google schreiben"
+    },
+    "links": {
+      "label": "Weiterlesen",
+      "reviews": "Bewertungen",
+      "references": "Referenzen",
+      "valuation": "Kostenlose Bewertung"
     },
     "cta": {
       "title": "Ihr Verkauf soll die nächste gute Geschichte werden?",
       "text": "Starten Sie mit einer kostenlosen Bewertung und lernen Sie unser Vorgehen unverbindlich kennen.",
-      "label": "Kostenlose Bewertung starten"
+      "label": "Kostenlose Bewertung starten",
+      "secondary": "Erstgespräch buchen"
     }
   },
   "StagingPage": {
@@ -3603,13 +3789,12 @@
   },
   "LandValuePage": {
     "metadata": {
-      "title": "Bodenrichtwert Nürnberg, Fürth & Erlangen 2026",
-      "description": "Aktuelle Bodenrichtwerte für Nürnberg, Fürth, Erlangen, Zirndorf & Schwabach – was sie aussagen und was Ihr Grundstück wirklich wert ist."
+      "description": "Bodenrichtwerte in Nürnberg, Fürth, Erlangen, Zirndorf und Schwabach: wo Sie sie finden, was sie über den Wert Ihres Grundstücks aussagen und warum der Verkaufspreis abweichen kann."
     },
     "hero": {
       "eyebrow": "Immobilienmarkt",
-      "title": "Bodenrichtwerte in der Metropolregion Nürnberg",
-      "lede": "Der Bodenrichtwert ist der amtliche Startpunkt jeder Grundstücksbewertung – aber nie das Ergebnis. Wir zeigen Ihnen, was die aktuellen Werte für Ihre Immobilie konkret bedeuten."
+      "title": "Bodenrichtwerte in Nürnberg und der Region",
+      "lede": "Der Bodenrichtwert ist der durchschnittliche Lagewert eines Quadratmeters Bauland, ermittelt vom Gutachterausschuss aus tatsächlich bezahlten Kaufpreisen. Er ist ein guter Ausgangspunkt – aber nicht der Preis, den Ihr Grundstück erzielt."
     },
     "answer": "Der Bodenrichtwert ist ein durchschnittlicher Lagewert je Quadratmeter Grund, den der Gutachterausschuss aus tatsächlichen Kaufverträgen ableitet. Er gilt für ein ganzes Gebiet – nicht für Ihr konkretes Grundstück. Ob Ihr Grundstück darüber oder darunter liegt, entscheiden Zuschnitt, Erschließung, Baurecht, Altlasten und Nachfrage.",
     "values": {
@@ -3674,20 +3859,20 @@
       "title": "Häufige Fragen zum Bodenrichtwert",
       "items": [
         {
-          "question": "Was ist der Bodenrichtwert?",
-          "answer": "Ein amtlicher, durchschnittlicher Lagewert je Quadratmeter Grundstücksfläche, den der Gutachterausschuss aus echten Kaufverträgen ermittelt. Er dient der Orientierung und ist kein Verkaufspreis."
-        },
-        {
           "question": "Wo finde ich den Bodenrichtwert für mein Grundstück?",
-          "answer": "Über das Portal BORIS Bayern oder direkt beim Gutachterausschuss der jeweiligen Stadt bzw. des Landkreises. Wir schlagen den Wert für Ihre Adresse gern im Erstgespräch nach."
+          "answer": "Kostenlos bei BORIS Bayern oder beim zuständigen Gutachterausschuss."
         },
         {
-          "question": "Ist mein Grundstück den Bodenrichtwert wert?",
-          "answer": "Nicht automatisch. Zuschnitt, Erschließung, Baurecht und Nachfrage verschieben den realen Wert nach oben oder unten – teils erheblich. Zwei benachbarte Grundstücke können unterschiedlich viel wert sein."
+          "question": "Ist der Bodenrichtwert der Verkaufspreis?",
+          "answer": "Nein. Er ist ein Durchschnittswert; Zuschnitt, Baurecht und Lage im Detail verändern den Preis."
         },
         {
-          "question": "Wie oft wird der Bodenrichtwert aktualisiert?",
-          "answer": "In der Regel alle zwei Jahre zum Stichtag 31. Dezember, in vielen Kommunen inzwischen jährlich. Die aktuellen Werte veröffentlichen die Gutachterausschüsse."
+          "question": "Wie oft werden Bodenrichtwerte aktualisiert?",
+          "answer": "In Bayern in der Regel alle zwei Jahre."
+        },
+        {
+          "question": "Spielt der Bodenrichtwert für die Grundsteuer eine Rolle?",
+          "answer": "Im bayerischen Flächenmodell nicht direkt; maßgeblich sind Flächen und Nutzung."
         }
       ]
     },
@@ -3695,7 +3880,7 @@
       "title": "Was ist Ihr Grundstück wirklich wert?",
       "text": "Wir ordnen den amtlichen Bodenrichtwert ein, bewerten Gebäude und Lage zusammen und geben Ihnen eine belastbare Einschätzung – kostenlos und vor Ort.",
       "primary": "Kostenlose Bewertung starten",
-      "secondary": "Erstgespräch vereinbaren"
+      "secondary": "Erstgespräch buchen"
     }
   },
   "FinancingPage": {
@@ -3886,20 +4071,6 @@
     "title": "REVIER – das Immobilienmagazin für den Großraum Nürnberg",
     "text": "Ausgewählte, echte Verkäufe aus Nürnberg, Fürth, Erlangen, Zirndorf und Forchheim – und die Geschichten dahinter. Blättern Sie wie in einem gedruckten Heft: mit einem Klick auf die rechte oder linke Seite, über die Pfeile oder die Pfeiltasten Ihrer Tastatur.",
     "cta": "Eigene Verkaufssituation besprechen",
-    "points": [
-      {
-        "title": "Gemachte Projekte",
-        "text": "Konkrete Beispiele statt Behauptungen: Objekte, Ausgangslagen und Ergebnisse aus der Region."
-      },
-      {
-        "title": "Unsere Haltung",
-        "text": "Realistische Preise, saubere Vorbereitung und Vermarktung, die Käufer ernsthaft qualifiziert."
-      },
-      {
-        "title": "Online blättern",
-        "text": "Per Klick, Pfeiltasten oder Vollbildansicht direkt durch die Ausgabe lesen."
-      }
-    ],
     "reader": {
       "label": "Online-Magazin REVIER durchblättern",
       "previous": "Vorherige Seite",

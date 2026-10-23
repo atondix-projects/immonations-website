@@ -20,7 +20,9 @@
 - [Ratgeber und News](https://www.immonationgmbh.de/de/news) · [Guides and news](https://www.immonationgmbh.de/en/news)
 - [Immobilienlexikon A–Z](https://www.immonationgmbh.de/de/lexikon) · [Property glossary A–Z](https://www.immonationgmbh.de/en/glossary)
 - [FAQ](https://www.immonationgmbh.de/de/faq) · [FAQ EN](https://www.immonationgmbh.de/en/faq)
-- [Über Immonation](https://www.immonationgmbh.de/de/ueber) · [About Immonation](https://www.immonationgmbh.de/en/about)
+- [Wer ist Immonation?](https://www.immonationgmbh.de/de/ueber) · [Who is Immonation?](https://www.immonationgmbh.de/en/about)
+- [Gründer Erman Karabacak](https://www.immonationgmbh.de/de/ueber/erman-karabacak) · [Founder Erman Karabacak](https://www.immonationgmbh.de/en/about/erman-karabacak)
+- [Karriere und Stellenangebote](https://www.immonationgmbh.de/de/karriere) · [Careers and jobs](https://www.immonationgmbh.de/en/careers)
 - [Partnermakler](https://www.immonationgmbh.de/de/partnermakler) · [Partner agents](https://www.immonationgmbh.de/en/partner-agents)
 - [Referenzen](https://www.immonationgmbh.de/de/referenzen) · [References](https://www.immonationgmbh.de/en/references)
 - [Bewertungen](https://www.immonationgmbh.de/de/bewertungen) · [Reviews](https://www.immonationgmbh.de/en/reviews)
@@ -57,6 +59,17 @@
 - [Content Creator Foto & Video (m/w/d)](https://www.immonationgmbh.de/de/karriere/content-creator-foto-video) · [Content creator photo & video](https://www.immonationgmbh.de/en/careers/content-creator-photo-video)
 - [Bauzeichner / Technischer Zeichner (m/w/d)](https://www.immonationgmbh.de/de/karriere/bauzeichner-grundrisse) · [Draughtsperson for floor plans](https://www.immonationgmbh.de/en/careers/draughtsperson-floor-plans)
 
+## Meine Situation
+
+- [Immobilie verkaufen bei Insolvenz](https://www.immonationgmbh.de/de/immobilie-verkaufen-insolvenz) · [Selling property in insolvency](https://www.immonationgmbh.de/en/sell-property-insolvency)
+- [Immobilienverrentung](https://www.immonationgmbh.de/de/immobilienverrentung-nuernberg) · [Property annuity](https://www.immonationgmbh.de/en/property-annuity-nuremberg)
+- [Immobilie verkaufen im Alter oder für die Pflege](https://www.immonationgmbh.de/de/immobilie-verkaufen-pflegeheim) · [Selling property in old age or to pay for care](https://www.immonationgmbh.de/en/sell-property-care-home)
+- [Immobilie verkaufen wegen Umzug](https://www.immonationgmbh.de/de/immobilie-verkaufen-umzug) · [Selling property because of a move](https://www.immonationgmbh.de/en/sell-property-relocation)
+- [Immobilie verkaufen bei finanziellen Schwierigkeiten](https://www.immonationgmbh.de/de/immobilie-verkaufen-finanzielle-notlage) · [Selling property in financial difficulty](https://www.immonationgmbh.de/en/sell-property-financial-distress)
+- [Immobilie verkaufen mit Vollmacht oder als Betreuer](https://www.immonationgmbh.de/de/immobilie-verkaufen-mit-vollmacht) · [Selling property with power of attorney or as a court-appointed guardian](https://www.immonationgmbh.de/en/sell-property-power-of-attorney)
+- [Gewerbeimmobilie verkaufen in Nürnberg und der Metropolregion](https://www.immonationgmbh.de/de/gewerbeimmobilie-verkaufen-nuernberg) · [Selling commercial property in Nuremberg and the metropolitan region](https://www.immonationgmbh.de/en/sell-commercial-property-nuremberg)
+- [Leerstehende Immobilie verkaufen](https://www.immonationgmbh.de/de/leerstehende-immobilie-verkaufen) · [Selling a vacant property](https://www.immonationgmbh.de/en/sell-vacant-property)
+
 ## Immobilie verkaufen nach Stadt
 
 - [Haus verkaufen in Nürnberg](https://www.immonationgmbh.de/de/haus-verkaufen-nuernberg) · [Sell a house in Nuremberg](https://www.immonationgmbh.de/en/sell-house-nuremberg)
@@ -77,7 +90,7 @@
 ## Struktur
 
 - Objektarten: `/de/objektart/{slug}` ↔ `/en/property-type/{slug}`
-- Verkaufsanlässe: `/de/nische/{slug}` ↔ `/en/selling-situation/{slug}`
+- Verkaufsanlässe: Hub `/de/nischen` ↔ `/en/selling-situations`; jeder Anlass hat eine eigene Ratgeber-URL (siehe „Meine Situation“ und Ratgeber oben). Unter `/de/nische/{slug}` ↔ `/en/selling-situation/{slug}` stehen nur noch `trennung`/`separation`, `erbfall`/`inheritance`, `sanierung`/`renovation` und `kapitalanlage`/`investment-property`, jeweils mit Canonical auf den passenden Ratgeber; alle übrigen früheren Slugs leiten per 301 auf die neue Seite weiter.
 - Städte: `/de/stadt/{slug}` ↔ `/en/city/{slug}`
 - Stadtteile: `/de/stadtteil/{stadt}/{stadtteil}` ↔ `/en/district/{city}/{district}`
 - Objekte: `/de/objekt/{slug}` ↔ `/en/property/{slug}`
@@ -95,6 +108,8 @@ Der Referenz-Hub umfasst 31 archivierte Referenzobjekte aus 13 Orten. Jede Refer
 - Capital Makler-Kompass 2024 – Top-Makler Nürnberg mit vier Sternen
 - immowelt Business Partner 2024, 2025 und 2026
 - Deutscher Immobilienpreis 2021, Kategorie Network
+- Unionsmarke Immonation – EUIPO, eingetragen am 15.03.2026, Nr. 019283377
+- Nachweise: [Auszeichnungen](https://www.immonationgmbh.de/de/auszeichnungen) · [Awards](https://www.immonationgmbh.de/en/awards)
 
 ## Weitere Referenz
 

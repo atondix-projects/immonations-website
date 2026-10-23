@@ -18,6 +18,10 @@ type SituationSeed = {
   en: { title: string; lede: string; factors: [string, string, string] }
 }
 
+/**
+ * Umgezogene Anlässe (Insolvenz → `/sell-in-insolvency` usw.) stehen hier nicht mehr — siehe
+ * `MOVED_SITUATIONS` im Routenkatalog.
+ */
 const SEEDS: SituationSeed[] = [
   seed(
     'trennung',
@@ -44,36 +48,6 @@ const SEEDS: SituationSeed[] = [
     ['Coordinate heirs', 'Clarify documents', 'Create a shared value basis'],
   ),
   seed(
-    'insolvenz',
-    'insolvency',
-    'Verkaufen bei Insolvenz',
-    'Selling during insolvency',
-    'Wenn Raten nicht mehr tragbar sind, zählen Tempo, Diskretion und die rechtzeitige Abstimmung mit Bank oder Verwalter.',
-    'When payments are no longer sustainable, speed, discretion, and timely coordination with the lender or administrator matter.',
-    ['Zeitfenster klären', 'Gläubiger abstimmen', 'Freien Verkauf sichern'],
-    ['Clarify the timeline', 'Coordinate creditors', 'Secure an open-market sale'],
-  ),
-  seed(
-    'verrentung',
-    'property-annuity',
-    'Immobilienverrentung',
-    'Property annuity',
-    'Wohnrecht oder Leibrente können Kapital freisetzen, ohne das vertraute Zuhause sofort aufzugeben.',
-    'A right of residence or annuity can release capital without immediately leaving a familiar home.',
-    ['Modell vergleichen', 'Wohnrecht bewerten', 'Passende Käufer finden'],
-    ['Compare models', 'Value residence rights', 'Find suitable buyers'],
-  ),
-  seed(
-    'alter-pflege',
-    'ageing-and-care',
-    'Verkaufen im Alter & bei Pflege',
-    'Selling due to ageing or care needs',
-    'Der Verkauf kann Pflege finanzieren und Angehörige entlasten. Vollmacht, Zeitplan und Haushaltsauflösung werden früh geklärt.',
-    'A sale can fund care and relieve relatives. Authority, timing, and household clearance are clarified early.',
-    ['Vollmacht prüfen', 'Familie einbinden', 'Übergang organisieren'],
-    ['Review authority', 'Involve the family', 'Organise the transition'],
-  ),
-  seed(
     'sanierung',
     'renovation',
     'Sanierungsbedürftige Immobilie verkaufen',
@@ -92,56 +66,6 @@ const SEEDS: SituationSeed[] = [
     'Tenancies, yield, documents, and the buyer audience determine how an investment property is positioned.',
     ['Mietdaten aufbereiten', 'Rendite einordnen', 'Investoren qualifizieren'],
     ['Prepare tenancy data', 'Assess yield', 'Qualify investors'],
-  ),
-  seed(
-    'umzug',
-    'relocation',
-    'Immobilie verkaufen beim Umzug',
-    'Selling when relocating',
-    'Kauf, Verkauf und Übergabe müssen zeitlich zusammenpassen, damit Finanzierung und Wohnsituation planbar bleiben.',
-    'Purchase, sale, and handover must align so financing and living arrangements remain manageable.',
-    ['Zeitplan bauen', 'Zwischenfinanzierung klären', 'Übergabe abstimmen'],
-    ['Build the timeline', 'Clarify bridging finance', 'Coordinate handover'],
-  ),
-  seed(
-    'finanznot',
-    'financial-distress',
-    'Verkaufen bei Finanznot',
-    'Selling under financial pressure',
-    'Eine frühe realistische Bewertung schafft Handlungsspielraum und verhindert, dass Zeitdruck den Verkaufspreis unnötig belastet.',
-    'An early realistic valuation preserves options and prevents time pressure from unnecessarily reducing the outcome.',
-    ['Belastung erfassen', 'Handlungsfenster sichern', 'Diskret vermarkten'],
-    ['Assess the pressure', 'Protect the available time', 'Market discreetly'],
-  ),
-  seed(
-    'vollmacht',
-    'power-of-attorney',
-    'Immobilienverkauf mit Vollmacht',
-    'Selling with power of attorney',
-    'Wenn Eigentümer nicht selbst handeln können, müssen Umfang, Form und Verwendbarkeit der Vollmacht vor dem Verkaufsstart geprüft sein.',
-    'When owners cannot act personally, the scope, form, and usability of the authority must be checked before marketing starts.',
-    ['Vollmacht prüfen', 'Eigentümerinteressen sichern', 'Notar vorbereiten'],
-    ['Review authority', 'Protect owner interests', 'Prepare the notary process'],
-  ),
-  seed(
-    'gewerbe',
-    'commercial-property',
-    'Gewerbeimmobilie verkaufen',
-    'Selling commercial property',
-    'Nutzung, Mietverträge, Ertrag und ein kleiner professioneller Käuferkreis verlangen belastbare Unterlagen und gezielte Ansprache.',
-    'Use, leases, income, and a smaller professional buyer pool require robust documents and targeted outreach.',
-    ['Nutzung analysieren', 'Ertragsdaten aufbereiten', 'Investoren ansprechen'],
-    ['Analyse use', 'Prepare income data', 'Approach investors'],
-  ),
-  seed(
-    'leerstand',
-    'vacancy',
-    'Leerstehende Immobilie verkaufen',
-    'Selling a vacant property',
-    'Leerstand erhöht Kosten und Risiken, bietet Käufern aber auch schnelle Verfügbarkeit. Zustand und Potenzial müssen klar gezeigt werden.',
-    'Vacancy increases cost and risk but offers immediate availability. Condition and potential must be presented clearly.',
-    ['Risiken begrenzen', 'Zustand dokumentieren', 'Schnell verfügbar vermarkten'],
-    ['Limit risks', 'Document condition', 'Market immediate availability'],
   ),
 ]
 

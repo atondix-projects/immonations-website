@@ -14,6 +14,14 @@ import { EARLY_REPAYMENT_PENALTY } from './early-repayment-penalty'
 import { NOTARY_APPOINTMENT } from './notary-appointment'
 import { SELL_RENTED_APARTMENT } from './sell-rented-apartment'
 import { PURCHASE_COSTS } from './purchase-costs'
+import { SELL_IN_INSOLVENCY } from './sell-in-insolvency'
+import { SELL_FOR_CARE_HOME } from './sell-for-care-home'
+import { PROPERTY_ANNUITY } from './property-annuity'
+import { SELL_WHEN_RELOCATING } from './sell-when-relocating'
+import { SELL_IN_FINANCIAL_DISTRESS } from './sell-in-financial-distress'
+import { SELL_WITH_POWER_OF_ATTORNEY } from './sell-with-power-of-attorney'
+import { SELL_COMMERCIAL_PROPERTY } from './sell-commercial-property'
+import { SELL_VACANT_PROPERTY } from './sell-vacant-property'
 import type { GuideDefinition, GuideId } from './types'
 
 export type * from './types'
@@ -52,7 +60,28 @@ export const CORNERSTONE_GUIDES: readonly GuideDefinition[] = [
   PURCHASE_COSTS,
 ]
 
-export const GUIDES: readonly GuideDefinition[] = [...HOME_GUIDES, ...CORNERSTONE_GUIDES]
+/**
+ * „Meine Situation"-Seiten 01–08 (Umsetzungsvorlagen Oktober 2026). Jede ersetzt eine frühere
+ * Situationsseite unter `/situations/[slug]`, die per 301 hierher weiterleitet
+ * (`MOVED_SITUATIONS` im Routenkatalog, `redirects()` in `next.config.ts`). Erreichbar über den
+ * Hub `/selling-situations`, Querverweise, Sitemap und `llms.txt`.
+ */
+export const SITUATION_GUIDES: readonly GuideDefinition[] = [
+  SELL_IN_INSOLVENCY,
+  PROPERTY_ANNUITY,
+  SELL_FOR_CARE_HOME,
+  SELL_WHEN_RELOCATING,
+  SELL_IN_FINANCIAL_DISTRESS,
+  SELL_WITH_POWER_OF_ATTORNEY,
+  SELL_COMMERCIAL_PROPERTY,
+  SELL_VACANT_PROPERTY,
+]
+
+export const GUIDES: readonly GuideDefinition[] = [
+  ...HOME_GUIDES,
+  ...CORNERSTONE_GUIDES,
+  ...SITUATION_GUIDES,
+]
 
 export function getGuide(id: GuideId): GuideDefinition {
   const guide = GUIDES.find((entry) => entry.id === id)

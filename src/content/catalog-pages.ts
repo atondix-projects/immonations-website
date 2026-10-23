@@ -38,6 +38,8 @@ export type LocalizedPage = {
   ctaTitle: string
   ctaText: string
   ctaLabel: string
+  /** Optionaler zweiter Button im Abschluss-CTA (z. B. „Erstgespräch buchen"). */
+  ctaSecondary?: { label: string; href: NavigationHref }
 }
 
 export type CatalogPageContent = LocalizedPage & {

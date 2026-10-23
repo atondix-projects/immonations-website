@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Check } from 'lucide-react'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
@@ -11,18 +11,40 @@ import {
   ReviewSlideshow,
   type SlideshowReview,
 } from '@/components/site/testimonials/review-slideshow'
+import { TestimonialVideoGrid } from '@/components/site/testimonials/testimonial-video-grid'
+import {
+  TestimonialVoiceList,
+  type VoiceCard,
+} from '@/components/site/testimonials/testimonial-voice-list'
+import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import {
   formatReviewDate,
   GOOGLE_PROFILE,
   formatGoogleRating,
+  getGoogleRatingSummary,
   listTestimonialReviews,
 } from '@/lib/content/google-reviews'
+import {
+  listTestimonialVoices,
+  VOICE_PROPERTY_TYPES,
+  VOICE_SITUATIONS,
+  type ResolvedVoice,
+} from '@/lib/content/testimonial-voices'
+import type { TestimonialStory } from '@/lib/content/testimonials'
 import { breadcrumbList, faqPage } from '@/lib/seo/jsonld'
 import { listReferencesByPropertyType } from '@/lib/content/references'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
 import { SITE } from '@/lib/seo/site'
+import { cn } from '@/lib/utils'
+
+/** Anker der Videosektion — Video-Interviews in den Karten verweisen darauf. */
+const VIDEO_ANCHOR = 'im-video'
+const SECTION_HEADING =
+  'hyphens-headline max-w-[22ch] font-serif text-[2.35rem] leading-[1.04] font-medium tracking-[-0.025em] text-balance break-words md:text-[3.2rem]'
+const INLINE_LINK =
+  'text-brand-700 hover:text-brand-800 border-brand-700/30 hover:border-brand-700 border-b pb-0.5 font-semibold transition-colors'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -36,12 +58,17 @@ export async function generateMetadata({
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   const t = await getTranslations({ locale, namespace: 'TestimonialsPage' })
+  const googleRating = await getGoogleRatingSummary()
 
+  // Der Meta-Titel der Kundenvorlage nennt die Marke selbst; `buildMetadata`
+  // rendert ihn deshalb ohne angehängtes Marken-Suffix.
   return buildMetadata({
     locale,
     path: '/testimonials',
     title: t('metadata.title'),
-    description: t('metadata.description'),
+    description: t('metadata.description', {
+      rating: formatGoogleRating(googleRating.rating, locale === 'en' ? 'en' : 'de'),
+    }),
     localizedPaths: {
       de: localizePath('/testimonials', 'de'),
       en: localizePath('/testimonials', 'en'),
@@ -61,10 +88,40 @@ export default async function TestimonialsPage({
   const language = locale === 'en' ? 'en' : 'de'
   const t = await getTranslations('TestimonialsPage')
   const referencesT = await getTranslations('ReferencesPage')
-  const { reviews, live, rating, reviewCount } = await listTestimonialReviews()
+  const testimonialsT = await getTranslations('Testimonials')
+  const { reviews, live } = await listTestimonialReviews()
   const faq = t.raw('faq.items') as FaqItem[]
+  const highlights = t.raw('highlights.items') as string[]
   const publicPath = localizePath('/testimonials', language)
   const pageUrl = `${SITE.url}/${language}${publicPath}`
+  const voices = listTestimonialVoices()
+  const stories = testimonialsT.raw('items') as TestimonialStory[]
+
+  const toCard = (voice: ResolvedVoice): VoiceCard => {
+    const object = t(`voice.objects.${voice.id}`)
+    const source = voice.quoteSource
+    const medium = source.kind === 'story' ? source.medium : 'google'
+    const storyQuote =
+      source.kind === 'story' ? stories.find((item) => item.id === source.storyId)?.quote : null
+    return {
+      id: voice.id,
+      name: voice.name,
+      situations: voice.situations,
+      propertyTypes: voice.propertyTypes,
+      place: voice.place,
+      meta: voice.place ? `${object} · ${voice.place}` : object,
+      quote: voice.review?.quote ?? storyQuote ?? '',
+      sourceLabel: t(`voice.source.${medium}`),
+      date: voice.review ? formatReviewDate(voice.review, language) : null,
+      // Video-Interviews verweisen auf die Videosektion dieser Seite.
+      sourceHref: voice.review?.sourceUrl ?? (medium === 'video' ? `#${VIDEO_ANCHOR}` : null),
+      referenceSlug: voice.referenceId,
+      // Originalbewertungen erscheinen im deutschen Wortlaut, auch auf /en.
+      quoteLang: voice.review ? 'de' : undefined,
+    }
+  }
+  const voiceCards = voices.map(toCard)
+
   const slides = reviews.map((item): SlideshowReview => ({
     id: item.id,
     author: item.author,
@@ -90,20 +147,90 @@ export default async function TestimonialsPage({
         ]}
       />
 
-      <section className="px-5 pt-16 pb-20 sm:px-7 md:pt-24 md:pb-28 lg:px-12">
+      <section className="px-5 pt-16 pb-16 sm:px-7 md:pt-24 md:pb-20 lg:px-12">
         <div className="mx-auto w-full max-w-[1080px] text-center">
           <p className="text-brand-700 text-[11px] font-semibold tracking-[0.22em] uppercase md:text-xs">
             {t('eyebrow')}
           </p>
-          <h1 className="hyphens-headline mx-auto mt-5 max-w-[16ch] font-serif text-[2.8rem] leading-[0.98] font-medium tracking-[-0.035em] text-balance md:text-[4.25rem] lg:text-[4.6rem]">
+          <h1 className="hyphens-headline mx-auto mt-5 max-w-[20ch] font-serif text-[2.8rem] leading-[0.98] font-medium tracking-[-0.035em] text-balance md:text-[4.25rem] lg:text-[4.6rem]">
             {t('title')}
           </h1>
-          <p className="text-muted-foreground mx-auto mt-6 max-w-[54ch] text-[17px] leading-[1.75] text-pretty">
-            {t('lede', {
-              rating: formatGoogleRating(rating, language),
-              count: String(reviewCount),
-            })}
+          <p className="text-muted-foreground mx-auto mt-6 max-w-[58ch] text-[17px] leading-[1.75] text-pretty">
+            {t('lede')}
           </p>
+        </div>
+      </section>
+
+      <TestimonialVideoGrid
+        voices={voices}
+        locale={language}
+        anchorId={VIDEO_ANCHOR}
+        title={t('video.title')}
+      />
+
+      <section id="nach-situation" className="scroll-mt-24 py-16 md:py-24">
+        <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-7 lg:px-12">
+          <h2 className={SECTION_HEADING}>{t('situations.title')}</h2>
+          <div className="mt-10">
+            <TestimonialVoiceList
+              voices={voiceCards}
+              situations={VOICE_SITUATIONS.map((id) => ({
+                id,
+                label: t(`situations.items.${id}`),
+              }))}
+              types={VOICE_PROPERTY_TYPES.map((id) => ({
+                id,
+                label: t(`situations.types.${id}`),
+              }))}
+              labels={{
+                list: t('situations.listLabel'),
+                situation: t('situations.filters.situation'),
+                type: t('situations.filters.type'),
+                place: t('situations.filters.place'),
+                all: t('situations.filters.all'),
+                reset: t('situations.filters.reset'),
+                empty: t('situations.empty'),
+                openSource: t('voice.openSource'),
+                reference: t('voice.reference'),
+                expand: t('voice.expand'),
+                collapse: t('voice.collapse'),
+              }}
+            />
+          </div>
+          <nav
+            aria-label={t('links.label')}
+            className="border-border mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-t pt-6 text-sm"
+          >
+            <span className="text-muted-foreground text-xs font-semibold tracking-[0.16em] uppercase">
+              {t('links.label')}
+            </span>
+            <Link href="/reviews" className={INLINE_LINK}>
+              {t('links.reviews')}
+            </Link>
+            <Link href="/references" className={INLINE_LINK}>
+              {t('links.references')}
+            </Link>
+            <Link href="/property-valuation" className={INLINE_LINK}>
+              {t('links.valuation')}
+            </Link>
+          </nav>
+        </div>
+      </section>
+
+      <section className="border-border bg-muted/45 border-y px-5 py-16 sm:px-7 md:py-24 lg:px-12">
+        <div className="mx-auto w-full max-w-[1080px] text-center">
+          <h2 className={cn(SECTION_HEADING, 'mx-auto')}>{t('highlights.title')}</h2>
+          <ul className="mx-auto mt-8 grid max-w-[880px] gap-3 text-left sm:grid-cols-2">
+            {highlights.map((item) => (
+              <li
+                key={item}
+                className="bg-background border-border flex items-start gap-3 border px-5 py-4 text-[16px] leading-[1.55]"
+              >
+                <Check className="text-brand-700 mt-1 size-4 shrink-0" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
 
           <div className="mt-14 md:mt-18">
             <ReviewSlideshow
@@ -137,6 +264,28 @@ export default async function TestimonialsPage({
         </div>
       </section>
 
+      <section className="py-16 md:py-24">
+        <div className="mx-auto flex w-full max-w-[1320px] flex-col items-start gap-6 px-5 sm:px-7 lg:flex-row lg:items-end lg:justify-between lg:px-12">
+          <div>
+            <h2 className={SECTION_HEADING}>{t('feedback.title')}</h2>
+            <p className="text-muted-foreground mt-5 max-w-[56ch] text-[17px] leading-[1.75] text-pretty">
+              {t('feedback.text')}
+            </p>
+          </div>
+          {/* Im Bestand gibt es keine Place-ID für den direkten Link zum
+              Bewertungsformular; bis sie vorliegt, öffnet der Button das Google-Profil. */}
+          <a
+            href={GOOGLE_PROFILE}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-brand-600 hover:bg-brand-700 inline-flex min-h-12 shrink-0 items-center justify-center gap-2 px-7 py-3 text-sm font-semibold text-white transition-colors"
+          >
+            {t('feedback.button')}
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+
       <ReferenceProofRail
         references={listReferencesByPropertyType('house')}
         locale={language}
@@ -151,6 +300,7 @@ export default async function TestimonialsPage({
         title={t('cta.title')}
         text={t('cta.text')}
         primary={{ label: t('cta.label'), href: '/property-valuation' }}
+        secondary={{ label: t('cta.secondary'), href: '/appointment' }}
       />
     </div>
   )
