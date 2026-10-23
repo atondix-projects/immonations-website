@@ -149,7 +149,10 @@ export function CompanyGroupTabs({ items, label }: { items: CompanyItem[]; label
           transition: { duration: 0.45, delay, ease: EASE } satisfies Transition,
         }
 
-  const glow: Transition = reduceMotion ? { duration: 0 } : { duration: 0.4, ease: EASE }
+  // Critically damped: the indicator follows tab changes and retargets when interrupted.
+  const glow: Transition = reduceMotion
+    ? { duration: 0 }
+    : { type: 'spring', bounce: 0, duration: 0.4 }
 
   function tabProps(item: CompanyItem) {
     const index = companies.indexOf(item)
@@ -247,7 +250,7 @@ export function CompanyGroupTabs({ items, label }: { items: CompanyItem[]; label
           >
             <span
               aria-hidden="true"
-              className="text-brand-600/25 font-serif text-6xl leading-none font-semibold tabular-nums md:text-7xl"
+              className="text-brand-600/25 font-serif text-6xl leading-none font-semibold tracking-[-0.025em] tabular-nums md:text-7xl"
             >
               {String(index + 1).padStart(2, '0')}
             </span>

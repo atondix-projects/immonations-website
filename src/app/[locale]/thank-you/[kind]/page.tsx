@@ -87,14 +87,14 @@ export default async function ThankYouPage({ params }: { params: Params }) {
           <div className="mt-10 flex flex-wrap gap-3">
             <Link
               href={steps.primary}
-              className="bg-brand-700 hover:bg-brand-800 inline-flex min-h-12 items-center gap-2 px-6 text-sm font-semibold text-white"
+              className="bg-brand-700 hover:bg-brand-800 inline-flex min-h-12 items-center gap-2 px-6 text-sm font-semibold text-white active:translate-y-px"
             >
               {t('primary')}
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
             <Link
               href={steps.secondary}
-              className="border-border inline-flex min-h-12 items-center gap-2 border px-6 text-sm font-semibold hover:border-neutral-600"
+              className="border-border inline-flex min-h-12 items-center gap-2 border px-6 text-sm font-semibold hover:border-neutral-600 active:translate-y-px"
             >
               <ArrowLeft className="size-4" aria-hidden="true" />
               {t('secondary')}
