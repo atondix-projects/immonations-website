@@ -76,10 +76,6 @@
     "lede": "Immonation is an owner-managed estate agent based in Zirndorf near Nuremberg. Since 2017 we have supported owners from the first valuation to the notary appointment – with a permanent team, clear processes and marketing that does more than a listing.",
     "history": {
       "title": "Our story",
-      "columns": {
-        "year": "Year",
-        "milestone": "Milestone"
-      },
       "rows": [
         {
           "year": "2017",
@@ -615,15 +611,126 @@
     "email": "Email",
     "phone": "Phone (optional)",
     "topic": "Topic",
-    "topics": ["Sell a property", "Value a property", "Buy a property", "Other"],
+    "topics": {
+      "sell": "Sell a property",
+      "value": "Value a property",
+      "buy": "Buy a property",
+      "new-build": "New-build property",
+      "career": "Application / careers",
+      "other": "Other"
+    },
     "message": "Your message",
     "privacy": "I consent to the processing of my details for this enquiry in accordance with the privacy policy.",
     "submit": "Send enquiry securely",
     "submitting": "Transferring enquiry …",
-    "success": "onOffice confirmed your enquiry. We will contact you personally.",
     "error": "The transfer could not be confirmed. Please try again or contact us by phone.",
     "privacyNote": "The details are stored in onOffice, our primary contact system, solely to process your enquiry.",
     "propertyEnquiry": "I am interested in property {reference} and would like further information and a viewing appointment."
+  },
+  "SearchRequestPage": {
+    "metadata": {
+      "title": "Place a search request – find property in Nuremberg, Fürth, Erlangen & Zirndorf",
+      "description": "Free search request with Immonation: set property type, location, budget and size, and hear about matching houses and apartments, often before they are marketed publicly."
+    },
+    "breadcrumb": "Search request",
+    "eyebrow": "Search request · free",
+    "title": "Hear about matching properties before they go online.",
+    "lede": "Tell us what you are looking for – property type, locations, budget, size and financing. We store your search profile and get in touch as soon as a matching property comes to market.",
+    "answer": "A search request with Immonation is free and non-binding. We place many houses and apartments in Nuremberg, Fürth, Erlangen, Zirndorf and the surrounding area with registered buyers before any public listing exists. The more precise your profile, the more targeted our contact.",
+    "steps": {
+      "eyebrow": "What happens next",
+      "title": "What happens to your search request",
+      "items": [
+        {
+          "title": "Your profile is stored",
+          "text": "We enter your details as a search profile in our property system and call or email you briefly if anything is unclear."
+        },
+        {
+          "title": "Matched against new properties",
+          "text": "Every new property is matched against the stored search profiles – often before it appears on portals."
+        },
+        {
+          "title": "Personal contact",
+          "text": "If a property fits, you receive the key facts and, if you wish, a viewing appointment. We are happy to clarify financing with our partner Dr. Klein."
+        }
+      ]
+    },
+    "links": {
+      "properties": "View current properties",
+      "financing": "Explore financing"
+    },
+    "faqTitle": "Frequently asked questions from buyers",
+    "cta": {
+      "title": "Rather browse right away?",
+      "text": "Our currently published properties are on the properties page. For anything else, we are available in person.",
+      "primary": "Current properties",
+      "secondary": "Get in touch"
+    }
+  },
+  "SearchRequestForm": {
+    "eyebrow": "Search profile",
+    "title": "Your search request",
+    "text": "Required: property type, at least one location or district, budget, name and email. Everything else helps us search more precisely.",
+    "propertyType": {
+      "legend": "Property type",
+      "options": {
+        "house": "House",
+        "apartment": "Apartment",
+        "multi-family": "Multi-family house",
+        "land": "Plot of land"
+      }
+    },
+    "location": {
+      "legend": "Locations & districts",
+      "cities": {
+        "nuernberg": "Nuremberg",
+        "fuerth": "Fürth",
+        "erlangen": "Erlangen",
+        "zirndorf": "Zirndorf",
+        "schwabach": "Schwabach",
+        "umland": "Surrounding area"
+      },
+      "districts": "Preferred districts or towns (optional)",
+      "districtsPlaceholder": "e.g. Nordstadt, Erlenstegen, Oberasbach"
+    },
+    "size": {
+      "legend": "Budget & size",
+      "budget": "Budget up to (€)",
+      "area": "Living area from (m²)",
+      "rooms": "Rooms from",
+      "hint": "For plots of land, please enter the minimum plot size under area."
+    },
+    "usage": {
+      "legend": "Use & financing",
+      "options": {
+        "owner-occupied": "Owner-occupation",
+        "investment": "Investment",
+        "both": "Either"
+      }
+    },
+    "financing": {
+      "label": "Financing status",
+      "options": {
+        "checked": "Financing confirmed",
+        "equity": "Equity available, financing open",
+        "cash": "Cash purchase",
+        "open": "Still open – advice wanted"
+      }
+    },
+    "contact": {
+      "legend": "Contact",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone (optional)",
+      "message": "Further wishes (optional)",
+      "messagePlaceholder": "e.g. garden, garage, quiet location, move-in from summer"
+    },
+    "privacy": "I agree that Immonation GmbH may store my details to offer me matching properties and contact me about them. I can withdraw this consent at any time.",
+    "privacyNote": "Your data is used solely to process your search request and is not passed on to third parties.",
+    "submit": "Send search request",
+    "submitting": "Sending …",
+    "incomplete": "Please select at least one property type and one location or district.",
+    "error": "Your search request could not be sent just now. Please try again or call us."
   },
   "CookieConsent": {
     "label": "Cookie notice",
@@ -787,11 +894,9 @@
     "next": "Continue",
     "finish": "Request my analysis",
     "submitting": "Transferring securely to onOffice …",
-    "edit": "Edit answers",
     "optionalBadge": "optional",
     "optionalStepNote": "Everything in this step is voluntary. It sharpens the range — you can skip it at any time.",
     "skip": "Skip",
-    "localOnly": "The analysis appears only after onOffice confirms the complete enquiry.",
     "propertyTypes": {
       "house": "House",
       "apartment": "Apartment",
@@ -1164,41 +1269,75 @@
     "trust": {
       "headline": "No sharing with third parties, no spam, revocable at any time.",
       "doubleOptIn": "Before any mailing goes out you confirm your email address via double opt-in."
-    },
-    "result": {
-      "eyebrow": "Rough online range",
-      "title": "Your first classification",
-      "rangeLabel": "Orientation range",
-      "perSqm": "{low} – {high} € per m² in {city}",
-      "districts": "Data basis: {districts}",
-      "derived": "Derived, not guessed: the range comes from published district figures and your key facts.",
-      "thinData": "Few evaluated properties exist for this location — the range is deliberately wider.",
-      "onSite": "The reliable figure is established during the free on-site appointment.",
-      "unavailable": {
-        "unsupported-type": "We deliberately publish no online range for this property type — value and multiplier depend too heavily on the lease, condition and use. We work it through properly at the appointment.",
-        "unknown-location": "We hold no published district figures for this postcode. We will classify the location personally at the appointment.",
-        "missing-area": "Without a floor area no serious range can be formed."
-      }
-    },
-    "summary": {
-      "title": "Your details at a glance",
-      "text": "Review the key facts before requesting your analysis.",
-      "propertyType": "Property type",
-      "location": "Location",
-      "empty": "Not specified",
-      "edit": "Change"
     }
   },
-  "ValuationThankYou": {
-    "metadata": {
-      "title": "Request received",
-      "description": "Confirmation of your valuation request to Immonation."
+  "ThankYou": {
+    "valuation": {
+      "metadata": {
+        "title": "Valuation request received",
+        "description": "Confirmation of your valuation request to Immonation."
+      },
+      "eyebrow": "Valuation request received",
+      "title": "Thank you for your details.",
+      "text": "We will review your details and get back to you personally. If you would like to talk beforehand, reach us through the contact page.",
+      "primary": "Contact options",
+      "secondary": "Back to the valuation"
     },
-    "eyebrow": "Request received",
-    "title": "Thank you for your details.",
-    "text": "We will review your details and get back to you personally. If you would like to talk beforehand, reach us through the contact page.",
-    "contact": "Contact options",
-    "back": "View valuation again"
+    "search-request": {
+      "metadata": {
+        "title": "Search request received",
+        "description": "Confirmation of your property search request to Immonation."
+      },
+      "eyebrow": "Search request received",
+      "title": "Your search profile is with us.",
+      "text": "We match your criteria against new properties and get in touch as soon as something suitable comes in – often before it is advertised publicly.",
+      "primary": "View current properties",
+      "secondary": "Back to active buyers"
+    },
+    "handbook": {
+      "metadata": {
+        "title": "Handbook requested",
+        "description": "Confirmation of your request for the Immonation seller handbook."
+      },
+      "eyebrow": "Handbook requested",
+      "title": "Thank you for your interest.",
+      "text": "Your request has been noted. We will get in touch by email. In the meantime, our selling page walks you through the key steps of a sale.",
+      "primary": "Sell your property",
+      "secondary": "Back to downloads"
+    },
+    "contact": {
+      "metadata": {
+        "title": "Message received",
+        "description": "Confirmation of your enquiry to Immonation."
+      },
+      "eyebrow": "Message received",
+      "title": "Thank you for your message.",
+      "text": "Your enquiry has reached us. We will get back to you personally – usually within one working day.",
+      "primary": "View references",
+      "secondary": "To the home page"
+    },
+    "new-build": {
+      "metadata": {
+        "title": "New-build enquiry received",
+        "description": "Confirmation of your new-build enquiry to Immonation."
+      },
+      "eyebrow": "New-build enquiry received",
+      "title": "Thank you for your new-build enquiry.",
+      "text": "We will review your request and get back to you personally with the relevant details on the project, specification and timeline.",
+      "primary": "View current properties",
+      "secondary": "To the contact page"
+    },
+    "career": {
+      "metadata": {
+        "title": "Application received",
+        "description": "Confirmation of your application to Immonation."
+      },
+      "eyebrow": "Application received",
+      "title": "Thank you for your interest in Immonation.",
+      "text": "Your message has reached us. We will look at it carefully and get back to you personally.",
+      "primary": "More about us",
+      "secondary": "Open positions"
+    }
   },
   "FaqPage": {
     "metadata": {
@@ -1974,8 +2113,7 @@
     ],
     "consent": "I agree to the processing of my details in accordance with the",
     "privacyLink": "Privacy Policy",
-    "submit": "Request handbook",
-    "success": "Thank you. Your request has been noted."
+    "submit": "Request handbook"
   },
   "Audience": {
     "sellerCta": "Start your free valuation",
@@ -2000,6 +2138,7 @@
         "ctaPrimary": "Find a property",
         "ctaSecondary": "Create a search request"
       },
+      "sealsLabel": "Awards and seals",
       "ratingLabel": "reviews across 10 platforms",
       "ratingValue": "300+",
       "imageAlt": "Property marketing by Immonation GmbH",
@@ -2291,7 +2430,7 @@
         },
         {
           "title": "Property valuation",
-          "text": "A free valuation with an immediate price range."
+          "text": "A free valuation, checked in person and documented in writing."
         },
         {
           "title": "Floor area & plans",
@@ -2555,7 +2694,7 @@
       "title": "Three companies, combined property expertise",
       "text": "Three companies make up the Immonation group – from the operating brokerage through the asset-holding company to the parent company.",
       "link": "Explore the company group",
-      "subsidiariesLabel": "Holdings of the parent company",
+      "tabList": "Companies of the Immonation group",
       "items": [
         {
           "id": "capital-holding",

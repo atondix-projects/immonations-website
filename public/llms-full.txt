@@ -54,7 +54,7 @@ Drei Wege fuehren von einem Clip zum Verkauf: jemand aus dem Netzwerk kennt eine
 
 ### Kaufinteressenten
 
-Kaeufer erhalten auf `/de/angebote` beziehungsweise `/en/properties` Zugang zu Objektteasern, Suchanfrage, Finanzierungshinweisen und persoenlicher Beratung. Wenn kein passendes Objekt verfuegbar ist, kann eine Suchanfrage vorbereitet werden.
+Kaeufer erhalten auf `/de/angebote` beziehungsweise `/en/properties` Zugang zu Objektteasern, Suchanfrage, Finanzierungshinweisen und persoenlicher Beratung. Wenn kein passendes Objekt verfuegbar ist, legen Kaufinteressenten unter `/de/suchauftrag` beziehungsweise `/en/search-request` kostenlos einen Suchauftrag an: Objektart, Orte und Stadtteile, Budget, Wohnflaeche, Zimmer, Nutzung (Eigennutzung oder Kapitalanlage) und Stand der Finanzierung. Immonation hinterlegt daraus ein Suchprofil und meldet sich, sobald ein passendes Objekt in die Vermarktung kommt, oft vor dem oeffentlichen Inserat.
 
 Die Seite Aktive Suchkunden (`/de/suchkunden` beziehungsweise `/en/active-buyers`) zeigt 36 anonymisierte Suchprofile — etwa eine Familie, die ein Einfamilienhaus in Nuernberg bis 870.000 Euro sucht, einen Single, der ein Apartment bis 120.000 Euro sucht, oder einen Investor, der ein Mehrfamilienhaus bis 2 Millionen Euro sucht. Fuer jeden Stadtteil in Nuernberg, Fuerth, Erlangen, Zirndorf und Schwabach ist mindestens ein Suchprofil hinterlegt. Es erscheint auf der Suchkunden-Seite, die sich nach Stadt, Objektart und Stadtteil filtern laesst, und auf der jeweiligen Stadtteilseite. Namen und Kontaktdaten von Suchkunden gibt Immonation nur mit Einwilligung und erst im abgestimmten Kontakt weiter.
 

@@ -28,7 +28,7 @@ const contact = {
   name: 'Anna Bauer',
   email: 'anna@example.de',
   phone: '0911 1234567',
-  topic: 'Immobilie verkaufen',
+  topic: 'sell',
   message: 'Bitte rufen Sie mich zu meinem Hausverkauf zurück.',
   privacy: true,
   website: '',
@@ -69,10 +69,30 @@ describe('onOffice lead routes', () => {
     )
   })
 
+  it.each([
+    ['sell', { Thema: 'Immobilie verkaufen' }],
+    ['new-build', { Kennzeichnung: 'NEUBAU', Thema: 'Neubau-Immobilie' }],
+    ['career', { Kennzeichnung: 'BEWERBUNG', Thema: 'Bewerbung / Karriere' }],
+  ])('labels topic %s in German for onOffice regardless of locale', async (topic, notes) => {
+    const target = provider()
+    await handleContact(request('/api/contact', { ...contact, locale: 'en', topic }), target)
+    expect(target.submitLead).toHaveBeenCalledWith(
+      expect.objectContaining({ notes: { ...notes, Nachricht: contact.message } }),
+    )
+  })
+
   it('validates, blocks cross-origin and distinguishes missing configuration', async () => {
     expect(
       (await handleContact(request('/api/contact', { ...contact, email: 'bad' }), provider()))
         .status,
+    ).toBe(400)
+    expect(
+      (
+        await handleContact(
+          request('/api/contact', { ...contact, topic: 'Immobilie verkaufen' }),
+          provider(),
+        )
+      ).status,
     ).toBe(400)
     expect((await handleContact(request('/api/contact', contact), null)).status).toBe(503)
     const blocked = request('/api/contact', contact)

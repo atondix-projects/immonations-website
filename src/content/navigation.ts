@@ -246,6 +246,15 @@ const DEFINITIONS: NavigationGroupDefinition[] = [
         'key',
       ),
       link(
+        'search-request',
+        'Suchauftrag',
+        'Search request',
+        'Von passenden Objekten zuerst erfahren',
+        'Hear about matching properties first',
+        '/search-request',
+        'search',
+      ),
+      link(
         'financing',
         'Baufinanzierung',
         'Property financing',

@@ -1,53 +1,14 @@
-import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import { ImmonationMark } from '@/components/site/brand/immonation-mark'
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
-import { COMPANY_LOGOS, type CompanyId } from './company-logos'
+import { CompanyGroupTabs, type CompanyItem } from './company-group-tabs'
 import { CONTAINER, EYEBROW, SECTION_LINK } from './section-shell'
-
-type CompanyItem = { id: CompanyId; name: string; role: string; text: string; alt: string }
-
-const CONNECTOR = 'bg-brand-600/35'
-
-function CompanyCard({ item, featured = false }: { item: CompanyItem; featured?: boolean }) {
-  const logo = COMPANY_LOGOS[item.id]
-
-  return (
-    <article
-      className={cn(
-        'border-border flex h-full flex-col border bg-white',
-        featured && 'border-t-brand-600 border-t-2',
-      )}
-    >
-      <div className="flex h-44 items-center justify-center px-8 md:h-48">
-        <div className={cn('relative w-full', logo.boxClassName)}>
-          <Image
-            src={logo.src}
-            alt={item.alt}
-            fill
-            sizes="(min-width: 768px) 360px, 80vw"
-            className="object-contain"
-          />
-        </div>
-      </div>
-      <div className="border-border flex flex-1 flex-col gap-2 border-t px-6 py-5 md:px-7">
-        <span className={EYEBROW}>{item.role}</span>
-        <h4 className="font-serif text-xl leading-snug font-medium text-neutral-900">
-          {item.name}
-        </h4>
-        <p className="text-[15px] leading-[1.65] text-neutral-600">{item.text}</p>
-      </div>
-    </article>
-  )
-}
 
 export async function CompanyGroup({ compact = false }: { compact?: boolean }) {
   const t = await getTranslations('Home.companyGroup')
   const companies = t.raw('items') as CompanyItem[]
-  const holding = companies.find((item) => item.id === 'capital-holding')
-  const subsidiaries = companies.filter((item) => item.id !== 'capital-holding')
 
   return (
     <section
@@ -82,34 +43,7 @@ export async function CompanyGroup({ compact = false }: { compact?: boolean }) {
           </div>
         </div>
 
-        {/* Organigramm: Muttergesellschaft oben, die zwei Beteiligungen darunter. */}
-        <div className="mt-12 md:mt-14">
-          {holding ? (
-            <div className="mx-auto max-w-md">
-              <CompanyCard item={holding} featured />
-            </div>
-          ) : null}
-
-          <div aria-hidden="true" className={cn('mx-auto h-10 w-px', CONNECTOR)} />
-
-          <div className="relative mx-auto max-w-4xl">
-            <div
-              aria-hidden="true"
-              className={cn('absolute top-0 right-1/4 left-1/4 hidden h-px md:block', CONNECTOR)}
-            />
-            <ul aria-label={t('subsidiariesLabel')} className="grid gap-6 md:grid-cols-2 md:gap-10">
-              {subsidiaries.map((item) => (
-                <li key={item.id} className="flex flex-col">
-                  <div
-                    aria-hidden="true"
-                    className={cn('mx-auto hidden h-8 w-px md:block', CONNECTOR)}
-                  />
-                  <CompanyCard item={item} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <CompanyGroupTabs items={companies} label={t('tabList')} />
       </div>
     </section>
   )

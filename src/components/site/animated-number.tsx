@@ -84,7 +84,13 @@ export function AnimatedNumber({ value, delay = 0, className, ...props }: Animat
         locale={locale}
         className="tracking-[inherit] text-inherit"
       />
-      {parsed.suffix ? <span aria-hidden="true">{parsed.suffix}</span> : null}
+      {/* `whitespace-pre`: in inline-flex fällt das führende Leerzeichen von
+          ` / 5` oder ` Mio. €` sonst weg. */}
+      {parsed.suffix ? (
+        <span aria-hidden="true" className="whitespace-pre">
+          {parsed.suffix}
+        </span>
+      ) : null}
     </span>
   )
 }
@@ -119,6 +125,20 @@ function LocaleNumberTicker({
   const isInView = useInView(ref, { once: true, margin: '0px' })
   const prefersReducedMotion = useReducedMotion()
   const intlLocale = locale === 'de' ? 'de-DE' : 'en-US'
+
+  // Server-HTML trägt den Endwert (Crawler, kein JS). Im Browser auf den
+  // Startwert zurücksetzen, damit die Zahl nicht erst steht und dann auf 0 springt.
+  useEffect(() => {
+    if (!prefersReducedMotion && ref.current) {
+      ref.current.textContent = formatLocaleNumber(
+        direction === 'down' ? value : startValue,
+        intlLocale,
+        decimalPlaces,
+      )
+    }
+    // Nur beim Mounten — danach führt die Feder.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | null = null

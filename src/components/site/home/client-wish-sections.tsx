@@ -51,7 +51,7 @@ const PROPERTY_ICONS = [House, Building2, Map, ChartNoAxesCombined] as const
 const PROPERTY_TYPE_IMAGES: Record<string, string> = {
   'sell-house': '/images/generic/generic-house-carport-exterior.webp',
   'sell-apartment': '/images/generic/generic-apartment-balconies.webp',
-  'sell-land': '/images/generic/generic-aerial-townscape.webp',
+  'sell-land': '/images/generic/generic-aerial-building-plot.webp',
   'sell-apartment-building': '/images/generic/generic-apartment-facade.webp',
 }
 

@@ -173,6 +173,14 @@ exports[`navigation contract > locks the full bilingual navigation content 1`] =
         "label": "Aktuelle Objekte",
       },
       {
+        "description": "Von passenden Objekten zuerst erfahren",
+        "hiddenFromList": false,
+        "href": "/search-request",
+        "icon": "search",
+        "id": "search-request",
+        "label": "Suchauftrag",
+      },
+      {
         "description": "Dr. Klein · Stefan Vogelsang",
         "hiddenFromList": false,
         "href": "/financing",
@@ -567,6 +575,14 @@ exports[`navigation contract > locks the full bilingual navigation content 2`] =
         "icon": "key",
         "id": "properties",
         "label": "Current properties",
+      },
+      {
+        "description": "Hear about matching properties first",
+        "hiddenFromList": false,
+        "href": "/search-request",
+        "icon": "search",
+        "id": "search-request",
+        "label": "Search request",
       },
       {
         "description": "Dr. Klein · Stefan Vogelsang",

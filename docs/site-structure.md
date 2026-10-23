@@ -84,7 +84,9 @@ Die Käuferstrecke soll eigenständig sein, aber nicht zur Startseiten-Hauptbots
 Pflichtinhalte:
 
 - Objektübersicht mit Suchmaske: Ort, Immobilientyp, Wohnfläche, Baujahr, Preis.
-- Kein klassischer selbstverwalteter Suchauftrag als Primärfunktion.
+- Kein klassischer selbstverwalteter Suchauftrag als Primärfunktion. (2026-10-23: `/suchauftrag`
+  ist ein vom Team bearbeitetes Formular, kein selbstverwaltetes Profil; verlinkt aus `/angebote`
+  und dem Menü „Ich will kaufen“.)
 - Finanzierung als eigene Seite.
 - Immonation-Assistent für Fragen, Vorauswahl, Objektorientierung und Lead-Erfassung.
 - Lokale Käuferinformationen zu Nürnberg, Fürth, Erlangen und Zirndorf.

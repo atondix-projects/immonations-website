@@ -62,6 +62,8 @@ Primär belegt ist die EU-Markenregistrierung: EUIPO Nr. `019283377`, eingetrage
 - OnOffice API-User mit vollen Berechtigungen ist verfügbar.
 - Filter: Ort, Immobilientyp, Wohnfläche, Baujahr, Preis, Zimmer, Status.
 - Kein selbstverwalteter Käufer-Suchauftrag als Primärfunktion.
+  - 2026-10-23: Neu ist `/suchauftrag` – ein Formular, das das Team als Suchprofil in onOffice
+    übernimmt. Kein Kundenkonto, keine Selbstverwaltung; die Entscheidung oben bleibt gültig.
 - Finanzierung bekommt eine eigene Seite.
 - Verkauft-Status visuell mit diagonalem `Verkauft`-Tag/Band auf Listings.
 - Referenzen bleiben offen; Details je Fall entscheiden.

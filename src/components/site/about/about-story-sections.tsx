@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import type { NavigationHref } from '@/content/navigation'
 import { listLocations } from '@/lib/content/locations'
+import { cn } from '@/lib/utils'
 
 /**
  * Abschnitte der Seite „Wer wir sind" (`/de/ueber` ↔ `/en/about`) aus der Kundenvorlage
@@ -31,49 +32,58 @@ const LINK_TARGETS = [
   { key: 'careers', href: '/careers' },
 ] as const satisfies ReadonlyArray<{ key: string; href: NavigationHref }>
 
-/** Unsere Geschichte: Meilensteine als Tabelle, danach die weiterführenden Unternehmensseiten. */
+/**
+ * Unsere Geschichte: Meilensteine als Zeitstrahl, danach die weiterführenden Unternehmensseiten.
+ * Unter `lg` läuft die Linie senkrecht links mit, ab `lg` waagrecht über sechs Spalten.
+ * Der jüngste Eintrag trägt einen gefüllten Punkt — „heute" auf dem Strahl.
+ */
 export async function AboutHistory() {
   const t = await getTranslations('AboutPage')
   const rows = t.raw('history.rows') as HistoryRow[]
+  const lastIndex = rows.length - 1
 
   return (
     <section id="geschichte" className="border-border border-t py-16 md:py-20">
       <div className={CONTAINER}>
         <h2 className={SECTION_TITLE}>{t('history.title')}</h2>
-        <div className="border-border mt-8 overflow-x-auto border">
-          <table className="w-full min-w-[32rem] border-collapse text-left text-[15px] leading-[1.6]">
-            <thead>
-              <tr>
-                <th
-                  scope="col"
-                  className="bg-brand-800 w-[11rem] px-4 py-3 font-semibold text-white"
-                >
-                  {t('history.columns.year')}
-                </th>
-                <th scope="col" className="bg-brand-800 px-4 py-3 font-semibold text-white">
-                  {t('history.columns.milestone')}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.year} className="even:bg-muted/50">
-                  <th
-                    scope="row"
-                    className="border-border border-t px-4 py-3 align-top font-semibold whitespace-nowrap text-neutral-900 tabular-nums"
-                  >
-                    {row.year}
-                  </th>
-                  <td className="border-border border-t px-4 py-3 align-top text-neutral-700">
-                    {row.milestone}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
 
-        <nav aria-label={t('links.label')} className="mt-8">
+        <ol className="relative mt-10 grid gap-10 lg:mt-14 lg:grid-cols-6 lg:gap-8">
+          {/* Die Linie: senkrecht durch die Punktmitte, ab lg waagrecht. */}
+          <span
+            aria-hidden="true"
+            className="from-brand-200 to-brand-500 absolute top-2 bottom-2 left-[5px] w-px bg-linear-to-b lg:top-[5px] lg:right-0 lg:bottom-auto lg:left-0 lg:h-px lg:w-auto lg:bg-linear-to-r"
+          />
+          {rows.map((row, index) => {
+            const isLatest = index === lastIndex
+
+            return (
+              <li key={row.year} className="relative pl-9 lg:pt-10 lg:pl-0">
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'absolute top-1.5 left-0 size-[11px] border-2 lg:top-0',
+                    isLatest
+                      ? 'border-brand-500 bg-brand-500 ring-brand-100 ring-4'
+                      : 'border-brand-500 bg-background',
+                  )}
+                />
+                <p
+                  className={cn(
+                    'font-serif text-2xl leading-none font-semibold tabular-nums',
+                    isLatest ? 'text-brand-700' : 'text-neutral-900',
+                  )}
+                >
+                  {row.year}
+                </p>
+                <p className="mt-3 max-w-[48ch] text-[15px] leading-[1.6] text-pretty text-neutral-700">
+                  {row.milestone}
+                </p>
+              </li>
+            )
+          })}
+        </ol>
+
+        <nav aria-label={t('links.label')} className="mt-12">
           <ul className="flex flex-wrap gap-3">
             {LINK_TARGETS.map((link) => (
               <li key={link.key}>
