@@ -31,7 +31,7 @@ export type EstateListing = {
   locationDescription?: string
 }
 
-export type LeadKind = 'contact' | 'valuation'
+export type LeadKind = 'contact' | 'valuation' | 'search-request'
 
 export type OnOfficeLeadInput = {
   kind: LeadKind

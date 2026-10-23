@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { KeyRound, Landmark, Star, Users } from 'lucide-react'
+import { motion, useReducedMotion, type Variants } from 'motion/react'
 import ImageTrail, { ImageTrailItem } from '@/components/fancy/image/image-trail'
 import { AnimatedNumber } from '@/components/site/animated-number'
 import { cn } from '@/lib/utils'
@@ -152,17 +153,41 @@ function TrailCardBody({ example }: { example: TrustProofExample }) {
 /** Reihenfolge wie `Home.proof.items`: Bewertung, Verkäufe, Volumen, Suchkunden. */
 const PROOF_ICONS = [Star, KeyRound, Landmark, Users] as const
 
+/** Abstand, mit dem die Kacheln nacheinander einblenden (s). */
+const TILE_STAGGER = 0.12
+
+const gridVariants: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: TILE_STAGGER } },
+}
+
+const tileVariants: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+}
+
 export function TrustProofGrid({ items }: { items: TrustProofItem[] }) {
+  const prefersReducedMotion = useReducedMotion()
+
   return (
     // Runde 3: Die Kennzahlen stehen als eigene Karten statt als schlichte Zeile —
     // Symbol, große Zahl und Markenkante oben, damit die Leiste als Beleg wirkt.
-    <dl className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:mt-14 lg:grid-cols-4">
+    // Die Kacheln blenden beim Scrollen gestaffelt ein; die Zahl zählt hoch,
+    // sobald ihre Kachel steht.
+    <motion.dl
+      variants={gridVariants}
+      initial={prefersReducedMotion ? false : 'hidden'}
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.3 }}
+      className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:mt-14 lg:grid-cols-4"
+    >
       {items.map((item, index) => {
         const Icon = PROOF_ICONS[index] ?? Star
         return (
-          <div
+          <motion.div
             key={item.label}
-            className="border-border border-t-brand-600 bg-muted/40 relative flex flex-col overflow-visible border border-t-2 px-4 py-6 sm:px-6 sm:py-8"
+            variants={tileVariants}
+            className="border-brand-100 border-t-brand-600 bg-brand-50 relative flex flex-col overflow-visible border border-t-2 px-4 py-6 sm:px-6 sm:py-8"
           >
             <ImageTrail
               aria-hidden="true"
@@ -202,7 +227,7 @@ export function TrustProofGrid({ items }: { items: TrustProofItem[] }) {
               <dd className="mt-5 md:mt-6">
                 <AnimatedNumber
                   value={item.value}
-                  delay={index * 0.08}
+                  delay={0.2 + index * TILE_STAGGER}
                   className="font-serif text-[2.2rem] leading-none font-medium tracking-[-0.035em] whitespace-nowrap text-neutral-950 sm:text-[2.6rem] md:text-[3.1rem]"
                 />
               </dd>
@@ -213,9 +238,9 @@ export function TrustProofGrid({ items }: { items: TrustProofItem[] }) {
                 {item.exampleLabel}: {item.examples.map((example) => example.srLabel).join(', ')}
               </span>
             </div>
-          </div>
+          </motion.div>
         )
       })}
-    </dl>
+    </motion.dl>
   )
 }

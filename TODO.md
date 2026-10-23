@@ -195,6 +195,14 @@ items below remain open.
   sets a local "submitted" state and sends nothing, yet the success text says the request is
   noted. Wire it to an approved destination (like `/api/contact`) with validation and consent, or
   remove the form.
+- [ ] **Suchauftrag backend (`/suchauftrag`, added 2026-10-23).** The form posts to
+  `/api/search-request`, which validates every field (`src/lib/forms/search-request.ts`) and hands
+  the request to onOffice as a plain lead with one note line per criterion (`Kennzeichnung:
+  SUCHAUFTRAG`). Still open: create a real onOffice Suchprofil (search criteria linked to the
+  address record) so onOffice matching works; agree the field mapping (Objektart, Orte/Stadtteile,
+  Budget, Fläche, Zimmer, Nutzung, Finanzierung) with the owner; decide who confirms the profile and
+  in which SLA. Automatic match emails need separate marketing consent (double opt-in) — not built.
+  Without `ONOFFICE_*` configured the endpoint answers 503 and the form shows its error state.
 - [ ] Configure and end-to-end test the referrer email flow with verified Resend sender/recipient
   values. Replace the process-local rate limiter with production-grade shared abuse protection and
   add endpoint tests for validation, origin checks, throttling, provider failure, and success.

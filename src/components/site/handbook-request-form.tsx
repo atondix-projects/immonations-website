@@ -1,24 +1,21 @@
 'use client'
 
-import { useState } from 'react'
-import { Check, LockKeyhole, Send } from 'lucide-react'
-import { useTranslations } from 'next-intl'
-import { Link } from '@/i18n/navigation'
+import { LockKeyhole, Send } from 'lucide-react'
+import { useLocale, useTranslations } from 'next-intl'
+import { Link, useRouter } from '@/i18n/navigation'
+import { thankYouHref } from '@/lib/forms/thank-you-kinds'
 
 export function HandbookRequestForm() {
   const t = useTranslations('HandbookRequest')
-  const [isSubmitted, setIsSubmitted] = useState(false)
-
-  function resetSubmission() {
-    setIsSubmitted(false)
-  }
+  const locale = useLocale()
+  const router = useRouter()
 
   return (
     <form
       className="border-border bg-background border p-6 shadow-sm sm:p-8"
       onSubmit={(event) => {
         event.preventDefault()
-        setIsSubmitted(true)
+        router.push(thankYouHref('handbook', locale))
       }}
     >
       <div className="flex items-center gap-3">
@@ -40,7 +37,6 @@ export function HandbookRequestForm() {
             name="name"
             required
             autoComplete="name"
-            onChange={resetSubmission}
             className="border-input focus:border-brand-700 focus:ring-brand-500/20 min-h-12 border bg-white px-4 text-base outline-none focus:ring-[3px]"
           />
         </label>
@@ -52,7 +48,6 @@ export function HandbookRequestForm() {
             required
             type="email"
             autoComplete="email"
-            onChange={resetSubmission}
             className="border-input focus:border-brand-700 focus:ring-brand-500/20 min-h-12 border bg-white px-4 text-base outline-none focus:ring-[3px]"
           />
         </label>
@@ -63,7 +58,6 @@ export function HandbookRequestForm() {
             name="situation"
             required
             defaultValue=""
-            onChange={resetSubmission}
             className="border-input focus:border-brand-700 focus:ring-brand-500/20 min-h-12 border bg-white px-4 text-base outline-none focus:ring-[3px]"
           >
             <option value="" disabled>
@@ -87,7 +81,6 @@ export function HandbookRequestForm() {
           name="consent"
           required
           type="checkbox"
-          onChange={resetSubmission}
           className="border-input text-primary focus:ring-brand-500 mt-0.5 size-4 shrink-0"
         />
         <span>
@@ -106,13 +99,6 @@ export function HandbookRequestForm() {
         <Send className="size-4" aria-hidden="true" />
         {t('submit')}
       </button>
-
-      {isSubmitted ? (
-        <p className="text-success mt-5 flex items-start gap-2 text-sm font-semibold" role="status">
-          <Check className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-          {t('success')}
-        </p>
-      ) : null}
     </form>
   )
 }

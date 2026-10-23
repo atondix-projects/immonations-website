@@ -50,6 +50,9 @@ const MOVED_PAGES = [
   // „Meine Situation" 08 · Leerstand
   { source: '/de/nische/leerstand', destination: '/de/leerstehende-immobilie-verkaufen' },
   { source: '/en/selling-situation/vacancy', destination: '/en/sell-vacant-property' },
+  // Bewertungs-Dankeseite → gemeinsame Dankeseiten unter /danke/<art>
+  { source: '/de/bewertung/danke', destination: '/de/danke/bewertung' },
+  { source: '/en/valuation/thank-you', destination: '/en/thank-you/valuation' },
 ] as const
 
 const nextConfig: NextConfig = {

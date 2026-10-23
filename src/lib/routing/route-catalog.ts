@@ -1,6 +1,7 @@
 import { PATHNAMES } from '@/i18n/pathnames'
 import { LOCAL_SALE_PAGES, type LocalSalePage } from '@/content/local-sales'
 import { JOBS } from '@/lib/content/jobs'
+import { THANK_YOU_KIND_KEYS, THANK_YOU_KINDS } from '@/lib/forms/thank-you-kinds'
 import { REFERENCE_IDS } from '@/lib/content/references'
 
 export type CatalogLocale = 'de' | 'en'
@@ -39,6 +40,7 @@ const STATIC_ROUTES: StaticRouteDefinition[] = [
   route('referrers', '/referrers', 1, 'published', 0.5, 'monthly'),
   route('appointment', '/appointment', 1, 'published', 0.7, 'monthly'),
   route('properties', '/buy', 1, 'published', 0.8, 'weekly'),
+  route('search-request', '/search-request', 1, 'published', 0.6, 'monthly'),
   route('financing', '/financing', 1, 'published', 0.6, 'monthly'),
   route('market-data', '/market-data', 1, 'published', 0.8, 'monthly'),
   route('market', '/market', 1, 'published', 0.7, 'monthly'),
@@ -433,6 +435,18 @@ const DYNAMIC_ROUTES: RouteRecord[] = [
       1,
       0.6,
       job.status === 'open' ? 'published' : 'phased',
+    ),
+  ),
+  // Dankeseiten: noindex, nie in der Sitemap — der Katalog braucht sie nur für den Sprachwechsel.
+  ...THANK_YOU_KIND_KEYS.map((kind) =>
+    dynamicRoute(
+      `thank-you:${kind}`,
+      '/thank-you/[kind]',
+      { kind: THANK_YOU_KINDS[kind].de },
+      { en: { kind: THANK_YOU_KINDS[kind].en } },
+      1,
+      0.1,
+      'noindex',
     ),
   ),
 ]

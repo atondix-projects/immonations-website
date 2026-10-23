@@ -17,7 +17,7 @@ const HERO_CTAS = {
   },
   buyer: {
     primaryHref: { pathname: '/buy' as const, hash: '#angebote' },
-    secondaryHref: '/contact' as const,
+    secondaryHref: '/search-request' as const,
   },
 }
 

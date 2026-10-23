@@ -76,10 +76,6 @@
     "lede": "Immonation ist ein inhabergeführter Immobilienmakler aus Zirndorf bei Nürnberg. Seit 2017 begleiten wir Eigentümer von der ersten Bewertung bis zum Notartermin – mit einem festen Team, klaren Prozessen und Vermarktung, die mehr kann als ein Inserat.",
     "history": {
       "title": "Unsere Geschichte",
-      "columns": {
-        "year": "Jahr",
-        "milestone": "Meilenstein"
-      },
       "rows": [
         {
           "year": "2017",
@@ -615,15 +611,126 @@
     "email": "E-Mail",
     "phone": "Telefon (optional)",
     "topic": "Thema",
-    "topics": ["Immobilie verkaufen", "Immobilie bewerten", "Immobilie kaufen", "Sonstiges"],
+    "topics": {
+      "sell": "Immobilie verkaufen",
+      "value": "Immobilie bewerten",
+      "buy": "Immobilie kaufen",
+      "new-build": "Neubau-Immobilie",
+      "career": "Bewerbung / Karriere",
+      "other": "Sonstiges"
+    },
     "message": "Ihre Nachricht",
     "privacy": "Ich stimme der Verarbeitung meiner Angaben zur Bearbeitung dieser Anfrage gemäß Datenschutzerklärung zu.",
     "submit": "Anfrage sicher senden",
     "submitting": "Anfrage wird übergeben …",
-    "success": "Ihre Anfrage wurde von onOffice bestätigt. Wir melden uns persönlich bei Ihnen.",
     "error": "Die Übergabe konnte nicht bestätigt werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns telefonisch.",
     "privacyNote": "Die Angaben werden ausschließlich zur Bearbeitung Ihrer Anfrage in unserem führenden Kontaktsystem onOffice gespeichert.",
     "propertyEnquiry": "Ich interessiere mich für die Immobilie {reference} und wünsche weitere Informationen sowie einen Besichtigungstermin."
+  },
+  "SearchRequestPage": {
+    "metadata": {
+      "title": "Suchauftrag anlegen – Immobilie in Nürnberg, Fürth, Erlangen & Zirndorf finden",
+      "description": "Kostenloser Suchauftrag bei Immonation: Objektart, Lage, Budget und Größe hinterlegen und passende Häuser und Wohnungen oft vor der öffentlichen Vermarktung erhalten."
+    },
+    "breadcrumb": "Suchauftrag",
+    "eyebrow": "Suchauftrag · kostenlos",
+    "title": "Von passenden Immobilien erfahren, bevor sie online stehen.",
+    "lede": "Beschreiben Sie, was Sie suchen – Objektart, Orte, Budget, Größe und Finanzierung. Wir hinterlegen Ihr Suchprofil und melden uns, sobald ein passendes Objekt in die Vermarktung kommt.",
+    "answer": "Ein Suchauftrag bei Immonation ist kostenlos und unverbindlich. Viele Häuser und Wohnungen in Nürnberg, Fürth, Erlangen, Zirndorf und Umgebung vermitteln wir an vorgemerkte Suchkunden, bevor ein öffentliches Inserat entsteht. Je genauer Ihr Profil, desto gezielter können wir Sie ansprechen.",
+    "steps": {
+      "eyebrow": "So geht es weiter",
+      "title": "Was mit Ihrem Suchauftrag passiert",
+      "items": [
+        {
+          "title": "Profil wird hinterlegt",
+          "text": "Wir übernehmen Ihre Angaben als Suchprofil in unser Immobiliensystem und melden uns bei Rückfragen kurz telefonisch oder per E-Mail."
+        },
+        {
+          "title": "Abgleich mit neuen Objekten",
+          "text": "Jedes neue Objekt gleichen wir mit den hinterlegten Suchprofilen ab – oft bevor es auf Portalen erscheint."
+        },
+        {
+          "title": "Persönliche Ansprache",
+          "text": "Passt ein Objekt, erhalten Sie die Eckdaten und auf Wunsch einen Besichtigungstermin. Finanzierungsfragen klären wir gern mit unserem Partner Dr. Klein."
+        }
+      ]
+    },
+    "links": {
+      "properties": "Aktuelle Angebote ansehen",
+      "financing": "Finanzierung klären"
+    },
+    "faqTitle": "Häufige Fragen von Kaufinteressenten",
+    "cta": {
+      "title": "Lieber gleich stöbern?",
+      "text": "Unsere aktuell veröffentlichten Angebote finden Sie auf der Angebotsseite. Für alles andere sind wir persönlich erreichbar.",
+      "primary": "Aktuelle Angebote",
+      "secondary": "Kontakt aufnehmen"
+    }
+  },
+  "SearchRequestForm": {
+    "eyebrow": "Suchprofil",
+    "title": "Ihr Suchauftrag",
+    "text": "Pflichtfelder sind Objektart, mindestens ein Ort oder Stadtteil, Budget, Name und E-Mail. Alles andere hilft uns, gezielter zu suchen.",
+    "propertyType": {
+      "legend": "Objektart",
+      "options": {
+        "house": "Haus",
+        "apartment": "Wohnung",
+        "multi-family": "Mehrfamilienhaus",
+        "land": "Grundstück"
+      }
+    },
+    "location": {
+      "legend": "Orte & Stadtteile",
+      "cities": {
+        "nuernberg": "Nürnberg",
+        "fuerth": "Fürth",
+        "erlangen": "Erlangen",
+        "zirndorf": "Zirndorf",
+        "schwabach": "Schwabach",
+        "umland": "Umland"
+      },
+      "districts": "Bevorzugte Stadtteile oder Orte (optional)",
+      "districtsPlaceholder": "z. B. Nordstadt, Erlenstegen, Oberasbach"
+    },
+    "size": {
+      "legend": "Budget & Größe",
+      "budget": "Budget bis (€)",
+      "area": "Wohnfläche ab (m²)",
+      "rooms": "Zimmer ab",
+      "hint": "Bei Grundstücken tragen Sie unter Fläche bitte die Mindestgrundstücksfläche ein."
+    },
+    "usage": {
+      "legend": "Nutzung & Finanzierung",
+      "options": {
+        "owner-occupied": "Eigennutzung",
+        "investment": "Kapitalanlage",
+        "both": "Beides denkbar"
+      }
+    },
+    "financing": {
+      "label": "Stand der Finanzierung",
+      "options": {
+        "checked": "Finanzierung bestätigt",
+        "equity": "Eigenkapital vorhanden, Finanzierung offen",
+        "cash": "Barkauf",
+        "open": "Noch offen – Beratung gewünscht"
+      }
+    },
+    "contact": {
+      "legend": "Kontakt",
+      "name": "Name",
+      "email": "E-Mail",
+      "phone": "Telefon (optional)",
+      "message": "Weitere Wünsche (optional)",
+      "messagePlaceholder": "z. B. Garten, Garage, ruhige Lage, Bezug ab Sommer"
+    },
+    "privacy": "Ich willige ein, dass die Immonation GmbH meine Angaben speichert, um mir passende Immobilien anzubieten und mich dazu zu kontaktieren. Die Einwilligung kann ich jederzeit widerrufen.",
+    "privacyNote": "Ihre Daten werden ausschließlich zur Bearbeitung Ihres Suchauftrags verwendet und nicht an Dritte weitergegeben.",
+    "submit": "Suchauftrag absenden",
+    "submitting": "Wird gesendet …",
+    "incomplete": "Bitte wählen Sie mindestens eine Objektart und einen Ort oder Stadtteil.",
+    "error": "Ihr Suchauftrag konnte gerade nicht übermittelt werden. Bitte versuchen Sie es erneut oder rufen Sie uns an."
   },
   "CookieConsent": {
     "label": "Cookie-Hinweis",
@@ -787,11 +894,9 @@
     "next": "Weiter",
     "finish": "Auswertung anfordern",
     "submitting": "Sicher an onOffice übergeben …",
-    "edit": "Angaben ändern",
     "optionalBadge": "optional",
     "optionalStepNote": "Alle Angaben in diesem Schritt sind freiwillig. Sie verfeinern die Spanne — überspringen ist jederzeit möglich.",
     "skip": "Überspringen",
-    "localOnly": "Die Auswertung erscheint erst, nachdem onOffice die vollständige Anfrage bestätigt hat.",
     "propertyTypes": {
       "house": "Haus",
       "apartment": "Wohnung",
@@ -1164,41 +1269,75 @@
     "trust": {
       "headline": "Keine Weitergabe an Dritte, kein Spam, jederzeit widerrufbar.",
       "doubleOptIn": "Vor dem Versand von Mailings bestätigen Sie Ihre E-Mail-Adresse per Double-Opt-in."
-    },
-    "result": {
-      "eyebrow": "Grobe Online-Spanne",
-      "title": "Ihre erste Einordnung",
-      "rangeLabel": "Orientierungsspanne",
-      "perSqm": "{low} – {high} € je m² in {city}",
-      "districts": "Datenbasis: {districts}",
-      "derived": "Hergeleitet, nicht geraten: Die Spanne stammt aus veröffentlichten Stadtteilwerten und Ihren Eckdaten.",
-      "thinData": "Für diese Lage liegen wenige ausgewertete Objekte vor — die Spanne ist daher bewusst weiter gefasst.",
-      "onSite": "Der belastbare Wert wird im kostenlosen Vor-Ort-Termin ermittelt.",
-      "unavailable": {
-        "unsupported-type": "Für diese Objektart geben wir online bewusst keine Spanne aus — Wert und Faktor hängen zu stark von Mietvertrag, Zustand und Nutzung ab. Wir rechnen das im Termin sauber durch.",
-        "unknown-location": "Für diese Postleitzahl liegen uns keine veröffentlichten Stadtteilwerte vor. Wir ordnen die Lage im Termin persönlich ein.",
-        "missing-area": "Ohne Flächenangabe lässt sich keine seriöse Spanne bilden."
-      }
-    },
-    "summary": {
-      "title": "Ihre Angaben auf einen Blick",
-      "text": "Prüfen Sie die Eckdaten, bevor Sie die Auswertung anfordern.",
-      "propertyType": "Objektart",
-      "location": "Lage",
-      "empty": "Keine Angabe",
-      "edit": "Ändern"
     }
   },
-  "ValuationThankYou": {
-    "metadata": {
-      "title": "Anfrage eingegangen",
-      "description": "Bestätigung Ihrer Bewertungsanfrage bei Immonation."
+  "ThankYou": {
+    "valuation": {
+      "metadata": {
+        "title": "Bewertungsanfrage eingegangen",
+        "description": "Bestätigung Ihrer Bewertungsanfrage bei Immonation."
+      },
+      "eyebrow": "Bewertungsanfrage eingegangen",
+      "title": "Vielen Dank für Ihre Angaben.",
+      "text": "Wir prüfen Ihre Angaben und melden uns persönlich bei Ihnen. Wenn Sie vorab etwas besprechen möchten, erreichen Sie uns über die Kontaktseite.",
+      "primary": "Kontaktmöglichkeiten",
+      "secondary": "Zurück zur Bewertung"
     },
-    "eyebrow": "Anfrage eingegangen",
-    "title": "Vielen Dank für Ihre Angaben.",
-    "text": "Wir prüfen Ihre Angaben und melden uns persönlich bei Ihnen. Wenn Sie vorab etwas besprechen möchten, erreichen Sie uns über die Kontaktseite.",
-    "contact": "Kontaktmöglichkeiten",
-    "back": "Bewertung erneut ansehen"
+    "search-request": {
+      "metadata": {
+        "title": "Suchauftrag eingegangen",
+        "description": "Bestätigung Ihres Suchauftrags bei Immonation."
+      },
+      "eyebrow": "Suchauftrag eingegangen",
+      "title": "Ihr Suchprofil ist bei uns.",
+      "text": "Wir gleichen Ihre Wünsche mit neuen Objekten ab und melden uns, sobald etwas Passendes hereinkommt – oft bevor es öffentlich inseriert wird.",
+      "primary": "Aktuelle Angebote ansehen",
+      "secondary": "Zurück zu den Suchkunden"
+    },
+    "handbook": {
+      "metadata": {
+        "title": "Handbuch angefordert",
+        "description": "Bestätigung Ihrer Anforderung des Immonation-Verkaufshandbuchs."
+      },
+      "eyebrow": "Handbuch angefordert",
+      "title": "Vielen Dank für Ihr Interesse.",
+      "text": "Ihre Anforderung ist bei uns vorgemerkt. Wir melden uns per E-Mail bei Ihnen. Bis dahin finden Sie die wichtigsten Schritte rund um den Verkauf auf unserer Verkaufsseite.",
+      "primary": "Immobilie verkaufen",
+      "secondary": "Zurück zu den Downloads"
+    },
+    "contact": {
+      "metadata": {
+        "title": "Nachricht eingegangen",
+        "description": "Bestätigung Ihrer Kontaktanfrage bei Immonation."
+      },
+      "eyebrow": "Nachricht eingegangen",
+      "title": "Vielen Dank für Ihre Nachricht.",
+      "text": "Ihre Anfrage ist bei uns angekommen. Wir melden uns persönlich bei Ihnen – in der Regel innerhalb eines Werktags.",
+      "primary": "Referenzen ansehen",
+      "secondary": "Zur Startseite"
+    },
+    "new-build": {
+      "metadata": {
+        "title": "Neubau-Anfrage eingegangen",
+        "description": "Bestätigung Ihrer Anfrage zu Neubau-Immobilien bei Immonation."
+      },
+      "eyebrow": "Neubau-Anfrage eingegangen",
+      "title": "Vielen Dank für Ihre Neubau-Anfrage.",
+      "text": "Wir prüfen Ihr Anliegen und melden uns persönlich bei Ihnen mit den passenden Informationen zu Projekt, Ausstattung und Zeitplan.",
+      "primary": "Aktuelle Angebote ansehen",
+      "secondary": "Zur Kontaktseite"
+    },
+    "career": {
+      "metadata": {
+        "title": "Bewerbung eingegangen",
+        "description": "Bestätigung Ihrer Bewerbung bei Immonation."
+      },
+      "eyebrow": "Bewerbung eingegangen",
+      "title": "Danke für Ihr Interesse an Immonation.",
+      "text": "Ihre Nachricht ist bei uns angekommen. Wir sehen sie uns sorgfältig an und melden uns persönlich bei Ihnen.",
+      "primary": "Mehr über uns",
+      "secondary": "Offene Stellen"
+    }
   },
   "FaqPage": {
     "metadata": {
@@ -1971,8 +2110,7 @@
     ],
     "consent": "Ich stimme der Verarbeitung meiner Angaben gemäß der",
     "privacyLink": "Datenschutzerklärung",
-    "submit": "Handbuch anfordern",
-    "success": "Vielen Dank. Ihre Anfrage ist vorgemerkt."
+    "submit": "Handbuch anfordern"
   },
   "Audience": {
     "sellerCta": "Kostenlose Bewertung starten",
@@ -1997,6 +2135,7 @@
         "ctaPrimary": "Immobilie suchen",
         "ctaSecondary": "Suchauftrag anlegen"
       },
+      "sealsLabel": "Auszeichnungen und Siegel",
       "ratingLabel": "Bewertungen auf 10 Plattformen",
       "ratingValue": "300+",
       "imageAlt": "Immobilienvermarktung der Immonation GmbH",
@@ -2297,7 +2436,7 @@
         },
         {
           "title": "Immobilienbewertung",
-          "text": "Kostenlose Wertermittlung mit sofortiger Preisspanne."
+          "text": "Kostenlose Wertermittlung – persönlich geprüft und schriftlich dokumentiert."
         },
         {
           "title": "Wohnfläche & Grundrisse",
@@ -2561,7 +2700,7 @@
       "title": "Drei Gesellschaften, gebündelte Immobilienkompetenz",
       "text": "Drei Gesellschaften bilden die Immonation-Gruppe – von der operativen Vermittlung über die vermögensverwaltende Gesellschaft bis zur Muttergesellschaft.",
       "link": "Unternehmensgruppe ansehen",
-      "subsidiariesLabel": "Beteiligungen der Holding",
+      "tabList": "Gesellschaften der Immonation-Gruppe",
       "items": [
         {
           "id": "capital-holding",

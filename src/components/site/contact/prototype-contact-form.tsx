@@ -1,21 +1,25 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { AlertCircle, Check, Send } from 'lucide-react'
+import { AlertCircle, Send } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
+import { useRouter } from '@/i18n/navigation'
+import { CONTACT_TOPIC_KEYS, type ContactTopic } from '@/lib/forms/contact-topics'
+import { thankYouHref, thankYouKindForContactTopic } from '@/lib/forms/thank-you-kinds'
 
 export function PrototypeContactForm() {
   const t = useTranslations('ContactForm')
   const locale = useLocale()
+  const router = useRouter()
   const messageRef = useRef<HTMLTextAreaElement>(null)
   const topicRef = useRef<HTMLSelectElement>(null)
   useEffect(() => {
     const reference = new URLSearchParams(window.location.search).get('property')
     if (!reference || !/^[a-zA-Z0-9_-]{1,64}$/.test(reference)) return
     if (messageRef.current) messageRef.current.value = t('propertyEnquiry', { reference })
-    if (topicRef.current) topicRef.current.selectedIndex = 2
+    if (topicRef.current) topicRef.current.value = 'buy' satisfies ContactTopic
   }, [t])
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'error'>('idle')
 
   function resetStatus() {
     if (status !== 'submitting') setStatus('idle')
@@ -46,8 +50,7 @@ export function PrototypeContactForm() {
           }),
         }).catch(() => null)
         if (response?.ok) {
-          form.reset()
-          setStatus('success')
+          router.push(thankYouHref(thankYouKindForContactTopic(fields.get('topic')), locale))
         } else {
           setStatus('error')
         }
@@ -97,8 +100,10 @@ export function PrototypeContactForm() {
             onChange={resetStatus}
             className="border-input focus:border-brand-700 min-h-12 border bg-white px-4 text-base outline-none"
           >
-            {(t.raw('topics') as string[]).map((topic) => (
-              <option key={topic}>{topic}</option>
+            {CONTACT_TOPIC_KEYS.map((topic) => (
+              <option key={topic} value={topic}>
+                {t(`topics.${topic}`)}
+              </option>
             ))}
           </select>
         </label>
@@ -141,12 +146,6 @@ export function PrototypeContactForm() {
         <Send className="size-4" aria-hidden="true" />
         {status === 'submitting' ? t('submitting') : t('submit')}
       </button>
-      {status === 'success' ? (
-        <p className="text-success mt-5 flex items-start gap-2 text-sm font-semibold" role="status">
-          <Check className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-          {t('success')}
-        </p>
-      ) : null}
       {status === 'error' ? (
         <p
           className="text-destructive mt-5 flex items-start gap-2 text-sm font-semibold"

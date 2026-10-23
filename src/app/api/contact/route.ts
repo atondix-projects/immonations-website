@@ -1,3 +1,4 @@
+import { contactTopicNotes, isContactTopic } from '@/lib/forms/contact-topics'
 import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
 import { createOnOfficeProvider } from '@/lib/onoffice/provider'
 import type { OnOfficeProvider } from '@/lib/onoffice/types'
@@ -18,12 +19,12 @@ export async function handleContact(request: Request, provider: OnOfficeProvider
   const name = text(input.name, 120)
   const email = text(input.email, 254).toLowerCase()
   const phone = text(input.phone, 40)
-  const topic = text(input.topic, 120)
+  const topic = input.topic
   const message = text(input.message, 4000)
   if (
     name.length < 2 ||
     !validEmail(email) ||
-    !topic ||
+    !isContactTopic(topic) ||
     message.length < 5 ||
     input.privacy !== true
   ) {
@@ -36,7 +37,7 @@ export async function handleContact(request: Request, provider: OnOfficeProvider
       kind: 'contact',
       locale,
       address: { Name: name, Email: email, ...(phone ? { Telefon1: phone } : {}) },
-      notes: { Thema: topic, Nachricht: message },
+      notes: { ...contactTopicNotes(topic), Nachricht: message },
       consent: { contact: true },
     })
     return Response.json({ ok: true, receiptId: receipt.recordId }, { status: 201 })

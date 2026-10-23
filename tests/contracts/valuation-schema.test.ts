@@ -99,9 +99,6 @@ describe('valuation schema — bilingual contract', () => {
     for (const code of ['required', 'min', 'max', 'postcode', 'email', 'futureYear', 'summary']) {
       expectStringInBothLocales(`errors.${code}`)
     }
-    for (const reason of ['unsupported-type', 'unknown-location', 'missing-area']) {
-      expectStringInBothLocales(`result.unavailable.${reason}`)
-    }
   })
 
   it('keeps the consent label pointing at the privacy policy', () => {

@@ -1,7 +1,7 @@
 export const PATHNAMES = {
   '/': '/',
   '/property-valuation': { de: '/bewertung', en: '/valuation' },
-  '/property-valuation/thank-you': { de: '/bewertung/danke', en: '/valuation/thank-you' },
+  '/thank-you/[kind]': { de: '/danke/[kind]', en: '/thank-you/[kind]' },
   '/price-atlas': { de: '/preisatlas', en: '/price-atlas' },
   '/sell': { de: '/verkaufen', en: '/sell' },
   '/sell/[slug]': { de: '/objektart/[slug]', en: '/property-type/[slug]' },
@@ -18,6 +18,7 @@ export const PATHNAMES = {
   '/referrers': { de: '/tippgeber', en: '/referrers' },
   '/appointment': { de: '/termin', en: '/appointment' },
   '/buy': { de: '/angebote', en: '/properties' },
+  '/search-request': { de: '/suchauftrag', en: '/search-request' },
   '/financing': { de: '/finanzierung', en: '/financing' },
   '/market-data': { de: '/marktdaten', en: '/market-data' },
   '/market': { de: '/markt', en: '/property-market' },

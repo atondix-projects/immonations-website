@@ -172,7 +172,7 @@ export default async function BuyPage({ params }: { params: Promise<{ locale: st
               </p>
             </div>
             <Link
-              href="/contact"
+              href="/search-request"
               className="border-primary text-primary hover:bg-primary inline-flex items-center justify-center gap-3 border px-7 py-4 text-[15px] font-semibold transition-colors hover:text-white"
             >
               {t('ctaSearch')}

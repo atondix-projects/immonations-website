@@ -32,7 +32,7 @@ describe('navigation contract', () => {
         'warning-signs',
         'referrers-sell',
       ],
-      ['properties', 'financing'],
+      ['properties', 'search-request', 'financing'],
       ['market-data', 'market', 'cities', 'land-value', 'news', 'glossary', 'faq', 'downloads'],
       [
         'about',

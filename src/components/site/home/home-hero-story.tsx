@@ -13,6 +13,7 @@ import { useTranslations } from 'next-intl'
 import { ImmonationMark } from '@/components/site/brand/immonation-mark'
 import { ValuationEntryBar } from '@/components/site/valuation/valuation-entry-bar'
 import { HeroHouse } from './hero-house'
+import { HeroSealStrip } from './hero-seal-strip'
 import { toHouseProgress } from './hero-scroll-choreography'
 import { EASE, RevealTitle, STAGE_DELAYS, getRise } from './hero-motion'
 
@@ -152,6 +153,9 @@ export function HomeHeroStory() {
             </div>
             <motion.div className="max-w-[600px]" {...getRise(reduceMotion, STAGE_DELAYS.ctas)}>
               <ValuationEntryBar />
+            </motion.div>
+            <motion.div className="max-w-[600px]" {...getRise(reduceMotion, STAGE_DELAYS.rating)}>
+              <HeroSealStrip />
             </motion.div>
           </div>
 

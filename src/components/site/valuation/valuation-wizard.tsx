@@ -5,11 +5,10 @@ import { ArrowLeft, ArrowRight, Home, ShieldCheck } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
 import { useRouter } from '@/i18n/navigation'
+import { thankYouHref } from '@/lib/forms/thank-you-kinds'
 import { cn } from '@/lib/utils'
-import { estimateValue } from '@/lib/valuation/estimate'
-import { LOCATION_FIELDS, PROPERTY_FIELDS } from '@/lib/valuation/fields'
 import { readSeedAnswers } from '@/lib/valuation/seed'
-import { fieldsForStep, visibleFields } from '@/lib/valuation/steps'
+import { fieldsForStep } from '@/lib/valuation/steps'
 import {
   PROPERTY_TYPE_IDS,
   WIZARD_STEP_IDS,
@@ -20,7 +19,6 @@ import {
 } from '@/lib/valuation/types'
 import { hasErrors, validateFields, type FieldErrors } from '@/lib/valuation/validation'
 import { ValuationField } from './valuation-field'
-import { ValuationResult } from './valuation-result'
 
 /**
  * Mehrstufiger, bedingter Bewertungs-Wizard.
@@ -60,7 +58,6 @@ export function ValuationWizard() {
   const [answers, setAnswers] = useState<Answers>(() => readSeedAnswers(searchParams))
   const [errors, setErrors] = useState<FieldErrors>({})
   const [typeError, setTypeError] = useState(false)
-  const [submitted, setSubmitted] = useState(false)
   const [submissionStatus, setSubmissionStatus] = useState<'idle' | 'submitting' | 'error'>('idle')
   const submittingRef = useRef(false)
   const headingRef = useRef<HTMLParagraphElement>(null)
@@ -74,7 +71,7 @@ export function ValuationWizard() {
   // Fokus beim Schrittwechsel auf die Überschrift — sonst bleibt er am Button.
   useEffect(() => {
     headingRef.current?.focus()
-  }, [step, submitted])
+  }, [step])
 
   const update = useCallback((fieldId: string, value: AnswerValue) => {
     setAnswers((current) => ({ ...current, [fieldId]: value }))
@@ -127,59 +124,8 @@ export function ValuationWizard() {
       setSubmissionStatus('error')
       return
     }
-    setSubmissionStatus('idle')
-    setSubmitted(true)
-  }
-
-  // --- Ergebnisansicht ------------------------------------------------------
-  if (submitted && propertyType) {
-    const estimate = estimateValue(propertyType, answers)
-    const summaryFields = [
-      ...visibleFields(LOCATION_FIELDS, answers),
-      ...visibleFields(PROPERTY_FIELDS[propertyType], answers),
-    ]
-
-    return (
-      <div className="border-border bg-neutral-0 flex min-h-[580px] flex-col border p-5 sm:p-7">
-        <p
-          ref={headingRef}
-          tabIndex={-1}
-          className="text-brand-700 text-[10px] font-semibold tracking-[0.2em] uppercase outline-none"
-        >
-          {t('prototypeLabel')}
-        </p>
-        <div className="mt-6 flex-1">
-          <ValuationResult
-            estimate={estimate}
-            propertyType={propertyType}
-            fields={summaryFields}
-            answers={answers}
-          />
-        </div>
-        <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-neutral-200 pt-5">
-          <button
-            type="button"
-            onClick={() => router.push('/property-valuation/thank-you')}
-            className="bg-brand-700 hover:bg-brand-800 inline-flex min-h-12 items-center gap-2 px-6 text-sm font-semibold text-white transition-colors active:translate-y-px"
-          >
-            {t('finish')}
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setSubmitted(false)
-              setErrors({})
-              setSubmissionStatus('idle')
-            }}
-            className="inline-flex min-h-12 items-center px-2 text-sm font-semibold text-neutral-700 underline underline-offset-4"
-          >
-            {t('edit')}
-          </button>
-        </div>
-        <p className="text-muted-foreground mt-4 text-xs leading-relaxed">{t('localOnly')}</p>
-      </div>
-    )
+    // Der Button bleibt bis zur Navigation gesperrt — kein Doppel-Lead.
+    router.push(thankYouHref('valuation', locale))
   }
 
   return (
