@@ -1,11 +1,10 @@
 'use client'
 
-import { ArrowDown, ChevronDown } from 'lucide-react'
+import { ArrowRight, ChevronDown } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { getBand, type PriceAtlasEntry, type PriceTier } from '@/lib/content/price-atlas'
 import { cn } from '@/lib/utils'
-import { useAtlasValuation } from './atlas-valuation-context'
 import { formatValue } from './format'
 
 /** Referenzfläche für das Rechenbeispiel im Detailbereich. */
@@ -36,7 +35,6 @@ export function AtlasRow({
 }) {
   const locale = useLocale()
   const t = useTranslations('PriceAtlasPage')
-  const valuation = useAtlasValuation()
   const band = getBand(entry, scale)
   const panelId = `${rowId}-detail`
   const unit = t('atlas.unit')
@@ -141,22 +139,18 @@ export function AtlasRow({
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-            {valuation ? (
-              <button
-                type="button"
-                onClick={() =>
-                  valuation.requestValuation({
-                    city: entry.city,
-                    district: entry.district,
-                    category: entry.category,
-                  })
-                }
-                className="bg-brand-700 hover:bg-brand-800 inline-flex min-h-10 items-center gap-2 px-4 text-sm font-semibold text-white transition-colors active:translate-y-px"
-              >
-                {t('atlas.detail.valuate', { district: entry.district })}
-                <ArrowDown className="size-4" aria-hidden="true" />
-              </button>
-            ) : null}
+            {/* Stadt, Stadtteil und Objektart reisen mit — die Bewertung
+                beginnt dann direkt beim Objekt (`lib/valuation/seed.ts`). */}
+            <Link
+              href={{
+                pathname: '/property-valuation',
+                query: { city: entry.city, district: entry.district, type: entry.category },
+              }}
+              className="bg-brand-700 hover:bg-brand-800 inline-flex min-h-10 items-center gap-2 px-4 text-sm font-semibold text-white transition-colors active:translate-y-px"
+            >
+              {t('atlas.detail.valuate', { district: entry.district })}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
             {entry.districtLink ? (
               <Link
                 href={{

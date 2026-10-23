@@ -16,8 +16,8 @@ export type SocialWallFilter = { value: string; label: string; count: number }
 /**
  * Die Wand echter Beiträge — das Herzstück der Social-Seite.
  *
- * Jede Kachel zeigt das echte Standbild des Beitrags und startet auf Klick den
- * echten Player der Plattform. Sortiert wird plattformübergreifend nach Aufrufen;
+ * Jede Kachel zeigt das echte Standbild des Beitrags und verlinkt direkt auf den
+ * Originalbeitrag der Plattform. Sortiert wird plattformübergreifend nach Aufrufen;
  * der Filter blendet einzelne Kanäle aus, entfernt aber nie einen Beitrag aus der
  * Grundmenge — die Auswahl bleibt nachvollziehbar.
  *
@@ -88,6 +88,7 @@ export function SocialWall({
           return (
             <li key={item.id} className={isLandscape ? 'col-span-2' : undefined}>
               <SocialEmbedTile
+                mode="link"
                 embed={item.embed}
                 href={item.href}
                 thumbnail={item.thumbnail}

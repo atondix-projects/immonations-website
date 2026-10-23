@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { getPriceAtlasGroup } from '@/lib/content/price-atlas'
 import { estimateDistrictValue } from '@/lib/valuation/district-estimate'
-import { readSeedAnswers, toSeedQuery } from '@/lib/valuation/seed'
+import { estimateValue } from '@/lib/valuation/estimate'
+import { OTHER_CITY, listDistricts, resolveLocation } from '@/lib/valuation/location'
+import { readSeed } from '@/lib/valuation/seed'
+import type { Answers } from '@/lib/valuation/types'
 
 /**
- * Vertragstest für die Kurzbewertung im Preisatlas und die Übergabe ihrer
- * Angaben an den Bewertungs-Wizard.
+ * Vertragstest für die Ergebnis-Spanne der Bewertungsstrecke (Datenbasis
+ * Preisatlas) und die Vorbelegung aus den Atlaszeilen.
  */
 
 function entryFor(district: string) {
@@ -14,6 +17,13 @@ function entryFor(district: string) {
   )
   if (!entry) throw new Error(`missing atlas entry ${district}`)
   return entry
+}
+
+const APARTMENT: Answers = {
+  atlasCity: 'nuernberg',
+  district: 'St. Johannis',
+  livingArea: '80',
+  condition: 'maintained',
 }
 
 describe('district estimate', () => {
@@ -28,25 +38,11 @@ describe('district estimate', () => {
     expect(estimate.high).toBeGreaterThan(estimate.mid)
   })
 
-  it('never returns a point value', () => {
-    const estimate = estimateDistrictValue(entryFor('Gostenhof'), { area: 15 })
-    if (!estimate) throw new Error('expected an estimate')
-    expect(estimate.high).toBeGreaterThan(estimate.low)
-  })
-
-  it('moves with condition and energy class, and ignores unknown values', () => {
+  it('moves with the stated condition', () => {
     const entry = entryFor('Thon')
-    const poor = estimateDistrictValue(entry, {
-      area: 90,
-      condition: 'needs-renovation',
-      energyClass: 'h',
-    })
-    const good = estimateDistrictValue(entry, {
-      area: 90,
-      condition: 'renovated',
-      energyClass: 'a',
-    })
-    const neutral = estimateDistrictValue(entry, { area: 90, energyClass: 'unknown' })
+    const poor = estimateDistrictValue(entry, { area: 90, condition: 'needs-renovation' })
+    const good = estimateDistrictValue(entry, { area: 90, condition: 'renovated' })
+    const neutral = estimateDistrictValue(entry, { area: 90 })
     if (!poor || !good || !neutral) throw new Error('expected estimates')
 
     expect(good.mid).toBeGreaterThan(neutral.mid)
@@ -61,56 +57,102 @@ describe('district estimate', () => {
   })
 })
 
-describe('wizard seed', () => {
+describe('valuation result range', () => {
+  it('derives the range from the chosen district of the price atlas', () => {
+    const estimate = estimateValue('apartment', resolveLocation(APARTMENT), APARTMENT)
+    expect(estimate.kind).toBe('range')
+    if (estimate.kind !== 'range') return
+
+    expect(estimate.district).toBe('St. Johannis')
+    expect(estimate.cityName).toBe('Nürnberg')
+    expect(estimate.perSqmMid).toBe(entryFor('St. Johannis').median)
+    expect(estimate.high).toBeGreaterThan(estimate.low)
+  })
+
+  it('reports unavailability instead of inventing a figure', () => {
+    for (const type of ['land', 'apartment-building', 'commerce'] as const) {
+      expect(estimateValue(type, resolveLocation(APARTMENT), APARTMENT)).toEqual({
+        kind: 'unavailable',
+        reason: 'unsupported-type',
+      })
+    }
+
+    const other = { ...APARTMENT, atlasCity: OTHER_CITY, postcode: '91522', city: 'Ansbach' }
+    expect(estimateValue('apartment', resolveLocation(other), other)).toEqual({
+      kind: 'unavailable',
+      reason: 'other-location',
+    })
+
+    const noArea = { ...APARTMENT, livingArea: '' }
+    expect(estimateValue('apartment', resolveLocation(noArea), noArea)).toEqual({
+      kind: 'unavailable',
+      reason: 'missing-area',
+    })
+  })
+
+  it('says so when the district has no figures for the chosen type', () => {
+    // Heute führt der Atlas jeden Stadtteil für beide Objektarten. Die Lage
+    // wird deshalb konstruiert, damit der Fall trotzdem abgesichert bleibt.
+    const location = {
+      kind: 'atlas',
+      city: 'nuernberg',
+      cityName: 'Nürnberg',
+      district: 'Ohne Werte',
+      postcode: '90000',
+    } as const
+    expect(estimateValue('house', location, APARTMENT)).toEqual({
+      kind: 'unavailable',
+      reason: 'no-district-data',
+    })
+  })
+})
+
+describe('location resolution', () => {
+  it('takes postcode and town of an atlas district from the atlas data', () => {
+    expect(resolveLocation(APARTMENT)).toEqual({
+      kind: 'atlas',
+      city: 'nuernberg',
+      cityName: 'Nürnberg',
+      district: 'St. Johannis',
+      postcode: entryFor('St. Johannis').postalCode,
+    })
+  })
+
+  it('rejects districts that do not belong to the city', () => {
+    expect(resolveLocation({ atlasCity: 'fuerth', district: 'St. Johannis' })).toBeNull()
+    expect(resolveLocation({ atlasCity: 'nowhere', district: 'St. Johannis' })).toBeNull()
+  })
+})
+
+describe('seed from a price atlas row', () => {
   it('keeps only validated values', () => {
     const params = new URLSearchParams({
-      postcode: '90419',
-      city: 'Nürnberg',
-      livingArea: '85',
-      plotArea: 'abc',
-      constructionYear: '1994',
-      condition: 'renovated',
-      energyClass: 'z',
+      city: 'nuernberg',
+      district: 'St. Johannis',
+      type: 'apartment',
       firstName: 'injected',
     })
-
-    expect(readSeedAnswers(params)).toEqual({
-      postcode: '90419',
-      city: 'Nürnberg',
-      livingArea: '85',
-      constructionYear: '1994',
-      condition: 'renovated',
+    expect(readSeed(params)).toEqual({
+      propertyType: 'apartment',
+      answers: { atlasCity: 'nuernberg', district: 'St. Johannis' },
     })
   })
 
-  it('rejects malformed postcodes and out-of-range numbers', () => {
-    const params = new URLSearchParams({
-      postcode: '9041',
-      livingArea: '5',
-      constructionYear: '3000',
+  it('drops unknown cities, foreign districts and unknown types', () => {
+    expect(readSeed(new URLSearchParams({ city: 'berlin', type: 'castle' }))).toEqual({
+      propertyType: null,
+      answers: {},
     })
-    expect(readSeedAnswers(params)).toEqual({})
-    expect(readSeedAnswers(null)).toEqual({})
+    expect(
+      readSeed(new URLSearchParams({ city: 'fuerth', district: 'St. Johannis' })).answers,
+    ).toEqual({ atlasCity: 'fuerth' })
+    expect(readSeed(null)).toEqual({ propertyType: null, answers: {} })
   })
 
-  it('round-trips a hand-over query', () => {
-    const query = toSeedQuery({
-      postcode: '90513',
-      city: 'Zirndorf',
-      livingArea: '140',
-      plotArea: '420',
-      constructionYear: '',
-      condition: 'maintained',
-      energyClass: undefined,
-    })
-
-    expect(query).toEqual({
-      postcode: '90513',
-      city: 'Zirndorf',
-      livingArea: '140',
-      plotArea: '420',
-      condition: 'maintained',
-    })
-    expect(readSeedAnswers(new URLSearchParams(query))).toEqual(query)
+  it('covers every district the atlas lists', () => {
+    for (const district of listDistricts('erlangen')) {
+      const seed = readSeed(new URLSearchParams({ city: 'erlangen', district }))
+      expect(seed.answers.district).toBe(district)
+    }
   })
 })

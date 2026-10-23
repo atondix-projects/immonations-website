@@ -68,12 +68,12 @@ for (const locale of ['de', 'en'] as const) {
 
     // Headline and valuation entry are part of the first frame, not the end of the story.
     await expect(heroStory.locator('h1')).toBeInViewport()
-    await expect(heroStory.locator('form:visible')).toBeInViewport()
+    await expect(heroStory.locator('[data-valuation-entry]:visible')).toBeInViewport()
     await expect(page.locator('[data-home-chapter="hero"]')).not.toContainText('300+')
 
     await finishHeroStory(page)
     await expect(heroStory.locator('h1')).toBeInViewport()
-    await expect(heroStory.locator('form:visible')).toBeInViewport()
+    await expect(heroStory.locator('[data-valuation-entry]:visible')).toBeInViewport()
 
     const chapterOrder = await page
       .locator('[data-home-chapter]')
@@ -91,19 +91,16 @@ for (const locale of ['de', 'en'] as const) {
   })
 }
 
-test('homepage valuation entry keeps the primary journey client-side until navigation', async ({
-  page,
-}) => {
+test('homepage valuation entry links to the one valuation flow', async ({ page }) => {
   await page.goto('/de')
   const hero = page.locator('[data-home-chapter="hero"]')
-  const valuationEntry = hero.locator('form:visible')
+  const valuationEntry = hero.locator('[data-valuation-entry]:visible')
 
-  const houseOption = valuationEntry.getByRole('radio', { name: 'Haus', exact: true })
-  await valuationEntry.getByText('Haus', { exact: true }).click()
-  await expect(houseOption).toBeChecked()
-  await valuationEntry.getByRole('button', { name: /Weiter/ }).click()
+  // Die Startseite fragt nichts ab — sie verlinkt nur auf /bewertung.
+  await expect(valuationEntry.locator('input')).toHaveCount(0)
+  await valuationEntry.getByRole('link', { name: /Bewertung starten/ }).click()
 
-  await expect(page).toHaveURL(/\/de\/bewertung\?type=house$/)
+  await expect(page).toHaveURL(/\/de\/bewertung$/)
 })
 
 test('homepage shows the finished house when reduced motion is requested', async ({ page }) => {
@@ -113,7 +110,7 @@ test('homepage shows the finished house when reduced motion is requested', async
   const heroStory = page.locator('[data-home-hero-story]')
   await expect(heroStory).toHaveAttribute('data-hero-phase', 'house')
   await expect(heroStory.locator('[inert]')).toHaveCount(0)
-  await expect(heroStory.locator('form:visible')).toBeVisible()
+  await expect(heroStory.locator('[data-valuation-entry]:visible')).toBeVisible()
 })
 
 test('homepage hero keeps the valuation entry in view without horizontal overflow', async ({
@@ -130,7 +127,7 @@ test('homepage hero keeps the valuation entry in view without horizontal overflo
     await page.goto('/de')
 
     const hero = page.locator('[data-home-hero-story]')
-    await expect(hero.locator('form:visible')).toBeInViewport()
+    await expect(hero.locator('[data-valuation-entry]:visible')).toBeInViewport()
     // The intro video moved out of the hero into the site-tour card.
     await expect(hero.locator('video, [data-video-dialog]')).toHaveCount(0)
     const hasHorizontalOverflow = await page.evaluate(

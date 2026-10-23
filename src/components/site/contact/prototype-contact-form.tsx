@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AlertCircle, Send } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useRouter } from '@/i18n/navigation'
-import { CONTACT_TOPIC_KEYS, type ContactTopic } from '@/lib/forms/contact-topics'
+import { CONTACT_TOPIC_KEYS, isContactTopic, type ContactTopic } from '@/lib/forms/contact-topics'
 import { thankYouHref, thankYouKindForContactTopic } from '@/lib/forms/thank-you-kinds'
 
 export function PrototypeContactForm() {
@@ -14,10 +14,16 @@ export function PrototypeContactForm() {
   const messageRef = useRef<HTMLTextAreaElement>(null)
   const topicRef = useRef<HTMLSelectElement>(null)
   useEffect(() => {
-    const reference = new URLSearchParams(window.location.search).get('property')
-    if (!reference || !/^[a-zA-Z0-9_-]{1,64}$/.test(reference)) return
-    if (messageRef.current) messageRef.current.value = t('propertyEnquiry', { reference })
-    if (topicRef.current) topicRef.current.value = 'buy' satisfies ContactTopic
+    const search = new URLSearchParams(window.location.search)
+    const reference = search.get('property')
+    if (reference && /^[a-zA-Z0-9_-]{1,64}$/.test(reference)) {
+      if (messageRef.current) messageRef.current.value = t('propertyEnquiry', { reference })
+      if (topicRef.current) topicRef.current.value = 'buy' satisfies ContactTopic
+      return
+    }
+    // `?topic=new-build` etc.: CTAs elsewhere open the form with the topic preselected.
+    const topic = search.get('topic')
+    if (isContactTopic(topic) && topicRef.current) topicRef.current.value = topic
   }, [t])
   const [status, setStatus] = useState<'idle' | 'submitting' | 'error'>('idle')
 

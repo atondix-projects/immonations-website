@@ -55,10 +55,41 @@ const MOVED_PAGES = [
   { source: '/en/valuation/thank-you', destination: '/en/thank-you/valuation' },
 ] as const
 
+/**
+ * Adressen der bisherigen Website (Baukasten, nur Deutsch), eindeutig zugeordnet laut
+ * `docs/seo/weiterleitungen-altseite.csv` — Quelle: deren Sitemap plus Internet Archive.
+ * Offene Zeilen der Liste (Mietverwaltung, Neubauprojekt Brunn, Partner) und die
+ * Vorschläge (Unternehmen, Immobilienpreise) kommen erst nach Abstimmung dazu.
+ * Ohne eigenen Eintrag würde next-intl `/faq` nur mit 307 auf `/de/faq` schicken.
+ * Varianten mit Schrägstrich (`/kontakt/`) kürzt Next vorab per 308, dann greift der 301.
+ */
+const OLD_SITE_PAGES = [
+  { source: '/immobilien-angebote', destination: '/de/angebote' },
+  { source: '/immobilien', destination: '/de/angebote' },
+  { source: '/referenzobjekte', destination: '/de/referenzen' },
+  { source: '/verkaufte-objekte', destination: '/de/verkauft' },
+  { source: '/suchauftrag', destination: '/de/suchauftrag' },
+  { source: '/jobs', destination: '/de/karriere' },
+  { source: '/karriere', destination: '/de/karriere' },
+  { source: '/immobilienverkauf-mit-der-immonation-gmbh', destination: '/de/verkaufen' },
+  { source: '/immobilienmakler-nuernberg-das-sind-wir', destination: '/de/ueber' },
+  { source: '/virtuelle-immobilienbesichtigung', destination: '/de/virtuell' },
+  { source: '/finanzierung', destination: '/de/finanzierung' },
+  { source: '/faq', destination: '/de/faq' },
+  { source: '/kontakt', destination: '/de/kontakt' },
+  { source: '/impressum', destination: '/de/impressum' },
+  { source: '/agb', destination: '/de/agb' },
+  { source: '/datenschutz', destination: '/de/datenschutz' },
+  { source: '/cookie-einstellungen', destination: '/de/datenschutz' },
+] as const
+
 const nextConfig: NextConfig = {
   output: 'standalone',
   async redirects() {
-    return MOVED_PAGES.map((entry) => ({ ...entry, statusCode: 301 as const }))
+    return [...MOVED_PAGES, ...OLD_SITE_PAGES].map((entry) => ({
+      ...entry,
+      statusCode: 301 as const,
+    }))
   },
   images: {
     remotePatterns: [

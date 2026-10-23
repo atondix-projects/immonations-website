@@ -1,8 +1,10 @@
+import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
 import { SITE } from '@/lib/seo/site'
+import { buildMetadata, withBrand } from '@/lib/seo/metadata'
 import { faqPage, localBusiness } from '@/lib/seo/jsonld'
 import { JsonLd } from '@/components/site/json-ld'
 import { HOME_INTRO_VIDEO } from '@/lib/content/home-intro-video'
@@ -22,7 +24,6 @@ import { GuideTeasers } from '@/components/site/home/guide-teasers'
 import { NewBuildAccess } from '@/components/site/home/new-build-access'
 import { ContactBooking } from '@/components/site/home/contact-booking'
 import { NextStepSwitcher } from '@/components/site/home/next-step-switcher'
-import { ValuationCta } from '@/components/site/home/valuation-cta'
 import { HomeChapter } from '@/components/site/home/home-chapter'
 import { ProcessTimeline, type SalesProcessStep } from '@/components/site/home/process-timeline'
 import { CONTAINER, SectionHeader } from '@/components/site/home/section-shell'
@@ -59,6 +60,26 @@ export const dynamic = 'force-static'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  if (!hasLocale(routing.locales, locale)) notFound()
+  const t = await getTranslations({ locale, namespace: 'Home' })
+
+  // The layout's title template does not reach a page in its own segment, so the home page
+  // brands its title itself; og:title and twitter:title reuse the same string.
+  return buildMetadata({
+    locale,
+    path: '/',
+    title: withBrand(t('meta.title')),
+    absoluteTitle: true,
+    description: t('meta.description'),
+  })
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -210,11 +231,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <HomeChapter id="next-step">
         <NextStepSwitcher
           labels={{
-            tabList: t('nextStep.tabList'),
+            group: t('nextStep.tabList'),
             valuation: t('nextStep.valuation'),
             contact: t('nextStep.contact'),
           }}
-          valuation={<ValuationCta />}
           contact={<ContactBooking embedded />}
         />
       </HomeChapter>

@@ -70,7 +70,7 @@ export function ValuationPage({
             <p className="text-foreground/90 max-w-[68ch] text-[17px] leading-[1.7]">{answer}</p>
           </div>
 
-          <div className="lg:sticky lg:top-28">
+          <div id="bewertung" className="scroll-mt-28 lg:sticky lg:top-28">
             <Suspense
               fallback={
                 <div

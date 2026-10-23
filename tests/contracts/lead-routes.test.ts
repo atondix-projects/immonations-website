@@ -39,15 +39,14 @@ const valuation = {
   propertyType: 'apartment',
   website: '',
   answers: {
-    postcode: '90475',
-    city: 'Nürnberg',
-    timing: 'concrete',
+    atlasCity: 'nuernberg',
+    district: 'St. Johannis',
     livingArea: '80',
     rooms: '3',
     constructionYear: '1995',
-    floorLevel: 'upper-2',
     condition: 'maintained',
-    rented: 'no',
+    occasion: 'sale',
+    timing: 'within-12-months',
     firstName: 'Anna',
     lastName: 'Bauer',
     email: 'anna@example.de',
@@ -107,20 +106,29 @@ describe('onOffice lead routes', () => {
     expect(target.submitLead).toHaveBeenCalledWith(
       expect.objectContaining({
         kind: 'valuation',
-        estate: expect.objectContaining({ objektart: 'wohnung', wohnflaeche: '80' }),
+        estate: expect.objectContaining({
+          objektart: 'wohnung',
+          wohnflaeche: '80',
+          ort: 'Nürnberg',
+          regionaler_zusatz: 'St. Johannis',
+        }),
+        // Die Spanne rechnet der Server selbst — der Browser schickt sie nicht mit.
+        notes: expect.objectContaining({
+          anlass: 'sale',
+          online_spanne: expect.stringMatching(/^\d+–\d+ EUR$/),
+        }),
       }),
     )
-    expect(
-      (
-        await handleValuation(
-          request('/api/valuation', {
-            ...valuation,
-            answers: { ...valuation.answers, consent: '' },
-          }),
-          target,
-        )
-      ).status,
-    ).toBe(400)
+    for (const answers of [
+      { ...valuation.answers, consent: '' },
+      // Stadtteil, der nicht zur gewählten Stadt gehört.
+      { ...valuation.answers, atlasCity: 'fuerth' },
+    ]) {
+      expect(
+        (await handleValuation(request('/api/valuation', { ...valuation, answers }), target))
+          .status,
+      ).toBe(400)
+    }
   })
 
   it('reports provider failure and rate limiting without a false success', async () => {

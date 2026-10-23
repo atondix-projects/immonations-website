@@ -11,16 +11,16 @@ import {
   totalFeaturedViews,
 } from '@/lib/content/social-channels'
 import { buildSocialEmbedItems } from './social-embed-data'
-import { SocialConsentBar } from './social-consent-bar'
 import { SocialWall, type SocialWallFilter } from './social-wall'
 
 /**
  * „Die meistgesehenen Objektvideos" — die Wand der echten Beiträge.
  *
- * Der frühere Aufbau listete die Beiträge nur als Textrangliste mit Aufrufzahl.
- * Jetzt trägt jede Kachel das echte Standbild des Beitrags, und der Klick startet
- * den echten Player von TikTok, Instagram oder YouTube in der Seite. Die
- * Reihenfolge bleibt die Rangfolge nach Aufrufen, plattformübergreifend.
+ * Jede Kachel trägt das echte Standbild des Beitrags und verlinkt direkt auf das
+ * Original bei TikTok, Instagram oder YouTube — abgespielt wird auf der Plattform,
+ * eingebettet wird hier nichts. Die Startseite spielt ihre drei Videos dagegen
+ * direkt ab (`SocialMedia`). Die Reihenfolge ist die Rangfolge nach Aufrufen,
+ * plattformübergreifend.
  *
  * Gelistet sind ausschließlich Objektinhalte. Die absolut meistgesehenen Beiträge
  * sind teils Sponsoring- und Partnerbeiträge; sie stehen hier nicht, weil die Seite
@@ -82,9 +82,7 @@ export async function SocialTopPosts({ locale }: { locale: Locale }) {
           </dl>
         </div>
 
-        <SocialConsentBar className="mt-10" />
-
-        <div className="mt-8">
+        <div className="mt-10">
           <SocialWall
             items={items}
             filters={filters}

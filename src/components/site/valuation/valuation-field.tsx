@@ -8,7 +8,7 @@ import type { AnswerValue, FieldDescriptor } from '@/lib/valuation/types'
 import type { FieldErrorCode } from '@/lib/valuation/validation'
 
 /**
- * Rendert genau ein Feld des Bewertungs-Wizards.
+ * Rendert genau ein Feld der Bewertungsstrecke.
  *
  * Auswahlfelder nutzen echte Radio- bzw. Checkbox-Inputs (visuell verborgen),
  * damit Tastatur- und Screenreader-Verhalten nativ bleibt. Die sichtbare
@@ -41,7 +41,6 @@ export function ValuationField({ field, value, error, onChange }: ValuationField
   const errorId = `${fieldId}-error`
   const hintId = `${fieldId}-hint`
   const text = typeof value === 'string' ? value : ''
-  const list = Array.isArray(value) ? value : []
   const hint = t.has(`fields.${field.id}.hint`) ? t(`fields.${field.id}.hint`) : null
   const describedBy = [hint ? hintId : null, error ? errorId : null].filter(Boolean).join(' ')
 
@@ -93,14 +92,9 @@ export function ValuationField({ field, value, error, onChange }: ValuationField
 
   const label = t(`fields.${field.id}.label`)
 
-  // --- Einfach- und Mehrfachauswahl ----------------------------------------
-  if (field.kind === 'choice' || field.kind === 'multi' || field.kind === 'boolean') {
-    const options =
-      field.kind === 'boolean' ? ['yes', 'no'] : field.optionSet ? optionsOf(field.optionSet) : []
-    const isMulti = field.kind === 'multi'
-
-    const optionLabel = (option: string) =>
-      field.kind === 'boolean' ? t(`boolean.${option}`) : t(`options.${field.optionSet}.${option}`)
+  // --- Einfachauswahl --------------------------------------------------------
+  if (field.kind === 'choice') {
+    const options = field.optionSet ? optionsOf(field.optionSet) : []
 
     return (
       <fieldset aria-describedby={describedBy || undefined}>
@@ -120,29 +114,21 @@ export function ValuationField({ field, value, error, onChange }: ValuationField
           )}
         >
           {options.map((option) => {
-            const selected = isMulti ? list.includes(option) : text === option
+            const selected = text === option
 
             return (
               <label key={option} className="cursor-pointer">
                 <input
-                  type={isMulti ? 'checkbox' : 'radio'}
+                  type="radio"
                   name={fieldId}
                   value={option}
                   checked={selected}
                   aria-invalid={error ? true : undefined}
-                  onChange={() => {
-                    if (!isMulti) {
-                      onChange(option)
-                      return
-                    }
-                    onChange(
-                      selected ? list.filter((entry) => entry !== option) : [...list, option],
-                    )
-                  }}
+                  onChange={() => onChange(option)}
                   className="peer sr-only"
                 />
                 <span className={cn(CHIP_CLASS, selected ? CHIP_SELECTED : CHIP_IDLE)}>
-                  {optionLabel(option)}
+                  {t(`options.${field.optionSet}.${option}`)}
                 </span>
               </label>
             )
@@ -156,9 +142,7 @@ export function ValuationField({ field, value, error, onChange }: ValuationField
   // --- Freitext und Zahlen --------------------------------------------------
   // "Jahr" und "Anzahl" sind Beschreibungen, keine Einheiten — sie stehen im
   // Label und nicht als Suffix im Eingabefeld.
-  const showsUnitSuffix =
-    field.unit !== undefined && field.unit !== 'year' && field.unit !== 'count'
-  const unit = showsUnitSuffix && field.unit ? t(`units.${field.unit}`) : null
+  const unit = field.unit === 'sqm' ? t('units.sqm') : null
   const isNumeric = field.kind === 'number' || field.kind === 'postcode'
 
   return (
@@ -189,17 +173,15 @@ export function ValuationField({ field, value, error, onChange }: ValuationField
               ? 'postal-code'
               : field.id === 'city'
                 ? 'address-level2'
-                : field.id === 'street'
-                  ? 'street-address'
-                  : field.id === 'firstName'
-                    ? 'given-name'
-                    : field.id === 'lastName'
-                      ? 'family-name'
-                      : field.id === 'email'
-                        ? 'email'
-                        : field.id === 'phone'
-                          ? 'tel'
-                          : 'off'
+                : field.id === 'firstName'
+                  ? 'given-name'
+                  : field.id === 'lastName'
+                    ? 'family-name'
+                    : field.id === 'email'
+                      ? 'email'
+                      : field.id === 'phone'
+                        ? 'tel'
+                        : 'off'
           }
           maxLength={field.maxLength}
           aria-invalid={error ? true : undefined}

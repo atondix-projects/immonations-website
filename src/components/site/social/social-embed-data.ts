@@ -50,15 +50,6 @@ export async function buildSocialEmbedItems(
       watchOn: t('watchOn', { platform }),
       thumbnailAlt: t('thumbnailAlt', { label: post.label, platform }),
       consentNote: t('consentNote', { platform }),
-      lightbox: {
-        close: t('lightbox.close'),
-        loading: t('lightbox.loading'),
-        failedTitle: t('lightbox.failedTitle'),
-        failedLink: t('lightbox.failedLink', { platform }),
-        openOriginal: t('lightbox.openOriginal', { platform }),
-        views: t('views'),
-        consentActive: t('lightbox.consentActive', { platform }),
-      },
     }
 
     return [

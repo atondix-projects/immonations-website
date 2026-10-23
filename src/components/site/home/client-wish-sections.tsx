@@ -22,7 +22,7 @@ import {
 } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import { connection } from 'next/server'
-import { OpenChatButton } from '@/components/site/chat/open-chat-button'
+import { AskChatForm } from '@/components/site/chat/open-chat-button'
 import { AtlasTeaserPanel } from '@/components/site/price-atlas/atlas-teaser-panel'
 import { FaqSection } from '@/components/site/templates/faq-section'
 import { GuideLink } from '@/components/site/guides/guide-link'
@@ -604,6 +604,7 @@ export async function DigitalAssistant({
   teaser?: boolean
 }) {
   const t = await getTranslations('Home.clientSections.assistant')
+  const chatT = await getTranslations('Chat')
   const capabilities = t.raw('capabilities') as string[]
   const Heading = compact ? 'h3' : 'h2'
 
@@ -632,26 +633,11 @@ export async function DigitalAssistant({
         </div>
 
         <div className="mx-auto mt-11 w-full max-w-[60rem] md:mt-14">
-          {teaser ? (
-            <Link
-              href="/ai"
-              aria-label={t('link')}
-              className="border-brand-200/30 hover:border-brand-200 focus-visible:ring-brand-400 group flex flex-col gap-3 border bg-white/[0.06] p-5 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 focus-visible:outline-none sm:flex-row sm:items-center sm:gap-4 sm:p-6"
-            >
-              <span className="flex min-h-12 flex-1 items-center border border-white/20 bg-white/10 px-4 text-[15px] text-neutral-300">
-                {t('promptPlaceholder')}
-              </span>
-              <span className="bg-brand-600 group-hover:bg-brand-500 inline-flex min-h-12 shrink-0 items-center justify-center gap-2 px-6 text-sm font-semibold whitespace-nowrap text-white transition-colors">
-                {t('link')}
-                <ArrowUpRight
-                  className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
-              </span>
-            </Link>
-          ) : (
-            <OpenChatButton placeholder={t('promptPlaceholder')} label={t('link')} />
-          )}
+          <AskChatForm
+            placeholder={t('promptPlaceholder')}
+            questionLabel={chatT('question')}
+            sendLabel={chatT('send')}
+          />
 
           <ul className="grid gap-px border-x border-b border-white/12 bg-white/12 sm:grid-cols-3">
             {capabilities.map((capability, index) => (
@@ -664,7 +650,8 @@ export async function DigitalAssistant({
             ))}
           </ul>
 
-          {teaser ? null : (
+          {/* The /ai page is this section's home; elsewhere it links there for the details. */}
+          {teaser ? (
             <div className="mt-10 flex justify-center">
               <Link
                 href="/ai"
@@ -674,7 +661,7 @@ export async function DigitalAssistant({
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
-          )}
+          ) : null}
         </div>
       </div>
     </section>

@@ -1,11 +1,11 @@
 import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
 import { createOnOfficeProvider } from '@/lib/onoffice/provider'
 import type { OnOfficeProvider } from '@/lib/onoffice/types'
-import { CONTACT_FIELDS, LOCATION_FIELDS, PROPERTY_FIELDS } from '@/lib/valuation/fields'
+import { estimateValue } from '@/lib/valuation/estimate'
+import { resolveLocation } from '@/lib/valuation/location'
 import { toOnOfficeLead } from '@/lib/valuation/onoffice'
-import { visibleFields } from '@/lib/valuation/steps'
 import { isPropertyTypeId, type Answers } from '@/lib/valuation/types'
-import { hasErrors, validateFields } from '@/lib/valuation/validation'
+import { hasErrors, validateValuation } from '@/lib/valuation/validation'
 
 export async function handleValuation(request: Request, provider: OnOfficeProvider | null) {
   const guarded = await readGuardedJson(request, 'valuation')
@@ -16,15 +16,16 @@ export async function handleValuation(request: Request, provider: OnOfficeProvid
     return leadResponse('invalid')
   }
   const answers = rawAnswers as Answers
-  const requiredFields = [
-    ...LOCATION_FIELDS,
-    ...visibleFields(PROPERTY_FIELDS[propertyType], answers),
-    ...visibleFields(CONTACT_FIELDS, answers),
-  ]
-  if (hasErrors(validateFields(requiredFields, answers))) return leadResponse('invalid')
+  const location = resolveLocation(answers)
+  if (!location || hasErrors(validateValuation(propertyType, answers))) {
+    return leadResponse('invalid')
+  }
   if (!provider) return leadResponse('not_configured')
 
-  const mapped = toOnOfficeLead(propertyType, answers)
+  // Die Spanne wird serverseitig neu berechnet — der Browser liefert sie nicht mit.
+  const estimate = estimateValue(propertyType, location, answers)
+  const onlineRange = estimate.kind === 'range' ? `${estimate.low}–${estimate.high} EUR` : undefined
+  const mapped = toOnOfficeLead(propertyType, answers, location, onlineRange)
   try {
     const receipt = await provider.submitLead({
       kind: 'valuation',

@@ -886,17 +886,23 @@
     }
   },
   "ValuationWizard": {
-    "prototypeLabel": "Online-Bewertung",
+    "eyebrow": "Online-Bewertung",
     "title": "Immobilie einordnen",
     "progressLabel": "Fortschritt der Bewertung",
     "stepLabel": "Schritt {current} von {total}",
     "back": "Zurück",
     "next": "Weiter",
-    "finish": "Auswertung anfordern",
+    "showResult": "Ergebnis anzeigen",
+    "finish": "Persönliche Bewertung anfordern",
     "submitting": "Sicher an onOffice übergeben …",
     "optionalBadge": "optional",
-    "optionalStepNote": "Alle Angaben in diesem Schritt sind freiwillig. Sie verfeinern die Spanne — überspringen ist jederzeit möglich.",
-    "skip": "Überspringen",
+    "propertyTypeLabel": "Art der Immobilie",
+    "stepNames": {
+      "location": "Lage",
+      "property": "Objekt",
+      "occasion": "Anlass & Zeitpunkt",
+      "result": "Ergebnis"
+    },
     "propertyTypes": {
       "house": "Haus",
       "apartment": "Wohnung",
@@ -905,39 +911,35 @@
       "commerce": "Gewerbe"
     },
     "steps": {
-      "type": {
-        "title": "Welche Immobilie möchten Sie bewerten?",
-        "text": "Die Objektart bestimmt, welche Angaben danach gefragt werden."
-      },
       "location": {
-        "title": "Wo befindet sich die Immobilie?",
-        "text": "Die Lage ist der stärkste Werttreiber. Postleitzahl und Ort genügen für die erste Einordnung."
+        "title": "Wo liegt die Immobilie?",
+        "text": "Die Lage ist der stärkste Werttreiber. Stadt und Stadtteil verbinden Ihre Angaben mit den Werten des Preisatlas."
       },
-      "core": {
-        "title": "Die wichtigsten Eckdaten",
-        "text": "Wenige Pflichtangaben reichen für eine grobe Spanne."
+      "property": {
+        "title": "Um welche Immobilie geht es?",
+        "text": "Art, Größe, Baujahr und Zustand genügen für eine erste Spanne."
       },
-      "details": {
-        "title": "Optionale Details",
-        "text": "Je mehr Sie ergänzen, desto genauer wird die Einordnung."
+      "occasion": {
+        "title": "Anlass und Zeitpunkt",
+        "text": "So wissen wir, welche Begleitung zu Ihrer Situation passt."
       },
-      "contact": {
-        "title": "Wohin dürfen wir Ihre Auswertung senden?",
-        "text": "Wir schicken Ihnen die Einordnung zu und melden uns für den kostenlosen Vor-Ort-Termin."
+      "result": {
+        "title": "Ihr Ergebnis",
+        "text": "Die Spanne sehen Sie sofort — ohne Anmeldung. Für eine belastbare Bewertung vor Ort genügt danach das kurze Formular."
       }
+    },
+    "location": {
+      "city": "Stadt",
+      "district": "Stadtteil",
+      "choose": "Bitte wählen",
+      "chooseCityFirst": "Zuerst Stadt wählen",
+      "otherCity": "Anderer Ort",
+      "otherNote": "Für Orte außerhalb des Preisatlas zeigen wir keine Online-Spanne — die Einschätzung erstellen wir persönlich."
     },
     "units": {
       "sqm": "m²",
-      "eur": "€",
-      "eurPerMonth": "€ / Monat",
-      "eurPerYear": "€ / Jahr",
       "year": "Jahr",
-      "metre": "m",
       "count": "Anzahl"
-    },
-    "boolean": {
-      "yes": "Ja",
-      "no": "Nein"
     },
     "errors": {
       "required": "Bitte ausfüllen.",
@@ -956,20 +958,8 @@
       "city": {
         "label": "Ort"
       },
-      "street": {
-        "label": "Straße und Hausnummer"
-      },
-      "timing": {
-        "label": "Verkaufsabsicht und Zeithorizont"
-      },
       "livingArea": {
         "label": "Wohnfläche"
-      },
-      "usableArea": {
-        "label": "Nutzfläche"
-      },
-      "totalArea": {
-        "label": "Gesamt-Wohn- und Nutzfläche"
       },
       "plotArea": {
         "label": "Grundstücksfläche"
@@ -980,128 +970,23 @@
       "constructionYear": {
         "label": "Baujahr"
       },
-      "floorLevel": {
-        "label": "Etage"
-      },
-      "floors": {
-        "label": "Anzahl Etagen"
-      },
       "condition": {
         "label": "Zustand"
       },
-      "houseType": {
-        "label": "Haustyp"
+      "totalArea": {
+        "label": "Gesamt-Wohn- und Nutzfläche"
       },
-      "rented": {
-        "label": "Ist die Wohnung vermietet?"
+      "usableArea": {
+        "label": "Nutzfläche"
       },
-      "rentalStatus": {
-        "label": "Vermietet oder frei?"
-      },
-      "tenure": {
-        "label": "Eigengenutzt oder vermietet?"
-      },
-      "coldRent": {
-        "label": "Aktuelle Kaltmiete"
-      },
-      "annualNetRent": {
-        "label": "Jahresnettokaltmiete (Ist)"
-      },
-      "leaseRemainingYears": {
-        "label": "Restlaufzeit Mietvertrag",
-        "hint": "in Jahren"
-      },
-      "tenantCredit": {
-        "label": "Mieterbonität"
-      },
-      "elevator": {
-        "label": "Aufzug vorhanden?"
-      },
-      "balcony": {
-        "label": "Balkon oder Terrasse?"
-      },
-      "balconyArea": {
-        "label": "Fläche Balkon / Terrasse"
-      },
-      "garden": {
-        "label": "Garten oder Sondernutzungsrecht?"
-      },
-      "parking": {
-        "label": "Stellplatz / Garage"
-      },
-      "parkingSpaces": {
-        "label": "Stellplätze"
-      },
-      "fitout": {
-        "label": "Ausstattung"
-      },
-      "serviceCharge": {
-        "label": "Hausgeld"
-      },
-      "energyClass": {
-        "label": "Energiekennwert"
-      },
-      "basement": {
-        "label": "Keller"
-      },
-      "modernisations": {
-        "label": "Modernisierungen"
-      },
-      "modernisationYear": {
-        "label": "Jahr der letzten Modernisierung"
-      },
-      "heating": {
-        "label": "Heizungsart / Energieträger"
-      },
-      "buildingRight": {
-        "label": "Baurecht / Status"
-      },
-      "development": {
-        "label": "Erschließung"
-      },
-      "existingBuilding": {
-        "label": "Vorhandene Bebauung?",
-        "hint": "Etwa ein Abrissobjekt."
-      },
-      "plotShape": {
-        "label": "Zuschnitt und Ausrichtung"
-      },
-      "planningNotes": {
-        "label": "GRZ / GFZ bzw. B-Plan",
-        "hint": "Falls bekannt."
-      },
-      "unitsResidential": {
+      "units": {
         "label": "Wohneinheiten"
       },
-      "unitsCommercial": {
-        "label": "Gewerbeeinheiten"
+      "occasion": {
+        "label": "Anlass der Bewertung"
       },
-      "vacancy": {
-        "label": "Leerstand?"
-      },
-      "vacancyExtent": {
-        "label": "Umfang des Leerstands"
-      },
-      "maintenanceBacklog": {
-        "label": "Instandhaltungsstau?"
-      },
-      "maintenanceNote": {
-        "label": "Beschreibung des Instandhaltungsstaus"
-      },
-      "commerceType": {
-        "label": "Gewerbeart"
-      },
-      "hallHeight": {
-        "label": "Deckenhöhe"
-      },
-      "loadingRamp": {
-        "label": "Rampe / Andienung vorhanden?"
-      },
-      "technicalFitout": {
-        "label": "Technische Ausstattung"
-      },
-      "salutation": {
-        "label": "Anrede"
+      "timing": {
+        "label": "Wann möchten Sie verkaufen?"
       },
       "firstName": {
         "label": "Vorname"
@@ -1117,18 +1002,6 @@
         "label": "Telefon",
         "hint": "Für die Vor-Ort-Einschätzung rufen wir kurz zurück."
       },
-      "preferredChannel": {
-        "label": "Bevorzugter Kontaktweg"
-      },
-      "preferredTime": {
-        "label": "Bevorzugte Zeit"
-      },
-      "role": {
-        "label": "Rolle / Funktion"
-      },
-      "source": {
-        "label": "Wie sind Sie auf uns aufmerksam geworden?"
-      },
       "consent": {
         "label": "Ich willige ein, dass die Immonation GmbH meine Angaben zur Bewertung und Kontaktaufnahme verarbeitet. <link>Datenschutzerklärung</link>"
       },
@@ -1137,134 +1010,49 @@
       }
     },
     "options": {
-      "timing": {
-        "concrete": "Konkret geplant",
-        "one-to-two-years": "In 1–2 Jahren",
-        "interest-only": "Nur Interesse"
-      },
       "condition": {
         "first-occupancy": "Erstbezug",
         "renovated": "Saniert",
         "maintained": "Gepflegt",
         "needs-renovation": "Renovierungsbedürftig"
       },
-      "houseType": {
-        "detached": "Freistehend",
-        "semi-detached": "Doppelhaushälfte",
-        "terraced-mid": "Reihenmittelhaus",
-        "terraced-end": "Reihenendhaus"
+      "occasion": {
+        "sale": "Verkauf",
+        "inheritance": "Erbschaft",
+        "separation": "Trennung / Scheidung",
+        "relocation": "Umzug",
+        "retirement": "Altersgerecht verkleinern",
+        "interest": "Nur Wert erfahren"
       },
-      "floorLevel": {
-        "ground": "Erdgeschoss",
-        "upper-1": "1. Obergeschoss",
-        "upper-2": "2. Obergeschoss",
-        "upper-3": "3. Obergeschoss",
-        "upper-4-plus": "4. Obergeschoss oder höher",
-        "attic": "Dachgeschoss"
-      },
-      "parking": {
-        "none": "Keiner",
-        "outdoor": "Stellplatz",
-        "garage": "Garage",
-        "underground": "Tiefgarage"
-      },
-      "fitout": {
-        "simple": "Einfach",
-        "normal": "Normal",
-        "upscale": "Gehoben"
-      },
-      "basement": {
-        "none": "Keiner",
-        "unfinished": "Nicht ausgebaut",
-        "finished": "Ausgebaut"
-      },
-      "buildingRight": {
-        "building-land": "Bauland (erschlossen)",
-        "expectant-land": "Bauerwartungsland",
-        "no-building-right": "Kein Baurecht"
-      },
-      "development": {
-        "full": "Voll erschlossen",
-        "partial": "Teilweise erschlossen",
-        "none": "Nicht erschlossen"
-      },
-      "heating": {
-        "gas": "Gas",
-        "oil": "Öl",
-        "heat-pump": "Wärmepumpe",
-        "district": "Fernwärme",
-        "pellets": "Pellets",
-        "electric": "Strom",
-        "other": "Sonstige"
-      },
-      "energyClass": {
-        "a-plus": "A+",
-        "a": "A",
-        "b": "B",
-        "c": "C",
-        "d": "D",
-        "e": "E",
-        "f": "F",
-        "g": "G",
-        "h": "H",
-        "unknown": "Nicht bekannt"
-      },
-      "modernisation": {
-        "roof": "Dach",
-        "windows": "Fenster",
-        "heating": "Heizung",
-        "bathroom": "Bad"
-      },
-      "commerceType": {
-        "office": "Büro",
-        "retail": "Ladenlokal",
-        "hall": "Halle / Lager / Logistik",
-        "practice": "Praxis",
-        "gastronomy": "Gastronomie",
-        "special": "Spezialimmobilie"
-      },
-      "rentalStatus": {
-        "vacant": "Frei",
-        "rented": "Vermietet"
-      },
-      "tenure": {
-        "owner-occupied": "Eigengenutzt",
-        "rented": "Vermietet"
-      },
-      "tenantCredit": {
-        "strong": "Sehr gut",
-        "medium": "Solide",
-        "weak": "Eher schwach",
-        "unknown": "Nicht bekannt"
-      },
-      "salutation": {
-        "mr": "Herr",
-        "ms": "Frau",
-        "none": "Keine Angabe"
-      },
-      "preferredChannel": {
-        "phone": "Telefon",
-        "email": "E-Mail"
-      },
-      "preferredTime": {
-        "morning": "Vormittags",
-        "afternoon": "Nachmittags",
-        "evening": "Abends"
-      },
-      "role": {
-        "owner": "Eigentümer",
-        "co-owner": "Miteigentümer",
-        "heir": "Erbe / Erbengemeinschaft",
-        "authorised": "Bevollmächtigter",
-        "agent": "Makler"
-      },
-      "source": {
-        "google": "Google",
-        "referral": "Empfehlung",
-        "portal": "Immobilienportal",
-        "social": "Social Media",
-        "other": "Sonstiges"
+      "timing": {
+        "within-3-months": "In den nächsten 3 Monaten",
+        "within-12-months": "Innerhalb von 12 Monaten",
+        "later": "Später",
+        "undecided": "Noch offen"
       }
+    },
+    "result": {
+      "context": "{district}, {city} · {category} · {area} m²",
+      "title": "Ihre geschätzte Preisspanne",
+      "labels": {
+        "low": "Untere Grenze",
+        "mid": "Mittlerer Wert",
+        "high": "Obere Grenze"
+      },
+      "perSqm": "{value} €/m²",
+      "basis": "Grundlage: Median der Quadratmeterpreise in {district} laut Preisatlas, angepasst an den angegebenen Zustand.",
+      "thinData": "Für {district} liegen nur wenige Vergleichsobjekte vor. Die Spanne ist deshalb grober als in anderen Stadtteilen — umso mehr lohnt sich eine persönliche Bewertung.",
+      "disclaimerLead": "Bitte beachten:",
+      "disclaimer": "Die Spanne ist eine erste Orientierung auf Basis der Stadtteilwerte des Preisatlas — keine verbindliche Bewertung. Zuschnitt, Ausstattung, Lage im Gebäude, Mikrolage und die aktuelle Nachfrage kann eine Onlineberechnung nicht erfassen. Den belastbaren Wert ermitteln wir persönlich vor Ort.",
+      "unavailableTitle": "Ihre Bewertung erstellen wir persönlich",
+      "unavailable": {
+        "unsupported-type": "Für Grundstücke, Mehrfamilienhäuser und Gewerbeobjekte gibt es im Preisatlas keine Quadratmeterwerte. Hier hängt der Wert an Baurecht, Mieten und Nutzung — das bewerten wir individuell.",
+        "other-location": "Ihr Ort liegt außerhalb der Stadtteile, die der Preisatlas abdeckt. Eine geschätzte Spanne wäre geraten — deshalb ordnen wir Ihre Immobilie persönlich ein.",
+        "no-district-data": "Für {district} liegen im Preisatlas keine Werte zu dieser Objektart vor. Wir ordnen Ihre Immobilie deshalb persönlich ein.",
+        "missing-area": "Ohne Wohnfläche lässt sich keine Spanne berechnen. Bitte ergänzen Sie die Fläche im Schritt „Objekt“."
+      },
+      "contactTitle": "Kostenlose persönliche Bewertung anfordern",
+      "contactText": "Wir sehen uns Ihre Immobilie vor Ort an und melden uns innerhalb eines Werktags. Ihre Angaben aus den vorherigen Schritten werden übernommen."
     },
     "trust": {
       "headline": "Keine Weitergabe an Dritte, kein Spam, jederzeit widerrufbar.",
@@ -2120,11 +1908,15 @@
     "buyer": "Käufer"
   },
   "Home": {
+    "meta": {
+      "title": "Immobilienmakler Nürnberg",
+      "description": "Immobilienmakler in Nürnberg: Immonation steuert Ihren Verkauf aktiv – mit kostenloser Bewertung, Video, 360°-Rundgang und Begleitung bis zum Notartermin."
+    },
     "hero": {
       "seller": {
         "eyebrow": "Zirndorf · Nürnberg · Fürth · Erlangen",
-        "title": "Ihr Immobilienverkauf, aktiv gesteuert — nicht nur inseriert.",
-        "subtitle": "Fundierte Bewertung, professionelle Vermarktung mit Video und 360°-Rundgang, persönliche Begleitung bis zum Notartermin.",
+        "title": "Immobilienmakler in Nürnberg – Ihr Verkauf, aktiv gesteuert statt nur inseriert.",
+        "subtitle": "Als Immobilienmakler in Nürnberg begleiten wir Ihren Verkauf persönlich – von der Bewertung bis zum Notartermin.",
         "ctaPrimary": "Kostenlose Bewertung starten",
         "ctaSecondary": "Verkaufsprozess ansehen"
       },
@@ -2406,15 +2198,10 @@
       ]
     },
     "valuation": {
-      "eyebrow": "Kostenlos & unverbindlich",
-      "title": "Was ist Ihre Immobilie heute wert?",
-      "subtitle": "Fundierte Ersteinschätzung auf Basis aktueller Marktdaten aus Ihrer Nachbarschaft — in 3 Minuten, ohne Verpflichtung.",
-      "quote": "„Der 360°-Rundgang hat uns Besichtigungen mit Unentschlossenen erspart — es kamen nur noch ernsthafte Interessenten.“",
-      "quoteAuthor": "Herr M. · Wohnungsverkauf Nürnberg-St. Johannis · Google ★★★★★",
       "formTitle": "Bewertung starten",
       "prototypeLabel": "Direkte Online-Bewertung",
-      "prototypeNote": "Objektart, Lage, Größe und Verkaufszeitpunkt in fünf klaren Schritten einordnen.",
-      "localOnly": "Die Auswahl öffnet das vollständige Formular. Übertragen wird erst nach Ihrer Einwilligung und bestätigter Annahme durch onOffice.",
+      "entryTitle": "In vier Schritten zu Ihrer Preisspanne",
+      "localOnly": "Die Spanne sehen Sie sofort, ohne Anmeldung. Kontaktdaten nur, wenn Sie danach eine persönliche Bewertung wünschen.",
       "plzLabel": "Postleitzahl des Objekts",
       "plzPlaceholder": "z. B. 90513",
       "typeLabel": "Objektart",
@@ -2693,7 +2480,7 @@
       "viewsLabel": "Aufrufe",
       "watchOn": "Auf {platform} ansehen",
       "metricsNote": "Aufrufe laut Plattform, teils gerundet, Stand {date}.",
-      "clipNote": "Je Kanal der meistgesehene Objektbeitrag, direkt hier abspielbar. Aufrufe laut Plattform, teils gerundet, Stand {date}."
+      "clipNote": "Unsere drei meistgesehenen Objektvideos, direkt hier abspielbar. Aufrufe laut Plattform, teils gerundet, Stand {date}."
     },
     "companyGroup": {
       "eyebrow": "Unternehmensgruppe",
@@ -3040,6 +2827,82 @@
     "newBuild": {
       "eyebrow": "Neubau · Exklusiver Vertriebszugang",
       "title": "Neubauwohnungen aus erster Hand – von ausgewählten Bauträgern",
+      "lede": "Reservierte Kontingente in Neubauprojekten der Region – für Eigennutzer und Kapitalanleger, begleitet von uns bis zum Notar.",
+      "imageAlt": "Moderner, weiß verputzter Neubau mit Balkonen und Dachterrasse in der Metropolregion Nürnberg",
+      "stats": [
+        {
+          "value": "100+",
+          "label": "Einheiten je Projekt"
+        },
+        {
+          "value": "200+ Mio. €",
+          "label": "Neubauvolumen je Bauträger"
+        },
+        {
+          "value": "75–140 m²",
+          "label": "Wohnfläche"
+        },
+        {
+          "value": "3–4 Zi.",
+          "label": "vom Garten bis Penthouse"
+        }
+      ],
+      "audience": {
+        "title": "Selbst einziehen oder vermieten?",
+        "label": "Neubau für Eigennutzer oder Kapitalanleger",
+        "options": [
+          {
+            "id": "owner",
+            "label": "Eigennutzer",
+            "text": "Für Eigennutzer: moderne, energieeffiziente Neubauwohnungen – von der Gartenwohnung mit Terrasse bis zum Penthouse. Wir zeigen Ihnen die passenden Einheiten aus unserem Kontingent und begleiten Sie von der Auswahl bis zur Schlüsselübergabe."
+          },
+          {
+            "id": "investor",
+            "label": "Kapitalanleger",
+            "text": "Für Kapitalanleger: gut vermietbare 3- bis 4-Zimmer-Wohnungen in gefragten Lagen der Region. Die steuerliche Gestaltung erläutert der Bauträger im gemeinsamen Gespräch – wir ordnen Lage, Nachfrage und Mietpotenzial aus unserer Marktkenntnis ein."
+          }
+        ]
+      },
+      "types": {
+        "eyebrow": "Wohnungstypen im Neubau",
+        "title": "Vom Garten bis unters Dach.",
+        "note": "Beispielgrundrisse · schematische Darstellung. Grundrisse und Flächen der konkreten Projekte besprechen wir persönlich.",
+        "items": [
+          {
+            "floor": "Erdgeschoss",
+            "name": "Gartenwohnung",
+            "rooms": "3–4 Zimmer",
+            "area": "ca. 90–115 m²",
+            "feature": "Terrasse & Garten",
+            "alt": "Beispielgrundriss einer Gartenwohnung im Erdgeschoss mit Wohn-Essbereich, zwei Schlafzimmern, Bad, Terrasse und Garten"
+          },
+          {
+            "floor": "Regelgeschoss",
+            "name": "3-Zimmer-Wohnung",
+            "rooms": "3 Zimmer",
+            "area": "ca. 75–85 m²",
+            "feature": "Offene Wohnküche & Balkon",
+            "alt": "Beispielgrundriss einer 3-Zimmer-Wohnung im Regelgeschoss mit offener Wohnküche, Schlafzimmer, Zimmer, Bad und Balkon"
+          },
+          {
+            "floor": "Dachgeschoss",
+            "name": "Penthouse",
+            "rooms": "3–4 Zimmer",
+            "area": "ca. 110–140 m²",
+            "feature": "Umlaufende Dachterrasse",
+            "alt": "Beispielgrundriss eines Penthouses im Dachgeschoss mit Wohn-Essbereich, Schlafzimmer, Arbeitszimmer, Bad, WC und umlaufender Dachterrasse"
+          }
+        ]
+      },
+      "flow": {
+        "title": "In vier Schritten zur Neubauwohnung",
+        "steps": [
+          "Anfrage",
+          "Beratung mit dem Bauträger",
+          "Auswahl der Einheit",
+          "Notar & Übergabe"
+        ]
+      },
       "text": "Wir haben Zugang zu zahlreichen Neubauprojekten in der Region – arbeiten aber bewusst nur mit ausgewählten, renommierten Bauträgern zusammen, mit denen wir durchweg positive Erfahrungen gemacht haben. Für unsere Kunden haben wir einen besonderen Service verhandelt: Wir verfügen über den Vertriebszugang zu Neubauvorhaben in der Region – meist Projekte mit über 100 Einheiten – und wickeln den Verkauf der Einheiten für Sie ab.",
       "tiles": [
         {
@@ -3048,14 +2911,14 @@
         },
         {
           "title": "Passend zu Ihnen",
-          "text": "Für Eigennutzer und Kapitalanleger sichern wir uns gezielt Terrassen- und Penthousewohnungen sowie 1- bis 3-Zimmer-Wohnungen von 25 bis 80 m²."
+          "text": "Für Eigennutzer und Kapitalanleger sichern wir uns gezielt Garten- und Penthousewohnungen sowie 3- bis 4-Zimmer-Wohnungen von ca. 75 bis 140 m²."
         },
         {
           "title": "Zwei Kompetenzen vereint",
           "text": "Bauträger-Erfahrung in Wohnraum und steuerlicher Gestaltung für Kapitalanlagen – plus unser Vertriebs- und Marktwissen, welche Immobilie zu Ihnen passt."
         }
       ],
-      "jointTitle": "Beratung & Verkauf gemeinsam",
+      "more": "Mehr erfahren: Beratung & Verkauf gemeinsam",
       "jointText": "Beratung und Verkauf erfolgen gemeinsam: Der Ansprechpartner des Bauträgers stellt die Vorzüge des Projekts vor, während wir Sie durch den gesamten Prozess begleiten und Sie mit dem passenden Bauträger und seinem Projekt zusammenbringen. So verbinden sich zwei Kräfte – die Erfahrung des Bauträgers in Herstellung und steuerlicher Gestaltung und unser Vertriebswissen, welche Immobilie für Sie die beste ist. Wir arbeiten mit mehreren renommierten Bauträgern mit jeweils über 200 Mio. € Neubauvolumen; die konkreten Projekte besprechen wir aus Diskretionsgründen im persönlichen Gespräch.",
       "closing": "Sie suchen eine Neubau-Immobilie in Zirndorf, Fürth, Nürnberg, Erlangen oder Forchheim? Kontaktieren Sie uns – wir prüfen gemeinsam, ob wir Ihnen ein passendes Objekt anbieten können.",
       "primary": "Neubau-Anfrage stellen",
@@ -5466,7 +5329,7 @@
     "topPosts": {
       "eyebrow": "Aus unseren Kanälen",
       "title": "Die meistgesehenen Objektvideos",
-      "text": "Jede Kachel ist ein echter Beitrag von TikTok, Instagram oder YouTube — mit dem Startbild des Originals. Ein Klick spielt ihn hier ab, ohne die Seite zu verlassen. Gelistet sind ausschließlich Objektvideos: Beiträge zu Sponsoring, Partnern oder Jahresrückblicken erreichen teils mehr Menschen, sagen über Immobilienvermarktung aber nichts aus.",
+      "text": "Jede Kachel ist ein echter Beitrag von TikTok, Instagram oder YouTube — mit dem Startbild des Originals. Ein Klick öffnet das Original auf der Plattform. Gelistet sind ausschließlich Objektvideos: Beiträge zu Sponsoring, Partnern oder Jahresrückblicken erreichen teils mehr Menschen, sagen über Immobilienvermarktung aber nichts aus.",
       "statPosts": "Beiträge",
       "statViews": "Aufrufe gesamt",
       "filterAll": "Alle Kanäle",
@@ -5711,106 +5574,27 @@
     },
     "cta": {
       "title": "Die belastbare Zahl entsteht vor Ort.",
-      "text": "Der Atlas gibt die Richtung vor, die Kurzbewertung eine erste Spanne. Im persönlichen Termin bewerten wir Ihre Immobilie am Objekt — kostenlos und unverbindlich.",
+      "text": "Der Atlas gibt die Richtung vor, die Online-Bewertung eine erste Spanne. Im persönlichen Termin bewerten wir Ihre Immobilie am Objekt — kostenlos und unverbindlich.",
       "label": "Termin vereinbaren",
       "secondaryLabel": "Standorte ansehen"
     },
     "valuation": {
-      "jumpLink": "Direkt zur kostenlosen Kurzbewertung",
-      "eyebrow": "Kurzbewertung",
+      "jumpLink": "Direkt zur kostenlosen Online-Bewertung",
+      "eyebrow": "Online-Bewertung",
       "title": "Was ist Ihre Immobilie wert?",
-      "lede": "In einer Minute zur ersten Einschätzung: ein paar Eckdaten eingeben und sofort eine Preisspanne für Ihre Lage sehen —",
+      "lede": "Stadt und Stadtteil wählen, ein paar Eckdaten eingeben und sofort eine Preisspanne auf Basis dieses Atlas sehen —",
       "ledeFree": "ohne Anmeldung und ohne Kontaktdaten.",
-      "method": "Die Spanne wird aus dem Median der Quadratmeterpreise des gewählten Stadtteils abgeleitet und an Zustand und Energieeffizienzklasse angepasst. Sie ist eine Orientierung — den belastbaren Wert ermitteln wir persönlich vor Ort.",
-      "open": "Meine Immobilie bewerten",
-      "close": "Schließen",
-      "progressLabel": "Fortschritt der Kurzbewertung",
-      "stepAnnouncement": "Schritt {current} von {total}: {step}",
-      "steps": {
-        "location": "Lage",
-        "property": "Objekt",
-        "details": "Details",
-        "result": "Ergebnis"
-      },
-      "choose": "Bitte wählen",
-      "chooseCityFirst": "Zuerst Stadt wählen",
-      "optional": "optional",
-      "next": "Weiter",
-      "back": "Zurück",
-      "edit": "Angaben ändern",
-      "showResult": "Bewertung anzeigen",
-      "category": {
-        "apartment": "Eigentumswohnung",
-        "house": "Haus"
-      },
-      "units": {
-        "sqm": "m²"
-      },
-      "fields": {
-        "city": "Stadt",
-        "district": "Stadtteil",
-        "category": "Um welche Art Immobilie geht es?",
-        "area": "Wohnfläche",
-        "plotArea": "Grundstücksfläche",
-        "constructionYear": "Baujahr",
-        "condition": "Zustand",
-        "energyClass": "Energieeffizienzklasse"
-      },
-      "placeholders": {
-        "area": "z. B. 85",
-        "plotArea": "z. B. 400",
-        "constructionYear": "z. B. 1994"
-      },
-      "hints": {
-        "energyClass": "Steht im Energieausweis."
-      },
-      "errors": {
-        "area": "Bitte eine Wohnfläche zwischen {min} und {max} m² angeben."
-      },
-      "result": {
-        "context": "{district}, {city} · {category} · {area} m²",
-        "title": "Ihre geschätzte Preisspanne",
-        "labels": {
-          "low": "Untere Grenze",
-          "mid": "Mittlerer Wert",
-          "high": "Obere Grenze"
-        },
-        "perSqm": "{value} €/m²",
-        "basis": "Grundlage: Median der Quadratmeterpreise in {district}, angepasst an den angegebenen Zustand.",
-        "basisWithEnergy": "Grundlage: Median der Quadratmeterpreise in {district}, angepasst an Zustand und Energieeffizienzklasse ({energyClass}).",
-        "thinData": "Für {district} liegen nur wenige Vergleichsobjekte vor. Die Spanne ist deshalb grober als in anderen Stadtteilen — umso mehr lohnt sich eine persönliche Einwertung.",
-        "disclaimerLead": "Bitte beachten:",
-        "disclaimer": "Diese Kurzbewertung ist eine erste Orientierung auf Basis der Stadtteilwerte des Preisatlas — keine verbindliche Bewertung. Zuschnitt, Ausstattung, Lage im Gebäude, Mikrolage und die aktuelle Nachfrage kann eine Onlineberechnung nicht erfassen. Den belastbaren Wert ermitteln wir persönlich vor Ort.",
-        "forwardTitle": "Kostenlose ausführliche Einwertung anfordern",
-        "forwardText": "Wir sehen uns Ihre Immobilie im Detail an und melden uns mit einer fundierten, persönlichen Einschätzung. Ihre bisherigen Angaben werden übernommen.",
-        "forwardButton": "Zur ausführlichen Einwertung",
-        "unavailable": "Für diese Kombination liegen keine Stadtteilwerte vor. Bitte die Angaben prüfen."
-      }
+      "method": "Die Spanne wird aus dem Median der Quadratmeterpreise des gewählten Stadtteils abgeleitet und an den Zustand angepasst. Sie ist eine Orientierung — den belastbaren Wert ermitteln wir persönlich vor Ort.",
+      "open": "Meine Immobilie bewerten"
     }
   },
   "SocialEmbed": {
     "views": "Aufrufe",
     "play": "Video abspielen",
-    "playAria": "{platform}-Video im großen Player öffnen",
+    "playAria": "{platform}-Video hier abspielen",
     "watchOn": "Auf {platform} ansehen",
     "thumbnailAlt": "Startbild des {platform}-Beitrags: {label}",
-    "consentNote": "Startet {platform} — dabei werden Daten übertragen.",
-    "consentBar": {
-      "title": "Videos werden erst auf Klick geladen",
-      "text": "Die Vorschaubilder liegen auf unserem Server — bis hierhin erfährt keine Plattform, dass Sie hier sind. Erst wenn Sie ein Video starten, verbindet sich Ihr Browser mit TikTok, Instagram oder YouTube; dabei werden Ihre IP-Adresse und Gerätedaten dorthin übertragen und die Anbieter können Daten auf Ihrem Gerät speichern.",
-      "button": "Alle Videos aktivieren",
-      "activeTitle": "Externe Videos sind aktiviert",
-      "activeText": "Ein Klick auf eine Kachel startet den Player der jeweiligen Plattform. Sie können die Einwilligung jederzeit in der Datenschutzerklärung widerrufen.",
-      "activeBadge": "Aktiviert"
-    },
-    "lightbox": {
-      "close": "Player schließen",
-      "loading": "Video wird geladen …",
-      "failedTitle": "Das Video lässt sich hier nicht abspielen.",
-      "failedLink": "Auf {platform} öffnen",
-      "openOriginal": "Beitrag auf {platform} öffnen",
-      "consentActive": "Verbindung zu {platform} aktiv."
-    }
+    "consentNote": "Startet {platform} — dabei werden Daten übertragen."
   },
   "DrKleinEmbed": {
     "load": "{name} laden",

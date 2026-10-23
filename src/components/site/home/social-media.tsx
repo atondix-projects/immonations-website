@@ -2,16 +2,20 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { SocialEmbedTile } from '@/components/site/social/social-embed-tile'
 import { buildSocialEmbedItems } from '@/components/site/social/social-embed-data'
-import {
-  SOCIAL_METRICS_CAPTURED_ON,
-  getTopSocialPost,
-  type SocialPlatform,
-} from '@/lib/content/social-channels'
+import { SOCIAL_METRICS_CAPTURED_ON, getSocialPostsById } from '@/lib/content/social-channels'
 import type { Locale } from '@/i18n/routing'
 import { CONTAINER, EYEBROW } from './section-shell'
 
-/** Ein Kanal pro Kachel, jeweils dessen reichweitenstärkster Objektbeitrag. */
-const PLATFORMS = ['tiktok', 'instagram', 'youtube'] as const satisfies readonly SocialPlatform[]
+/**
+ * Die drei meistgesehenen Objektvideos, fest gewählt — plattformübergreifend nach
+ * Aufrufen zum Stichtag `SOCIAL_METRICS_CAPTURED_ON` (44,9 Tsd. / 33,1 Tsd. /
+ * 24 Tsd.). Ändern sich die Zahlen, wird diese Liste von Hand nachgezogen.
+ */
+const HOME_POST_IDS = [
+  'tiktok-nuernberg-gaulnhofen',
+  'tiktok-architektenhaus',
+  'tiktok-villa-nuernberg',
+] as const
 
 // Nur vw/px-Angaben: eine `rem`-Breite kann Next.js nicht in eine Kandidatenbreite
 // auflösen und liefert dann das größte Derivat (3840 px) in eine 250-px-Kachel.
@@ -20,23 +24,19 @@ const TILE_SIZES = '(min-width: 1024px) 16vw, (min-width: 640px) 25vw, 72vw'
 /**
  * Social-Media-Teaser der Startseite.
  *
- * Rechts stehen drei echte Beiträge — je Kanal der meistgesehene. Jede Kachel
- * zeigt das **echte Standbild des Beitrags** (lokal ausgeliefert, siehe
- * `scripts/fetch-social-thumbnails.mjs`) und startet auf Klick den **echten
- * Player** der Plattform in der Seite.
+ * Rechts stehen die drei meistgesehenen Objektvideos. Jede Kachel zeigt das
+ * **echte Standbild des Beitrags** (lokal ausgeliefert, siehe
+ * `scripts/fetch-social-thumbnails.mjs`) und spielt auf Klick den **echten
+ * Player** der Plattform direkt in der Kachel ab.
  *
- * Der Player lädt erst nach dem Klick: Vorher geht keine IP-Adresse an TikTok,
- * Instagram oder YouTube. Begründung und Rechtsgrundlage in `SocialEmbedTile`.
+ * Der Player lädt erst nach dem Klick: Vorher geht keine IP-Adresse an die
+ * Plattform. Begründung und Rechtsgrundlage in `SocialEmbedTile`.
  */
 export async function SocialMedia() {
   const locale = (await getLocale()) as Locale
   const t = await getTranslations('Home.social')
 
-  const posts = PLATFORMS.flatMap((platform) => {
-    const post = getTopSocialPost(platform, locale)
-    return post ? [post] : []
-  })
-  const items = await buildSocialEmbedItems(posts, locale)
+  const items = await buildSocialEmbedItems(getSocialPostsById(HOME_POST_IDS, locale), locale)
 
   const capturedOn = new Intl.DateTimeFormat(locale === 'de' ? 'de-DE' : 'en-GB', {
     dateStyle: 'long',
@@ -80,6 +80,7 @@ export async function SocialMedia() {
                   className="w-[min(13.75rem,72vw)] shrink-0 snap-start sm:w-auto sm:min-w-0"
                 >
                   <SocialEmbedTile
+                    mode="inline"
                     embed={item.embed}
                     href={item.href}
                     thumbnail={item.thumbnail}

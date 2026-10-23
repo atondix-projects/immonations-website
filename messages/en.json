@@ -886,17 +886,23 @@
     }
   },
   "ValuationWizard": {
-    "prototypeLabel": "Online valuation",
+    "eyebrow": "Online valuation",
     "title": "Classify your property",
     "progressLabel": "Valuation progress",
     "stepLabel": "Step {current} of {total}",
     "back": "Back",
     "next": "Continue",
-    "finish": "Request my analysis",
+    "showResult": "Show result",
+    "finish": "Request a personal valuation",
     "submitting": "Transferring securely to onOffice …",
     "optionalBadge": "optional",
-    "optionalStepNote": "Everything in this step is voluntary. It sharpens the range — you can skip it at any time.",
-    "skip": "Skip",
+    "propertyTypeLabel": "Type of property",
+    "stepNames": {
+      "location": "Location",
+      "property": "Property",
+      "occasion": "Occasion & timing",
+      "result": "Result"
+    },
     "propertyTypes": {
       "house": "House",
       "apartment": "Apartment",
@@ -905,39 +911,35 @@
       "commerce": "Commercial"
     },
     "steps": {
-      "type": {
-        "title": "Which property would you like to value?",
-        "text": "The property type determines which details we ask for next."
-      },
       "location": {
         "title": "Where is the property?",
-        "text": "Location is the strongest value driver. Postcode and city are enough for a first classification."
+        "text": "Location is the strongest value driver. City and district link your details to the price atlas figures."
       },
-      "core": {
-        "title": "The key facts",
-        "text": "A handful of required details is enough for a rough range."
+      "property": {
+        "title": "What kind of property is it?",
+        "text": "Type, size, year built and condition are enough for a first range."
       },
-      "details": {
-        "title": "Optional details",
-        "text": "The more you add, the more precise the classification becomes."
+      "occasion": {
+        "title": "Occasion and timing",
+        "text": "This tells us which kind of support fits your situation."
       },
-      "contact": {
-        "title": "Where may we send your analysis?",
-        "text": "We send you the classification and get in touch about the free on-site appointment."
+      "result": {
+        "title": "Your result",
+        "text": "You see the range right away — no sign-up. For a reliable on-site valuation, the short form below is all it takes."
       }
+    },
+    "location": {
+      "city": "City",
+      "district": "District",
+      "choose": "Please choose",
+      "chooseCityFirst": "Choose a city first",
+      "otherCity": "Another location",
+      "otherNote": "For locations outside the price atlas we show no online range — we prepare the assessment in person."
     },
     "units": {
       "sqm": "m²",
-      "eur": "€",
-      "eurPerMonth": "€ / month",
-      "eurPerYear": "€ / year",
       "year": "Year",
-      "metre": "m",
       "count": "Number"
-    },
-    "boolean": {
-      "yes": "Yes",
-      "no": "No"
     },
     "errors": {
       "required": "Please complete this field.",
@@ -956,20 +958,8 @@
       "city": {
         "label": "City"
       },
-      "street": {
-        "label": "Street and number"
-      },
-      "timing": {
-        "label": "Intention to sell and time frame"
-      },
       "livingArea": {
         "label": "Living area"
-      },
-      "usableArea": {
-        "label": "Usable area"
-      },
-      "totalArea": {
-        "label": "Total living and usable area"
       },
       "plotArea": {
         "label": "Plot area"
@@ -980,128 +970,23 @@
       "constructionYear": {
         "label": "Year built"
       },
-      "floorLevel": {
-        "label": "Floor"
-      },
-      "floors": {
-        "label": "Number of floors"
-      },
       "condition": {
         "label": "Condition"
       },
-      "houseType": {
-        "label": "House type"
+      "totalArea": {
+        "label": "Total living and usable area"
       },
-      "rented": {
-        "label": "Is the apartment rented out?"
+      "usableArea": {
+        "label": "Usable area"
       },
-      "rentalStatus": {
-        "label": "Rented out or vacant?"
-      },
-      "tenure": {
-        "label": "Owner-occupied or rented out?"
-      },
-      "coldRent": {
-        "label": "Current net cold rent"
-      },
-      "annualNetRent": {
-        "label": "Actual annual net cold rent"
-      },
-      "leaseRemainingYears": {
-        "label": "Remaining lease term",
-        "hint": "in years"
-      },
-      "tenantCredit": {
-        "label": "Tenant credit standing"
-      },
-      "elevator": {
-        "label": "Is there a lift?"
-      },
-      "balcony": {
-        "label": "Balcony or terrace?"
-      },
-      "balconyArea": {
-        "label": "Balcony / terrace area"
-      },
-      "garden": {
-        "label": "Garden or exclusive-use right?"
-      },
-      "parking": {
-        "label": "Parking space / garage"
-      },
-      "parkingSpaces": {
-        "label": "Parking spaces"
-      },
-      "fitout": {
-        "label": "Fit-out"
-      },
-      "serviceCharge": {
-        "label": "Service charge"
-      },
-      "energyClass": {
-        "label": "Energy rating"
-      },
-      "basement": {
-        "label": "Basement"
-      },
-      "modernisations": {
-        "label": "Modernisations"
-      },
-      "modernisationYear": {
-        "label": "Year of the most recent modernisation"
-      },
-      "heating": {
-        "label": "Heating system / energy source"
-      },
-      "buildingRight": {
-        "label": "Building rights / status"
-      },
-      "development": {
-        "label": "Site servicing"
-      },
-      "existingBuilding": {
-        "label": "Existing building on site?",
-        "hint": "For example a teardown."
-      },
-      "plotShape": {
-        "label": "Plot shape and orientation"
-      },
-      "planningNotes": {
-        "label": "Site coverage ratio or development plan",
-        "hint": "If known."
-      },
-      "unitsResidential": {
+      "units": {
         "label": "Residential units"
       },
-      "unitsCommercial": {
-        "label": "Commercial units"
+      "occasion": {
+        "label": "Reason for the valuation"
       },
-      "vacancy": {
-        "label": "Any vacancy?"
-      },
-      "vacancyExtent": {
-        "label": "Extent of the vacancy"
-      },
-      "maintenanceBacklog": {
-        "label": "Deferred maintenance?"
-      },
-      "maintenanceNote": {
-        "label": "Description of the deferred maintenance"
-      },
-      "commerceType": {
-        "label": "Type of commercial property"
-      },
-      "hallHeight": {
-        "label": "Ceiling height"
-      },
-      "loadingRamp": {
-        "label": "Loading ramp or dock?"
-      },
-      "technicalFitout": {
-        "label": "Technical fit-out"
-      },
-      "salutation": {
-        "label": "Salutation"
+      "timing": {
+        "label": "When would you like to sell?"
       },
       "firstName": {
         "label": "First name"
@@ -1117,18 +1002,6 @@
         "label": "Phone",
         "hint": "We call briefly to arrange the on-site assessment."
       },
-      "preferredChannel": {
-        "label": "Preferred channel"
-      },
-      "preferredTime": {
-        "label": "Preferred time"
-      },
-      "role": {
-        "label": "Role"
-      },
-      "source": {
-        "label": "How did you hear about us?"
-      },
       "consent": {
         "label": "I consent to Immonation GmbH processing my details for the valuation and for getting in touch. <link>Privacy policy</link>"
       },
@@ -1137,134 +1010,49 @@
       }
     },
     "options": {
-      "timing": {
-        "concrete": "Concretely planned",
-        "one-to-two-years": "In 1–2 years",
-        "interest-only": "Just interested"
-      },
       "condition": {
         "first-occupancy": "First occupancy",
         "renovated": "Refurbished",
         "maintained": "Well maintained",
         "needs-renovation": "Needs renovation"
       },
-      "houseType": {
-        "detached": "Detached",
-        "semi-detached": "Semi-detached",
-        "terraced-mid": "Mid-terrace",
-        "terraced-end": "End-of-terrace"
+      "occasion": {
+        "sale": "Sale",
+        "inheritance": "Inheritance",
+        "separation": "Separation / divorce",
+        "relocation": "Relocation",
+        "retirement": "Downsizing for later life",
+        "interest": "Just curious about the value"
       },
-      "floorLevel": {
-        "ground": "Ground floor",
-        "upper-1": "1st floor",
-        "upper-2": "2nd floor",
-        "upper-3": "3rd floor",
-        "upper-4-plus": "4th floor or higher",
-        "attic": "Attic floor"
-      },
-      "parking": {
-        "none": "None",
-        "outdoor": "Outdoor space",
-        "garage": "Garage",
-        "underground": "Underground garage"
-      },
-      "fitout": {
-        "simple": "Basic",
-        "normal": "Standard",
-        "upscale": "Upscale"
-      },
-      "basement": {
-        "none": "None",
-        "unfinished": "Unconverted",
-        "finished": "Converted"
-      },
-      "buildingRight": {
-        "building-land": "Building land (serviced)",
-        "expectant-land": "Prospective building land",
-        "no-building-right": "No building rights"
-      },
-      "development": {
-        "full": "Fully serviced",
-        "partial": "Partly serviced",
-        "none": "Not serviced"
-      },
-      "heating": {
-        "gas": "Gas",
-        "oil": "Oil",
-        "heat-pump": "Heat pump",
-        "district": "District heating",
-        "pellets": "Pellets",
-        "electric": "Electric",
-        "other": "Other"
-      },
-      "energyClass": {
-        "a-plus": "A+",
-        "a": "A",
-        "b": "B",
-        "c": "C",
-        "d": "D",
-        "e": "E",
-        "f": "F",
-        "g": "G",
-        "h": "H",
-        "unknown": "Not known"
-      },
-      "modernisation": {
-        "roof": "Roof",
-        "windows": "Windows",
-        "heating": "Heating",
-        "bathroom": "Bathroom"
-      },
-      "commerceType": {
-        "office": "Office",
-        "retail": "Retail unit",
-        "hall": "Hall / warehouse / logistics",
-        "practice": "Medical practice",
-        "gastronomy": "Hospitality",
-        "special": "Special-purpose"
-      },
-      "rentalStatus": {
-        "vacant": "Vacant",
-        "rented": "Rented out"
-      },
-      "tenure": {
-        "owner-occupied": "Owner-occupied",
-        "rented": "Rented out"
-      },
-      "tenantCredit": {
-        "strong": "Very strong",
-        "medium": "Solid",
-        "weak": "Rather weak",
-        "unknown": "Not known"
-      },
-      "salutation": {
-        "mr": "Mr",
-        "ms": "Ms",
-        "none": "Prefer not to say"
-      },
-      "preferredChannel": {
-        "phone": "Phone",
-        "email": "Email"
-      },
-      "preferredTime": {
-        "morning": "Morning",
-        "afternoon": "Afternoon",
-        "evening": "Evening"
-      },
-      "role": {
-        "owner": "Owner",
-        "co-owner": "Co-owner",
-        "heir": "Heir / community of heirs",
-        "authorised": "Authorised representative",
-        "agent": "Estate agent"
-      },
-      "source": {
-        "google": "Google",
-        "referral": "Referral",
-        "portal": "Property portal",
-        "social": "Social media",
-        "other": "Other"
+      "timing": {
+        "within-3-months": "Within the next 3 months",
+        "within-12-months": "Within 12 months",
+        "later": "Later",
+        "undecided": "Not decided yet"
       }
+    },
+    "result": {
+      "context": "{district}, {city} · {category} · {area} m²",
+      "title": "Your estimated price range",
+      "labels": {
+        "low": "Lower bound",
+        "mid": "Middle value",
+        "high": "Upper bound"
+      },
+      "perSqm": "€{value}/m²",
+      "basis": "Basis: median price per square metre in {district} according to the price atlas, adjusted for the stated condition.",
+      "thinData": "Only a few comparable properties are available for {district}, so the range is broader than elsewhere — which makes a personal valuation all the more worthwhile.",
+      "disclaimerLead": "Please note:",
+      "disclaimer": "The range is a first orientation based on the price atlas district figures — not a binding valuation. Layout, fit-out, position within the building, micro-location and current demand cannot be captured by an online calculation. We determine a reliable value in person, on site.",
+      "unavailableTitle": "We prepare your valuation in person",
+      "unavailable": {
+        "unsupported-type": "The price atlas holds no per-square-metre figures for land, apartment buildings or commercial property. Their value depends on building rights, rents and use — we assess these individually.",
+        "other-location": "Your location is outside the districts covered by the price atlas. An estimated range would be guesswork — so we assess your property in person.",
+        "no-district-data": "The price atlas has no figures for this property type in {district}. We therefore assess your property in person.",
+        "missing-area": "A range cannot be calculated without the living area. Please add it in the “Property” step."
+      },
+      "contactTitle": "Request a free personal valuation",
+      "contactText": "We look at your property on site and get back to you within one working day. The details from the previous steps are carried over."
     },
     "trust": {
       "headline": "No sharing with third parties, no spam, revocable at any time.",
@@ -2123,11 +1911,15 @@
     "buyer": "Buyer"
   },
   "Home": {
+    "meta": {
+      "title": "Real Estate Agent Nuremberg",
+      "description": "Real estate agent in Nuremberg: Immonation actively manages your sale – free valuation, video and 360° tours, and personal guidance to the notary appointment."
+    },
     "hero": {
       "seller": {
         "eyebrow": "Zirndorf · Nuremberg · Fürth · Erlangen",
-        "title": "Your property sale, actively managed — not just listed.",
-        "subtitle": "Well-founded valuation, professional marketing with video and 360° tours, personal guidance all the way to the notary appointment.",
+        "title": "Real estate agent in Nuremberg – your sale, actively managed instead of just listed.",
+        "subtitle": "As a real estate agent in Nuremberg, we guide your sale personally – from the valuation to the notary appointment.",
         "ctaPrimary": "Start your free valuation",
         "ctaSecondary": "View the sales process"
       },
@@ -2400,15 +2192,10 @@
       ]
     },
     "valuation": {
-      "eyebrow": "Free & non-binding",
-      "title": "What is your property worth today?",
-      "subtitle": "A well-founded initial assessment based on current market data from your neighborhood — in 3 minutes, with no obligation.",
-      "quote": "“The 360° tour spared us viewings with undecided visitors — only serious prospects came.”",
-      "quoteAuthor": "Mr. M. · Apartment sale, Nuremberg-St. Johannis · Google ★★★★★",
       "formTitle": "Start your valuation",
       "prototypeLabel": "Direct online valuation",
-      "prototypeNote": "Classify property type, location, size, and timing in five clear steps.",
-      "localOnly": "Your selection opens the complete form. Data is transferred only after your consent and confirmed acceptance by onOffice.",
+      "entryTitle": "Your price range in four steps",
+      "localOnly": "You see the range right away, no sign-up. Contact details only if you then want a personal valuation.",
       "plzLabel": "Postal code of the property",
       "plzPlaceholder": "e.g. 90513",
       "typeLabel": "Property type",
@@ -2687,7 +2474,7 @@
       "viewsLabel": "views",
       "watchOn": "Watch on {platform}",
       "metricsNote": "View counts as reported by each platform, partly rounded, as of {date}.",
-      "clipNote": "The most-watched property post per channel, playable right here. View counts as reported by each platform, partly rounded, as of {date}."
+      "clipNote": "Our three most-watched property videos, playable right here. View counts as reported by each platform, partly rounded, as of {date}."
     },
     "companyGroup": {
       "eyebrow": "Company group",
@@ -3034,6 +2821,82 @@
     "newBuild": {
       "eyebrow": "New builds · Exclusive sales access",
       "title": "New-build flats first-hand – from selected developers",
+      "lede": "Reserved allocations in new-build projects across the region – for owner-occupiers and investors, with our guidance all the way to the notary.",
+      "imageAlt": "Modern white-rendered new-build apartment block with balconies and a roof terrace in the Nuremberg metropolitan region",
+      "stats": [
+        {
+          "value": "100+",
+          "label": "units per project"
+        },
+        {
+          "value": "200+ €M",
+          "label": "new-build volume per developer"
+        },
+        {
+          "value": "75–140 m²",
+          "label": "living space"
+        },
+        {
+          "value": "3–4 rooms",
+          "label": "garden flat to penthouse"
+        }
+      ],
+      "audience": {
+        "title": "Move in or let it out?",
+        "label": "New builds for owner-occupiers or investors",
+        "options": [
+          {
+            "id": "owner",
+            "label": "Owner-occupiers",
+            "text": "For owner-occupiers: modern, energy-efficient new-build flats – from garden flats with a terrace to penthouses. We show you the right units from our allocation and guide you from your choice all the way to the key handover."
+          },
+          {
+            "id": "investor",
+            "label": "Investors",
+            "text": "For investors: easy-to-let 3- to 4-room flats in sought-after locations across the region. The developer explains the tax structuring in a joint meeting – we assess location, demand and rental potential from our market knowledge."
+          }
+        ]
+      },
+      "types": {
+        "eyebrow": "New-build flat types",
+        "title": "From the garden to the rooftop.",
+        "note": "Example floor plans · schematic illustration, labels in German. We discuss the plans and sizes of specific projects in person.",
+        "items": [
+          {
+            "floor": "Ground floor",
+            "name": "Garden flat",
+            "rooms": "3–4 rooms",
+            "area": "approx. 90–115 m²",
+            "feature": "Terrace & garden",
+            "alt": "Example floor plan of a ground-floor garden flat with living and dining area, two bedrooms, bathroom, terrace and garden"
+          },
+          {
+            "floor": "Standard floor",
+            "name": "3-room flat",
+            "rooms": "3 rooms",
+            "area": "approx. 75–85 m²",
+            "feature": "Open-plan kitchen & balcony",
+            "alt": "Example floor plan of a 3-room flat with open-plan kitchen and living area, bedroom, second room, bathroom and balcony"
+          },
+          {
+            "floor": "Top floor",
+            "name": "Penthouse",
+            "rooms": "3–4 rooms",
+            "area": "approx. 110–140 m²",
+            "feature": "Wraparound roof terrace",
+            "alt": "Example floor plan of a top-floor penthouse with living and dining area, bedroom, study, bathroom, WC and wraparound roof terrace"
+          }
+        ]
+      },
+      "flow": {
+        "title": "Your new-build flat in four steps",
+        "steps": [
+          "Enquiry",
+          "Consultation with the developer",
+          "Choosing your unit",
+          "Notary & handover"
+        ]
+      },
       "text": "We have access to numerous new-build projects in the region – but deliberately work only with selected, renowned developers with whom we have had consistently positive experiences. For our clients we have negotiated a special service: we hold the sales access to new-build developments in the region – mostly projects with more than 100 units – and handle the sale of the units for you.",
       "tiles": [
         {
@@ -3042,14 +2905,14 @@
         },
         {
           "title": "Matched to you",
-          "text": "For owner-occupiers and investors, we specifically secure terrace and penthouse flats as well as 1- to 3-room flats from 25 to 80 m²."
+          "text": "For owner-occupiers and investors, we specifically secure garden and penthouse flats as well as 3- to 4-room flats of approx. 75 to 140 m²."
         },
         {
           "title": "Two areas of expertise combined",
           "text": "The developer’s experience in housing and in tax structuring for investments – plus our sales and market knowledge of which property suits you."
         }
       ],
-      "jointTitle": "Advice and sale together",
+      "more": "Learn more: advice and sale together",
       "jointText": "Advice and sale happen together: the developer’s contact presents the project’s advantages, while we guide you through the entire process and bring you together with the right developer and project. This combines two strengths – the developer’s experience in construction and tax structuring, and our sales knowledge of which property is best for you. We work with several renowned developers, each with more than €200 million in new-build volume; for reasons of discretion, we discuss the specific projects in a personal conversation.",
       "closing": "Looking for a new-build property in Zirndorf, Fürth, Nuremberg, Erlangen or Forchheim? Get in touch – together we will check whether we can offer you a suitable property.",
       "primary": "Send a new-build enquiry",
@@ -5460,7 +5323,7 @@
     "topPosts": {
       "eyebrow": "From our channels",
       "title": "The most-watched property videos",
-      "text": "Every tile is a real post from TikTok, Instagram or YouTube — showing the original’s opening frame. One click plays it here, without leaving the page. Only property videos are listed: posts about sponsorship, partners or year-end reviews sometimes reach more people but say nothing about property marketing.",
+      "text": "Every tile is a real post from TikTok, Instagram or YouTube — showing the original’s opening frame. One click opens the original on the platform. Only property videos are listed: posts about sponsorship, partners or year-end reviews sometimes reach more people but say nothing about property marketing.",
       "statPosts": "posts",
       "statViews": "total views",
       "filterAll": "All channels",
@@ -5705,106 +5568,27 @@
     },
     "cta": {
       "title": "The reliable figure comes from a visit.",
-      "text": "The atlas sets the direction, the quick valuation gives a first range. In a personal appointment we value your property on site — free and without obligation.",
+      "text": "The atlas sets the direction, the online valuation gives a first range. In a personal appointment we value your property on site — free and without obligation.",
       "label": "Book an appointment",
       "secondaryLabel": "View locations"
     },
     "valuation": {
-      "jumpLink": "Go straight to the free quick valuation",
-      "eyebrow": "Quick valuation",
+      "jumpLink": "Go straight to the free online valuation",
+      "eyebrow": "Online valuation",
       "title": "What is your property worth?",
-      "lede": "A first estimate in one minute: enter a few key details and see a price range for your location straight away —",
+      "lede": "Choose city and district, enter a few key details and see a price range based on this atlas straight away —",
       "ledeFree": "no sign-up and no contact details.",
-      "method": "The range is derived from the median price per square metre in the chosen district and adjusted for condition and energy efficiency class. It is a guide — we determine a reliable value in person, on site.",
-      "open": "Value my property",
-      "close": "Close",
-      "progressLabel": "Quick valuation progress",
-      "stepAnnouncement": "Step {current} of {total}: {step}",
-      "steps": {
-        "location": "Location",
-        "property": "Property",
-        "details": "Details",
-        "result": "Result"
-      },
-      "choose": "Please choose",
-      "chooseCityFirst": "Choose a city first",
-      "optional": "optional",
-      "next": "Next",
-      "back": "Back",
-      "edit": "Change details",
-      "showResult": "Show valuation",
-      "category": {
-        "apartment": "Apartment",
-        "house": "House"
-      },
-      "units": {
-        "sqm": "m²"
-      },
-      "fields": {
-        "city": "City",
-        "district": "District",
-        "category": "What type of property is it?",
-        "area": "Living area",
-        "plotArea": "Plot size",
-        "constructionYear": "Year built",
-        "condition": "Condition",
-        "energyClass": "Energy efficiency class"
-      },
-      "placeholders": {
-        "area": "e.g. 85",
-        "plotArea": "e.g. 400",
-        "constructionYear": "e.g. 1994"
-      },
-      "hints": {
-        "energyClass": "Shown on the energy performance certificate."
-      },
-      "errors": {
-        "area": "Please enter a living area between {min} and {max} m²."
-      },
-      "result": {
-        "context": "{district}, {city} · {category} · {area} m²",
-        "title": "Your estimated price range",
-        "labels": {
-          "low": "Lower bound",
-          "mid": "Middle value",
-          "high": "Upper bound"
-        },
-        "perSqm": "€{value}/m²",
-        "basis": "Basis: median price per square metre in {district}, adjusted for the stated condition.",
-        "basisWithEnergy": "Basis: median price per square metre in {district}, adjusted for condition and energy efficiency class ({energyClass}).",
-        "thinData": "Only a few comparable properties are available for {district}, so the range is broader than elsewhere — which makes a personal valuation all the more worthwhile.",
-        "disclaimerLead": "Please note:",
-        "disclaimer": "This quick valuation is a first orientation based on the price atlas district figures — not a binding valuation. Layout, fit-out, position within the building, micro-location and current demand cannot be captured by an online calculation. We determine a reliable value in person, on site.",
-        "forwardTitle": "Request a free detailed valuation",
-        "forwardText": "We take a detailed look at your property and get back to you with a well-founded, personal assessment. The details you have entered are carried over.",
-        "forwardButton": "Continue to detailed valuation",
-        "unavailable": "No district figures are available for this combination. Please check your details."
-      }
+      "method": "The range is derived from the median price per square metre in the chosen district and adjusted for condition. It is an orientation — we determine a reliable value in person, on site.",
+      "open": "Value my property"
     }
   },
   "SocialEmbed": {
     "views": "views",
     "play": "Play video",
-    "playAria": "Open the {platform} video in the large player",
+    "playAria": "Play the {platform} video here",
     "watchOn": "Watch on {platform}",
     "thumbnailAlt": "Opening frame of the {platform} post: {label}",
-    "consentNote": "Starts {platform} — data is transmitted.",
-    "consentBar": {
-      "title": "Videos load only when you click",
-      "text": "The preview images are served from our own server — up to this point no platform learns that you are here. Only when you start a video does your browser connect to TikTok, Instagram or YouTube; your IP address and device data are transmitted there and those providers can store data on your device.",
-      "button": "Enable all videos",
-      "activeTitle": "External videos are enabled",
-      "activeText": "A click on a tile starts that platform’s player. You can withdraw your consent at any time via the privacy policy.",
-      "activeBadge": "Enabled"
-    },
-    "lightbox": {
-      "close": "Close player",
-      "loading": "Loading the video …",
-      "failedTitle": "This video cannot be played here.",
-      "failedLink": "Open on {platform}",
-      "openOriginal": "Open the post on {platform}",
-      "consentActive": "Connected to {platform}."
-    }
+    "consentNote": "Starts {platform} — data is transmitted."
   },
   "DrKleinEmbed": {
     "load": "Load {name}",

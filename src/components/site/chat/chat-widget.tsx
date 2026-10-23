@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { useEffect, useEffectEvent, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Send, X } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link, usePathname } from '@/i18n/navigation'
@@ -14,7 +14,8 @@ type DisplayMessage = ChatMessage & { sources?: ChatSource[] }
 
 /** `start`: the overview with the website tour. `chat`: straight into the conversation. */
 export type ChatView = 'start' | 'chat'
-export type ChatControl = { open: (view?: ChatView) => void; close: () => void }
+/** `question` (with the `chat` view) is sent right away, as if typed into the dialog. */
+export type ChatControl = { open: (view?: ChatView, question?: string) => void; close: () => void }
 
 /**
  * The AI assistant's dialog. The launcher belongs to the caller (the corner dock): it opens
@@ -52,12 +53,20 @@ export function ChatWidget({
   const [error, setError] = useState('')
   const [slow, setSlow] = useState(false)
 
+  // A question handed over from a page section joins the running conversation. While an
+  // answer is still loading it waits in the field instead of being dropped.
+  const ask = useEffectEvent((question: string) => {
+    if (pending.current) setDraft(question)
+    else void send(question)
+  })
+
   useEffect(() => () => pending.current?.abort(), [])
   useEffect(() => {
     controlRef.current = {
-      open: (view = 'start') => {
+      open: (view = 'start', question) => {
         setStarted(view === 'chat')
         setConfirmLeave(false)
+        if (view === 'chat' && question?.trim()) ask(question)
         if (window.matchMedia('(min-width: 640px)').matches) {
           dialog.current?.show()
           // Desktop: a direct entry lands in the question field. Phones keep the keyboard
@@ -136,7 +145,8 @@ export function ChatWidget({
 
   async function send(content = draft) {
     const question = content.trim()
-    if (!started || !question || question.length > 2000 || pending.current) return
+    // No `started` check: `open('chat', question)` sends in the same tick that starts the chat.
+    if (!question || question.length > 2000 || pending.current) return
     const controller = new AbortController()
     pending.current = controller
     const history: ChatMessage[] = [...messages, { role: 'user' as const, content: question }]

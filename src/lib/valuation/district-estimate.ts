@@ -1,16 +1,25 @@
 import type { PriceAtlasEntry } from '@/lib/content/price-atlas'
-import { CONDITION_FACTORS } from './estimate'
 
 /**
- * Kurzbewertung im Preisatlas — Stadtteil statt Postleitzahl.
+ * Wertspanne aus einem Stadtteilwert des Preisatlas.
  *
- * Der Wizard auf `/bewertung` rechnet über alle Stadtteile einer PLZ
- * (`estimate.ts`). Im Atlas hat der Besucher den Stadtteil aber bereits
- * gewählt; eine PLZ wie 90475 würde vier Lagen zusammenwerfen. Deshalb setzt
- * diese Rechnung direkt auf dem Median des gewählten Stadtteils auf.
+ * Die Bewertungsstrecke fragt den Stadtteil direkt ab — eine PLZ wie 90475
+ * würde vier Lagen zusammenwerfen. Deshalb setzt diese Rechnung auf dem Median
+ * des gewählten Stadtteils auf.
  *
  * Ergebnis ist eine Spanne mit Mittelwert, nie ein einzelner Punktwert.
  */
+
+/**
+ * Zustandsfaktoren auf den €/m²-Wert. Bewusst flach gehalten — die Spanne
+ * soll eine Größenordnung zeigen, keine Bewertung simulieren.
+ */
+export const CONDITION_FACTORS: Record<string, number> = {
+  'first-occupancy': 1.1,
+  renovated: 1.05,
+  maintained: 1.0,
+  'needs-renovation': 0.85,
+}
 
 /**
  * Energieeffizienz als leichte Spreizung auf den €/m²-Wert. „Nicht bekannt“

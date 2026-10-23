@@ -1,8 +1,7 @@
 import type { OptionSetId } from './options'
 
 /**
- * Objektarten des Wizards — erste Weiche der Abfrage.
- * Reihenfolge entspricht der Spezifikation (Haus zuerst).
+ * Objektarten der Bewertung. Reihenfolge entspricht der Spezifikation (Haus zuerst).
  */
 export const PROPERTY_TYPE_IDS = [
   'house',
@@ -18,16 +17,18 @@ export function isPropertyTypeId(value: unknown): value is PropertyTypeId {
   return typeof value === 'string' && (PROPERTY_TYPE_IDS as readonly string[]).includes(value)
 }
 
-/** Schrittfolge: Objektart -> Lage -> Kerndaten -> optionale Details -> Kontakt. */
-export const WIZARD_STEP_IDS = ['type', 'location', 'core', 'details', 'contact'] as const
+/**
+ * Die eine Bewertungsstrecke: Lage -> Objekt -> Anlass & Zeitpunkt ->
+ * Ergebnis-Spanne mit Kontaktformular. Danach folgt die Dankeseite.
+ */
+export const WIZARD_STEP_IDS = ['location', 'property', 'occasion', 'result'] as const
 
 export type WizardStepId = (typeof WIZARD_STEP_IDS)[number]
 
-type FieldKind =
-  'number' | 'text' | 'choice' | 'boolean' | 'multi' | 'checkbox' | 'email' | 'tel' | 'postcode'
+type FieldKind = 'number' | 'text' | 'choice' | 'checkbox' | 'email' | 'tel' | 'postcode'
 
 /** Einheit hinter einem Zahlenfeld — rein fuer die Darstellung. */
-type FieldUnit = 'sqm' | 'eur' | 'eurPerMonth' | 'eurPerYear' | 'year' | 'metre' | 'count'
+type FieldUnit = 'sqm' | 'year' | 'count'
 
 export type AnswerValue = string | readonly string[]
 
@@ -54,12 +55,6 @@ export type FieldDescriptor = {
 export function textAnswer(answers: Answers, id: string): string {
   const value = answers[id]
   return typeof value === 'string' ? value : ''
-}
-
-/** Mehrfachauswahl eines Feldes — leere Liste, wenn nicht gesetzt. */
-export function listAnswer(answers: Answers, id: string): readonly string[] {
-  const value = answers[id]
-  return Array.isArray(value) ? value : []
 }
 
 /**

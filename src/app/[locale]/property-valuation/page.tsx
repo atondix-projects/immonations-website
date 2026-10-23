@@ -100,7 +100,7 @@ export default async function PropertyValuationPage({
           text: t('cta.text'),
           primary: {
             label: t('cta.primaryLabel'),
-            href: { pathname: '/', hash: '#bewertung' },
+            href: { pathname: '/property-valuation', hash: '#bewertung' },
           },
           secondary: { label: t('cta.secondaryLabel'), href: '/contact' },
         }}

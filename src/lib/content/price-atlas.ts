@@ -271,21 +271,3 @@ export function getPriceAtlasCoverage() {
 
   return { cities: cities.length, districts: districts.size }
 }
-
-/**
- * Alle Stadtteilwerte zu einer Postleitzahl. Eine PLZ deckt in der Regel
- * mehrere Stadtteile ab (z. B. 90475), deshalb ist das Ergebnis eine Liste.
- */
-export function findEntriesByPostalCode(
-  postalCode: string,
-  category: PriceAtlasCategory,
-): readonly PriceAtlasEntry[] {
-  const needle = postalCode.trim()
-  if (!/^\d{5}$/.test(needle)) return []
-
-  return PRICE_ATLAS_CITIES.flatMap((city) =>
-    PRICE_ATLAS_ROWS[city][category]
-      .filter((row) => row[1] === needle)
-      .map((row) => toEntry(city, category, row)),
-  )
-}

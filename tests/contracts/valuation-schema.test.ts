@@ -1,9 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import de from '../../messages/de.json'
 import en from '../../messages/en.json'
-import { CONTACT_FIELDS, LOCATION_FIELDS, PROPERTY_FIELDS } from '@/lib/valuation/fields'
+import {
+  CONTACT_FIELDS,
+  OCCASION_FIELDS,
+  OTHER_LOCATION_FIELDS,
+  PROPERTY_FIELDS,
+} from '@/lib/valuation/fields'
+import { OTHER_CITY, listAtlasCities, listDistricts } from '@/lib/valuation/location'
 import { OPTION_SETS, type OptionSetId } from '@/lib/valuation/options'
-import { fieldsForStep, visibleFields } from '@/lib/valuation/steps'
+import { fieldsForStep } from '@/lib/valuation/steps'
 import {
   PROPERTY_TYPE_IDS,
   WIZARD_STEP_IDS,
@@ -11,10 +17,15 @@ import {
   type FieldDescriptor,
   type PropertyTypeId,
 } from '@/lib/valuation/types'
-import { hasErrors, validateFields } from '@/lib/valuation/validation'
+import {
+  hasErrors,
+  validateFields,
+  validateStep,
+  validateValuation,
+} from '@/lib/valuation/validation'
 
 /**
- * Vertragstest des Bewertungs-Wizards.
+ * Vertragstest der Bewertungsstrecke.
  *
  * Der bilinguale Vertrag ist die eigentliche Bruchstelle: ein fehlendes
  * englisches Label fällt in keinem UI-Snapshot auf. Deshalb wird hier jede
@@ -22,6 +33,7 @@ import { hasErrors, validateFields } from '@/lib/valuation/validation'
  */
 
 const LOCALES = { de, en } as const
+const CURRENT_YEAR = 2026
 
 type MessageNode = Record<string, unknown>
 
@@ -46,34 +58,52 @@ function expectStringInBothLocales(path: string) {
   }
 }
 
-/** Jede Feld-ID, die der Wizard überhaupt erheben kann. */
+/** Jede Feld-ID, die die Strecke überhaupt erheben kann. */
 const ALL_FIELDS: readonly FieldDescriptor[] = [
-  ...LOCATION_FIELDS,
+  ...OTHER_LOCATION_FIELDS,
   ...PROPERTY_TYPE_IDS.flatMap((id) => PROPERTY_FIELDS[id]),
+  ...OCCASION_FIELDS,
   ...CONTACT_FIELDS,
 ]
 
-describe('valuation schema — bilingual contract', () => {
-  it('labels every property type in both locales', () => {
-    for (const id of PROPERTY_TYPE_IDS) {
-      expectStringInBothLocales(`propertyTypes.${id}`)
-    }
-  })
+const NUREMBERG_DISTRICT = listDistricts('nuernberg')[0] ?? ''
 
-  it('titles and describes every step in both locales', () => {
+const COMPLETE: Answers = {
+  atlasCity: 'nuernberg',
+  district: NUREMBERG_DISTRICT,
+  livingArea: '80',
+  rooms: '3',
+  constructionYear: '1995',
+  condition: 'maintained',
+  occasion: 'sale',
+  timing: 'within-12-months',
+  firstName: 'Anna',
+  lastName: 'Bauer',
+  email: 'anna@example.de',
+  consent: 'yes',
+}
+
+describe('valuation schema — one flow', () => {
+  it('runs location, property, occasion and result — in that order', () => {
+    expect(WIZARD_STEP_IDS).toEqual(['location', 'property', 'occasion', 'result'])
+  })
+})
+
+describe('valuation schema — bilingual contract', () => {
+  it('labels every property type and step in both locales', () => {
+    for (const id of PROPERTY_TYPE_IDS) expectStringInBothLocales(`propertyTypes.${id}`)
     for (const step of WIZARD_STEP_IDS) {
       expectStringInBothLocales(`steps.${step}.title`)
       expectStringInBothLocales(`steps.${step}.text`)
+      expectStringInBothLocales(`stepNames.${step}`)
     }
   })
 
   it('labels every field in both locales', () => {
-    for (const field of ALL_FIELDS) {
-      expectStringInBothLocales(`fields.${field.id}.label`)
-    }
+    for (const field of ALL_FIELDS) expectStringInBothLocales(`fields.${field.id}.label`)
   })
 
-  it('labels every option of every referenced option set in both locales', () => {
+  it('uses every option set and labels every option in both locales', () => {
     const referenced = new Set<OptionSetId>()
     for (const field of ALL_FIELDS) {
       if (field.optionSet) referenced.add(field.optionSet)
@@ -89,15 +119,21 @@ describe('valuation schema — bilingual contract', () => {
     }
   })
 
-  it('provides units, boolean labels and error messages in both locales', () => {
-    for (const unit of ['sqm', 'eur', 'eurPerMonth', 'eurPerYear', 'year', 'metre', 'count']) {
-      expectStringInBothLocales(`units.${unit}`)
-    }
-    for (const flag of ['yes', 'no']) {
-      expectStringInBothLocales(`boolean.${flag}`)
+  it('provides units, location labels, errors and result copy in both locales', () => {
+    for (const unit of ['sqm', 'year', 'count']) expectStringInBothLocales(`units.${unit}`)
+    for (const key of ['city', 'district', 'choose', 'chooseCityFirst', 'otherCity', 'otherNote']) {
+      expectStringInBothLocales(`location.${key}`)
     }
     for (const code of ['required', 'min', 'max', 'postcode', 'email', 'futureYear', 'summary']) {
       expectStringInBothLocales(`errors.${code}`)
+    }
+    for (const reason of [
+      'unsupported-type',
+      'other-location',
+      'no-district-data',
+      'missing-area',
+    ]) {
+      expectStringInBothLocales(`result.unavailable.${reason}`)
     }
   })
 
@@ -107,68 +143,32 @@ describe('valuation schema — bilingual contract', () => {
       expect(label, `${locale}: consent label must link the privacy policy`).toContain('<link>')
     }
   })
-
-  it('uses unique field ids per property type', () => {
-    for (const id of PROPERTY_TYPE_IDS) {
-      const ids = PROPERTY_FIELDS[id].map((field) => field.id)
-      expect(new Set(ids).size, `${id} has duplicate field ids`).toBe(ids.length)
-    }
-  })
 })
 
-describe('valuation schema — required fields per property type', () => {
-  /** Pflichtfelder, die ohne jede Vorauswahl sichtbar sind. */
-  function baseRequired(propertyType: PropertyTypeId): readonly string[] {
-    return fieldsForStep('core', propertyType, {}).map((field) => field.id)
-  }
+describe('valuation schema — fields per property type', () => {
+  const ids = (propertyType: PropertyTypeId) =>
+    fieldsForStep('property', propertyType, {}).map((field) => field.id)
 
-  it('matches the specification for Wohnung', () => {
-    expect(baseRequired('apartment')).toEqual([
-      'livingArea',
-      'rooms',
-      'constructionYear',
-      'floorLevel',
-      'condition',
-      'rented',
-    ])
-  })
-
-  it('matches the specification for Haus', () => {
-    expect(baseRequired('house')).toEqual([
-      'houseType',
+  it('asks area, rooms, year built and condition for homes', () => {
+    expect(ids('apartment')).toEqual(['livingArea', 'rooms', 'constructionYear', 'condition'])
+    expect(ids('house')).toEqual([
       'livingArea',
       'plotArea',
       'rooms',
       'constructionYear',
       'condition',
-      'rentalStatus',
     ])
   })
 
-  it('matches the specification for Grundstück', () => {
-    expect(baseRequired('land')).toEqual(['plotArea', 'buildingRight', 'development'])
-  })
-
-  it('matches the specification for Mehrfamilienhaus', () => {
-    expect(baseRequired('apartment-building')).toEqual([
-      'unitsResidential',
-      'unitsCommercial',
+  it('asks only what the other types need', () => {
+    expect(ids('land')).toEqual(['plotArea'])
+    expect(ids('apartment-building')).toEqual([
       'totalArea',
-      'plotArea',
-      'constructionYear',
-      'annualNetRent',
-    ])
-  })
-
-  it('matches the specification for Gewerbe', () => {
-    expect(baseRequired('commerce')).toEqual([
-      'commerceType',
-      'usableArea',
-      'plotArea',
+      'units',
       'constructionYear',
       'condition',
-      'tenure',
     ])
+    expect(ids('commerce')).toEqual(['usableArea', 'constructionYear', 'condition'])
   })
 
   it('requires first name, last name, email and consent — nothing else', () => {
@@ -185,154 +185,89 @@ describe('valuation schema — required fields per property type', () => {
   })
 })
 
-describe('valuation schema — conditional visibility (spec §4)', () => {
-  const visibleIds = (propertyType: PropertyTypeId, answers: Answers) =>
-    visibleFields(PROPERTY_FIELDS[propertyType], answers).map((field) => field.id)
-
-  it('shows the lift only for an apartment above the ground floor', () => {
-    expect(visibleIds('apartment', {})).not.toContain('elevator')
-    expect(visibleIds('apartment', { floorLevel: 'ground' })).not.toContain('elevator')
-    expect(visibleIds('apartment', { floorLevel: 'upper-1' })).toContain('elevator')
-    expect(visibleIds('apartment', { floorLevel: 'attic' })).toContain('elevator')
+describe('valuation location', () => {
+  it('offers the price atlas cities with their districts', () => {
+    expect(listAtlasCities().map((city) => city.id)).toContain('nuernberg')
+    expect(listDistricts('nuernberg').length).toBeGreaterThan(10)
+    expect(listDistricts('berlin')).toEqual([])
   })
 
-  it('offers a basement only for houses', () => {
-    expect(visibleIds('house', {})).toContain('basement')
-    for (const other of ['apartment', 'land', 'apartment-building', 'commerce'] as const) {
-      expect(visibleIds(other, {})).not.toContain('basement')
-    }
-  })
-
-  it('asks for rent only once "rented" is chosen', () => {
-    expect(visibleIds('apartment', {})).not.toContain('coldRent')
-    expect(visibleIds('apartment', { rented: 'no' })).not.toContain('coldRent')
-    expect(visibleIds('apartment', { rented: 'yes' })).toContain('coldRent')
-
-    expect(visibleIds('house', { rentalStatus: 'vacant' })).not.toContain('coldRent')
-    expect(visibleIds('house', { rentalStatus: 'rented' })).toContain('coldRent')
-
-    expect(visibleIds('commerce', { tenure: 'owner-occupied' })).not.toContain('annualNetRent')
-    const rentedCommerce = visibleIds('commerce', { tenure: 'rented' })
-    expect(rentedCommerce).toContain('annualNetRent')
-    expect(rentedCommerce).toContain('leaseRemainingYears')
-    expect(rentedCommerce).toContain('tenantCredit')
-  })
-
-  it('uses usable area instead of living area for commercial property only', () => {
-    expect(visibleIds('commerce', {})).toContain('usableArea')
-    expect(visibleIds('commerce', {})).not.toContain('livingArea')
-    expect(visibleIds('apartment', {})).toContain('livingArea')
-    expect(visibleIds('apartment', {})).not.toContain('usableArea')
-  })
-
-  it('requires the annual net rent only for the apartment building', () => {
-    const requiredEverywhere = PROPERTY_TYPE_IDS.filter((id) =>
-      PROPERTY_FIELDS[id].some(
-        (field) =>
-          field.id === 'annualNetRent' &&
-          field.status === 'required' &&
-          field.visibleWhen === undefined,
+  it('requires city and a district that belongs to it', () => {
+    expect(validateStep('location', null, {}, CURRENT_YEAR)).toEqual({ atlasCity: 'required' })
+    expect(validateStep('location', null, { atlasCity: 'nuernberg' }, CURRENT_YEAR)).toEqual({
+      district: 'required',
+    })
+    expect(
+      validateStep('location', null, { atlasCity: 'fuerth', district: 'Gostenhof' }, CURRENT_YEAR),
+    ).toEqual({ district: 'required' })
+    expect(
+      validateStep(
+        'location',
+        null,
+        { atlasCity: 'nuernberg', district: NUREMBERG_DISTRICT },
+        CURRENT_YEAR,
       ),
-    )
-    expect(requiredEverywhere).toEqual(['apartment-building'])
+    ).toEqual({})
   })
 
-  it('shows hall specifics only for the hall commercial type', () => {
-    expect(visibleIds('commerce', { commerceType: 'office' })).not.toContain('hallHeight')
-    const hall = visibleIds('commerce', { commerceType: 'hall' })
-    expect(hall).toContain('hallHeight')
-    expect(hall).toContain('loadingRamp')
+  it('takes postcode and town instead when the location is outside the atlas', () => {
+    const other = { atlasCity: OTHER_CITY }
+    expect(validateStep('location', null, other, CURRENT_YEAR)).toEqual({
+      postcode: 'required',
+      city: 'required',
+    })
+    expect(
+      validateStep('location', null, { ...other, postcode: '905', city: 'Ansbach' }, CURRENT_YEAR),
+    ).toEqual({ postcode: 'postcode' })
+    expect(
+      validateStep(
+        'location',
+        null,
+        { ...other, postcode: '91522', city: 'Ansbach' },
+        CURRENT_YEAR,
+      ),
+    ).toEqual({})
   })
 })
 
 describe('valuation validation', () => {
-  const CURRENT_YEAR = 2026
-
-  it('never blocks on a hidden required field', () => {
-    // "nicht vermietet" blendet die Kaltmiete aus — sie darf nicht gefordert werden.
-    const answers: Answers = {
-      livingArea: '90',
-      rooms: '3',
-      constructionYear: '1998',
-      floorLevel: 'upper-1',
-      condition: 'maintained',
-      rented: 'no',
-    }
-    const fields = fieldsForStep('core', 'apartment', answers)
-    expect(fields.map((field) => field.id)).not.toContain('coldRent')
-    expect(hasErrors(validateFields(fields, answers, CURRENT_YEAR))).toBe(false)
+  it('requires a property type before the property step can pass', () => {
+    expect(validateStep('property', null, COMPLETE, CURRENT_YEAR)).toEqual({
+      propertyType: 'required',
+    })
+    expect(validateStep('property', 'apartment', COMPLETE, CURRENT_YEAR)).toEqual({})
   })
 
-  it('does demand the rent once the field becomes visible', () => {
-    const answers: Answers = {
-      livingArea: '90',
-      rooms: '3',
-      constructionYear: '1998',
-      floorLevel: 'upper-1',
-      condition: 'maintained',
-      rented: 'yes',
-    }
-    const errors = validateFields(
-      fieldsForStep('core', 'apartment', answers),
-      answers,
+  it('requires occasion and timing', () => {
+    expect(validateStep('occasion', 'apartment', {}, CURRENT_YEAR)).toEqual({
+      occasion: 'required',
+      timing: 'required',
+    })
+  })
+
+  it('rejects malformed email addresses and an unchecked consent', () => {
+    const errors = validateStep(
+      'result',
+      'apartment',
+      { ...COMPLETE, email: 'anna@example', consent: '' },
       CURRENT_YEAR,
     )
-    expect(errors.coldRent).toBe('required')
-  })
-
-  it('rejects malformed postcodes and email addresses', () => {
-    const answers: Answers = { postcode: '905', city: 'Zirndorf', timing: 'concrete' }
-    const errors = validateFields(fieldsForStep('location', null, answers), answers, CURRENT_YEAR)
-    expect(errors.postcode).toBe('postcode')
-
-    const contact: Answers = {
-      firstName: 'Anna',
-      lastName: 'Bauer',
-      email: 'anna@example',
-      consent: 'yes',
-    }
-    const contactErrors = validateFields(
-      fieldsForStep('contact', null, contact),
-      contact,
-      CURRENT_YEAR,
-    )
-    expect(contactErrors.email).toBe('email')
-  })
-
-  it('accepts a complete contact step without the marketing consent', () => {
-    const contact: Answers = {
-      firstName: 'Anna',
-      lastName: 'Bauer',
-      email: 'anna@example.de',
-      consent: 'yes',
-    }
-    const errors = validateFields(fieldsForStep('contact', null, contact), contact, CURRENT_YEAR)
-    expect(hasErrors(errors)).toBe(false)
-  })
-
-  it('blocks submission while the required consent is unchecked', () => {
-    const contact: Answers = {
-      firstName: 'Anna',
-      lastName: 'Bauer',
-      email: 'anna@example.de',
-      marketingConsent: 'yes',
-    }
-    const errors = validateFields(fieldsForStep('contact', null, contact), contact, CURRENT_YEAR)
-    expect(errors.consent).toBe('required')
+    expect(errors).toEqual({ email: 'email', consent: 'required' })
   })
 
   it('rejects construction years far in the future', () => {
-    const answers: Answers = { constructionYear: '2099' }
     const field = PROPERTY_FIELDS.apartment.find((entry) => entry.id === 'constructionYear')
-    expect(field).toBeDefined()
-    const errors = validateFields(field ? [field] : [], answers, CURRENT_YEAR)
+    const errors = validateFields(field ? [field] : [], { constructionYear: '2099' }, CURRENT_YEAR)
     expect(errors.constructionYear).toBe('futureYear')
   })
 
-  it('leaves the optional details step passable when nothing is filled in', () => {
-    for (const id of PROPERTY_TYPE_IDS) {
-      const fields = fieldsForStep('details', id, {})
-      expect(hasErrors(validateFields(fields, {}, CURRENT_YEAR)), `${id} details`).toBe(false)
-    }
+  it('accepts a complete request without the marketing consent', () => {
+    expect(hasErrors(validateValuation('apartment', COMPLETE, CURRENT_YEAR))).toBe(false)
+  })
+
+  it('does not demand fields of another property type', () => {
+    // Land braucht nur die Grundstücksfläche — Wohnfläche & Co. sind ausgeblendet.
+    const land = { ...COMPLETE, livingArea: '', rooms: '', plotArea: '650' }
+    expect(hasErrors(validateValuation('land', land, CURRENT_YEAR))).toBe(false)
   })
 })

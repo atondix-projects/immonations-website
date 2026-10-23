@@ -21,8 +21,9 @@ import thumbnailManifest from './social-thumbnails.generated.json'
  *    „44.9K"). `SOCIAL_METRICS_CAPTURED_ON` gehört sichtbar an jede Zahl.
  * 4. **Gezeigt wird der echte Beitrag, nicht ein Ersatz dafür.** Das Vorschaubild
  *    ist das Standbild der Plattform (`social-thumbnails.generated.json`, erzeugt
- *    von `scripts/fetch-social-thumbnails.mjs`), und der Klick startet den echten
- *    Player von TikTok, Instagram oder YouTube.
+ *    von `scripts/fetch-social-thumbnails.mjs`). Auf der Startseite startet der
+ *    Klick den echten Player von TikTok, Instagram oder YouTube in der Kachel; auf
+ *    der Social-Seite führt er direkt zum Originalbeitrag.
  *
  *    Zwei Dinge dabei sind Absicht, nicht Umständlichkeit:
  *    - Das Standbild liegt **lokal**. Direkt eingebunden würde es die IP jedes
@@ -302,12 +303,12 @@ export function listSocialPostsByPlatform(
     .map((post) => localizePost(post, locale))
 }
 
-/** Der reichweitenstärkste Objektclip eines Kanals — für die Startseite. */
-export function getTopSocialPost(
-  platform: SocialPlatform,
-  locale: Locale,
-): LocalizedSocialPost | undefined {
-  return listSocialPostsByPlatform(platform, locale)[0]
+/** Bestimmte Beiträge in der übergebenen Reihenfolge; unbekannte IDs fallen heraus. */
+export function getSocialPostsById(ids: readonly string[], locale: Locale): LocalizedSocialPost[] {
+  return ids.flatMap((id) => {
+    const post = POSTS.find((candidate) => candidate.id === id)
+    return post ? [localizePost(post, locale)] : []
+  })
 }
 
 export function getSocialChannel(

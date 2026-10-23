@@ -1,12 +1,15 @@
-import type { Answers, FieldDescriptor } from './types'
-import { listAnswer, textAnswer } from './types'
+import { CONTACT_FIELDS, OCCASION_FIELDS, PROPERTY_FIELDS } from './fields'
+import { OTHER_CITY, isAtlasCity, listDistricts } from './location'
+import { fieldsForStep } from './steps'
+import type { Answers, FieldDescriptor, PropertyTypeId } from './types'
+import { textAnswer } from './types'
 
 /**
- * Validierung des Bewertungs-Wizards.
+ * Validierung der Bewertungsstrecke.
  *
  * Geprüft wird immer nur gegen die *sichtbaren* Felder eines Schrittes
- * (siehe `steps.ts`). Ein ausgeblendetes Pflichtfeld — etwa die Kaltmiete bei
- * „nicht vermietet“ — kann den Abschluss deshalb nicht blockieren.
+ * (siehe `steps.ts`). Ein ausgeblendetes Pflichtfeld kann den Abschluss
+ * deshalb nicht blockieren.
  */
 
 export type FieldErrorCode = 'required' | 'min' | 'max' | 'postcode' | 'email' | 'futureYear'
@@ -23,7 +26,6 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const FUTURE_YEAR_TOLERANCE = 2
 
 function isEmpty(field: FieldDescriptor, answers: Answers): boolean {
-  if (field.kind === 'multi') return listAnswer(answers, field.id).length === 0
   return textAnswer(answers, field.id).trim() === ''
 }
 
@@ -79,4 +81,48 @@ export function validateFields(
 
 export function hasErrors(errors: FieldErrors): boolean {
   return Object.keys(errors).length > 0
+}
+
+/**
+ * Stadt und Stadtteil gegen die Atlasdaten. Ein Stadtteil, der nicht zur
+ * gewählten Stadt gehört, gilt als nicht ausgefüllt.
+ */
+function validateAtlasLocation(answers: Answers): FieldErrors {
+  const city = textAnswer(answers, 'atlasCity')
+  if (city === OTHER_CITY) return {}
+  if (!isAtlasCity(city)) return { atlasCity: 'required' }
+  return listDistricts(city).includes(textAnswer(answers, 'district'))
+    ? {}
+    : { district: 'required' }
+}
+
+/** Fehler eines Wizard-Schrittes — Atlas-Auswahl und sichtbare Felder. */
+export function validateStep(
+  step: Parameters<typeof fieldsForStep>[0],
+  propertyType: PropertyTypeId | null,
+  answers: Answers,
+  currentYear?: number,
+): FieldErrors {
+  const fieldErrors = validateFields(
+    fieldsForStep(step, propertyType, answers),
+    answers,
+    currentYear,
+  )
+  if (step === 'location') return { ...validateAtlasLocation(answers), ...fieldErrors }
+  if (step === 'property' && !propertyType) return { ...fieldErrors, propertyType: 'required' }
+  return fieldErrors
+}
+
+/** Gesamtprüfung einer Anfrage — dieselben Regeln wie im Browser, für den Server. */
+export function validateValuation(
+  propertyType: PropertyTypeId,
+  answers: Answers,
+  currentYear?: number,
+): FieldErrors {
+  return {
+    ...validateStep('location', propertyType, answers, currentYear),
+    ...validateFields(PROPERTY_FIELDS[propertyType], answers, currentYear),
+    ...validateFields(OCCASION_FIELDS, answers, currentYear),
+    ...validateFields(CONTACT_FIELDS, answers, currentYear),
+  }
 }

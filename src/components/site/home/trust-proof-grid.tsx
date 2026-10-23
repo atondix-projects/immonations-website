@@ -187,7 +187,7 @@ export function TrustProofGrid({ items }: { items: TrustProofItem[] }) {
           <motion.div
             key={item.label}
             variants={tileVariants}
-            className="border-brand-100 border-t-brand-600 bg-brand-50 relative flex flex-col overflow-visible border border-t-2 px-4 py-6 sm:px-6 sm:py-8"
+            className="border-t-brand-600 relative flex flex-col overflow-visible rounded-sm border border-t-2 border-black/5 bg-white px-4 py-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_16px_-6px_rgba(0,0,0,0.08),0_24px_48px_-16px_rgba(13,103,138,0.18)] transition-shadow duration-300 hover:shadow-[0_1px_2px_rgba(0,0,0,0.05),0_12px_24px_-8px_rgba(0,0,0,0.12),0_32px_64px_-20px_rgba(13,103,138,0.26)] sm:px-6 sm:py-8"
           >
             <ImageTrail
               aria-hidden="true"

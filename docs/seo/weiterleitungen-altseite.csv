@@ -1,0 +1,34 @@
+﻿Nr;Alte Adresse;Quelle;Neue Adresse (301);Neue Seite;Zuordnung;Hinweis zur Abstimmung
+1;/;aktuelle Sitemap;/de;Startseite;eindeutig;Läuft über die Sprachweiche, kein eigener Eintrag nötig.
+2;/immobilien-angebote;aktuelle Sitemap;/de/angebote;Immobilien kaufen (Angebote);eindeutig;Eingebaut (301).
+3;/referenzobjekte;aktuelle Sitemap;/de/referenzen;Referenzen;eindeutig;Eingebaut (301).
+4;/mietverwaltung;aktuelle Sitemap;/de/gruppe;Unternehmensgruppe;OFFEN;Die neue Website hat keine Mietverwaltungsseite. Die alte Seite wirbt mit „+300 Einheiten“. Optionen: Weiterleitung auf /de/gruppe (Vermögensverwaltung), auf /de/kontakt, oder eine eigene Mietverwaltungsseite anlegen.
+5;/suchauftrag;aktuelle Sitemap;/de/suchauftrag;Suchauftrag;eindeutig;Eingebaut (301).
+6;/jobs;aktuelle Sitemap;/de/karriere;Karriere;eindeutig;Eingebaut (301).
+7;/unternehmen;aktuelle Sitemap;/de/gruppe;Unternehmensgruppe;Vorschlag;Die alte Seite stellt die „Immonation Unternehmensgruppe“ vor. Alternative: /de/ueber (Über uns).
+8;/immobilienpreise-nuernberg-furth-erlangen;aktuelle Sitemap;/de/immobilienpreise-nuernberg-2026;Ratgeber Immobilienpreise Nürnberg 2026;Vorschlag;Engste Keyword-Übereinstimmung. Alternative: /de/preisatlas (deckt auch Fürth und Erlangen ab).
+9;/immobilienverkauf-mit-der-immonation-gmbh;aktuelle Sitemap;/de/verkaufen;Immobilie verkaufen;eindeutig;Eingebaut (301).
+10;/immobilienmakler-nuernberg-das-sind-wir;aktuelle Sitemap;/de/ueber;Über uns;eindeutig;Eingebaut (301).
+11;/virtuelle-immobilienbesichtigung;aktuelle Sitemap;/de/virtuell;Virtuelle Besichtigung;eindeutig;Eingebaut (301).
+12;/finanzierung;aktuelle Sitemap;/de/finanzierung;Finanzierung;eindeutig;Eingebaut (301).
+13;/impressum;aktuelle Sitemap;/de/impressum;Impressum;eindeutig;Eingebaut (301).
+14;/agb;aktuelle Sitemap;/de/agb;AGB;eindeutig;Eingebaut (301).
+15;/datenschutz;aktuelle Sitemap;/de/datenschutz;Datenschutz;eindeutig;Eingebaut (301).
+16;/faq;aktuelle Sitemap;/de/faq;FAQ;eindeutig;Eingebaut (301).
+17;/cookie-einstellungen/;Internet Archive (heute 404);/de/datenschutz;Datenschutz;eindeutig;Eingebaut (301).
+18;/immobilien;Internet Archive (heute 404);/de/angebote;Immobilien kaufen (Angebote);eindeutig;Eingebaut (301).
+19;/karriere;Internet Archive (heute 404);/de/karriere;Karriere;eindeutig;Eingebaut (301).
+20;/kontakt/;Internet Archive (heute 404);/de/kontakt;Kontakt;eindeutig;Eingebaut (301).
+21;/neubauprojekt-brunn/;Internet Archive (heute 404);/de/angebote;Immobilien kaufen (Angebote);OFFEN;Das Neubauprojekt Brunn hat auf der neuen Website keine eigene Seite. Bitte bestätigen: auf die Angebote, auf die Neubau-Sektion der Startseite (/de), oder weglassen.
+22;/partner;Internet Archive (heute 404);/de/partnermakler;Partnermakler;OFFEN;Unklar, ob die alte Seite Partnermakler oder Kooperationspartner (Banken, Notare) meinte. Alternative: /de/gruppe.
+23;/unsere-partner;Internet Archive (heute 404);/de/partnermakler;Partnermakler;OFFEN;Wie Nr. 22.
+24;/professionelle-mietverwaltung/;Internet Archive (heute 404);/de/gruppe;Unternehmensgruppe;OFFEN;Wie Nr. 4.
+25;/verkaufte-objekte/;Internet Archive (heute 404);/de/verkauft;Verkaufte Immobilien;eindeutig;Eingebaut (301).
+26;/de/nische/insolvenz;Relaunch-Umzug;/de/immobilie-verkaufen-insolvenz;Meine Situation · Insolvenz;eindeutig;Schon eingerichtet.
+27;/de/nische/verrentung;Relaunch-Umzug;/de/immobilienverrentung-nuernberg;Meine Situation · Immobilienverrentung;eindeutig;Schon eingerichtet.
+28;/de/nische/alter-pflege;Relaunch-Umzug;/de/immobilie-verkaufen-pflegeheim;Meine Situation · Alter & Pflege;eindeutig;Schon eingerichtet.
+29;/de/nische/umzug;Relaunch-Umzug;/de/immobilie-verkaufen-umzug;Meine Situation · Umzug;eindeutig;Schon eingerichtet.
+30;/de/nische/finanznot;Relaunch-Umzug;/de/immobilie-verkaufen-finanzielle-notlage;Meine Situation · Finanznot;eindeutig;Schon eingerichtet.
+31;/de/nische/vollmacht;Relaunch-Umzug;/de/immobilie-verkaufen-mit-vollmacht;Meine Situation · Vollmacht;eindeutig;Schon eingerichtet.
+32;/de/nische/gewerbe;Relaunch-Umzug;/de/gewerbeimmobilie-verkaufen-nuernberg;Meine Situation · Gewerbeimmobilie;eindeutig;Schon eingerichtet.
+33;/de/nische/leerstand;Relaunch-Umzug;/de/leerstehende-immobilie-verkaufen;Meine Situation · Leerstand;eindeutig;Schon eingerichtet.
