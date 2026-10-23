@@ -5,6 +5,7 @@ import { ArrowUp, CirclePlay, MessageCircle, MessageCircleQuestionMark, X } from
 import { useMotionValueEvent, useScroll } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { ChatWidget, type ChatControl } from '@/components/site/chat/chat-widget'
+import { OPEN_CHAT_EVENT } from '@/components/site/chat/open-chat-button'
 import { useConsentChoice, useIsHydrated } from '@/components/site/consent/use-consent'
 import { cn } from '@/lib/utils'
 import { FirstVisitTour } from './first-visit-tour'
@@ -72,6 +73,13 @@ export function CornerDock() {
       document.removeEventListener('keydown', closeOnEscape)
     }
   }, [menuOpen])
+
+  // Page sections (e.g. the assistant block on /ai) open the same chat as the dock bubble.
+  useEffect(() => {
+    const openChat = () => chatControl.current?.open('chat')
+    window.addEventListener(OPEN_CHAT_EVENT, openChat)
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, openChat)
+  }, [])
 
   const openTour = useCallback(() => {
     setMenuOpen(false)

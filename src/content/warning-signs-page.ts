@@ -197,7 +197,7 @@ const COPY: Record<'de' | 'en', WarningSignsPageCopy> = {
     numbers: {
       title: 'Zahlen statt Behauptungen',
       items: [
-        '4,9 von 5 Sternen bei rund 230 Google-Bewertungen',
+        '4,9 von 5 Sternen bei 230 Google-Bewertungen',
         'Im Schnitt rund 60 Verkäufe pro Jahr',
         'Rund 30 Mio. € jährliches Beurkundungsvolumen',
       ],
@@ -363,7 +363,7 @@ const COPY: Record<'de' | 'en', WarningSignsPageCopy> = {
     numbers: {
       title: 'Figures instead of claims',
       items: [
-        '4.9 out of 5 stars from around 230 Google reviews',
+        '4.9 out of 5 stars from 230 Google reviews',
         'Around 60 sales per year on average',
         'Around €30 million in notarised sales volume per year',
       ],

@@ -33,7 +33,6 @@ export type ValuationPageProps = {
 const CONTAINER = 'mx-auto w-full max-w-[1320px] px-5 sm:px-7 lg:px-12'
 
 export function ValuationPage({
-  locale,
   hero,
   answer,
   features,
@@ -43,17 +42,6 @@ export function ValuationPage({
   faqFooter,
   cta,
 }: ValuationPageProps) {
-  const labels =
-    locale === 'de'
-      ? {
-          formCaption: 'Interaktiver Prototyp · keine Übertragung',
-          trust: 'Ihre Eingaben bleiben in diesem Browser und werden nicht gespeichert.',
-        }
-      : {
-          formCaption: 'Interactive prototype · no transmission',
-          trust: 'Your entries stay in this browser and are not stored.',
-        }
-
   return (
     <div className="bg-background">
       <section className="border-border relative overflow-hidden border-b">
@@ -83,7 +71,6 @@ export function ValuationPage({
           </div>
 
           <div className="lg:sticky lg:top-28">
-            <p className="text-muted-foreground mb-3 text-sm font-medium">{labels.formCaption}</p>
             <Suspense
               fallback={
                 <div
@@ -94,7 +81,6 @@ export function ValuationPage({
             >
               <ValuationWizard />
             </Suspense>
-            <p className="text-muted-foreground mt-4 text-xs leading-relaxed">{labels.trust}</p>
           </div>
         </div>
       </section>

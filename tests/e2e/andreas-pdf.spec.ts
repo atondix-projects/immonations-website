@@ -781,18 +781,6 @@ test('PDF-R5-B shows the new-build section on the homepage without naming develo
   await expect(page.locator('header a[href*="neubau"]')).toHaveCount(0)
 })
 
-test('PDF-R5-A adds the "Schutz für Kinder" block with a labelled image placeholder', async ({
-  page,
-}) => {
-  await page.goto('/de/engagement')
-  const block = page.locator('#kindern-eine-krankheit-erklaeren')
-  await expect(block).toContainText('rund 60 Exemplare')
-  await expect(
-    block.locator('a[href="https://www.schutzfuerkinder.de/index.html#books"]'),
-  ).toHaveAttribute('rel', /noopener/)
-  await expect(block.locator('[data-image-placeholder]')).toContainText('Abbildung folgt')
-})
-
 test('PDF-R3-A4 keeps financing a compact teaser without an embedded calculator', async ({
   page,
 }) => {

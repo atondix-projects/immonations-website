@@ -154,8 +154,8 @@ export const CLAIM_REGISTRY: Record<ClaimId, Provenance> = {
     checkedAt: '2026-09-23',
     expiresAt: '2026-12-31',
     note:
-      '4,9 von 5 aus 223 Bewertungen — vom Projektinhaber am 2026-09-23 als die zu ' +
-      'veröffentlichende Zahl bestätigt; zuvor standen 223 und 230 nebeneinander im Repo. ' +
+      '4,9 von 5 aus 230 Bewertungen — vom Projektinhaber am 2026-10-23 als die zu ' +
+      'veröffentlichende Zahl bestätigt; zuvor standen 223 und 230 nebeneinander (230 gilt) im Repo. ' +
       'Sobald die Google-Business-Profile-API Werte liefert, ersetzt der Live-Wert die Angabe.',
   },
   'trust:buyer-network': {

@@ -157,9 +157,9 @@ test('the Google figures render from one source, never as raw placeholders', asy
   // `getGoogleRatingSummary()` gefüllt. Geprüft wird der sichtbare Text, nicht das HTML:
   // next-intl serialisiert die Rohtexte zusätzlich für Client-Komponenten.
   for (const [path, figure] of [
-    ['/de', '223 Google-Bewertungen'],
-    ['/en', '223 Google reviews'],
-    ['/de/ueber', '223 Google-Bewertungen'],
+    ['/de', '230 Google-Bewertungen'],
+    ['/en', '230 Google reviews'],
+    ['/de/ueber', '230 Google-Bewertungen'],
     ['/de/bewertungen', '4,9'],
   ] as const) {
     await page.goto(path)

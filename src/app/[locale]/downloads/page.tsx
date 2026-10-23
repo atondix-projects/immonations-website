@@ -13,6 +13,7 @@ import { PageHero } from '@/components/site/templates/page-hero'
 import { FreedocsSection } from '@/components/site/freedocs-section'
 import { MagazineSection } from '@/components/site/magazine-section'
 import { HandbookRequestForm } from '@/components/site/handbook-request-form'
+import { HandbookBookMockup } from '@/components/site/handbook-book-mockup'
 
 export const dynamic = 'force-static'
 
@@ -82,11 +83,14 @@ export default async function DownloadsPage({ params }: { params: Promise<{ loca
             <p className="text-muted-foreground mt-5 text-[17px] leading-relaxed">
               {t('handbook.text')}
             </p>
-            <div className="border-primary mt-8 border-l-2 pl-5">
-              <p className="font-semibold">{t('handbook.accessTitle')}</p>
-              <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
-                {t('handbook.accessText')}
-              </p>
+            <div className="mt-10 flex flex-col items-center gap-10 sm:flex-row sm:items-center sm:gap-12">
+              <HandbookBookMockup />
+              <div className="border-primary border-l-2 pl-5">
+                <p className="font-semibold">{t('handbook.accessTitle')}</p>
+                <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+                  {t('handbook.accessText')}
+                </p>
+              </div>
             </div>
           </div>
           <HandbookRequestForm />

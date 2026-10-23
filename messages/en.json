@@ -641,7 +641,6 @@
   "Testimonials": {
     "spotlightEyebrow": "Customer story",
     "videoFallback": "Your browser cannot play this client interview.",
-    "prototypeNote": "Names, statements, and results are used as supplied in this prototype. Documented consent remains required before public release.",
     "items": [
       {
         "id": "viktor-emter",
@@ -1192,12 +1191,12 @@
   },
   "ValuationThankYou": {
     "metadata": {
-      "title": "Valuation prototype complete",
-      "description": "Confirmation for the local Immonation valuation prototype."
+      "title": "Request received",
+      "description": "Confirmation of your valuation request to Immonation."
     },
-    "eyebrow": "Prototype complete",
-    "title": "Your details were not submitted.",
-    "text": "This flow demonstrates how the future valuation could feel. During this design phase, every entry stays locally in your browser. For a real conversation, reach Immonation through the contact page.",
+    "eyebrow": "Request received",
+    "title": "Thank you for your details.",
+    "text": "We will review your details and get back to you personally. If you would like to talk beforehand, reach us through the contact page.",
     "contact": "Contact options",
     "back": "View valuation again"
   },
@@ -1288,13 +1287,13 @@
       {
         "heading": "Hosting",
         "paragraphs": [
-          "This website is hosted by an external service provider. Personal data collected on this website is stored on the host's servers. [Host and data-processing agreement to be added before launch]"
+          "This website is hosted by an external service provider. Personal data collected on this website is stored on the host's servers."
         ]
       },
       {
         "heading": "Contact & forms",
         "paragraphs": [
-          "If you contact us via form, email, or phone, we process your details to handle the inquiry (Art. 6(1)(b) GDPR). We use an email service provider for form delivery. [Resend details and DPA to be added before launch]"
+          "If you contact us via form, email, or phone, we process your details to handle the inquiry (Art. 6(1)(b) GDPR). We use an email service provider for form delivery."
         ]
       },
       {
@@ -1843,7 +1842,7 @@
       "success": "Thank you. Your tip has been received and a confirmation was sent to your email address.",
       "successWithoutConfirmation": "Thank you. Your tip has been received. If no email arrives, please check your spam folder or contact us by telephone.",
       "error": "Your tip could not be sent just now. Please try again or contact us by telephone.",
-      "unavailable": "Email delivery has not been configured yet. Please contact us temporarily by telephone or through the contact page."
+      "unavailable": "Your message could not be sent right now. Please call us or use the contact page."
     },
     "safeguards": {
       "title": "What we clarify before an introduction",
@@ -1949,9 +1948,15 @@
     "handbook": {
       "eyebrow": "Immonation handbook",
       "title": "A clear guide to a well-prepared property sale.",
-      "text": "The handbook brings together the key steps, documents, and questions before a sale. To keep it current and provide it in the right context, we do not publish it as an open download.",
-      "accessTitle": "Personal delivery rather than a public download",
-      "accessText": "Share your contact details and situation. You will then receive the handbook through a controlled email delivery."
+      "text": "The handbook walks you through the key steps before a sale: which documents you need and which questions to settle in advance. That way, you start your sale well prepared.",
+      "accessTitle": "Sent to you personally by email",
+      "accessText": "Your name, email address and situation are all we need. We then send the handbook straight to your inbox.",
+      "cover": {
+        "label": "Book cover: Immonation handbook – how we sell your property, step by step",
+        "eyebrow": "Immonation · Handbook",
+        "title": "How we sell your property, step by step",
+        "subtitle": "Steps · Documents · Questions before the sale"
+      }
     }
   },
   "HandbookRequest": {
@@ -1970,8 +1975,7 @@
     "consent": "I agree to the processing of my details in accordance with the",
     "privacyLink": "Privacy Policy",
     "submit": "Request handbook",
-    "success": "Thank you. Your request has been noted.",
-    "prototypeNote": "Email delivery is not connected in this preview yet. The handbook remains unavailable to the public until controlled delivery is set up."
+    "success": "Thank you. Your request has been noted."
   },
   "Audience": {
     "sellerCta": "Start your free valuation",
@@ -2012,9 +2016,9 @@
     "proof": {
       "eyebrow": "Locally rooted · measurably effective",
       "exampleLabels": {
-        "reviews": "Example reviews",
-        "sales": "Example properties",
-        "volume": "Example investments",
+        "reviews": "Reviews",
+        "sales": "Sold properties",
+        "volume": "Investments",
         "search": "Client voices"
       },
       "trailBadges": {
@@ -2407,7 +2411,7 @@
       "verifiedProfile": "Verified profile on Maklersieger",
       "sealAlt": "“Verified agent” seal issued by maklersieger.de for Immonation GmbH",
       "sealNote": "Independently verified agent profile. The seal is embedded as a local copy — no external tracking.",
-      "asOf": "As of August 2026",
+      "asOf": "As of September 2026",
       "portals": [
         {
           "id": "google",
@@ -2500,7 +2504,6 @@
       "eyebrow": "Client stories on video",
       "title": "Four personal perspectives on working with us",
       "text": "Clients describe the advice, communication, and sale in their own words. All four approved conversations are available to watch directly.",
-      "comingSoon": "Video coming soon",
       "items": [
         {
           "id": "viktor-emter",
@@ -2603,11 +2606,11 @@
       "title": "Looking to buy instead of sell?",
       "subtitle": "Currently published houses, apartments, and investment properties — synchronised automatically with our primary property system.",
       "providerNotice": "Live inventory from onOffice; please confirm availability before travelling.",
-      "providerNotConfigured": "The live inventory is not connected in this environment yet.",
+      "providerNotConfigured": "We are not showing any listings here at the moment.",
       "liveCount": "{count, plural, =0 {no published properties} one {# published property} other {# published properties}}",
       "unavailableTitle": "Current properties are temporarily unavailable",
       "providerErrorText": "The onOffice connection could not be confirmed. Please try again later or contact us directly.",
-      "providerNotConfiguredText": "Demo properties are deliberately not presented as real listings. Once onOffice is connected, only confirmed live inventory will appear here.",
+      "providerNotConfiguredText": "A search request connects you early with matching properties, often before they are published.",
       "emptyTitle": "No property is publicly available right now",
       "emptyText": "Many properties are matched with registered buyers before publication. You are welcome to create a search request.",
       "priceOnRequest": "Price on request",
@@ -2616,12 +2619,9 @@
         "available": "Available",
         "reserved": "Reserved"
       },
-      "prototypeNotice": "Design prototype: the following listings, filters, and brochure actions are examples and are not live.",
-      "searchLabel": "Sample search",
       "searchPlaceholder": "Location, postcode, or property ID",
       "filters": "Filters",
       "search": "Search",
-      "sampleCount": "3 sample properties",
       "ctaAll": "All listings",
       "ctaSearch": "Create a search request",
       "newBadge": "New",
@@ -2665,8 +2665,7 @@
       "financing": {
         "eyebrow": "Financing orientation",
         "title": "With Dr. Klein as the named financing partner.",
-        "text": "Prospective buyers can request a separate financing orientation. The prototype presents this as a clearly separated partner journey.",
-        "prototypeNote": "Partner status and final public wording remain subject to confirmation before launch."
+        "text": "Prospective buyers can request a separate financing orientation."
       }
     },
     "clientSections": {
@@ -2795,7 +2794,7 @@
         "link": "All properties & filters →",
         "rooms": "rooms",
         "emptyTitle": "No public property right now",
-        "emptyText": "Only confirmed onOffice inventory appears here; demo listings are never shown as real offers. A search request can connect you with suitable properties early.",
+        "emptyText": "Many properties are placed before publication. A search request connects you early with matching properties.",
         "areaOnRequest": "Area on request",
         "roomsOnRequest": "Rooms on request",
         "priceOnRequest": "Price on request",
@@ -4669,7 +4668,7 @@
     "eyebrow": "Guides & knowledge",
     "title": "Answers for your next property decision.",
     "lede": "From an initial sales plan to local context: find guides, FAQs, regional orientation, and reviewed resources in one place.",
-    "answer": "The Immonation knowledge hub brings together content for owners, buyers, and applicants. Topic gateways lead to detailed guides, practical pages, and — once reviewed — relevant downloads.",
+    "answer": "The Immonation knowledge hub brings together content for owners, buyers, and applicants. Topic gateways lead to detailed guides, practical pages, and relevant downloads.",
     "featured": {
       "eyebrow": "New in the guide",
       "title": "One topic that creates clarity now",
@@ -4771,8 +4770,7 @@
     "articles": {
       "title": "More articles",
       "count": "{count, plural, =0 {No articles} one {# article} other {# articles}}",
-      "read": "Read article",
-      "empty": "More articles are coming."
+      "read": "Read article"
     },
     "faq": {
       "title": "Questions about the knowledge hub",

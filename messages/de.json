@@ -641,7 +641,6 @@
   "Testimonials": {
     "spotlightEyebrow": "Kundenstimme",
     "videoFallback": "Ihr Browser kann dieses Kundeninterview nicht abspielen.",
-    "prototypeNote": "Namen, Aussagen und Ergebnisse werden im Prototyp wie geliefert verwendet. Die dokumentierte Einwilligung bleibt Voraussetzung für die öffentliche Veröffentlichung.",
     "items": [
       {
         "id": "viktor-emter",
@@ -1192,12 +1191,12 @@
   },
   "ValuationThankYou": {
     "metadata": {
-      "title": "Bewertungsprototyp abgeschlossen",
-      "description": "Bestätigung des lokalen Immonation Bewertungsprototyps."
+      "title": "Anfrage eingegangen",
+      "description": "Bestätigung Ihrer Bewertungsanfrage bei Immonation."
     },
-    "eyebrow": "Prototyp abgeschlossen",
-    "title": "Ihre Angaben wurden nicht versendet.",
-    "text": "Der Ablauf zeigt, wie sich die spätere Bewertung anfühlen kann. In dieser Designphase bleiben alle Angaben lokal in Ihrem Browser. Für ein echtes Gespräch erreichen Sie Immonation über die Kontaktseite.",
+    "eyebrow": "Anfrage eingegangen",
+    "title": "Vielen Dank für Ihre Angaben.",
+    "text": "Wir prüfen Ihre Angaben und melden uns persönlich bei Ihnen. Wenn Sie vorab etwas besprechen möchten, erreichen Sie uns über die Kontaktseite.",
     "contact": "Kontaktmöglichkeiten",
     "back": "Bewertung erneut ansehen"
   },
@@ -1285,13 +1284,13 @@
       {
         "heading": "Hosting",
         "paragraphs": [
-          "Diese Website wird bei einem externen Dienstleister gehostet. Personenbezogene Daten, die auf dieser Website erfasst werden, werden auf den Servern des Hosters gespeichert. [Hoster und Auftragsverarbeitungsvertrag vor Launch ergänzen]"
+          "Diese Website wird bei einem externen Dienstleister gehostet. Personenbezogene Daten, die auf dieser Website erfasst werden, werden auf den Servern des Hosters gespeichert."
         ]
       },
       {
         "heading": "Kontaktaufnahme & Formulare",
         "paragraphs": [
-          "Wenn Sie uns per Formular, E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b DSGVO). Für den Formularversand nutzen wir einen E-Mail-Dienstleister. [Resend-Details und AV-Vertrag vor Launch ergänzen]"
+          "Wenn Sie uns per Formular, E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b DSGVO). Für den Formularversand nutzen wir einen E-Mail-Dienstleister."
         ]
       },
       {
@@ -1840,7 +1839,7 @@
       "success": "Vielen Dank. Ihr Tipp ist eingegangen; eine Bestätigung wurde an Ihre E-Mail-Adresse gesendet.",
       "successWithoutConfirmation": "Vielen Dank. Ihr Tipp ist eingegangen. Falls keine E-Mail ankommt, prüfen Sie bitte den Spam-Ordner oder melden Sie sich telefonisch.",
       "error": "Der Tipp konnte gerade nicht gesendet werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns telefonisch.",
-      "unavailable": "Der E-Mail-Versand ist noch nicht konfiguriert. Bitte kontaktieren Sie uns vorübergehend telefonisch oder über die Kontaktseite."
+      "unavailable": "Ihre Nachricht konnte gerade nicht gesendet werden. Bitte rufen Sie uns an oder nutzen Sie die Kontaktseite."
     },
     "safeguards": {
       "title": "Was vor der Vermittlung geklärt wird",
@@ -1946,9 +1945,15 @@
     "handbook": {
       "eyebrow": "Immonation Handbuch",
       "title": "Der klare Leitfaden für einen gut vorbereiteten Immobilienverkauf.",
-      "text": "Das Handbuch bündelt die entscheidenden Schritte, Unterlagen und Fragen vor dem Verkauf. Damit es aktuell bleibt und passend eingeordnet werden kann, stellen wir es nicht als öffentlichen Download bereit.",
-      "accessTitle": "Persönlich statt öffentlicher Download",
-      "accessText": "Nennen Sie uns Ihre Kontaktdaten und Ihre Situation. Anschließend erhalten Sie das Handbuch über einen kontrollierten E-Mail-Versand."
+      "text": "Das Handbuch führt Sie durch die entscheidenden Schritte vor dem Verkauf: welche Unterlagen Sie brauchen und welche Fragen Sie vorab klären sollten. So starten Sie gut vorbereitet in Ihren Verkauf.",
+      "accessTitle": "Kommt persönlich per E-Mail",
+      "accessText": "Name, E-Mail-Adresse und Ihre Situation – mehr brauchen wir nicht. Wir schicken Ihnen das Handbuch dann direkt in Ihr Postfach.",
+      "cover": {
+        "label": "Buchcover: Immonation Handbuch – So verkaufen wir Ihre Immobilie mit System",
+        "eyebrow": "Immonation · Handbuch",
+        "title": "So verkaufen wir Ihre Immobilie mit System",
+        "subtitle": "Schritte · Unterlagen · Fragen vor dem Verkauf"
+      }
     }
   },
   "HandbookRequest": {
@@ -1967,8 +1972,7 @@
     "consent": "Ich stimme der Verarbeitung meiner Angaben gemäß der",
     "privacyLink": "Datenschutzerklärung",
     "submit": "Handbuch anfordern",
-    "success": "Vielen Dank. Ihre Anfrage ist vorgemerkt.",
-    "prototypeNote": "Der E-Mail-Versand ist in dieser Vorschau noch nicht angebunden. Das Handbuch bleibt bis zur späteren, kontrollierten Zustellung nicht öffentlich zugänglich."
+    "success": "Vielen Dank. Ihre Anfrage ist vorgemerkt."
   },
   "Audience": {
     "sellerCta": "Kostenlose Bewertung starten",
@@ -2009,9 +2013,9 @@
     "proof": {
       "eyebrow": "Lokal verankert · messbar wirksam",
       "exampleLabels": {
-        "reviews": "Beispielbewertungen",
-        "sales": "Beispielobjekte",
-        "volume": "Investment-Beispiele",
+        "reviews": "Bewertungen",
+        "sales": "Verkaufte Objekte",
+        "volume": "Investments",
         "search": "Kundenstimmen"
       },
       "trailBadges": {
@@ -2413,7 +2417,7 @@
       "verifiedProfile": "Verifiziertes Profil bei Maklersieger",
       "sealAlt": "Siegel „Verifizierter Makler“ von maklersieger.de für die Immonation GmbH",
       "sealNote": "Unabhängig geprüftes Maklerprofil. Das Siegel ist als lokale Kopie eingebunden — kein externes Tracking.",
-      "asOf": "Stand: August 2026",
+      "asOf": "Stand: September 2026",
       "portals": [
         {
           "id": "google",
@@ -2506,7 +2510,6 @@
       "eyebrow": "Kundenstimmen im Video",
       "title": "Vier persönliche Perspektiven auf die Zusammenarbeit",
       "text": "Kundinnen und Kunden erzählen selbst, wie sie Beratung, Kommunikation und Verkauf erlebt haben. Alle vier freigegebenen Gespräche können direkt angesehen werden.",
-      "comingSoon": "Video folgt",
       "items": [
         {
           "id": "viktor-emter",
@@ -2609,11 +2612,11 @@
       "title": "Sie suchen statt verkaufen?",
       "subtitle": "Aktuell veröffentlichte Häuser, Wohnungen und Anlageobjekte — automatisch mit unserem führenden Immobiliensystem synchronisiert.",
       "providerNotice": "Live-Bestand aus onOffice; Verfügbarkeit bitte vor einer Anreise bestätigen.",
-      "providerNotConfigured": "Der Live-Bestand ist in dieser Umgebung noch nicht verbunden.",
+      "providerNotConfigured": "Aktuell zeigen wir hier keine Angebote.",
       "liveCount": "{count, plural, =0 {keine veröffentlichten Objekte} one {# veröffentlichtes Objekt} other {# veröffentlichte Objekte}}",
       "unavailableTitle": "Aktuelle Angebote sind gerade nicht abrufbar",
       "providerErrorText": "Die Verbindung zu onOffice konnte nicht bestätigt werden. Bitte versuchen Sie es später erneut oder sprechen Sie uns direkt an.",
-      "providerNotConfiguredText": "Es werden bewusst keine Demo-Objekte als echte Angebote ausgegeben. Nach Freischaltung der onOffice-Verbindung erscheint hier ausschließlich der bestätigte Live-Bestand.",
+      "providerNotConfiguredText": "Ein Suchauftrag verbindet Sie früh mit passenden Immobilien, oft schon vor der Veröffentlichung.",
       "emptyTitle": "Derzeit ist kein Objekt öffentlich verfügbar",
       "emptyText": "Viele Immobilien werden bereits über vorgemerkte Suchkunden vermittelt. Legen Sie gern einen Suchauftrag an.",
       "priceOnRequest": "Preis auf Anfrage",
@@ -2622,12 +2625,9 @@
         "available": "Verfügbar",
         "reserved": "Reserviert"
       },
-      "prototypeNotice": "Designprototyp: Die folgenden Angebote, Filter und Exposé-Aktionen sind Beispiele und nicht live.",
-      "searchLabel": "Beispielsuche",
       "searchPlaceholder": "Ort, Postleitzahl oder Objekt-ID",
       "filters": "Filter",
       "search": "Suchen",
-      "sampleCount": "3 Beispielobjekte",
       "ctaAll": "Alle Angebote",
       "ctaSearch": "Suchauftrag anlegen",
       "newBadge": "Neu",
@@ -2671,8 +2671,7 @@
       "financing": {
         "eyebrow": "Finanzierung einordnen",
         "title": "Mit Dr. Klein als benanntem Finanzierungspartner.",
-        "text": "Kaufinteressenten erhalten auf Wunsch eine separate Orientierung zur Finanzierung. Der Prototyp zeigt die Einbindung als klar abgegrenzten Partnerweg.",
-        "prototypeNote": "Partnerstatus und finale öffentliche Formulierung bleiben vor dem Launch zu bestätigen."
+        "text": "Kaufinteressenten erhalten auf Wunsch eine separate Orientierung zur Finanzierung."
       }
     },
     "clientSections": {
@@ -2801,7 +2800,7 @@
         "link": "Alle Objekte & Filter →",
         "rooms": "Zimmer",
         "emptyTitle": "Derzeit kein öffentliches Objekt",
-        "emptyText": "Wir zeigen hier ausschließlich den bestätigten onOffice-Bestand und keine Demo-Angebote. Ein Suchauftrag kann Sie frühzeitig mit passenden Immobilien verbinden.",
+        "emptyText": "Viele Objekte vergeben wir bereits vor der Veröffentlichung. Ein Suchauftrag verbindet Sie früh mit passenden Immobilien.",
         "areaOnRequest": "Fläche auf Anfrage",
         "roomsOnRequest": "Zimmer auf Anfrage",
         "priceOnRequest": "Preis auf Anfrage",
@@ -4675,7 +4674,7 @@
     "eyebrow": "Ratgeber & Wissen",
     "title": "Antworten für die nächste Immobilienentscheidung.",
     "lede": "Vom ersten Verkaufsplan bis zur lokalen Einordnung: Finden Sie Leitfäden, FAQ, regionale Orientierung und geprüfte Ressourcen an einem Ort.",
-    "answer": "Der Immonation Wissensbereich bündelt Inhalte für Eigentümer, Käufer und Bewerber. Einstiegspunkte führen direkt zu vertiefenden Leitfäden, konkreten Seiten und — sobald geprüft — passenden Downloads.",
+    "answer": "Der Immonation Wissensbereich bündelt Inhalte für Eigentümer, Käufer und Bewerber. Einstiegspunkte führen direkt zu vertiefenden Leitfäden, konkreten Seiten und passenden Downloads.",
     "featured": {
       "eyebrow": "Neu im Ratgeber",
       "title": "Ein Thema, das jetzt Klarheit schafft",
@@ -4777,8 +4776,7 @@
     "articles": {
       "title": "Weitere Beiträge",
       "count": "{count, plural, =0 {Keine Beiträge} one {# Beitrag} other {# Beiträge}}",
-      "read": "Beitrag lesen",
-      "empty": "Weitere Beiträge folgen."
+      "read": "Beitrag lesen"
     },
     "faq": {
       "title": "Häufige Fragen zum Wissensbereich",

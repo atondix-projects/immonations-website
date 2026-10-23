@@ -288,7 +288,6 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         },
       },
     ),
-    preview: 'appointment',
   },
   // Seite 16 · Auszeichnungen (Kundenvorlage 07.10.2026): H1, Einleitung, Meta-Description
   // und FAQ wörtlich. Meta-Titel, Überblickstabelle, Nachweise und interne Links liegen in
@@ -1134,18 +1133,13 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
   engagement: define(
     {
       title: 'Engagement, das man nachsehen kann',
-      lede: 'Immonation unterstützt Sport, Bildung und Familien dort, wo es sichtbar ankommt — regional in Zirndorf, weltweit in Uganda und mit dem Projekt „Schutz für Kinder“. Die Quellen sind auf dieser Seite verlinkt.',
+      lede: 'Immonation unterstützt Sport, Bildung und Familien dort, wo es sichtbar ankommt — regional in Zirndorf, weltweit in Uganda. Die Quellen sind auf dieser Seite verlinkt.',
       answer:
-        'Drei Vorhaben tragen dieses Engagement. Seit Dezember 2025 ist Immonation Partner der Leichtathletikabteilung des TSV Zirndorf und fördert die Bundeskadertalente Eni Kuske und Amelie Giese sowie die gesamte Nachwuchsarbeit. Im April 2026 kam die Bildungsarbeit der Organisation Pateka in Uganda dazu, deren Schulgebühren Immonation mitträgt. Außerdem hat Immonation rund 60 Exemplare der Aufklärungs-Auslage „Kindern eine Krankheit erklären“ des Projekts „Schutz für Kinder“ gesponsert. TSV Zirndorf und Pateka haben die Zusammenarbeit selbst öffentlich gemacht — die Quellen sind auf dieser Seite verlinkt.',
-      sectionTitles: [
-        'TSV Zirndorf Leichtathletik',
-        'Bildungsunterstützung in Uganda',
-        'Kindern eine Krankheit erklären',
-      ],
+        'Zwei Vorhaben tragen dieses Engagement. Seit Dezember 2025 ist Immonation Partner der Leichtathletikabteilung des TSV Zirndorf und fördert die Bundeskadertalente Eni Kuske und Amelie Giese sowie die gesamte Nachwuchsarbeit. Im April 2026 kam die Bildungsarbeit der Organisation Pateka in Uganda dazu, deren Schulgebühren Immonation mitträgt. TSV Zirndorf und Pateka haben die Zusammenarbeit selbst öffentlich gemacht — die Quellen sind auf dieser Seite verlinkt.',
+      sectionTitles: ['TSV Zirndorf Leichtathletik', 'Bildungsunterstützung in Uganda'],
       sectionTexts: [
         'Partner der Leichtathletikabteilung seit Dezember 2025 — mit Athletensponsoring für Eni Kuske und Amelie Giese und einer Zuwendung an die Nachwuchsarbeit.',
         'Seit April 2026 trägt Immonation die Schulgebühren der Organisation Pateka mit — von Pateka selbst öffentlich dokumentiert.',
-        'Rund 60 gesponserte Exemplare der Aufklärungs-Auslage des Projekts „Schutz für Kinder“ — für Familien, in denen eine Diagnose alles verändert.',
       ],
       faq: [
         {
@@ -1156,7 +1150,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         {
           question: 'Woher stammen die Angaben auf dieser Seite?',
           answer:
-            'Die Angaben zu TSV Zirndorf und Pateka stammen von den Partnern selbst; beide Bekanntgaben sind hier verlinkt. Das Sponsoring für „Schutz für Kinder“ beschreiben wir selbst und verlinken das Projekt.',
+            'Die Angaben zu TSV Zirndorf und Pateka stammen von den Partnern selbst; beide Bekanntgaben sind hier verlinkt.',
         },
         {
           question: 'Wie werden Bildrechte behandelt?',
@@ -1167,18 +1161,13 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
     },
     {
       title: 'Support you can look up',
-      lede: 'Immonation backs sport, education and families where it visibly lands — locally in Zirndorf, internationally in Uganda and through the “Schutz für Kinder” project. The sources are linked on this page.',
+      lede: 'Immonation backs sport, education and families where it visibly lands — locally in Zirndorf, internationally in Uganda. The sources are linked on this page.',
       answer:
-        'Three commitments carry this work. Since December 2025 Immonation has been a partner of the athletics division at TSV Zirndorf, backing national squad talents Eni Kuske and Amelie Giese along with the entire youth programme. In April 2026 education support in Uganda joined it: Immonation helps cover school fees through the organisation Pateka. Immonation has also sponsored around 60 copies of the information booklet “Kindern eine Krankheit erklären” from the “Schutz für Kinder” project. TSV Zirndorf and Pateka made the collaboration public themselves — the sources are linked on this page.',
-      sectionTitles: [
-        'TSV Zirndorf Athletics',
-        'Education support in Uganda',
-        'Explaining an illness to children',
-      ],
+        'Two commitments carry this work. Since December 2025 Immonation has been a partner of the athletics division at TSV Zirndorf, backing national squad talents Eni Kuske and Amelie Giese along with the entire youth programme. In April 2026 education support in Uganda joined it: Immonation helps cover school fees through the organisation Pateka. TSV Zirndorf and Pateka made the collaboration public themselves — the sources are linked on this page.',
+      sectionTitles: ['TSV Zirndorf Athletics', 'Education support in Uganda'],
       sectionTexts: [
         'Partner of the athletics division since December 2025 — with athlete sponsorship for Eni Kuske and Amelie Giese and a contribution to the youth programme.',
         'Since April 2026 Immonation helps cover school fees through the organisation Pateka — documented publicly by Pateka themselves.',
-        'Around 60 sponsored copies of the “Schutz für Kinder” information booklet — for families in which a diagnosis changes everything.',
       ],
       faq: [
         {
@@ -1189,7 +1178,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         {
           question: 'Where do the details on this page come from?',
           answer:
-            'The details on TSV Zirndorf and Pateka come from the partners themselves; both announcements are linked here. We describe the “Schutz für Kinder” sponsorship ourselves and link to the project.',
+            'The details on TSV Zirndorf and Pateka come from the partners themselves; both announcements are linked here.',
         },
         {
           question: 'How are image rights handled?',

@@ -36,7 +36,6 @@ import { SocialReasons } from './social/social-reasons'
 import { SocialTopPosts } from './social/top-posts'
 import { BellVideoWall } from './sold/bell-video-wall'
 import { SoldVideoReel } from './sold/sold-video-reel'
-import { CatalogPreview } from './catalog-preview'
 import { MagazineSection } from './magazine-section'
 import {
   MagazineIssue,
@@ -81,26 +80,21 @@ export async function AppointmentContent({ locale }: { locale: Locale }) {
     ? {
         eyebrow: 'Persönlich statt automatisch',
         title: 'Das Erstgespräch bleibt auf Ihre Situation zugeschnitten.',
-        text: 'Die Online-Vorschau zeigt den Ablauf. Für die verbindliche Terminabstimmung meldet sich unser Team persönlich bei Ihnen.',
+        text: 'Für die verbindliche Terminabstimmung meldet sich unser Team persönlich bei Ihnen.',
       }
     : {
         eyebrow: 'Personal, not automatic',
         title: 'The initial conversation stays tailored to your situation.',
-        text: 'The online preview shows the flow. Our team coordinates the actual appointment with you personally.',
+        text: 'Our team coordinates the actual appointment with you personally.',
       }
 
   const page = getAppointmentPageCopy(locale)
 
-  // Reihenfolge nach Kundenvorlage: Formate → Buchungsvorschau → Ablauf/Vorbereitung →
+  // Reihenfolge nach Kundenvorlage: Formate → Ablauf/Vorbereitung →
   // Ansprechpartner → Kontakt. FAQ und Abschluss-CTA kommen aus der Shell.
   return (
     <>
       <AppointmentFormats copy={page.formats} />
-      <section className="border-border border-y py-12 md:py-16">
-        <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
-          <CatalogPreview kind="appointment" locale={locale} />
-        </div>
-      </section>
       <section className="bg-muted/45 border-border border-b py-16 md:py-20">
         <div className="mx-auto grid w-full max-w-[1240px] gap-6 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:px-10">
           <p className="text-primary text-[11px] font-semibold tracking-[0.18em] uppercase">

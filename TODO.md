@@ -191,6 +191,10 @@ items below remain open.
   consent evidence, failure recovery, notifications, ownership, and response SLA.
 - [ ] Connect the contact form and download gate to approved destinations. The current contact form
   only simulates success, and the download gate validates an address without transmitting it.
+- [ ] Build the backend for the handbook request form (`HandbookRequest`, downloads page): it only
+  sets a local "submitted" state and sends nothing, yet the success text says the request is
+  noted. Wire it to an approved destination (like `/api/contact`) with validation and consent, or
+  remove the form.
 - [ ] Configure and end-to-end test the referrer email flow with verified Resend sender/recipient
   values. Replace the process-local rate limiter with production-grade shared abuse protection and
   add endpoint tests for validation, origin checks, throttling, provider failure, and success.
@@ -308,7 +312,6 @@ written.
   renovation ↔ staging, Erfahrungen ↔ reviews).
 - [x] **Homepage new-build section** "Neubau – exklusiver Vertriebszugang" (Runde 5; never name a
   developer, no menu entry).
-- [x] **`/engagement`:** block "Kindern eine Krankheit erklären" with a link to schutzfuerkinder.de and an image placeholder.
 - [x] **Homepage:** a more visual KPI strip, a calmer background for "Darum Immonation", and the financing block cut down to a teaser.
 - [x] **Navigation:** "Nachfrage nach Stadtteil / Suchprofile" as item 03 in the Immonation menu, above Partnermakler.
 - [x] **References:** Herzogenaurach Schützengraben → apartment, Zirndorf Carl-Benz-Straße → commercial.
