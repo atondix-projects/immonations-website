@@ -88,6 +88,16 @@
   --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
   --animate-chat-dot: chat-dot 1.2s ease-in-out infinite;
   --animate-chat-message: chat-message 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* Slow light drift behind the dark claim panel on /bewertungen. */
+  --animate-panel-drift: panel-drift 14s ease-in-out infinite alternate;
+  @keyframes panel-drift {
+    from {
+      transform: translate(0, 0) scale(1);
+    }
+    to {
+      transform: translate(-30%, 45%) scale(1.25);
+    }
+  }
   @keyframes chat-dot {
     0%,
     80%,

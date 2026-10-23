@@ -4,21 +4,10 @@ import { getTranslations } from 'next-intl/server'
 import { ImmonationMark } from '@/components/site/brand/immonation-mark'
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
+import { COMPANY_LOGOS, type CompanyId } from './company-logos'
 import { CONTAINER, EYEBROW, SECTION_LINK } from './section-shell'
 
-type CompanyId = 'capital-holding' | 'immonation' | 'in-beteiligung'
 type CompanyItem = { id: CompanyId; name: string; role: string; text: string; alt: string }
-
-// Die Logos haben sehr unterschiedliche Proportionen (Holding hochkant, die beiden
-// Töchter als Querformat). Feste Kastenhöhen je Logo gleichen die optische Größe an.
-const COMPANY_LOGOS: Record<CompanyId, { src: string; boxClassName: string }> = {
-  'capital-holding': {
-    src: '/images/group/immonation-capital-holding.webp',
-    boxClassName: 'h-32 md:h-36',
-  },
-  immonation: { src: '/images/group/immonation-gmbh.webp', boxClassName: 'h-16 md:h-[4.5rem]' },
-  'in-beteiligung': { src: '/images/group/in-beteiligung.webp', boxClassName: 'h-12 md:h-14' },
-}
 
 const CONNECTOR = 'bg-brand-600/35'
 

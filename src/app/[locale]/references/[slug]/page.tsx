@@ -8,6 +8,7 @@ import { JsonLd } from '@/components/site/json-ld'
 import { ReferenceDetailGallery } from '@/components/site/references/reference-detail-gallery'
 import { RelatedReferenceBlock } from '@/components/site/references/related-reference-block'
 import { CtaBand } from '@/components/site/templates/cta-band'
+import { TestimonialSpotlight } from '@/components/site/testimonial-spotlight'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import {
@@ -15,6 +16,7 @@ import {
   listAllReferences,
   PUBLISH_REFERENCE_METRICS,
 } from '@/lib/content/references'
+import { storyForReference } from '@/lib/content/testimonials'
 import { getRouteById } from '@/lib/routing/route-catalog'
 import { breadcrumbList, creativeWork } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
@@ -124,6 +126,7 @@ export default async function ReferenceDetailPage({
   setRequestLocale(locale)
   const copy = COPY[locale]
   const { reference, route } = pageRecord(slug)
+  const story = storyForReference(reference.id)
   const references = listAllReferences()
   const index = references.findIndex((candidate) => candidate.id === reference.id)
   const previous = index > 0 ? references[index - 1] : undefined
@@ -172,7 +175,7 @@ export default async function ReferenceDetailPage({
             </p>
           </div>
           <p className="max-w-[62ch] text-lg leading-[1.7] text-pretty lg:justify-self-end">
-            {reference.narrative.startingPoint[locale]}
+            {(reference.summary ?? reference.narrative.startingPoint)[locale]}
           </p>
         </div>
         <ReferenceDetailGallery reference={reference} locale={locale} />
@@ -271,6 +274,8 @@ export default async function ReferenceDetailPage({
           </div>
         </section>
       ) : null}
+
+      {story ? <TestimonialSpotlight id={story} anchorId="kundenvideo" /> : null}
 
       <RelatedReferenceBlock
         references={related}

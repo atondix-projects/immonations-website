@@ -1,9 +1,9 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { MapPin } from 'lucide-react'
 import { useLocale } from 'next-intl'
-import { motion, useInView, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
+import { motion, useInView, useReducedMotion } from 'motion/react'
 import { cn } from '@/lib/utils'
 
 export type RegionLandValue = {
@@ -22,8 +22,12 @@ type RegionValuesGridProps = {
 /**
  * Regional Bodenrichtwert board — adapted from the 21st.dev
  * “Analytics stats cards” Number Ticker pattern (Daniel Petho):
- * staggered entrance, featured cell, animated tabular figures.
+ * staggered entrance, featured cell, tabular figures.
  * Restyled to Immonation borders / brand (no purple gradients).
+ *
+ * Die Spannen werden als fertige Zahlen serverseitig gerendert. Der frühere Zähl-Ticker
+ * startete bei 0 und zählte erst nach Hydration + Sichtbarkeit hoch — Crawler, Screenshots
+ * und Besucher ohne JavaScript sahen deshalb „0–0 €/m²“ (Kundenhinweis 07.10.2026).
  */
 export function RegionValuesGrid({ rows, unit, className }: RegionValuesGridProps) {
   const locale = useLocale()
@@ -122,14 +126,18 @@ function RegionValueCell({
           )}
           aria-label={`${formatNumber(row.min, intlLocale)}–${formatNumber(row.max, intlLocale)} ${unit}`}
         >
-          <LocaleTicker value={row.min} delay={index * 0.12} intlLocale={intlLocale} />
+          <span aria-hidden="true" className="tracking-wider">
+            {formatNumber(row.min, intlLocale)}
+          </span>
           <span
             className="text-muted-foreground mx-1.5 font-sans text-[0.55em] font-normal"
             aria-hidden
           >
             –
           </span>
-          <LocaleTicker value={row.max} delay={index * 0.12 + 0.15} intlLocale={intlLocale} />
+          <span aria-hidden="true" className="tracking-wider">
+            {formatNumber(row.max, intlLocale)}
+          </span>
           <span
             className={cn(
               'text-muted-foreground ml-2 font-sans font-semibold tracking-[0.08em] uppercase',
@@ -168,47 +176,4 @@ function RegionValueCell({
 
 function formatNumber(value: number, intlLocale: string) {
   return Intl.NumberFormat(intlLocale, { maximumFractionDigits: 0 }).format(value)
-}
-
-function LocaleTicker({
-  value,
-  delay,
-  intlLocale,
-}: {
-  value: number
-  delay: number
-  intlLocale: string
-}) {
-  const ref = useRef<HTMLSpanElement>(null)
-  const motionValue = useMotionValue(0)
-  const springValue = useSpring(motionValue, { damping: 55, stiffness: 90 })
-  const isInView = useInView(ref, { once: true, margin: '0px' })
-  const reduceMotion = useReducedMotion() ?? false
-
-  useEffect(() => {
-    if (!isInView) return
-    if (reduceMotion) {
-      // No count-up: show the final figure at once.
-      if (ref.current) ref.current.textContent = formatNumber(value, intlLocale)
-      return
-    }
-    const timer = setTimeout(() => motionValue.set(value), delay * 1000)
-    return () => clearTimeout(timer)
-  }, [delay, intlLocale, isInView, motionValue, reduceMotion, value])
-
-  useEffect(
-    () =>
-      springValue.on('change', (latest) => {
-        if (ref.current) {
-          ref.current.textContent = formatNumber(Math.round(latest), intlLocale)
-        }
-      }),
-    [intlLocale, springValue],
-  )
-
-  return (
-    <span ref={ref} aria-hidden="true" className="inline-block tracking-wider tabular-nums">
-      {formatNumber(0, intlLocale)}
-    </span>
-  )
 }

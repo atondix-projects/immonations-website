@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import {
   referenceStoryImage,
+  referenceStoryPortrait,
   referenceStoryPropertyAlt,
   type ReferenceStoryItem,
 } from '@/lib/content/reference-stories'
@@ -68,9 +69,19 @@ export function ReferenceStoryCard({
         </p>
       </div>
 
-      <blockquote className="border-brand-500 mx-6 mb-6 border border-l-[3px] px-6 py-5 sm:mx-7 sm:mb-7">
-        <p className="text-[17px] leading-[1.55] font-medium text-pretty">„{item.quote}“</p>
-        <footer className="text-muted-foreground mt-3 text-sm font-semibold">{item.name}</footer>
+      <blockquote className="border-brand-500 mx-6 mb-6 flex flex-col items-start gap-4 border border-l-[3px] px-5 py-5 sm:mx-7 sm:mb-7 sm:flex-row sm:gap-5 sm:px-6">
+        {/* Leeres alt: Der Name steht direkt daneben im footer. */}
+        <Image
+          src={referenceStoryPortrait(item.id)}
+          alt=""
+          width={64}
+          height={64}
+          className="ring-border size-12 shrink-0 rounded-full object-cover ring-1 sm:size-16"
+        />
+        <div>
+          <p className="text-[17px] leading-[1.55] font-medium text-pretty">„{item.quote}“</p>
+          <footer className="text-muted-foreground mt-3 text-sm font-semibold">{item.name}</footer>
+        </div>
       </blockquote>
     </article>
   )

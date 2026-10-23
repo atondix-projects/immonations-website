@@ -37,6 +37,15 @@ const sourceToId = {
   'Zirndorf/Homburger Str': 'zirndorf-homburger',
   'Zirndorf/Marienbader Str': 'zirndorf-marienbader',
   'Zirndorf/Vogelherdstraße': 'zirndorf-gartenwohnung',
+  'Einfamilienhaus - Zirndorf': 'zirndorf-einfamilienhaus',
+  'LOFT - Nürnberg': 'nuernberg-loft',
+}
+
+// Folders whose alphabetical order would put an interior first: the brief asks for the
+// exterior (drone) shot as cover, then the wide room, then the detail.
+const orderedFilesBySource = {
+  'Einfamilienhaus - Zirndorf': ['DJI_0137.jpg', '_DSC0354-HDR.jpg', '_DSC0321-HDR.jpg'],
+  'LOFT - Nürnberg': ['DJI_0132.jpg', '_DSC0189-HDR.jpg', '_DSC0210-HDR.jpg'],
 }
 
 const curatedSourceFolderBySource = {
@@ -80,9 +89,11 @@ for (const [folder, id] of Object.entries(sourceToId)) {
           .sort((a, b) => a.localeCompare(b, 'en'))
       : []
   const inputFolder = curatedFiles.length === 3 ? curatedFolder : sourceFolder
-  const files = readdirSync(inputFolder)
-    .filter((file) => /\.(jpe?g|png|webp)$/i.test(file))
-    .sort((a, b) => a.localeCompare(b, 'en'))
+  const files =
+    orderedFilesBySource[folder] ??
+    readdirSync(inputFolder)
+      .filter((file) => /\.(jpe?g|png|webp)$/i.test(file))
+      .sort((a, b) => a.localeCompare(b, 'en'))
   if (files.length !== 3) throw new Error(`${folder} has ${files.length} image files; expected 3`)
 
   const destinationFolder = join(publicRoot, id)

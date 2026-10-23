@@ -8,6 +8,8 @@ describe('custom page message contract', () => {
     ['TestimonialsPage', de.TestimonialsPage, en.TestimonialsPage],
     ['ReviewsPage', de.ReviewsPage, en.ReviewsPage],
     ['StagingPage', de.StagingPage, en.StagingPage],
+    ['CareersPage', de.CareersPage, en.CareersPage],
+    ['FounderPage', de.FounderPage, en.FounderPage],
   ])('%s exists in both locales with matching top-level keys', (_name, german, english) => {
     expect(Object.keys(german).sort()).toEqual(Object.keys(english).sort())
   })

@@ -1,5 +1,6 @@
 import { PATHNAMES } from '@/i18n/pathnames'
 import { LOCAL_SALE_PAGES, type LocalSalePage } from '@/content/local-sales'
+import { JOBS } from '@/lib/content/jobs'
 import { REFERENCE_IDS } from '@/lib/content/references'
 
 export type CatalogLocale = 'de' | 'en'
@@ -48,6 +49,7 @@ const STATIC_ROUTES: StaticRouteDefinition[] = [
   route('faq', '/faq', 1, 'published', 0.7, 'monthly'),
   route('downloads', '/downloads', 1, 'published', 0.5, 'monthly'),
   route('about', '/about', 1, 'published', 0.6, 'monthly'),
+  route('about:erman-karabacak', '/about/erman-karabacak', 1, 'published', 0.6, 'monthly'),
   route('magazine', '/magazine', 1, 'published', 0.6, 'monthly'),
   route('references', '/references', 1, 'published', 0.8, 'monthly'),
   route('sold', '/sold', 1, 'published', 0.7, 'monthly'),
@@ -62,6 +64,7 @@ const STATIC_ROUTES: StaticRouteDefinition[] = [
   route('imprint', '/imprint', 1, 'published', 0.3, 'yearly'),
   route('privacy', '/privacy', 1, 'published', 0.3, 'yearly'),
   route('terms', '/terms', 1, 'published', 0.3, 'yearly'),
+  route('withdrawal', '/withdrawal', 1, 'published', 0.3, 'yearly'),
   route('directions', '/directions', 4, 'published', 0.4, 'yearly'),
   route('staging', '/staging', 1, 'published', 0.7, 'monthly'),
   route('video', '/video', 4, 'published', 0.5, 'monthly'),
@@ -112,6 +115,35 @@ const STATIC_ROUTES: StaticRouteDefinition[] = [
   route('guide:notary-appointment', '/notary-appointment', 1, 'published', 0.7, 'monthly'),
   route('guide:sell-rented-apartment', '/sell-rented-apartment', 1, 'published', 0.7, 'monthly'),
   route('guide:purchase-costs', '/purchase-costs', 1, 'published', 0.7, 'monthly'),
+  route('guide:sell-in-insolvency', '/sell-in-insolvency', 1, 'published', 0.8, 'monthly'),
+  route('guide:property-annuity', '/property-annuity', 1, 'published', 0.8, 'monthly'),
+  route('guide:sell-for-care-home', '/sell-for-care-home', 1, 'published', 0.8, 'monthly'),
+  route('guide:sell-when-relocating', '/sell-when-relocating', 1, 'published', 0.8, 'monthly'),
+  route(
+    'guide:sell-in-financial-distress',
+    '/sell-in-financial-distress',
+    1,
+    'published',
+    0.8,
+    'monthly',
+  ),
+  route(
+    'guide:sell-with-power-of-attorney',
+    '/sell-with-power-of-attorney',
+    1,
+    'published',
+    0.8,
+    'monthly',
+  ),
+  route(
+    'guide:sell-commercial-property',
+    '/sell-commercial-property',
+    1,
+    'published',
+    0.8,
+    'monthly',
+  ),
+  route('guide:sell-vacant-property', '/sell-vacant-property', 1, 'published', 0.8, 'monthly'),
 ]
 
 const PROPERTY_TYPES = [
@@ -124,16 +156,8 @@ const PROPERTY_TYPES = [
 const SITUATIONS = [
   ['trennung', 'separation'],
   ['erbfall', 'inheritance'],
-  ['insolvenz', 'insolvency'],
-  ['verrentung', 'property-annuity'],
-  ['alter-pflege', 'ageing-and-care'],
   ['sanierung', 'renovation'],
   ['kapitalanlage', 'investment-property'],
-  ['umzug', 'relocation'],
-  ['finanznot', 'financial-distress'],
-  ['vollmacht', 'power-of-attorney'],
-  ['gewerbe', 'commercial-property'],
-  ['leerstand', 'vacancy'],
 ] as const
 
 const CITIES = ['nuernberg', 'fuerth', 'erlangen', 'zirndorf', 'schwabach'] as const
@@ -399,6 +423,18 @@ const DYNAMIC_ROUTES: RouteRecord[] = [
   ...REFERENCE_IDS.map((slug) =>
     dynamicRoute(`reference:${slug}`, '/references/[slug]', { slug }, {}, 1, 0.7),
   ),
+  // Besetzte Stellen bleiben erreichbar, fallen aber aus Index und Sitemap.
+  ...JOBS.map((job) =>
+    dynamicRoute(
+      `job:${job.id}`,
+      '/careers/[slug]',
+      { slug: job.slugs.de },
+      { en: { slug: job.slugs.en } },
+      1,
+      0.6,
+      job.status === 'open' ? 'published' : 'phased',
+    ),
+  ),
 ]
 
 export const ROUTE_CATALOG: readonly RouteRecord[] = [
@@ -429,6 +465,45 @@ export const CANONICAL_TARGETS: Readonly<Record<string, keyof typeof PATHNAMES>>
 
 export function getCanonicalTarget(id: string): keyof typeof PATHNAMES | undefined {
   return CANONICAL_TARGETS[id]
+}
+
+export type MovedSituation = {
+  /** Frühere Slugs unter `/situations/[slug]` (`/de/nische/…`, `/en/selling-situation/…`). */
+  slugs: Record<CatalogLocale, string>
+  /** Interner Routenschlüssel der neuen Seite. */
+  target: keyof typeof PATHNAMES
+}
+
+/**
+ * Situation pages that moved to their own URL („Meine Situation" templates 01–08, October
+ * 2026). Unlike `CANONICAL_TARGETS`, the old page no longer exists: it is gone from
+ * `SITUATIONS` and the situation seeds, `next.config.ts` answers both old paths with a 301 to
+ * the localized target, and the `/selling-situations` hub links the target directly.
+ * `tests/contracts/guides.test.ts` (PDF-G-16) keeps the three in sync.
+ */
+export const MOVED_SITUATIONS: readonly MovedSituation[] = [
+  { slugs: { de: 'insolvenz', en: 'insolvency' }, target: '/sell-in-insolvency' },
+  { slugs: { de: 'verrentung', en: 'property-annuity' }, target: '/property-annuity' },
+  { slugs: { de: 'alter-pflege', en: 'ageing-and-care' }, target: '/sell-for-care-home' },
+  { slugs: { de: 'umzug', en: 'relocation' }, target: '/sell-when-relocating' },
+  {
+    slugs: { de: 'finanznot', en: 'financial-distress' },
+    target: '/sell-in-financial-distress',
+  },
+  {
+    slugs: { de: 'vollmacht', en: 'power-of-attorney' },
+    target: '/sell-with-power-of-attorney',
+  },
+  {
+    slugs: { de: 'gewerbe', en: 'commercial-property' },
+    target: '/sell-commercial-property',
+  },
+  { slugs: { de: 'leerstand', en: 'vacancy' }, target: '/sell-vacant-property' },
+]
+
+export function getMovedSituationTarget(slug: string): keyof typeof PATHNAMES | undefined {
+  return MOVED_SITUATIONS.find((entry) => entry.slugs.de === slug || entry.slugs.en === slug)
+    ?.target
 }
 
 export function listIndexableRoutes() {

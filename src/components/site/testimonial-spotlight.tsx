@@ -113,10 +113,6 @@ export async function TestimonialSpotlight({
             </div>
           </div>
         </div>
-
-        <p className="text-muted-foreground mt-5 max-w-[76ch] text-xs leading-relaxed">
-          {t('prototypeNote')}
-        </p>
       </div>
     </section>
   )

@@ -34,6 +34,7 @@ export const PATHNAMES = {
   '/faq': { de: '/faq', en: '/faq' },
   '/downloads': { de: '/downloads', en: '/downloads' },
   '/about': { de: '/ueber', en: '/about' },
+  '/about/erman-karabacak': { de: '/ueber/erman-karabacak', en: '/about/erman-karabacak' },
   '/magazine': { de: '/magazin', en: '/magazine' },
   '/references': { de: '/referenzen', en: '/references' },
   '/references/[slug]': { de: '/referenzen/[slug]', en: '/references/[slug]' },
@@ -45,11 +46,13 @@ export const PATHNAMES = {
   '/engagement': { de: '/engagement', en: '/engagement' },
   '/group': { de: '/gruppe', en: '/group' },
   '/careers': { de: '/karriere', en: '/careers' },
+  '/careers/[slug]': { de: '/karriere/[slug]', en: '/careers/[slug]' },
   '/partners': { de: '/partnermakler', en: '/partner-agents' },
   '/contact': { de: '/kontakt', en: '/contact' },
   '/imprint': { de: '/impressum', en: '/imprint' },
   '/privacy': { de: '/datenschutz', en: '/privacy' },
   '/terms': { de: '/agb', en: '/terms' },
+  '/withdrawal': { de: '/widerruf', en: '/withdrawal' },
   '/directions': { de: '/anfahrt', en: '/directions' },
   '/staging': { de: '/ki-visualisierung-home-staging', en: '/ai-visualisation-home-staging' },
   '/video': { de: '/video', en: '/video' },
@@ -97,6 +100,39 @@ export const PATHNAMES = {
   '/purchase-costs': {
     de: '/kaufnebenkosten-grunderwerbsteuer',
     en: '/purchase-costs-property-transfer-tax',
+  },
+  // „Meine Situation"-Seiten (Umsetzungsvorlagen Oktober 2026) — ersetzen `/situations/[slug]`.
+  '/sell-in-insolvency': {
+    de: '/immobilie-verkaufen-insolvenz',
+    en: '/sell-property-insolvency',
+  },
+  '/property-annuity': {
+    de: '/immobilienverrentung-nuernberg',
+    en: '/property-annuity-nuremberg',
+  },
+  '/sell-for-care-home': {
+    de: '/immobilie-verkaufen-pflegeheim',
+    en: '/sell-property-care-home',
+  },
+  '/sell-when-relocating': {
+    de: '/immobilie-verkaufen-umzug',
+    en: '/sell-property-relocation',
+  },
+  '/sell-in-financial-distress': {
+    de: '/immobilie-verkaufen-finanzielle-notlage',
+    en: '/sell-property-financial-distress',
+  },
+  '/sell-with-power-of-attorney': {
+    de: '/immobilie-verkaufen-mit-vollmacht',
+    en: '/sell-property-power-of-attorney',
+  },
+  '/sell-commercial-property': {
+    de: '/gewerbeimmobilie-verkaufen-nuernberg',
+    en: '/sell-commercial-property-nuremberg',
+  },
+  '/sell-vacant-property': {
+    de: '/leerstehende-immobilie-verkaufen',
+    en: '/sell-vacant-property',
   },
   // Objektart × Stadt (Runde 3, B2). Bewusst 15 feste Einträge statt eines dynamischen
   // '/[localSale]': Ein Platzhalter für ein einzelnes Segment würde next-intls Weiterleitung

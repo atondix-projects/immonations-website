@@ -74,7 +74,7 @@ export default async function LocationPage({
   )
   // Verkaufsgeschichte aus genau dieser Stadt; zu Fürth liegt bisher keine
   // freigegebene vor, dort bleibt die Sektion aus. Schwabach zeigt Sandra
-  // Börschlein, Zirndorf Markus Burkhard.
+  // Börschlein, Zirndorf Markus Burkhardt.
   const storyId = storyForLocation(slug)
   const path = localizePath('/locations/[slug]', locale).replace('[slug]', slug)
   const url = `${SITE.url}/${locale}${path}`

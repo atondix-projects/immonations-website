@@ -4,8 +4,8 @@
  *
  * 1. **Time** — the visitor has spent `MIN_DWELL_MS` on the site (across pages of the tab
  *    session), so a first-second bounce never sees it.
- * 2. **Uncertainty** — the visitor shows signs of not finding their way. Each kind of
- *    signal is capped, so the threshold needs at least two different kinds:
+ * 2. **Uncertainty** — the visitor shows signs of not finding their way: two points, from
+ *    one kind of signal repeated (scrolling back up twice) or two different kinds:
  *    - scrolling back up over a stretch already passed (looking for something again)
  *    - skimming: covering several screens in a few seconds without stopping
  *    - hesitating: sitting still after having scrolled around
@@ -14,8 +14,8 @@
  * Pure functions over a plain state object, so the rules are testable without a browser.
  */
 
-export const MIN_DWELL_MS = 45_000
-export const UNCERTAINTY_THRESHOLD = 3
+export const MIN_DWELL_MS = 15_000
+export const UNCERTAINTY_THRESHOLD = 2
 
 /** Scrolling back up counts once the upward run covers this share of a viewport. */
 const REVERSAL_VIEWPORT_SHARE = 0.5
@@ -24,7 +24,7 @@ const MAX_REVERSAL_POINTS = 2
 const SKIM_VIEWPORTS = 3
 const SKIM_WINDOW_MS = 4_000
 /** Hesitation: no scroll, click or key for this long after the visitor scrolled around. */
-export const IDLE_MS = 20_000
+export const IDLE_MS = 10_000
 const MIN_SCROLL_BEFORE_IDLE_VIEWPORTS = 1
 /** Hopping: this many distinct pages in one tab session. */
 const PAGE_HOP_COUNT = 3

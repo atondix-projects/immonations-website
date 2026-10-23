@@ -11,7 +11,7 @@ All 20 DOCX/PDF sources were extracted successfully. `ok` means the file was str
 | Ground-value guide | 1 DOCX | Definition, valuation caveats, BORIS/Gutachterausschuss references, FAQ | Publish only after replacing all placeholder values with dated official sources |
 | Situational search niches | 1 DOCX | 12 seller situations and keyword families | Prioritized landing-page/article backlog; requires empathetic and legally careful treatment |
 | Reference catalog | 2 DOCX | 26 drafted case-study records, 21 additional review-object labels, proposed metrics | Build a structured reference content model; confirm each metric and publication approval |
-| Named testimonials | 3 DOCX + 1 video | Frau Hartmann, Herr Sippel, Markus Burkhard, and Viktor Emter stories | High-value proof; verify quotes/results and consent before publication |
+| Named testimonials | 3 DOCX + 1 video | Frau Hartmann, Herr Sippel, Markus Burkhardt, and Viktor Emter stories | High-value proof; verify quotes/results and consent before publication |
 | Award page | 1 DOCX | F.A.Z. TOP Makler 2026 page draft and FAQ | Award images support the topic; independently confirm methodology and usage terms |
 | Sponsoring | 1 DOCX | TSV Zirndorf article URL; Eni and Amelie named as focus | Community/news opportunity; confirm image and naming rights |
 | Free downloads | 2 PDF | House and apartment handover protocols | Good download candidates after brand, accessibility, legal, and form-usability review |

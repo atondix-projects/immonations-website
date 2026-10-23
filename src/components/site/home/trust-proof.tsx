@@ -55,9 +55,9 @@ const VOLUME_IDS = [
 /** Kundinnen und Kunden, die vor der Kamera über die Zusammenarbeit berichtet haben. */
 const PERSON_IDS = [
   'viktor-emter',
-  'markus-burkhard',
+  'markus-burkhardt',
   'sandra-boerschlein',
-  'andres-gugel',
+  'andreas-gugel',
 ] as const satisfies readonly TestimonialId[]
 
 export async function TrustProof() {

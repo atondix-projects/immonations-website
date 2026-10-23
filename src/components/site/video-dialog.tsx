@@ -87,9 +87,13 @@ type VideoDialogProps = {
   /**
    * `brand` ist der Standard-Abspielmarken-Knopf. `reel` ist die helle
    * Kreisfläche der Social-Reels (weiß, Markendreieck), ohne die restliche
-   * Seite umzubauen.
+   * Seite umzubauen. `corner` ist eine kleine helle Marke unten links, für
+   * Vorschauen mit einem Gesicht in der Bildmitte. `none` lässt Knopf und Verlauf
+   * weg — für gestaltete Thumbnails, die ihren Abspielknopf schon im Bild tragen.
    */
-  playAppearance?: 'brand' | 'reel'
+  playAppearance?: 'brand' | 'reel' | 'corner' | 'none'
+  /** Wird beim Öffnen des Overlays aufgerufen, etwa um „angesehen“ zu vermerken. */
+  onOpen?: () => void
 }
 
 export function VideoDialog({
@@ -109,6 +113,7 @@ export function VideoDialog({
   preview = 'image',
   overlay,
   playAppearance = 'brand',
+  onOpen,
 }: VideoDialogProps) {
   const [isOpen, setIsOpen] = useState(false)
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -186,7 +191,10 @@ export function VideoDialog({
     <>
       <button
         type="button"
-        onClick={() => setIsOpen(true)}
+        onClick={() => {
+          setIsOpen(true)
+          onOpen?.()
+        }}
         aria-label={`${labels.play}: ${title}`}
         data-video-dialog={isOpen ? 'open' : 'closed'}
         className={cn(
@@ -223,22 +231,37 @@ export function VideoDialog({
           />
         )}
 
-        {/* Der Verlauf hält den Abspiel-Button auch über hellen Motiven lesbar. */}
-        <span
-          className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15"
-          aria-hidden="true"
-        />
-        <span className="absolute inset-0 z-20 flex items-center justify-center">
-          {playAppearance === 'reel' ? (
-            <span className="flex size-14 items-center justify-center rounded-full bg-white shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none">
-              <Play className="text-brand-600 ml-0.5 size-5 fill-current" aria-hidden="true" />
+        {playAppearance === 'none' ? null : (
+          <>
+            {/* Der Verlauf hält den Abspiel-Button auch über hellen Motiven lesbar. */}
+            <span
+              className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15"
+              aria-hidden="true"
+            />
+            <span
+              className={cn(
+                'absolute inset-0 z-20 flex',
+                playAppearance === 'corner'
+                  ? 'items-end justify-start p-3'
+                  : 'items-center justify-center',
+              )}
+            >
+              {playAppearance === 'corner' ? (
+                <span className="text-brand-700 flex size-9 items-center justify-center rounded-full bg-white/90 shadow-[0_6px_18px_rgba(0,0,0,0.25)] transition-[background-color,transform] duration-200 group-hover:scale-105 group-hover:bg-white motion-reduce:transition-none">
+                  <Play className="ml-0.5 size-3.5 fill-current" aria-hidden="true" />
+                </span>
+              ) : playAppearance === 'reel' ? (
+                <span className="flex size-14 items-center justify-center rounded-full bg-white shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none">
+                  <Play className="text-brand-600 ml-0.5 size-5 fill-current" aria-hidden="true" />
+                </span>
+              ) : (
+                <span className="border-brand-500 bg-brand-500/25 group-hover:bg-brand-500 flex size-14 items-center justify-center border text-white backdrop-blur-[2px] transition-colors duration-200 group-hover:scale-105 motion-reduce:transition-none">
+                  <Play className="size-5 fill-current" aria-hidden="true" />
+                </span>
+              )}
             </span>
-          ) : (
-            <span className="border-brand-500 bg-brand-500/25 group-hover:bg-brand-500 flex size-14 items-center justify-center border text-white backdrop-blur-[2px] transition-colors duration-200 group-hover:scale-105 motion-reduce:transition-none">
-              <Play className="size-5 fill-current" aria-hidden="true" />
-            </span>
-          )}
-        </span>
+          </>
+        )}
         {overlay ? <span className="contents">{overlay}</span> : null}
       </button>
 

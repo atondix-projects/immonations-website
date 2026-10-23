@@ -40,15 +40,23 @@ test('locale switching follows the translated route identity', async ({ page }) 
 })
 
 test('representative dynamic pages expose canonical and hreflang metadata', async ({ page }) => {
-  // `trennung` defers to its guide since Phase C; `umzug` still stands on its own.
+  // Die frühere Situationsseite `/de/nische/umzug` leitet seit „Meine Situation" 04 per 301
+  // auf ihre eigene Seite weiter; geprüft wird das Ziel nach der Weiterleitung.
   await page.goto('/de/nische/umzug')
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
-    /\/de\/nische\/umzug$/,
+    /\/de\/immobilie-verkaufen-umzug$/,
   )
   await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute(
     'href',
-    /\/en\/selling-situation\/relocation$/,
+    /\/en\/sell-property-relocation$/,
+  )
+
+  // Die verbliebenen Situationsseiten verweisen per Canonical auf ihren Ratgeber.
+  await page.goto('/de/nische/trennung')
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    /\/de\/immobilie-verkaufen-scheidung$/,
   )
 
   const response = await page.goto('/de/nische/unbekannt')
@@ -149,9 +157,9 @@ test('the Google figures render from one source, never as raw placeholders', asy
   // `getGoogleRatingSummary()` gefüllt. Geprüft wird der sichtbare Text, nicht das HTML:
   // next-intl serialisiert die Rohtexte zusätzlich für Client-Komponenten.
   for (const [path, figure] of [
-    ['/de', '223 Google-Bewertungen'],
-    ['/en', '223 Google reviews'],
-    ['/de/ueber', '223 Google-Bewertungen'],
+    ['/de', '230 Google-Bewertungen'],
+    ['/en', '230 Google reviews'],
+    ['/de/ueber', '230 Google-Bewertungen'],
     ['/de/bewertungen', '4,9'],
   ] as const) {
     await page.goto(path)

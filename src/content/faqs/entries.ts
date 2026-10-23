@@ -778,12 +778,12 @@ export const FAQ_ENTRIES: FaqEntryDef[] = [
     de: {
       question: 'Warum Immonation?',
       answer:
-        'Wir sind seit 2017 eigenständig – kein Franchise – verkaufen rund 60 Immobilien pro Jahr mit etwa 30 Mio. € Volumen und wurden vom F.A.Z. Institut als TOP Makler 2026 ausgezeichnet. Unsere Kunden bewerten uns mit 4,9 von 5 Sternen bei 223 Google-Rezensionen.',
+        'Wir sind seit 2017 eigenständig – kein Franchise – verkaufen rund 60 Immobilien pro Jahr mit etwa 30 Mio. € Volumen und wurden vom F.A.Z. Institut als TOP Makler 2026 ausgezeichnet. Unsere Kunden bewerten uns mit 4,9 von 5 Sternen bei 230 Google-Rezensionen.',
     },
     en: {
       question: 'Why Immonation?',
       answer:
-        'We have been independent since 2017 — no franchise — sell around 60 properties a year with about €30m volume, and were named TOP Broker 2026 by the F.A.Z. Institute. Clients rate us 4.9 of 5 stars across 223 Google reviews.',
+        'We have been independent since 2017 — no franchise — sell around 60 properties a year with about €30m volume, and were named TOP Broker 2026 by the F.A.Z. Institute. Clients rate us 4.9 of 5 stars across 230 Google reviews.',
     },
   },
   {

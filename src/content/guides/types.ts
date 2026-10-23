@@ -47,7 +47,12 @@ export type GuideCopy = {
   sections: readonly GuideSection[]
   faq: readonly { question: string; answer: string }[]
   related: readonly { label: string; href: GuideHref }[]
-  cta: { title: string; text: string }
+  cta: {
+    title: string
+    text: string
+    /** Beschriftung des Bewertungs-Buttons, wenn die Kundenvorlage eine eigene vorgibt. */
+    primaryLabel?: string
+  }
 }
 
 export type GuideId =
@@ -67,6 +72,14 @@ export type GuideId =
   | 'notary-appointment'
   | 'sell-rented-apartment'
   | 'purchase-costs'
+  | 'sell-in-insolvency'
+  | 'property-annuity'
+  | 'sell-for-care-home'
+  | 'sell-when-relocating'
+  | 'sell-in-financial-distress'
+  | 'sell-with-power-of-attorney'
+  | 'sell-commercial-property'
+  | 'sell-vacant-property'
 
 export type GuideDefinition = {
   id: GuideId

@@ -90,6 +90,9 @@ export type ClaimId =
   | 'trust:annual-sales'
   | 'trust:transaction-volume'
   | 'trust:floor-area-statistic'
+  // Founder profile (/ueber/erman-karabacak)
+  | 'founder:own-units'
+  | 'founder:linkedin-network'
 
 export const CLAIM_REGISTRY: Record<ClaimId, Provenance> = {
   'market:city-prices': {
@@ -151,8 +154,8 @@ export const CLAIM_REGISTRY: Record<ClaimId, Provenance> = {
     checkedAt: '2026-09-23',
     expiresAt: '2026-12-31',
     note:
-      '4,9 von 5 aus 223 Bewertungen — vom Projektinhaber am 2026-09-23 als die zu ' +
-      'veröffentlichende Zahl bestätigt; zuvor standen 223 und 230 nebeneinander im Repo. ' +
+      '4,9 von 5 aus 230 Bewertungen — vom Projektinhaber am 2026-10-23 als die zu ' +
+      'veröffentlichende Zahl bestätigt; zuvor standen 223 und 230 nebeneinander (230 gilt) im Repo. ' +
       'Sobald die Google-Business-Profile-API Werte liefert, ersetzt der Live-Wert die Angabe.',
   },
   'trust:buyer-network': {
@@ -182,6 +185,20 @@ export const CLAIM_REGISTRY: Record<ClaimId, Provenance> = {
     note:
       'Client statement, owner-confirmed 2026-09-23 as the source; no external evidence. ' +
       'The "fast jede zweite Immobilie" floor-area claim comes from the client brief.',
+  },
+  'founder:own-units': {
+    owner: 'unassigned',
+    state: 'unverified',
+    note:
+      'Client statement from the founder-page brief (2026-10-22): around 120 residential units ' +
+      'held privately by Erman Karabacak. No register or external evidence on file.',
+  },
+  'founder:linkedin-network': {
+    owner: 'unassigned',
+    state: 'unverified',
+    note:
+      'Client statement from the founder-page brief (2026-10-22): more than 1,000 LinkedIn ' +
+      'contacts. Checkable once the profile URL is supplied (src/lib/content/founder.ts).',
   },
 }
 

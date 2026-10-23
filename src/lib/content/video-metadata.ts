@@ -37,7 +37,7 @@ export const VIDEO_METADATA: Readonly<Record<string, VideoMetadata>> = {
     basis: 'recorded',
     language: 'de',
   },
-  '/videos/testimonials/markus-burkhard.mp4': {
+  '/videos/testimonials/markus-burkhardt.mp4': {
     uploadDate: '2026-05-07',
     durationSeconds: 150,
     basis: 'recorded',
@@ -49,7 +49,7 @@ export const VIDEO_METADATA: Readonly<Record<string, VideoMetadata>> = {
     basis: 'recorded',
     language: 'de',
   },
-  '/videos/testimonials/andres-gugel.mp4': {
+  '/videos/testimonials/andreas-gugel.mp4': {
     uploadDate: '2026-08-07',
     durationSeconds: 75,
     basis: 'recorded',

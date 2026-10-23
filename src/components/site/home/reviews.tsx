@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { GuideLink } from '@/components/site/guides/guide-link'
-import { ArrowUpRight, BadgeCheck, Star } from 'lucide-react'
+import { ArrowUpRight, BadgeCheck } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { REAL_REVIEWS_POST_SLUG } from '@/lib/content/blog'
@@ -15,6 +15,7 @@ import {
 import { formatGoogleRating, getGoogleRatingSummary } from '@/lib/content/google-reviews'
 import { AnimatedNumber } from '@/components/site/animated-number'
 import { ReviewRotator, type TestimonialVideoSlide } from './review-rotator'
+import { RatingStars, ScoreboardGrid, ScoreboardTile } from './review-scoreboard-motion'
 import { GOOGLE_PROFILE, ReviewPortalGrid, type ReviewPortal } from './review-portals'
 import { CONTAINER, SECTION_LINK, SectionHeader } from './section-shell'
 
@@ -89,9 +90,11 @@ export async function Reviews({ compact = false }: { compact?: boolean }) {
           {t('lead')}
         </p>
 
-        {/* Headline rating, aggregate figures, and the independent seal. */}
-        <div className="border-border grid gap-px overflow-hidden border bg-neutral-300 lg:grid-cols-[0.9fr_1.1fr_auto]">
-          <div className="bg-background flex flex-col justify-between gap-8 p-6 sm:p-8">
+        {/* Headline rating, aggregate figures, and the independent seal — with a staggered
+            reveal, a pointer glow on the grid lines, and per-tile hover states. Hover
+            backgrounds stay opaque so the glow underneath never bleeds into a tile. */}
+        <ScoreboardGrid className="border-border grid gap-px overflow-hidden border bg-neutral-300 lg:grid-cols-[0.9fr_1.1fr_auto]">
+          <ScoreboardTile className="group/google bg-background hover:bg-brand-50 flex flex-col justify-between gap-8 p-6 transition-colors duration-300 sm:p-8">
             <div>
               {/* The Google asset is the square “G” mark, so it is paired with the name. */}
               <div className="flex items-center gap-2.5">
@@ -101,85 +104,115 @@ export async function Reviews({ compact = false }: { compact?: boolean }) {
                   width={32}
                   height={32}
                   unoptimized
-                  className="size-7 object-contain"
+                  className="size-7 object-contain transition-transform duration-300 group-hover/google:scale-110 motion-reduce:transition-none"
                 />
                 <span className="text-base font-semibold">{headline.platform}</span>
               </div>
               <div className="mt-7 flex items-end gap-3">
                 <AnimatedNumber
                   value={headline.rating}
-                  className="font-serif text-[4.25rem] leading-none font-medium tracking-[-0.04em]"
+                  className="group-hover/google:text-brand-800 font-serif text-[4.25rem] leading-none font-medium tracking-[-0.04em] transition-colors duration-300"
                 />
                 <span className="text-muted-foreground pb-2 text-sm">{t('ratingSuffix')}</span>
               </div>
-              <div
-                className="text-brand-700 mt-4 flex gap-1"
-                aria-label={`${headline.rating} ${t('ratingSuffix')}`}
-              >
-                {Array.from({ length: 5 }, (_, index) => (
-                  <Star key={index} className="size-4 fill-current" aria-hidden="true" />
-                ))}
-              </div>
+              <RatingStars
+                rating={googleRating.rating}
+                label={`${headline.rating} ${t('ratingSuffix')}`}
+              />
               <p className="text-muted-foreground mt-4 text-sm">{headline.count}</p>
             </div>
             <a
               href={GOOGLE_PROFILE}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-brand-700 border-brand-700/30 hover:border-brand-700 inline-flex w-fit items-center gap-2 border-b pb-1 text-sm font-semibold transition-colors"
+              className="group/link text-brand-700 relative inline-flex w-fit items-center gap-2 pb-1 text-sm font-semibold"
             >
               {headline.link}
-              <ArrowUpRight className="size-4" aria-hidden="true" />
+              <ArrowUpRight
+                className="size-4 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none"
+                aria-hidden="true"
+              />
+              <span
+                aria-hidden="true"
+                className="bg-brand-700/30 absolute inset-x-0 bottom-0 h-px"
+              />
+              <span
+                aria-hidden="true"
+                className="bg-brand-700 absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 transition-transform duration-500 ease-out group-hover/link:scale-x-100 motion-reduce:transition-none"
+              />
             </a>
-          </div>
+          </ScoreboardTile>
 
-          <dl className="grid h-full gap-px bg-neutral-300 sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-3">
-            {stats.map((stat, index) => (
-              <div
-                key={stat.label}
-                className="bg-background flex h-full flex-col justify-center gap-1.5 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-start lg:gap-5 lg:px-8 lg:py-0"
-              >
-                <dt className="text-muted-foreground order-2 text-sm">{stat.label}</dt>
-                <dd className="order-1 lg:w-24 lg:shrink-0">
-                  <AnimatedNumber
-                    value={stat.value}
-                    delay={index * 0.08}
-                    className="font-serif text-[2.5rem] leading-none font-medium tracking-[-0.03em]"
+          <ScoreboardTile className="grid">
+            {/* No own background: the gaps show the grid's lines and pointer glow. */}
+            <dl className="grid h-full gap-px sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-3">
+              {stats.map((stat, index) => (
+                <div
+                  key={stat.label}
+                  className="group/stat bg-background hover:bg-brand-50 relative flex h-full flex-col justify-center gap-1.5 overflow-hidden p-6 transition-colors duration-300 sm:p-8 lg:flex-row lg:items-center lg:justify-start lg:gap-5 lg:px-8 lg:py-0"
+                >
+                  {/* Accent bar grows in from the bottom on hover. */}
+                  <span
+                    aria-hidden="true"
+                    className="bg-brand-600 absolute inset-y-0 left-0 w-[3px] origin-bottom scale-y-0 transition-transform duration-300 ease-out group-hover/stat:scale-y-100 motion-reduce:transition-none"
                   />
-                </dd>
-              </div>
-            ))}
-          </dl>
+                  <dt className="text-muted-foreground group-hover/stat:text-foreground order-2 text-sm transition-colors duration-300">
+                    {stat.label}
+                  </dt>
+                  <dd className="order-1 transition-transform duration-300 ease-out group-hover/stat:translate-x-1.5 motion-reduce:transition-none lg:w-24 lg:shrink-0">
+                    <AnimatedNumber
+                      value={stat.value}
+                      delay={0.3 + index * 0.15}
+                      className="group-hover/stat:text-brand-700 font-serif text-[2.5rem] leading-none font-medium tracking-[-0.03em] transition-colors duration-300"
+                    />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </ScoreboardTile>
 
-          <div className="bg-background flex flex-col justify-between gap-6 p-6 sm:p-8 lg:max-w-[19.5rem]">
+          <ScoreboardTile className="bg-background hover:bg-brand-50 flex flex-col justify-between gap-6 p-6 transition-colors duration-300 sm:p-8 lg:max-w-[19.5rem]">
             <a
               href={MAKLER_SIEGER_PROFILE}
               target="_blank"
               rel="noopener noreferrer"
-              className="group focus-visible:ring-brand-700 w-fit focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+              className="group/seal focus-visible:ring-brand-700 w-fit focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
             >
-              <Image
-                src="/images/reviews/maklersieger-badge.svg"
-                alt={t('sealAlt')}
-                width={300}
-                height={100}
-                unoptimized
-                className="h-[74px] w-auto transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-              />
+              {/* A light sweep crosses the badge on hover. */}
+              <span className="relative block w-fit overflow-hidden rounded-md shadow-none transition-[translate,box-shadow] duration-300 group-hover/seal:-translate-y-1 group-hover/seal:shadow-[0_14px_30px_-12px_rgb(11_79_106/0.55)] motion-reduce:transition-none">
+                <Image
+                  src="/images/reviews/maklersieger-badge.svg"
+                  alt={t('sealAlt')}
+                  width={300}
+                  height={100}
+                  unoptimized
+                  className="h-[74px] w-auto"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-linear-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover/seal:translate-x-[300%] motion-reduce:hidden"
+                />
+              </span>
               {/* Pfeil inline im Textfluss, damit er beim Umbruch am letzten Wort bleibt. */}
               <span className="text-brand-700 mt-4 flex items-start gap-2 text-sm font-semibold">
-                <BadgeCheck className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                <BadgeCheck
+                  className="mt-0.5 size-4 shrink-0 transition-transform duration-300 group-hover/seal:scale-125 group-hover/seal:rotate-12 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
                 <span>
                   {t('verifiedProfile')}
-                  <ArrowUpRight className="ml-1 inline size-4 align-[-0.2em]" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="ml-1 inline size-4 align-[-0.2em] transition-transform duration-300 group-hover/seal:translate-x-0.5 group-hover/seal:-translate-y-0.5 motion-reduce:transition-none"
+                    aria-hidden="true"
+                  />
                 </span>
               </span>
             </a>
             <p className="text-muted-foreground text-xs leading-relaxed text-pretty">
               {t('sealNote')}
             </p>
-          </div>
-        </div>
+          </ScoreboardTile>
+        </ScoreboardGrid>
 
         {/* Playable interviews rotate with their matching documented sale stories. */}
         <div className="mt-14 md:mt-16">

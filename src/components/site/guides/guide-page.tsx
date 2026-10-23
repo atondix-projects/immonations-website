@@ -132,7 +132,7 @@ export async function GuidePage({ id, locale }: { id: GuideId; locale: GuideLoca
       <CtaBand
         title={copy.cta.title}
         text={copy.cta.text}
-        primary={{ label: t('ctaPrimary'), href: '/property-valuation' }}
+        primary={{ label: copy.cta.primaryLabel ?? t('ctaPrimary'), href: '/property-valuation' }}
         secondary={{ label: t('ctaSecondary'), href: '/appointment' }}
       />
     </div>

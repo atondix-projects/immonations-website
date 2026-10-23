@@ -1,10 +1,9 @@
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
-import { AnimatedNumber } from '@/components/site/animated-number'
 import {
   MAKLER_SIEGEL_HOME,
   MAKLER_SIEGER_PROFILE,
-  PROVENEXPERT_PROFILE,
+  PROVENEXPERT_SEAL,
 } from '@/lib/content/review-portals'
 
 type SealCopy = {
@@ -27,7 +26,7 @@ export function ReviewSeals({
   note: string
   maklersieger: SealCopy
   maklersiegel: SealCopy
-  provenexpert: SealCopy & { rating: string; basis: string }
+  provenexpert: SealCopy
 }) {
   return (
     <section className="py-16 md:py-24">
@@ -92,34 +91,23 @@ export function ReviewSeals({
           </a>
 
           <a
-            href={PROVENEXPERT_PROFILE}
+            href={PROVENEXPERT_SEAL.href}
             target="_blank"
             rel="noopener noreferrer"
             className="bg-background group focus-visible:ring-brand-700 flex flex-col justify-between gap-8 p-6 focus-visible:ring-2 focus-visible:outline-none sm:p-8"
           >
+            {/* Live from ProvenExpert, so the seal updates itself as reviews arrive. */}
+            <Image
+              src={PROVENEXPERT_SEAL.src}
+              alt={provenexpert.alt}
+              width={PROVENEXPERT_SEAL.width}
+              height={PROVENEXPERT_SEAL.height}
+              unoptimized
+              className="mx-auto h-[150px] w-auto transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+            />
             <div>
-              <div className="flex h-7 items-center gap-2.5">
-                <Image
-                  src="/images/reviews/portals/provenexpert.svg"
-                  alt=""
-                  width={28}
-                  height={28}
-                  unoptimized
-                  className="size-7 object-contain"
-                />
-                <span className="text-sm font-semibold">{provenexpert.title}</span>
-              </div>
-              <p className="mt-6 flex items-baseline gap-2">
-                <AnimatedNumber
-                  value={provenexpert.rating}
-                  className="font-serif text-[3.25rem] leading-none font-medium tracking-[-0.04em]"
-                />
-                <span className="text-muted-foreground text-sm">/ 5</span>
-              </p>
-              <p className="text-muted-foreground mt-2 text-sm">{provenexpert.basis}</p>
-            </div>
-            <div>
-              <p className="text-muted-foreground text-sm leading-relaxed text-pretty">
+              <p className="text-sm font-semibold">{provenexpert.title}</p>
+              <p className="text-muted-foreground mt-2 text-sm leading-relaxed text-pretty">
                 {provenexpert.text}
               </p>
               <span className="text-brand-700 mt-4 inline-flex items-center gap-1.5 text-sm font-semibold">

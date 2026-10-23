@@ -45,7 +45,7 @@ These are better treated as a content cluster, not 12 pages launched at once. St
 
 - Reviews education can explain how to assess review credibility; avoid unsupported superiority claims.
 - Awards belong in a dated evidence section and can support an award detail page after rights/method verification.
-- Four developed testimonial stories exist: Frau Hartmann (listed result: six weeks and 6% above market value), Herr Sippel (listed result: 12 weeks), Markus Burkhard (listed result: about three months at the desired price), and Viktor Emter (apartment sale after a low-response private attempt during an interest-rate shift). Each result and quote needs written approval. The Viktor interview summary is in `docs/source-material/transcripts/`.
+- Four developed testimonial stories exist: Frau Hartmann (listed result: six weeks and 6% above market value), Herr Sippel (listed result: 12 weeks), Markus Burkhardt (listed result: about three months at the desired price), and Viktor Emter (apartment sale after a low-response private attempt during an interest-rate shift). Each result and quote needs written approval. The Viktor interview summary is in `docs/source-material/transcripts/`.
 - Community stories exist for TSV Zirndorf athletes Eni/Amelie and Uganda school support. Images involving athletes or minors require explicit rights/consent review.
 
 ## Reusable structured fields

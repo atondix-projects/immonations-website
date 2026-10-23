@@ -1,10 +1,12 @@
 import type { NavigationHref } from './navigation'
 import type { CatalogPageId, LocalizedPage, PageDefinition } from './catalog-pages'
+import { getMovedSituationTarget } from '@/lib/routing/route-catalog'
 
 type Copy = Pick<
   LocalizedPage,
   'title' | 'lede' | 'answer' | 'sectionTitles' | 'sectionTexts' | 'sectionHrefs' | 'faq'
->
+> &
+  Partial<Pick<LocalizedPage, 'eyebrow' | 'description' | 'ctaSecondary'>>
 
 function localize(copy: Copy, locale: 'de' | 'en'): LocalizedPage {
   return {
@@ -46,10 +48,15 @@ export const GUIDE_FOR_SITUATION: Readonly<Record<string, NavigationHref>> = {
   'investment-property': '/sell-rented-apartment',
 }
 
+/** Hub-Ziel je Anlass: Ratgeber (verwiesen oder umgezogen), sonst die Situationsseite. */
 const guides = (slugs: string[]): NavigationHref[] =>
   slugs.map(
     (slug) =>
-      GUIDE_FOR_SITUATION[slug] ?? { pathname: '/situations/[slug]' as const, params: { slug } },
+      GUIDE_FOR_SITUATION[slug] ??
+      (getMovedSituationTarget(slug) as NavigationHref | undefined) ?? {
+        pathname: '/situations/[slug]' as const,
+        params: { slug },
+      },
   )
 
 export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinition>> = {
@@ -154,274 +161,261 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
       ],
     },
   ),
+  // Seite 10 · Immobilien-KI (Kundenvorlage 07.10.2026): H1, Einleitung, Meta-Description
+  // und FAQ wörtlich. Meta-Titel und Abschnitte unter dem Chat liegen in `ai-page.ts`;
+  // `answer` bleibt leer, damit die Einleitung nur einmal unter der H1 steht.
   ai: define(
     {
-      title: 'Unsere eigene Immobilien-KI',
-      lede: 'Wir haben eine eigene Immobilien-KI entwickelt, die Ihre Fragen rund um den Verkauf beantwortet und Ihnen zeigt, worauf es beim Verkauf Ihrer Immobilie wirklich ankommt.',
-      answer:
-        'Wir haben eine eigene Immobilien-KI entwickelt, die Ihre Fragen rund um den Verkauf beantwortet und Ihnen zeigt, worauf es beim Verkauf Ihrer Immobilie wirklich ankommt. So erhalten Sie schnell eine erste Orientierung, wie ein Verkauf ablaufen sollte. Die KI ersetzt keine Beratung und keine Einwertung vor Ort.',
-      sectionTitles: [
-        'Was die Immobilien-KI kann',
-        'Was sie bewusst nicht ersetzt',
-        'Der nächste Schritt: das persönliche Gespräch',
-      ],
-      sectionTexts: [
-        'Sie beantwortet typische Fragen zu Bewertung, Unterlagen, Vermarktung, Besichtigungen, Provision und Notartermin und ordnet jede Frage dem passenden Schritt im Verkaufsprozess zu. So sehen Sie rund um die Uhr, worauf es bei Ihrer Immobilie ankommt.',
-        'Die KI ersetzt keine Beratung und keine Einwertung vor Ort. Sie dient der Orientierung und Klarstellung, wie ein Verkauf ablaufen sollte. Sie nennt keinen verbindlichen Wert und gibt keine Rechts- oder Steuerberatung.',
-        'Für den konkreten Ablauf und eine fundierte Einwertung, die tatsächlich zu Ihrer Immobilie passt, empfehlen wir das persönliche Gespräch mit uns – so lernen Sie unseren Verkaufsprozess genau kennen.',
-      ],
+      title: 'Die Immobilien-KI von Immonation',
+      lede: 'Unser digitaler Assistent beantwortet Ihre Fragen zum Immobilienverkauf sofort – auch abends und am Wochenende. Er kennt unseren Verkaufsprozess, die Region und die häufigsten Fragen von Eigentümern. Für alles Verbindliche übernimmt unser Team.',
+      answer: '',
+      description:
+        'Der digitale Immobilien-Assistent von Immonation beantwortet Fragen zu Bewertung, Unterlagen, Ablauf und Kosten beim Immobilienverkauf – sofort, kostenlos, datensparsam.',
+      sectionTitles: [],
+      sectionTexts: [],
       faq: [
+        { question: 'Ist die KI kostenlos?', answer: 'Ja, ohne Anmeldung.' },
         {
-          question: 'Was kann ich die Immobilien-KI fragen?',
+          question: 'Wie genau ist die Preisorientierung?',
           answer:
-            'Alles rund um den Verkauf – zum Beispiel: Was ist meine Immobilie wert? Wie hoch ist die Provision? Wie läuft der Verkauf ab? Kann ich diskret verkaufen?',
+            'Sie basiert auf Marktdaten der Region und gibt eine Spanne. Den belastbaren Wert ermitteln wir vor Ort.',
         },
         {
-          question: 'Ersetzt die KI die Bewertung vor Ort?',
+          question: 'Spreche ich mit einem Menschen?',
           answer:
-            'Nein. Die KI dient der Orientierung. Eine fundierte Einwertung, die zu Ihrer Immobilie passt, entsteht erst im persönlichen Gespräch und bei der Besichtigung.',
+            'Nein, mit einer KI. Sie können jederzeit einen Rückruf durch unser Team anfordern.',
         },
-        {
-          question: 'Erteilt der Assistent eine verbindliche Bewertung?',
-          answer:
-            'Nein. Er liefert allgemeine Orientierung. Eine belastbare Einschätzung entsteht erst aus Objekt, Lage, Zustand und Nachfrage.',
-        },
-        {
-          question: 'Kann die KI einen Termin buchen?',
-          answer:
-            'Nein. Für eine verbindliche Beratung nutzen Sie den persönlichen Kontakt oder die Terminabstimmung.',
-        },
+        { question: 'In welchen Sprachen kann ich fragen?', answer: 'Auf Deutsch und Englisch.' },
       ],
+      ctaSecondary: {
+        label: 'Erstgespräch buchen',
+        href: { pathname: '/appointment', hash: 'kontakt' },
+      },
     },
     {
-      title: 'Our own property AI',
-      lede: 'We have developed our own property AI that answers your questions about selling and shows you what really matters when you sell your property.',
-      answer:
-        'We have developed our own property AI that answers your questions about selling and shows you what really matters when you sell your property. It gives you a quick first orientation on how a sale should run. The AI does not replace advice or an on-site valuation.',
-      sectionTitles: [
-        'What the property AI can do',
-        'What it deliberately does not replace',
-        'The next step: a personal conversation',
-      ],
-      sectionTexts: [
-        'It answers typical questions about valuation, documents, marketing, viewings, commission, and the notary appointment, and places each question in the right step of the sales process. That way you can see around the clock what matters for your property.',
-        'The AI does not replace advice or an on-site valuation. It is there for orientation and to clarify how a sale should run. It does not give a binding value and does not provide legal or tax advice.',
-        'For the specific process and a sound valuation that genuinely fits your property, we recommend a personal conversation with us – that is how you get to know our sales process in detail.',
-      ],
+      title: 'The Immonation property AI',
+      lede: 'Our digital assistant answers your questions about selling a property immediately – even in the evening and at the weekend. It knows our sales process, the region and the questions owners ask most often. For anything binding, our team takes over.',
+      answer: '',
+      description:
+        'The Immonation digital property assistant answers questions about valuation, documents, process and costs when selling a property – instantly, free of charge, with minimal data.',
+      sectionTitles: [],
+      sectionTexts: [],
       faq: [
+        { question: 'Is the AI free of charge?', answer: 'Yes, and no registration is needed.' },
         {
-          question: 'What can I ask the property AI?',
+          question: 'How accurate is the price indication?',
           answer:
-            'Anything about selling – for example: What is my property worth? How high is the commission? How does the sale work? Can I sell discreetly?',
+            'It is based on market data for the region and gives a range. We determine a reliable value on site.',
         },
         {
-          question: 'Does the AI replace the on-site valuation?',
-          answer:
-            'No. The AI is for orientation. A sound valuation that fits your property only comes from a personal conversation and a viewing.',
+          question: 'Am I talking to a person?',
+          answer: 'No, to an AI. You can request a callback from our team at any time.',
         },
-        {
-          question: 'Does the assistant provide a binding valuation?',
-          answer:
-            'No. It offers general orientation. A robust assessment combines the property, location, condition, and demand.',
-        },
-        {
-          question: 'Can the AI book an appointment?',
-          answer: 'No. For binding advice, use personal contact or appointment coordination.',
-        },
+        { question: 'Which languages can I ask in?', answer: 'In German and English.' },
       ],
+      ctaSecondary: {
+        label: 'Book an initial consultation',
+        href: { pathname: '/appointment', hash: 'kontakt' },
+      },
     },
   ),
+  // Seite 09 · Erstgespräch buchen (Kundenvorlage 07.10.2026): H1, Einleitung und FAQ
+  // wörtlich. Meta-Angaben und Abschnitte (Formate, Ablauf, Vorbereitung, Ansprechpartner)
+  // liegen in `appointment-page.ts`; `answer` bleibt leer, damit die Einleitung nur einmal
+  // unter der H1 steht.
   appointment: {
     ...define(
       {
-        title: 'Termin online buchen',
-        lede: 'Wählen Sie ein passendes Zeitfenster für Ihr Erstgespräch – vor Ort in Zirndorf, telefonisch oder per Video.',
-        answer:
-          'Im Erstgespräch klären wir Immobilie, Ziel, Zeitplan und die nächsten Unterlagen. Die Vorschau bildet den Buchungsablauf ab; sie reserviert noch keinen echten Kalendertermin.',
-        sectionTitles: ['Anliegen wählen', 'Zeitfenster abstimmen', 'Gespräch vorbereiten'],
-        sectionTexts: [
-          'Beschreiben Sie kurz, ob es um Bewertung, Verkauf, Kauf oder eine besondere Verkaufssituation geht.',
-          'Ein passendes Zeitfenster wird mit dem zuständigen Ansprechpartner abgestimmt.',
-          'Unterlagen und offene Fragen können vor dem Gespräch gesammelt werden, damit der Termin konkret bleibt.',
-        ],
+        title: 'Kostenloses Erstgespräch buchen',
+        lede: 'In 15 Minuten wissen Sie, wo Sie stehen: Wir ordnen Ihre Situation ein, geben eine erste Preisorientierung und sagen Ihnen ehrlich, welcher nächste Schritt sinnvoll ist. Kostenlos, unverbindlich und ohne Verkaufsdruck.',
+        answer: '',
+        description:
+          'Buchen Sie Ihr kostenloses Erstgespräch mit Immonation: 15 Minuten, vor Ort in Zirndorf, telefonisch oder per Video. Direkt online einen freien Termin wählen.',
+        sectionTitles: [],
+        sectionTexts: [],
         faq: [
           {
-            question: 'Ist die Buchung auf dieser Seite verbindlich?',
-            answer:
-              'Die Vorschau reserviert keinen Termin. Die verbindliche Abstimmung erfolgt über den Kontakt mit unserem Team.',
+            question: 'Kostet das Erstgespräch etwas?',
+            answer: 'Nein. Es ist kostenlos und verpflichtet zu nichts.',
           },
           {
-            question: 'Kann das Gespräch auch außerhalb der Öffnungszeiten stattfinden?',
-            answer:
-              'Ja, Termine außerhalb der Öffnungszeiten sind nach vorheriger Absprache möglich.',
+            question: 'Kann ich auch außerhalb der Öffnungszeiten sprechen?',
+            answer: 'Ja, nach Absprache auch abends oder am Samstag.',
           },
           {
-            question: 'Was sollte ich vorbereiten?',
-            answer:
-              'Hilfreich sind Adresse, Objektart, grober Zeitplan und die Unterlagen, die bereits vorliegen.',
+            question: 'Muss ich mich danach für Immonation entscheiden?',
+            answer: 'Nein. Sie entscheiden in Ruhe, ob und wann Sie weitermachen.',
+          },
+          {
+            question: 'Können mehrere Familienmitglieder teilnehmen?',
+            answer: 'Gern – am einfachsten per Video.',
           },
         ],
+        ctaSecondary: {
+          label: 'Erstgespräch buchen',
+          href: { pathname: '/appointment', hash: 'kontakt' },
+        },
       },
       {
-        title: 'Book an appointment online',
-        lede: 'Choose a suitable time for your initial conversation – in Zirndorf, by phone, or by video.',
-        answer:
-          'The initial conversation covers the property, goal, timing, and next documents. The preview shows the booking flow; it does not reserve a real calendar slot.',
-        sectionTitles: ['Choose the topic', 'Coordinate a time', 'Prepare the conversation'],
-        sectionTexts: [
-          'Briefly describe whether the topic is valuation, selling, buying, or a specific selling situation.',
-          'A suitable time is coordinated with the responsible contact.',
-          'Documents and open questions can be collected beforehand so the meeting stays focused.',
-        ],
+        title: 'Book a free initial consultation',
+        lede: 'In 15 minutes you will know where you stand: we assess your situation, give you a first indication of price and tell you honestly which next step makes sense. Free of charge, non-binding and without sales pressure.',
+        answer: '',
+        description:
+          'Book your free initial consultation with Immonation: 15 minutes, on site in Zirndorf, by phone or by video. Choose an available slot directly online.',
+        sectionTitles: [],
+        sectionTexts: [],
         faq: [
           {
-            question: 'Is the booking on this page binding?',
-            answer:
-              'The preview does not reserve an appointment. Binding coordination takes place through contact with our team.',
+            question: 'Does the initial consultation cost anything?',
+            answer: 'No. It is free of charge and places you under no obligation.',
           },
           {
-            question: 'Can the conversation take place outside opening hours?',
-            answer: 'Yes, appointments outside opening hours are possible by prior arrangement.',
+            question: 'Can I also talk outside opening hours?',
+            answer: 'Yes, by arrangement also in the evening or on Saturdays.',
           },
           {
-            question: 'What should I prepare?',
-            answer:
-              'The address, property type, rough timing, and documents already available are helpful.',
+            question: 'Do I have to choose Immonation afterwards?',
+            answer: 'No. You decide in your own time whether and when to continue.',
+          },
+          {
+            question: 'Can several family members take part?',
+            answer: 'Of course – the easiest way is by video.',
           },
         ],
+        ctaSecondary: {
+          label: 'Book an initial consultation',
+          href: { pathname: '/appointment', hash: 'kontakt' },
+        },
       },
-      '/contact',
     ),
-    preview: 'appointment',
   },
+  // Seite 16 · Auszeichnungen (Kundenvorlage 07.10.2026): H1, Einleitung, Meta-Description
+  // und FAQ wörtlich. Meta-Titel, Überblickstabelle, Nachweise und interne Links liegen in
+  // `awards-page.ts`; `answer` bleibt leer, damit die Einleitung nur einmal unter der H1 steht.
   awards: define(
     {
-      title: 'Geprüft, ausgezeichnet, nachweisbar',
-      lede: 'Gute Arbeit sollte man nicht nur behaupten. Auszeichnungen werden mit Herausgeber, Jahr und Prüfkontext nachvollziehbar dokumentiert.',
-      answer:
-        'Die Seite zeigt öffentliche Anerkennungen und fachliche Qualifikation getrennt voneinander. Ein Siegel ist nur dann hilfreich, wenn Quelle, Zeitraum und Kriterien nachvollziehbar bleiben.',
-      sectionTitles: [
-        'Auszeichnungen & Siegel',
-        'F.A.Z. Institut & Capital',
-        'Immowelt Business Partner',
-        'Fachliche Qualifikation im Team',
-      ],
-      sectionTexts: [
-        'Öffentliche Anerkennungen werden mit Herausgeber und Einordnung gezeigt – ohne aus einem Logo mehr abzuleiten, als die Quelle bestätigt.',
-        'Branchenanerkennungen werden als externe Einordnung verstanden, nicht als alleiniger Qualitätsbeweis.',
-        'Die Partnerschaft ist über das öffentliche Profil von Immowelt nachvollziehbar.',
-        'Ein fest angestellter Ingenieur unterstützt Aufmaß, Wohnflächenberechnung und Grundrisserstellung für die Vermarktung.',
-      ],
+      title: 'Auszeichnungen: unabhängig geprüft',
+      lede: 'Qualität lässt sich behaupten oder prüfen lassen. Unsere Auszeichnungen stammen von Wirtschaftsmedien, unabhängigen Instituten und Immobilienportalen, die unsere Arbeit nach eigenen Kriterien bewertet haben.',
+      answer: '',
+      description:
+        'F.A.Z. Institut TOP Makler 2026, Capital Top-Makler Nürnberg, immowelt Business Partner, Deutscher Immobilienpreis: wer die Auszeichnungen vergibt und wie geprüft wird.',
+      sectionTitles: [],
+      sectionTexts: [],
       faq: [
         {
-          question: 'Werden die Siegel von Immonation selbst vergeben?',
+          question: 'Was bedeutet „TOP Makler“ des F.A.Z. Instituts?',
           answer:
-            'Nein. Die Seite nennt die jeweiligen Herausgeber und verlinkt öffentliche Quellen, soweit verfügbar.',
+            'Das F.A.Z. Institut zeichnet gemeinsam mit QuantiQuest Makler aus, die in strukturierten Recherchen sowie in Experten- und Kundenbewertungen überzeugen.',
         },
         {
-          question: 'Was sagt eine Auszeichnung aus?',
+          question: 'Kann man Auszeichnungen kaufen?',
           answer:
-            'Sie beschreibt den jeweiligen Prüf- oder Auswahlkontext. Für die eigene Entscheidung sollten zusätzlich Vorgehen, Unterlagen und Referenzen geprüft werden.',
+            'Seriöse Auszeichnungen beruhen auf Prüfungen und Bewertungen. Achten Sie auf die vergebende Stelle und einen nachprüfbaren Nachweis.',
         },
         {
-          question: 'Welche fachliche Qualifikation gibt es im Team?',
+          question: 'Wie aktuell sind die Auszeichnungen?',
           answer:
-            'Hubert Christian Mahlich ist fest angestellter Ingenieur und für Aufmaß, Wohnflächenberechnung und Grundrisserstellung zuständig.',
+            'Jahreszahlen stehen bei jeder Auszeichnung; wir aktualisieren die Seite bei jeder neuen Vergabe.',
         },
       ],
+      ctaSecondary: {
+        label: 'Erstgespräch buchen',
+        href: { pathname: '/appointment', hash: 'kontakt' },
+      },
     },
     {
-      title: 'Checked, recognised, verifiable',
-      lede: 'Good work should not be claimed only. Awards are documented with issuer, year, and assessment context.',
-      answer:
-        'This page separates public recognition from professional qualification. A seal is useful only when its source, period, and criteria remain understandable.',
-      sectionTitles: [
-        'Awards & seals',
-        'F.A.Z. Institute & Capital',
-        'Immowelt Business Partner',
-        'Professional qualification',
-      ],
-      sectionTexts: [
-        'Public recognition is shown with its issuer and context – without claiming more than the source supports.',
-        'Industry recognition is an external signal, not the only basis for a decision.',
-        'The partnership can be checked through Immowelt’s public profile.',
-        'A permanently employed engineer supports measurement, floor-area calculation, and plan preparation.',
-      ],
+      title: 'Awards: independently assessed',
+      lede: 'Quality can be claimed or it can be put to the test. Our awards come from business media, independent institutes and property portals that have assessed our work against their own criteria.',
+      answer: '',
+      description:
+        'F.A.Z. Institut TOP Makler 2026, Capital top agent Nuremberg, immowelt Business Partner, Deutscher Immobilienpreis: who grants the awards and how they are assessed.',
+      sectionTitles: [],
+      sectionTexts: [],
       faq: [
         {
-          question: 'Does Immonation issue these seals?',
-          answer: 'No. The page names the issuers and links public sources where available.',
+          question: 'What does the F.A.Z. Institut’s “TOP Makler” award mean?',
+          answer:
+            'Together with QuantiQuest, the F.A.Z. Institut recognises estate agents who stand out in structured research as well as in expert and client ratings.',
         },
         {
-          question: 'What does an award prove?',
+          question: 'Can awards be bought?',
           answer:
-            'It describes its own assessment or selection context. Also review the agency’s process, documents, and references.',
+            'Reputable awards are based on assessments and ratings. Look at who grants the award and whether there is verifiable proof.',
         },
         {
-          question: 'What professional qualification is represented?',
+          question: 'How current are the awards?',
           answer:
-            'Hubert Christian Mahlich is a permanently employed engineer responsible for measurement, floor-area calculation, and plan preparation.',
+            'The year is shown next to every award; we update this page whenever a new award is granted.',
         },
       ],
+      ctaSecondary: {
+        label: 'Book an initial consultation',
+        href: { pathname: '/appointment', hash: 'kontakt' },
+      },
     },
   ),
+  // Seite 14 · REVIER – das Magazin (Kundenvorlage 07.10.2026): H1, Einleitung,
+  // Meta-Description und FAQ wörtlich. Meta-Titel und die Abschnitte unter dem Blätterbuch
+  // liegen in `magazine-page.ts`; `answer` bleibt leer, damit die Einleitung nur einmal
+  // unter der H1 steht.
   magazine: define(
     {
       title: 'REVIER – das Immobilienmagazin für den Großraum Nürnberg',
-      lede: 'Ausgewählte, echte Verkäufe aus Nürnberg, Fürth, Erlangen, Zirndorf und Forchheim – und die Geschichten dahinter.',
-      answer:
-        'REVIER ist kein Werbeprospekt. Jede Ausgabe verbindet konkrete Immobilien, Ausgangslage, Vermarktungsweg und Ergebnis und macht den Grundsatz „beurkundet, nicht behauptet“ an echten Fällen sichtbar.',
-      sectionTitles: ['Gemachte Projekte', 'Unsere Haltung', 'Online blättern'],
-      sectionTexts: [
-        'Konkrete Beispiele statt Behauptungen: Objekte, Ausgangslagen und Ergebnisse aus der Region.',
-        'Realistische Preise, saubere Vorbereitung und Vermarktung, die Käufer ernsthaft qualifiziert.',
-        'Per Klick, Pfeiltasten oder Vollbildansicht direkt durch die digitale Ausgabe lesen.',
-      ],
+      lede: 'REVIER erzählt, was hinter einem Immobilienverkauf steckt: die Ausgangslage, die Entscheidung, den Weg bis zum Notar. Keine Hochglanz-Versprechen, sondern echte, beurkundete Verkäufe aus der Metropolregion Nürnberg.',
+      answer: '',
+      description:
+        'REVIER zeigt echte, beurkundete Immobilienverkäufe aus Nürnberg, Fürth, Erlangen, Zirndorf und Forchheim – und die Geschichten dahinter. Online durchblättern oder gedruckt anfordern.',
+      sectionTitles: [],
+      sectionTexts: [],
       faq: [
         {
-          question: 'Sind die gezeigten Verkäufe echt?',
+          question: 'Sind die Verkäufe im Magazin echt?',
           answer:
-            'Das Magazin zeigt ausgewählte Immobilien aus tatsächlich vermittelten und freigegebenen Verkaufsfällen.',
+            'Ja, alle gezeigten Objekte wurden von uns vermittelt und notariell beurkundet; Namen und Details mit Einwilligung.',
         },
         {
-          question: 'Kann ich das Magazin auf dem Smartphone lesen?',
+          question: 'Wie oft erscheint REVIER?',
           answer:
-            'Ja. Der Reader passt sich an kleine Bildschirme an und kann per Klick oder Wisch bedient werden.',
+            'Einmal pro Quartal. Jede Ausgabe liegt im Büro in Zirndorf aus und erscheint hier als Blätterbuch.',
         },
         {
-          question: 'Wie geht es nach dem Magazin weiter?',
-          answer:
-            'Wenn Sie Ihre eigene Situation einordnen möchten, starten Sie mit einer kostenlosen, unverbindlichen Bewertung.',
+          question: 'Kann meine Immobilie im nächsten Heft erscheinen?',
+          answer: 'Gern – wenn Sie mit uns verkaufen und zustimmen.',
         },
       ],
+      ctaSecondary: {
+        label: 'Erstgespräch buchen',
+        href: { pathname: '/appointment', hash: 'kontakt' },
+      },
     },
     {
       title: 'REVIER – the property magazine for greater Nuremberg',
-      lede: 'Selected, genuine sales from Nuremberg, Fürth, Erlangen, Zirndorf, and Forchheim – and the stories behind them.',
-      answer:
-        'REVIER is not an advertising brochure. Each issue connects a real property with its starting point, marketing route, and outcome and makes “documented, not claimed” tangible through actual cases.',
-      sectionTitles: ['Completed projects', 'Our principles', 'Read online'],
-      sectionTexts: [
-        'Concrete examples instead of claims: properties, starting points, and outcomes from the region.',
-        'Realistic pricing, careful preparation, and marketing that qualifies buyers seriously.',
-        'Read the digital issue by click, arrow keys, or fullscreen view.',
-      ],
+      lede: 'REVIER tells the story behind a property sale: the starting point, the decision, the path to the notary. No glossy promises, but real, notarised sales from the Nuremberg metropolitan region.',
+      answer: '',
+      description:
+        'REVIER shows real, notarised property sales from Nuremberg, Fürth, Erlangen, Zirndorf and Forchheim – and the stories behind them. Flip through it online or request a printed copy.',
+      sectionTitles: [],
+      sectionTexts: [],
       faq: [
         {
-          question: 'Are the sales shown genuine?',
+          question: 'Are the sales in the magazine real?',
           answer:
-            'The magazine presents selected properties from completed and approved sales cases.',
+            'Yes, every property shown was brokered by us and notarised; names and details are published with consent.',
         },
         {
-          question: 'Can I read the magazine on a phone?',
-          answer: 'Yes. The reader adapts to small screens and can be used with clicks or swipes.',
+          question: 'How often is REVIER published?',
+          answer:
+            'Once a quarter. Every issue is available at our office in Zirndorf and appears here as a flip-through edition.',
         },
         {
-          question: 'What comes after the magazine?',
-          answer:
-            'If you want to assess your own situation, start with a free, non-binding valuation.',
+          question: 'Can my property appear in the next issue?',
+          answer: 'Gladly – if you sell with us and agree to it.',
         },
       ],
+      ctaSecondary: {
+        label: 'Book an initial consultation',
+        href: { pathname: '/appointment', hash: 'kontakt' },
+      },
     },
   ),
   sold: define(
@@ -491,95 +485,180 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
       ],
     },
   ),
+  // Seite 11 · Warnsignale beim Immobilienverkauf (Kundenvorlage 07.10.2026): H1, Einleitung,
+  // Meta-Description und die 14 FAQ wörtlich. Meta-Titel und Abschnitte (Masche, Warnsätze,
+  // Folgeschäden, Vergleich, Zahlen) liegen in `warning-signs-page.ts`; `answer` bleibt leer,
+  // damit die Einleitung nur einmal unter der H1 steht.
   'warning-signs': define(
     {
       title: 'Warnsignale beim Immobilienverkauf',
-      lede: 'Seriöse Beratung bleibt überprüfbar: Preis, Leistung, Käuferprüfung und Vergütung müssen verständlich erklärt und dokumentiert sein.',
-      answer:
-        'Ein einzelnes Warnsignal beweist noch kein Fehlverhalten. Häufen sich unklare Versprechen, Zeitdruck und fehlende Nachweise, sollten Eigentümer innehalten, Angebote vergleichen und offene Punkte schriftlich klären.',
-      sectionTitles: [
-        'Phantom-Käufer',
-        'Lockpreis',
-        'Unterschrifts-Druck',
-        'Unklarer Leistungsumfang',
-        'Schwache Unterlagenprüfung',
-        'Keine Käuferqualifizierung',
-        'Undurchsichtige Berichte',
-        'Nicht prüfbare Nachweise',
-        'Gebührenversprechen vor Leistung',
-      ],
-      sectionTexts: [
-        'Eine angeblich fertige Käuferliste ist nur hilfreich, wenn Suchprofil, Qualifizierung und Einwilligung zur Ansprache nachvollziehbar sind.',
-        'Ein überhöhter Startpreis ohne Vergleichsdaten und Strategie verlängert oft die Vermarktung. Folgt danach die öffentliche Preis-Salami, wird der belastbare Wert erst spät sichtbar.',
-        'Verträge sollten ohne künstliche Eile gelesen werden können – auch wenn ein Angebot „nur heute gültig“ sein soll. Laufzeit, Kündigung und Vollmachten gehören vorab erklärt.',
-        'Foto, Exposé, Portale, Besichtigungen, Berichte und Dokumentenbeschaffung sollten im Auftrag konkret beschrieben sein.',
-        'Grundbuch, Flächen, Energieausweis und Objektangaben brauchen eine erkennbare Plausibilitätsprüfung.',
-        'Besichtigungen ohne Identitäts-, Interessen- oder Finanzierungsprüfung belasten Eigentümer und erzeugen wenig belastbare Nachfrage.',
-        'Eigentümer sollten wissen, welche Anfragen eingingen, was Interessenten zurückmelden und welche Anpassung daraus folgt.',
-        'Bewertungen, Auszeichnungen und Referenzen sollten Quelle, Zeitraum und Bezug erkennen lassen. Logos allein sind kein Nachweis.',
-        'Vergütung und Fälligkeit gehören schriftlich in den Vertrag. Aussagen über Kostenfreiheit oder Erfolg sollten nicht nur mündlich bleiben.',
-      ],
+      lede: 'Manche Makler-Sätze klingen im ersten Moment gut. Dahinter steckt oft eine Masche – und die kostet Sie am Ende bares Geld. Hier lesen Sie, worauf Sie achten sollten. Ehrlich, ohne Namen zu nennen: Es geht um Muster, nicht um einzelne Firmen.',
+      answer: '',
+      description:
+        'Phantom-Käufer, Lockpreis, Unterschrifts-Druck: Diese 9 Makler-Sätze sollten Eigentümer aufhorchen lassen. Woran Sie einen seriösen Immobilienmakler in Nürnberg erkennen.',
+      sectionTitles: [],
+      sectionTexts: [],
       faq: [
         {
-          question: 'Ist ein hoher Angebotspreis automatisch unseriös?',
+          question: 'Woran erkenne ich einen seriösen Immobilienmakler?',
           answer:
-            'Nein. Entscheidend ist, ob er aus Objektmerkmalen, Vergleichsfällen und Nachfrage nachvollziehbar abgeleitet wird.',
+            'Ein seriöser Makler nennt einen nachvollziehbaren, am Markt orientierten Preis, legt die Unterlagen vor dem Verkaufsstart an, arbeitet mit professionellen Fotos, macht keinen Druck beim Vertrag und kann bisherige Verkäufe belegen. Vorsicht bei überhöhten Wunschpreisen, anonymen „Phantom-Käufern“ und Sätzen wie „einfach schnell unterschreiben“.',
         },
         {
-          question: 'Welche Punkte gehören in den Maklerauftrag?',
+          question: 'Was ist ein Phantom-Käufer?',
           answer:
-            'Mindestens Leistungsumfang, Laufzeit, Kündigung, Vergütung, Vermarktungswege, Vollmachten und der Umgang mit Interessentendaten.',
+            'Ein Phantom-Käufer ist ein angeblich schon vorhandener Interessent, mit dem ein Makler den Alleinauftrag gewinnen will („Ich hätte da schon jemanden“). Häufig existiert dieser Käufer nicht oder springt ab. Lassen Sie sich den Interessenten nicht versprechen, sondern die Vermarktungsstrategie zeigen.',
         },
         {
-          question: 'Wie prüfe ich Referenzen?',
+          question: 'Ist ein Alleinauftrag beim Immobilienverkauf schlecht?',
           answer:
-            'Achten Sie auf eine auffindbare Quelle, plausiblen Kontext und Zustimmung zur Veröffentlichung.',
+            'Nein, ein Alleinauftrag ist grundsätzlich sinnvoll: Er bündelt die Vermarktung bei einem verantwortlichen Ansprechpartner und verhindert, dass eine Immobilie parallel bei mehreren Maklern zu unterschiedlichen Preisen im Netz auftaucht. Problematisch ist nicht der Alleinauftrag selbst, sondern wenn er verharmlost oder mit falschen Versprechen verkauft wird.',
+        },
+        {
+          question: 'Was ist der Unterschied zwischen einfachem und qualifiziertem Alleinauftrag?',
+          answer:
+            'Beim einfachen Alleinauftrag dürfen Sie zusätzlich selbst einen Käufer finden, beim qualifizierten Alleinauftrag müssen auch selbst gefundene Interessenten über den Makler laufen. Wichtig ist, dass Ihnen die konkrete Ausgestaltung offen erklärt wird, bevor Sie unterschreiben.',
+        },
+        {
+          question: 'Darf ein Makler Vorkosten oder eine Vorab-Gebühr verlangen?',
+          answer:
+            'Seriöse Makler in Deutschland arbeiten in der Regel erfolgsabhängig: Die Provision fällt erst bei erfolgreichem, notariell beurkundetem Verkauf an. Verlangt jemand vorab pauschale „Bearbeitungs-“ oder „Marketinggebühren“, sollten Sie sehr vorsichtig sein und die Grundlage schriftlich prüfen.',
+        },
+        {
+          question: 'Wie erkenne ich einen realistischen Angebotspreis?',
+          answer:
+            'Ein realistischer Preis stützt sich auf aktuelle, vergleichbare Verkäufe in der gleichen Lage, den Zustand der Immobilie und amtliche Marktdaten – nicht auf den höchsten „was wäre schön“-Wunsch. Lassen Sie sich die Herleitung zeigen. Ein Preis, der deutlich über allem Vergleichbaren liegt, ist oft nur ein Lockmittel, um den Auftrag zu gewinnen.',
+        },
+        {
+          question: 'Warum ist ein zu hoher Startpreis ein Problem?',
+          answer:
+            'Ein überhöhter Startpreis schreckt genau die Käufer ab, die sonst kaufen würden. Die Immobilie bleibt liegen, muss Schritt für Schritt reduziert werden – und diese öffentliche Preishistorie signalisiert Käufern „da stimmt etwas nicht“. Am Ende bringt eine überteuerte Immobilie oft weniger als eine von Anfang an richtig bepreiste.',
+        },
+        {
+          question: 'Was bedeutet „die Immobilie verbrennt am Markt“?',
+          answer:
+            'Wenn ein Objekt lange, mit mehreren Preissenkungen und über mehrere Portale im Netz steht, kennen ernsthafte Interessenten es irgendwann und ordnen es als „Problemimmobilie“ ein. Sie warten dann auf die nächste Senkung oder verlieren das Interesse ganz. Ein sauberer, gut vorbereiteter Verkaufsstart ist deshalb entscheidend.',
+        },
+        {
+          question: 'Wie lange sollte die Vermarktung einer Immobilie dauern?',
+          answer:
+            'Bei realistischem Preis und guter Vorbereitung finden marktgängige Objekte in der Metropolregion Nürnberg meist innerhalb weniger Wochen einen Käufer. Zieht sich die Vermarktung über viele Monate mit wiederholten Preissenkungen, war der Preis oder die Aufbereitung zu Beginn meist nicht stimmig.',
+        },
+        {
+          question: 'Ich habe einen Maklervertrag unterschrieben – kann ich widerrufen?',
+          answer:
+            'Wenn Sie den Vertrag als Verbraucher außerhalb der Geschäftsräume des Maklers oder im Fernabsatz (z. B. bei Ihnen zu Hause, online oder telefonisch) geschlossen haben, steht Ihnen in der Regel ein 14-tägiges Widerrufsrecht zu. Prüfen Sie die Widerrufsbelehrung im Vertrag. Im Zweifel lassen Sie sich rechtlich beraten – dies ist keine Rechtsberatung.',
+        },
+        {
+          question: 'Wie hoch ist eine übliche Maklerprovision?',
+          answer:
+            'In Bayern ist eine Provision von 3,57 % inkl. MwSt. pro Seite üblich; seit der Reform von 2020 teilen sich Verkäufer und Käufer die Kosten in der Regel. Entscheidend ist, dass die Höhe transparent im Vertrag steht und die Leistung dahinter nachvollziehbar ist.',
+        },
+        {
+          question: 'Welche Unterlagen braucht ein Makler vor dem Verkaufsstart?',
+          answer:
+            'Unter anderem Grundbuchauszug, Grundriss, Wohnflächenberechnung, Energieausweis und – bei Eigentumswohnungen – Teilungserklärung und Protokolle der Eigentümerversammlungen. Ein seriöser Makler beschafft und prüft diese Unterlagen vor der Veröffentlichung, nicht erst „wenn ein Käufer da ist“.',
+        },
+        {
+          question: 'Wie läuft ein diskreter Immobilienverkauf ab?',
+          answer:
+            'Beim diskreten Verkauf wird die Immobilie nicht öffentlich in den Portalen inseriert, sondern gezielt einem vorqualifizierten Interessentenkreis angeboten. So erfahren Nachbarn, Kollegen oder Bekannte nichts vom Verkauf – sinnvoll bei Trennung, Erbschaft oder aus persönlichen Gründen.',
+        },
+        {
+          question: 'Woran erkenne ich, dass ein Makler wirklich Käufer hat?',
+          answer:
+            'Nicht an Behauptungen wie „wir haben tausende Interessenten“, sondern an nachweisbaren, notariell beurkundeten Verkäufen der letzten Monate. Fragen Sie nach belegbaren Referenzen und aktuellen Abschlüssen – nicht nach der Größe einer angeblichen Datenbank.',
         },
       ],
+      ctaSecondary: {
+        label: 'Erstgespräch buchen',
+        href: { pathname: '/appointment', hash: 'kontakt' },
+      },
     },
     {
       title: 'Warning signs when selling property',
-      lede: 'Reliable advice remains verifiable: pricing, services, buyer checks, and fees should be explained and documented clearly.',
-      answer:
-        'One warning sign does not prove misconduct. When vague promises, pressure, and missing evidence accumulate, owners should pause, compare proposals, and resolve open questions in writing.',
-      sectionTitles: [
-        'Phantom buyers',
-        'Bait asking price',
-        'Pressure to sign',
-        'Unclear service scope',
-        'Weak document review',
-        'No buyer qualification',
-        'Opaque reporting',
-        'Unverifiable proof',
-        'Premature fee promises',
-      ],
-      sectionTexts: [
-        'A claimed buyer list is useful only when search criteria, qualification, and permission to make contact can be explained.',
-        'An inflated starting price without comparables and a strategy often prolongs the campaign. If public drip-feed reductions follow, the reliable value appears only late.',
-        'Owners should be able to compare contracts without artificial urgency — even when an offer is said to be “only valid today”. Term, termination, and authority must be clear first.',
-        'Photography, brochures, portals, viewings, reporting, and document work should be described specifically.',
-        'Land-register information, areas, energy data, and property statements need visible plausibility checks.',
-        'Viewings without identity, intent, or finance checks burden owners and create little reliable evidence of demand.',
-        'Owners should know which enquiries arrived, what viewers said, and what changes are proposed as a result.',
-        'Reviews, awards, and references should show a source, period, and context. A logo alone is not evidence.',
-        'Fees and payment triggers belong in the written agreement. Cost or success claims should not remain verbal.',
-      ],
+      lede: 'Some things estate agents say sound good at first. Behind them there is often a trick – and in the end it costs you real money. Here you can read what to look out for. Honestly and without naming names: this is about patterns, not individual companies.',
+      answer: '',
+      description:
+        'Phantom buyers, bait prices, pressure to sign: these 9 estate agent sentences should make owners sit up. How to recognise a reputable estate agent in Nuremberg.',
+      sectionTitles: [],
+      sectionTexts: [],
       faq: [
         {
-          question: 'Is a high asking price automatically unreliable?',
+          question: 'How do I recognise a reputable estate agent?',
           answer:
-            'No. What matters is whether it follows from the property, relevant comparisons, and demand.',
+            'A reputable agent names a price that is traceable and based on the market, prepares the documents before the sale starts, works with professional photos, does not put you under pressure over the contract and can prove previous sales. Be careful with inflated wish prices, anonymous “phantom buyers” and sentences like “just sign quickly”.',
         },
         {
-          question: 'What should an agency agreement cover?',
+          question: 'What is a phantom buyer?',
           answer:
-            'At least services, term, termination, fees, marketing channels, authority, and buyer-data handling.',
+            'A phantom buyer is a supposedly existing prospect that an agent uses to win the sole agency (“I already have someone in mind”). Often this buyer does not exist or drops out. Do not let anyone promise you the prospect – ask to be shown the marketing strategy instead.',
         },
         {
-          question: 'How can I check references?',
-          answer: 'Look for a traceable source, plausible context, and permission to publish.',
+          question: 'Is a sole agency agreement bad when selling a property?',
+          answer:
+            'No, a sole agency is fundamentally sensible: it bundles the marketing with one responsible contact and prevents a property from appearing online with several agents at different prices at the same time. The problem is not the sole agency itself, but when it is played down or sold with false promises.',
+        },
+        {
+          question: 'What is the difference between a simple and a qualified sole agency?',
+          answer:
+            'With a simple sole agency you may also find a buyer yourself; with a qualified sole agency, even prospects you find yourself must go through the agent. What matters is that the exact terms are explained to you openly before you sign.',
+        },
+        {
+          question: 'Can an estate agent charge upfront costs or an advance fee?',
+          answer:
+            'Reputable agents in Germany generally work on a success basis: the commission is only due once the sale has been successfully notarised. If someone asks for flat-rate “processing” or “marketing fees” upfront, you should be very careful and check the basis in writing.',
+        },
+        {
+          question: 'How do I recognise a realistic asking price?',
+          answer:
+            'A realistic price is based on recent, comparable sales in the same location, the condition of the property and official market data – not on the highest “wouldn’t it be nice” wish. Ask to be shown how it was derived. A price that is well above anything comparable is often just bait to win the mandate.',
+        },
+        {
+          question: 'Why is an asking price that is too high a problem?',
+          answer:
+            'An inflated starting price deters precisely the buyers who would otherwise buy. The property sits on the market and has to be reduced step by step – and this public price history signals to buyers that “something is wrong”. In the end, an overpriced property often fetches less than one priced correctly from the start.',
+        },
+        {
+          question: 'What does it mean when “the property gets burned on the market”?',
+          answer:
+            'When a property has been online for a long time, with several price cuts and across several portals, serious prospects eventually know it and classify it as a “problem property”. They then wait for the next reduction or lose interest altogether. A clean, well-prepared start to the sale is therefore decisive.',
+        },
+        {
+          question: 'How long should it take to market a property?',
+          answer:
+            'With a realistic price and good preparation, marketable properties in the Nuremberg metropolitan region usually find a buyer within a few weeks. If marketing drags on for many months with repeated price cuts, the price or the presentation was usually not right at the start.',
+        },
+        {
+          question: 'I have signed an agency agreement – can I withdraw from it?',
+          answer:
+            'If you concluded the contract as a consumer outside the agent’s business premises or at a distance (for example at your home, online or by phone), you generally have a 14-day right of withdrawal. Check the withdrawal notice in the contract. If in doubt, seek legal advice – this is not legal advice.',
+        },
+        {
+          question: 'How high is a typical estate agent commission?',
+          answer:
+            'In Bavaria, a commission of 3.57% including VAT per side is customary; since the 2020 reform, seller and buyer generally share the costs. What matters is that the amount is stated transparently in the contract and that the service behind it is clear.',
+        },
+        {
+          question: 'Which documents does an agent need before the sale starts?',
+          answer:
+            'Among others, the land register extract, floor plan, living area calculation, energy certificate and – for condominiums – the declaration of division and the minutes of the owners’ meetings. A reputable agent obtains and checks these documents before the listing is published, not only “once a buyer is there”.',
+        },
+        {
+          question: 'How does a discreet property sale work?',
+          answer:
+            'In a discreet sale, the property is not advertised publicly on the portals but offered specifically to a pre-qualified group of prospects. That way neighbours, colleagues or acquaintances learn nothing about the sale – useful in a separation, an inheritance or for personal reasons.',
+        },
+        {
+          question: 'How can I tell whether an agent really has buyers?',
+          answer:
+            'Not by claims such as “we have thousands of prospects”, but by verifiable, notarised sales in recent months. Ask for references that can be proven and for recent completions – not for the size of a supposed database.',
         },
       ],
+      ctaSecondary: {
+        label: 'Book an initial consultation',
+        href: { pathname: '/appointment', hash: 'kontakt' },
+      },
     },
   ),
   'selling-situations': define(
@@ -923,68 +1002,68 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
       ],
     },
   ),
+  // Seite 17 · Unternehmensgruppe (Kundenvorlage 07.10.2026): H1, Einleitung, Meta-
+  // Description, FAQ und CTA wörtlich. Meta-Titel, Organigramm, Tabelle, Eigentümer-Nutzen
+  // und interne Links liegen in `group-page.ts`. „IN Beteiligung GmbH" ist die Schreibweise
+  // der Vorlage (bestätigter Firmenname: „IN Beteiligungs GmbH").
   group: define(
     {
-      title: 'Die Gesellschaften der Immonation-Gruppe',
-      lede: 'Drei rechtlich eigenständige Gesellschaften bilden die Immonation-Gruppe – von der operativen Vermittlung über die vermögensverwaltende Gesellschaft bis zur Muttergesellschaft. Vertragspartner und Ansprechpartner bleiben ausdrücklich benannt.',
-      answer:
-        'Zur Gruppe gehören die Immonation GmbH als operative Gesellschaft, die IN Beteiligungs GmbH als vermögensverwaltende Gesellschaft und die Immonation Capital Holding GmbH als Muttergesellschaft. Ihr Ansprechpartner für Bewertung und Verkauf ist die Immonation GmbH.',
-      sectionTitles: [
-        'Immonation GmbH – operative Gesellschaft',
-        'IN Beteiligungs GmbH – vermögensverwaltende Gesellschaft',
-        'Immonation Capital Holding GmbH – Muttergesellschaft',
-      ],
-      sectionTexts: [
-        'Die Immonation ist die operative Gesellschaft der Gruppe und auf die Vermittlung von bebauten und unbebauten Grundstücken sowie von Eigentumswohnungen und Häusern spezialisiert. Als einzige operative Gesellschaft der Gruppe kauft, entwickelt und verkauft die Immonation darüber hinaus auch selbst Immobilien.',
-        'Die IN Beteiligung ist als vermögensverwaltende Gesellschaft tätig und erwirbt in der Metropolregion Nürnberg Immobilien mit Entwicklungspotenzial für den langfristigen Bestand. Die Objekte im Eigenbestand werden projektweise modernisiert und energetisch aufgewertet. Ziel der Gesellschaft ist es, bezahlbaren Wohnraum in der Region bereitzustellen – im Vordergrund steht dabei nicht die maximale Rendite, sondern, wie schon bei der Immonation, die maximale Zufriedenheit.',
-        'Die Immonation Capital Holding ist die Muttergesellschaft der Gruppe und bündelt die Beteiligungen an der Immonation und der IN Beteiligung. Sie verantwortet die strategische Ausrichtung, steuert das Beteiligungsportfolio und stellt den operativen Gesellschaften die kaufmännische, rechtliche und finanzielle Infrastruktur bereit. Zugleich ist die Holding aktiv auf der Suche nach Beteiligungen und Partnerschaften, die unser Kernprodukt sinnvoll erweitern – etwa in angrenzenden Feldern rund um Immobilie, Finanzierung und Dienstleistung.',
-      ],
+      eyebrow: 'Unternehmensgruppe',
+      title: 'Die Immonation-Unternehmensgruppe',
+      lede: 'Drei rechtlich eigenständige Gesellschaften bilden die Immonation-Gruppe. Für Sie als Eigentümer ist das wichtig: Ihr Ansprechpartner für Bewertung und Verkauf ist immer die Immonation GmbH – mit der Erfahrung und dem Rückhalt einer Gruppe, die selbst in Immobilien investiert.',
+      answer: '',
+      description:
+        'Die Immonation-Gruppe: operative Immonation GmbH, vermögensverwaltende IN Beteiligung GmbH und Immonation Capital Holding GmbH als Muttergesellschaft – Aufgaben und Ansprechpartner.',
+      sectionTitles: [],
+      sectionTexts: [],
       faq: [
         {
-          question: 'Welche Gesellschaft ist für meinen Immobilienverkauf zuständig?',
+          question: 'Mit welcher Gesellschaft schließe ich einen Maklervertrag?',
+          answer: 'Mit der Immonation GmbH.',
+        },
+        {
+          question: 'Kauft die Gruppe auch selbst Immobilien?',
           answer:
-            'Vermittlung, Bewertung und Vermarktung liegen bei der Immonation GmbH. Die IN Beteiligungs GmbH hält eigenen Immobilienbestand, die Immonation Capital Holding GmbH ist die Muttergesellschaft der Gruppe.',
+            'Ja. Die Immonation GmbH kauft, entwickelt und verkauft auch selbst; die IN Beteiligung erwirbt Objekte für den langfristigen Bestand.',
         },
         {
-          question: 'Schließe ich mit der gesamten Gruppe einen Vertrag?',
-          answer: 'Nein. Maßgeblich ist die im Angebot oder Vertrag benannte Gesellschaft.',
-        },
-        {
-          question: 'Wer ist mein Ansprechpartner?',
-          answer: 'Ansprechpartner und Vertragspartner werden für das konkrete Anliegen benannt.',
+          question: 'Ist die Gruppe ein Franchise?',
+          answer: 'Nein. Alle Gesellschaften sind inhabergeführt und eigenständig.',
         },
       ],
+      ctaSecondary: {
+        label: 'Erstgespräch buchen',
+        href: { pathname: '/appointment', hash: 'kontakt' },
+      },
     },
     {
-      title: 'The companies in the Immonation group',
-      lede: 'Three legally independent companies make up the Immonation group – from the operating brokerage through the asset-holding company to the parent company. The contracting entity and contact remain explicit.',
-      answer:
-        'The group comprises Immonation GmbH as the operating company, IN Beteiligungs GmbH as the asset-holding company, and Immonation Capital Holding GmbH as the parent company. Your contact for valuation and sale is Immonation GmbH.',
-      sectionTitles: [
-        'Immonation GmbH – operating company',
-        'IN Beteiligungs GmbH – asset-holding company',
-        'Immonation Capital Holding GmbH – parent company',
-      ],
-      sectionTexts: [
-        'Immonation is the group’s operating company and specialises in brokering developed and undeveloped land as well as condominiums and houses. As the group’s only operating company, Immonation also buys, develops, and sells properties itself.',
-        'IN Beteiligung operates as an asset-holding company and acquires properties with development potential in the Nuremberg metropolitan region to hold for the long term. The properties it holds are modernised and upgraded for energy efficiency project by project. The company’s aim is to provide affordable housing in the region – the focus is not on maximum return but, as at Immonation, on maximum satisfaction.',
-        'Immonation Capital Holding is the group’s parent company and holds the stakes in Immonation and IN Beteiligung. It is responsible for the strategic direction, manages the investment portfolio, and provides the operating companies with commercial, legal, and financial infrastructure. The holding is also actively looking for investments and partnerships that sensibly extend our core product – for example in adjacent fields around property, financing, and services.',
-      ],
+      eyebrow: 'Company group',
+      title: 'The Immonation group of companies',
+      lede: 'Three legally independent companies make up the Immonation group. For you as an owner, this matters: your contact for valuation and sale is always Immonation GmbH – with the experience and backing of a group that invests in property itself.',
+      answer: '',
+      description:
+        'The Immonation group: the operating Immonation GmbH, the asset-holding IN Beteiligung GmbH and Immonation Capital Holding GmbH as the parent company – responsibilities and contacts.',
+      sectionTitles: [],
+      sectionTexts: [],
       faq: [
         {
-          question: 'Which company handles my property sale?',
+          question: 'Which company do I sign a brokerage agreement with?',
+          answer: 'With Immonation GmbH.',
+        },
+        {
+          question: 'Does the group also buy property itself?',
           answer:
-            'Brokerage, valuation, and marketing sit with Immonation GmbH. IN Beteiligungs GmbH holds its own property portfolio, and Immonation Capital Holding GmbH is the parent company of the group.',
+            'Yes. Immonation GmbH also buys, develops and sells property itself; IN Beteiligung acquires properties for its long-term portfolio.',
         },
         {
-          question: 'Do I contract with the entire group?',
-          answer: 'No. The relevant entity is the company named in the proposal or agreement.',
-        },
-        {
-          question: 'Who is my contact?',
-          answer: 'The contact and contracting entity are identified for the enquiry.',
+          question: 'Is the group a franchise?',
+          answer: 'No. All companies are owner-managed and independent.',
         },
       ],
+      ctaSecondary: {
+        label: 'Book an initial consultation',
+        href: { pathname: '/appointment', hash: 'kontakt' },
+      },
     },
   ),
   partners: define(
@@ -1054,18 +1133,13 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
   engagement: define(
     {
       title: 'Engagement, das man nachsehen kann',
-      lede: 'Immonation unterstützt Sport, Bildung und Familien dort, wo es sichtbar ankommt — regional in Zirndorf, weltweit in Uganda und mit dem Projekt „Schutz für Kinder“. Die Quellen sind auf dieser Seite verlinkt.',
+      lede: 'Immonation unterstützt Sport, Bildung und Familien dort, wo es sichtbar ankommt — regional in Zirndorf, weltweit in Uganda. Die Quellen sind auf dieser Seite verlinkt.',
       answer:
-        'Drei Vorhaben tragen dieses Engagement. Seit Dezember 2025 ist Immonation Partner der Leichtathletikabteilung des TSV Zirndorf und fördert die Bundeskadertalente Eni Kuske und Amelie Giese sowie die gesamte Nachwuchsarbeit. Im April 2026 kam die Bildungsarbeit der Organisation Pateka in Uganda dazu, deren Schulgebühren Immonation mitträgt. Außerdem hat Immonation rund 60 Exemplare der Aufklärungs-Auslage „Kindern eine Krankheit erklären“ des Projekts „Schutz für Kinder“ gesponsert. TSV Zirndorf und Pateka haben die Zusammenarbeit selbst öffentlich gemacht — die Quellen sind auf dieser Seite verlinkt.',
-      sectionTitles: [
-        'TSV Zirndorf Leichtathletik',
-        'Bildungsunterstützung in Uganda',
-        'Kindern eine Krankheit erklären',
-      ],
+        'Zwei Vorhaben tragen dieses Engagement. Seit Dezember 2025 ist Immonation Partner der Leichtathletikabteilung des TSV Zirndorf und fördert die Bundeskadertalente Eni Kuske und Amelie Giese sowie die gesamte Nachwuchsarbeit. Im April 2026 kam die Bildungsarbeit der Organisation Pateka in Uganda dazu, deren Schulgebühren Immonation mitträgt. TSV Zirndorf und Pateka haben die Zusammenarbeit selbst öffentlich gemacht — die Quellen sind auf dieser Seite verlinkt.',
+      sectionTitles: ['TSV Zirndorf Leichtathletik', 'Bildungsunterstützung in Uganda'],
       sectionTexts: [
         'Partner der Leichtathletikabteilung seit Dezember 2025 — mit Athletensponsoring für Eni Kuske und Amelie Giese und einer Zuwendung an die Nachwuchsarbeit.',
         'Seit April 2026 trägt Immonation die Schulgebühren der Organisation Pateka mit — von Pateka selbst öffentlich dokumentiert.',
-        'Rund 60 gesponserte Exemplare der Aufklärungs-Auslage des Projekts „Schutz für Kinder“ — für Familien, in denen eine Diagnose alles verändert.',
       ],
       faq: [
         {
@@ -1076,7 +1150,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         {
           question: 'Woher stammen die Angaben auf dieser Seite?',
           answer:
-            'Die Angaben zu TSV Zirndorf und Pateka stammen von den Partnern selbst; beide Bekanntgaben sind hier verlinkt. Das Sponsoring für „Schutz für Kinder“ beschreiben wir selbst und verlinken das Projekt.',
+            'Die Angaben zu TSV Zirndorf und Pateka stammen von den Partnern selbst; beide Bekanntgaben sind hier verlinkt.',
         },
         {
           question: 'Wie werden Bildrechte behandelt?',
@@ -1087,18 +1161,13 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
     },
     {
       title: 'Support you can look up',
-      lede: 'Immonation backs sport, education and families where it visibly lands — locally in Zirndorf, internationally in Uganda and through the “Schutz für Kinder” project. The sources are linked on this page.',
+      lede: 'Immonation backs sport, education and families where it visibly lands — locally in Zirndorf, internationally in Uganda. The sources are linked on this page.',
       answer:
-        'Three commitments carry this work. Since December 2025 Immonation has been a partner of the athletics division at TSV Zirndorf, backing national squad talents Eni Kuske and Amelie Giese along with the entire youth programme. In April 2026 education support in Uganda joined it: Immonation helps cover school fees through the organisation Pateka. Immonation has also sponsored around 60 copies of the information booklet “Kindern eine Krankheit erklären” from the “Schutz für Kinder” project. TSV Zirndorf and Pateka made the collaboration public themselves — the sources are linked on this page.',
-      sectionTitles: [
-        'TSV Zirndorf Athletics',
-        'Education support in Uganda',
-        'Explaining an illness to children',
-      ],
+        'Two commitments carry this work. Since December 2025 Immonation has been a partner of the athletics division at TSV Zirndorf, backing national squad talents Eni Kuske and Amelie Giese along with the entire youth programme. In April 2026 education support in Uganda joined it: Immonation helps cover school fees through the organisation Pateka. TSV Zirndorf and Pateka made the collaboration public themselves — the sources are linked on this page.',
+      sectionTitles: ['TSV Zirndorf Athletics', 'Education support in Uganda'],
       sectionTexts: [
         'Partner of the athletics division since December 2025 — with athlete sponsorship for Eni Kuske and Amelie Giese and a contribution to the youth programme.',
         'Since April 2026 Immonation helps cover school fees through the organisation Pateka — documented publicly by Pateka themselves.',
-        'Around 60 sponsored copies of the “Schutz für Kinder” information booklet — for families in which a diagnosis changes everything.',
       ],
       faq: [
         {
@@ -1109,7 +1178,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         {
           question: 'Where do the details on this page come from?',
           answer:
-            'The details on TSV Zirndorf and Pateka come from the partners themselves; both announcements are linked here. We describe the “Schutz für Kinder” sponsorship ourselves and link to the project.',
+            'The details on TSV Zirndorf and Pateka come from the partners themselves; both announcements are linked here.',
         },
         {
           question: 'How are image rights handled?',

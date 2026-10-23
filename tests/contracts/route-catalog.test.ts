@@ -9,7 +9,7 @@ import {
 } from '@/lib/routing/route-catalog'
 
 describe('route catalog contract', () => {
-  it('accounts for every catalog route and all 29 reference details exactly once', () => {
+  it('accounts for every catalog route and all 31 reference details exactly once', () => {
     expect(new Set(ROUTE_CATALOG.map((route) => route.id))).toHaveLength(ROUTE_CATALOG.length)
     expect(new Set(ROUTE_CATALOG.map((route) => route.paths.de))).toHaveLength(ROUTE_CATALOG.length)
     expect(new Set(ROUTE_CATALOG.map((route) => route.paths.en))).toHaveLength(ROUTE_CATALOG.length)

@@ -68,13 +68,130 @@
   },
   "AboutPage": {
     "metadata": {
-      "title": "About Immonation",
-      "description": "Learn how Immonation GmbH and the Immonation company group support owners and buyers in Zirndorf, Nuremberg, Fürth, and Erlangen."
+      "title": "Who is Immonation? Owner-managed estate agent in Zirndorf near Nuremberg",
+      "description": "Immonation: owner-managed since 2017, no franchise, F.A.Z. TOP Makler 2026. More than 60 sales a year in Nuremberg, Fürth, Erlangen and the region – get to know us."
     },
     "eyebrow": "Immonation GmbH",
-    "title": "Real-estate advisory with local roots and digital reach.",
-    "lede": "Immonation supports owners, buyers, and investors in Zirndorf, Nuremberg, Fürth, Erlangen, and the surrounding region with valuation, marketing, and personal advisory.",
-    "body": "Our standard is a transparent process with defensible numbers, clear communication, and marketing that does more than place a standard listing.",
+    "title": "Who is Immonation?",
+    "lede": "Immonation is an owner-managed estate agent based in Zirndorf near Nuremberg. Since 2017 we have supported owners from the first valuation to the notary appointment – with a permanent team, clear processes and marketing that does more than a listing.",
+    "history": {
+      "title": "Our story",
+      "columns": {
+        "year": "Year",
+        "milestone": "Milestone"
+      },
+      "rows": [
+        {
+          "year": "2017",
+          "milestone": "Immonation GmbH founded in Zirndorf by Erman Karabacak"
+        },
+        {
+          "year": "2020",
+          "milestone": "Partner agent network established"
+        },
+        {
+          "year": "2021",
+          "milestone": "Deutscher Immobilienpreis (German Real Estate Award) from immowelt, Network category"
+        },
+        {
+          "year": "2024",
+          "milestone": "Capital Makler-Kompass: top agent in Nuremberg; immowelt Business Partner without interruption ever since"
+        },
+        {
+          "year": "March 2026",
+          "milestone": "F.A.Z. Institut: TOP Makler 2026"
+        },
+        {
+          "year": "15 March 2026",
+          "milestone": "Registered as an EU trade mark with the EUIPO"
+        }
+      ]
+    },
+    "links": {
+      "label": "More about us",
+      "awards": "Awards",
+      "references": "References",
+      "careers": "Careers"
+    },
+    "proof": {
+      "title": "How we work: proof instead of promises",
+      "items": [
+        {
+          "term": "Notarised, not claimed",
+          "text": "Every completed sale is documented by a notary – three binders from 2025 and 2026 alone."
+        },
+        {
+          "term": "The sales bell",
+          "text": "After every notarisation it rings in our office – and we report on it on video."
+        },
+        {
+          "term": "The Polaroid wall",
+          "text": "After every key handover we take an instant photo with the location."
+        }
+      ]
+    },
+    "office": {
+      "title": "Our office in Zirndorf",
+      "text": "Nürnberger Straße 18, 90513 Zirndorf. Monday to Friday 9 am to 6 pm, Saturday 10:30 am to 2 pm – and by appointment.",
+      "link": "Opening hours & directions"
+    },
+    "area": {
+      "title": "Where we work",
+      "text": "From Zirndorf we support owners within a radius of around 60 km: Nuremberg, Fürth, Erlangen, Zirndorf, Schwabach, Forchheim and the surrounding municipalities.",
+      "citiesLabel": "City pages",
+      "cities": [
+        {
+          "slug": "nuernberg",
+          "name": "Nuremberg"
+        },
+        {
+          "slug": "fuerth",
+          "name": "Fürth"
+        },
+        {
+          "slug": "erlangen",
+          "name": "Erlangen"
+        },
+        {
+          "slug": "zirndorf",
+          "name": "Zirndorf"
+        },
+        {
+          "slug": "schwabach",
+          "name": "Schwabach"
+        },
+        {
+          "name": "Forchheim"
+        }
+      ],
+      "allCities": "All cities"
+    },
+    "engagement": {
+      "title": "Community engagement",
+      "text": "We support sport, young people and education – at TSV Zirndorf and, together with the association Pateka, for schoolchildren in Uganda.",
+      "link": "Our community engagement"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "question": "Who is behind Immonation?",
+          "answer": "Immonation GmbH is an owner-managed estate agent based in Zirndorf, founded in 2017 by Erman Karabacak. Not a franchise, but an independent company with a permanent team."
+        },
+        {
+          "question": "Where does Immonation operate?",
+          "answer": "In the Nuremberg metropolitan region, within a radius of around 60 km."
+        },
+        {
+          "question": "Which group of companies does Immonation belong to?",
+          "answer": "The group comprises Immonation GmbH, IN Beteiligung GmbH and Immonation Capital Holding GmbH as the parent company."
+        },
+        {
+          "question": "How many properties does Immonation sell?",
+          "answer": "More than 60 a year, with an average transaction volume of around 30 million euros."
+        }
+      ]
+    },
     "trademark": {
       "eyebrow": "Trademark protection",
       "title": "Immonation is registered as a European Union trade mark.",
@@ -129,10 +246,7 @@
       "eyebrow": "Company group",
       "title": "Three companies. Clear responsibilities.",
       "text": "Immonation GmbH is part of a group of three legally independent companies: the operating Immonation GmbH, the asset-holding IN Beteiligungs GmbH and Immonation Capital Holding GmbH as the parent company.",
-      "link": "Explore the company group",
-      "imageAlt": "Northdata network diagram showing Immonation GmbH and connected companies",
-      "caption": "Publicly displayed relationships in the company network.",
-      "sourceLabel": "Source: Northdata"
+      "link": "Explore the company group"
     },
     "partnerTrack": {
       "title": "Selected partner agents extend our team",
@@ -142,7 +256,8 @@
     "cta": {
       "title": "Planning to sell or buy?",
       "text": "Start with a grounded first assessment and a clear view of the next steps.",
-      "label": "Contact us"
+      "primary": "Start the free valuation",
+      "secondary": "Book an initial call"
     }
   },
   "PartnerAgentsPage": {
@@ -526,7 +641,6 @@
   "Testimonials": {
     "spotlightEyebrow": "Customer story",
     "videoFallback": "Your browser cannot play this client interview.",
-    "prototypeNote": "Names, statements, and results are used as supplied in this prototype. Documented consent remains required before public release.",
     "items": [
       {
         "id": "viktor-emter",
@@ -540,28 +654,28 @@
       {
         "id": "sandra-boerschlein",
         "name": "Sandra Börschlein",
-        "context": "House sale with personal support",
-        "quote": "I was completely delighted with the support and the process of selling my house. From the first consultation, I felt in the best hands.",
-        "result": "A fast, transparent, stress-free house sale",
+        "context": "Condominium in Schwabach",
+        "quote": "From our first meeting to the sale of my apartment, I felt very well looked after by Mr Karabacak and his team.",
+        "result": "Apartment sold after a private sale attempt had failed",
         "alt": "Preview image for Sandra Börschlein's sales story",
         "video": true
       },
       {
-        "id": "markus-burkhard",
-        "name": "Markus Burkhard",
+        "id": "markus-burkhardt",
+        "name": "Markus Burkhardt",
         "context": "Maisonette in Zirndorf-Weiherhof",
         "quote": "The process was clear, transparent, and genuinely fully managed for me.",
         "result": "A transparently guided property sale",
-        "alt": "Preview image for Markus Burkhard's sales story",
+        "alt": "Preview image for Markus Burkhardt's sales story",
         "video": true
       },
       {
-        "id": "andres-gugel",
-        "name": "Andres Gugel",
-        "context": "Commercial property in a challenging market",
+        "id": "andreas-gugel",
+        "name": "Andreas Gugel",
+        "context": "Commercial plot in Zirndorf",
         "quote": "Focused, competent, and reliable – even through a demanding sale, a personal contact was always available.",
         "result": "Professionally managed sale of a commercial property",
-        "alt": "Preview image for Andres Gugel's sales story",
+        "alt": "Preview image for Andreas Gugel's sales story",
         "video": true
       },
       {
@@ -1077,12 +1191,12 @@
   },
   "ValuationThankYou": {
     "metadata": {
-      "title": "Valuation prototype complete",
-      "description": "Confirmation for the local Immonation valuation prototype."
+      "title": "Request received",
+      "description": "Confirmation of your valuation request to Immonation."
     },
-    "eyebrow": "Prototype complete",
-    "title": "Your details were not submitted.",
-    "text": "This flow demonstrates how the future valuation could feel. During this design phase, every entry stays locally in your browser. For a real conversation, reach Immonation through the contact page.",
+    "eyebrow": "Request received",
+    "title": "Thank you for your details.",
+    "text": "We will review your details and get back to you personally. If you would like to talk beforehand, reach us through the contact page.",
     "contact": "Contact options",
     "back": "View valuation again"
   },
@@ -1173,13 +1287,13 @@
       {
         "heading": "Hosting",
         "paragraphs": [
-          "This website is hosted by an external service provider. Personal data collected on this website is stored on the host's servers. [Host and data-processing agreement to be added before launch]"
+          "This website is hosted by an external service provider. Personal data collected on this website is stored on the host's servers."
         ]
       },
       {
         "heading": "Contact & forms",
         "paragraphs": [
-          "If you contact us via form, email, or phone, we process your details to handle the inquiry (Art. 6(1)(b) GDPR). We use an email service provider for form delivery. [Resend details and DPA to be added before launch]"
+          "If you contact us via form, email, or phone, we process your details to handle the inquiry (Art. 6(1)(b) GDPR). We use an email service provider for form delivery."
         ]
       },
       {
@@ -1194,6 +1308,7 @@
           "On the social media page and the home page we embed posts from our own TikTok, Instagram and YouTube channels. These embeds are loaded only once you explicitly start a video (two-click solution). The preview images are served from our own server; until you click, no connection to the platforms is established. When you start a video, your IP address as well as browser and device information are transmitted to the respective provider, and that provider may store or read information on your device. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), which you give by starting a video or via \"Enable all videos\" and can withdraw at any time with effect for the future by clearing the stored choice in your browser.",
           "The providers are TikTok Technology Limited (Ireland), Meta Platforms Ireland Limited (Instagram) and Google Ireland Limited (YouTube). Transfers to third countries, in particular the United States and, in TikTok’s case, also China, cannot be ruled out. YouTube videos are embedded via youtube-nocookie.com in privacy-enhanced mode. The providers’ privacy notices apply: TikTok (https://www.tiktok.com/legal/privacy-policy), Instagram (https://privacycenter.instagram.com/policy) and Google (https://policies.google.com/privacy).",
           "On the financing page we embed modules from our financing partner Dr. Klein Privatkunden AG, Hansestraße 14, 23558 Lübeck, Germany: a mortgage-rate chart, a mortgage calculator, a home-loan calculator and an online banner. The modules are loaded from immonation-gmbh.drklein-plattform.de – only once you release a module individually or have consented to loading external media via “Allow all”. Until then, no connection to Dr. Klein is made. Once loaded, your IP address and browser and device information are transmitted to Dr. Klein, Dr. Klein may store or read information on your device, and any details you enter into a calculator are processed by Dr. Klein within the module. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), which you can withdraw at any time with effect for the future by deleting the stored choice in your browser. Dr. Klein’s privacy policy applies (https://www.drklein.de/datenschutz.html).",
+          "In the footer of every page and on the reviews page we show the review seal of ProvenExpert, a service of Expert Systems AG, Quedlinburger Straße 1, 10589 Berlin, Germany. The seal image loads directly from images.provenexpert.com so that it shows the current review status. In the process, your IP address and browser and device information are transmitted to ProvenExpert. The legal basis is our legitimate interest in an up-to-date, independent presentation of our customer reviews (Art. 6(1)(f) GDPR). ProvenExpert's privacy policy applies (https://www.provenexpert.com/en-us/privacy-policy/).",
           "The 360° tour is likewise loaded only after a click. Links to Google, Trustpilot, Instagram, TikTok and Facebook lead to external providers with their own privacy policies.",
           "We retrieve current public Google reviews, the overall rating and the review count server-side, directly from our own business profile through the Google Business Profile API, and cache them on our server. No visitor data is sent to Google for this. Reviewer profile images can load directly from Google, which transfers your IP address to Google. Google's privacy policy (https://policies.google.com/privacy) applies to profile images and destination links."
         ]
@@ -1376,38 +1491,290 @@
   },
   "CareersPage": {
     "metadata": {
-      "title": "Careers at Immonation",
-      "description": "Careers at Immonation GmbH in Zirndorf: employment in real estate and back office, or an independent sales partnership with 20% commission."
+      "title": "Careers: Jobs in Zirndorf near Nuremberg",
+      "description": "Jobs at Immonation GmbH in Zirndorf: real estate agent, sales assistant, marketing, accounting, apprenticeship, content creator and draughtsperson in permanent positions, plus a real estate apprenticeship."
     },
     "eyebrow": "Careers",
-    "title": "Working at Immonation",
-    "lede": "Whether employed or as an independent sales partner: we are growing in the Nuremberg metropolitan region and looking for people who love real estate and sales.",
-    "sections": [
-      {
-        "heading": "Employees",
-        "paragraphs": [
-          "We regularly fill positions in real estate and back office — from property onboarding and marketing to transaction preparation. Specific job postings will be published here shortly."
-        ]
-      },
-      {
-        "heading": "Independent sales partners",
-        "paragraphs": [
-          "You focus on acquisition and sales — Immonation handles administration, branding, paperwork, and the complete marketing structure. With 20 percent commission and an experienced team behind you.",
-          "Ideal for sales-driven people from the region with real-estate experience or their own buying and selling experience."
-        ]
-      }
-    ],
-    "note": "Detailed job postings and the full partner model are coming. Until then: reach out directly — we look forward to talking.",
+    "title": "Join our team in Zirndorf",
+    "lede": "Immonation has been owner-managed since 2017, is not a franchise, and was named a TOP Makler 2026 by the F.A.Z. Institut. Every year we guide more than 60 owners in the Nuremberg metropolitan region all the way to the notary appointment. To keep it that way, we are looking for people who think ahead, take responsibility and want to grow with us.",
+    "answer": "Whether in sales, the back office, marketing or accounting: you work with clear processes, modern tools and a team that supports each other. Six positions are permanent, full-time roles, plus one apprenticeship as a real estate specialist, all at our office in Zirndorf.",
+    "common": {
+      "eyebrow": "In every role",
+      "title": "What all our positions have in common",
+      "items": [
+        {
+          "label": "A real team, not lone wolves",
+          "text": "Sales, back office, marketing and administration work closely together."
+        },
+        {
+          "label": "Clear processes",
+          "text": "Every sale follows our 10-step system, so everyone knows what comes next."
+        },
+        {
+          "label": "Modern tools",
+          "text": "onOffice, video, 360° tours, AI visualisation and our own property AI."
+        },
+        {
+          "label": "Onboarding and training",
+          "text": "Structured onboarding and in-house training."
+        },
+        {
+          "label": "Workplace",
+          "text": "Office in Zirndorf, Nürnberger Straße 18, easy to reach from Nuremberg and Fürth."
+        },
+        {
+          "label": "Terms",
+          "text": "Permanent employment.",
+          "employmentOnly": true
+        }
+      ]
+    },
+    "openings": {
+      "eyebrow": "Open positions",
+      "title": "Seven ways into our team",
+      "text": "Each position has its own page with responsibilities, requirements and a direct way to apply.",
+      "link": "View position",
+      "filled": "Currently filled"
+    },
+    "apply": {
+      "eyebrow": "Applying",
+      "title": "Apply in 5 minutes",
+      "text": "No cover letter needed: email us your CV and name the position in the subject line. We will get back to you personally.",
+      "emailLabel": "Email your CV",
+      "phoneLabel": "Prefer to call",
+      "subject": "Application: {title}",
+      "generalSubject": "Application"
+    },
+    "detail": {
+      "hub": "Careers",
+      "tasks": "Your responsibilities",
+      "learn": "What you will learn",
+      "profile": "What you bring",
+      "offer": "What we offer",
+      "commonTitle": "Also in every role",
+      "employment": "Employment",
+      "location": "Workplace",
+      "locationValue": "Nürnberger Straße 18, 90513 Zirndorf",
+      "filledNotice": "This position is currently filled. Take a look at our other openings.",
+      "back": "All positions",
+      "others": "More positions at Immonation"
+    },
     "agentTrack": {
       "eyebrow": "Already self-employed?",
-      "title": "The partner-agent model may be the better route",
-      "text": "If you already work independently as an estate agent, join without fixed fees and with our network behind you.",
-      "link": "Explore the partner-agent model"
+      "title": "The partner agent model is probably the better fit",
+      "text": "Already working as a self-employed agent? Work without fixed costs and with our network behind you.",
+      "link": "See the partner agent model"
     },
     "cta": {
-      "title": "Interested?",
-      "text": "Tell us briefly who you are and what you're looking for — we respond within one business day.",
+      "title": "Questions before you apply?",
+      "text": "Call or write to us. We are happy to tell you what a day in our team looks like.",
       "primaryLabel": "Get in touch"
+    },
+    "jobs": {
+      "real-estate-agent": {
+        "title": "Real Estate Agent (m/f/d)",
+        "heading": "Real Estate Agent (m/f/d)",
+        "area": "Sales",
+        "metaTitle": "Real Estate Agent (m/f/d), Permanent Position, Nuremberg",
+        "metaDescription": "Real estate agent (m/f/d) in a permanent position at Immonation: advise owners in Nuremberg, Fürth, Erlangen and Zirndorf, backed by our back office, marketing and in-house engineer.",
+        "teaser": "Guide owners from the first conversation to the notary appointment, with a whole team behind you.",
+        "employment": "Permanent, full-time",
+        "intro": "You guide owners in Nuremberg, Fürth, Erlangen and Zirndorf from the first conversation to the notary appointment, with a whole team behind you. To strengthen our sales team, we are looking for a real estate agent in a permanent position.",
+        "tasks": [
+          "Hold first meetings and valuation appointments with owners, work out market value and pricing strategy",
+          "Steer the marketing: property survey, exposé, video and 360° tour together with our team",
+          "Conduct viewings and select buyers with verified financing",
+          "Lead price negotiations and see the sale through to the key handover",
+          "Keep owners informed regularly and proactively",
+          "Win new mandates through referrals, your network and our registered buyers"
+        ],
+        "profile": [
+          "Experience in property sales or commercial training, ideally as a real estate specialist (Immobilienkaufmann/-frau); career changers with a sales track record are welcome",
+          "You enjoy talking to people and giving clear, honest advice",
+          "Negotiation skills and an independent, structured way of working",
+          "Local knowledge of the Nuremberg metropolitan region",
+          "Category B driving licence"
+        ],
+        "offer": [
+          "Pre-qualified mandates and a network of more than 8,000 registered buyers",
+          "Back office, marketing and an engineer in-house: you focus on advice and sales",
+          "Continuing education under § 34c GewO (20 hours in 3 years) and in-house training"
+        ],
+        "closing": "Want to sell without going it alone? We look forward to your application."
+      },
+      "sales-assistant": {
+        "title": "Real Estate Sales Assistant (m/f/d)",
+        "heading": "Sales Assistant (m/f/d)",
+        "area": "Back office",
+        "metaTitle": "Real Estate Sales Assistant (m/f/d), Zirndorf",
+        "metaDescription": "Sales assistant (m/f/d) in a permanent position at Immonation in Zirndorf: coordinate enquiries, appointments, property documents and the notary so our agents can be with clients.",
+        "teaser": "Keep all the threads together in the office, from the first enquiry to the notary appointment.",
+        "employment": "Permanent, full-time",
+        "intro": "So that our agents can be with clients, someone in the office keeps all the threads together. To strengthen our back office, we are looking for a sales assistant who loves order and enjoys talking to people.",
+        "tasks": [
+          "Answer and pre-qualify enquiries from owners and buyers by phone and email",
+          "Coordinate appointments for valuations, viewings and the notary",
+          "Obtain and check property documents: land register, energy certificate, declaration of division, building plans",
+          "Prepare exposés and maintain listings in onOffice and on the portals",
+          "Coordinate draft purchase contracts with the notary's office and compile documents for financing",
+          "Keep owners and buyers informed, maintain search profiles"
+        ],
+        "profile": [
+          "Commercial training, ideally as a real estate specialist or office administrator",
+          "Organisational talent and a careful way of working, even when a lot is happening at once",
+          "A friendly, confident telephone manner",
+          "Confident with MS Office; onOffice skills are a plus"
+        ],
+        "offer": [
+          "Varied work at the interface between sales, clients and the notary",
+          "Structured onboarding into our processes and onOffice",
+          "A workplace at our office in Zirndorf",
+          "The option to move into sales if you wish"
+        ],
+        "closing": "You keep track when things get hectic? Then you are in the right place."
+      },
+      "marketing-manager": {
+        "title": "Real Estate Marketing Manager (m/f/d)",
+        "heading": "Real Estate Marketing Manager (m/f/d)",
+        "area": "Marketing",
+        "metaTitle": "Real Estate Marketing Manager (m/f/d), Nuremberg",
+        "metaDescription": "Real estate marketing manager (m/f/d) in a permanent position at Immonation: social media, property campaigns, website and SEO for an award-winning regional brand.",
+        "teaser": "Make our brand and properties visible through video, social media and the website.",
+        "employment": "Permanent, full-time",
+        "intro": "Our properties often sell before the listing goes online, because video, social media and the website work together. To strengthen our team, we are looking for someone who makes our brand and our properties visible.",
+        "tasks": [
+          "Plan and run our social media channels: Instagram, TikTok, YouTube, LinkedIn",
+          "Set up property campaigns, including paid ads with audience targeting",
+          "Maintain the website: guides, references, district pages, key figures",
+          "Improve SEO and visibility in Google and AI search, maintain the Google Business Profile",
+          "Plan and publish videos, photos and podcast content with the media team",
+          "Look after print and events, for example our REVIER magazine and brochures",
+          "Measure results and report monthly"
+        ],
+        "profile": [
+          "Training or a degree in marketing or communications, or comparable experience",
+          "A feel for images, copy and brand; confident spelling and grammar",
+          "Experience with social media, Meta ads and website systems; Canva or Adobe are a plus",
+          "Basic SEO knowledge and an appetite for numbers"
+        ],
+        "offer": [
+          "Real creative freedom for an award-winning regional brand",
+          "Short paths to management and quick decisions",
+          "A steady flow of new material from real sales: videos, references, client testimonials"
+        ],
+        "closing": "Want to show what property marketing can do today? Then apply."
+      },
+      "accountant": {
+        "title": "Accountant (m/f/d)",
+        "heading": "Accountant (m/f/d)",
+        "area": "Administration",
+        "metaTitle": "Accountant (m/f/d), Zirndorf near Nuremberg",
+        "metaDescription": "Accountant (m/f/d) in a permanent position at Immonation in Zirndorf: bookkeeping, commission invoices and closing accounts for a group of three companies.",
+        "teaser": "Keep invoices, commissions and payments in order for a group of three companies.",
+        "employment": "Permanent, full-time",
+        "intro": "Behind every sale are invoices, commissions and payments, and behind Immonation is a group of three companies. To strengthen our administration, we are looking for an accountant who brings order to the numbers.",
+        "tasks": [
+          "Day-to-day bookkeeping for the group's companies: accounts payable, accounts receivable, bank",
+          "Issue commission invoices to buyers, sellers and partner agents and monitor incoming payments",
+          "Keep track of dunning and open items",
+          "Prepare the settlement of employee and partner commissions",
+          "Prepare monthly and annual accounts and advance VAT returns with the tax adviser",
+          "Bookkeeping for our own property portfolio: rents, service charges, maintenance"
+        ],
+        "profile": [
+          "Commercial training plus a qualification as a financial accountant, or several years of bookkeeping experience",
+          "Confident with DATEV or comparable software and Excel",
+          "Reliability, discretion and precise work",
+          "Experience with real estate or multiple companies is a plus"
+        ],
+        "offer": [
+          "Variety across brokerage, portfolio and holding",
+          "Close cooperation with management and the tax adviser"
+        ],
+        "closing": "Your books always balance? Then we are a good match."
+      },
+      "apprenticeship": {
+        "title": "Apprenticeship as a Real Estate Specialist (m/f/d)",
+        "heading": "Real Estate Apprentice­ship (m/f/d)",
+        "area": "Apprenticeship",
+        "metaTitle": "Real Estate Apprenticeship (Immobilienkaufmann/-frau) (m/f/d), Nuremberg",
+        "metaDescription": "Apprenticeship as a real estate specialist (Immobilienkaufmann/-frau, m/f/d) at Immonation in Zirndorf: three years of sales, valuation and property management on real cases.",
+        "teaser": "Learn sales, valuation and property management over three years, on real cases rather than just theory.",
+        "employment": "Dual apprenticeship, 3 years, full-time",
+        "intro": "Apprenticeship as a real estate specialist (Immobilienkaufmann / Immobilienkauffrau, m/f/d): we train the people who will strengthen our team tomorrow. Over three years you learn everything about selling, valuing and managing property, not just in theory but on real cases.",
+        "tasks": [
+          "Valuing and marketing property, from the property survey to the notary appointment",
+          "Advising clients by phone, in the office and at viewings",
+          "Working with onOffice, exposés, portals and social media",
+          "The basics of property management through our own portfolio",
+          "Support with vocational school and exam preparation"
+        ],
+        "profile": [
+          "Secondary school certificate (Mittlere Reife), Fachabitur or Abitur",
+          "An interest in property, people and numbers",
+          "Reliability and a willingness to take responsibility"
+        ],
+        "offer": [
+          "A dedicated contact person in every department",
+          "Good prospects of being taken on in sales, back office or administration"
+        ],
+        "closing": "Start your career where property is actually sold."
+      },
+      "content-creator": {
+        "title": "Content Creator Photo & Video (m/f/d)",
+        "heading": "Content Creator Photo & Video (m/f/d)",
+        "area": "Media",
+        "metaTitle": "Real Estate Content Creator Photo & Video (m/f/d)",
+        "metaDescription": "Content creator photo & video (m/f/d) in a permanent position at Immonation: property photos, property films, drone footage, 360° tours and social media clips.",
+        "teaser": "Show properties at their best as films, 360° tours and social media clips.",
+        "employment": "Permanent, full-time",
+        "intro": "We present our properties as films, 360° tours and social media clips instead of dull portal listings. To strengthen our media team, we are looking for someone who shows properties in their best light.",
+        "tasks": [
+          "Shoot property photos, property videos and drone footage at property appointments",
+          "Capture 360° tours and prepare them for publication",
+          "Edit short videos for Instagram, TikTok and YouTube, including client testimonials and our sales bell",
+          "Produce AI visualisations and image editing",
+          "Contribute to the podcast and company videos"
+        ],
+        "profile": [
+          "Experience in photography and video, ideally with a portfolio",
+          "Confident with camera, editing software and lighting; a drone licence is a plus",
+          "A feel for social media formats and trends",
+          "Category B driving licence"
+        ],
+        "offer": [
+          "New properties and subjects across the whole region every week",
+          "Your work is immediately visible and sells property"
+        ],
+        "closing": "You tell stories with pictures? Show us your portfolio."
+      },
+      "draughtsperson": {
+        "title": "Draughtsperson / Technical Draughtsperson (m/f/d)",
+        "heading": "Draughts­person for Floor Plans (m/f/d)",
+        "area": "Technical",
+        "metaTitle": "Draughtsperson for Floor Plans and Living Areas (m/f/d), Nuremberg",
+        "metaDescription": "Draughtsperson (m/f/d) for floor plans and living areas at Immonation: on-site measurement, CAD floor plans and living-area calculation under the German Living Space Ordinance.",
+        "teaser": "On-site measurement, dimensioned floor plans and living areas under the Living Space Ordinance.",
+        "employment": "Permanent, full-time",
+        "intro": "Technical draughtsperson / architectural draughtsperson (m/f/d) for floor plans and living areas: precise floor plans and certified living areas are standard with us, so no square metre is lost and the buyer's financing goes through. To strengthen our engineering team, we are looking for a technical specialist.",
+        "tasks": [
+          "On-site measurement and production of dimensioned floor plans",
+          "Living and usable area calculation under the Living Space Ordinance (Wohnflächenverordnung)",
+          "Review of building documents, building files and declarations of division",
+          "Support in assessing development potential and plot division",
+          "Graphic preparation for exposés"
+        ],
+        "profile": [
+          "Training as an architectural draughtsperson or technical system planner, or a degree in architecture or civil engineering",
+          "Confident with CAD software",
+          "Precise work and enjoyment of on-site appointments"
+        ],
+        "offer": [
+          "Varied properties from apartments to apartment buildings",
+          "Close cooperation with sales and management"
+        ],
+        "closing": "Every centimetre counts for you? Then we look forward to hearing from you."
+      }
     }
   },
   "ReferrersPage": {
@@ -1475,7 +1842,7 @@
       "success": "Thank you. Your tip has been received and a confirmation was sent to your email address.",
       "successWithoutConfirmation": "Thank you. Your tip has been received. If no email arrives, please check your spam folder or contact us by telephone.",
       "error": "Your tip could not be sent just now. Please try again or contact us by telephone.",
-      "unavailable": "Email delivery has not been configured yet. Please contact us temporarily by telephone or through the contact page."
+      "unavailable": "Your message could not be sent right now. Please call us or use the contact page."
     },
     "safeguards": {
       "title": "What we clarify before an introduction",
@@ -1581,9 +1948,15 @@
     "handbook": {
       "eyebrow": "Immonation handbook",
       "title": "A clear guide to a well-prepared property sale.",
-      "text": "The handbook brings together the key steps, documents, and questions before a sale. To keep it current and provide it in the right context, we do not publish it as an open download.",
-      "accessTitle": "Personal delivery rather than a public download",
-      "accessText": "Share your contact details and situation. You will then receive the handbook through a controlled email delivery."
+      "text": "The handbook walks you through the key steps before a sale: which documents you need and which questions to settle in advance. That way, you start your sale well prepared.",
+      "accessTitle": "Sent to you personally by email",
+      "accessText": "Your name, email address and situation are all we need. We then send the handbook straight to your inbox.",
+      "cover": {
+        "label": "Book cover: Immonation handbook – how we sell your property, step by step",
+        "eyebrow": "Immonation · Handbook",
+        "title": "How we sell your property, step by step",
+        "subtitle": "Steps · Documents · Questions before the sale"
+      }
     }
   },
   "HandbookRequest": {
@@ -1602,8 +1975,7 @@
     "consent": "I agree to the processing of my details in accordance with the",
     "privacyLink": "Privacy Policy",
     "submit": "Request handbook",
-    "success": "Thank you. Your request has been noted.",
-    "prototypeNote": "Email delivery is not connected in this preview yet. The handbook remains unavailable to the public until controlled delivery is set up."
+    "success": "Thank you. Your request has been noted."
   },
   "Audience": {
     "sellerCta": "Start your free valuation",
@@ -1644,9 +2016,9 @@
     "proof": {
       "eyebrow": "Locally rooted · measurably effective",
       "exampleLabels": {
-        "reviews": "Example reviews",
-        "sales": "Example properties",
-        "volume": "Example investments",
+        "reviews": "Reviews",
+        "sales": "Sold properties",
+        "volume": "Investments",
         "search": "Client voices"
       },
       "trailBadges": {
@@ -1834,7 +2206,7 @@
     "references": {
       "eyebrow": "Selected references",
       "title": "References from your neighborhood",
-      "link": "View all 29 reference properties →"
+      "link": "View all 31 reference properties →"
     },
     "difference": {
       "eyebrow": "Why Immonation",
@@ -2039,7 +2411,7 @@
       "verifiedProfile": "Verified profile on Maklersieger",
       "sealAlt": "“Verified agent” seal issued by maklersieger.de for Immonation GmbH",
       "sealNote": "Independently verified agent profile. The seal is embedded as a local copy — no external tracking.",
-      "asOf": "As of August 2026",
+      "asOf": "As of September 2026",
       "portals": [
         {
           "id": "google",
@@ -2132,7 +2504,6 @@
       "eyebrow": "Client stories on video",
       "title": "Four personal perspectives on working with us",
       "text": "Clients describe the advice, communication, and sale in their own words. All four approved conversations are available to watch directly.",
-      "comingSoon": "Video coming soon",
       "items": [
         {
           "id": "viktor-emter",
@@ -2142,10 +2513,10 @@
           "available": true
         },
         {
-          "id": "markus-burkhard",
-          "name": "Markus Burkhard",
+          "id": "markus-burkhardt",
+          "name": "Markus Burkhardt",
           "title": "A client story from Zirndorf-Weiherhof",
-          "alt": "Preview image for Markus Burkhard's client story",
+          "alt": "Preview image for Markus Burkhardt's client story",
           "available": true
         },
         {
@@ -2156,10 +2527,10 @@
           "available": true
         },
         {
-          "id": "andres-gugel",
-          "name": "Andres Gugel",
+          "id": "andreas-gugel",
+          "name": "Andreas Gugel",
           "title": "A commercial sale in a challenging market",
-          "alt": "Preview image for the client interview with Andres Gugel",
+          "alt": "Preview image for the client interview with Andreas Gugel",
           "available": true
         }
       ]
@@ -2235,11 +2606,11 @@
       "title": "Looking to buy instead of sell?",
       "subtitle": "Currently published houses, apartments, and investment properties — synchronised automatically with our primary property system.",
       "providerNotice": "Live inventory from onOffice; please confirm availability before travelling.",
-      "providerNotConfigured": "The live inventory is not connected in this environment yet.",
+      "providerNotConfigured": "We are not showing any listings here at the moment.",
       "liveCount": "{count, plural, =0 {no published properties} one {# published property} other {# published properties}}",
       "unavailableTitle": "Current properties are temporarily unavailable",
       "providerErrorText": "The onOffice connection could not be confirmed. Please try again later or contact us directly.",
-      "providerNotConfiguredText": "Demo properties are deliberately not presented as real listings. Once onOffice is connected, only confirmed live inventory will appear here.",
+      "providerNotConfiguredText": "A search request connects you early with matching properties, often before they are published.",
       "emptyTitle": "No property is publicly available right now",
       "emptyText": "Many properties are matched with registered buyers before publication. You are welcome to create a search request.",
       "priceOnRequest": "Price on request",
@@ -2248,12 +2619,9 @@
         "available": "Available",
         "reserved": "Reserved"
       },
-      "prototypeNotice": "Design prototype: the following listings, filters, and brochure actions are examples and are not live.",
-      "searchLabel": "Sample search",
       "searchPlaceholder": "Location, postcode, or property ID",
       "filters": "Filters",
       "search": "Search",
-      "sampleCount": "3 sample properties",
       "ctaAll": "All listings",
       "ctaSearch": "Create a search request",
       "newBadge": "New",
@@ -2297,8 +2665,7 @@
       "financing": {
         "eyebrow": "Financing orientation",
         "title": "With Dr. Klein as the named financing partner.",
-        "text": "Prospective buyers can request a separate financing orientation. The prototype presents this as a clearly separated partner journey.",
-        "prototypeNote": "Partner status and final public wording remain subject to confirmation before launch."
+        "text": "Prospective buyers can request a separate financing orientation."
       }
     },
     "clientSections": {
@@ -2427,7 +2794,7 @@
         "link": "All properties & filters →",
         "rooms": "rooms",
         "emptyTitle": "No public property right now",
-        "emptyText": "Only confirmed onOffice inventory appears here; demo listings are never shown as real offers. A search request can connect you with suitable properties early.",
+        "emptyText": "Many properties are placed before publication. A search request connects you early with matching properties.",
         "areaOnRequest": "Area on request",
         "roomsOnRequest": "Rooms on request",
         "priceOnRequest": "Price on request",
@@ -2987,7 +3354,12 @@
     "claimText": "Direct sources and aggregates are listed separately. One click opens the original profile.",
     "portals": {
       "title": "Every profile is publicly accessible",
-      "intro": "Google, Trustpilot, Immowelt, 11880 and golocal count their own entries. ProvenExpert, Jacasa, Wer kennt den Besten, Trustlocal and KennstDuEinen bundle reviews from other sources."
+      "intro": "Google, Trustpilot, Immowelt, 11880 and golocal count their own entries. ProvenExpert, Jacasa, Wer kennt den Besten, Trustlocal and KennstDuEinen bundle reviews from other sources.",
+      "marquee": {
+        "label": "Review profiles",
+        "pause": "Pause the ticker",
+        "play": "Start the ticker"
+      }
     },
     "quotes": {
       "title": "Original voices from completed sales",
@@ -3011,8 +3383,8 @@
     },
     "seals": {
       "title": "Verified agent seals",
-      "intro": "Three independent bodies maintain a public profile. The seals are held as local copies, with no external tracking.",
-      "note": "Maklersieger verifies the agent profile. Makler-Siegel.de certifies vetted property experts. ProvenExpert presents Google reviews in a profile of its own.",
+      "intro": "Three independent bodies maintain a public profile. The Maklersieger and Makler-Siegel.de seals are held as local copies. The ProvenExpert seal loads live from ProvenExpert, so it always shows the current state.",
+      "note": "Maklersieger verifies the agent profile. Makler-Siegel.de certifies vetted property experts. ProvenExpert collects customer reviews in a profile of its own.",
       "maklersieger": {
         "title": "Maklersieger",
         "text": "Verified agent profile, independently rated for the Nuremberg area.",
@@ -3027,8 +3399,8 @@
       },
       "provenexpert": {
         "title": "ProvenExpert",
-        "text": "The ProvenExpert profile bundles Google reviews. The link opens the original page.",
-        "alt": "ProvenExpert profile of Immonation GmbH, Zirndorf",
+        "text": "The seal comes straight from ProvenExpert and updates itself with every new review. The link opens the original profile.",
+        "alt": "ProvenExpert review seal for Immonation GmbH",
         "open": "Open profile"
       }
     },
@@ -3061,12 +3433,12 @@
   },
   "TestimonialsPage": {
     "metadata": {
-      "title": "Client testimonials and reviews",
-      "description": "Original client reviews about working with Immonation on property sales across the Nuremberg metropolitan region."
+      "title": "Client testimonials & experiences with Immonation | Estate agent Nuremberg",
+      "description": "Real experiences from owners who sold with Immonation – on video and in the original wording, with source and date. {rating} out of 5 stars on Google."
     },
     "eyebrow": "Client testimonials",
-    "title": "What property owners say about working with us.",
-    "lede": "{rating} out of 5 from {count} Google reviews: read documented original accounts from real property sales.",
+    "title": "Testimonials: what owners say about their sale",
+    "lede": "Hear and read how owners experienced selling with Immonation – unvarnished, with name, source and date. Every account can be checked in the original.",
     "source": {
       "google": "Google Maps",
       "golocal": "golocal"
@@ -3086,26 +3458,97 @@
       "curated": "These original accounts come from documented public reviews and are ordered by publication date. The complete current set is available on Google Maps."
     },
     "faq": {
-      "title": "Frequently asked questions about our reviews",
+      "title": "Frequently asked questions",
       "items": [
         {
-          "question": "Are these reviews genuine?",
-          "answer": "Yes. Every review shown comes from a documented public review profile. The reviewer name, source, and publication date appear with each review."
+          "question": "Are all the testimonials genuine?",
+          "answer": "Yes. Every account comes from a public profile or an approved interview and links to its source."
         },
         {
-          "question": "How are the reviews selected?",
-          "answer": "Current public Google reviews come directly from Immonation GmbH's Google business profile. We add documented original reviews and order the combined list by date."
+          "question": "Why don’t you show every review?",
+          "answer": "All Google reviews can be read in full via the link; here we show a selection with context."
         },
         {
-          "question": "Where can I read every Google review?",
-          "answer": "The link on this page opens the public Google Maps profile of Immonation GmbH, where the complete current set of reviews is available."
+          "question": "Can I speak to a former client?",
+          "answer": "On request, we put you in touch – provided the client agrees."
         }
       ]
+    },
+    "video": {
+      "title": "On video"
+    },
+    "situations": {
+      "title": "By situation",
+      "filters": {
+        "situation": "Situation",
+        "type": "Property type",
+        "place": "Location",
+        "all": "All",
+        "reset": "Reset filters"
+      },
+      "items": {
+        "private-attempt": "After a private-sale attempt",
+        "house-sale": "House sale",
+        "apartment-sale": "Apartment sale",
+        "multi-family-commercial": "Apartment building / commercial",
+        "inheritance": "Inheritance"
+      },
+      "types": {
+        "house": "House",
+        "apartment": "Apartment",
+        "land": "Land",
+        "commercial": "Commercial"
+      },
+      "listLabel": "Client testimonials",
+      "empty": "No testimonial has been published for this selection yet."
+    },
+    "voice": {
+      "objects": {
+        "viktor-emter": "Apartment",
+        "sandra-boerschlein": "Condominium",
+        "ella-stoss": "House",
+        "markus-burkhardt": "Maisonette",
+        "thomas-hermann": "Small apartment",
+        "markus-biegel": "Apartment building",
+        "andreas-gugel": "Commercial plot",
+        "herr-sippel": "Inherited semi-detached home"
+      },
+      "source": {
+        "google": "Google review",
+        "video": "Video interview",
+        "story": "Client story"
+      },
+      "openSource": "View the original",
+      "watchVideo": "Watch the video",
+      "reference": "View the reference",
+      "expand": "Read the full account",
+      "collapse": "Collapse account"
+    },
+    "highlights": {
+      "title": "What clients highlight most often",
+      "items": [
+        "Being easy to reach and kept regularly informed",
+        "Exposé, video and virtual tour",
+        "A structured process all the way to the notary",
+        "An honest price assessment"
+      ]
+    },
+    "feedback": {
+      "title": "Your opinion matters",
+      "text": "Have you sold with us? We would be glad to receive your review on Google.",
+      "button": "Write a review on Google"
+    },
+    "links": {
+      "label": "Read on",
+      "reviews": "Reviews",
+      "references": "References",
+      "valuation": "Free valuation"
     },
     "cta": {
       "title": "Could your sale become the next good story?",
       "text": "Start with a free valuation and get to know our process without obligation.",
-      "label": "Start a free valuation"
+      "label": "Start a free valuation",
+      "secondary": "Book an initial consultation"
     }
   },
   "StagingPage": {
@@ -3339,13 +3782,12 @@
   },
   "LandValuePage": {
     "metadata": {
-      "title": "Standard land values Nuremberg, Fürth & Erlangen 2026",
-      "description": "How official standard land values work for Nuremberg, Fürth, Erlangen, Zirndorf & Schwabach — what they mean and what your plot is really worth."
+      "description": "Standard land values in Nuremberg, Fürth, Erlangen, Zirndorf and Schwabach: where to find them, what they say about the value of your plot and why the sale price can differ."
     },
     "hero": {
       "eyebrow": "Property market",
-      "title": "Standard land values in the Nuremberg metropolitan region",
-      "lede": "The standard land value is the official starting point of every plot valuation — but never the result. We show what the current figures mean for your property in practice."
+      "title": "Standard land values in Nuremberg and the region",
+      "lede": "The standard land value is the average location value of one square metre of building land, determined by the appraisal committee from prices actually paid. It is a good starting point – but not the price your plot will achieve."
     },
     "answer": "The standard land value is an average location value per square metre of land, derived by the local appraisal committee from actual purchase contracts. It applies to a whole zone — not to your specific plot. Whether your plot sits above or below that level depends on shape, servicing, building rights, contamination risk, and demand.",
     "values": {
@@ -3410,20 +3852,20 @@
       "title": "Frequently asked questions about standard land values",
       "items": [
         {
-          "question": "What is the standard land value?",
-          "answer": "An official average location value per square metre of plot, determined by the appraisal committee from real purchase contracts. It provides orientation and is not a sale price."
-        },
-        {
           "question": "Where do I find the standard land value for my plot?",
-          "answer": "Via the BORIS Bayern portal or directly from the appraisal committee of the relevant city or district. We are happy to look up the value for your address in an initial consultation."
+          "answer": "Free of charge on BORIS Bayern or from the competent appraisal committee."
         },
         {
-          "question": "Is my plot worth the standard land value?",
-          "answer": "Not automatically. Plot shape, servicing, building rights, and demand can move the real value up or down — sometimes substantially. Two neighbouring plots can be worth different amounts."
+          "question": "Is the standard land value the sale price?",
+          "answer": "No. It is an average value; plot shape, building rights and the precise location change the price."
         },
         {
-          "question": "How often is the standard land value updated?",
-          "answer": "As a rule every two years as of 31 December; in many municipalities now annually. The appraisal committees publish the current values."
+          "question": "How often are standard land values updated?",
+          "answer": "In Bavaria, as a rule every two years."
+        },
+        {
+          "question": "Does the standard land value matter for property tax?",
+          "answer": "Not directly under Bavaria’s area-based model; what counts are the areas and their use."
         }
       ]
     },
@@ -3431,7 +3873,7 @@
       "title": "What is your plot really worth?",
       "text": "We put the official standard land value in context, assess building and location together, and give you a reliable estimate — free of charge and on site.",
       "primary": "Start the free valuation",
-      "secondary": "Arrange an initial consultation"
+      "secondary": "Book an initial call"
     }
   },
   "FinancingPage": {
@@ -3622,20 +4064,6 @@
     "title": "REVIER – the property magazine for greater Nuremberg",
     "text": "Selected, genuine sales from Nuremberg, Fürth, Erlangen, Zirndorf, and Forchheim – and the stories behind them. Flip through it like a printed magazine: click the left or right page, use the buttons, or press the arrow keys on your keyboard.",
     "cta": "Discuss your own sale",
-    "points": [
-      {
-        "title": "Completed projects",
-        "text": "Concrete examples instead of claims: properties, starting points, and outcomes from the region."
-      },
-      {
-        "title": "Our principles",
-        "text": "Realistic pricing, careful preparation, and marketing that qualifies buyers seriously."
-      },
-      {
-        "title": "Flip through online",
-        "text": "Read the issue directly by click, arrow keys, or fullscreen view."
-      }
-    ],
     "reader": {
       "label": "Flip through the REVIER online magazine",
       "previous": "Previous page",
@@ -4240,7 +4668,7 @@
     "eyebrow": "Guides & knowledge",
     "title": "Answers for your next property decision.",
     "lede": "From an initial sales plan to local context: find guides, FAQs, regional orientation, and reviewed resources in one place.",
-    "answer": "The Immonation knowledge hub brings together content for owners, buyers, and applicants. Topic gateways lead to detailed guides, practical pages, and — once reviewed — relevant downloads.",
+    "answer": "The Immonation knowledge hub brings together content for owners, buyers, and applicants. Topic gateways lead to detailed guides, practical pages, and relevant downloads.",
     "featured": {
       "eyebrow": "New in the guide",
       "title": "One topic that creates clarity now",
@@ -4342,8 +4770,7 @@
     "articles": {
       "title": "More articles",
       "count": "{count, plural, =0 {No articles} one {# article} other {# articles}}",
-      "read": "Read article",
-      "empty": "More articles are coming."
+      "read": "Read article"
     },
     "faq": {
       "title": "Questions about the knowledge hub",
@@ -4576,7 +5003,7 @@
       "text": "29 approved sales references with real property photography. For 26 documented cases, the detail pages also show enquiries, viewings, marketing period, and sale result."
     },
     "gallery": {
-      "eyebrow": "29 reference properties",
+      "eyebrow": "31 reference properties",
       "title": "As individual as the people behind them",
       "text": "Every property needs its own positioning. This selection ranges from apartments and detached homes to investment and commercial properties across the metropolitan region.",
       "referenceLabel": "Immonation reference",
@@ -4932,7 +5359,8 @@
       "immowelt": "immowelt Business Partner 24–26",
       "trademark": "EU trade mark 019283377",
       "maklersiegerAlt": "“Verified agent” seal issued by maklersieger.de for Immonation GmbH",
-      "maklersiegelAlt": "Seal issued by Makler-Siegel.de for Immonation GmbH"
+      "maklersiegelAlt": "Seal issued by Makler-Siegel.de for Immonation GmbH",
+      "provenexpertAlt": "ProvenExpert review seal for Immonation GmbH"
     },
     "sell": {
       "title": "Selling",
@@ -4976,6 +5404,7 @@
     "imprint": "Imprint",
     "privacy": "Privacy",
     "terms": "Terms",
+    "withdrawal": "Right of withdrawal",
     "backToTop": "Back to top"
   },
   "LegalWithdrawal": {
@@ -5595,7 +6024,12 @@
     "sources": "Sources",
     "thinking": "Let me take a look …",
     "question": "Your question",
-    "clear": "Clear conversation",
+    "back": "Back",
+    "backLabel": "Back to the overview",
+    "leaveTitle": "End this chat?",
+    "leaveText": "Going back to the overview ends this chat and deletes the conversation so far.",
+    "leaveConfirm": "End chat",
+    "leaveCancel": "Keep chatting",
     "send": "Send",
     "contact": "Talk to our team",
     "appointment": "Arrange an appointment",
@@ -5617,15 +6051,290 @@
   },
   "SiteTour": {
     "eyebrow": "Website tour",
-    "title": "Finding everything you need?",
-    "text": "Need a hand? Managing director Erman Karabacak shows you in just over two minutes where to find valuation, the price atlas, marketing and contact.",
+    "title": "The website in two minutes",
+    "text": "Our managing director Erman Karabacak takes you on a short tour, so you can quickly find what matters to you.",
     "duration": "2:07 min",
     "close": "Close hint",
-    "later": "You can find the video again any time under “Ask Immo AI”.",
+    "later": "You can find the video again any time via the question mark in the bottom-right corner.",
     "watch": "Watch the website tour"
   },
   "CornerDock": {
     "open": "Open help",
     "close": "Close help"
+  },
+  "FounderPage": {
+    "metadata": {
+      "title": "Erman Karabacak – Real Estate Agent Nuremberg & Founder",
+      "description": "Erman Karabacak, founder of Immonation GmbH: estate agent, project developer and investor in Nuremberg, Fürth and Erlangen since 2014. TOP Makler 2026. Book a first conversation."
+    },
+    "breadcrumb": "Erman Karabacak",
+    "hero": {
+      "eyebrow": "About us · Founder & Managing Director",
+      "name": "Erman Karabacak",
+      "role": "Estate agent in Nuremberg, project developer and investor – founder of Immonation GmbH",
+      "lede": "Real estate has been my life since 2014. Today I run Immonation GmbH as managing partner, and what I am proudest of is the team that works for property owners in Nuremberg, Fürth, Erlangen and Zirndorf every day.",
+      "primary": "Book a first conversation with me",
+      "linkedin": "LinkedIn profile",
+      "portraitAlt": "Erman Karabacak, estate agent and managing director of Immonation GmbH in Zirndorf near Nuremberg",
+      "stats": [
+        {
+          "value": "since 2014",
+          "label": "in the property industry"
+        },
+        {
+          "value": "60+",
+          "label": "sales a year with Immonation"
+        },
+        {
+          "value": "€30m avg.",
+          "label": "transaction volume a year"
+        },
+        {
+          "value": "≈ 120",
+          "label": "own residential units in the region"
+        }
+      ]
+    },
+    "video": {
+      "eyebrow": "Explained in person",
+      "title": "Let me show you what this website does for your sale",
+      "text": "From the free online valuation and the price atlas covering every district to our buyer profiles: in a few minutes I explain where you will find which answer and how best to prepare the sale of your property in and around Nuremberg.",
+      "valuation": "Value your property for free",
+      "priceAtlas": "Open the price atlas"
+    },
+    "journey": {
+      "eyebrow": "My path",
+      "title": "From the first sale to an award-winning agency",
+      "steps": [
+        {
+          "year": "2014",
+          "label": "Getting started",
+          "title": "Starting alone, with a feel for people",
+          "paragraphs": [
+            "My path into the property industry began in 2014. I had no large network and no team, but one strength that still carries me today: I listen, I understand what moves people, and I can explain things clearly. Working in sales and advice, I quickly realised that selling a property is rarely just a transaction. There is almost always a life decision behind it.",
+            "That insight shaped my work from the very start. First understand the person, then value the property, then find the right buyer."
+          ]
+        },
+        {
+          "year": "until 2016",
+          "label": "Developer",
+          "title": "Partner in a regional property developer",
+          "paragraphs": [
+            "At a young age I was given the chance to buy into a regional property developer. As a partner I was operationally responsible for land and project development: from the first look at a plot through planning, permits and costing to marketing and handover.",
+            "During that time we delivered and completed numerous large projects. I learned how banks calculate, what matters in building design and why a property is more than square metres and location.",
+            "In 2016 I sold my shares to go my own way. Leaving was a step forward, not a break. We are still in close contact and support each other wherever we can, and I am deeply grateful for those years. The knowledge from project development goes into every Immonation valuation today."
+          ]
+        },
+        {
+          "year": "2017",
+          "label": "Founding",
+          "title": "Founding Immonation",
+          "paragraphs": [
+            "In 2017 I founded Immonation GmbH in Zirndorf: young, motivated and without a team. From the outset my aim was to build an agency that works differently. Structured rather than improvised, honest rather than embellished, and genuinely interested in the person who places their property in our hands.",
+            "Step by step, a one-man office has grown into a company with a large team of property experts. We built our workflows consistently as processes, invested in our people and brought in specialists for financing, contracts and sales. Today we broker more than 60 properties a year across the Nuremberg metropolitan region, from Nuremberg, Fürth and Erlangen to Zirndorf, Schwabach and Forchheim, with an average transaction volume of around 30 million euros."
+          ]
+        },
+        {
+          "year": "2020",
+          "label": "Partner network",
+          "title": "Partner agents with Immonation quality",
+          "paragraphs": [
+            "As we grew, we added a second pillar to our permanent team: our partner-agent network. Since 2020 we have deliberately brought in experienced, independent agents who meet our quality criteria. Every partner is vetted carefully beforehand, because for our owners it should make no difference whether they are looked after by an employed colleague or a partner agent. The processes, standards and expectations are the same.",
+            "This combines the strength of a well-practised team with the local presence and experience of independent agents."
+          ]
+        },
+        {
+          "year": "2021 – 2026",
+          "label": "Awards",
+          "title": "Independently confirmed",
+          "paragraphs": [
+            "Quality you merely claim is worth little. Quality that independent bodies examine is worth a great deal. In 2021 we won immowelt's Deutscher Immobilienpreis in the Network category. In 2024 we were named Top-Makler Nürnberg in the Capital Makler-Kompass, assessed by the IIB Institut, and we have been an immowelt Business Partner without interruption since 2024.",
+            "In March 2026 the F.A.Z. Institut named us TOP Makler 2026. In the same month Immonation was registered as an EU trade mark with the European Union Intellectual Property Office. For me, above all, this confirms the work our team does every single day."
+          ]
+        }
+      ],
+      "partnerCallout": {
+        "title": "Are you an agent looking for a strong system behind you?",
+        "text": "We are expanding our partner network and looking for agents who want to work with our processes, our brand and our team. If that sounds like you, we look forward to an open conversation. With no obligation, we will see together whether we are a good fit.",
+        "link": "Book an introductory call as a partner agent"
+      },
+      "awardsLabel": "Awards held by Immonation GmbH",
+      "awards": [
+        "F.A.Z. Institut · TOP Makler 2026",
+        "Capital · Top-Makler Nürnberg 2024",
+        "immowelt · Business Partner",
+        "Deutscher Immobilienpreis · Network 2021"
+      ],
+      "awardsLink": "See all evidence",
+      "quote": "“If I were an owner wanting to sell my property, this is exactly the team I would want at my side.”",
+      "quoteBy": "Erman Karabacak, Managing Director of Immonation GmbH"
+    },
+    "advice": {
+      "eyebrow": "My advice to owners",
+      "title": "What I always advise owners before they sell",
+      "intro": "Hundreds of first conversations have taught me that most mistakes in a property sale happen before it starts. These are the seven points I give every owner:",
+      "items": [
+        {
+          "title": "Know the value before you name a price",
+          "text": "An asking price that is too high ends up costing more than a realistic one. Have the market value assessed properly, using real comparable sales from your district rather than asking prices from portals."
+        },
+        {
+          "title": "Prepare your documents in full",
+          "text": "Land register extract, energy certificate, floor plans and living-area calculation should be ready before marketing starts. Missing documents delay the buyer's financing and weaken your negotiating position."
+        },
+        {
+          "title": "Have the living area checked",
+          "text": "Old calculations are often inaccurate. An up-to-date living-area calculation gives you certainty and stops you giving square metres away."
+        },
+        {
+          "title": "Don't renovate in a hurry",
+          "text": "Major renovations rarely recoup their cost in the sale. Small measures such as decluttering, painting and good lighting often achieve more."
+        },
+        {
+          "title": "Vet buyers before you invest time",
+          "text": "Creditworthiness and financing should be clarified before the viewing. That way you only meet people who can actually buy."
+        },
+        {
+          "title": "Keep an eye on taxes and deadlines",
+          "text": "The speculation period, an inheritance or a tenancy can be decisive for tax when you sell. Clarify this early with your tax adviser."
+        },
+        {
+          "title": "Judge the agent by results",
+          "text": "Ask about notarised sales, genuine reviews and a clear process. Promises without evidence are a warning sign."
+        }
+      ],
+      "warningSigns": "How to spot a dubious agent",
+      "checklist": "Documents checklist"
+    },
+    "investor": {
+      "eyebrow": "As an investor in the region",
+      "title": "I know the Nuremberg property market because I invest in it myself",
+      "paragraphs": [
+        "Alongside my work as an agent, I own around 120 residential units in the Nuremberg metropolitan region. I know first-hand what a property costs to run, how locations develop and which buildings have a future. Our owners benefit from that in every price assessment.",
+        "My goal as an investor is not the highest possible rent. What matters to me is creating and preserving homes that people in our region can afford."
+      ],
+      "pillars": [
+        {
+          "title": "Affordable housing",
+          "text": "Fair rents and long-term tenancies instead of short-term yield maximisation."
+        },
+        {
+          "title": "Energy-efficient modernisation",
+          "text": "Existing buildings are refurbished step by step: insulation, heating, windows. That lowers running costs and CO₂."
+        },
+        {
+          "title": "Buildings with a future",
+          "text": "Older houses are rethought and planned so that they will still be good places to live in 30 years."
+        }
+      ]
+    },
+    "role": {
+      "eyebrow": "My role today",
+      "title": "Managing director, and still close to the owner",
+      "paragraphs": [
+        "As managing partner I am responsible today for Immonation's strategic direction: the development of the team, the quality of our processes and our growth in the region.",
+        "But I deliberately keep part of my time free. I still hold many first conversations with owners myself. Of the whole chain, that is the moment I enjoy most: listening, understanding the situation and finding the right way forward together. Advising people has always been my thing."
+      ],
+      "areas": [
+        {
+          "title": "Leadership",
+          "text": "Strategy, growth and positioning of the Immonation group in the Nuremberg metropolitan region."
+        },
+        {
+          "title": "Team & quality",
+          "text": "Training and development of our people, consistent standards in every sale."
+        },
+        {
+          "title": "Processes",
+          "text": "Clearly structured workflows from valuation to the notary appointment, so that nothing is left to chance."
+        },
+        {
+          "title": "First conversations with owners",
+          "text": "Personal advice at the start, especially in complex situations such as inheritance, separation or apartment buildings."
+        }
+      ]
+    },
+    "team": {
+      "eyebrow": "The team behind Immonation",
+      "title": "Working to clear processes, understanding the person",
+      "paragraphs": [
+        "I can tell you with real pride: my colleagues are excellently trained and each of them is an expert in their own field. Valuation, financing, contracts or marketing, we have the right person at the table for every question.",
+        "We have never lost sight of two things. We work in clear processes so that you always know where your sale stands. And we take the time to understand the person behind the property. {count} Google reviews averaging {rating} stars show that our owners feel the difference."
+      ],
+      "reviewsLink": "Read the reviews"
+    },
+    "network": {
+      "eyebrow": "My network",
+      "title": "More than 1,000 contacts in the Nuremberg metropolitan region",
+      "paragraphs": [
+        "On LinkedIn I am connected with more than 1,000 people from the region: owners, entrepreneurs, developers, financing partners, notaries, tradespeople and investors. This network has grown over more than ten years, one conversation at a time.",
+        "For you as an owner, that means: when we need a buyer, a surveyor or a quick financing commitment, we usually already know the right person to call. That is how we sell many properties before they are ever advertised publicly."
+      ],
+      "linkedinText": "On LinkedIn I share insights into the regional property market, current developments and experience from our work.",
+      "linkedinLink": "Connect with me on LinkedIn"
+    },
+    "engagement": {
+      "eyebrow": "Community",
+      "title": "Sport, youth and education: the future of tomorrow",
+      "paragraphs": [
+        "Children and young people are the future of our region. That is why we support what makes them strong: sport and education. Through sport, young people learn team spirit, discipline and how to deal with defeat, values that last a lifetime.",
+        "We support TSV Zirndorf and young athletes on their way into competitive sport. And because where you come from should not decide where you are going, we work with the Pateka association to support schoolchildren in Uganda.",
+        "Anyone who succeeds in the region should give back to it, ideally to the people who will shape it tomorrow."
+      ],
+      "link": "Our community work"
+    },
+    "cta": {
+      "title": "Would you like to sell your property?",
+      "text": "Get to know us in a personal first conversation, with no obligation and no rush. Happy to do it with me in person.",
+      "primary": "Book a first conversation",
+      "secondary": "Value your property for free"
+    },
+    "faq": {
+      "title": "Questions for Erman Karabacak",
+      "items": [
+        {
+          "question": "Who is Erman Karabacak?",
+          "answer": "Erman Karabacak is the founder and managing partner of Immonation GmbH, an estate agency based in Zirndorf near Nuremberg. He has worked in the property industry since 2014, was a partner in a regional property developer until 2016 and today owns around 120 residential units in the Nuremberg metropolitan region."
+        },
+        {
+          "question": "Will I speak to Erman Karabacak in person when I sell?",
+          "answer": "Erman Karabacak still holds many first conversations with owners himself. After that, a permanent team of trained property experts guides you through the entire sale up to the notary appointment."
+        },
+        {
+          "question": "When was Immonation GmbH founded?",
+          "answer": "Immonation GmbH was founded in 2017. Today the company brokers more than 60 properties a year in Nuremberg, Fürth, Erlangen, Zirndorf and the surrounding area, with an average transaction volume of around 30 million euros."
+        },
+        {
+          "question": "Which awards has Immonation received?",
+          "answer": "Immonation was named TOP Makler 2026 by the F.A.Z. Institut, listed as Top-Makler Nürnberg in the 2024 Capital Makler-Kompass, has been an immowelt Business Partner since 2024 and won the Deutscher Immobilienpreis in the Network category in 2021."
+        },
+        {
+          "question": "Can Immonation help me sell a plot of land?",
+          "answer": "Yes. Drawing on his experience as a project developer, Erman Karabacak and his team assess a plot's buildability, divisibility and servicing. That way owners know before the sale what potential their plot has and which price is realistic."
+        },
+        {
+          "question": "Can I become a partner agent with Immonation?",
+          "answer": "Yes. Since 2020 Immonation has worked with vetted partner agents alongside its permanent team, all of whom meet the company's quality criteria. Interested agents can book a no-obligation introductory call at any time."
+        }
+      ]
+    },
+    "schema": {
+      "jobTitle": "Managing Partner",
+      "description": "Estate agent, project developer and investor from the Nuremberg metropolitan region; founder of Immonation GmbH.",
+      "knowsAbout": [
+        "Property sales",
+        "Property valuation",
+        "Project development",
+        "Land development",
+        "Real estate investment",
+        "Nuremberg property market"
+      ]
+    },
+    "aboutTeaser": {
+      "eyebrow": "Founder & Managing Director",
+      "title": "Erman Karabacak",
+      "text": "In the property industry since 2014, founder of Immonation GmbH in 2017: his path, his approach and what he advises owners before they sell.",
+      "link": "Read the profile"
+    }
   }
 }

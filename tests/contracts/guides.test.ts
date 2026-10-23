@@ -17,8 +17,12 @@ import {
 } from '@/lib/content/google-reviews'
 import { getPriceAtlasCoverage, getPriceAtlasGroup } from '@/lib/content/price-atlas'
 import { GUIDE_FOR_SITUATION } from '@/content/safe-catalog-pages'
+import nextConfig from '../../next.config'
+import { listAllSituationGuides } from '@/lib/content/situations'
+import { getCatalogPage } from '@/content/catalog-pages'
 import {
   CANONICAL_TARGETS,
+  MOVED_SITUATIONS,
   getCanonicalTarget,
   getRouteById,
   isRouteNoindex,
@@ -51,9 +55,22 @@ const CORNERSTONE_BRIEF = {
   'purchase-costs': { de: '/kaufnebenkosten-grunderwerbsteuer', faq: 4 },
 } as const
 
+/** „Meine Situation"-Seiten 01–08 laut Umsetzungsvorlagen (Oktober 2026). */
+const SITUATION_BRIEF = {
+  'sell-in-insolvency': { de: '/immobilie-verkaufen-insolvenz', faq: 5 },
+  'property-annuity': { de: '/immobilienverrentung-nuernberg', faq: 5 },
+  'sell-for-care-home': { de: '/immobilie-verkaufen-pflegeheim', faq: 5 },
+  'sell-when-relocating': { de: '/immobilie-verkaufen-umzug', faq: 4 },
+  'sell-in-financial-distress': { de: '/immobilie-verkaufen-finanzielle-notlage', faq: 4 },
+  'sell-with-power-of-attorney': { de: '/immobilie-verkaufen-mit-vollmacht', faq: 4 },
+  'sell-commercial-property': { de: '/gewerbeimmobilie-verkaufen-nuernberg', faq: 4 },
+  'sell-vacant-property': { de: '/leerstehende-immobilie-verkaufen', faq: 4 },
+} as const
+
 const BRIEF: Record<GuideId, { de: string; faq: number }> = {
   ...CLIENT_BRIEF,
   ...CORNERSTONE_BRIEF,
+  ...SITUATION_BRIEF,
 }
 
 function textOf(block: GuideBlock): string {
@@ -177,14 +194,51 @@ describe('guide pages (PDF-G)', () => {
   })
 
   it('PDF-G-12 never links a guide back to a situation page that defers to a guide', () => {
+    const moved = MOVED_SITUATIONS.flatMap((entry) => [entry.slugs.de, entry.slugs.en])
     const deferred = ['sanierung', 'renovation', 'erbfall', 'inheritance', 'trennung', 'separation']
-      .concat(['kapitalanlage', 'investment-property'])
+      .concat(['kapitalanlage', 'investment-property'], moved)
       .map((slug) => `"slug":"${slug}"`)
     for (const guide of GUIDES) {
       const json = JSON.stringify(guide.copy)
       for (const needle of deferred) expect(json, guide.id).not.toContain(needle)
     }
   })
+
+  it.each(MOVED_SITUATIONS)(
+    'PDF-G-16 retires the situation page $slugs.de behind a 301 to $target',
+    async ({ slugs, target }) => {
+      // Die alte Seite existiert nicht mehr: kein Katalogeintrag, kein Seed, kein Canonical.
+      expect(getRouteById(`situation:${slugs.de}`)).toBeUndefined()
+      expect(CANONICAL_TARGETS[`situation:${slugs.de}`]).toBeUndefined()
+      expect(listAllSituationGuides().map((guide) => guide.slug)).not.toContain(slugs.de)
+      expect(listAllSituationGuides().map((guide) => guide.slug)).not.toContain(slugs.en)
+
+      // Beide alten Pfade antworten mit 301 direkt auf den lokalisierten Zielpfad.
+      const redirects = (await nextConfig.redirects?.()) ?? []
+      const destination = PATHNAMES[target]
+      expect(typeof destination).toBe('object')
+      const localized = destination as Record<GuideLocale, string>
+      expect(redirects).toContainEqual({
+        source: `/de${PATHNAMES['/situations/[slug]'].de.replace('[slug]', slugs.de)}`,
+        destination: `/de${localized.de}`,
+        statusCode: 301,
+      })
+      expect(redirects).toContainEqual({
+        source: `/en${PATHNAMES['/situations/[slug]'].en.replace('[slug]', slugs.en)}`,
+        destination: `/en${localized.en}`,
+        statusCode: 301,
+      })
+
+      // Der Hub verlinkt die neue Seite, nicht die weiterleitende.
+      for (const locale of LOCALES) {
+        const hrefs = getCatalogPage('selling-situations', locale).sectionHrefs ?? []
+        expect(hrefs, locale).toContain(target)
+        expect(JSON.stringify(hrefs), locale).not.toContain(`"slug":"${slugs[locale]}"`)
+      }
+
+      expect(getRouteById(`guide:${target.slice(1)}`)?.status).toBe('published')
+    },
+  )
 
   it('PDF-G-13 resolves every internal guide link to a registered route', () => {
     for (const guide of GUIDES) {

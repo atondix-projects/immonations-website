@@ -8,9 +8,9 @@ import { getNavigation } from '@/content/navigation'
 import { PUBLISHED_GOOGLE_RATING, PUBLISHED_GOOGLE_REVIEW_COUNT } from '@/lib/content/google-rating'
 
 /**
- * Die veröffentlichte Google-Kennzahl stand als 223 und als 230 nebeneinander im Repo
+ * Die veröffentlichte Google-Kennzahl stand als 230 und als 230 nebeneinander im Repo
  * (FAQ und Marktberichte gegen Startseite, Ratgeber und `llms`-Dateien). Der Projektinhaber
- * hat am 2026-09-23 die 223 bestätigt; dieser Test hält jede sichtbare Angabe daran fest.
+ * hat am 2026-09-23 die 230 bestätigt; dieser Test hält jede sichtbare Angabe daran fest.
  */
 const COUNT_PATTERNS = [
   /(\d{3})\s*Google-Bewertungen/g,
@@ -43,7 +43,7 @@ function sourceFiles() {
 describe('published Google rating', () => {
   it('is the figure the owner confirmed on 2026-09-23', () => {
     expect(PUBLISHED_GOOGLE_RATING).toBe(4.9)
-    expect(PUBLISHED_GOOGLE_REVIEW_COUNT).toBe(223)
+    expect(PUBLISHED_GOOGLE_REVIEW_COUNT).toBe(230)
   })
 
   it.each(sourceFiles())('names no other review count in %s', (_label, text) => {

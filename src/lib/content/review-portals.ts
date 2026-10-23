@@ -82,3 +82,15 @@ export function listReviewPortalUrls() {
 export const MAKLER_SIEGER_PROFILE = 'https://maklersieger.de/makler/immonation-gmbh'
 export const MAKLER_SIEGEL_HOME = 'https://makler-siegel.de/'
 export const PROVENEXPERT_PROFILE = REVIEW_PORTAL_PROFILES.provenexpert.href
+
+/**
+ * Official ProvenExpert seal from the account's widget code. Loaded live from
+ * ProvenExpert — never a local copy — so the rendered figures always match the
+ * profile. The seal is tied to the `immonation-gmbh` profile, so it links there.
+ */
+export const PROVENEXPERT_SEAL = {
+  href: 'https://www.provenexpert.com/immonation-gmbh/',
+  src: 'https://images.provenexpert.com/d9/79/f1649107cd30977804762c7c6961/widget_portrait_180_de_0.png',
+  width: 180,
+  height: 216,
+} as const

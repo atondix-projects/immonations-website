@@ -1,10 +1,11 @@
 'use client'
 
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { ArrowUp, MessageCircle, MessageCircleQuestionMark, X } from 'lucide-react'
+import { ArrowUp, CirclePlay, MessageCircle, MessageCircleQuestionMark, X } from 'lucide-react'
 import { useMotionValueEvent, useScroll } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { ChatWidget, type ChatControl } from '@/components/site/chat/chat-widget'
+import { OPEN_CHAT_EVENT } from '@/components/site/chat/open-chat-button'
 import { useConsentChoice, useIsHydrated } from '@/components/site/consent/use-consent'
 import { cn } from '@/lib/utils'
 import { FirstVisitTour } from './first-visit-tour'
@@ -36,6 +37,7 @@ export function CornerDock() {
   const t = useTranslations('CornerDock')
   const footerT = useTranslations('Footer')
   const chatT = useTranslations('Chat')
+  const tourT = useTranslations('SiteTour')
   const locale = useLocale()
   const choice = useConsentChoice()
   const isHydrated = useIsHydrated()
@@ -71,6 +73,13 @@ export function CornerDock() {
       document.removeEventListener('keydown', closeOnEscape)
     }
   }, [menuOpen])
+
+  // Page sections (e.g. the assistant block on /ai) open the same chat as the dock bubble.
+  useEffect(() => {
+    const openChat = () => chatControl.current?.open('chat')
+    window.addEventListener(OPEN_CHAT_EVENT, openChat)
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, openChat)
+  }, [])
 
   const openTour = useCallback(() => {
     setMenuOpen(false)
@@ -116,11 +125,12 @@ export function CornerDock() {
             chatControl.current?.close()
             return
           }
-          // With a mouse the hover already shows the options, so the click goes straight to
-          // the assistant. Touch screens have no hover: there the tap opens the menu.
+          // With a mouse the hover already shows the options, so the click opens the
+          // assistant's overview with the website tour. Touch screens have no hover: there
+          // the tap opens the menu.
           if (window.matchMedia(HOVER_POINTER_QUERY).matches) {
             setMenuOpen(false)
-            chatControl.current?.open()
+            chatControl.current?.open('start')
             return
           }
           setMenuOpen((current) => !current)
@@ -164,7 +174,8 @@ export function CornerDock() {
           aria-controls="immonation-chat"
           onClick={() => {
             setMenuOpen(false)
-            chatControl.current?.open()
+            // "Immo-KI fragen" means asking: straight into the conversation, no overview.
+            chatControl.current?.open('chat')
           }}
           className={cn(
             // Speech bubble: the corner nearest the dock button stays square, as its tail.
@@ -175,6 +186,24 @@ export function CornerDock() {
         >
           <MessageCircle className="size-5" aria-hidden="true" />
           {chatT('launcher')}
+        </button>
+        {/* Touch only: a mouse click on the circle already opens this overview with the tour. */}
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="immonation-chat"
+          onClick={() => {
+            setMenuOpen(false)
+            chatControl.current?.open('start')
+          }}
+          className={cn(
+            'bg-neutral-0 focus-visible:ring-brand-700 flex min-h-12 items-center gap-2.5 rounded-2xl rounded-br-sm border border-neutral-300 py-2.5 pr-4 pl-3.5 text-sm font-semibold whitespace-nowrap text-neutral-900 shadow-[0_12px_32px_-18px_rgba(38,36,34,0.6)] focus-visible:ring-2 focus-visible:outline-none [@media(hover:hover)_and_(pointer:fine)]:hidden',
+            ITEM_MOTION,
+            itemState,
+          )}
+        >
+          <CirclePlay className="text-brand-700 size-5" aria-hidden="true" />
+          {tourT('watch')}
         </button>
       </div>
 

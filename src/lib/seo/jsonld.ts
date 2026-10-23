@@ -218,6 +218,46 @@ export function service(input: {
 }
 
 /**
+ * Stellenanzeige für Google Jobs. `description` ist HTML (Google verlangt die vollständige
+ * Anzeige mit Absätzen und Listen) und wird aus denselben Texten gebaut, die die Seite zeigt.
+ * Ohne Gehaltsangabe — die Kundenvorlage nennt keine.
+ */
+export function jobPosting(input: {
+  url: string
+  title: string
+  description: string
+  datePosted: string
+  validThrough: string
+  employmentType: string
+}): Thing {
+  return {
+    ...ctx,
+    '@type': 'JobPosting',
+    title: input.title,
+    description: input.description,
+    url: input.url,
+    datePosted: input.datePosted,
+    validThrough: input.validThrough,
+    employmentType: input.employmentType,
+    directApply: false,
+    hiringOrganization: {
+      '@type': 'Organization',
+      '@id': `${SITE.url}/#organization`,
+      name: SITE.legalName,
+      sameAs: SITE.url,
+    },
+    jobLocation: {
+      '@type': 'Place',
+      address: {
+        '@type': 'PostalAddress',
+        ...SITE.address,
+        addressRegion: 'BY',
+      },
+    },
+  }
+}
+
+/**
  * Named specialist employed by the organization. Used where a page's authority
  * rests on a specific, identifiable person (E-E-A-T signal).
  */
@@ -229,11 +269,23 @@ export function person(input: {
   description: string
   knowsAbout?: string[]
   alumniOf?: string
+  /** Stable node id, so a ProfilePage can point at this person. */
+  id?: string
+  givenName?: string
+  familyName?: string
+  /** Absolute URL. */
+  image?: string
+  sameAs?: string[]
 }): Thing {
   return {
     ...ctx,
     '@type': 'Person',
+    '@id': input.id,
     name: input.name,
+    givenName: input.givenName,
+    familyName: input.familyName,
+    image: input.image,
+    sameAs: input.sameAs?.length ? input.sameAs : undefined,
     jobTitle: input.jobTitle,
     description: input.description,
     inLanguage: input.locale,
@@ -241,6 +293,25 @@ export function person(input: {
     alumniOf: input.alumniOf ? { '@type': 'CollegeOrUniversity', name: input.alumniOf } : undefined,
     worksFor: { '@id': `${SITE.url}/#organization` },
     mainEntityOfPage: { '@type': 'WebPage', '@id': input.url },
+  }
+}
+
+/** Page whose main subject is one person — pairs with `person({ id })`. */
+export function profilePage(input: {
+  locale: string
+  url: string
+  name: string
+  personId: string
+}): Thing {
+  return {
+    ...ctx,
+    '@type': 'ProfilePage',
+    '@id': `${input.url}#webpage`,
+    url: input.url,
+    name: input.name,
+    inLanguage: input.locale,
+    mainEntity: { '@id': input.personId },
+    isPartOf: { '@id': `${SITE.url}/#website` },
   }
 }
 

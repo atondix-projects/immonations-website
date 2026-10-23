@@ -27,18 +27,18 @@ describe('video structured data', () => {
   })
 
   it('builds a VideoObject with absolute URLs and an ISO duration', () => {
-    const ld = videoObjectFor('/videos/testimonials/markus-burkhard.mp4', {
+    const ld = videoObjectFor('/videos/testimonials/markus-burkhardt.mp4', {
       locale: 'de',
-      name: 'Markus Burkhard',
+      name: 'Markus Burkhardt',
       description: 'Kundenstimme',
-      thumbnail: '/images/testimonials/markus-burkhard.webp',
+      thumbnail: '/images/testimonials/markus-burkhardt.webp',
     })
     expect(ld).toMatchObject({
       '@type': 'VideoObject',
       uploadDate: '2026-05-07',
       duration: 'PT2M30S',
       contentUrl: expect.stringMatching(
-        /^https:\/\/.+\/videos\/testimonials\/markus-burkhard\.mp4$/,
+        /^https:\/\/.+\/videos\/testimonials\/markus-burkhardt\.mp4$/,
       ),
     })
   })

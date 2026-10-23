@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl'
 import { VideoDialog } from '@/components/site/video-dialog'
 import { HOME_INTRO_VIDEO } from '@/lib/content/home-intro-video'
+import { markTourWatched } from '@/lib/site-tour/offer-policy'
 import { cn } from '@/lib/utils'
 
 /**
@@ -38,15 +39,18 @@ export function TourVideo({
       transcript={HOME_INTRO_VIDEO.transcript}
       // Standbild statt Schleife: das Video dauert gut zwei Minuten.
       preview="image"
+      // Das Thumbnail trägt Abspielknopf und Laufzeit schon im Bild.
+      playAppearance="none"
+      // Watched here or in the card: either way the card stops offering itself.
+      onOpen={markTourWatched}
       className={cn('aspect-video w-full', className)}
-      posterSizes="(min-width: 640px) 340px, 100vw"
+      posterSizes="(min-width: 640px) 420px, 100vw"
       overlay={
-        <span className="absolute inset-x-0 bottom-0 z-10 flex items-baseline justify-between gap-3 p-3 text-left">
-          {labelled ? <span className="text-sm font-semibold text-white">{t('watch')}</span> : null}
-          <span className="ml-auto font-mono text-[11px] text-white/90 tabular-nums">
-            {t('duration')}
+        labelled ? (
+          <span className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/70 to-transparent p-3 pt-8 text-left">
+            <span className="text-sm font-semibold text-white">{t('watch')}</span>
           </span>
-        </span>
+        ) : null
       }
     />
   )

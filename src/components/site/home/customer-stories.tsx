@@ -134,9 +134,6 @@ export async function CustomerStories() {
             )
           })}
         </div>
-        <p className="text-muted-foreground mt-5 max-w-[76ch] text-xs leading-relaxed">
-          {tTestimonials('prototypeNote')}
-        </p>
       </div>
     </section>
   )
