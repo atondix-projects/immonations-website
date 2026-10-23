@@ -155,7 +155,7 @@ Das EK-Archiv ergänzt folgende Evidenz- und Content-Quellen:
 - 26 Referenzentwürfe mit Objektart, Ort, Highlights, Slug-Vorschlag und teilweise ausgefüllten Kennzahlen.
 - Referenzfotografie für 21 Objektordner sowie verkaufte Kurzclips.
 - F.A.Z.- und Immowelt-Award-Material, jeweils mit Rechte-/Methodikprüfung.
-- Testimonial-Material für Frau Hartmann, Herr Sippel, Markus Burkhard, Viktor Emter, Sandra Börschlein und Frau Berthold; Veröffentlichung nur mit Einzelfreigabe.
+- Testimonial-Material für Frau Hartmann, Herr Sippel, Markus Burkhardt, Viktor Emter, Sandra Börschlein und Frau Berthold; Veröffentlichung nur mit Einzelfreigabe.
 
 Referenzkennzahlen aus dem Archiv sind keine automatisch validierten Claims. Das Content-Modell braucht deshalb einen Freigabestatus und eine Quellen-/Prüfspur pro Kennzahl.
 

@@ -12,7 +12,7 @@
 const TOKEN_URL = 'https://oauth2.googleapis.com/token'
 const API_BASE_URL = 'https://mybusiness.googleapis.com/v4'
 const PAGE_SIZE = 50
-/** 6 × 50 covers the current profile (~223 reviews) with headroom. */
+/** 6 × 50 covers the current profile (~230 reviews) with headroom. */
 const MAX_PAGES = 6
 const REQUEST_TIMEOUT_MS = 8_000
 

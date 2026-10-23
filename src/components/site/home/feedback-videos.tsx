@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { Clock3, Play } from 'lucide-react'
+import { Play } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import { VideoDialog } from '@/components/site/video-dialog'
 import {
@@ -93,12 +93,6 @@ export async function FeedbackVideos({
                         )}
                       />
                       <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/5 to-transparent" />
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="inline-flex items-center gap-2 border border-white/40 bg-black/35 px-4 py-2 font-mono text-[10px] tracking-[0.16em] text-white uppercase backdrop-blur-sm">
-                          <Clock3 aria-hidden="true" className="size-3.5" />
-                          {t('comingSoon')}
-                        </span>
-                      </div>
                     </>
                   )}
                 </div>

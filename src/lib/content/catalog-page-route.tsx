@@ -3,7 +3,6 @@ import type { ReactNode } from 'react'
 import { hasLocale } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import { CatalogPreview } from '@/components/site/catalog-preview'
 import { JsonLd } from '@/components/site/json-ld'
 import { CatalogPage } from '@/components/site/templates/catalog-page'
 import { getCatalogPage, type CatalogPageId } from '@/content/catalog-pages'
@@ -82,9 +81,6 @@ export function createCatalogPage(id: CatalogPageId, renderExtra?: (locale: Loca
             href: content.sectionHrefs?.[index],
           }))}
           faq={content.faq}
-          preview={
-            content.preview ? <CatalogPreview kind={content.preview} locale={locale} /> : undefined
-          }
           cta={{
             title: content.ctaTitle,
             text: content.ctaText,

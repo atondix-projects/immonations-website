@@ -38,18 +38,18 @@ export type LocalizedPage = {
   ctaTitle: string
   ctaText: string
   ctaLabel: string
+  /** Optionaler zweiter Button im Abschluss-CTA (z. B. „Erstgespräch buchen"). */
+  ctaSecondary?: { label: string; href: NavigationHref }
 }
 
 export type CatalogPageContent = LocalizedPage & {
   id: CatalogPageId
-  preview?: 'assistant' | 'appointment'
   ctaHref: NavigationHref
 }
 
 export type PageDefinition = {
   de: LocalizedPage
   en: LocalizedPage
-  preview?: CatalogPageContent['preview']
   ctaHref?: NavigationHref
 }
 
@@ -93,7 +93,6 @@ const DEFINITIONS: Record<CatalogPageId, PageDefinition> = {
     'The Immonation AI answers your questions about selling a property and shows what matters. It does not replace advice or an on-site valuation.',
     ['Frage stellen', 'Thema einordnen', 'Persönlich vertiefen'],
     ['Ask a question', 'Classify the topic', 'Discuss it personally'],
-    'assistant',
   ),
   'warning-signs': definition(
     'Warnsignale',
@@ -110,11 +109,10 @@ const DEFINITIONS: Record<CatalogPageId, PageDefinition> = {
     'Initial consultation',
     'Termin online vorbereiten',
     'Prepare an appointment online',
-    'Im Erstgespräch klären wir Objekt, Ziel, Zeitplan und die nächsten Unterlagen. Die Vorschau zeigt den Buchungsablauf, reserviert aber noch keinen Termin.',
-    'The first conversation covers the property, objective, timing, and required documents. The preview demonstrates the booking flow but does not reserve a slot.',
+    'Im Erstgespräch klären wir Objekt, Ziel, Zeitplan und die nächsten Unterlagen.',
+    'The first conversation covers the property, objective, timing, and required documents.',
     ['Anliegen wählen', 'Zeitfenster abstimmen', 'Gespräch vorbereiten'],
     ['Choose the topic', 'Coordinate timing', 'Prepare the call'],
-    'appointment',
   ),
   'market-data': definition(
     'Marktdaten',
@@ -201,8 +199,8 @@ const DEFINITIONS: Record<CatalogPageId, PageDefinition> = {
     'Community engagement',
     'Verantwortung in der Region und darüber hinaus',
     'Responsibility locally and beyond',
-    'Immonation unterstützt den TSV Zirndorf, Bildungsprojekte in Uganda und das Projekt „Schutz für Kinder“. Die Seite zeigt Partner, Ziele und konkrete Formen des Engagements.',
-    'Immonation supports TSV Zirndorf, education projects in Uganda, and the “Schutz für Kinder” project. This page explains the partners, goals, and concrete support.',
+    'Immonation unterstützt den TSV Zirndorf und Bildungsprojekte in Uganda. Die Seite zeigt Partner, Ziele und konkrete Formen des Engagements.',
+    'Immonation supports TSV Zirndorf and education projects in Uganda. This page explains the partners, goals, and concrete support.',
     ['Partner vorstellen', 'Projekte erklären', 'Wirkung zeigen'],
     ['Introduce partners', 'Explain projects', 'Show impact'],
   ),
@@ -287,7 +285,6 @@ function definition(
   enAnswer: string,
   deSections: [string, string, string],
   enSections: [string, string, string],
-  preview?: CatalogPageContent['preview'],
 ): PageDefinition {
   return {
     de: localizedPage(
@@ -306,7 +303,6 @@ function definition(
       'Start a free valuation',
       'Let’s talk about your property.',
     ),
-    preview,
   }
 }
 
@@ -362,7 +358,6 @@ export function getCatalogPage(id: CatalogPageId, locale: 'de' | 'en'): CatalogP
     ...localized,
     sectionTexts: localized.sectionTexts ?? fallbackTexts,
     sectionHrefs: localized.sectionHrefs,
-    preview: definition.preview,
     ctaHref: definition.ctaHref ?? '/property-valuation',
   }
 }

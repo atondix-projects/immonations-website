@@ -41,7 +41,7 @@ The media library also contains reference folders for Erlangen Luise-Kiesselbach
 | --- | --- | --- | --- | --- |
 | Frau Hartmann | Listed 87 m² renovated heritage apartment in Nürnberg-St. Johannis | Six weeks; 6% above market value; supplied quote | Property photo plus an illustrative/synthetic-looking portrait that must not be presented as the customer | Confirm metric, quote, property details, and consent; obtain a real approved portrait if needed |
 | Herr Sippel | Inherited 138 m² semi-detached house in Erlangen with renovation backlog | Twelve weeks; supplied quote | Property photo | Confirm metric, quote, inheritance framing, and consent |
-| Markus Burkhard | 2.5-room maisonette in Zirndorf-Weiherhof | About three months; desired price; “all-round carefree” narrative | Thumbnail; text source | Confirm wording/result and consent |
+| Markus Burkhardt | 2.5-room maisonette in Zirndorf-Weiherhof | About three months; desired price; “all-round carefree” narrative | Thumbnail; text source | Confirm wording/result and consent |
 | Viktor Emter | Zirndorf apartment after a low-response private-sale attempt | Interview describes transparent planning through an interest-rate shift, coordinated viewings, successful sale, and strong willingness to return | Thumbnail, 1.6 GB interview video, and editorial transcript summary | Confirm details/wording, obtain consent, and transcode externally |
 | Sandra Börschlein | Seller testimonial lead | No text supplied | Thumbnail | Obtain story/quote and consent |
 | Frau Berthold | Fürth terrace-apartment testimonial lead | No text supplied | Property photo | Obtain story/quote and consent |

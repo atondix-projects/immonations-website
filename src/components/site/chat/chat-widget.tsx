@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
-import { ArrowRight, ArrowUpRight, RotateCcw, Send, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Send, X } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link, usePathname } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
@@ -12,7 +12,9 @@ import { cn } from '@/lib/utils'
 
 type DisplayMessage = ChatMessage & { sources?: ChatSource[] }
 
-export type ChatControl = { open: () => void; close: () => void }
+/** `start`: the overview with the website tour. `chat`: straight into the conversation. */
+export type ChatView = 'start' | 'chat'
+export type ChatControl = { open: (view?: ChatView) => void; close: () => void }
 
 /**
  * The AI assistant's dialog. The launcher belongs to the caller (the corner dock): it opens
@@ -43,6 +45,7 @@ export function ChatWidget({
   const pending = useRef<AbortController | null>(null)
   const [open, setOpen] = useState(false)
   const [started, setStarted] = useState(false)
+  const [confirmLeave, setConfirmLeave] = useState(false)
   const [messages, setMessages] = useState<DisplayMessage[]>([])
   const [draft, setDraft] = useState('')
   const [busy, setBusy] = useState(false)
@@ -52,9 +55,15 @@ export function ChatWidget({
   useEffect(() => () => pending.current?.abort(), [])
   useEffect(() => {
     controlRef.current = {
-      open: () => {
-        if (window.matchMedia('(min-width: 640px)').matches) dialog.current?.show()
-        else dialog.current?.showModal()
+      open: (view = 'start') => {
+        setStarted(view === 'chat')
+        setConfirmLeave(false)
+        if (window.matchMedia('(min-width: 640px)').matches) {
+          dialog.current?.show()
+          // Desktop: a direct entry lands in the question field. Phones keep the keyboard
+          // closed until the visitor taps the field, so it does not cover the suggestions.
+          if (view === 'chat') requestAnimationFrame(() => input.current?.focus())
+        } else dialog.current?.showModal()
         setOpen(true)
         onOpenChange?.(true)
       },
@@ -84,6 +93,11 @@ export function ChatWidget({
   useEffect(() => {
     const pane = scroller.current
     if (!open || !pane) return
+    // An empty conversation reads from the top: greeting first, then the suggestions.
+    if (messages.length === 0 && !error) {
+      pane.scrollTo({ top: 0, behavior: 'instant' })
+      return
+    }
     if (!busy && !error && messages.at(-1)?.role === 'assistant') {
       const replies = pane.querySelectorAll<HTMLElement>('[data-chat-answer]')
       const reply = replies.item(replies.length - 1)
@@ -102,15 +116,22 @@ export function ChatWidget({
     pane.scrollTo({ top: pane.scrollHeight, behavior: 'instant' })
   }, [messages, busy, error, open])
 
-  function clear() {
+  /** Back to the overview. This ends the chat, so a conversation is only dropped after a warning. */
+  function leaveChat() {
     pending.current?.abort()
     pending.current = null
     setBusy(false)
     setMessages([])
     setDraft('')
     setError('')
+    setConfirmLeave(false)
     setStarted(false)
     requestAnimationFrame(() => start.current?.focus())
+  }
+
+  function requestBack() {
+    if (messages.length === 0 && !draft.trim() && !busy) leaveChat()
+    else setConfirmLeave(true)
   }
 
   async function send(content = draft) {
@@ -194,6 +215,7 @@ export function ChatWidget({
           // React hands a nested dialog's `close` (the tour video) up the tree as well.
           if (event.target !== event.currentTarget) return
           setOpen(false)
+          setConfirmLeave(false)
           onOpenChange?.(false)
           returnFocusRef.current?.focus()
         }}
@@ -306,6 +328,19 @@ export function ChatWidget({
                         </Button>
                       ))}
                     </div>
+                    {/* Shown again here: "Immo-KI fragen" opens the chat without the overview. */}
+                    <p className="mt-4 text-xs leading-relaxed text-neutral-500">
+                      {t.rich('notice', {
+                        privacy: (chunks) => (
+                          <Link
+                            href="/privacy"
+                            className="hover:text-brand-700 underline underline-offset-2"
+                          >
+                            {chunks}
+                          </Link>
+                        ),
+                      })}
+                    </p>
                   </div>
                 ) : null}
                 <div
@@ -393,6 +428,42 @@ export function ChatWidget({
                   </div>
                 ) : null}
               </div>
+              {confirmLeave ? (
+                <div
+                  role="alertdialog"
+                  aria-labelledby="chat-leave-title"
+                  aria-describedby="chat-leave-text"
+                  className="animate-chat-message shrink-0 border-t border-neutral-200 bg-neutral-50 px-4 py-4 motion-reduce:animate-none"
+                >
+                  <p id="chat-leave-title" className="text-sm font-semibold">
+                    {t('leaveTitle')}
+                  </p>
+                  <p id="chat-leave-text" className="mt-1 text-sm leading-relaxed text-neutral-700">
+                    {t('leaveText')}
+                  </p>
+                  <div className="mt-3 flex gap-2">
+                    <Button
+                      type="button"
+                      autoFocus
+                      onClick={() => {
+                        setConfirmLeave(false)
+                        requestAnimationFrame(() => input.current?.focus())
+                      }}
+                      className="bg-brand-700 hover:bg-brand-800 min-h-11 flex-1 rounded-none px-3 text-white"
+                    >
+                      {t('leaveCancel')}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={leaveChat}
+                      className="min-h-11 flex-1 rounded-none border-neutral-300 px-3 text-neutral-900"
+                    >
+                      {t('leaveConfirm')}
+                    </Button>
+                  </div>
+                </div>
+              ) : null}
               <form
                 onSubmit={(event) => {
                   event.preventDefault()
@@ -442,17 +513,18 @@ export function ChatWidget({
                   </Button>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs text-neutral-600">{t('answerNote')}</p>
                   <Button
                     type="button"
                     variant="ghost"
-                    aria-label={t('clear')}
-                    title={t('clear')}
-                    onClick={clear}
-                    className="size-11 shrink-0 rounded-none text-neutral-500"
+                    aria-label={t('backLabel')}
+                    onClick={requestBack}
+                    disabled={confirmLeave}
+                    className="-ml-2 min-h-11 shrink-0 gap-1.5 rounded-none px-2 text-sm font-medium text-neutral-700 hover:text-neutral-900"
                   >
-                    <RotateCcw className="size-3.5" aria-hidden="true" />
+                    <ArrowLeft className="size-4" aria-hidden="true" />
+                    {t('back')}
                   </Button>
+                  <p className="text-right text-xs text-neutral-600">{t('answerNote')}</p>
                 </div>
               </form>
             </>

@@ -22,7 +22,7 @@ import {
 } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import { connection } from 'next/server'
-import { CatalogPreview } from '@/components/site/catalog-preview'
+import { OpenChatButton } from '@/components/site/chat/open-chat-button'
 import { AtlasTeaserPanel } from '@/components/site/price-atlas/atlas-teaser-panel'
 import { FaqSection } from '@/components/site/templates/faq-section'
 import { GuideLink } from '@/components/site/guides/guide-link'
@@ -596,7 +596,6 @@ export async function CurrentProperties({
 }
 
 export async function DigitalAssistant({
-  locale,
   compact = false,
   teaser = false,
 }: {
@@ -651,12 +650,7 @@ export async function DigitalAssistant({
               </span>
             </Link>
           ) : (
-            <CatalogPreview
-              kind="assistant"
-              locale={locale}
-              embedded
-              className="border border-white/12 bg-white/[0.04]"
-            />
+            <OpenChatButton placeholder={t('promptPlaceholder')} label={t('link')} />
           )}
 
           <ul className="grid gap-px border-x border-b border-white/12 bg-white/12 sm:grid-cols-3">

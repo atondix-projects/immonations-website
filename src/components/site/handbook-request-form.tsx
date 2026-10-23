@@ -111,7 +111,6 @@ export function HandbookRequestForm() {
           {t('success')}
         </p>
       ) : null}
-      <p className="text-muted-foreground mt-4 text-xs leading-relaxed">{t('prototypeNote')}</p>
     </form>
   )
 }

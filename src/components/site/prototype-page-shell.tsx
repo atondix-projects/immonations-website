@@ -49,11 +49,16 @@ export function PrototypePageShell({
       />
       <div className="bg-background">
         <PageHero eyebrow={content.eyebrow} title={content.title} lede={content.lede} />
-        <section className="border-border bg-muted/45 border-y py-10 md:py-12">
-          <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
-            <p className="max-w-[82ch] text-[17px] leading-[1.75] text-pretty">{content.answer}</p>
-          </div>
-        </section>
+        {/* Leere Antwort: die Einleitung steht bereits als Lede unter der H1. */}
+        {content.answer ? (
+          <section className="border-border bg-muted/45 border-y py-10 md:py-12">
+            <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
+              <p className="max-w-[82ch] text-[17px] leading-[1.75] text-pretty">
+                {content.answer}
+              </p>
+            </div>
+          </section>
+        ) : null}
 
         {children}
 
@@ -107,6 +112,7 @@ export function PrototypePageShell({
           title={content.ctaTitle}
           text={content.ctaText}
           primary={{ label: content.ctaLabel, href: content.ctaHref }}
+          secondary={content.ctaSecondary}
         />
       </div>
     </>

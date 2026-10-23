@@ -4,6 +4,10 @@ import { SITE } from '../../src/lib/seo/site'
 
 const locales = ['de', 'en'] as const
 
+// Der Kundentitel der Gruppenseite nennt neben der Marke die Gesellschaft „Immonation GmbH" —
+// dieselbe Ausnahme wie `brandMentions: 2` in `tests/contracts/metadata-titles.test.ts`.
+const BRAND_MENTIONS: Readonly<Record<string, number>> = { '/group': 2 }
+
 function publicUrl(locale: (typeof locales)[number], path: string) {
   return `/${locale}${path}`.replace(/\/$/, '') || `/${locale}`
 }
@@ -41,7 +45,7 @@ test('every published catalog URL is canonical, indexable, bilingual and in the 
         expect(
           documentTitle.match(new RegExp(SITE.name, 'gi')),
           `${path} <title> should name the brand exactly once: ${documentTitle}`,
-        ).toHaveLength(1)
+        ).toHaveLength(BRAND_MENTIONS[routeRecord.internal] ?? 1)
         const renderedDocument = html.replace(/<script[\s\S]*?<\/script>/g, '')
         expect(
           renderedDocument.match(/<footer[^>]*data-site-footer/g),

@@ -177,9 +177,9 @@ describe('Andreas PDF contracts', () => {
   it('PDF-S-02 publishes captions for every homepage testimonial video', () => {
     for (const id of [
       'viktor-emter',
-      'markus-burkhard',
+      'markus-burkhardt',
       'sandra-boerschlein',
-      'andres-gugel',
+      'andreas-gugel',
     ] as const) {
       const captionPath = join(ROOT, 'public', 'videos', 'testimonials', `${id}.de.vtt`)
       expect(existsSync(captionPath), `${id} needs a German WebVTT track`).toBe(true)

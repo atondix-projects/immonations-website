@@ -4,7 +4,8 @@ import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { JsonLd } from '@/components/site/json-ld'
-import { ReviewPortalGrid, type ReviewPortal } from '@/components/site/home/review-portals'
+import { ReviewPortalMarqueeRow, type ReviewPortal } from '@/components/site/home/review-portals'
+import type { PortalMarqueeLabels } from '@/components/site/reviews/review-portal-marquee'
 import { ReviewScoreboard } from '@/components/site/reviews/review-scoreboard'
 import { ReviewSeals } from '@/components/site/reviews/review-seals'
 import { ReferenceProofRail } from '@/components/site/references/reference-proof-rail'
@@ -85,7 +86,6 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
   const stats = tHome.raw('stats') as Stat[]
   const publicPath = localizePath('/reviews', language)
   const pageUrl = `${SITE.url}/${language}${publicPath}`
-  const provenexpert = portals.find((portal) => portal.id === 'provenexpert')
   const maklersieger = t.raw('seals.maklersieger') as SealCopy
   const wall = reviews.map((item): WallReview => ({
     id: item.id,
@@ -134,7 +134,7 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
       </section>
 
       {/* Runde 4: Die Seite beginnt mit einem Kundenvideo. */}
-      <TestimonialSpotlight id="markus-burkhard" anchorId="kundenvideo" />
+      <TestimonialSpotlight id="markus-burkhardt" anchorId="kundenvideo" />
 
       <section id="portale" className="border-border bg-muted/45 border-y py-16 md:py-24">
         <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-7 lg:px-12">
@@ -145,13 +145,14 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
             {t('portals.intro')}
           </p>
           <div className="mt-10">
-            <ReviewPortalGrid
+            <ReviewPortalMarqueeRow
               portals={portals}
               labels={{
                 direct: tHome('sourceDirect'),
                 aggregate: tHome('sourceAggregate'),
                 openProfile: tHome('openProfile'),
               }}
+              marqueeLabels={t.raw('portals.marquee') as PortalMarqueeLabels}
             />
           </div>
           <div className="text-muted-foreground mt-4 flex flex-wrap items-start justify-between gap-x-10 gap-y-2 text-xs leading-relaxed">
@@ -166,6 +167,7 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
         <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-7 lg:px-12">
           <ReviewScoreboard
             headline={headline}
+            ratingValue={rating}
             stats={stats}
             ratingSuffix={tHome('ratingSuffix')}
             claimTitle={t('claimTitle')}
@@ -222,11 +224,7 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
         note={t('seals.note')}
         maklersieger={maklersieger}
         maklersiegel={t.raw('seals.maklersiegel') as SealCopy}
-        provenexpert={{
-          ...(t.raw('seals.provenexpert') as SealCopy),
-          rating: provenexpert?.rating ?? '5,00',
-          basis: provenexpert?.basis ?? '',
-        }}
+        provenexpert={t.raw('seals.provenexpert') as SealCopy}
       />
 
       <ReferenceProofRail

@@ -580,8 +580,8 @@ const MARKET_DATA_COPY: Record<Locale, MarketDataCopy> = {
           tag: text('Regional', 'Regional'),
           title: text('Wir sind hier zu Hause', 'We are at home here'),
           text: text(
-            'Kein Franchise, kein Callcenter. Büro in Zirndorf, seit 2017 eigenständig, 4,9 von 5 Sternen bei 223 Google-Rezensionen.',
-            'No franchise, no call centre. Our office is in Zirndorf; independent since 2017, with 4.9 out of 5 stars from 223 Google reviews.',
+            'Kein Franchise, kein Callcenter. Büro in Zirndorf, seit 2017 eigenständig, 4,9 von 5 Sternen bei 230 Google-Rezensionen.',
+            'No franchise, no call centre. Our office is in Zirndorf; independent since 2017, with 4.9 out of 5 stars from 230 Google reviews.',
           ),
         },
         {
@@ -841,8 +841,8 @@ const MARKET_DATA_COPY: Record<Locale, MarketDataCopy> = {
           tag: text('Regional', 'Regional'),
           title: text('Wir sind hier zu Hause', 'We are at home here'),
           text: text(
-            'Kein Franchise, kein Callcenter. Büro in Zirndorf, seit 2017 eigenständig, 4,9 von 5 Sternen bei 223 Google-Rezensionen.',
-            'No franchise, no call centre. Our office is in Zirndorf; independent since 2017, with 4.9 out of 5 stars from 223 Google reviews.',
+            'Kein Franchise, kein Callcenter. Büro in Zirndorf, seit 2017 eigenständig, 4,9 von 5 Sternen bei 230 Google-Rezensionen.',
+            'No franchise, no call centre. Our office is in Zirndorf; independent since 2017, with 4.9 out of 5 stars from 230 Google reviews.',
           ),
         },
         {

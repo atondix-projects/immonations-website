@@ -8,8 +8,9 @@
  * öffentliche Fassung ist eine H.264-Transkodierung auf 1280×720 (CRF 26, AAC
  * 112k, faststart) — die eingeblendeten Website-Screens bleiben darin lesbar.
  *
- * Das Poster ist der Frame bei 3,3 s — die kurze Lücke zwischen zwei Untertiteln:
- * Namenseinblendung sichtbar, kein eingebrannter Untertitel im Bild.
+ * Das Poster ist ein gestaltetes Thumbnail (`assets/Immonation_Website_Hero_Thumbnail.jpg`)
+ * mit eingebautem Abspielknopf und Laufzeit — die Kachel legt deshalb keinen eigenen
+ * Knopf darüber (`playAppearance="none"` in `corner-dock/tour-video.tsx`).
  *
  * Die deutschen Untertitel sind fest ins Bild gebrannt. Eine WebVTT-Spur für
  * Screenreader und Übersetzung steht noch aus; eine nachgelieferte Datei wird
@@ -30,7 +31,7 @@ export type IntroVideoMedia = {
 
 export const HOME_INTRO_VIDEO: IntroVideoMedia = {
   src: '/videos/home/website-intro.mp4',
-  poster: '/videos/home/website-intro-poster.webp',
+  poster: '/videos/home/website-intro-thumbnail.webp',
   width: 1280,
   height: 720,
 }

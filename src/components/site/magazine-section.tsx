@@ -6,9 +6,12 @@ import { MagazineFlipbook, type MagazineFlipbookLabels } from './magazine-flipbo
 export async function MagazineSection({
   tone = 'light',
   compact = false,
+  showIntro = true,
 }: {
   tone?: 'light' | 'muted'
   compact?: boolean
+  /** `false` auf der Magazinseite selbst: dort tragen H1 und Einleitung den Titel. */
+  showIntro?: boolean
 }) {
   const t = await getTranslations('Magazine')
   const labels: MagazineFlipbookLabels = {
@@ -32,17 +35,19 @@ export async function MagazineSection({
       )}
     >
       <div className="mx-auto w-full max-w-[1200px] px-6 lg:px-10">
-        <div className="max-w-[900px]">
-          <span className="text-[13px] font-semibold tracking-[0.14em] text-neutral-600 uppercase">
-            {t('eyebrow')}
-          </span>
-          <Heading className="mt-4 font-serif text-3xl leading-[1.12] font-semibold text-balance md:text-[42px]">
-            {t('title')}
-          </Heading>
-          <p className="text-muted-foreground mt-5 max-w-[64ch] text-[17px] leading-[1.65] md:text-lg">
-            {t('text')}
-          </p>
-        </div>
+        {showIntro ? (
+          <div className="max-w-[900px]">
+            <span className="text-[13px] font-semibold tracking-[0.14em] text-neutral-600 uppercase">
+              {t('eyebrow')}
+            </span>
+            <Heading className="mt-4 font-serif text-3xl leading-[1.12] font-semibold text-balance md:text-[42px]">
+              {t('title')}
+            </Heading>
+            <p className="text-muted-foreground mt-5 max-w-[64ch] text-[17px] leading-[1.65] md:text-lg">
+              {t('text')}
+            </p>
+          </div>
+        ) : null}
 
         <MagazineFlipbook pages={MAGAZINE_REVIER.pages} labels={labels} />
       </div>

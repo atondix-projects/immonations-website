@@ -1,10 +1,41 @@
-import { createCatalogMetadata } from '@/lib/content/catalog-page-route'
+import type { Metadata } from 'next'
+import { hasLocale } from 'next-intl'
+import { notFound } from 'next/navigation'
+import { getMagazinePageCopy } from '@/content/magazine-page'
+import { routing } from '@/i18n/routing'
+import { getCatalogPageData } from '@/lib/content/catalog-page-route'
 import {
   createPrototypePage,
   generatePrototypeStaticParams,
 } from '@/lib/content/prototype-page-route'
+import { isRouteNoindex } from '@/lib/routing/route-catalog'
+import { buildMetadata } from '@/lib/seo/metadata'
 import { MagazineContent } from '@/components/site/prototype-page-content'
 
-export const generateMetadata = createCatalogMetadata('magazine')
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  if (!hasLocale(routing.locales, locale)) notFound()
+  const { content, routeRecord } = getCatalogPageData('magazine', locale)
+
+  return buildMetadata({
+    locale,
+    path: routeRecord.internal,
+    localizedPaths: routeRecord.paths,
+    // Kundentitel wörtlich inkl. „| Immonation" — kein zweites Marken-Suffix.
+    title: getMagazinePageCopy(locale).metaTitle,
+    absoluteTitle: true,
+    description: content.description,
+    noindex: isRouteNoindex(routeRecord),
+  })
+}
+
 export const generateStaticParams = generatePrototypeStaticParams
-export default createPrototypePage('magazine', () => <MagazineContent />, false)
+export default createPrototypePage(
+  'magazine',
+  (locale) => <MagazineContent locale={locale} />,
+  false,
+)

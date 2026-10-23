@@ -68,13 +68,130 @@
   },
   "AboutPage": {
     "metadata": {
-      "title": "Über Immonation",
-      "description": "Erfahren Sie, wie die Immonation GmbH und die Immonation-Unternehmensgruppe Eigentümer und Käufer in Zirndorf, Nürnberg, Fürth und Erlangen begleiten."
+      "title": "Wer ist Immonation? Inhabergeführter Immobilienmakler in Zirndorf bei Nürnberg",
+      "description": "Immonation: seit 2017 inhabergeführt, kein Franchise, F.A.Z. TOP Makler 2026. Über 60 Verkäufe pro Jahr in Nürnberg, Fürth, Erlangen und der Region – lernen Sie uns kennen."
     },
     "eyebrow": "Immonation GmbH",
-    "title": "Immobilienberatung, die lokal verwurzelt und digital stark ist.",
-    "lede": "Immonation begleitet Eigentümer, Käufer und Investoren in Zirndorf, Nürnberg, Fürth, Erlangen und der umliegenden Region mit Bewertung, Vermarktung und persönlicher Beratung.",
-    "body": "Unser Anspruch ist ein transparenter Prozess mit belastbaren Zahlen, klarer Kommunikation und Vermarktung, die mehr leistet als ein Standardinserat.",
+    "title": "Wer ist Immonation?",
+    "lede": "Immonation ist ein inhabergeführter Immobilienmakler aus Zirndorf bei Nürnberg. Seit 2017 begleiten wir Eigentümer von der ersten Bewertung bis zum Notartermin – mit einem festen Team, klaren Prozessen und Vermarktung, die mehr kann als ein Inserat.",
+    "history": {
+      "title": "Unsere Geschichte",
+      "columns": {
+        "year": "Jahr",
+        "milestone": "Meilenstein"
+      },
+      "rows": [
+        {
+          "year": "2017",
+          "milestone": "Gründung der Immonation GmbH in Zirndorf durch Erman Karabacak"
+        },
+        {
+          "year": "2020",
+          "milestone": "Aufbau des Partnermakler-Netzwerks"
+        },
+        {
+          "year": "2021",
+          "milestone": "Deutscher Immobilienpreis von immowelt, Kategorie Network"
+        },
+        {
+          "year": "2024",
+          "milestone": "Capital Makler-Kompass: Top-Makler Nürnberg; seitdem durchgehend immowelt Business Partner"
+        },
+        {
+          "year": "März 2026",
+          "milestone": "F.A.Z. Institut: TOP Makler 2026"
+        },
+        {
+          "year": "15.03.2026",
+          "milestone": "Eintragung als Unionsmarke beim EUIPO"
+        }
+      ]
+    },
+    "links": {
+      "label": "Mehr über uns",
+      "awards": "Auszeichnungen",
+      "references": "Referenzen",
+      "careers": "Karriere"
+    },
+    "proof": {
+      "title": "So arbeiten wir: Nachweise statt Versprechen",
+      "items": [
+        {
+          "term": "Beurkundet, nicht behauptet",
+          "text": "Jeder Abschluss ist notariell belegt – drei Ordner allein aus 2025 und 2026."
+        },
+        {
+          "term": "Die Verkaufsglocke",
+          "text": "Nach jeder Beurkundung läutet sie in unserem Büro – und wir berichten auf Video."
+        },
+        {
+          "term": "Die Polaroid-Wand",
+          "text": "Nach jeder Schlüsselübergabe entsteht ein Sofortbild mit dem Ort."
+        }
+      ]
+    },
+    "office": {
+      "title": "Unser Büro in Zirndorf",
+      "text": "Nürnberger Straße 18, 90513 Zirndorf. Montag bis Freitag 9 bis 18 Uhr, Samstag 10:30 bis 14 Uhr – und nach Vereinbarung.",
+      "link": "Öffnungszeiten & Anfahrt"
+    },
+    "area": {
+      "title": "Unser Wirkungsgebiet",
+      "text": "Von Zirndorf aus begleiten wir Eigentümer im Umkreis von rund 60 km: Nürnberg, Fürth, Erlangen, Zirndorf, Schwabach, Forchheim und die umliegenden Gemeinden.",
+      "citiesLabel": "Stadtseiten",
+      "cities": [
+        {
+          "slug": "nuernberg",
+          "name": "Nürnberg"
+        },
+        {
+          "slug": "fuerth",
+          "name": "Fürth"
+        },
+        {
+          "slug": "erlangen",
+          "name": "Erlangen"
+        },
+        {
+          "slug": "zirndorf",
+          "name": "Zirndorf"
+        },
+        {
+          "slug": "schwabach",
+          "name": "Schwabach"
+        },
+        {
+          "name": "Forchheim"
+        }
+      ],
+      "allCities": "Alle Städte"
+    },
+    "engagement": {
+      "title": "Engagement",
+      "text": "Wir fördern Sport, Jugend und Bildung – beim TSV Zirndorf und gemeinsam mit dem Verein Pateka für Schulkinder in Uganda.",
+      "link": "Unser Engagement"
+    },
+    "faq": {
+      "title": "Häufige Fragen",
+      "items": [
+        {
+          "question": "Wer steckt hinter Immonation?",
+          "answer": "Die Immonation GmbH ist ein inhabergeführter Immobilienmakler mit Sitz in Zirndorf, gegründet 2017 von Erman Karabacak. Kein Franchise, sondern ein eigenständiges Unternehmen mit festem Team."
+        },
+        {
+          "question": "Wo ist Immonation tätig?",
+          "answer": "In der Metropolregion Nürnberg im Umkreis von rund 60 km."
+        },
+        {
+          "question": "Zu welcher Unternehmensgruppe gehört Immonation?",
+          "answer": "Zur Gruppe gehören die Immonation GmbH, die IN Beteiligung GmbH und die Immonation Capital Holding GmbH als Muttergesellschaft."
+        },
+        {
+          "question": "Wie viele Immobilien verkauft Immonation?",
+          "answer": "Über 60 pro Jahr mit einem Transaktionsvolumen von durchschnittlich rund 30 Millionen Euro."
+        }
+      ]
+    },
     "trademark": {
       "eyebrow": "Markenschutz",
       "title": "Immonation ist als Unionsmarke eingetragen.",
@@ -129,10 +246,7 @@
       "eyebrow": "Unternehmensgruppe",
       "title": "Drei Gesellschaften. Klare Zuständigkeiten.",
       "text": "Die Immonation GmbH gehört zu einer Gruppe aus drei rechtlich eigenständigen Gesellschaften: der operativen Immonation GmbH, der vermögensverwaltenden IN Beteiligungs GmbH und der Immonation Capital Holding GmbH als Muttergesellschaft.",
-      "link": "Unternehmensgruppe ansehen",
-      "imageAlt": "Northdata-Netzwerkdarstellung der Immonation GmbH und verbundener Gesellschaften",
-      "caption": "Öffentlich dargestellte Verbindungen im Unternehmensnetzwerk.",
-      "sourceLabel": "Quelle: Northdata"
+      "link": "Unternehmensgruppe ansehen"
     },
     "partnerTrack": {
       "title": "Ausgewählte Partnermakler ergänzen unser Team",
@@ -142,7 +256,8 @@
     "cta": {
       "title": "Sie planen einen Verkauf oder Kauf?",
       "text": "Starten Sie mit einer fundierten Ersteinschätzung und einem klaren Blick auf die nächsten Schritte.",
-      "label": "Kontakt aufnehmen"
+      "primary": "Kostenlose Bewertung starten",
+      "secondary": "Erstgespräch buchen"
     }
   },
   "PartnerAgentsPage": {
@@ -526,7 +641,6 @@
   "Testimonials": {
     "spotlightEyebrow": "Kundenstimme",
     "videoFallback": "Ihr Browser kann dieses Kundeninterview nicht abspielen.",
-    "prototypeNote": "Namen, Aussagen und Ergebnisse werden im Prototyp wie geliefert verwendet. Die dokumentierte Einwilligung bleibt Voraussetzung für die öffentliche Veröffentlichung.",
     "items": [
       {
         "id": "viktor-emter",
@@ -540,28 +654,28 @@
       {
         "id": "sandra-boerschlein",
         "name": "Sandra Börschlein",
-        "context": "Hausverkauf mit persönlicher Begleitung",
-        "quote": "Ich bin rundum begeistert von der Betreuung und dem Ablauf meines Hausverkaufs. Vom ersten Beratungsgespräch an fühlte ich mich bestens aufgehoben.",
-        "result": "Schneller, transparenter und stressfreier Hausverkauf",
+        "context": "Eigentumswohnung in Schwabach",
+        "quote": "Vom ersten Kennenlernen bis zum Verkauf meiner Wohnung habe ich mich von Herrn Karabacak und seinem Team sehr gut betreut gefühlt.",
+        "result": "Wohnung verkauft, nachdem der Privatverkauf nicht geklappt hatte",
         "alt": "Vorschaubild zur Verkaufsgeschichte von Sandra Börschlein",
         "video": true
       },
       {
-        "id": "markus-burkhard",
-        "name": "Markus Burkhard",
+        "id": "markus-burkhardt",
+        "name": "Markus Burkhardt",
         "context": "Maisonette in Zirndorf-Weiherhof",
         "quote": "Der Ablauf war klar, transparent und für mich ein echtes Rundum-sorglos-Paket.",
         "result": "Transparent begleiteter Immobilienverkauf",
-        "alt": "Vorschaubild zur Verkaufsgeschichte von Markus Burkhard",
+        "alt": "Vorschaubild zur Verkaufsgeschichte von Markus Burkhardt",
         "video": true
       },
       {
-        "id": "andres-gugel",
-        "name": "Andres Gugel",
-        "context": "Gewerbeimmobilie in einem anspruchsvollen Marktumfeld",
+        "id": "andreas-gugel",
+        "name": "Andreas Gugel",
+        "context": "Gewerbegrundstück in Zirndorf",
         "quote": "Zielorientiert, kompetent und zuverlässig – auch bei einem anspruchsvollen Verkaufsprozess war jederzeit ein persönlicher Ansprechpartner erreichbar.",
         "result": "Professionell begleiteter Verkauf einer Gewerbeimmobilie",
-        "alt": "Vorschaubild zur Verkaufsgeschichte von Andres Gugel",
+        "alt": "Vorschaubild zur Verkaufsgeschichte von Andreas Gugel",
         "video": true
       },
       {
@@ -1077,12 +1191,12 @@
   },
   "ValuationThankYou": {
     "metadata": {
-      "title": "Bewertungsprototyp abgeschlossen",
-      "description": "Bestätigung des lokalen Immonation Bewertungsprototyps."
+      "title": "Anfrage eingegangen",
+      "description": "Bestätigung Ihrer Bewertungsanfrage bei Immonation."
     },
-    "eyebrow": "Prototyp abgeschlossen",
-    "title": "Ihre Angaben wurden nicht versendet.",
-    "text": "Der Ablauf zeigt, wie sich die spätere Bewertung anfühlen kann. In dieser Designphase bleiben alle Angaben lokal in Ihrem Browser. Für ein echtes Gespräch erreichen Sie Immonation über die Kontaktseite.",
+    "eyebrow": "Anfrage eingegangen",
+    "title": "Vielen Dank für Ihre Angaben.",
+    "text": "Wir prüfen Ihre Angaben und melden uns persönlich bei Ihnen. Wenn Sie vorab etwas besprechen möchten, erreichen Sie uns über die Kontaktseite.",
     "contact": "Kontaktmöglichkeiten",
     "back": "Bewertung erneut ansehen"
   },
@@ -1170,13 +1284,13 @@
       {
         "heading": "Hosting",
         "paragraphs": [
-          "Diese Website wird bei einem externen Dienstleister gehostet. Personenbezogene Daten, die auf dieser Website erfasst werden, werden auf den Servern des Hosters gespeichert. [Hoster und Auftragsverarbeitungsvertrag vor Launch ergänzen]"
+          "Diese Website wird bei einem externen Dienstleister gehostet. Personenbezogene Daten, die auf dieser Website erfasst werden, werden auf den Servern des Hosters gespeichert."
         ]
       },
       {
         "heading": "Kontaktaufnahme & Formulare",
         "paragraphs": [
-          "Wenn Sie uns per Formular, E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b DSGVO). Für den Formularversand nutzen wir einen E-Mail-Dienstleister. [Resend-Details und AV-Vertrag vor Launch ergänzen]"
+          "Wenn Sie uns per Formular, E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b DSGVO). Für den Formularversand nutzen wir einen E-Mail-Dienstleister."
         ]
       },
       {
@@ -1191,6 +1305,7 @@
           "Auf der Social-Media-Seite und der Startseite binden wir Beiträge unserer eigenen Kanäle bei TikTok, Instagram und YouTube ein. Diese Einbettungen werden erst geladen, wenn Sie ein Video ausdrücklich starten (Zwei-Klick-Lösung). Die Vorschaubilder liegen auf unserem eigenen Server; bis zu Ihrem Klick wird keine Verbindung zu den Plattformen aufgebaut. Starten Sie ein Video, werden Ihre IP-Adresse, Browser- und Geräteinformationen an den jeweiligen Anbieter übertragen, und der Anbieter kann Informationen auf Ihrem Endgerät speichern oder auslesen. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie mit dem Start des Videos oder über „Alle Videos aktivieren“ erteilen und jederzeit für die Zukunft widerrufen können, indem Sie die gespeicherte Auswahl in Ihrem Browser löschen.",
           "Anbieter sind TikTok Technology Limited (Irland), Meta Platforms Ireland Limited (Instagram) und Google Ireland Limited (YouTube). Eine Übermittlung in Drittländer, insbesondere in die USA und im Fall von TikTok auch nach China, ist dabei nicht ausgeschlossen. YouTube-Videos binden wir über youtube-nocookie.com im erweiterten Datenschutzmodus ein. Es gelten die Datenschutzhinweise der Anbieter: TikTok (https://www.tiktok.com/legal/privacy-policy), Instagram (https://privacycenter.instagram.com/policy) und Google (https://policies.google.com/privacy).",
           "Auf der Finanzierungsseite binden wir Module unseres Finanzierungspartners Dr. Klein Privatkunden AG, Hansestraße 14, 23558 Lübeck, ein: Bauzinschart, Bauzinsrechner, Hauskreditrechner und ein Online-Banner. Die Module werden von immonation-gmbh.drklein-plattform.de geladen – erst, wenn Sie ein Modul einzeln freigeben oder über „Alle erlauben“ in das Laden externer Medien eingewilligt haben. Bis dahin wird keine Verbindung zu Dr. Klein aufgebaut. Nach dem Laden werden Ihre IP-Adresse, Browser- und Geräteinformationen an Dr. Klein übertragen, Dr. Klein kann Informationen auf Ihrem Endgerät speichern oder auslesen, und Angaben, die Sie in einen Rechner eingeben, verarbeitet Dr. Klein innerhalb des Moduls. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie jederzeit für die Zukunft widerrufen können, indem Sie die gespeicherte Auswahl in Ihrem Browser löschen. Es gilt die Datenschutzerklärung von Dr. Klein (https://www.drklein.de/datenschutz.html).",
+          "Im Fußbereich jeder Seite und auf der Bewertungsseite zeigen wir das Bewertungssiegel von ProvenExpert, einem Dienst der Expert Systems AG, Quedlinburger Straße 1, 10589 Berlin. Das Siegelbild wird direkt von images.provenexpert.com geladen, damit es den aktuellen Bewertungsstand zeigt. Dabei werden Ihre IP-Adresse sowie Browser- und Geräteinformationen an ProvenExpert übertragen. Rechtsgrundlage ist unser berechtigtes Interesse an einer aktuellen, unabhängigen Darstellung unserer Kundenbewertungen (Art. 6 Abs. 1 lit. f DSGVO). Es gilt die Datenschutzerklärung von ProvenExpert (https://www.provenexpert.com/de-de/datenschutzbestimmungen/).",
           "Der 360°-Rundgang wird ebenfalls erst nach Klick geladen. Links zu Google, Trustpilot, Instagram, TikTok und Facebook führen zu externen Anbietern mit eigenen Datenschutzbestimmungen.",
           "Aktuelle öffentliche Google-Bewertungen, die Gesamtbewertung und die Anzahl der Bewertungen rufen wir serverseitig direkt über die Google Business Profile API unseres eigenen Unternehmensprofils ab und zwischenspeichern sie auf unserem Server. Beim Abruf werden keine Daten von Websitebesuchern an Google übermittelt. Profilbilder der Rezensenten können direkt von Google eingebunden werden; dabei wird Ihre IP-Adresse an Google übertragen. Für Profilbilder und Ziellinks gilt die Datenschutzerklärung von Google (https://policies.google.com/privacy)."
         ]
@@ -1373,28 +1488,74 @@
   },
   "CareersPage": {
     "metadata": {
-      "title": "Karriere bei Immonation",
-      "description": "Karriere bei der Immonation GmbH in Zirndorf: Festanstellung im Immobilien- und Backoffice-Bereich oder freie Vertriebspartnerschaft mit 20 % Provision."
+      "title": "Karriere: Stellenangebote in Zirndorf bei Nürnberg",
+      "description": "Jobs bei der Immonation GmbH in Zirndorf: Immobilienmakler, Vertriebsassistenz, Marketing, Buchhaltung, Ausbildung, Content Creator und Bauzeichner in Festanstellung sowie eine Ausbildung zum Immobilienkaufmann."
     },
     "eyebrow": "Karriere",
-    "title": "Arbeiten bei Immonation",
-    "lede": "Ob Festanstellung oder freie Vertriebspartnerschaft: Wir wachsen in der Metropolregion Nürnberg und suchen Menschen, die Immobilien und Vertrieb lieben.",
-    "sections": [
-      {
-        "heading": "Festangestellte",
-        "paragraphs": [
-          "Wir besetzen laufend Positionen im Immobilien- und Backoffice-Bereich — von der Objektaufnahme über die Vermarktung bis zur Transaktionsvorbereitung. Konkrete Stellenausschreibungen veröffentlichen wir hier in Kürze."
-        ]
-      },
-      {
-        "heading": "Freie Vertriebspartner",
-        "paragraphs": [
-          "Sie konzentrieren sich auf Akquise und Vertrieb — Immonation übernimmt Administration, Branding, Unterlagen und die komplette Vermarktungsstruktur. Mit 20 Prozent Provision und einem eingespielten Team im Rücken.",
-          "Ideal für vertriebsstarke Menschen aus der Region mit Immobilienerfahrung oder eigener Kauf- und Verkaufserfahrung."
-        ]
-      }
-    ],
-    "note": "Detaillierte Stellenangebote und das vollständige Partner-Modell folgen. Bis dahin: Melden Sie sich direkt — wir freuen uns auf das Gespräch.",
+    "title": "Verstärken Sie unser Team in Zirndorf",
+    "lede": "Immonation ist seit 2017 inhabergeführt, kein Franchise, und vom F.A.Z. Institut als TOP Makler 2026 ausgezeichnet. Jedes Jahr begleiten wir über 60 Eigentümer in der Metropolregion Nürnberg bis zum Notartermin. Damit das so bleibt, suchen wir Menschen, die mitdenken, Verantwortung übernehmen und mit uns wachsen wollen.",
+    "answer": "Ob im Vertrieb, im Innendienst, im Marketing oder in der Buchhaltung: Bei uns arbeiten Sie in klaren Prozessen, mit modernen Werkzeugen und in einem Team, das sich gegenseitig unterstützt. Sechs Stellen sind unbefristete Festanstellungen in Vollzeit, dazu kommt ein Ausbildungsplatz zum Immobilienkaufmann, alle in unserem Büro in Zirndorf.",
+    "common": {
+      "eyebrow": "Bei jeder Stelle",
+      "title": "Was alle Stellen gemeinsam haben",
+      "items": [
+        {
+          "label": "Festes Team statt Einzelkämpfer",
+          "text": "Vertrieb, Innendienst, Marketing und Verwaltung arbeiten eng zusammen."
+        },
+        {
+          "label": "Klare Prozesse",
+          "text": "Jeder Verkauf folgt unserem 10-Schritte-System, damit jeder weiß, was als Nächstes kommt."
+        },
+        {
+          "label": "Moderne Werkzeuge",
+          "text": "onOffice, Video, 360°-Rundgänge, KI-Visualisierung und eine eigene Immobilien-KI."
+        },
+        {
+          "label": "Einarbeitung und Weiterbildung",
+          "text": "Strukturierte Einarbeitung und interne Schulungen."
+        },
+        {
+          "label": "Arbeitsplatz",
+          "text": "Büro in Zirndorf, Nürnberger Straße 18, gut erreichbar aus Nürnberg und Fürth."
+        },
+        {
+          "label": "Rahmen",
+          "text": "Unbefristete Festanstellung.",
+          "employmentOnly": true
+        }
+      ]
+    },
+    "openings": {
+      "eyebrow": "Offene Stellen",
+      "title": "Sieben Wege in unser Team",
+      "text": "Jede Stelle hat eine eigene Seite mit Aufgaben, Anforderungen und dem direkten Weg zur Bewerbung.",
+      "link": "Stelle ansehen",
+      "filled": "Aktuell besetzt"
+    },
+    "apply": {
+      "eyebrow": "Bewerbung",
+      "title": "Bewerbung in 5 Minuten",
+      "text": "Kein Anschreiben nötig: Schicken Sie uns Ihren Lebenslauf per E-Mail und nennen Sie die Stelle im Betreff. Wir melden uns persönlich bei Ihnen.",
+      "emailLabel": "Lebenslauf per E-Mail senden",
+      "phoneLabel": "Lieber anrufen",
+      "subject": "Bewerbung: {title}",
+      "generalSubject": "Bewerbung"
+    },
+    "detail": {
+      "hub": "Karriere",
+      "tasks": "Ihre Aufgaben",
+      "learn": "Was Sie lernen",
+      "profile": "Das bringen Sie mit",
+      "offer": "Das bieten wir",
+      "commonTitle": "Außerdem bei allen Stellen",
+      "employment": "Anstellung",
+      "location": "Arbeitsort",
+      "locationValue": "Nürnberger Straße 18, 90513 Zirndorf",
+      "filledNotice": "Diese Stelle ist aktuell besetzt. Schauen Sie sich gern unsere weiteren Stellen an.",
+      "back": "Alle Stellen",
+      "others": "Weitere Stellen bei Immonation"
+    },
     "agentTrack": {
       "eyebrow": "Bereits selbständig?",
       "title": "Das Partnermakler-Modell ist vermutlich der bessere Weg",
@@ -1402,9 +1563,215 @@
       "link": "Partnermakler-Modell ansehen"
     },
     "cta": {
-      "title": "Interesse geweckt?",
-      "text": "Erzählen Sie uns kurz, wer Sie sind und was Sie suchen — wir melden uns innerhalb eines Werktags.",
-      "primaryLabel": "Jetzt Kontakt aufnehmen"
+      "title": "Fragen vor der Bewerbung?",
+      "text": "Rufen Sie uns an oder schreiben Sie uns. Wir erzählen Ihnen gern, wie der Alltag in unserem Team aussieht.",
+      "primaryLabel": "Kontakt aufnehmen"
+    },
+    "jobs": {
+      "real-estate-agent": {
+        "title": "Immobilienmakler (m/w/d)",
+        "heading": "Immobilienmakler (m/w/d)",
+        "area": "Vertrieb",
+        "metaTitle": "Immobilienmakler (m/w/d) Festanstellung Nürnberg",
+        "metaDescription": "Immobilienmakler (m/w/d) in Festanstellung bei Immonation: Eigentümer in Nürnberg, Fürth, Erlangen und Zirndorf beraten, mit Innendienst, Marketing und Ingenieur im Rücken.",
+        "teaser": "Eigentümer vom ersten Gespräch bis zum Notartermin begleiten, mit einem ganzen Team im Rücken.",
+        "employment": "Unbefristete Festanstellung, Vollzeit",
+        "intro": "Sie begleiten Eigentümer in Nürnberg, Fürth, Erlangen und Zirndorf vom ersten Gespräch bis zum Notartermin und haben dabei ein ganzes Team im Rücken. Zur Verstärkung unseres Vertriebs suchen wir eine Maklerin oder einen Makler in Festanstellung.",
+        "tasks": [
+          "Erstgespräche und Bewertungstermine mit Eigentümern führen, Marktwert und Preisstrategie erarbeiten",
+          "Vermarktung steuern: Objektaufnahme, Exposé, Video und 360°-Rundgang gemeinsam mit unserem Team",
+          "Besichtigungen durchführen und Kaufinteressenten mit geprüfter Finanzierung auswählen",
+          "Preisverhandlungen führen und den Verkauf bis zur Schlüsselübergabe begleiten",
+          "Eigentümer regelmäßig und proaktiv über den Stand informieren",
+          "Neue Aufträge aus Empfehlungen, Netzwerk und Suchkunden gewinnen"
+        ],
+        "profile": [
+          "Erfahrung im Immobilienvertrieb oder eine kaufmännische Ausbildung, gern Immobilienkaufmann/-frau; auch Quereinsteiger mit Vertriebserfolg sind willkommen",
+          "Freude am Gespräch mit Menschen und an klarer, ehrlicher Beratung",
+          "Verhandlungsgeschick und eigenständige, strukturierte Arbeitsweise",
+          "Ortskenntnis in der Metropolregion Nürnberg",
+          "Führerschein Klasse B"
+        ],
+        "offer": [
+          "Vorqualifizierte Aufträge und ein Netzwerk aus über 8.000 registrierten Suchkunden",
+          "Innendienst, Marketing und Ingenieur im Haus: Sie konzentrieren sich auf Beratung und Verkauf",
+          "Weiterbildung nach § 34c GewO (20 Stunden in 3 Jahren) und interne Schulungen"
+        ],
+        "closing": "Sie wollen verkaufen, ohne Einzelkämpfer zu sein? Dann freuen wir uns auf Ihre Bewerbung."
+      },
+      "sales-assistant": {
+        "title": "Vertriebsassistenz Immobilien (m/w/d)",
+        "heading": "Vertriebs­assistenz (m/w/d)",
+        "area": "Innendienst",
+        "metaTitle": "Vertriebsassistenz Immobilien (m/w/d) Zirndorf",
+        "metaDescription": "Vertriebsassistenz (m/w/d) in Festanstellung bei Immonation in Zirndorf: Anfragen, Termine, Objektunterlagen und Notar koordinieren, damit unsere Makler beim Kunden sein können.",
+        "teaser": "Im Büro alle Fäden zusammenhalten, von der ersten Anfrage bis zum Notartermin.",
+        "employment": "Unbefristete Festanstellung, Vollzeit",
+        "intro": "Damit unsere Makler beim Kunden sein können, hält jemand im Büro alle Fäden zusammen. Zur Verstärkung unseres Innendienstes suchen wir eine Vertriebsassistenz, die Ordnung liebt und gern mit Menschen spricht.",
+        "tasks": [
+          "Anfragen von Eigentümern und Kaufinteressenten per Telefon und E-Mail beantworten und vorqualifizieren",
+          "Termine für Bewertungen, Besichtigungen und Notar koordinieren",
+          "Objektunterlagen beschaffen und prüfen: Grundbuch, Energieausweis, Teilungserklärung, Baupläne",
+          "Exposés vorbereiten und Inserate in onOffice und auf den Portalen pflegen",
+          "Kaufvertragsentwürfe mit dem Notariat abstimmen und Unterlagen für die Finanzierung zusammenstellen",
+          "Eigentümer und Interessenten über den Stand informieren, Suchprofile pflegen"
+        ],
+        "profile": [
+          "Kaufmännische Ausbildung, gern Immobilienkaufmann/-frau oder Bürokaufmann/-frau",
+          "Organisationstalent und sorgfältige Arbeitsweise, auch wenn viel gleichzeitig passiert",
+          "Freundliches, sicheres Auftreten am Telefon",
+          "Sicherer Umgang mit MS Office; onOffice-Kenntnisse sind ein Plus"
+        ],
+        "offer": [
+          "Abwechslungsreiche Aufgaben an der Schnittstelle von Vertrieb, Kunden und Notar",
+          "Strukturierte Einarbeitung in unsere Prozesse und onOffice",
+          "Arbeitsplatz in unserem Büro in Zirndorf",
+          "Entwicklungsmöglichkeit in den Vertrieb, wenn Sie das möchten"
+        ],
+        "closing": "Sie behalten den Überblick, wenn es hektisch wird? Dann sind Sie bei uns richtig."
+      },
+      "marketing-manager": {
+        "title": "Marketing Manager Immobilien (m/w/d)",
+        "heading": "Marketing Manager Immobilien (m/w/d)",
+        "area": "Marketing",
+        "metaTitle": "Marketing Manager Immobilien (m/w/d) Nürnberg",
+        "metaDescription": "Marketing Manager Immobilien (m/w/d) in Festanstellung bei Immonation: Social Media, Objektkampagnen, Website und SEO für eine ausgezeichnete regionale Marke.",
+        "teaser": "Marke und Objekte sichtbar machen, über Video, Social Media und Website.",
+        "employment": "Unbefristete Festanstellung, Vollzeit",
+        "intro": "Bei uns verkaufen sich Immobilien oft, bevor das Inserat online geht, weil Video, Social Media und Website zusammenspielen. Zur Verstärkung unseres Teams suchen wir jemanden, der unsere Marke und unsere Objekte sichtbar macht.",
+        "tasks": [
+          "Social-Media-Kanäle planen und betreuen: Instagram, TikTok, YouTube, LinkedIn",
+          "Objektkampagnen aufsetzen, auch bezahlte Anzeigen mit Zielgruppen-Steuerung",
+          "Website pflegen: Ratgeber-Beiträge, Referenzen, Stadtteil-Seiten, Kennzahlen",
+          "SEO und Sichtbarkeit in Google und KI-Suchen verbessern, Google-Unternehmensprofil pflegen",
+          "Mit dem Media-Team Videos, Fotos und Podcast-Inhalte planen und veröffentlichen",
+          "Print und Events betreuen, zum Beispiel unser Magazin REVIER und Broschüren",
+          "Erfolge messen und monatlich berichten"
+        ],
+        "profile": [
+          "Ausbildung oder Studium im Marketing, in der Kommunikation oder vergleichbare Praxis",
+          "Gefühl für Bild, Text und Marke; sichere Rechtschreibung",
+          "Erfahrung mit Social Media, Meta-Werbeanzeigen und Website-Systemen; Canva oder Adobe sind ein Plus",
+          "Grundwissen in SEO und Freude an Zahlen"
+        ],
+        "offer": [
+          "Echte Gestaltungsfreiheit für eine ausgezeichnete regionale Marke",
+          "Kurze Wege zur Geschäftsführung und schnelle Entscheidungen",
+          "Laufend neues Material aus echten Verkäufen: Videos, Referenzen, Kundenstimmen"
+        ],
+        "closing": "Sie wollen zeigen, was Immobilienmarketing heute kann? Dann bewerben Sie sich."
+      },
+      "accountant": {
+        "title": "Buchhalter (m/w/d)",
+        "heading": "Buchhalter (m/w/d)",
+        "area": "Verwaltung",
+        "metaTitle": "Buchhalter (m/w/d) Zirndorf bei Nürnberg",
+        "metaDescription": "Buchhalter (m/w/d) in Festanstellung bei Immonation in Zirndorf: Finanzbuchhaltung, Provisionsrechnungen und Abschlüsse für eine Unternehmensgruppe aus drei Gesellschaften.",
+        "teaser": "Rechnungen, Provisionen und Zahlungen für eine Gruppe aus drei Gesellschaften in Ordnung halten.",
+        "employment": "Unbefristete Festanstellung, Vollzeit",
+        "intro": "Hinter jedem Verkauf stehen Rechnungen, Provisionen und Zahlungen, und hinter Immonation eine Unternehmensgruppe aus drei Gesellschaften. Zur Verstärkung unserer Verwaltung suchen wir eine Buchhalterin oder einen Buchhalter, die oder der den Zahlen Ordnung gibt.",
+        "tasks": [
+          "Laufende Finanzbuchhaltung für die Gesellschaften der Gruppe: Kreditoren, Debitoren, Bank",
+          "Provisionsrechnungen an Käufer, Verkäufer und Partnermakler erstellen und den Zahlungseingang überwachen",
+          "Mahnwesen und offene Posten im Blick behalten",
+          "Abrechnung der Mitarbeiter- und Partnerprovisionen vorbereiten",
+          "Monats- und Jahresabschluss sowie Umsatzsteuer-Voranmeldung mit dem Steuerberater vorbereiten",
+          "Buchhaltung für den eigenen Immobilienbestand: Mieten, Nebenkosten, Instandhaltung"
+        ],
+        "profile": [
+          "Kaufmännische Ausbildung mit Weiterbildung zum Finanzbuchhalter oder mehrjährige Erfahrung in der Buchhaltung",
+          "Sicherer Umgang mit DATEV oder vergleichbarer Software und Excel",
+          "Zuverlässigkeit, Diskretion und genaues Arbeiten",
+          "Erfahrung mit Immobilien oder mehreren Gesellschaften ist ein Plus"
+        ],
+        "offer": [
+          "Abwechslung zwischen Vermittlung, Bestand und Holding",
+          "Enge Zusammenarbeit mit Geschäftsführung und Steuerberater"
+        ],
+        "closing": "Bei Ihnen stimmt die Bilanz? Dann passen wir zusammen."
+      },
+      "apprenticeship": {
+        "title": "Ausbildung Immobilienkaufmann/-frau (m/w/d)",
+        "heading": "Ausbildung zum Immobilien­kaufmann (m/w/d)",
+        "area": "Ausbildung",
+        "metaTitle": "Ausbildung Immobilienkaufmann/-frau (m/w/d) Nürnberg",
+        "metaDescription": "Ausbildung zum Immobilienkaufmann / zur Immobilienkauffrau (m/w/d) bei Immonation in Zirndorf: drei Jahre Verkauf, Bewertung und Verwaltung an echten Fällen.",
+        "teaser": "In drei Jahren Verkauf, Bewertung und Verwaltung lernen, an echten Fällen statt nur in der Theorie.",
+        "employment": "Duale Ausbildung, 3 Jahre, Vollzeit",
+        "intro": "Ausbildung zum Immobilienkaufmann / zur Immobilienkauffrau (m/w/d): Wir bilden unsere Verstärkung von morgen selbst aus. In drei Jahren lernen Sie alles rund um Verkauf, Bewertung und Verwaltung von Immobilien, nicht nur in der Theorie, sondern an echten Fällen.",
+        "tasks": [
+          "Bewertung und Vermarktung von Immobilien, von der Objektaufnahme bis zum Notartermin",
+          "Kundenberatung am Telefon, im Büro und bei Besichtigungen",
+          "Arbeit mit onOffice, Exposés, Portalen und Social Media",
+          "Grundlagen der Verwaltung über unseren eigenen Immobilienbestand",
+          "Unterstützung bei Berufsschule und Prüfungsvorbereitung"
+        ],
+        "profile": [
+          "Mittlere Reife, Fachabitur oder Abitur",
+          "Interesse an Immobilien, Menschen und Zahlen",
+          "Zuverlässigkeit und Lust, Verantwortung zu übernehmen"
+        ],
+        "offer": [
+          "Feste Ansprechpartner in jedem Bereich",
+          "Gute Chancen auf Übernahme in Vertrieb, Innendienst oder Verwaltung"
+        ],
+        "closing": "Starten Sie Ihre Karriere dort, wo Immobilien wirklich verkauft werden."
+      },
+      "content-creator": {
+        "title": "Content Creator Foto & Video (m/w/d)",
+        "heading": "Content Creator Foto & Video (m/w/d)",
+        "area": "Media",
+        "metaTitle": "Content Creator Foto & Video Immobilien (m/w/d)",
+        "metaDescription": "Content Creator Foto & Video (m/w/d) in Festanstellung bei Immonation: Immobilienfotos, Objektvideos, Drohnenaufnahmen, 360°-Rundgänge und Social-Media-Clips.",
+        "teaser": "Immobilien als Film, 360°-Rundgang und Social-Media-Clip ins beste Licht setzen.",
+        "employment": "Unbefristete Festanstellung, Vollzeit",
+        "intro": "Unsere Objekte zeigen wir als Film, als 360°-Rundgang und als Social-Media-Clip, statt als langweiliges Portal-Inserat. Zur Verstärkung unseres Media-Teams suchen wir jemanden, der Immobilien ins beste Licht setzt.",
+        "tasks": [
+          "Immobilienfotos, Objektvideos und Drohnenaufnahmen bei Objektterminen erstellen",
+          "360°-Rundgänge aufnehmen und für die Veröffentlichung vorbereiten",
+          "Kurzvideos für Instagram, TikTok und YouTube schneiden, auch Kundenstimmen und Verkaufsglocke",
+          "KI-Visualisierungen und Bildbearbeitung umsetzen",
+          "Beim Podcast und bei Firmenvideos mitwirken"
+        ],
+        "profile": [
+          "Erfahrung in Foto und Video, gern mit Portfolio",
+          "Sicherer Umgang mit Kamera, Schnittsoftware und Licht; Drohnenführerschein ist ein Plus",
+          "Gespür für Social-Media-Formate und Trends",
+          "Führerschein Klasse B"
+        ],
+        "offer": [
+          "Jede Woche neue Objekte und Motive in der ganzen Region",
+          "Ihre Arbeit ist direkt sichtbar und verkauft Immobilien"
+        ],
+        "closing": "Sie erzählen Geschichten mit Bildern? Zeigen Sie uns Ihr Portfolio."
+      },
+      "draughtsperson": {
+        "title": "Bauzeichner / Technischer Zeichner (m/w/d)",
+        "heading": "Bauzeichner / Technischer Zeichner (m/w/d)",
+        "area": "Technik",
+        "metaTitle": "Bauzeichner / Technischer Zeichner (m/w/d) Nürnberg",
+        "metaDescription": "Bauzeichner / Technischer Zeichner (m/w/d) für Grundrisse und Wohnflächen bei Immonation: Aufmaß vor Ort, CAD-Grundrisse und Wohnflächenberechnung nach Wohnflächenverordnung.",
+        "teaser": "Aufmaß vor Ort, bemaßte Grundrisse und Wohnflächen nach Wohnflächenverordnung.",
+        "employment": "Unbefristete Festanstellung, Vollzeit",
+        "intro": "Technischer Zeichner / Bauzeichner (m/w/d) für Grundrisse und Wohnflächen: Präzise Grundrisse und zertifizierte Wohnflächen sind bei uns Standard, damit kein Quadratmeter verloren geht und die Finanzierung des Käufers durchläuft. Zur Verstärkung unseres Ingenieur-Teams suchen wir eine technische Fachkraft.",
+        "tasks": [
+          "Aufmaß vor Ort und Erstellung bemaßter Grundrisse",
+          "Wohn- und Nutzflächenberechnung nach Wohnflächenverordnung",
+          "Prüfung von Bauunterlagen, Bauakten und Teilungserklärungen",
+          "Unterstützung bei der Einschätzung von Bebaubarkeit und Grundstücksteilung",
+          "Grafische Aufbereitung für Exposés"
+        ],
+        "profile": [
+          "Ausbildung als Bauzeichner/-in oder technische Systemplanung, oder Studium Architektur bzw. Bauingenieurwesen",
+          "Sicherer Umgang mit CAD-Software",
+          "Genaues Arbeiten und Freude an Terminen vor Ort"
+        ],
+        "offer": [
+          "Abwechslungsreiche Objekte vom Apartment bis zum Mehrfamilienhaus",
+          "Enge Zusammenarbeit mit Vertrieb und Geschäftsführung"
+        ],
+        "closing": "Bei Ihnen stimmt jeder Zentimeter? Dann freuen wir uns auf Sie."
+      }
     }
   },
   "ReferrersPage": {
@@ -1472,7 +1839,7 @@
       "success": "Vielen Dank. Ihr Tipp ist eingegangen; eine Bestätigung wurde an Ihre E-Mail-Adresse gesendet.",
       "successWithoutConfirmation": "Vielen Dank. Ihr Tipp ist eingegangen. Falls keine E-Mail ankommt, prüfen Sie bitte den Spam-Ordner oder melden Sie sich telefonisch.",
       "error": "Der Tipp konnte gerade nicht gesendet werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns telefonisch.",
-      "unavailable": "Der E-Mail-Versand ist noch nicht konfiguriert. Bitte kontaktieren Sie uns vorübergehend telefonisch oder über die Kontaktseite."
+      "unavailable": "Ihre Nachricht konnte gerade nicht gesendet werden. Bitte rufen Sie uns an oder nutzen Sie die Kontaktseite."
     },
     "safeguards": {
       "title": "Was vor der Vermittlung geklärt wird",
@@ -1578,9 +1945,15 @@
     "handbook": {
       "eyebrow": "Immonation Handbuch",
       "title": "Der klare Leitfaden für einen gut vorbereiteten Immobilienverkauf.",
-      "text": "Das Handbuch bündelt die entscheidenden Schritte, Unterlagen und Fragen vor dem Verkauf. Damit es aktuell bleibt und passend eingeordnet werden kann, stellen wir es nicht als öffentlichen Download bereit.",
-      "accessTitle": "Persönlich statt öffentlicher Download",
-      "accessText": "Nennen Sie uns Ihre Kontaktdaten und Ihre Situation. Anschließend erhalten Sie das Handbuch über einen kontrollierten E-Mail-Versand."
+      "text": "Das Handbuch führt Sie durch die entscheidenden Schritte vor dem Verkauf: welche Unterlagen Sie brauchen und welche Fragen Sie vorab klären sollten. So starten Sie gut vorbereitet in Ihren Verkauf.",
+      "accessTitle": "Kommt persönlich per E-Mail",
+      "accessText": "Name, E-Mail-Adresse und Ihre Situation – mehr brauchen wir nicht. Wir schicken Ihnen das Handbuch dann direkt in Ihr Postfach.",
+      "cover": {
+        "label": "Buchcover: Immonation Handbuch – So verkaufen wir Ihre Immobilie mit System",
+        "eyebrow": "Immonation · Handbuch",
+        "title": "So verkaufen wir Ihre Immobilie mit System",
+        "subtitle": "Schritte · Unterlagen · Fragen vor dem Verkauf"
+      }
     }
   },
   "HandbookRequest": {
@@ -1599,8 +1972,7 @@
     "consent": "Ich stimme der Verarbeitung meiner Angaben gemäß der",
     "privacyLink": "Datenschutzerklärung",
     "submit": "Handbuch anfordern",
-    "success": "Vielen Dank. Ihre Anfrage ist vorgemerkt.",
-    "prototypeNote": "Der E-Mail-Versand ist in dieser Vorschau noch nicht angebunden. Das Handbuch bleibt bis zur späteren, kontrollierten Zustellung nicht öffentlich zugänglich."
+    "success": "Vielen Dank. Ihre Anfrage ist vorgemerkt."
   },
   "Audience": {
     "sellerCta": "Kostenlose Bewertung starten",
@@ -1641,9 +2013,9 @@
     "proof": {
       "eyebrow": "Lokal verankert · messbar wirksam",
       "exampleLabels": {
-        "reviews": "Beispielbewertungen",
-        "sales": "Beispielobjekte",
-        "volume": "Investment-Beispiele",
+        "reviews": "Bewertungen",
+        "sales": "Verkaufte Objekte",
+        "volume": "Investments",
         "search": "Kundenstimmen"
       },
       "trailBadges": {
@@ -1840,7 +2212,7 @@
     "references": {
       "eyebrow": "Ausgewählte Referenzen",
       "title": "Referenzen aus Ihrer Nachbarschaft",
-      "link": "Alle 29 Referenzobjekte →"
+      "link": "Alle 31 Referenzobjekte →"
     },
     "difference": {
       "eyebrow": "Darum Immonation",
@@ -2045,7 +2417,7 @@
       "verifiedProfile": "Verifiziertes Profil bei Maklersieger",
       "sealAlt": "Siegel „Verifizierter Makler“ von maklersieger.de für die Immonation GmbH",
       "sealNote": "Unabhängig geprüftes Maklerprofil. Das Siegel ist als lokale Kopie eingebunden — kein externes Tracking.",
-      "asOf": "Stand: August 2026",
+      "asOf": "Stand: September 2026",
       "portals": [
         {
           "id": "google",
@@ -2138,7 +2510,6 @@
       "eyebrow": "Kundenstimmen im Video",
       "title": "Vier persönliche Perspektiven auf die Zusammenarbeit",
       "text": "Kundinnen und Kunden erzählen selbst, wie sie Beratung, Kommunikation und Verkauf erlebt haben. Alle vier freigegebenen Gespräche können direkt angesehen werden.",
-      "comingSoon": "Video folgt",
       "items": [
         {
           "id": "viktor-emter",
@@ -2148,10 +2519,10 @@
           "available": true
         },
         {
-          "id": "markus-burkhard",
-          "name": "Markus Burkhard",
+          "id": "markus-burkhardt",
+          "name": "Markus Burkhardt",
           "title": "Kundenstimme aus Zirndorf-Weiherhof",
-          "alt": "Vorschaubild für die Kundenstimme von Markus Burkhard",
+          "alt": "Vorschaubild für die Kundenstimme von Markus Burkhardt",
           "available": true
         },
         {
@@ -2162,10 +2533,10 @@
           "available": true
         },
         {
-          "id": "andres-gugel",
-          "name": "Andres Gugel",
+          "id": "andreas-gugel",
+          "name": "Andreas Gugel",
           "title": "Gewerbeverkauf in einem anspruchsvollen Markt",
-          "alt": "Vorschaubild zum Kundeninterview mit Andres Gugel",
+          "alt": "Vorschaubild zum Kundeninterview mit Andreas Gugel",
           "available": true
         }
       ]
@@ -2241,11 +2612,11 @@
       "title": "Sie suchen statt verkaufen?",
       "subtitle": "Aktuell veröffentlichte Häuser, Wohnungen und Anlageobjekte — automatisch mit unserem führenden Immobiliensystem synchronisiert.",
       "providerNotice": "Live-Bestand aus onOffice; Verfügbarkeit bitte vor einer Anreise bestätigen.",
-      "providerNotConfigured": "Der Live-Bestand ist in dieser Umgebung noch nicht verbunden.",
+      "providerNotConfigured": "Aktuell zeigen wir hier keine Angebote.",
       "liveCount": "{count, plural, =0 {keine veröffentlichten Objekte} one {# veröffentlichtes Objekt} other {# veröffentlichte Objekte}}",
       "unavailableTitle": "Aktuelle Angebote sind gerade nicht abrufbar",
       "providerErrorText": "Die Verbindung zu onOffice konnte nicht bestätigt werden. Bitte versuchen Sie es später erneut oder sprechen Sie uns direkt an.",
-      "providerNotConfiguredText": "Es werden bewusst keine Demo-Objekte als echte Angebote ausgegeben. Nach Freischaltung der onOffice-Verbindung erscheint hier ausschließlich der bestätigte Live-Bestand.",
+      "providerNotConfiguredText": "Ein Suchauftrag verbindet Sie früh mit passenden Immobilien, oft schon vor der Veröffentlichung.",
       "emptyTitle": "Derzeit ist kein Objekt öffentlich verfügbar",
       "emptyText": "Viele Immobilien werden bereits über vorgemerkte Suchkunden vermittelt. Legen Sie gern einen Suchauftrag an.",
       "priceOnRequest": "Preis auf Anfrage",
@@ -2254,12 +2625,9 @@
         "available": "Verfügbar",
         "reserved": "Reserviert"
       },
-      "prototypeNotice": "Designprototyp: Die folgenden Angebote, Filter und Exposé-Aktionen sind Beispiele und nicht live.",
-      "searchLabel": "Beispielsuche",
       "searchPlaceholder": "Ort, Postleitzahl oder Objekt-ID",
       "filters": "Filter",
       "search": "Suchen",
-      "sampleCount": "3 Beispielobjekte",
       "ctaAll": "Alle Angebote",
       "ctaSearch": "Suchauftrag anlegen",
       "newBadge": "Neu",
@@ -2303,8 +2671,7 @@
       "financing": {
         "eyebrow": "Finanzierung einordnen",
         "title": "Mit Dr. Klein als benanntem Finanzierungspartner.",
-        "text": "Kaufinteressenten erhalten auf Wunsch eine separate Orientierung zur Finanzierung. Der Prototyp zeigt die Einbindung als klar abgegrenzten Partnerweg.",
-        "prototypeNote": "Partnerstatus und finale öffentliche Formulierung bleiben vor dem Launch zu bestätigen."
+        "text": "Kaufinteressenten erhalten auf Wunsch eine separate Orientierung zur Finanzierung."
       }
     },
     "clientSections": {
@@ -2433,7 +2800,7 @@
         "link": "Alle Objekte & Filter →",
         "rooms": "Zimmer",
         "emptyTitle": "Derzeit kein öffentliches Objekt",
-        "emptyText": "Wir zeigen hier ausschließlich den bestätigten onOffice-Bestand und keine Demo-Angebote. Ein Suchauftrag kann Sie frühzeitig mit passenden Immobilien verbinden.",
+        "emptyText": "Viele Objekte vergeben wir bereits vor der Veröffentlichung. Ein Suchauftrag verbindet Sie früh mit passenden Immobilien.",
         "areaOnRequest": "Fläche auf Anfrage",
         "roomsOnRequest": "Zimmer auf Anfrage",
         "priceOnRequest": "Preis auf Anfrage",
@@ -2993,7 +3360,12 @@
     "claimText": "Direktquellen und Aggregate sind getrennt ausgewiesen. Ein Klick öffnet das Originalprofil.",
     "portals": {
       "title": "Jedes Profil ist öffentlich einsehbar",
-      "intro": "Google, Trustpilot, Immowelt, 11880 und golocal zählen eigene Einträge. ProvenExpert, Jacasa, Wer kennt den Besten, Trustlocal und KennstDuEinen bündeln Bewertungen aus anderen Quellen."
+      "intro": "Google, Trustpilot, Immowelt, 11880 und golocal zählen eigene Einträge. ProvenExpert, Jacasa, Wer kennt den Besten, Trustlocal und KennstDuEinen bündeln Bewertungen aus anderen Quellen.",
+      "marquee": {
+        "label": "Bewertungsprofile",
+        "pause": "Laufband anhalten",
+        "play": "Laufband starten"
+      }
     },
     "quotes": {
       "title": "Originalstimmen aus abgeschlossenen Verkäufen",
@@ -3017,8 +3389,8 @@
     },
     "seals": {
       "title": "Geprüfte Makler-Siegel",
-      "intro": "Drei unabhängige Stellen führen ein öffentliches Profil. Die Siegel liegen als lokale Kopie vor, ohne externes Tracking.",
-      "note": "Maklersieger prüft das Maklerprofil. Makler-Siegel.de zeichnet geprüfte Immobilienexperten aus. ProvenExpert zeigt Google-Bewertungen in einem eigenen Profil.",
+      "intro": "Drei unabhängige Stellen führen ein öffentliches Profil. Die Siegel von Maklersieger und Makler-Siegel.de liegen als lokale Kopie vor. Das ProvenExpert-Siegel kommt live von ProvenExpert, damit es immer den aktuellen Stand zeigt.",
+      "note": "Maklersieger prüft das Maklerprofil. Makler-Siegel.de zeichnet geprüfte Immobilienexperten aus. ProvenExpert sammelt Kundenbewertungen in einem eigenen Profil.",
       "maklersieger": {
         "title": "Maklersieger",
         "text": "Verifiziertes Maklerprofil, unabhängig bewertet für den Raum Nürnberg.",
@@ -3033,8 +3405,8 @@
       },
       "provenexpert": {
         "title": "ProvenExpert",
-        "text": "Das ProvenExpert-Profil bündelt Google-Bewertungen. Der Link führt zur Originalseite.",
-        "alt": "ProvenExpert-Profil der Immonation GmbH Zirndorf",
+        "text": "Das Siegel kommt direkt von ProvenExpert und aktualisiert sich mit jeder neuen Bewertung. Der Link führt zum Originalprofil.",
+        "alt": "Bewertungssiegel von ProvenExpert für die Immonation GmbH",
         "open": "Profil öffnen"
       }
     },
@@ -3067,12 +3439,12 @@
   },
   "TestimonialsPage": {
     "metadata": {
-      "title": "Kundenstimmen und Erfahrungen",
-      "description": "Originale Kundenbewertungen zur Zusammenarbeit mit Immonation beim Immobilienverkauf in der Metropolregion Nürnberg."
+      "title": "Kundenstimmen & Erfahrungen mit Immonation | Immobilienmakler Nürnberg",
+      "description": "Echte Erfahrungen von Eigentümern, die mit Immonation verkauft haben – im Video und im Originaltext, mit Quelle und Datum. {rating} von 5 Sternen bei Google."
     },
     "eyebrow": "Kundenstimmen",
-    "title": "Was Eigentümer über die Zusammenarbeit sagen.",
-    "lede": "{rating} von 5 Sternen aus {count} Google-Bewertungen: Lesen Sie dokumentierte Originalstimmen aus echten Verkaufsprozessen.",
+    "title": "Kundenstimmen: Was Eigentümer über ihren Verkauf sagen",
+    "lede": "Hören und lesen Sie, wie Eigentümer ihren Verkauf mit Immonation erlebt haben – ungeschönt, mit Name, Quelle und Datum. Jede Stimme lässt sich im Original nachprüfen.",
     "source": {
       "google": "Google Maps",
       "golocal": "golocal"
@@ -3092,26 +3464,97 @@
       "curated": "Die gezeigten Originalstimmen stammen aus dokumentierten öffentlichen Bewertungen und werden nach Veröffentlichungsdatum sortiert. Der vollständige aktuelle Bestand ist auf Google Maps einsehbar."
     },
     "faq": {
-      "title": "Häufige Fragen zu unseren Kundenstimmen",
+      "title": "Häufige Fragen",
       "items": [
         {
-          "question": "Sind die Bewertungen echt?",
-          "answer": "Ja. Jede gezeigte Stimme stammt aus einem dokumentierten öffentlichen Bewertungsprofil. Name, Quelle und Veröffentlichungsdatum werden direkt an der Bewertung genannt."
+          "question": "Sind alle Kundenstimmen echt?",
+          "answer": "Ja. Jede Stimme stammt aus einem öffentlichen Profil oder einem freigegebenen Interview und ist mit Quelle verlinkt."
         },
         {
-          "question": "Wie werden die Bewertungen ausgewählt?",
-          "answer": "Aktuelle öffentliche Google-Bewertungen kommen direkt aus dem Google-Unternehmensprofil der Immonation GmbH. Ergänzend zeigen wir dokumentierte Originalbewertungen; die gemeinsame Liste wird nach Datum sortiert."
+          "question": "Warum zeigen Sie nicht alle Bewertungen?",
+          "answer": "Alle Google-Bewertungen sind über den Link vollständig einsehbar; hier zeigen wir eine Auswahl mit Kontext."
         },
         {
-          "question": "Wo kann ich alle Google-Bewertungen lesen?",
-          "answer": "Über den Link auf dieser Seite gelangen Sie direkt zum öffentlichen Google-Maps-Profil der Immonation GmbH mit dem vollständigen aktuellen Bewertungsbestand."
+          "question": "Kann ich mit einem früheren Kunden sprechen?",
+          "answer": "Auf Wunsch stellen wir den Kontakt her, wenn der Kunde zustimmt."
         }
       ]
+    },
+    "video": {
+      "title": "Im Video"
+    },
+    "situations": {
+      "title": "Nach Situation",
+      "filters": {
+        "situation": "Situation",
+        "type": "Objektart",
+        "place": "Ort",
+        "all": "Alle",
+        "reset": "Filter zurücksetzen"
+      },
+      "items": {
+        "private-attempt": "Nach privatem Verkaufsversuch",
+        "house-sale": "Hausverkauf",
+        "apartment-sale": "Wohnungsverkauf",
+        "multi-family-commercial": "Mehrfamilienhaus / Gewerbe",
+        "inheritance": "Erbe"
+      },
+      "types": {
+        "house": "Haus",
+        "apartment": "Wohnung",
+        "land": "Grundstück",
+        "commercial": "Gewerbe"
+      },
+      "listLabel": "Kundenstimmen",
+      "empty": "Für diese Auswahl ist noch keine Kundenstimme veröffentlicht."
+    },
+    "voice": {
+      "objects": {
+        "viktor-emter": "Wohnung",
+        "sandra-boerschlein": "Eigentumswohnung",
+        "ella-stoss": "Haus",
+        "markus-burkhardt": "Maisonette",
+        "thomas-hermann": "Kleine Wohnung",
+        "markus-biegel": "Mehrfamilienhaus",
+        "andreas-gugel": "Gewerbegrundstück",
+        "herr-sippel": "Geerbte Doppelhaushälfte"
+      },
+      "source": {
+        "google": "Google-Bewertung",
+        "video": "Video-Interview",
+        "story": "Kundengeschichte"
+      },
+      "openSource": "Original ansehen",
+      "watchVideo": "Video ansehen",
+      "reference": "Zur Referenz",
+      "expand": "Ganze Stimme lesen",
+      "collapse": "Stimme einklappen"
+    },
+    "highlights": {
+      "title": "Was Kunden besonders oft hervorheben",
+      "items": [
+        "Erreichbarkeit und regelmäßige Information",
+        "Exposé, Video und virtueller Rundgang",
+        "Strukturierter Ablauf bis zum Notar",
+        "Ehrliche Preiseinschätzung"
+      ]
+    },
+    "feedback": {
+      "title": "Ihre Meinung zählt",
+      "text": "Sie haben mit uns verkauft? Wir freuen uns über Ihre Bewertung bei Google.",
+      "button": "Bewertung bei Google schreiben"
+    },
+    "links": {
+      "label": "Weiterlesen",
+      "reviews": "Bewertungen",
+      "references": "Referenzen",
+      "valuation": "Kostenlose Bewertung"
     },
     "cta": {
       "title": "Ihr Verkauf soll die nächste gute Geschichte werden?",
       "text": "Starten Sie mit einer kostenlosen Bewertung und lernen Sie unser Vorgehen unverbindlich kennen.",
-      "label": "Kostenlose Bewertung starten"
+      "label": "Kostenlose Bewertung starten",
+      "secondary": "Erstgespräch buchen"
     }
   },
   "StagingPage": {
@@ -3345,13 +3788,12 @@
   },
   "LandValuePage": {
     "metadata": {
-      "title": "Bodenrichtwert Nürnberg, Fürth & Erlangen 2026",
-      "description": "Aktuelle Bodenrichtwerte für Nürnberg, Fürth, Erlangen, Zirndorf & Schwabach – was sie aussagen und was Ihr Grundstück wirklich wert ist."
+      "description": "Bodenrichtwerte in Nürnberg, Fürth, Erlangen, Zirndorf und Schwabach: wo Sie sie finden, was sie über den Wert Ihres Grundstücks aussagen und warum der Verkaufspreis abweichen kann."
     },
     "hero": {
       "eyebrow": "Immobilienmarkt",
-      "title": "Bodenrichtwerte in der Metropolregion Nürnberg",
-      "lede": "Der Bodenrichtwert ist der amtliche Startpunkt jeder Grundstücksbewertung – aber nie das Ergebnis. Wir zeigen Ihnen, was die aktuellen Werte für Ihre Immobilie konkret bedeuten."
+      "title": "Bodenrichtwerte in Nürnberg und der Region",
+      "lede": "Der Bodenrichtwert ist der durchschnittliche Lagewert eines Quadratmeters Bauland, ermittelt vom Gutachterausschuss aus tatsächlich bezahlten Kaufpreisen. Er ist ein guter Ausgangspunkt – aber nicht der Preis, den Ihr Grundstück erzielt."
     },
     "answer": "Der Bodenrichtwert ist ein durchschnittlicher Lagewert je Quadratmeter Grund, den der Gutachterausschuss aus tatsächlichen Kaufverträgen ableitet. Er gilt für ein ganzes Gebiet – nicht für Ihr konkretes Grundstück. Ob Ihr Grundstück darüber oder darunter liegt, entscheiden Zuschnitt, Erschließung, Baurecht, Altlasten und Nachfrage.",
     "values": {
@@ -3416,20 +3858,20 @@
       "title": "Häufige Fragen zum Bodenrichtwert",
       "items": [
         {
-          "question": "Was ist der Bodenrichtwert?",
-          "answer": "Ein amtlicher, durchschnittlicher Lagewert je Quadratmeter Grundstücksfläche, den der Gutachterausschuss aus echten Kaufverträgen ermittelt. Er dient der Orientierung und ist kein Verkaufspreis."
-        },
-        {
           "question": "Wo finde ich den Bodenrichtwert für mein Grundstück?",
-          "answer": "Über das Portal BORIS Bayern oder direkt beim Gutachterausschuss der jeweiligen Stadt bzw. des Landkreises. Wir schlagen den Wert für Ihre Adresse gern im Erstgespräch nach."
+          "answer": "Kostenlos bei BORIS Bayern oder beim zuständigen Gutachterausschuss."
         },
         {
-          "question": "Ist mein Grundstück den Bodenrichtwert wert?",
-          "answer": "Nicht automatisch. Zuschnitt, Erschließung, Baurecht und Nachfrage verschieben den realen Wert nach oben oder unten – teils erheblich. Zwei benachbarte Grundstücke können unterschiedlich viel wert sein."
+          "question": "Ist der Bodenrichtwert der Verkaufspreis?",
+          "answer": "Nein. Er ist ein Durchschnittswert; Zuschnitt, Baurecht und Lage im Detail verändern den Preis."
         },
         {
-          "question": "Wie oft wird der Bodenrichtwert aktualisiert?",
-          "answer": "In der Regel alle zwei Jahre zum Stichtag 31. Dezember, in vielen Kommunen inzwischen jährlich. Die aktuellen Werte veröffentlichen die Gutachterausschüsse."
+          "question": "Wie oft werden Bodenrichtwerte aktualisiert?",
+          "answer": "In Bayern in der Regel alle zwei Jahre."
+        },
+        {
+          "question": "Spielt der Bodenrichtwert für die Grundsteuer eine Rolle?",
+          "answer": "Im bayerischen Flächenmodell nicht direkt; maßgeblich sind Flächen und Nutzung."
         }
       ]
     },
@@ -3437,7 +3879,7 @@
       "title": "Was ist Ihr Grundstück wirklich wert?",
       "text": "Wir ordnen den amtlichen Bodenrichtwert ein, bewerten Gebäude und Lage zusammen und geben Ihnen eine belastbare Einschätzung – kostenlos und vor Ort.",
       "primary": "Kostenlose Bewertung starten",
-      "secondary": "Erstgespräch vereinbaren"
+      "secondary": "Erstgespräch buchen"
     }
   },
   "FinancingPage": {
@@ -3628,20 +4070,6 @@
     "title": "REVIER – das Immobilienmagazin für den Großraum Nürnberg",
     "text": "Ausgewählte, echte Verkäufe aus Nürnberg, Fürth, Erlangen, Zirndorf und Forchheim – und die Geschichten dahinter. Blättern Sie wie in einem gedruckten Heft: mit einem Klick auf die rechte oder linke Seite, über die Pfeile oder die Pfeiltasten Ihrer Tastatur.",
     "cta": "Eigene Verkaufssituation besprechen",
-    "points": [
-      {
-        "title": "Gemachte Projekte",
-        "text": "Konkrete Beispiele statt Behauptungen: Objekte, Ausgangslagen und Ergebnisse aus der Region."
-      },
-      {
-        "title": "Unsere Haltung",
-        "text": "Realistische Preise, saubere Vorbereitung und Vermarktung, die Käufer ernsthaft qualifiziert."
-      },
-      {
-        "title": "Online blättern",
-        "text": "Per Klick, Pfeiltasten oder Vollbildansicht direkt durch die Ausgabe lesen."
-      }
-    ],
     "reader": {
       "label": "Online-Magazin REVIER durchblättern",
       "previous": "Vorherige Seite",
@@ -4246,7 +4674,7 @@
     "eyebrow": "Ratgeber & Wissen",
     "title": "Antworten für die nächste Immobilienentscheidung.",
     "lede": "Vom ersten Verkaufsplan bis zur lokalen Einordnung: Finden Sie Leitfäden, FAQ, regionale Orientierung und geprüfte Ressourcen an einem Ort.",
-    "answer": "Der Immonation Wissensbereich bündelt Inhalte für Eigentümer, Käufer und Bewerber. Einstiegspunkte führen direkt zu vertiefenden Leitfäden, konkreten Seiten und — sobald geprüft — passenden Downloads.",
+    "answer": "Der Immonation Wissensbereich bündelt Inhalte für Eigentümer, Käufer und Bewerber. Einstiegspunkte führen direkt zu vertiefenden Leitfäden, konkreten Seiten und passenden Downloads.",
     "featured": {
       "eyebrow": "Neu im Ratgeber",
       "title": "Ein Thema, das jetzt Klarheit schafft",
@@ -4348,8 +4776,7 @@
     "articles": {
       "title": "Weitere Beiträge",
       "count": "{count, plural, =0 {Keine Beiträge} one {# Beitrag} other {# Beiträge}}",
-      "read": "Beitrag lesen",
-      "empty": "Weitere Beiträge folgen."
+      "read": "Beitrag lesen"
     },
     "faq": {
       "title": "Häufige Fragen zum Wissensbereich",
@@ -4582,7 +5009,7 @@
       "text": "29 freigegebene Verkaufsreferenzen mit echten Objektfotos. Für 26 dokumentierte Fälle zeigen die Detailseiten zusätzlich Anfragen, Besichtigungen, Vermarktungsdauer und Verkaufsergebnis."
     },
     "gallery": {
-      "eyebrow": "29 Referenzobjekte",
+      "eyebrow": "31 Referenzobjekte",
       "title": "So unterschiedlich wie die Menschen dahinter",
       "text": "Jede Immobilie verlangt eine eigene Positionierung. Die Auswahl reicht von Wohnungen und Einfamilienhäusern bis zu Anlage- und Gewerbeobjekten in der Metropolregion.",
       "referenceLabel": "Immonation Referenz",
@@ -4938,7 +5365,8 @@
       "immowelt": "immowelt Business Partner 24–26",
       "trademark": "EU-Marke 019283377",
       "maklersiegerAlt": "Siegel „Verifizierter Makler“ von maklersieger.de für die Immonation GmbH",
-      "maklersiegelAlt": "Siegel von Makler-Siegel.de für die Immonation GmbH"
+      "maklersiegelAlt": "Siegel von Makler-Siegel.de für die Immonation GmbH",
+      "provenexpertAlt": "Bewertungssiegel von ProvenExpert für die Immonation GmbH"
     },
     "sell": {
       "title": "Verkaufen",
@@ -4982,6 +5410,7 @@
     "imprint": "Impressum",
     "privacy": "Datenschutz",
     "terms": "AGB",
+    "withdrawal": "Widerrufsbelehrung",
     "backToTop": "Zurück nach oben"
   },
   "LegalWithdrawal": {
@@ -5601,7 +6030,12 @@
     "sources": "Quellen",
     "thinking": "Ich schaue für Sie nach …",
     "question": "Ihre Frage",
-    "clear": "Verlauf löschen",
+    "back": "Zurück",
+    "backLabel": "Zurück zur Übersicht",
+    "leaveTitle": "Chat beenden?",
+    "leaveText": "Zurück zur Übersicht beendet diesen Chat. Ihr bisheriger Verlauf wird gelöscht.",
+    "leaveConfirm": "Chat beenden",
+    "leaveCancel": "Weiter chatten",
     "send": "Senden",
     "contact": "Mit dem Team sprechen",
     "appointment": "Termin vereinbaren",
@@ -5623,15 +6057,290 @@
   },
   "SiteTour": {
     "eyebrow": "Website-Tour",
-    "title": "Finden Sie alles, was Sie suchen?",
-    "text": "Brauchen Sie Hilfe? Geschäftsführer Erman Karabacak zeigt Ihnen in gut zwei Minuten, wo Sie Bewertung, Preisatlas, Vermarktung und Kontakt finden.",
+    "title": "Die Website in zwei Minuten",
+    "text": "Unser Geschäftsführer Erman Karabacak nimmt Sie mit auf einen kurzen Rundgang – damit Sie schnell finden, was für Sie wichtig ist.",
     "duration": "2:07 Min.",
     "close": "Hinweis schließen",
-    "later": "Das Video finden Sie später jederzeit unter „Immo-KI fragen“ wieder.",
+    "later": "Das Video finden Sie später jederzeit über das Fragezeichen unten rechts.",
     "watch": "Website-Tour ansehen"
   },
   "CornerDock": {
     "open": "Hilfe öffnen",
     "close": "Hilfe schließen"
+  },
+  "FounderPage": {
+    "metadata": {
+      "title": "Erman Karabacak – Immobilienmakler Nürnberg & Gründer",
+      "description": "Erman Karabacak, Gründer der Immonation GmbH: seit 2014 Immobilienmakler, Projektentwickler und Investor in Nürnberg, Fürth und Erlangen. TOP Makler 2026. Jetzt Erstgespräch vereinbaren."
+    },
+    "breadcrumb": "Erman Karabacak",
+    "hero": {
+      "eyebrow": "Über uns · Gründer & Geschäftsführer",
+      "name": "Erman Karabacak",
+      "role": "Immobilienmakler in Nürnberg, Projektentwickler und Investor – Gründer der Immonation GmbH",
+      "lede": "Seit 2014 lebe ich Immobilien. Heute führe ich die Immonation GmbH als geschäftsführender Gesellschafter und bin vor allem auf eines stolz: auf das Team, das jeden Tag für Eigentümer in Nürnberg, Fürth, Erlangen und Zirndorf arbeitet.",
+      "primary": "Erstgespräch mit mir vereinbaren",
+      "linkedin": "LinkedIn-Profil",
+      "portraitAlt": "Erman Karabacak, Immobilienmakler und Geschäftsführer der Immonation GmbH in Zirndorf bei Nürnberg",
+      "stats": [
+        {
+          "value": "seit 2014",
+          "label": "in der Immobilienwirtschaft"
+        },
+        {
+          "value": "60+",
+          "label": "Verkäufe pro Jahr mit Immonation"
+        },
+        {
+          "value": "Ø 30 Mio. €",
+          "label": "Transaktionsvolumen jährlich"
+        },
+        {
+          "value": "≈ 120",
+          "label": "eigene Wohneinheiten in der Region"
+        }
+      ]
+    },
+    "video": {
+      "eyebrow": "Persönlich erklärt",
+      "title": "Ich zeige Ihnen, was diese Website für Ihren Verkauf leistet",
+      "text": "Von der kostenlosen Online-Bewertung über den Preisatlas mit allen Stadtteilen bis zu unseren Suchprofilen: In wenigen Minuten erkläre ich Ihnen, wo Sie welche Antwort finden und wie Sie den Verkauf Ihrer Immobilie in Nürnberg und Umgebung am besten vorbereiten.",
+      "valuation": "Immobilie kostenlos bewerten",
+      "priceAtlas": "Zum Preisatlas"
+    },
+    "journey": {
+      "eyebrow": "Mein Weg",
+      "title": "Vom ersten Verkauf zum ausgezeichneten Maklerunternehmen",
+      "steps": [
+        {
+          "year": "2014",
+          "label": "Der Einstieg",
+          "title": "Allein angefangen, mit dem Gespür für Menschen",
+          "paragraphs": [
+            "Mein Weg in die Immobilienwirtschaft begann 2014. Ich hatte kein großes Netzwerk und kein Team, aber eine Stärke, die mich bis heute trägt: Ich höre zu, ich verstehe, was Menschen bewegt, und ich kann Dinge klar vermitteln. Im Vertrieb und in der Beratung habe ich schnell gemerkt, dass ein Immobilienverkauf selten nur ein Geschäft ist. Fast immer steht eine Lebensentscheidung dahinter.",
+            "Diese Erkenntnis hat meine Arbeit von Anfang an geprägt. Erst den Menschen verstehen, dann die Immobilie bewerten, dann den richtigen Käufer finden."
+          ]
+        },
+        {
+          "year": "bis 2016",
+          "label": "Bauträger",
+          "title": "Gesellschafter bei einem regionalen Bauträger",
+          "paragraphs": [
+            "Schon in jungen Jahren bekam ich die Chance, Anteile an einem regionalen Bauträger zu erwerben. Als Gesellschafter habe ich dort operativ die Grundstücks- und Projektentwicklung verantwortet: vom ersten Blick auf ein Grundstück über Planung, Genehmigung und Kalkulation bis zur Vermarktung und Übergabe.",
+            "In dieser Zeit haben wir zahlreiche Großprojekte realisiert und abgewickelt. Ich habe gelernt, wie Banken rechnen, worauf es in der Bauplanung ankommt und warum eine Immobilie mehr ist als Quadratmeter und Lage.",
+            "2016 habe ich meine Anteile verkauft, um meinen eigenen Weg zu gehen. Der Abschied war ein Schritt nach vorn, kein Bruch. Bis heute stehen wir in engem Kontakt und unterstützen uns gegenseitig, wo wir können. Für diese Jahre bin ich unendlich dankbar. Das Wissen aus der Projektentwicklung fließt heute in jede Immobilienbewertung bei Immonation ein."
+          ]
+        },
+        {
+          "year": "2017",
+          "label": "Gründung",
+          "title": "Die Gründung von Immonation",
+          "paragraphs": [
+            "2017 habe ich die Immonation GmbH in Zirndorf gegründet: jung, motiviert und ohne Team. Mein Anspruch war von Anfang an, ein Maklerunternehmen aufzubauen, das anders arbeitet. Strukturiert statt improvisiert, ehrlich statt geschönt, und mit echtem Interesse an dem Menschen, der seine Immobilie in unsere Hände gibt.",
+            "Aus einem Ein-Mann-Büro ist Schritt für Schritt ein Unternehmen mit einem großen Team aus Immobilienexperten geworden. Wir haben unsere Abläufe konsequent als Prozesse aufgebaut, in Mitarbeiter investiert und Spezialisten für Finanzierung, Verträge und Vertrieb an Bord geholt. Heute vermitteln wir in der Metropolregion Nürnberg, von Nürnberg, Fürth und Erlangen bis Zirndorf, Schwabach und Forchheim, jedes Jahr über 60 Immobilien mit einem durchschnittlichen Transaktionsvolumen von rund 30 Millionen Euro."
+          ]
+        },
+        {
+          "year": "2020",
+          "label": "Partnernetzwerk",
+          "title": "Partnermakler mit Immonation-Qualität",
+          "paragraphs": [
+            "Mit dem Wachstum haben wir unser festes Team um eine zweite Säule erweitert: unser Partnermakler-Netzwerk. Seit 2020 holen wir gezielt erfahrene, selbstständige Makler an Bord, die unsere Qualitätskriterien erfüllen. Jeder Partner wird vorab sorgfältig geprüft, denn für unsere Eigentümer soll es keinen Unterschied machen, ob sie von einem angestellten Kollegen oder einem Partnermakler betreut werden. Prozesse, Standards und Anspruch sind dieselben.",
+            "So verbinden wir die Stärke eines eingespielten Teams mit der regionalen Nähe und Erfahrung unabhängiger Makler."
+          ]
+        },
+        {
+          "year": "2021 – 2026",
+          "label": "Auszeichnungen",
+          "title": "Unabhängig bestätigt",
+          "paragraphs": [
+            "Qualität, die man behauptet, ist wenig wert. Qualität, die unabhängige Stellen prüfen, schon. 2021 wurden wir beim Deutschen Immobilienpreis von immowelt in der Kategorie Network ausgezeichnet. 2024 folgte die Auszeichnung als Top-Makler Nürnberg im Capital Makler-Kompass, geprüft vom IIB Institut, und seit 2024 sind wir ohne Unterbrechung immowelt Business Partner.",
+            "Im März 2026 hat uns das F.A.Z. Institut als TOP Makler 2026 ausgezeichnet. Im selben Monat wurde Immonation als Unionsmarke beim Amt der Europäischen Union für geistiges Eigentum eingetragen. Für mich ist das vor allem eine Bestätigung für das Team, das diese Arbeit jeden Tag leistet."
+          ]
+        }
+      ],
+      "partnerCallout": {
+        "title": "Sie sind Makler und suchen ein starkes System im Rücken?",
+        "text": "Wir bauen unser Partnernetzwerk weiter aus und suchen Maklerinnen und Makler, die mit unseren Prozessen, unserer Marke und unserem Team arbeiten möchten. Wenn Sie sich darin wiederfinden, freuen wir uns auf ein offenes Gespräch. Ganz unverbindlich schauen wir gemeinsam, ob wir zusammenpassen.",
+        "link": "Kennenlerngespräch als Partnermakler vereinbaren"
+      },
+      "awardsLabel": "Auszeichnungen der Immonation GmbH",
+      "awards": [
+        "F.A.Z. Institut · TOP Makler 2026",
+        "Capital · Top-Makler Nürnberg 2024",
+        "immowelt · Business Partner",
+        "Deutscher Immobilienpreis · Network 2021"
+      ],
+      "awardsLink": "Alle Nachweise ansehen",
+      "quote": "„Als Eigentümer, der seine Immobilie verkaufen möchte, würde ich mir genau dieses Team an meiner Seite wünschen.“",
+      "quoteBy": "Erman Karabacak, Geschäftsführer der Immonation GmbH"
+    },
+    "advice": {
+      "eyebrow": "Mein Rat an Eigentümer",
+      "title": "Was ich Eigentümern immer rate, bevor sie verkaufen",
+      "intro": "In Hunderten Erstgesprächen habe ich gelernt, dass die meisten Fehler beim Immobilienverkauf vor dem Start passieren. Diese sieben Punkte gebe ich jedem Eigentümer mit:",
+      "items": [
+        {
+          "title": "Den Wert kennen, bevor Sie einen Preis nennen",
+          "text": "Ein zu hoher Startpreis kostet am Ende mehr Geld als ein realistischer. Lassen Sie den Marktwert fundiert ermitteln, mit echten Vergleichsverkäufen aus Ihrem Stadtteil statt mit Angebotspreisen aus Portalen."
+        },
+        {
+          "title": "Unterlagen vollständig vorbereiten",
+          "text": "Grundbuch, Energieausweis, Grundrisse und Wohnflächenberechnung sollten vor der Vermarktung bereitliegen. Fehlende Dokumente verzögern die Finanzierung des Käufers und schwächen Ihre Verhandlungsposition."
+        },
+        {
+          "title": "Die Wohnfläche prüfen lassen",
+          "text": "Alte Berechnungen sind oft ungenau. Eine aktuelle Wohnflächenberechnung schafft Sicherheit und verhindert, dass Sie Quadratmeter verschenken."
+        },
+        {
+          "title": "Nicht vorschnell renovieren",
+          "text": "Große Sanierungen holen ihre Kosten beim Verkauf selten wieder herein. Kleine Maßnahmen wie Aufräumen, Streichen und gutes Licht wirken oft mehr."
+        },
+        {
+          "title": "Käufer prüfen, bevor Sie Zeit investieren",
+          "text": "Bonität und Finanzierung sollten vor der Besichtigung geklärt sein. So treffen Sie nur Menschen, die wirklich kaufen können."
+        },
+        {
+          "title": "Steuern und Fristen im Blick behalten",
+          "text": "Spekulationsfrist, Erbfall oder Vermietung können beim Verkauf steuerlich entscheidend sein. Klären Sie das früh mit Ihrem Steuerberater."
+        },
+        {
+          "title": "Den Makler an Ergebnissen messen",
+          "text": "Fragen Sie nach beurkundeten Verkäufen, echten Bewertungen und einem klaren Ablauf. Versprechen ohne Nachweis sind ein Warnsignal."
+        }
+      ],
+      "warningSigns": "Woran Sie unseriöse Makler erkennen",
+      "checklist": "Unterlagen-Checkliste"
+    },
+    "investor": {
+      "eyebrow": "Als Investor in der Region",
+      "title": "Ich kenne den Immobilienmarkt in Nürnberg, weil ich selbst investiere",
+      "paragraphs": [
+        "Neben meiner Arbeit als Makler halte ich rund 120 eigene Wohneinheiten in der Metropolregion Nürnberg. Ich weiß aus erster Hand, was eine Immobilie im Alltag kostet, wie sich Lagen entwickeln und welche Gebäude Zukunft haben. Davon profitieren unsere Eigentümer bei jeder Preiseinschätzung.",
+        "Mein Ziel als Investor ist dabei nicht die maximale Miete. Mir geht es darum, Wohnraum zu schaffen und zu erhalten, den sich Menschen in unserer Region leisten können."
+      ],
+      "pillars": [
+        {
+          "title": "Bezahlbarer Wohnraum",
+          "text": "Faire Mieten und langfristige Mietverhältnisse statt kurzfristiger Renditemaximierung."
+        },
+        {
+          "title": "Energetische Modernisierung",
+          "text": "Bestandsgebäude werden Schritt für Schritt saniert: Dämmung, Heiztechnik, Fenster. Das senkt Nebenkosten und CO₂."
+        },
+        {
+          "title": "Gebäude mit Zukunft",
+          "text": "Ältere Häuser werden neu gedacht und so projektiert, dass sie auch in 30 Jahren noch gut bewohnbar sind."
+        }
+      ]
+    },
+    "role": {
+      "eyebrow": "Meine Rolle heute",
+      "title": "Geschäftsführer, und trotzdem nah am Eigentümer",
+      "paragraphs": [
+        "Als geschäftsführender Gesellschafter verantworte ich heute die strategische Ausrichtung von Immonation: die Entwicklung des Teams, die Qualität unserer Abläufe und das Wachstum in der Region.",
+        "Einen Teil meiner Zeit halte ich mir aber bewusst frei. Viele Erstgespräche mit Eigentümern führe ich bis heute selbst. Dieser Moment macht mir in der gesamten Kette am meisten Freude: zuhören, die Situation verstehen und gemeinsam den richtigen Weg finden. Beratung war schon immer meins."
+      ],
+      "areas": [
+        {
+          "title": "Unternehmensführung",
+          "text": "Strategie, Wachstum und Positionierung der Immonation-Gruppe in der Metropolregion Nürnberg."
+        },
+        {
+          "title": "Team & Qualität",
+          "text": "Ausbildung und Entwicklung unserer Mitarbeiter, einheitliche Standards in jedem Verkauf."
+        },
+        {
+          "title": "Prozesse",
+          "text": "Klar strukturierte Abläufe von der Bewertung bis zum Notartermin, damit nichts dem Zufall überlassen bleibt."
+        },
+        {
+          "title": "Erstgespräche mit Eigentümern",
+          "text": "Persönliche Beratung zu Beginn, besonders bei komplexen Situationen wie Erbschaft, Trennung oder Mehrfamilienhäusern."
+        }
+      ]
+    },
+    "team": {
+      "eyebrow": "Das Team hinter Immonation",
+      "title": "Prozessorientiert arbeiten, den Menschen verstehen",
+      "paragraphs": [
+        "Ich darf Ihnen mit vollem Stolz sagen: Meine Kolleginnen und Kollegen sind bestens ausgebildet und jede und jeder ist selbst Experte auf seinem Gebiet. Ob Bewertung, Finanzierung, Vertragsgestaltung oder Vermarktung, bei uns sitzt für jede Frage die richtige Person am Tisch.",
+        "Zwei Dinge haben wir nie aus den Augen verloren. Wir arbeiten in klaren Prozessen, damit Sie jederzeit wissen, wo Ihr Verkauf steht. Und wir nehmen uns Zeit, den Menschen hinter der Immobilie zu verstehen. {count} Google-Bewertungen mit durchschnittlich {rating} Sternen zeigen, dass unsere Eigentümer das spüren."
+      ],
+      "reviewsLink": "Bewertungen lesen"
+    },
+    "network": {
+      "eyebrow": "Mein Netzwerk",
+      "title": "Über 1.000 Kontakte in der Metropolregion Nürnberg",
+      "paragraphs": [
+        "Auf LinkedIn bin ich mit mehr als 1.000 Menschen aus der Region vernetzt: Eigentümer, Unternehmer, Bauträger, Finanzierungspartner, Notare, Handwerker und Investoren. Dieses Netzwerk ist über mehr als zehn Jahre gewachsen, Gespräch für Gespräch.",
+        "Für Sie als Eigentümer bedeutet das: Wenn wir einen Käufer, einen Gutachter oder eine schnelle Finanzierungszusage brauchen, kennen wir meist schon den richtigen Ansprechpartner. Viele Immobilien vermitteln wir so, bevor sie überhaupt öffentlich inseriert werden."
+      ],
+      "linkedinText": "Auf LinkedIn teile ich Einblicke in den regionalen Immobilienmarkt, aktuelle Entwicklungen und Erfahrungen aus unserer Arbeit.",
+      "linkedinLink": "Mit mir auf LinkedIn vernetzen"
+    },
+    "engagement": {
+      "eyebrow": "Engagement",
+      "title": "Sport, Jugend und Bildung: die Zukunft von morgen",
+      "paragraphs": [
+        "Kinder und Jugendliche sind die Zukunft unserer Region. Deshalb fördern wir, was sie stark macht: Sport und Bildung. Im Sport lernen junge Menschen Teamgeist, Disziplin und den Umgang mit Niederlagen. Werte, die ein ganzes Leben tragen.",
+        "Wir unterstützen den TSV Zirndorf und junge Athletinnen auf ihrem Weg in den Leistungssport. Und weil Herkunft nicht über Zukunft entscheiden sollte, fördern wir gemeinsam mit dem Verein Pateka Schulkinder in Uganda.",
+        "Wer in der Region erfolgreich ist, sollte in die Region zurückgeben, am besten in die Menschen, die sie morgen gestalten."
+      ],
+      "link": "Unser Engagement"
+    },
+    "cta": {
+      "title": "Sie möchten Ihre Immobilie verkaufen?",
+      "text": "Lernen Sie uns im persönlichen Erstgespräch kennen, unverbindlich und in Ruhe. Gern auch mit mir persönlich.",
+      "primary": "Erstgespräch vereinbaren",
+      "secondary": "Immobilie kostenlos bewerten"
+    },
+    "faq": {
+      "title": "Fragen an Erman Karabacak",
+      "items": [
+        {
+          "question": "Wer ist Erman Karabacak?",
+          "answer": "Erman Karabacak ist Gründer und geschäftsführender Gesellschafter der Immonation GmbH, eines Immobilienmaklers mit Sitz in Zirndorf bei Nürnberg. Er ist seit 2014 in der Immobilienwirtschaft tätig, war bis 2016 Gesellschafter eines regionalen Bauträgers und hält heute rund 120 eigene Wohneinheiten in der Metropolregion Nürnberg."
+        },
+        {
+          "question": "Spreche ich beim Verkauf mit Erman Karabacak persönlich?",
+          "answer": "Viele Erstgespräche mit Eigentümern führt Erman Karabacak bis heute selbst. Danach begleitet Sie ein festes Team aus ausgebildeten Immobilienexperten durch den gesamten Verkauf bis zum Notartermin."
+        },
+        {
+          "question": "Seit wann gibt es die Immonation GmbH?",
+          "answer": "Die Immonation GmbH wurde 2017 gegründet. Heute vermittelt das Unternehmen jährlich über 60 Immobilien in Nürnberg, Fürth, Erlangen, Zirndorf und Umgebung mit einem Transaktionsvolumen von durchschnittlich rund 30 Millionen Euro."
+        },
+        {
+          "question": "Welche Auszeichnungen hat Immonation erhalten?",
+          "answer": "Immonation wurde vom F.A.Z. Institut als TOP Makler 2026 ausgezeichnet, im Capital Makler-Kompass 2024 als Top-Makler Nürnberg geführt, ist seit 2024 immowelt Business Partner und erhielt 2021 den Deutschen Immobilienpreis in der Kategorie Network."
+        },
+        {
+          "question": "Kann Immonation auch beim Verkauf eines Grundstücks helfen?",
+          "answer": "Ja. Durch seine Erfahrung als Projektentwickler prüft Erman Karabacak mit seinem Team Bebaubarkeit, Teilbarkeit und Erschließung eines Grundstücks. So wissen Eigentümer vor dem Verkauf, welches Potenzial ihr Grundstück hat und welcher Preis realistisch ist."
+        },
+        {
+          "question": "Kann ich als Makler Partner von Immonation werden?",
+          "answer": "Ja. Seit 2020 arbeitet Immonation neben dem festen Team mit geprüften Partnermaklern zusammen, die die Qualitätskriterien des Unternehmens erfüllen. Interessierte Makler können jederzeit ein unverbindliches Kennenlerngespräch vereinbaren."
+        }
+      ]
+    },
+    "schema": {
+      "jobTitle": "Geschäftsführender Gesellschafter",
+      "description": "Immobilienmakler, Projektentwickler und Investor aus der Metropolregion Nürnberg; Gründer der Immonation GmbH.",
+      "knowsAbout": [
+        "Immobilienverkauf",
+        "Immobilienbewertung",
+        "Projektentwicklung",
+        "Grundstücksentwicklung",
+        "Immobilieninvestment",
+        "Immobilienmarkt Nürnberg"
+      ]
+    },
+    "aboutTeaser": {
+      "eyebrow": "Gründer & Geschäftsführer",
+      "title": "Erman Karabacak",
+      "text": "Seit 2014 in der Immobilienwirtschaft, 2017 Gründer der Immonation GmbH: sein Weg, seine Haltung und was er Eigentümern vor dem Verkauf rät.",
+      "link": "Zum Porträt"
+    }
   }
 }

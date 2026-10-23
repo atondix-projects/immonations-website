@@ -77,6 +77,8 @@ export type ReferenceRecord = Omit<ReferenceSeed, 'id'> & {
   categoryLabel: LocalizedText
   region: LocalizedText
   description: LocalizedText
+  /** Header lead when a brief supplies one; otherwise the page leads with narrative.startingPoint. */
+  summary?: LocalizedText
   narrative: ReferenceNarrative
   media: readonly [ReferenceMediaAsset, ReferenceMediaAsset, ReferenceMediaAsset]
   metrics?: ReferenceMetricSet
@@ -480,6 +482,30 @@ const REFERENCE_SEEDS = [
     feature: city('Regional und persönlich begleitet', 'Regionally supported and personal'),
     tags: ['family', 'house', 'regional'],
   },
+  {
+    id: 'zirndorf-einfamilienhaus',
+    sourceFolder: 'Einfamilienhaus - Zirndorf',
+    citySlug: 'zirndorf',
+    city: city('Zirndorf'),
+    area: city('Zirndorf'),
+    type: 'house',
+    typeLabel: city('Einfamilienhaus', 'Single-family home'),
+    title: city('Einfamilienhaus in Zirndorf', 'Single-family home in Zirndorf'),
+    feature: city('Winkelbungalow mit drei Garagen', 'L-shaped bungalow with three garages'),
+    tags: ['family', 'house', 'renovation', 'large-plot'],
+  },
+  {
+    id: 'nuernberg-loft',
+    sourceFolder: 'LOFT - Nürnberg',
+    citySlug: 'nuernberg',
+    city: city('Nürnberg', 'Nuremberg'),
+    area: city('Nürnberg', 'Nuremberg'),
+    type: 'apartment',
+    typeLabel: city('Loft'),
+    title: city('Loft in Nürnberg', 'Loft in Nuremberg'),
+    feature: city('Denkmalgeschützte ehemalige Wollfabrik', 'Listed former wool factory'),
+    tags: ['city', 'heritage', 'social-media'],
+  },
 ] as const
 
 export type ReferenceId = (typeof REFERENCE_SEEDS)[number]['id']
@@ -514,6 +540,8 @@ const sourceFilesById: Record<ReferenceId, readonly string[]> = {
   'zirndorf-homburger': ['_DSC1834.JPG', '_DSC1853.JPG', '_DSC1854.JPG'],
   'zirndorf-marienbader': ['_DSC2622.JPG', '_DSC2643.JPG', '4444.JPG'],
   'zirndorf-gartenwohnung': ['_DSC7024.jpg', '_DSC7051.jpg', 'DJI_0083.jpg'],
+  'zirndorf-einfamilienhaus': ['DJI_0137.jpg', '_DSC0354-HDR.jpg', '_DSC0321-HDR.jpg'],
+  'nuernberg-loft': ['DJI_0132.jpg', '_DSC0189-HDR.jpg', '_DSC0210-HDR.jpg'],
 }
 
 const legacyImageAliases: Partial<Record<ReferenceId, string>> = {
@@ -585,6 +613,37 @@ const reviewLabelById: Partial<Record<ReferenceId, string>> = {
   'schwabach-abenberger': 'Abenberger · Schwabach',
   'zirndorf-gutenbergstrasse': 'Gutenberg · Zirndorf',
   'nuernberg-zuericher-52': 'Züricher · Nürnberg',
+}
+
+/**
+ * Numbered customer briefs (Referenz_0x_*.docx, delivered with the source folder) carry
+ * their own final meta description and header lead; every other record derives both.
+ */
+const briefById: Partial<
+  Record<ReferenceId, { file: string; description: LocalizedText; summary: LocalizedText }>
+> = {
+  'zirndorf-einfamilienhaus': {
+    file: 'Referenz_01_Zirndorf_Einfamilienhaus.docx',
+    description: city(
+      'Einfamilienhaus im Winkelbungalow-Stil mit drei Garagen in Zirndorf – in 2 Wochen und 30 % über Angebotspreis vermittelt. Archivierter Verkaufsfall von Immonation.',
+      'L-shaped bungalow with three garages in Zirndorf – sold in 2 weeks at 30% above the asking price. Archived Immonation sales reference.',
+    ),
+    summary: city(
+      'Renovierungsbedürftiges Einfamilienhaus im Winkelbungalow-Stil mit drei Garagen und großzügigem Grundstück.',
+      'A single-family home in need of renovation, built as an L-shaped bungalow, with three garages and a generous plot.',
+    ),
+  },
+  'nuernberg-loft': {
+    file: 'Referenz_02_Nuernberg_Loft.docx',
+    description: city(
+      'Kernsaniertes Loft mit über 200 m² in einer denkmalgeschützten ehemaligen Wollfabrik in Nürnberg – in 3 Wochen zum vollen Kaufpreis vermittelt. Archivierter Verkaufsfall von Immonation.',
+      'Fully refurbished loft of over 200 m² in a listed former wool factory in Nuremberg – sold in 3 weeks at the full asking price. Archived Immonation sales reference.',
+    ),
+    summary: city(
+      'Kernsaniertes Loft mit Aufzug und über 200 m² Wohnfläche in einer denkmalgeschützten ehemaligen Wollfabrik – mitten in Nürnberg.',
+      'A fully refurbished loft with a lift and over 200 m² of living space in a listed former wool factory – right in the centre of Nuremberg.',
+    ),
+  },
 }
 
 const legacyCases: Partial<
@@ -902,6 +961,46 @@ const legacyCases: Partial<
       outcome: city('Erfolgreich vermittelt.', 'Successfully sold.'),
     },
   },
+  'zirndorf-einfamilienhaus': {
+    narrative: {
+      startingPoint: city(
+        'Ein renovierungsbedürftiges Einfamilienhaus im markanten Winkelbungalow-Stil mit drei Garagen und großzügigem Grundstück in Zirndorf – ein Objekt mit außergewöhnlichem Entwicklungspotenzial. Zuvor war das Haus über einen anderen Makler inseriert. Der Eigentümer entschied sich für den Wechsel zu Immonation, nachdem er uns über die KI-gestützte Suche nach dem „besten Immobilienmakler in Zirndorf“ gefunden hatte.',
+        'A single-family home in need of renovation, built in a distinctive L-shaped bungalow style, with three garages and a generous plot in Zirndorf – a property with exceptional development potential. It had previously been listed with another agent. The owner switched to Immonation after finding us through an AI-assisted search for the “best estate agent in Zirndorf”.',
+      ),
+      challenge: city(
+        'Ein Haus in diesem Zustand spricht nur eine klar umrissene Zielgruppe an – und das in einer angespannten Marktlage. Hinzu kam die finanzielle Hürde eines Kaufpreises im Bereich von rund 900.000 €. Die Vermarktung musste daher exakt die Käufer erreichen, die das Potenzial richtig einordnen und die Finanzierung solide darstellen können.',
+        'A house in this condition appeals only to a clearly defined audience – and this in a tight market. On top of that came the financial hurdle of a purchase price of around €900,000. The marketing therefore had to reach exactly those buyers who could judge the potential correctly and put solid financing in place.',
+      ),
+      approach: city(
+        'Statt breiter Streuung setzten wir auf eine konsequent zielgruppenorientierte Vermarktung: eine hochwertige Präsentation, die das Potenzial des Objekts sichtbar macht, die gezielte Ansprache kaufkräftiger Interessenten mit Sanierungserfahrung sowie eine klare Einordnung von Zustand, Lage und Wertperspektive.',
+        'Instead of casting a wide net, we relied on strictly audience-led marketing: a high-quality presentation that made the property’s potential visible, targeted outreach to well-funded buyers with renovation experience, and a clear assessment of condition, location and value outlook.',
+      ),
+      outcome: city(
+        'In nur zwei Wochen vermittelt – zu 30 % über dem ursprünglichen Angebotspreis. Und mehr als das: Wir konnten das gesamte Grundstück an einen einzigen Käufer vermitteln, obwohl rund 700 m² anfänglich gar nicht Teil des Angebots waren.',
+        'Sold in just two weeks – at 30% above the original asking price. And more than that: we sold the entire plot to a single buyer, even though around 700 m² had not been part of the offer at the outset.',
+      ),
+    },
+  },
+  'nuernberg-loft': {
+    narrative: {
+      startingPoint: city(
+        'Ein außergewöhnliches Loft mit über 200 m² Wohnfläche und eigenem Aufzug – untergebracht in einer ehemaligen Wollfabrik, die heute unter Denkmalschutz steht, mitten in Nürnberg. Das Objekt wurde in den vergangenen Jahren nahezu vollständig kernsaniert und verbindet historische Industriearchitektur mit modernem Wohnkomfort. Entsprechend anspruchsvoll war der Kaufpreis – ein Objekt für eine klar umrissene Zielgruppe.',
+        'An exceptional loft with more than 200 m² of living space and its own lift – housed in a former wool factory in the heart of Nuremberg that is now a listed building. Over recent years the property was almost entirely refurbished down to the shell, combining historic industrial architecture with modern living comfort. The asking price was correspondingly ambitious – a property for a clearly defined audience.',
+      ),
+      challenge: city(
+        'Zwei Aufgaben zugleich: den Kaufpreis präzise an der aktuellen Marktlage ausrichten und die Vermarktungszeit möglichst kurz halten. Denn die Eigentümer waren bereits ins Ausland ausgewandert und benötigten einen zügigen, planbaren Verkaufsprozess.',
+        'Two tasks at once: aligning the price precisely with current market conditions and keeping the marketing period as short as possible. The owners had already emigrated abroad and needed a fast, predictable sales process.',
+      ),
+      approach: city(
+        'Wir setzten auf einen gezielten Social-Media-Auftritt und eine hochwertige Präsentation auf den relevanten Immobilienplattformen. So erreichten wir in kurzer Zeit genau die passende, kaufkräftige Zielgruppe und bündelten das Interesse auf wenige, ernsthafte Interessenten.',
+        'We relied on a targeted social media presence and a high-quality presentation on the relevant property portals. This let us reach exactly the right, well-funded audience within a short time and focus the interest on a few serious buyers.',
+      ),
+      outcome: city(
+        'In nur drei Wochen vermittelt – und das zum vollen Kaufpreis, ohne Preisnachlass. Die Eigentümer konnten den Verkauf trotz Wohnsitz im Ausland schnell und reibungslos abschließen.',
+        'Sold in just three weeks – at the full asking price, with no discount. Despite living abroad, the owners were able to complete the sale quickly and smoothly.',
+      ),
+    },
+  },
 }
 
 /**
@@ -996,6 +1095,14 @@ const APPROVED_REFERENCE_METRICS: Partial<Record<ReferenceId, ReferenceMetricSet
   'zirndorf-homburger': metric('42', '29', '6.5', 'Zum Marktpreis', 'At market price'),
   'zirndorf-gartenwohnung': metric('27', '13', '6.5', '2 % Verhandlung', '2% negotiation'),
   'zirndorf-marienbader': metric('56', '42', '12', 'Zum Marktpreis', 'At market price'),
+  'zirndorf-einfamilienhaus': metric(
+    '46',
+    '21',
+    '2',
+    '30 % über Angebotspreis',
+    '30% above asking price',
+  ),
+  'nuernberg-loft': metric('16', '9', '3', 'Voller Kaufpreis', 'Full asking price'),
 }
 
 function metric(
@@ -1055,6 +1162,7 @@ function buildRecord(seed: ReferenceSeed): ReferenceRecord {
   const legacy = legacyCases[seed.id as ReferenceId]
   const metrics = APPROVED_REFERENCE_METRICS[seed.id as ReferenceId]
   const category = categoryForPropertyType(seed.type)
+  const brief = briefById[seed.id as ReferenceId]
   return {
     ...seed,
     id: seed.id as ReferenceId,
@@ -1063,10 +1171,11 @@ function buildRecord(seed: ReferenceSeed): ReferenceRecord {
     category,
     categoryLabel: REFERENCE_CATEGORY_LABELS[category],
     region: REGION,
-    description: {
+    description: brief?.description ?? {
       de: `${seed.title.de}. ${seed.feature.de}. Archivierter Verkaufsfall von Immonation.`,
       en: `${seed.title.en}. ${seed.feature.en}. Archived Immonation sales reference.`,
     },
+    ...(brief ? { summary: brief.summary } : {}),
     narrative: legacy?.narrative ?? defaultNarrative(seed),
     media: mediaFor(seed),
     ...(metrics ? { metrics } : {}),
@@ -1075,16 +1184,20 @@ function buildRecord(seed: ReferenceSeed): ReferenceRecord {
       sourceFiles: sourceFilesById[seed.id as ReferenceId].map(
         (file) => `${seed.sourceFolder}/${file}`,
       ),
-      notes: draftedCaseById[seed.id as ReferenceId]
-        ? 'Source folder reconciled to the supplied numbered draft case; exact street address withheld from public copy.'
-        : reviewLabelById[seed.id as ReferenceId]
-          ? 'Additional folder resolved from supplied review labels and source documents; exact street address withheld from public copy.'
-          : 'Additional source folder reconciled from the supplied inventory; exact street address withheld from public copy.',
-      ...(draftedCaseById[seed.id as ReferenceId]
-        ? {
-            draftedCase: `${draftedCaseById[seed.id as ReferenceId]} · Immonation_Referenztexte.docx.md`,
-          }
-        : {}),
+      notes: brief
+        ? 'Copy, figures and image order taken from the numbered customer brief in the source folder; exact street address withheld from public copy.'
+        : draftedCaseById[seed.id as ReferenceId]
+          ? 'Source folder reconciled to the supplied numbered draft case; exact street address withheld from public copy.'
+          : reviewLabelById[seed.id as ReferenceId]
+            ? 'Additional folder resolved from supplied review labels and source documents; exact street address withheld from public copy.'
+            : 'Additional source folder reconciled from the supplied inventory; exact street address withheld from public copy.',
+      ...(brief
+        ? { draftedCase: `${seed.sourceFolder}/${brief.file}` }
+        : draftedCaseById[seed.id as ReferenceId]
+          ? {
+              draftedCase: `${draftedCaseById[seed.id as ReferenceId]} · Immonation_Referenztexte.docx.md`,
+            }
+          : {}),
       ...(reviewLabelById[seed.id as ReferenceId]
         ? { reviewLabel: reviewLabelById[seed.id as ReferenceId] }
         : {}),
@@ -1217,8 +1330,10 @@ export function listReferenceUsage() {
     publicDerivatives: REFERENCE_RECORDS.length * 3,
     localizedDetailRoutes: REFERENCE_RECORDS.length * 2,
     cities: new Set(REFERENCE_RECORDS.map((record) => record.citySlug)).size,
-    draftedCases: Object.keys(draftedCaseById).length,
-    additionalOrAmbiguousFolders: REFERENCE_RECORDS.length - Object.keys(draftedCaseById).length,
+    draftedCases: REFERENCE_RECORDS.filter((record) => record.provenance.draftedCase).length,
+    additionalOrAmbiguousFolders: REFERENCE_RECORDS.filter(
+      (record) => !record.provenance.draftedCase,
+    ).length,
     legacyCoverAliases: Object.keys(legacyImageAliases).length,
   }
 }

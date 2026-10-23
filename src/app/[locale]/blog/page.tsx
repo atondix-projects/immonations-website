@@ -254,53 +254,52 @@ export default async function BlogIndexPage({ params }: { params: Promise<{ loca
         </div>
       </aside>
 
-      <section className="border-border border-t py-12 md:py-16">
-        <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
-          <div className="mb-8 flex items-end justify-between gap-6">
-            <h2 className="font-serif text-3xl font-semibold text-balance">
-              {t('articles.title')}
-            </h2>
-            <span className="text-muted-foreground text-sm tabular-nums">
-              {t('articles.count', { count: remainingPosts.length })}
-            </span>
-          </div>
-          <ul className="divide-border divide-y border-y">
-            {remainingPosts.map((post) => (
-              <li key={post.slug}>
-                <article className="grid gap-4 py-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-10">
-                  <div>
-                    <time
-                      dateTime={post.date}
-                      className="text-primary text-xs font-semibold tracking-[0.14em] uppercase"
-                    >
-                      {dateFmt.format(new Date(post.date))}
-                    </time>
+      {remainingPosts.length > 0 ? (
+        <section className="border-border border-t py-12 md:py-16">
+          <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
+            <div className="mb-8 flex items-end justify-between gap-6">
+              <h2 className="font-serif text-3xl font-semibold text-balance">
+                {t('articles.title')}
+              </h2>
+              <span className="text-muted-foreground text-sm tabular-nums">
+                {t('articles.count', { count: remainingPosts.length })}
+              </span>
+            </div>
+            <ul className="divide-border divide-y border-y">
+              {remainingPosts.map((post) => (
+                <li key={post.slug}>
+                  <article className="grid gap-4 py-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-10">
+                    <div>
+                      <time
+                        dateTime={post.date}
+                        className="text-primary text-xs font-semibold tracking-[0.14em] uppercase"
+                      >
+                        {dateFmt.format(new Date(post.date))}
+                      </time>
+                      <Link
+                        href={{ pathname: '/blog/[slug]', params: { slug: post.slug } }}
+                        className="hover:text-primary mt-3 block font-serif text-3xl leading-tight font-semibold text-balance transition-colors"
+                      >
+                        {post.title}
+                      </Link>
+                      <p className="text-muted-foreground mt-3 max-w-[62ch] leading-7 text-pretty">
+                        {post.description}
+                      </p>
+                    </div>
                     <Link
                       href={{ pathname: '/blog/[slug]', params: { slug: post.slug } }}
-                      className="hover:text-primary mt-3 block font-serif text-3xl leading-tight font-semibold text-balance transition-colors"
+                      className="text-primary inline-flex min-h-11 items-center gap-2 text-sm font-semibold"
                     >
-                      {post.title}
+                      {t('articles.read')}
+                      <ArrowUpRight className="size-4" aria-hidden="true" />
                     </Link>
-                    <p className="text-muted-foreground mt-3 max-w-[62ch] leading-7 text-pretty">
-                      {post.description}
-                    </p>
-                  </div>
-                  <Link
-                    href={{ pathname: '/blog/[slug]', params: { slug: post.slug } }}
-                    className="text-primary inline-flex min-h-11 items-center gap-2 text-sm font-semibold"
-                  >
-                    {t('articles.read')}
-                    <ArrowUpRight className="size-4" aria-hidden="true" />
-                  </Link>
-                </article>
-              </li>
-            ))}
-            {remainingPosts.length === 0 ? (
-              <li className="text-muted-foreground py-8">{t('articles.empty')}</li>
-            ) : null}
-          </ul>
-        </div>
-      </section>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       <FaqSection title={t('faq.title')} items={faq} />
     </div>
