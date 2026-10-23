@@ -46,7 +46,7 @@ export async function FinancingTeaser() {
         </ul>
         <Link
           href="/financing"
-          className="focus-visible:ring-brand-500 inline-flex min-h-12 items-center justify-center gap-2 self-start bg-neutral-900 px-7 py-3.5 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-neutral-700 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none lg:self-center"
+          className="focus-visible:ring-brand-500 inline-flex min-h-12 items-center justify-center gap-2 self-start bg-neutral-900 px-7 py-3.5 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-neutral-700 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:translate-y-px lg:self-center"
         >
           {t('cta')}
           <ArrowRight className="size-4" aria-hidden="true" />

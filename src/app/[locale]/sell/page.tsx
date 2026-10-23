@@ -110,7 +110,7 @@ export default async function SellerHubPage({ params }: { params: Promise<{ loca
               <p className="text-primary text-[12px] font-semibold tracking-[0.16em] uppercase">
                 {t('guides.eyebrow')}
               </p>
-              <h2 className="mt-3 font-serif text-3xl font-semibold text-balance md:text-[40px]">
+              <h2 className="mt-3 font-serif text-3xl font-semibold tracking-[-0.02em] text-balance md:text-[40px]">
                 {t('guides.title')}
               </h2>
             </div>
@@ -132,7 +132,7 @@ export default async function SellerHubPage({ params }: { params: Promise<{ loca
                         aria-hidden="true"
                       />
                     </div>
-                    <h3 className="mt-12 max-w-[18ch] font-serif text-2xl leading-tight font-semibold text-balance md:text-3xl">
+                    <h3 className="mt-12 max-w-[18ch] font-serif text-2xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance md:text-3xl">
                       {guide.title}
                     </h3>
                     <p className="text-muted-foreground mt-4 max-w-[58ch] text-[15px] leading-[1.65] text-pretty">
@@ -165,7 +165,9 @@ export default async function SellerHubPage({ params }: { params: Promise<{ loca
 
       <section className="border-border border-t py-14 md:py-18">
         <div className="mx-auto grid w-full max-w-[1240px] gap-8 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:px-10">
-          <h2 className="font-serif text-3xl font-semibold text-balance">{t('local.title')}</h2>
+          <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em] text-balance">
+            {t('local.title')}
+          </h2>
           <div>
             <p className="text-muted-foreground max-w-[64ch] leading-[1.7] text-pretty">
               {t('local.text')}

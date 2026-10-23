@@ -147,7 +147,7 @@ export default async function JobPage({ params }: { params: Params }) {
           {open ? (
             <a
               href="#bewerbung"
-              className="bg-primary hover:bg-primary/90 inline-flex min-h-11 items-center justify-center px-6 py-3 text-sm font-semibold text-white transition-colors"
+              className="bg-primary hover:bg-primary/90 inline-flex min-h-11 items-center justify-center px-6 py-3 text-sm font-semibold text-white transition-colors active:translate-y-px"
             >
               {t('apply.title')}
             </a>

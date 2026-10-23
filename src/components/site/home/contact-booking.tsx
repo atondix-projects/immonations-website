@@ -67,7 +67,7 @@ export async function ContactBooking({ embedded = false }: { embedded?: boolean 
         <p className="text-muted-foreground text-[15px] leading-[1.55]">{t('bookingText')}</p>
         <Link
           href="/contact"
-          className="bg-primary hover:bg-brand-700 px-8 py-4 text-center text-base font-medium tracking-[0.04em] text-white transition-colors"
+          className="bg-primary hover:bg-brand-700 px-8 py-4 text-center text-base font-medium tracking-[0.04em] text-white transition-colors active:translate-y-px"
         >
           {t('bookingCta')}
         </Link>

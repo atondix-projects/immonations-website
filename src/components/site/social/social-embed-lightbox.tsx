@@ -58,7 +58,7 @@ function PlayerFrame({
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-brand-700 hover:bg-brand-800 focus-visible:ring-brand-400 inline-flex min-h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors focus-visible:ring-2 focus-visible:outline-none"
+          className="bg-brand-700 hover:bg-brand-800 focus-visible:ring-brand-400 inline-flex min-h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors focus-visible:ring-2 focus-visible:outline-none active:translate-y-px"
         >
           {labels.failedLink}
           <ArrowUpRight className="size-4" aria-hidden="true" />

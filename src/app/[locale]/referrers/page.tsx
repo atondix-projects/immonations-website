@@ -77,7 +77,7 @@ export default async function ReferrersPage({ params }: { params: Promise<{ loca
           <p className="max-w-[74ch] text-[17px] leading-[1.75] text-pretty">{t('answer')}</p>
           <a
             href="#tipp-geben"
-            className="bg-primary hover:bg-primary/90 focus-visible:outline-brand-700 inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="bg-primary hover:bg-primary/90 focus-visible:outline-brand-700 inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 active:translate-y-px"
           >
             {t('heroCta')}
             <ArrowDown className="size-4" aria-hidden="true" />
@@ -87,7 +87,7 @@ export default async function ReferrersPage({ params }: { params: Promise<{ loca
 
       <section className="py-16 md:py-24">
         <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
-          <h2 className="max-w-[17ch] font-serif text-3xl leading-tight font-semibold text-balance md:text-[2.8rem]">
+          <h2 className="max-w-[17ch] font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance md:text-[2.8rem]">
             {t('process.title')}
           </h2>
           <ol className="border-border mt-10 grid border-y md:grid-cols-3 md:divide-x">
@@ -122,7 +122,7 @@ export default async function ReferrersPage({ params }: { params: Promise<{ loca
           <ReferrerIntake />
 
           <aside className="lg:sticky lg:top-28">
-            <h2 className="max-w-[15ch] font-serif text-3xl leading-tight font-semibold text-balance">
+            <h2 className="max-w-[15ch] font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance">
               {t('safeguards.title')}
             </h2>
             <ul className="border-border mt-7 divide-y border-y">

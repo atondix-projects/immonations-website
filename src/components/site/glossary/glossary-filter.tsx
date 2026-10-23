@@ -46,7 +46,7 @@ export function GlossaryFilter({
 
   return (
     <div>
-      <div className="border-border bg-background/96 border-y py-5 backdrop-blur-sm md:sticky md:top-[var(--header-height)] md:z-10">
+      <div className="border-border bg-background/96 reduce-transparency:bg-background reduce-transparency:backdrop-blur-none border-y py-5 backdrop-blur-sm contrast-more:border-neutral-900/60 md:sticky md:top-[var(--header-height)] md:z-10">
         <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-7 lg:px-12">
           <p className="text-foreground mb-4 max-w-[62ch] text-[1.05rem] leading-[1.7] font-semibold text-pretty">
             {filterHint}

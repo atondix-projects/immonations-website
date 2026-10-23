@@ -62,7 +62,7 @@ export function MobileNav({ light = false }: { light?: boolean }) {
           <Link
             href="/property-valuation"
             onClick={() => setOpen(false)}
-            className="bg-brand-700 text-primary-foreground hover:bg-brand-800 block px-6 py-4 text-center text-base font-semibold transition-colors"
+            className="bg-brand-700 text-primary-foreground hover:bg-brand-800 block px-6 py-4 text-center text-base font-semibold transition-colors active:translate-y-px"
           >
             {tAudience('sellerCta')}
           </Link>

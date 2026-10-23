@@ -195,7 +195,7 @@ export function ProcessTimeline({
             <p className="text-primary text-[13px] font-semibold tracking-[0.16em] uppercase">
               {eyebrow}
             </p>
-            <h2 className="mt-4 max-w-[17ch] font-serif text-4xl leading-[1.08] font-semibold text-balance md:text-[48px]">
+            <h2 className="mt-4 max-w-[17ch] font-serif text-4xl leading-[1.08] font-semibold tracking-[-0.02em] text-balance md:text-[48px]">
               {title}
             </h2>
           </div>
@@ -317,7 +317,7 @@ export function ProcessTimeline({
                     <span className="flex size-11 items-center justify-center border border-white/25 bg-white/10 backdrop-blur-md">
                       <ActiveIcon className="size-5" aria-hidden="true" />
                     </span>
-                    <h3 className="mt-5 max-w-[17ch] font-serif text-4xl leading-[1.04] font-semibold text-balance sm:text-5xl md:text-[54px]">
+                    <h3 className="mt-5 max-w-[17ch] font-serif text-4xl leading-[1.04] font-semibold tracking-[-0.025em] text-balance sm:text-5xl md:text-[54px]">
                       {activeStep.title}
                     </h3>
                     <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.65] text-pretty text-neutral-200 sm:text-[17px]">

@@ -220,7 +220,9 @@ export default async function DirectionsPage({ params }: { params: Promise<{ loc
       </section>
       <section className="py-16 md:py-24">
         <div className="mx-auto w-full max-w-[1080px] px-6 lg:px-10">
-          <h2 className="font-serif text-3xl font-semibold md:text-4xl">{copy.travelTitle}</h2>
+          <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
+            {copy.travelTitle}
+          </h2>
           <div className="divide-border mt-8 divide-y border-y">
             {copy.travel.map(([title, text], index) => {
               const Icon = icons[index] ?? Route

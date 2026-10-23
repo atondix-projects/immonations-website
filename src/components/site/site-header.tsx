@@ -59,10 +59,11 @@ export function SiteHeader() {
     <header
       data-header-tone={darkTone ? 'dark' : 'light'}
       className={cn(
-        'fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 ease-out motion-reduce:transition-none',
+        'reduce-transparency:backdrop-blur-none fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 ease-out motion-reduce:transition-none',
+        // Reduced transparency keeps each tone's own ground, so the matching logo stays legible.
         darkTone
-          ? 'border-white/15 bg-neutral-900/[0.18] shadow-none'
-          : 'border-neutral-900/10 bg-white/[0.82] shadow-[0_16px_42px_-34px_rgba(0,0,0,0.45)]',
+          ? 'reduce-transparency:bg-surface-dark border-white/15 bg-neutral-900/[0.18] shadow-none contrast-more:border-white/60'
+          : 'reduce-transparency:bg-background border-neutral-900/10 bg-white/[0.82] shadow-[0_16px_42px_-34px_rgba(0,0,0,0.45)] contrast-more:border-neutral-900/60',
       )}
     >
       <div

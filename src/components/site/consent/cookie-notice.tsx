@@ -24,7 +24,7 @@ export function CookieNotice() {
         <button
           type="button"
           onClick={() => storeConsentChoice('all')}
-          className="bg-brand-700 hover:bg-brand-800 min-h-10 flex-1 px-4 text-xs font-semibold text-white"
+          className="bg-brand-700 hover:bg-brand-800 min-h-10 flex-1 px-4 text-xs font-semibold text-white active:translate-y-px"
         >
           {t('accept')}
         </button>

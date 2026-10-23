@@ -109,7 +109,7 @@ export default async function CareersPage({ params }: { params: Promise<{ locale
               <p className="text-brand-700 text-[12px] font-semibold tracking-[0.16em] uppercase">
                 {t('agentTrack.eyebrow')}
               </p>
-              <h2 className="mt-3 max-w-[24ch] font-serif text-3xl font-medium text-balance">
+              <h2 className="mt-3 max-w-[24ch] font-serif text-3xl font-medium tracking-[-0.02em] text-balance">
                 {t('agentTrack.title')}
               </h2>
               <p className="text-muted-foreground mt-4 max-w-[62ch] leading-[1.65] text-pretty">

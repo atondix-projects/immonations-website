@@ -17,7 +17,7 @@ type AreaCity = { slug?: string; name: string }
 
 const CONTAINER = 'mx-auto w-full max-w-[1240px] px-6 lg:px-10'
 const SECTION_TITLE =
-  'hyphens-headline max-w-[30ch] font-serif text-3xl leading-tight font-semibold text-balance break-words md:text-4xl'
+  'hyphens-headline max-w-[30ch] font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance break-words md:text-4xl'
 const TEXT_LINK =
   'text-brand-700 hover:text-brand-800 inline-flex min-h-11 items-center gap-2 text-sm font-semibold transition-colors'
 const CHIP =
@@ -201,7 +201,7 @@ export async function AboutPlace({ locale }: { locale: 'de' | 'en' }) {
           </ul>
 
           <div id="engagement" className="border-border mt-12 border-t pt-8">
-            <h2 className="font-serif text-2xl leading-tight font-semibold md:text-3xl">
+            <h2 className="font-serif text-2xl leading-[1.12] font-semibold tracking-[-0.02em] md:text-3xl">
               {t('engagement.title')}
             </h2>
             <p className="text-muted-foreground mt-4 max-w-[58ch] leading-7 text-pretty">

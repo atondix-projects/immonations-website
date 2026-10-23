@@ -209,19 +209,25 @@ export default async function ReferenceDetailPage({
       <section className="py-16 md:py-24">
         <div className="mx-auto grid w-full max-w-[1080px] gap-12 px-6 md:grid-cols-2 lg:px-10">
           <div>
-            <h2 className="font-serif text-3xl font-semibold">{copy.startingPoint}</h2>
+            <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em]">
+              {copy.startingPoint}
+            </h2>
             <p className="text-muted-foreground mt-5 text-[17px] leading-[1.75] text-pretty">
               {reference.narrative.startingPoint[locale]}
             </p>
           </div>
           <div>
-            <h2 className="font-serif text-3xl font-semibold">{copy.challenge}</h2>
+            <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em]">
+              {copy.challenge}
+            </h2>
             <p className="text-muted-foreground mt-5 text-[17px] leading-[1.75] text-pretty">
               {reference.narrative.challenge[locale]}
             </p>
           </div>
           <div>
-            <h2 className="font-serif text-3xl font-semibold">{copy.approach}</h2>
+            <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em]">
+              {copy.approach}
+            </h2>
             <p className="text-muted-foreground mt-5 text-[17px] leading-[1.75] text-pretty">
               {reference.narrative.approach[locale]}
             </p>

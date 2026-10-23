@@ -6,7 +6,7 @@ import { Link } from '@/i18n/navigation'
 import { AnimatedNumber } from '@/components/site/animated-number'
 import { ImmonationMark } from '@/components/site/brand/immonation-mark'
 import { ValuationEntryCard } from '@/components/site/valuation/valuation-entry-card'
-import { EASE, RevealTitle, STAGE_DELAYS, getRise } from './hero-motion'
+import { EASE, PRESS_SPRING, RevealTitle, STAGE_DELAYS, getRise } from './hero-motion'
 
 type Audience = 'seller' | 'buyer'
 
@@ -98,7 +98,7 @@ export function Hero({ mode, showRating = true }: { mode: Audience; showRating?:
                     className="inline-flex"
                     whileHover={reduceMotion ? undefined : { scale: 1.03 }}
                     whileTap={reduceMotion ? undefined : { scale: 0.98 }}
-                    transition={{ duration: 0.2, ease: EASE }}
+                    transition={PRESS_SPRING}
                   >
                     <Link
                       href={cta.primaryHref}
@@ -117,7 +117,7 @@ export function Hero({ mode, showRating = true }: { mode: Audience; showRating?:
                   className="inline-flex"
                   whileHover={reduceMotion ? undefined : { scale: 1.03 }}
                   whileTap={reduceMotion ? undefined : { scale: 0.98 }}
-                  transition={{ duration: 0.2, ease: EASE }}
+                  transition={PRESS_SPRING}
                 >
                   <Link
                     href={cta.secondaryHref}

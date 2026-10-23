@@ -145,7 +145,7 @@ export default async function SellerGuidePage({
             <p className="text-primary text-[12px] font-semibold tracking-[0.16em] uppercase">
               {t('processEyebrow')}
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold text-balance">
+            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-[-0.02em] text-balance">
               {t('processTitle')}
             </h2>
           </div>
@@ -188,7 +188,7 @@ export default async function SellerGuidePage({
             <p className="text-primary text-[12px] font-semibold tracking-[0.16em] uppercase">
               {t('knowledge.eyebrow')}
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold text-balance">
+            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-[-0.02em] text-balance">
               {t('knowledge.title')}
             </h2>
           </div>
@@ -223,7 +223,7 @@ export default async function SellerGuidePage({
             <p className="text-primary text-[12px] font-semibold tracking-[0.16em] uppercase">
               {t('documentsEyebrow')}
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold text-balance">
+            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-[-0.02em] text-balance">
               {t('documentsTitle')}
             </h2>
           </div>

@@ -29,7 +29,7 @@ export function ValuationEntryBar({ className }: { className?: string }) {
   return (
     <form
       className={cn(
-        '@container relative w-full border border-white/15 bg-white/[0.06] p-4 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_28px_70px_-40px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-5',
+        'reduce-transparency:bg-surface-dark reduce-transparency:backdrop-blur-none @container relative w-full border border-white/15 bg-white/[0.06] p-4 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_28px_70px_-40px_rgba(0,0,0,0.9)] backdrop-blur-xl contrast-more:border-white/60 sm:p-5',
         className,
       )}
       onSubmit={submit}

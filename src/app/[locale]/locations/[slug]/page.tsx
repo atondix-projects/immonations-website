@@ -141,7 +141,7 @@ export default async function LocationPage({
             <p className="text-primary text-[12px] font-semibold tracking-[0.16em] uppercase">
               {t('contentEyebrow')}
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold text-balance">
+            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-[-0.02em] text-balance">
               {t('contentTitle', { city: location.name })}
             </h2>
           </div>

@@ -67,7 +67,7 @@ export async function TourExample({ locale }: { locale: Locale }) {
                     <dt className="mt-1.5 text-[13px] leading-snug text-neutral-400">
                       {fact.label}
                     </dt>
-                    <dd className="font-serif text-3xl leading-none font-semibold tabular-nums md:text-4xl">
+                    <dd className="font-serif text-3xl leading-none font-semibold tracking-[-0.02em] tabular-nums md:text-4xl">
                       {fact.value}
                     </dd>
                   </div>

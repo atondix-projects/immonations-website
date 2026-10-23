@@ -3,7 +3,7 @@
 import { useRef } from 'react'
 import { MapPin } from 'lucide-react'
 import { useLocale } from 'next-intl'
-import { motion, useInView } from 'motion/react'
+import { motion, useInView, useReducedMotion } from 'motion/react'
 import { cn } from '@/lib/utils'
 
 export type RegionLandValue = {
@@ -82,15 +82,20 @@ function RegionValueCell({
 }) {
   const ref = useRef<HTMLElement>(null)
   const inView = useInView(ref, { once: true, margin: '-40px' })
+  const reduceMotion = useReducedMotion() ?? false
   const leftPct = (row.min / scaleMax) * 100
   const widthPct = Math.max(((row.max - row.min) / scaleMax) * 100, 4)
 
   return (
     <motion.article
       ref={ref}
-      initial={{ opacity: 0, y: 12 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
       animate={inView ? { opacity: 1, y: 0 } : undefined}
-      transition={{ duration: 0.45, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        duration: reduceMotion ? 0 : 0.45,
+        delay: reduceMotion ? 0 : index * 0.08,
+        ease: [0.22, 1, 0.36, 1],
+      }}
       className={cn(
         'bg-background relative flex flex-col justify-between p-6 md:p-8',
         featured && 'from-brand-50/80 via-background to-background bg-linear-to-b',
@@ -145,13 +150,17 @@ function RegionValueCell({
         </p>
 
         <div className="bg-muted mt-6 h-1.5 w-full overflow-hidden" aria-hidden="true">
+          {/* Grows via scaleX (compositor-only) rather than animating width. */}
           <motion.div
-            className="bg-brand-600 h-full"
-            initial={{ opacity: 0.35, width: 0, marginLeft: `${leftPct}%` }}
-            animate={
-              inView ? { opacity: 1, width: `${widthPct}%`, marginLeft: `${leftPct}%` } : undefined
-            }
-            transition={{ duration: 0.9, delay: index * 0.1 + 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="bg-brand-600 h-full origin-left"
+            style={{ width: `${widthPct}%`, marginLeft: `${leftPct}%` }}
+            initial={reduceMotion ? false : { opacity: 0.35, scaleX: 0 }}
+            animate={inView ? { opacity: 1, scaleX: 1 } : undefined}
+            transition={{
+              duration: reduceMotion ? 0 : 0.9,
+              delay: reduceMotion ? 0 : index * 0.1 + 0.25,
+              ease: [0.22, 1, 0.36, 1],
+            }}
           />
         </div>
 

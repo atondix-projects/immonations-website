@@ -251,7 +251,7 @@ export async function Reviews({ compact = false }: { compact?: boolean }) {
               <p className="text-brand-700 text-[11px] font-semibold tracking-[0.2em] uppercase">
                 {t('portalTitle')}
               </p>
-              <p className="mt-3 font-serif text-[1.75rem] leading-[1.15] font-medium text-balance md:text-[2.1rem]">
+              <p className="mt-3 font-serif text-[1.75rem] leading-[1.15] font-medium tracking-[-0.02em] text-balance md:text-[2.1rem]">
                 {t('portalClaim')}
               </p>
             </div>

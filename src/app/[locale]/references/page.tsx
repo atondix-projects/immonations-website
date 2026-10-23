@@ -84,7 +84,7 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
 
       <section className="border-border border-y bg-neutral-950 py-9 text-white">
         <div className="mx-auto grid w-full max-w-[1240px] gap-7 px-6 md:grid-cols-[auto_1fr] md:items-center lg:px-10">
-          <span className="font-serif text-5xl leading-none font-semibold tabular-nums">
+          <span className="font-serif text-5xl leading-none font-semibold tracking-[-0.025em] tabular-nums">
             {records.length}
           </span>
           <div>
@@ -103,7 +103,7 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
               <p className="text-primary text-[13px] font-semibold tracking-[0.16em] uppercase">
                 {t('gallery.eyebrow')}
               </p>
-              <h2 className="mt-3 max-w-[18ch] font-serif text-3xl leading-[1.12] font-semibold text-balance md:text-[42px]">
+              <h2 className="mt-3 max-w-[18ch] font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance md:text-[42px]">
                 {t('gallery.title')}
               </h2>
             </div>
@@ -140,7 +140,7 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
             <p className="text-primary mt-7 font-mono text-[11px] tracking-[0.18em] uppercase">
               {t('tour.eyebrow')}
             </p>
-            <h2 className="mt-3 font-serif text-3xl leading-tight font-semibold text-balance">
+            <h2 className="mt-3 font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance">
               {t('tour.title')}
             </h2>
             <p className="text-muted-foreground mt-5 text-[16px] leading-[1.65]">

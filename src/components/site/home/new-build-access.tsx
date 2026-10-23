@@ -50,7 +50,7 @@ export async function NewBuildAccess() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/contact"
-                className="focus-visible:ring-brand-500 inline-flex min-h-12 items-center justify-center gap-2 bg-neutral-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-neutral-700 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                className="focus-visible:ring-brand-500 inline-flex min-h-12 items-center justify-center gap-2 bg-neutral-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-neutral-700 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:translate-y-px"
               >
                 {t('primary')}
                 <ArrowRight className="size-4" aria-hidden="true" />

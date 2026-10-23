@@ -38,7 +38,7 @@ export function ReferenceContextSection({
             <p className="text-primary text-[13px] font-semibold tracking-[0.16em] uppercase">
               {eyebrow}
             </p>
-            <h2 className="mt-3 max-w-[18ch] font-serif text-3xl leading-[1.12] font-semibold text-balance md:text-[42px]">
+            <h2 className="mt-3 max-w-[18ch] font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance md:text-[42px]">
               {title}
             </h2>
           </div>

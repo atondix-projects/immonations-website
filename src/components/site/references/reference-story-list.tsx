@@ -23,7 +23,7 @@ export async function ReferenceStoryList({ locale }: { locale: 'de' | 'en' }) {
             <p className="text-primary text-[13px] font-semibold tracking-[0.16em] uppercase">
               {t('stories.eyebrow')}
             </p>
-            <h2 className="mt-3 max-w-[18ch] font-serif text-3xl leading-[1.12] font-semibold text-balance md:text-[42px]">
+            <h2 className="mt-3 max-w-[18ch] font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance md:text-[42px]">
               {t('stories.title')}
             </h2>
           </div>
@@ -47,7 +47,7 @@ export async function ReferenceStoryList({ locale }: { locale: 'de' | 'en' }) {
         <div className="mt-10">
           <Link
             href="/sold"
-            className="bg-foreground text-background hover:bg-brand-800 inline-flex min-h-11 items-center gap-2 px-7 py-3 text-sm font-semibold transition-colors"
+            className="bg-foreground text-background hover:bg-brand-800 inline-flex min-h-11 items-center gap-2 px-7 py-3 text-sm font-semibold transition-colors active:translate-y-px"
           >
             {t('stories.viewSold')}
             <ArrowRight aria-hidden="true" className="size-4" />

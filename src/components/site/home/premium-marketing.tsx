@@ -29,7 +29,7 @@ export async function PremiumMarketing({
           <p className="text-brand-600 text-[13px] font-semibold tracking-[0.16em] uppercase">
             {t('eyebrow')}
           </p>
-          <h2 className="mt-4 font-serif text-4xl leading-[1.04] font-semibold text-balance md:text-[54px]">
+          <h2 className="mt-4 font-serif text-4xl leading-[1.04] font-semibold tracking-[-0.025em] text-balance md:text-[54px]">
             {t('title')}
           </h2>
           <p className="mx-auto mt-5 max-w-[70ch] text-lg leading-[1.65] text-pretty text-neutral-600">
