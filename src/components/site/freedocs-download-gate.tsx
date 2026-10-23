@@ -169,7 +169,7 @@ export function FreedocsDownloadGate({
                       <a
                         href={doc.href}
                         download
-                        className="bg-primary text-primary-foreground hover:bg-brand-700 inline-flex shrink-0 items-center justify-center gap-2 self-start px-5 py-3 text-sm font-semibold transition-colors"
+                        className="bg-primary text-primary-foreground hover:bg-brand-700 inline-flex shrink-0 items-center justify-center gap-2 self-start px-5 py-3 text-sm font-semibold transition-colors active:translate-y-px"
                       >
                         <Download className="size-4" aria-hidden="true" />
                         {doc.downloadLabel}

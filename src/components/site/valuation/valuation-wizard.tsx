@@ -218,7 +218,10 @@ export function ValuationWizard() {
       </div>
 
       <div className="flex flex-1 flex-col pt-8">
-        <h3 id="vw-step-title" className="font-serif text-3xl leading-tight font-medium">
+        <h3
+          id="vw-step-title"
+          className="font-serif text-3xl leading-[1.12] font-medium tracking-[-0.02em]"
+        >
           {t(`steps.${stepId}.title`)}
         </h3>
         <p className="text-muted-foreground mt-2 text-sm leading-relaxed">

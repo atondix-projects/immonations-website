@@ -93,7 +93,7 @@ export async function PropertyTypePaths({
         <div className="mb-8 flex flex-wrap items-end justify-between gap-6 md:mb-10">
           <div>
             <p className={EYEBROW}>{t('eyebrow')}</p>
-            <h3 className="mt-4 max-w-[18ch] font-serif text-3xl leading-tight font-semibold text-balance md:text-[40px]">
+            <h3 className="mt-4 max-w-[18ch] font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance md:text-[40px]">
               {t('title')}
             </h3>
           </div>
@@ -261,7 +261,7 @@ export async function VerifiedResults({ compact = false }: { compact?: boolean }
 
         <Link
           href="/property-valuation"
-          className="bg-brand-500 hover:bg-brand-600 focus-visible:ring-brand-400 mt-9 inline-flex items-center gap-2 px-7 py-4 text-sm font-semibold text-white transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none motion-reduce:transition-none"
+          className="bg-brand-500 hover:bg-brand-600 focus-visible:ring-brand-400 mt-9 inline-flex items-center gap-2 px-7 py-4 text-sm font-semibold text-white transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none active:translate-y-px motion-reduce:transition-none"
         >
           {t('cta')}
           <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -273,7 +273,7 @@ export async function VerifiedResults({ compact = false }: { compact?: boolean }
               <p className="text-brand-200 text-[11px] font-semibold tracking-[0.2em] uppercase md:text-xs">
                 {bellT('eyebrow')}
               </p>
-              <h3 className="mt-4 max-w-[18ch] font-serif text-3xl leading-tight font-medium text-balance text-white md:text-[40px]">
+              <h3 className="mt-4 max-w-[18ch] font-serif text-3xl leading-[1.12] font-medium tracking-[-0.02em] text-balance text-white md:text-[40px]">
                 {bellT('title')}
               </h3>
             </div>
@@ -525,7 +525,7 @@ export async function CurrentProperties({
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-12">
           <div>
             <p className={EYEBROW}>{t('eyebrow')}</p>
-            <h3 className="mt-4 max-w-[18ch] font-serif text-3xl leading-tight font-semibold text-balance md:text-[40px]">
+            <h3 className="mt-4 max-w-[18ch] font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance md:text-[40px]">
               {t('title')}
             </h3>
           </div>
@@ -742,7 +742,7 @@ export async function CollaborationPaths({ compact = false }: { compact?: boolea
     >
       <div className={CONTAINER}>
         <p className={EYEBROW}>{t('eyebrow')}</p>
-        <h3 className="mt-4 mb-10 max-w-[22ch] font-serif text-3xl leading-tight font-semibold text-balance md:mb-12 md:text-[40px]">
+        <h3 className="mt-4 mb-10 max-w-[22ch] font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance md:mb-12 md:text-[40px]">
           {t('title')}
         </h3>
         <div className="grid gap-px bg-neutral-900/10 md:grid-cols-2">
@@ -762,7 +762,7 @@ export async function CollaborationPaths({ compact = false }: { compact?: boolea
                     aria-hidden="true"
                   />
                 </div>
-                <h4 className="mt-10 max-w-[18ch] font-serif text-3xl leading-tight font-semibold">
+                <h4 className="mt-10 max-w-[18ch] font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em]">
                   {item.title}
                 </h4>
                 <p className="text-muted-foreground mt-4 max-w-[56ch] leading-[1.7]">{item.text}</p>

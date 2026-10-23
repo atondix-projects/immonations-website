@@ -66,14 +66,16 @@ export function ValuationResult({ estimate, propertyType, fields, answers }: Val
         <p className="text-brand-700 mt-4 text-[10px] font-semibold tracking-[0.2em] uppercase">
           {t('result.eyebrow')}
         </p>
-        <h3 className="mt-2 font-serif text-3xl leading-tight font-medium">{t('result.title')}</h3>
+        <h3 className="mt-2 font-serif text-3xl leading-[1.12] font-medium tracking-[-0.02em]">
+          {t('result.title')}
+        </h3>
 
         {estimate.kind === 'range' ? (
           <div className="border-border bg-muted/50 mt-6 border p-5">
             <p className="text-muted-foreground text-xs font-semibold tracking-[0.14em] uppercase">
               {t('result.rangeLabel')}
             </p>
-            <p className="mt-2 font-serif text-[2rem] leading-tight font-medium tabular-nums md:text-[2.6rem]">
+            <p className="mt-2 font-serif text-[2rem] leading-[1.12] font-medium tabular-nums md:text-[2.6rem]">
               {euro(estimate.low)} – {euro(estimate.high)}
             </p>
             <p className="text-muted-foreground mt-3 text-sm">

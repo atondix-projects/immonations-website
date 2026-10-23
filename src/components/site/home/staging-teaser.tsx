@@ -59,7 +59,7 @@ export async function StagingTeaser() {
           <div className="lg:col-start-1 lg:row-start-2">
             <Link
               href="/staging"
-              className="focus-visible:ring-brand-500 inline-flex min-h-12 items-center justify-center gap-2 bg-neutral-900 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-neutral-700 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+              className="focus-visible:ring-brand-500 inline-flex min-h-12 items-center justify-center gap-2 bg-neutral-900 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-neutral-700 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:translate-y-px"
             >
               {t('cta', { count: PAIR_SLUGS.length })}
               <ArrowUpRight className="size-4" aria-hidden="true" />

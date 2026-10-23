@@ -88,7 +88,7 @@ export function AppointmentConversation({
           </Link>
         </div>
         <div className="bg-muted/45 border-border self-start border p-7 md:p-9">
-          <h2 className="font-serif text-2xl leading-tight font-semibold text-balance md:text-3xl">
+          <h2 className="font-serif text-2xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance md:text-3xl">
             {prepare.title}
           </h2>
           <ul className="marker:text-brand-600 mt-6 flex list-disc flex-col gap-3 pl-5 text-[16px] leading-[1.65] text-neutral-700">

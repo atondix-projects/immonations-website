@@ -15,7 +15,7 @@ export async function GuideTeasers() {
 
   return (
     <div id="ratgeber" className="mt-14 scroll-mt-24 md:mt-16">
-      <h3 className="font-serif text-[1.75rem] leading-[1.15] font-medium text-balance md:text-[2.1rem]">
+      <h3 className="font-serif text-[1.75rem] leading-[1.15] font-medium tracking-[-0.02em] text-balance md:text-[2.1rem]">
         {t('title')}
       </h3>
       <ul className="mt-8 grid gap-px bg-neutral-900/10 sm:grid-cols-2 lg:grid-cols-4">

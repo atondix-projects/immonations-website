@@ -75,7 +75,7 @@ export function ReferrerIntake() {
       <p className="text-brand-700 text-[11px] font-semibold tracking-[0.18em] uppercase">
         {t('label')}
       </p>
-      <h2 className="mt-4 max-w-[18ch] font-serif text-3xl leading-tight font-semibold text-balance md:text-[2.55rem]">
+      <h2 className="mt-4 max-w-[18ch] font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance md:text-[2.55rem]">
         {t('title')}
       </h2>
       <p className="text-muted-foreground mt-4 max-w-[65ch] leading-7 text-pretty">{t('text')}</p>
@@ -251,7 +251,7 @@ export function ReferrerIntake() {
       <button
         type="submit"
         disabled={isPending}
-        className="bg-primary text-primary-foreground hover:bg-brand-700 focus-visible:outline-brand-700 mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 px-6 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-65 sm:w-auto"
+        className="bg-primary text-primary-foreground hover:bg-brand-700 focus-visible:outline-brand-700 mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 px-6 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 active:translate-y-px disabled:cursor-wait disabled:opacity-65 sm:w-auto"
       >
         {isPending ? (
           <LoaderCircle

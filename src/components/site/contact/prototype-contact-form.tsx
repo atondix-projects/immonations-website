@@ -56,7 +56,9 @@ export function PrototypeContactForm() {
       <p className="text-brand-700 text-[10px] font-semibold tracking-[0.2em] uppercase">
         {t('eyebrow')}
       </p>
-      <h2 className="mt-3 font-serif text-3xl leading-tight font-medium">{t('title')}</h2>
+      <h2 className="mt-3 font-serif text-3xl leading-[1.12] font-medium tracking-[-0.02em]">
+        {t('title')}
+      </h2>
       <p className="text-muted-foreground mt-3 text-sm leading-relaxed">{t('text')}</p>
       <div className="mt-7 grid gap-5 sm:grid-cols-2">
         <label className="flex flex-col gap-2 text-sm font-semibold">
@@ -134,7 +136,7 @@ export function PrototypeContactForm() {
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="bg-brand-700 hover:bg-brand-800 mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 px-6 text-sm font-semibold text-white disabled:cursor-wait disabled:opacity-70"
+        className="bg-brand-700 hover:bg-brand-800 mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 px-6 text-sm font-semibold text-white active:translate-y-px disabled:cursor-wait disabled:opacity-70"
       >
         <Send className="size-4" aria-hidden="true" />
         {status === 'submitting' ? t('submitting') : t('submit')}

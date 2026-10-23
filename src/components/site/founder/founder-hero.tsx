@@ -75,7 +75,7 @@ export async function FounderHero() {
         <dl className="bg-border grid grid-cols-2 gap-px border md:grid-cols-4">
           {stats.map((stat) => (
             <div key={stat.label} className="bg-background min-w-0 p-5 md:p-6">
-              <dt className="font-serif text-2xl leading-none font-semibold md:text-3xl">
+              <dt className="font-serif text-2xl leading-none font-semibold tracking-[-0.02em] md:text-3xl">
                 {stat.value}
               </dt>
               <dd className="text-muted-foreground mt-3 text-xs leading-5 md:text-sm">

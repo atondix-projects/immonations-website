@@ -278,7 +278,7 @@ export default async function TestimonialsPage({
             href={GOOGLE_PROFILE}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-brand-600 hover:bg-brand-700 inline-flex min-h-12 shrink-0 items-center justify-center gap-2 px-7 py-3 text-sm font-semibold text-white transition-colors"
+            className="bg-brand-600 hover:bg-brand-700 inline-flex min-h-12 shrink-0 items-center justify-center gap-2 px-7 py-3 text-sm font-semibold text-white transition-colors active:translate-y-px"
           >
             {t('feedback.button')}
             <ArrowUpRight className="size-4" aria-hidden="true" />

@@ -48,7 +48,7 @@ export function PriceAtlas({
 
   return (
     <div>
-      <div className="bg-background/95 border-border sticky top-[68px] z-40 -mx-5 border-b px-5 backdrop-blur-md sm:-mx-7 sm:px-7 lg:-mx-12 lg:px-12">
+      <div className="bg-background/95 border-border reduce-transparency:bg-background reduce-transparency:backdrop-blur-none sticky top-[68px] z-40 -mx-5 border-b px-5 backdrop-blur-md contrast-more:border-neutral-900/60 sm:-mx-7 sm:px-7 lg:-mx-12 lg:px-12">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5 md:gap-y-3 md:py-3">
           {/* Die Stadtauswahl bekommt auf schmalen Viewports eine eigene Zeile,
               sonst schrumpft der Scroller auf wenige sichtbare Städte. */}

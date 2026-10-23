@@ -35,7 +35,8 @@ export function generateStaticParams() {
 
 const CONTAINER = 'mx-auto w-full max-w-[1240px] px-6 lg:px-10'
 const EYEBROW = 'text-primary text-[13px] font-semibold uppercase tracking-[0.22em]'
-const SECTION_TITLE = 'font-serif text-4xl font-semibold leading-[1.05] text-balance md:text-[58px]'
+const SECTION_TITLE =
+  'font-serif text-4xl font-semibold tracking-[-0.025em] leading-[1.05] text-balance md:text-[58px]'
 
 function ListingFacts({
   listing,
@@ -185,7 +186,9 @@ export default async function BuyPage({ params }: { params: Promise<{ locale: st
               className="border-border bg-muted/45 border p-7 md:p-10"
             >
               <AlertCircle className="text-brand-700 size-6" aria-hidden="true" />
-              <h3 className="mt-5 font-serif text-3xl font-medium">{t('unavailableTitle')}</h3>
+              <h3 className="mt-5 font-serif text-3xl font-medium tracking-[-0.02em]">
+                {t('unavailableTitle')}
+              </h3>
               <p className="text-muted-foreground mt-3 max-w-[64ch] leading-relaxed">
                 {providerFailed ? t('providerErrorText') : t('providerNotConfiguredText')}
               </p>
@@ -193,7 +196,9 @@ export default async function BuyPage({ params }: { params: Promise<{ locale: st
           ) : listings.length === 0 ? (
             <div data-estate-state="empty" className="border-border bg-muted/45 border p-7 md:p-10">
               <Search className="text-brand-700 size-6" aria-hidden="true" />
-              <h3 className="mt-5 font-serif text-3xl font-medium">{t('emptyTitle')}</h3>
+              <h3 className="mt-5 font-serif text-3xl font-medium tracking-[-0.02em]">
+                {t('emptyTitle')}
+              </h3>
               <p className="text-muted-foreground mt-3 max-w-[64ch] leading-relaxed">
                 {t('emptyText')}
               </p>
@@ -291,7 +296,7 @@ export default async function BuyPage({ params }: { params: Promise<{ locale: st
         <div className={`${CONTAINER} grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center`}>
           <div>
             <p className={EYEBROW}>{tListing('financing.eyebrow')}</p>
-            <h2 className="mt-4 max-w-[18ch] font-serif text-3xl leading-tight font-medium md:text-[2.8rem]">
+            <h2 className="mt-4 max-w-[18ch] font-serif text-3xl leading-[1.12] font-medium tracking-[-0.02em] md:text-[2.8rem]">
               {tListing('financing.title')}
             </h2>
           </div>

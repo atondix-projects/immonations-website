@@ -185,7 +185,7 @@ export default async function PropertyPage({
               <ImmonationMark className="h-5 shrink-0" />
               {status} · {type}
             </p>
-            <h1 className="mt-4 max-w-[26ch] font-serif text-4xl leading-[1.12] font-semibold text-balance wrap-break-word sm:text-5xl lg:text-[54px]">
+            <h1 className="mt-4 max-w-[26ch] font-serif text-4xl leading-[1.12] font-semibold tracking-[-0.025em] text-balance wrap-break-word sm:text-5xl lg:text-[54px]">
               {title}
             </h1>
             <p className="text-muted-foreground mt-4 flex items-center gap-2 text-base">
@@ -210,7 +210,10 @@ export default async function PropertyPage({
       <div className="mx-auto grid w-full max-w-[1240px] gap-12 px-6 pt-10 pb-16 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14 lg:px-10 lg:pt-14 lg:pb-24">
         <div className="min-w-0">
           <section aria-labelledby="property-facts">
-            <h2 id="property-facts" className="font-serif text-3xl font-semibold">
+            <h2
+              id="property-facts"
+              className="font-serif text-3xl font-semibold tracking-[-0.02em]"
+            >
               {t('overview')}
             </h2>
             <dl className="border-border mt-6 grid grid-cols-2 gap-x-6 border-y sm:grid-cols-3">
@@ -227,7 +230,10 @@ export default async function PropertyPage({
           </section>
           {features.length ? (
             <section aria-labelledby="property-features" className="mt-10">
-              <h2 id="property-features" className="font-serif text-3xl font-semibold">
+              <h2
+                id="property-features"
+                className="font-serif text-3xl font-semibold tracking-[-0.02em]"
+              >
                 {t('features')}
               </h2>
               <ul className="mt-5 flex flex-wrap gap-3">
@@ -250,7 +256,9 @@ export default async function PropertyPage({
           ) : null}
           {descriptions.map((section) => (
             <section key={section.id} id={section.id} className="mt-10 scroll-mt-28">
-              <h2 className="font-serif text-3xl font-semibold">{section.title}</h2>
+              <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em]">
+                {section.title}
+              </h2>
               <div
                 lang="de"
                 className="text-muted-foreground mt-5 space-y-4 text-[17px] leading-[1.8]"
@@ -265,7 +273,9 @@ export default async function PropertyPage({
           ))}
           {listing.energyConsumption || listing.energyDemand ? (
             <section className="border-border mt-12 border-t pt-8">
-              <h2 className="font-serif text-3xl font-semibold">{t('energy')}</h2>
+              <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em]">
+                {t('energy')}
+              </h2>
               <dl className="mt-5 space-y-4">
                 {listing.energyConsumption ? (
                   <div className="flex flex-wrap justify-between gap-2">
@@ -320,7 +330,7 @@ export default async function PropertyPage({
             <p className="text-muted-foreground mt-5 text-xs leading-relaxed">{t('costsNote')}</p>
             <Link
               href={enquiry}
-              className="bg-primary hover:bg-brand-700 mt-6 flex min-h-12 items-center justify-center gap-2 px-4 text-center text-sm font-semibold text-white transition-colors"
+              className="bg-primary hover:bg-brand-700 mt-6 flex min-h-12 items-center justify-center gap-2 px-4 text-center text-sm font-semibold text-white transition-colors active:translate-y-px"
             >
               {t('requestViewing')}
               <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
@@ -349,12 +359,14 @@ export default async function PropertyPage({
       <section className="bg-surface-dark text-white">
         <div className="mx-auto flex w-full max-w-[1240px] flex-col justify-between gap-8 px-6 py-12 lg:flex-row lg:items-center lg:px-10 lg:py-16">
           <div className="max-w-[65ch]">
-            <h2 className="font-serif text-3xl font-semibold sm:text-4xl">{t('viewingTitle')}</h2>
+            <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">
+              {t('viewingTitle')}
+            </h2>
             <p className="mt-4 text-base leading-relaxed text-white/80">{t('viewingText')}</p>
           </div>
           <Link
             href={enquiry}
-            className="bg-primary hover:bg-brand-700 inline-flex min-h-12 shrink-0 items-center justify-center gap-3 px-7 py-4 font-semibold"
+            className="bg-primary hover:bg-brand-700 inline-flex min-h-12 shrink-0 items-center justify-center gap-3 px-7 py-4 font-semibold active:translate-y-px"
           >
             {t('requestViewing')}
             <ArrowUpRight className="size-4" aria-hidden="true" />

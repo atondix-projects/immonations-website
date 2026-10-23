@@ -225,7 +225,7 @@ export function MainNav({
               <NavigationMenuContent className="p-0">
                 <div
                   className={cn(
-                    'border border-neutral-900/10 bg-white/95 text-neutral-900 shadow-[0_24px_70px_-34px_rgba(0,0,0,0.45)] backdrop-blur-xl',
+                    'reduce-transparency:bg-white reduce-transparency:backdrop-blur-none border border-neutral-900/10 bg-white/95 text-neutral-900 shadow-[0_24px_70px_-34px_rgba(0,0,0,0.45)] backdrop-blur-xl contrast-more:border-neutral-900/60',
                     isCompactMenu
                       ? 'w-[min(calc(100vw_-_48px),760px)]'
                       : 'w-[min(calc(100vw_-_48px),1128px)]',
