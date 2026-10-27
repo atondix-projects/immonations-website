@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
 import { useRouter } from '@/i18n/navigation'
 import { thankYouHref } from '@/lib/forms/thank-you-kinds'
+import { useSpamGuard } from '@/lib/forms/use-spam-guard'
 import { cn } from '@/lib/utils'
 import { estimateValue } from '@/lib/valuation/estimate'
 import { resolveLocation } from '@/lib/valuation/location'
@@ -53,6 +54,7 @@ export function ValuationWizard() {
   const t = useTranslations('ValuationWizard')
   const locale = useLocale()
   const router = useRouter()
+  const spamGuard = useSpamGuard()
   const searchParams = useSearchParams()
 
   // Vorbelegung aus dem Preisatlas — ungeprüfte Eingabe, `readSeed` filtert.
@@ -128,10 +130,11 @@ export function ValuationWizard() {
     if (!propertyType || submittingRef.current) return
     submittingRef.current = true
     setSubmissionStatus('submitting')
+    const altcha = await spamGuard.token()
     const response = await fetch('/api/valuation', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ locale, propertyType, answers, website: '' }),
+      body: JSON.stringify({ locale, propertyType, answers, website: '', altcha }),
     }).catch(() => null)
     submittingRef.current = false
     if (!response?.ok) {
@@ -146,6 +149,7 @@ export function ValuationWizard() {
     <form
       noValidate
       className="border-border bg-neutral-0 flex min-h-[580px] flex-col border p-5 sm:p-7"
+      onFocus={spamGuard.prime}
       onSubmit={(event) => {
         event.preventDefault()
         submitStep()

@@ -6,34 +6,42 @@ import { useReducedMotion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 
 type SealId =
+  | 'immowelt-business-partner-2026'
   | 'faz-top-makler-2026'
-  | 'capital-makler-kompass-2024'
-  | 'immowelt-business-partner'
   | 'deutscher-immobilienpreis-network-2021'
+  | 'google-rating'
+  | 'immowelt-business-partner'
+  | 'capital-makler-kompass-2024'
 
 /**
- * Zuschnitte aus `assets/Auszeichnungen_Leiste_4er_weiss.jpg` mit ihren Pixelmaßen.
- * `awardId` verweist auf `Home.awards.items` — dort stehen die Alt-Texte bereits.
+ * Wo der Alt-Text herkommt: `award` verweist auf `Home.awards.items`, `google` auf
+ * `Home.hero.googleSealAlt`, `duplicate` bleibt leer — das zweite immowelt-Siegel
+ * wiederholt nur das erste.
  */
-const SEALS: readonly { id: SealId; awardId: string; width: number; height: number }[] = [
-  { id: 'faz-top-makler-2026', awardId: 'faz-top-makler-2026', width: 256, height: 363 },
+type SealAlt = { award: string } | 'google' | 'duplicate'
+
+/** Zuschnitte aus `assets/Siegel_grau_6er.png` mit ihren Pixelmaßen, in dessen Reihenfolge. */
+const SEALS: readonly { id: SealId; alt: SealAlt; width: number; height: number }[] = [
   {
-    id: 'capital-makler-kompass-2024',
-    awardId: 'capital-makler-kompass-2024',
-    width: 323,
-    height: 378,
+    id: 'immowelt-business-partner-2026',
+    alt: { award: 'immowelt-business-partner' },
+    width: 440,
+    height: 440,
   },
-  {
-    id: 'immowelt-business-partner',
-    awardId: 'immowelt-business-partner',
-    width: 390,
-    height: 390,
-  },
+  { id: 'faz-top-makler-2026', alt: { award: 'faz-top-makler-2026' }, width: 310, height: 440 },
   {
     id: 'deutscher-immobilienpreis-network-2021',
-    awardId: 'deutscher-immobilienpreis-2021',
-    width: 390,
-    height: 390,
+    alt: { award: 'deutscher-immobilienpreis-2021' },
+    width: 440,
+    height: 440,
+  },
+  { id: 'google-rating', alt: 'google', width: 376, height: 440 },
+  { id: 'immowelt-business-partner', alt: 'duplicate', width: 440, height: 440 },
+  {
+    id: 'capital-makler-kompass-2024',
+    alt: { award: 'capital-makler-kompass-2024' },
+    width: 376,
+    height: 440,
   },
 ]
 
@@ -54,6 +62,11 @@ export function HeroSealStrip() {
   const reduceMotion = useReducedMotion() ?? false
   const scrollerRef = useRef<HTMLDivElement>(null)
   const altById = new Map((t.raw('awards.items') as AwardItem[]).map((item) => [item.id, item.alt]))
+  const altFor = (alt: SealAlt) => {
+    if (alt === 'duplicate') return ''
+    if (alt === 'google') return t('hero.googleSealAlt')
+    return altById.get(alt.award) ?? ''
+  }
 
   useEffect(() => {
     const scroller = scrollerRef.current
@@ -136,8 +149,8 @@ export function HeroSealStrip() {
               aria-hidden={copy > 0}
             >
               <Image
-                src={`/images/awards/hero/${seal.id}.webp`}
-                alt={copy === 0 ? (altById.get(seal.awardId) ?? '') : ''}
+                src={`/images/awards/hero-grey/${seal.id}.webp`}
+                alt={copy === 0 ? altFor(seal.alt) : ''}
                 width={seal.width}
                 height={seal.height}
                 sizes="96px"

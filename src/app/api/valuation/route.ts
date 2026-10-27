@@ -1,3 +1,4 @@
+import { isSpamName, isSpamText } from '@/lib/forms/content-filter'
 import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
 import { createOnOfficeProvider } from '@/lib/onoffice/provider'
 import type { OnOfficeProvider } from '@/lib/onoffice/types'
@@ -17,7 +18,10 @@ export async function handleValuation(request: Request, provider: OnOfficeProvid
   }
   const answers = rawAnswers as Answers
   const location = resolveLocation(answers)
-  if (!location || hasErrors(validateValuation(propertyType, answers))) {
+  const spamText = Object.values(answers).some(
+    (value) => typeof value === 'string' && (isSpamName(value) || isSpamText(value)),
+  )
+  if (!location || spamText || hasErrors(validateValuation(propertyType, answers))) {
     return leadResponse('invalid')
   }
   if (!provider) return leadResponse('not_configured')

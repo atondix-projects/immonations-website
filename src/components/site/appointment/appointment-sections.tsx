@@ -5,7 +5,7 @@ import { FOUNDER } from '@/lib/content/founder'
 import { CONTAINER, SECTION_LINK } from '../home/section-shell'
 
 /**
- * Abschnitte der Seite „Erstgespräch buchen" (Kundenvorlage 07.10.2026). Tabelle und
+ * Abschnitte der Seite „Erstgespräch anfragen" (Kundenvorlage 07.10.2026). Tabelle und
  * Listen bleiben echtes `<table>` / `<ol>` / `<ul>`, damit Crawler und Antwortmaschinen
  * die Struktur ohne JavaScript lesen.
  */

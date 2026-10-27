@@ -16,7 +16,7 @@ Empfohlene Desktop-Navigation:
 6. Kontakt
 
 Primärer CTA: `Kostenlose Bewertung starten`.
-Sekundärer CTA je nach Kontext: `Erstgespräch buchen`, `Immobilie suchen`, `Finanzierung prüfen`, `Rückruf anfordern`, `WhatsApp`, `Telefon`, `E-Mail`.
+Sekundärer CTA je nach Kontext: `Erstgespräch anfragen`, `Immobilie suchen`, `Finanzierung prüfen`, `Rückruf anfordern`, `Telefon`, `E-Mail`.
 
 ## Hauptseiten
 
@@ -179,8 +179,8 @@ Jede Seite braucht eigenständigen Nutzen, juristisch geprüfte Aussagen, sensib
 ## Technische Integrationen
 
 - OnOffice API mit voll berechtigtem API-User für Immobilienangebote und Objektdaten.
-- Resend für Formulare und E-Mail-Versand.
-- Calendly eingebettet für Erstgespräche.
+- onOffice als Ziel aller Formulare (Kontakt, Bewertung, Suchauftrag, Tippgeber, Handbuch, Downloads).
+- Erstgespräche per Anfrage über das Kontaktformular; kein Calendly.
 - Google- und Trustpilot-Bewertungen, Google mit Consent.
 - Social Media Links.
 - Immonation-Assistent/KI-Assistenz für Fragen, Vorauswahl, Inhalte, Listings und CRM-/Lead-Kontext.

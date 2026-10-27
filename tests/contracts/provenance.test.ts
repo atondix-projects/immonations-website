@@ -88,14 +88,23 @@ describe('content provenance contract', () => {
     expect(needsAttention({ owner: 'content', state: 'verified' })).toBe(false)
   })
 
-  it('reports the open P0 claims rather than hiding them', () => {
-    const open = listClaimsNeedingAttention(new Date('2026-09-03T00:00:00Z')).map(([id]) => id)
+  it('keeps client-stated figures provisional, owned and due for re-check', () => {
+    for (const id of [
+      'trust:buyer-network',
+      'trust:annual-sales',
+      'trust:transaction-volume',
+      'trust:floor-area-statistic',
+    ] as const) {
+      const provenance = CLAIM_REGISTRY[id]
+      expect(provenance.owner, `${id} needs an accountable owner`).toBe('management')
+      expect(provenance.state, `${id} is a client statement, not a verified fact`).toBe(
+        'provisional',
+      )
+      expect(provenance.expiresAt, `${id} must come back up for review`).toBeTruthy()
+    }
 
-    // These stay open deliberately: TODO.md P0 keeps the numeric-claims reconciliation
-    // outstanding. The registry records that honestly instead of inventing a source.
-    expect(open).toContain('trust:buyer-network')
+    const open = listClaimsNeedingAttention(new Date('2027-05-02T00:00:00Z')).map(([id]) => id)
     expect(open).toContain('trust:annual-sales')
-    expect(open).toContain('trust:transaction-volume')
   })
 
   it('publishes one as-of date for every locale the site serves', () => {

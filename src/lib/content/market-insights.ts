@@ -598,7 +598,7 @@ const MARKET_DATA_COPY: Record<Locale, MarketDataCopy> = {
       title: 'Wo liegt mein Objekt im Korridor?',
       text: 'Der Preisatlas gibt die Richtung vor. Die belastbare Zahl entsteht am Objekt – kostenlos und unverbindlich.',
       primary: 'Kostenlose Bewertung anfordern',
-      secondary: 'Erstgespräch buchen',
+      secondary: 'Erstgespräch anfragen',
       atlas: 'Noch granularer: der Immobilien-Preisatlas',
     },
     charts: {
@@ -859,7 +859,7 @@ const MARKET_DATA_COPY: Record<Locale, MarketDataCopy> = {
       title: 'Where does my property sit in the range?',
       text: 'The price atlas points the way. A reliable figure comes from the property itself — free of charge and without obligation.',
       primary: 'Request a free valuation',
-      secondary: 'Book an initial call',
+      secondary: 'Request an initial call',
       atlas: 'Go more granular: the property price atlas',
     },
     charts: {

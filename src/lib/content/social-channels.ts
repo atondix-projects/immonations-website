@@ -224,6 +224,15 @@ const POSTS: readonly SocialPost[] = [
     place: text('Hagenbüchach', 'Hagenbüchach'),
     referenceId: 'hagenbuechach-hausaeckern',
   },
+  {
+    id: 'youtube-nuernberg-reihenmittelhaus',
+    platform: 'youtube',
+    url: 'https://www.youtube.com/shorts/qx4Q31CrpM0',
+    views: 147,
+    type: text('Reihenmittelhaus', 'Mid-terrace house'),
+    place: text('Nürnberg', 'Nuremberg'),
+    referenceId: 'nuernberg-woernitzstrasse',
+  },
   // Die drei folgenden sind reguläre Kanalvideos (kein Short) und im Querformat.
   // Sie stehen hier, weil die Rangfolge nach Aufrufen gilt und sie die nächsten
   // Objektvideos darunter sind — Aufrufe am 2026-09-05 direkt von der Watch-Seite
@@ -252,11 +261,6 @@ const POSTS: readonly SocialPost[] = [
     type: text('Visualisierung: Winkelbungalow', 'Visualisation: L-shaped bungalow'),
     place: text('Zirndorf-Bronnamberg', 'Zirndorf-Bronnamberg'),
   },
-
-  // Zurückgehalten: Der vierte YouTube-Short (`qx4Q31CrpM0`, Reihenmittelhaus
-  // Nürnberg, 147 Aufrufe) gehört zum Fall Wörnitzstraße, dessen Ortsgenauigkeit
-  // noch offen ist (siehe TODO.md). Sein YouTube-Titel nennt die Straße. Der
-  // Eintrag kommt zurück, sobald die Freigabe vorliegt.
 ]
 
 export type LocalizedSocialChannel = Omit<SocialChannel, 'purpose'> & { purpose: string }

@@ -106,6 +106,13 @@
       "height": 720,
       "source": "youtube-maxresdefault",
       "bytes": 84477
+    },
+    "youtube-nuernberg-reihenmittelhaus": {
+      "src": "/images/social/youtube-nuernberg-reihenmittelhaus.jpg",
+      "width": 1080,
+      "height": 1920,
+      "source": "youtube-oardefault",
+      "bytes": 138881
     }
   }
 }

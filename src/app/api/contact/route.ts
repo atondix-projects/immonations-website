@@ -1,4 +1,5 @@
 import { contactTopicNotes, isContactTopic } from '@/lib/forms/contact-topics'
+import { isSpamName, isSpamText } from '@/lib/forms/content-filter'
 import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
 import { createOnOfficeProvider } from '@/lib/onoffice/provider'
 import type { OnOfficeProvider } from '@/lib/onoffice/types'
@@ -26,7 +27,9 @@ export async function handleContact(request: Request, provider: OnOfficeProvider
     !validEmail(email) ||
     !isContactTopic(topic) ||
     message.length < 5 ||
-    input.privacy !== true
+    input.privacy !== true ||
+    isSpamName(name) ||
+    isSpamText(message)
   ) {
     return leadResponse('invalid')
   }

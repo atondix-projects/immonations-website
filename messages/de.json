@@ -253,7 +253,7 @@
       "title": "Sie planen einen Verkauf oder Kauf?",
       "text": "Starten Sie mit einer fundierten Ersteinschätzung und einem klaren Blick auf die nächsten Schritte.",
       "primary": "Kostenlose Bewertung starten",
-      "secondary": "Erstgespräch buchen"
+      "secondary": "Erstgespräch anfragen"
     }
   },
   "PartnerAgentsPage": {
@@ -1763,8 +1763,7 @@
       "privacyLink": "Datenschutzerklärung zu",
       "submit": "Tipp unverbindlich senden",
       "pending": "Tipp wird gesendet …",
-      "success": "Vielen Dank. Ihr Tipp ist eingegangen; eine Bestätigung wurde an Ihre E-Mail-Adresse gesendet.",
-      "successWithoutConfirmation": "Vielen Dank. Ihr Tipp ist eingegangen. Falls keine E-Mail ankommt, prüfen Sie bitte den Spam-Ordner oder melden Sie sich telefonisch.",
+      "success": "Vielen Dank. Ihr Tipp ist eingegangen; wir melden uns persönlich bei Ihnen.",
       "error": "Der Tipp konnte gerade nicht gesendet werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns telefonisch.",
       "unavailable": "Ihre Nachricht konnte gerade nicht gesendet werden. Bitte rufen Sie uns an oder nutzen Sie die Kontaktseite."
     },
@@ -1802,7 +1801,7 @@
         },
         {
           "question": "Was passiert nach dem Absenden?",
-          "answer": "Sie erhalten eine automatische Eingangsbestätigung. Anschließend meldet sich Immonation persönlich bei Ihnen, prüft die Zuordnung und klärt das weitere Vorgehen, bevor Eigentümerdaten ausgetauscht oder Kontakte hergestellt werden."
+          "answer": "Sie sehen direkt im Formular, dass Ihr Tipp eingegangen ist. Anschließend meldet sich Immonation persönlich bei Ihnen, prüft die Zuordnung und klärt das weitere Vorgehen, bevor Eigentümerdaten ausgetauscht oder Kontakte hergestellt werden."
         }
       ]
     },
@@ -1824,7 +1823,7 @@
     "freedocs": {
       "eyebrow": "Kostenlose Dokumente",
       "title": "Vorlagen für Übergabe und Vermietung — direkt zum Download.",
-      "lede": "Geben Sie Ihre E-Mail-Adresse an. Nach erfolgreicher Formatprüfung schalten wir die Downloads frei. Die Dateien werden nicht per E-Mail versendet.",
+      "lede": "Geben Sie Ihre E-Mail-Adresse an, dann schalten wir die Downloads sofort frei. Die Dateien werden nicht per E-Mail versendet.",
       "fileType": "PDF",
       "disclaimer": "Die Vorlagen dienen der Vorbereitung und ersetzen keine individuelle rechtliche Beratung.",
       "gate": {
@@ -1832,8 +1831,12 @@
         "email": "E-Mail-Adresse",
         "emailPlaceholder": "name@beispiel.de",
         "continue": "Downloads freischalten",
+        "submitting": "Wird freigeschaltet …",
         "invalid": "Bitte eine gültige E-Mail-Adresse eingeben.",
-        "helper": "Nur zur Freischaltung — wir senden Ihnen die Dateien nicht zu.",
+        "consentRequired": "Bitte stimmen Sie der Datenschutzerklärung zu.",
+        "error": "Die Freischaltung hat gerade nicht geklappt. Bitte versuchen Sie es erneut oder rufen Sie uns an.",
+        "consent": "Ich stimme der Verarbeitung meiner E-Mail-Adresse gemäß der <link>Datenschutzerklärung</link> zu.",
+        "helper": "Wir speichern Ihre Adresse, um bei Fragen zu den Vorlagen erreichbar zu sein. Die Dateien senden wir Ihnen nicht zu.",
         "unlockedHint": "Downloads freigeschaltet. Sie können die PDFs jetzt speichern.",
         "lockedCta": "E-Mail eingeben"
       },
@@ -1891,14 +1894,15 @@
     "email": "E-Mail-Adresse",
     "situation": "Ihre Situation",
     "situationPlaceholder": "Bitte auswählen",
-    "situations": [
-      "Ich plane einen Verkauf",
-      "Ich bereite mich auf einen Verkauf vor",
-      "Ich möchte mich zunächst informieren"
-    ],
-    "consent": "Ich stimme der Verarbeitung meiner Angaben gemäß der",
-    "privacyLink": "Datenschutzerklärung",
-    "submit": "Handbuch anfordern"
+    "situations": {
+      "planning": "Ich plane einen Verkauf",
+      "preparing": "Ich bereite mich auf einen Verkauf vor",
+      "informing": "Ich möchte mich zunächst informieren"
+    },
+    "consent": "Ich stimme der Verarbeitung meiner Angaben gemäß der <link>Datenschutzerklärung</link> zu.",
+    "submit": "Handbuch anfordern",
+    "submitting": "Wird gesendet …",
+    "error": "Ihre Anfrage konnte gerade nicht übermittelt werden. Bitte versuchen Sie es erneut oder rufen Sie uns an."
   },
   "Audience": {
     "sellerCta": "Kostenlose Bewertung starten",
@@ -1928,6 +1932,7 @@
         "ctaSecondary": "Suchauftrag anlegen"
       },
       "sealsLabel": "Auszeichnungen und Siegel",
+      "googleSealAlt": "Google-Bewertung 4,9 von 5 Sternen aus 230 Bewertungen",
       "ratingLabel": "Bewertungen auf 10 Plattformen",
       "ratingValue": "300+",
       "imageAlt": "Immobilienvermarktung der Immonation GmbH",
@@ -2520,13 +2525,13 @@
     "contactBooking": {
       "eyebrow": "Kontakt & Termin",
       "title": "Direkter Draht statt Warteschleife",
-      "text": "Rufen Sie an, schreiben Sie uns — oder buchen Sie direkt ein kostenloses Erstgespräch: vor Ort in Zirndorf, telefonisch oder per Video.",
+      "text": "Rufen Sie an, schreiben Sie uns — oder fragen Sie direkt ein kostenloses Erstgespräch an: vor Ort in Zirndorf, telefonisch oder per Video.",
       "phoneLabel": "Telefon",
       "phoneValue": "0911 / 212 838 90",
       "emailLabel": "E-Mail",
       "addressLabel": "Büro",
       "addressValue": "Nürnberger Straße 18, 90513 Zirndorf",
-      "bookingTitle": "Erstgespräch buchen",
+      "bookingTitle": "Erstgespräch anfragen",
       "bookingText": "15 Minuten, kostenlos und unverbindlich: Wir ordnen Ihre Situation ein und empfehlen die nächsten Schritte — ohne Verkaufsdruck.",
       "bookingCta": "Termin anfragen",
       "bookingNote": "Wir antworten innerhalb eines Werktags."
@@ -2922,7 +2927,7 @@
       "jointText": "Beratung und Verkauf erfolgen gemeinsam: Der Ansprechpartner des Bauträgers stellt die Vorzüge des Projekts vor, während wir Sie durch den gesamten Prozess begleiten und Sie mit dem passenden Bauträger und seinem Projekt zusammenbringen. So verbinden sich zwei Kräfte – die Erfahrung des Bauträgers in Herstellung und steuerlicher Gestaltung und unser Vertriebswissen, welche Immobilie für Sie die beste ist. Wir arbeiten mit mehreren renommierten Bauträgern mit jeweils über 200 Mio. € Neubauvolumen; die konkreten Projekte besprechen wir aus Diskretionsgründen im persönlichen Gespräch.",
       "closing": "Sie suchen eine Neubau-Immobilie in Zirndorf, Fürth, Nürnberg, Erlangen oder Forchheim? Kontaktieren Sie uns – wir prüfen gemeinsam, ob wir Ihnen ein passendes Objekt anbieten können.",
       "primary": "Neubau-Anfrage stellen",
-      "secondary": "Erstgespräch buchen"
+      "secondary": "Erstgespräch anfragen"
     }
   },
   "SalesProcess": {
@@ -3556,7 +3561,7 @@
       "title": "Ihr Verkauf soll die nächste gute Geschichte werden?",
       "text": "Starten Sie mit einer kostenlosen Bewertung und lernen Sie unser Vorgehen unverbindlich kennen.",
       "label": "Kostenlose Bewertung starten",
-      "secondary": "Erstgespräch buchen"
+      "secondary": "Erstgespräch anfragen"
     }
   },
   "StagingPage": {
@@ -3785,7 +3790,7 @@
       "title": "Sollen wir das Potenzial Ihrer Immobilie sichtbar machen?",
       "text": "Ob renovierungsbedürftig, vermietet, leerstehend oder unbebaut – wir zeigen Ihnen kostenlos, was mit Visualisierung möglich ist und wie sich Ihre Immobilie damit besser verkauft.",
       "primary": "Kostenlose Einschätzung",
-      "secondary": "Erstgespräch buchen"
+      "secondary": "Erstgespräch anfragen"
     }
   },
   "LandValuePage": {
@@ -3881,7 +3886,7 @@
       "title": "Was ist Ihr Grundstück wirklich wert?",
       "text": "Wir ordnen den amtlichen Bodenrichtwert ein, bewerten Gebäude und Lage zusammen und geben Ihnen eine belastbare Einschätzung – kostenlos und vor Ort.",
       "primary": "Kostenlose Bewertung starten",
-      "secondary": "Erstgespräch buchen"
+      "secondary": "Erstgespräch anfragen"
     }
   },
   "FinancingPage": {
@@ -5755,7 +5760,7 @@
     "faqTitle": "Häufige Fragen",
     "related": "Weiterlesen",
     "ctaPrimary": "Kostenlose Ersteinschätzung",
-    "ctaSecondary": "Erstgespräch buchen",
+    "ctaSecondary": "Erstgespräch anfragen",
     "priceSource": "Quelle: Immonation-Preisatlas auf Basis beurkundeter Abschlüsse, Stand September 2026.",
     "author": "Immonation Redaktion",
     "byline": "Von der {author}"
@@ -5865,7 +5870,7 @@
       "title": "Was ist {your} in {city} wert?",
       "text": "Kostenlose Ersteinschätzung – mit Vergleichswerten aus beurkundeten Abschlüssen in {city}.",
       "primary": "Kostenlose Ersteinschätzung",
-      "secondary": "Erstgespräch buchen",
+      "secondary": "Erstgespräch anfragen",
       "textLand": "Kostenlose Ersteinschätzung – mit Bodenrichtwert und Baurecht für Ihr Grundstück in {city}."
     },
     "breadcrumbHome": "Start",

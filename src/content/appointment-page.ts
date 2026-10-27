@@ -1,7 +1,7 @@
 import type { NavigationHref } from './navigation'
 
 /**
- * Seite 09 · Erstgespräch buchen (`/de/termin` ↔ `/en/appointment`), Kundenvorlage
+ * Seite 09 · Erstgespräch anfragen (`/de/termin` ↔ `/en/appointment`), Kundenvorlage
  * „Umsetzungsvorlage" vom 07.10.2026. H1, Einleitung und FAQ stehen im Katalog-Override
  * (`safe-catalog-pages.ts`), weil Hero, FAQ-Block und FAQPage-Schema aus der gemeinsamen
  * Prototyp-Shell kommen. Hier liegen Meta-Angaben und die seitenspezifischen Abschnitte.
@@ -35,9 +35,9 @@ export type AppointmentPageCopy = {
 
 const COPY: Record<'de' | 'en', AppointmentPageCopy> = {
   de: {
-    metaTitle: 'Erstgespräch buchen – kostenlos & unverbindlich | Immonation Nürnberg',
+    metaTitle: 'Erstgespräch anfragen – kostenlos & unverbindlich | Immonation Nürnberg',
     metaDescription:
-      'Buchen Sie Ihr kostenloses Erstgespräch mit Immonation: 15 Minuten, vor Ort in Zirndorf, telefonisch oder per Video. Direkt online einen freien Termin wählen.',
+      'Fragen Sie Ihr kostenloses Erstgespräch mit Immonation an: 15 Minuten, vor Ort in Zirndorf, telefonisch oder per Video. Wir melden uns innerhalb eines Werktags mit einem Terminvorschlag.',
     formats: {
       title: 'Wählen Sie, wie wir sprechen',
       columns: { format: 'Format', idealFor: 'Ideal für', duration: 'Dauer' },
@@ -97,9 +97,9 @@ const COPY: Record<'de' | 'en', AppointmentPageCopy> = {
     },
   },
   en: {
-    metaTitle: 'Book an initial consultation – free & non-binding | Immonation Nuremberg',
+    metaTitle: 'Request an initial consultation – free & non-binding | Immonation Nuremberg',
     metaDescription:
-      'Book your free initial consultation with Immonation: 15 minutes, on site in Zirndorf, by phone or by video. Choose an available slot directly online.',
+      'Request your free initial consultation with Immonation: 15 minutes, on site in Zirndorf, by phone or by video. We get back to you within one working day with a suggested time.',
     formats: {
       title: 'Choose how we talk',
       columns: { format: 'Format', idealFor: 'Ideal for', duration: 'Duration' },

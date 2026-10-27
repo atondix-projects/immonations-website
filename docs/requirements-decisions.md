@@ -115,9 +115,9 @@ Primär belegt ist die EU-Markenregistrierung: EUIPO Nr. `019283377`, eingetrage
 
 ## Technik & Tracking
 
-- Formulare: Resend.
-- CRM: keines vorhanden.
-- CTAs je Seite passend wählen: Bewertung, Calendly, WhatsApp, Telefon, E-Mail, Rückruf, Finanzierung.
+- Formulare: alle Formulare schreiben als Lead nach onOffice (Entscheidung 2026-10-27; Resend entfällt).
+- CRM: onOffice.
+- CTAs je Seite passend wählen: Bewertung, Erstgespräch anfragen, Telefon, E-Mail, Rückruf, Finanzierung. Kein Calendly, kein WhatsApp (Entscheidung 2026-10-27).
 - Cookie Consent ab Start.
 - Tracking: GA4 und Meta Pixel.
 - Bestandsseite bleibt live bis Launch.

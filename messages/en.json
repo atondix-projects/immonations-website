@@ -253,7 +253,7 @@
       "title": "Planning to sell or buy?",
       "text": "Start with a grounded first assessment and a clear view of the next steps.",
       "primary": "Start the free valuation",
-      "secondary": "Book an initial call"
+      "secondary": "Request an initial call"
     }
   },
   "PartnerAgentsPage": {
@@ -882,7 +882,7 @@
       "title": "Start your free valuation now",
       "text": "Requested in 3 minutes — we respond within one business day with the next steps.",
       "primaryLabel": "Start valuation",
-      "secondaryLabel": "Book a consultation"
+      "secondaryLabel": "Request a consultation"
     }
   },
   "ValuationWizard": {
@@ -1766,8 +1766,7 @@
       "privacyLink": "privacy policy",
       "submit": "Send non-binding tip",
       "pending": "Sending tip …",
-      "success": "Thank you. Your tip has been received and a confirmation was sent to your email address.",
-      "successWithoutConfirmation": "Thank you. Your tip has been received. If no email arrives, please check your spam folder or contact us by telephone.",
+      "success": "Thank you. Your tip has been received; we will contact you personally.",
       "error": "Your tip could not be sent just now. Please try again or contact us by telephone.",
       "unavailable": "Your message could not be sent right now. Please call us or use the contact page."
     },
@@ -1805,7 +1804,7 @@
         },
         {
           "question": "What happens after I submit the form?",
-          "answer": "You receive an automatic receipt. Immonation then contacts you personally, checks attribution, and clarifies the next steps before owner details are exchanged or an introduction is made."
+          "answer": "The form confirms straight away that your tip has arrived. Immonation then contacts you personally, checks attribution, and clarifies the next steps before owner details are exchanged or an introduction is made."
         }
       ]
     },
@@ -1827,7 +1826,7 @@
     "freedocs": {
       "eyebrow": "Free documents",
       "title": "Templates for handover and tenancy — ready to download.",
-      "lede": "Enter your email address. After a successful format check, downloads unlock. Files are not sent to your inbox.",
+      "lede": "Enter your email address and the downloads unlock straight away. Files are not sent to your inbox.",
       "fileType": "PDF",
       "disclaimer": "These templates support preparation and do not replace individual legal advice.",
       "gate": {
@@ -1835,8 +1834,12 @@
         "email": "Email address",
         "emailPlaceholder": "name@example.com",
         "continue": "Unlock downloads",
+        "submitting": "Unlocking …",
         "invalid": "Please enter a valid email address.",
-        "helper": "Used only to unlock access — we do not email the files to you.",
+        "consentRequired": "Please agree to the privacy policy.",
+        "error": "Unlocking did not work just now. Please try again or give us a call.",
+        "consent": "I agree to the processing of my email address in accordance with the <link>privacy policy</link>.",
+        "helper": "We store your address so we can reach you with questions about the templates. We do not email the files to you.",
         "unlockedHint": "Downloads unlocked. You can save the PDFs now.",
         "lockedCta": "Enter email"
       },
@@ -1894,14 +1897,15 @@
     "email": "Email address",
     "situation": "Your situation",
     "situationPlaceholder": "Please select",
-    "situations": [
-      "I am planning to sell",
-      "I am preparing to sell",
-      "I would first like to learn more"
-    ],
-    "consent": "I agree to the processing of my details in accordance with the",
-    "privacyLink": "Privacy Policy",
-    "submit": "Request handbook"
+    "situations": {
+      "planning": "I am planning to sell",
+      "preparing": "I am preparing to sell",
+      "informing": "I would first like to learn more"
+    },
+    "consent": "I agree to the processing of my details in accordance with the <link>Privacy Policy</link>.",
+    "submit": "Request handbook",
+    "submitting": "Sending …",
+    "error": "Your request could not be sent just now. Please try again or give us a call."
   },
   "Audience": {
     "sellerCta": "Start your free valuation",
@@ -1931,6 +1935,7 @@
         "ctaSecondary": "Create a search request"
       },
       "sealsLabel": "Awards and seals",
+      "googleSealAlt": "Google rating of 4.9 out of 5 stars from 230 reviews",
       "ratingLabel": "reviews across 10 platforms",
       "ratingValue": "300+",
       "imageAlt": "Property marketing by Immonation GmbH",
@@ -2514,13 +2519,13 @@
     "contactBooking": {
       "eyebrow": "Contact & appointments",
       "title": "A direct line instead of a waiting loop",
-      "text": "Call us, write to us — or book a free initial consultation right away: in person in Zirndorf, by phone, or via video call.",
+      "text": "Call us, write to us — or request a free initial consultation right away: in person in Zirndorf, by phone, or via video call.",
       "phoneLabel": "Phone",
       "phoneValue": "+49 911 212 838 90",
       "emailLabel": "Email",
       "addressLabel": "Office",
       "addressValue": "Nürnberger Straße 18, 90513 Zirndorf",
-      "bookingTitle": "Book an initial consultation",
+      "bookingTitle": "Request an initial consultation",
       "bookingText": "15 minutes, free and non-binding: we assess your situation and recommend the next steps — with no sales pressure.",
       "bookingCta": "Request an appointment",
       "bookingNote": "We respond within one business day."
@@ -2916,7 +2921,7 @@
       "jointText": "Advice and sale happen together: the developer’s contact presents the project’s advantages, while we guide you through the entire process and bring you together with the right developer and project. This combines two strengths – the developer’s experience in construction and tax structuring, and our sales knowledge of which property is best for you. We work with several renowned developers, each with more than €200 million in new-build volume; for reasons of discretion, we discuss the specific projects in a personal conversation.",
       "closing": "Looking for a new-build property in Zirndorf, Fürth, Nuremberg, Erlangen or Forchheim? Get in touch – together we will check whether we can offer you a suitable property.",
       "primary": "Send a new-build enquiry",
-      "secondary": "Book an initial consultation"
+      "secondary": "Request an initial consultation"
     }
   },
   "SalesProcess": {
@@ -2969,7 +2974,7 @@
       "title": "Start with a reliable first step",
       "text": "In a personal conversation, we put your property's value, records, target group, and timetable into context.",
       "primary": "Start a free valuation",
-      "secondary": "Book an initial consultation"
+      "secondary": "Request an initial consultation"
     },
     "steps": [
       {
@@ -3550,7 +3555,7 @@
       "title": "Could your sale become the next good story?",
       "text": "Start with a free valuation and get to know our process without obligation.",
       "label": "Start a free valuation",
-      "secondary": "Book an initial consultation"
+      "secondary": "Request an initial consultation"
     }
   },
   "StagingPage": {
@@ -3779,7 +3784,7 @@
       "title": "Shall we make your property's potential visible?",
       "text": "Whether it needs renovation, is tenanted, stands empty, or is undeveloped – we show you free of charge what visualisation can do and how it helps your property sell.",
       "primary": "Free assessment",
-      "secondary": "Book an initial conversation"
+      "secondary": "Request an initial conversation"
     }
   },
   "LandValuePage": {
@@ -3875,7 +3880,7 @@
       "title": "What is your plot really worth?",
       "text": "We put the official standard land value in context, assess building and location together, and give you a reliable estimate — free of charge and on site.",
       "primary": "Start the free valuation",
-      "secondary": "Book an initial call"
+      "secondary": "Request an initial call"
     }
   },
   "FinancingPage": {
@@ -5384,7 +5389,7 @@
       "virtualTour": "Virtual viewing",
       "financing": "Financing",
       "ai": "Property AI",
-      "appointment": "Book an appointment",
+      "appointment": "Request an appointment",
       "downloads": "Downloads",
       "faq": "FAQ"
     },
@@ -5569,7 +5574,7 @@
     "cta": {
       "title": "The reliable figure comes from a visit.",
       "text": "The atlas sets the direction, the online valuation gives a first range. In a personal appointment we value your property on site — free and without obligation.",
-      "label": "Book an appointment",
+      "label": "Request an appointment",
       "secondaryLabel": "View locations"
     },
     "valuation": {
@@ -5738,7 +5743,7 @@
       "title": "Ready for buyers who know what to expect?",
       "text": "We clarify the value, target audience and right presentation for your property – personally and without obligation.",
       "primary": "Start a free valuation",
-      "secondary": "Book an initial consultation"
+      "secondary": "Request an initial consultation"
     }
   },
   "GuidePage": {
@@ -5749,7 +5754,7 @@
     "faqTitle": "Frequently asked questions",
     "related": "Read on",
     "ctaPrimary": "Free initial assessment",
-    "ctaSecondary": "Book an initial consultation",
+    "ctaSecondary": "Request an initial consultation",
     "priceSource": "Source: Immonation price atlas based on notarised sales, as of September 2026.",
     "author": "Immonation editorial team",
     "byline": "By the {author}"
@@ -5859,7 +5864,7 @@
       "title": "What is {your} in {city} worth?",
       "text": "A free initial assessment – with comparable figures from notarised sales in {city}.",
       "primary": "Free initial assessment",
-      "secondary": "Book an initial consultation",
+      "secondary": "Request an initial consultation",
       "textLand": "A free initial assessment – with the standard land value and planning rights for your plot in {city}."
     },
     "breadcrumbHome": "Home",
@@ -5988,7 +5993,7 @@
   "FounderPage": {
     "metadata": {
       "title": "Erman Karabacak – Real Estate Agent Nuremberg & Founder",
-      "description": "Erman Karabacak, founder of Immonation GmbH: estate agent, project developer and investor in Nuremberg, Fürth and Erlangen since 2014. TOP Makler 2026. Book a first conversation."
+      "description": "Erman Karabacak, founder of Immonation GmbH: estate agent, project developer and investor in Nuremberg, Fürth and Erlangen since 2014. TOP Makler 2026. Request a first conversation."
     },
     "breadcrumb": "Erman Karabacak",
     "hero": {
@@ -5996,7 +6001,7 @@
       "name": "Erman Karabacak",
       "role": "Estate agent in Nuremberg, project developer and investor – founder of Immonation GmbH",
       "lede": "Real estate has been my life since 2014. Today I run Immonation GmbH as managing partner, and what I am proudest of is the team that works for property owners in Nuremberg, Fürth, Erlangen and Zirndorf every day.",
-      "primary": "Book a first conversation with me",
+      "primary": "Request a first conversation with me",
       "linkedin": "LinkedIn profile",
       "portraitAlt": "Erman Karabacak, estate agent and managing director of Immonation GmbH in Zirndorf near Nuremberg",
       "stats": [
@@ -6079,7 +6084,7 @@
       "partnerCallout": {
         "title": "Are you an agent looking for a strong system behind you?",
         "text": "We are expanding our partner network and looking for agents who want to work with our processes, our brand and our team. If that sounds like you, we look forward to an open conversation. With no obligation, we will see together whether we are a good fit.",
-        "link": "Book an introductory call as a partner agent"
+        "link": "Request an introductory call as a partner agent"
       },
       "awardsLabel": "Awards held by Immonation GmbH",
       "awards": [
@@ -6209,7 +6214,7 @@
     "cta": {
       "title": "Would you like to sell your property?",
       "text": "Get to know us in a personal first conversation, with no obligation and no rush. Happy to do it with me in person.",
-      "primary": "Book a first conversation",
+      "primary": "Request a first conversation",
       "secondary": "Value your property for free"
     },
     "faq": {
@@ -6237,7 +6242,7 @@
         },
         {
           "question": "Can I become a partner agent with Immonation?",
-          "answer": "Yes. Since 2020 Immonation has worked with vetted partner agents alongside its permanent team, all of whom meet the company's quality criteria. Interested agents can book a no-obligation introductory call at any time."
+          "answer": "Yes. Since 2020 Immonation has worked with vetted partner agents alongside its permanent team, all of whom meet the company's quality criteria. Interested agents can request a no-obligation introductory call at any time."
         }
       ]
     },

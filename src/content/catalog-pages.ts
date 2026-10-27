@@ -38,7 +38,7 @@ export type LocalizedPage = {
   ctaTitle: string
   ctaText: string
   ctaLabel: string
-  /** Optionaler zweiter Button im Abschluss-CTA (z. B. „Erstgespräch buchen"). */
+  /** Optionaler zweiter Button im Abschluss-CTA (z. B. „Erstgespräch anfragen"). */
   ctaSecondary?: { label: string; href: NavigationHref }
 }
 

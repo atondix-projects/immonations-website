@@ -6,11 +6,13 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useRouter } from '@/i18n/navigation'
 import { CONTACT_TOPIC_KEYS, isContactTopic, type ContactTopic } from '@/lib/forms/contact-topics'
 import { thankYouHref, thankYouKindForContactTopic } from '@/lib/forms/thank-you-kinds'
+import { useSpamGuard } from '@/lib/forms/use-spam-guard'
 
 export function PrototypeContactForm() {
   const t = useTranslations('ContactForm')
   const locale = useLocale()
   const router = useRouter()
+  const spamGuard = useSpamGuard()
   const messageRef = useRef<HTMLTextAreaElement>(null)
   const topicRef = useRef<HTMLSelectElement>(null)
   useEffect(() => {
@@ -35,12 +37,14 @@ export function PrototypeContactForm() {
     <form
       id="enquiry"
       className="border-border bg-neutral-0 border p-6 sm:p-8"
+      onFocus={spamGuard.prime}
       onSubmit={async (event) => {
         event.preventDefault()
         if (status === 'submitting') return
         setStatus('submitting')
         const form = event.currentTarget
         const fields = new FormData(form)
+        const altcha = await spamGuard.token()
         const response = await fetch('/api/contact', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
@@ -53,6 +57,7 @@ export function PrototypeContactForm() {
             message: fields.get('message'),
             privacy: fields.get('privacy') === 'yes',
             website: fields.get('website'),
+            altcha,
           }),
         }).catch(() => null)
         if (response?.ok) {

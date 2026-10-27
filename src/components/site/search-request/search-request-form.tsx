@@ -11,6 +11,7 @@ import {
   SEARCH_USAGE_KEYS,
 } from '@/lib/forms/search-request'
 import { thankYouHref } from '@/lib/forms/thank-you-kinds'
+import { useSpamGuard } from '@/lib/forms/use-spam-guard'
 import { useRouter } from '@/i18n/navigation'
 
 type Status = 'idle' | 'submitting' | 'incomplete' | 'error'
@@ -46,6 +47,7 @@ export function SearchRequestForm() {
   const t = useTranslations('SearchRequestForm')
   const locale = useLocale()
   const router = useRouter()
+  const spamGuard = useSpamGuard()
   const [status, setStatus] = useState<Status>('idle')
 
   function resetStatus() {
@@ -57,6 +59,7 @@ export function SearchRequestForm() {
       id="suchauftrag"
       className="border-border bg-neutral-0 flex scroll-mt-24 flex-col gap-8 border p-6 sm:p-8"
       onChange={resetStatus}
+      onFocus={spamGuard.prime}
       onSubmit={async (event) => {
         event.preventDefault()
         if (status === 'submitting') return
@@ -70,6 +73,7 @@ export function SearchRequestForm() {
           return
         }
         setStatus('submitting')
+        const altcha = await spamGuard.token()
         const response = await fetch('/api/search-request', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
@@ -89,6 +93,7 @@ export function SearchRequestForm() {
             message: fields.get('message'),
             privacy: fields.get('privacy') === 'yes',
             website: fields.get('website'),
+            altcha,
           }),
         }).catch(() => null)
         if (response?.ok) {

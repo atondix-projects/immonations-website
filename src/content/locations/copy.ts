@@ -77,7 +77,7 @@ const LOCATION_HUB_COPY: Record<LocationHubSlug, Record<Locale, LocationHubCopy>
         {
           question: 'Can I come to the office for advice?',
           answer:
-            'Yes. Our office is at Nürnberger Straße 18 in Zirndorf. Book an appointment in advance and we will take the time your property deserves.',
+            'Yes. Our office is at Nürnberger Straße 18 in Zirndorf. Arrange an appointment in advance and we will take the time your property deserves.',
         },
         {
           question: 'Does Immonation also sell in Zirndorf’s outer districts?',

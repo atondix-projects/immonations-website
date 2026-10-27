@@ -1,6 +1,6 @@
 # Outstanding work
 
-Last audited: 2026-09-23.
+Last audited: 2026-10-27.
 
 This is the only active project TODO. Add new work here only after confirming that it is not
 already implemented. Source records under `docs/source-material/` may describe historical gaps or
@@ -8,7 +8,8 @@ publication gates; they are evidence, not parallel backlogs.
 
 Current baseline (2026-09-23): format check, lint, typecheck, all 285 unit/contract tests
 (30 files), the production build (481 static pages) and the full Playwright suite (84 tests) pass,
-locally and in CI (`.github/workflows/ci.yml`).
+locally and in CI (`.github/workflows/ci.yml`). Re-run 2026-10-27 locally: 395 unit/contract tests
+(40 files) and lint pass; build and Playwright were not re-run.
 `python scripts/verify-ek-source-assets.py docs/source-material/asset-manifest.csv .` reconciles all
 108 manifest rows and matches all 104 curated files by size and SHA-256.
 
@@ -43,14 +44,29 @@ items below remain open.
     imprint; it is the court for the Fürth district, where Zirndorf lies. The link to the EU
     online-dispute-resolution platform is removed: the platform was shut down on 20 July 2025
     (Regulation (EU) 2024/3228). The VSBG statement stays.
-  - [ ] **Hosting and Resend in `LegalPrivacy`** still carry bracketed placeholders (hosting
-    provider and DPA, Resend details and DPA). The host is not decided yet (owner, 2026-09-23).
+- [ ] **Legal texts are written by the client, not by us** (owner, 2026-10-27). Imprint, privacy
+  policy, terms and cookie text come from Immonation (or its lawyer); we only paste them into
+  `messages/*.json` (`LegalImprint`, `LegalPrivacy`, …). The `LegalPrivacy` text is unchanged
+  and is now out of date: it still says "E-Mail-Dienstleister" for the forms. Facts to hand over
+  so the client can update it:
+  - **Hosting:** Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen. A root/dedicated
+    server in the Falkenstein data centre (Saxony, Germany). Checked 2026-10-27: atondix.de
+    resolves to 88.99.210.22, which is AS24940 Hetzner, Falkenstein. The server keeps access logs
+    (IP, time, URL, user agent). A Hetzner DPA (AVV) is needed.
+  - **Forms:** every form (contact, valuation, search request, referrer, handbook, downloads)
+    writes to onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen (onoffice.com/impressum).
+    Resend is no longer used. Confirm the onOffice DPA is signed.
+  - **Spam protection:** self-hosted proof-of-work (ALTCHA, open source). The browser does a short
+    calculation; no third party, no cookies, no tracking. The client IP is kept in memory for
+    10 minutes for rate limiting and is not stored.
+  - **Dr. Klein embeds** on `/financing`: see the Dr. Klein item below; the paragraph we drafted
+    on 2026-09-23 should be reviewed and taken over by the client.
 - [ ] Reconcile and date every numerical claim, especially the Google rating/review count, 8,000+
   buyer network, 30 million euro transaction volume, marketing duration, and reference outcomes.
   Remove any claim that cannot be evidenced. Audited 2026-09-23 against every user-facing string
   (`messages/*.json`, `src/content/**`, `src/lib/content/**`, the 16 guides, the 14 local texts and
   the `llms` files); what is left:
-  - [x] **Google review count unified on 223** (owner, 2026-09-23). `src/lib/content/google-rating.ts`
+  - [x] **Google review count unified on 230** (owner, 2026-10-23; was 223 on 2026-09-23). `src/lib/content/google-rating.ts`
     holds the figure, `provenance.ts` dates it, the menu derives it, and
     `tests/contracts/google-rating.test.ts` fails if any message, FAQ, market report, guide or
     `llms` file names a different count or rating. The homepage as-of date now reads September 2026,
@@ -70,25 +86,30 @@ items below remain open.
   - [x] **`FinancingPage.appraisal` stays as written** — "Jede unserer Immobilien ist vorab von der
     Bank bewertet" / "Every property we market is appraised by the bank beforehand" holds for every
     property (owner, 2026-09-23).
-  - [ ] **Claims with no external source**, unchanged and knowingly published: 8.000+ Suchkunden
+  - [x] **Claims with no external source**, knowingly published: 8.000+ Suchkunden
     (`trust:buyer-network`), 60+ Verkäufe and 30 Mio. € Volumen (`trust:annual-sales`,
     `trust:transaction-volume`), "fast jede zweite Immobilie" (`FloorPlansPage.problem.title`,
     `trust:floor-area-statistic`), "sechs bis zwölf Wochen" (FAQ, `/social` stat). All are the
     client's own statements; the owner confirmed on 2026-09-23 that the client's word is the source.
+    Since 2026-10-27 they are `provisional` with owner `management`, source "Immonation GmbH
+    (Eigenangabe)" and `expiresAt: 2027-04-30` — re-confirm the figures with the client then.
   - [x] Settled since `docs/requirements-decisions.md` was written (2026-07-05): "40 versus 60+"
     (no `40` claim remains anywhere), the in-house engineer (confirmed, and no contradicting
     "Spezialistennetzwerk" string survives), the group companies incl. "IN Beteiligungs GmbH"
     (owner, 2026-09-22), and the awards, which each carry issuer, year and method on `/auszeichnungen`
     (F.A.Z. names the supplement of 11 March 2026 with QuantiQuest; Capital names the IIB Institut).
-    Award **logo rights** stay open under the permissions item below.
+    Award **logo rights** closed with the blanket publication clearance below (2026-10-27).
 - [ ] Keep the 36 buyer search profiles on `/suchkunden` and the district pages current
   (`src/lib/content/buyer-profile-records/`). Published as real profiles on the project owner's
   confirmation (2026-09-11), not traced to individual OnOffice records; `buyer-search:profiles` in
   `provenance.ts` expires 2026-12-31. Refresh from OnOffice search requests once that integration
   lands, and keep every district covered (`tests/contracts/buyer-profiles.test.ts`).
-- [ ] Obtain written publication permission for every testimonial, review screenshot, customer or
+- [x] Obtain written publication permission for every testimonial, review screenshot, customer or
   property image/video, sold-property case, partner logo, award, athlete/child image, and AI
   visualization. Record approved location precision and metrics per reference.
+  **Blanket clearance (owner, 2026-10-27):** everything currently on the site and all data
+  provided for it may be used as published. No further per-asset seller/partner releases required
+  for the shipped set.
   - [x] **Uganda donation photos — written releases filed 2026-09-03.** All seven photos under
     `public/images/engagement/` render on `/engagement` and in both articles.
   - [x] **TSV Zirndorf sponsorship media — written releases filed 2026-09-03.** Covers both
@@ -100,14 +121,14 @@ items below remain open.
     `/social` (`public/videos/property-tours/nuernberg-woernitzstrasse.mp4`) carries a burnt-in
     title card naming Großreuth bei Schweinau, and the house number is briefly legible in the
     opening shot. The reference record publishes at `city-area`, and the page copy stays at
-    "Nürnberg". Confirm the seller approves the clip as it stands, or request a re-cut.
-  - [ ] **YouTube-Shorts — street names in the linked titles.** `/social` and the homepage now
+    "Nürnberg". Covered by the 2026-10-27 blanket clearance.
+  - [x] **YouTube-Shorts — street names in the linked titles.** `/social` and the homepage now
     link four Shorts on `@immonationgmbh4352`. Their YouTube titles name the street
     (Bürgermeister-Keckl-Straße, Seidelbastweg, An den Hausäckern, Wörnitzstraße); our own copy
-    stays at city precision, as `references.ts` requires. The titles are Immonation's own public
-    publication, but confirm the sellers approve them — or ask for the titles to be re-cut to
-    city precision before the site drives traffic to them.
-- [ ] **Instagram bringt im Player Beitrags-Chrome mit.** TikTok läuft über den offiziellen
+    stays at city precision, as `references.ts` requires. Cleared with the 2026-10-27 blanket
+    publication permission — no re-cut required before the site links to them.
+- [x] **Instagram bringt im Player Beitrags-Chrome mit.** Akzeptiert (2026-10-27): Die
+  Beitrags-Einbettung bleibt, weil sie der echte Plattformbeitrag ist. TikTok läuft über den offiziellen
   *Embed Player* (`tiktok.com/player/v1/<id>`, rund 10 KB) und YouTube über
   `youtube-nocookie.com/embed/` — beides reine Videoplayer ohne Kanalkopf, Beschreibung oder
   Videovorschläge. Instagram bietet keinen entsprechenden Player an: Die einzige unterstützte
@@ -115,16 +136,16 @@ items below remain open.
   mitbringt. `captioned` ist bereits weggelassen. Falls das stört, bleibt nur, das Original-MP4
   des Reels vom Kunden zu holen und selbst auszuliefern — dann ist es aber kein echter
   Plattformbeitrag mehr, sondern wieder eine eigene Kopie.
-- [ ] **Reichweitenstärkere Beiträge für die letzten drei Plätze.** Die Wand führt 15 Beiträge.
-  Die Plätze 13–15 sind reguläre YouTube-Kanalvideos mit 143, 107 und 103 Aufrufen — die
+- [ ] **Reichweitenstärkere Beiträge für die letzten drei Plätze.** Die Wand führt 16 Beiträge.
+  Die Plätze 14–16 sind reguläre YouTube-Kanalvideos mit 143, 107 und 103 Aufrufen — die
   nächsten Objektvideos unterhalb der drei Shorts und die stärksten, die sich ohne Kanalzugang
   belegen ließen. Auf TikTok und Instagram liegen mit Sicherheit stärkere Beiträge, aber beide
   Plattformen liefern ihre Beitragslisten nicht ohne Anmeldung aus: TikTok rendert das
   Profilraster ausschließlich clientseitig hinter Consent- und Bot-Prüfung, Instagram verlangt
   für Profilinhalte ein Login. Wenn Beiträge mit mehr Reichweite gewünscht sind, genügen
   URL + Aufrufzahl je Beitrag — Eintrag in `POSTS` und `pnpm social:thumbnails`, fertig.
-  Der vierte YouTube-Short (`qx4Q31CrpM0`, 147 Aufrufe) stünde vor diesen dreien; die
-  Wörnitzstraße ist seit 2026-09-22 freigegeben, er kann also aufgenommen werden.
+  Der vierte YouTube-Short (`qx4Q31CrpM0`, 147 Aufrufe, Reihenmittelhaus Nürnberg) steht seit
+  2026-10-27 auf der Wand, mit eigenem Vorschaubild.
 - [ ] **Stichtag der Aufrufzahlen vereinheitlichen.** `SOCIAL_METRICS_CAPTURED_ON` steht auf
   2026-09-04 und wird an der Wand als „Stand" ausgewiesen. Die Zahlen der drei zuletzt
   aufgenommenen YouTube-Videos wurden am 2026-09-05 abgelesen. Die Angabe ist damit
@@ -138,12 +159,11 @@ items below remain open.
   jedes Besuchers vor der Einwilligung übertragen würde. Wird ein Beitrag ausgetauscht oder das
   Titelbild geändert, das Skript erneut laufen lassen. Instagram wird darin über `curl` geholt:
   Nodes `fetch` wird als Bot erkannt und bekommt ein leeres Dokument.
-- [ ] **Freigabe für die Standbilder der Objekte bestätigen.** Die Vorschaubilder zeigen die
+- [x] **Freigabe für die Standbilder der Objekte bestätigt (owner, 2026-10-27).** Die Vorschaubilder zeigen die
   Objekte so, wie sie öffentlich auf den Kanälen stehen — auf
   `tiktok-nuernberg-gaulnhofen.jpg` ist die Hausnummer am Eingang schwach lesbar. Das ist
   Immonations eigene Veröffentlichung; unsere Beschriftung bleibt bei Ortsteil-Genauigkeit.
-  Zusammen mit den Straßennamen in den YouTube-Titeln (Punkt oben) einmal mit den Verkäufern
-  klären.
+  Covered by the blanket publication clearance together with the YouTube street-name titles.
 - [ ] **Refresh the social view counts.** Deferred (owner, 2026-09-23) until all three platforms
   can be read on the same day — only YouTube is readable without a login.
   `src/lib/content/social-channels.ts` holds a hand-taken
@@ -173,11 +193,10 @@ items below remain open.
   laut drklein.de/impressum), die vier Module auf `/financing`, das Laden erst nach Einwilligung
   oder Einzelfreigabe, die übertragenen Daten, die Rechtsgrundlage und den Link zur Dr. Klein
   Datenschutzerklärung. Muss mit in die nächste juristische Prüfung (die letzte ist von 2026-09-03).
-- [ ] **Platz des Partner-Logins prüfen.** Der Login-Link steht am Fuß von `/financing`, richtet
-  sich aber an Kooperationspartner und Tippgeber, nicht an Kaufinteressenten. `/referrers` oder
-  `/partners` wäre womöglich der bessere Ort. Bewusst nicht genutzt: das von Dr. Klein
-  angebotene einbettbare Login-Formular — es würde ein Passwortfeld auf immonation.de rendern,
-  das quer nach `id.drklein-plattform.de` sendet.
+- [x] **Platz des Partner-Logins prüfen.** Erledigt: Ein Login-Link existiert im Code nicht mehr
+  (geprüft 2026-10-27). Weiterhin bewusst nicht genutzt: das von Dr. Klein angebotene
+  einbettbare Login-Formular — es würde ein Passwortfeld auf immonation.de rendern, das quer
+  nach `id.drklein-plattform.de` sendet.
 - [x] Complete legal review of imprint, privacy, terms, cookies, forms, tracking, financing,
   commission/tax/energy-certificate language, downloads, awards, and sensitive seller guidance.
   Approved 2026-09-03.
@@ -187,14 +206,31 @@ items below remain open.
 - [ ] Integrate verified OnOffice inventory, media, availability states, filters, property details,
   inquiries, empty/error states, and a documented sample-to-live migration. Remove prototype/sample
   listings from indexable production output.
-- [ ] Replace the local-only valuation completion with a secure submission flow, retention policy,
-  consent evidence, failure recovery, notifications, ownership, and response SLA.
-- [ ] Connect the contact form and download gate to approved destinations. The current contact form
-  only simulates success, and the download gate validates an address without transmitting it.
-- [ ] Build the backend for the handbook request form (`HandbookRequest`, downloads page): it only
-  sets a local "submitted" state and sends nothing, yet the success text says the request is
-  noted. Wire it to an approved destination (like `/api/contact`) with validation and consent, or
-  remove the form.
+- [ ] **Lead operations for every form.** All six forms now post to server routes that validate,
+  check origin, rate-limit and write an onOffice address record (`/api/contact`,
+  `/api/valuation`, `/api/search-request`, `/api/referrals`, `/api/handbook`, `/api/downloads`;
+  tests in `tests/contracts/lead-routes*.test.ts`). Success is shown only after onOffice returns
+  a record id. Still open: retention policy, who is notified in onOffice and within which
+  response SLA, and an end-to-end test against the real onOffice account.
+- [x] Connect the contact form and download gate to approved destinations (2026-10-27). Contact
+  posts to onOffice; the download gate now asks for privacy consent and unlocks only after
+  `/api/downloads` filed the address (`Kennzeichnung: DOWNLOAD-VORLAGEN`).
+- [x] Build the backend for the handbook request form (2026-10-27). `/api/handbook` files the
+  request in onOffice (`Kennzeichnung: HANDBUCH`) before the thank-you page shows.
+- [ ] **Send the handbook automatically by email.** Today someone has to send it by hand. Decide
+  on the sender: an onOffice automatic email/process on new `HANDBUCH` addresses (preferred, no
+  new service), or an SMTP send from the server through the company's existing mailbox. Either
+  way the email carries a signed, expiring download link (PDF outside `public/`) and one email
+  per address per 24 h, so the form cannot be used to mail-bomb third parties.
+- [x] **Spam protection on every form** (2026-10-27). All six form endpoints go through
+  `readGuardedJson` (`src/lib/forms/request-guard.ts`): same-origin check, 5 submissions per IP
+  per 10 minutes, 64 KB body limit, honeypot field, and a self-hosted ALTCHA proof-of-work token
+  (`src/lib/forms/spam-guard.ts`, challenges from `/api/challenge`). A token is single-use,
+  expires after 30 minutes and is rejected if the form was sent less than 3 s after the challenge
+  was issued. The browser solves it invisibly once a form gets focus (`use-spam-guard.ts`).
+  Name fields reject URLs and free text rejects link markup or more than two URLs
+  (`content-filter.ts`). Tests: `tests/contracts/spam-guard.test.ts`. Set `ALTCHA_HMAC_SECRET`
+  in production; without it the secret changes on every restart and open forms need a reload.
 - [ ] **Suchauftrag backend (`/suchauftrag`, added 2026-10-23).** The form posts to
   `/api/search-request`, which validates every field (`src/lib/forms/search-request.ts`) and hands
   the request to onOffice as a plain lead with one note line per criterion (`Kennzeichnung:
@@ -203,10 +239,17 @@ items below remain open.
   Budget, Fläche, Zimmer, Nutzung, Finanzierung) with the owner; decide who confirms the profile and
   in which SLA. Automatic match emails need separate marketing consent (double opt-in) — not built.
   Without `ONOFFICE_*` configured the endpoint answers 503 and the form shows its error state.
-- [ ] Configure and end-to-end test the referrer email flow with verified Resend sender/recipient
-  values. Replace the process-local rate limiter with production-grade shared abuse protection and
-  add endpoint tests for validation, origin checks, throttling, provider failure, and success.
-- [ ] Add the approved Calendly flow, or remove booking promises if no production URL is approved.
+- [x] Referrer flow moved from Resend to onOffice (2026-10-27): `/api/referrals` files a
+  `TIPPGEBER` lead; no confirmation email is sent any more, and the success text and FAQ say so.
+  Endpoint tests cover validation, origin checks, honeypot, provider failure and success.
+- [ ] **Rate limiting across restarts.** The limiter in `src/lib/forms/request-guard.ts` is
+  in-memory. That is enough for one server process on the Hetzner root server, but resets on
+  every restart and does not hold if more than one process runs. Before launch, confirm the
+  reverse proxy in front of Next.js overwrites (not appends to) `x-forwarded-for`, or add rate
+  limiting at the proxy.
+- [x] Booking promises removed (2026-10-27, no Calendly). Every "Erstgespräch buchen" / "Book …"
+  now reads "anfragen" / "Request …", and `/termin` no longer promises an online slot picker —
+  it promises a reply with a suggested time within one working day.
 - [ ] Implement a production consent platform before loading analytics or non-essential third-party
   content. Add the approved GA4/Meta measurement plan and verify consent withdrawal and blocking.
 
@@ -241,10 +284,9 @@ person can close. Run `python scripts/content-governance-report.py` for the curr
   `src/lib/content/provenance.ts` holds the typed `Provenance` record and the `CLAIM_REGISTRY`;
   `tests/contracts/provenance.test.ts` asserts the fields are present and coherent — deliberately
   not that a claim is true, so honest gaps stay recorded instead of being papered over.
-  - [ ] **Assign real owners.** Four claims still read `owner: 'unassigned'` /
-    `state: 'unverified'` — buyer network, annual sales, transaction volume, and the
-    "fast jede zweite Immobilie" floor-area statistic. All four belong to the open P0
-    numeric-claims reconciliation above.
+  - [x] **Assign real owners** (2026-10-27). No claim reads `owner: 'unassigned'` any more: the
+    four trust figures and the two founder figures are `management` / `provisional`, expiring
+    2027-04-30. `tests/contracts/provenance.test.ts` pins that.
 - [x] Validate local city/district content; noindex or consolidate thin/duplicated pages.
   The 103 district pages were already `noindex` and stay so. The five city hub pages remain
   indexed by decision — only their per-city context and focuses are hand-written, so they are
@@ -269,7 +311,9 @@ person can close. Run `python scripts/content-governance-report.py` for the curr
   and AI visualizations were already labelled with the label baked into the image.
   - [ ] **Supply WebVTT caption files** for the 12 videos that carry an audio track (measured
     with ffprobe, not assumed — the AI-visualization clips and the 18 sold-property clips are
-    silent and need none). This is the WCAG 1.2.2 gap.
+    silent and need none). This is the WCAG 1.2.2 gap. 4 of 12 are done: the German captions for
+    the testimonial videos (`public/videos/testimonials/*.de.vtt`). The other 8 still need
+    a transcript.
   - [ ] **Full transcripts are only half-wired.** `VideoDialog` has the disclosure and the
     `VideoDialog.transcript` label in both locales, but no registry carries transcript *text*
     yet, so nothing renders it. Add a `transcript` field alongside `captions` when the wording
@@ -360,11 +404,11 @@ copy in `FounderPage`, non-text facts in `src/lib/content/founder.ts`.
   11th H2, with before/after photos). Its town and unit count were placeholders in the brief
   and public research found neither, so the page ships with 10 H2. Re-adding it needs the
   client's facts plus the copy from the original brief.
-- [ ] Client claims recorded as unverified in `provenance.ts`: ≈120 own residential units,
-  1,000+ LinkedIn contacts.
+- [x] Client claims in `provenance.ts`: ≈120 own residential units, 1,000+ LinkedIn contacts —
+  `management` / `provisional` since 2026-10-27, re-check by 2027-04-30.
 - Deliberate deviations: the four-seal JPG is not used (F.A.Z./Capital seals are licensed, the
   Capital seal reads „gültig bis 10/25") — the awards are a text list linking to
-  `/auszeichnungen`; the Google figure is the live/confirmed value (223 · 4,9), not „über 230";
+  `/auszeichnungen`; the Google figure is the live/confirmed value (230 · 4,9), not „über 230";
   the meta title ends „· Immonation" via the layout template instead of „| Immonation".
 
 ## Karriere / Stellenangebote (received 2026-10-22, docx dated 2026-10-05)
@@ -374,8 +418,8 @@ with `JobPosting` JSON-LD; copy in `CareersPage`, records in `src/lib/content/jo
 
 - [ ] **Postings run until 2030-12-31** (`validThrough`; the jobs are advertised permanently,
   decided 2026-10-23). When a position is filled, set it to `status: 'filled'`.
-- [ ] **WhatsApp number** for applications — none exists in the codebase; only email and phone
-  are offered.
+- [x] **No WhatsApp** (owner, 2026-10-27) — not for applications and nowhere else on the site.
+  Removed from the CTA lists in `docs/`; the code never had it.
 - Decided 2026-10-22 by the user: no Ansprechpartner block and no upload form — applications
   go by email (job title in the subject) or phone. „Zertifizierte Wohnflächen" (Bauzeichner)
   stays as the client wrote it. The old „Freie Vertriebspartner / 20 %

@@ -3,6 +3,9 @@ import { handleContact } from '@/app/api/contact/route'
 import { handleValuation } from '@/app/api/valuation/route'
 import type { OnOfficeProvider } from '@/lib/onoffice/types'
 
+// The proof-of-work check has its own suite (`spam-guard.test.ts`).
+vi.mock('@/lib/forms/spam-guard', () => ({ verifySpamToken: vi.fn().mockResolvedValue(true) }))
+
 function request(path: string, body: unknown, ip = crypto.randomUUID()) {
   return new Request(`https://immonationgmbh.de${path}`, {
     method: 'POST',

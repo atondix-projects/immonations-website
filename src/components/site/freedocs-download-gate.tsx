@@ -1,7 +1,9 @@
 'use client'
 
-import { useEffect, useId, useState, type FormEvent } from 'react'
+import { useEffect, useId, useState, type FormEvent, type ReactNode } from 'react'
 import { Download, LockKeyhole, Mail } from 'lucide-react'
+import { useLocale } from 'next-intl'
+import { useSpamGuard } from '@/lib/forms/use-spam-guard'
 import { cn } from '@/lib/utils'
 import type { FreeDocCategory, FreeDocId } from '@/lib/content/freedocs'
 
@@ -21,7 +23,11 @@ export type FreeDocGateCopy = {
   emailLabel: string
   emailPlaceholder: string
   continueLabel: string
+  submitting: string
   invalid: string
+  consentRequired: string
+  error: string
+  consent: ReactNode
   helper: string
   unlockedHint: string
   lockedCta: string
@@ -40,10 +46,15 @@ export function FreedocsDownloadGate({
   docs: FreeDocGateItem[]
   copy: FreeDocGateCopy
 }) {
+  const locale = useLocale()
+  const spamGuard = useSpamGuard()
   const emailId = useId()
+  const consentId = useId()
   const errorId = useId()
   const [email, setEmail] = useState('')
+  const [consent, setConsent] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [submitting, setSubmitting] = useState(false)
   const [unlocked, setUnlocked] = useState(false)
 
   useEffect(() => {
@@ -69,15 +80,39 @@ export function FreedocsDownloadGate({
     }
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (submitting) return
     const value = email.trim()
     if (!isValidEmail(value)) {
       setError(copy.invalid)
       return
     }
+    if (!consent) {
+      setError(copy.consentRequired)
+      return
+    }
     setError(null)
-    unlock()
+    setSubmitting(true)
+    const fields = new FormData(event.currentTarget)
+    const altcha = await spamGuard.token()
+    const response = await fetch('/api/downloads', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        locale,
+        email: value,
+        privacy: true,
+        website: fields.get('website'),
+        altcha,
+      }),
+    }).catch(() => null)
+    setSubmitting(false)
+    if (response?.ok) {
+      unlock()
+    } else {
+      setError(copy.error)
+    }
   }
 
   const categories = (['handover', 'tenancy'] as const).filter((category) =>
@@ -88,6 +123,7 @@ export function FreedocsDownloadGate({
     <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-14">
       <form
         className="border-border bg-background border p-6 shadow-sm sm:p-8"
+        onFocus={spamGuard.prime}
         onSubmit={handleSubmit}
         noValidate
       >
@@ -121,6 +157,34 @@ export function FreedocsDownloadGate({
 
         <p className="text-muted-foreground mt-3 text-xs leading-relaxed">{copy.helper}</p>
 
+        <input
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
+
+        {unlocked ? null : (
+          <label
+            className="text-muted-foreground mt-5 flex items-start gap-3 text-xs leading-relaxed"
+            htmlFor={consentId}
+          >
+            <input
+              id={consentId}
+              name="privacy"
+              type="checkbox"
+              checked={consent}
+              onChange={(event) => {
+                setConsent(event.target.checked)
+                if (error) setError(null)
+              }}
+              className="border-input text-primary focus:ring-brand-500 mt-0.5 size-4 shrink-0"
+            />
+            <span>{copy.consent}</span>
+          </label>
+        )}
+
         {error ? (
           <p id={errorId} className="text-destructive mt-3 text-sm font-medium" role="alert">
             {error}
@@ -134,9 +198,10 @@ export function FreedocsDownloadGate({
         ) : (
           <button
             type="submit"
-            className="bg-primary text-primary-foreground hover:bg-brand-700 mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 px-6 text-sm font-semibold transition-colors active:translate-y-px"
+            disabled={submitting}
+            className="bg-primary text-primary-foreground hover:bg-brand-700 mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 px-6 text-sm font-semibold transition-colors active:translate-y-px disabled:cursor-wait disabled:opacity-70"
           >
-            {copy.continueLabel}
+            {submitting ? copy.submitting : copy.continueLabel}
           </button>
         )}
       </form>

@@ -188,7 +188,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         { question: 'In welchen Sprachen kann ich fragen?', answer: 'Auf Deutsch und Englisch.' },
       ],
       ctaSecondary: {
-        label: 'Erstgespräch buchen',
+        label: 'Erstgespräch anfragen',
         href: { pathname: '/appointment', hash: 'kontakt' },
       },
     },
@@ -214,23 +214,23 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         { question: 'Which languages can I ask in?', answer: 'In German and English.' },
       ],
       ctaSecondary: {
-        label: 'Book an initial consultation',
+        label: 'Request an initial consultation',
         href: { pathname: '/appointment', hash: 'kontakt' },
       },
     },
   ),
-  // Seite 09 · Erstgespräch buchen (Kundenvorlage 07.10.2026): H1, Einleitung und FAQ
+  // Seite 09 · Erstgespräch anfragen (Kundenvorlage 07.10.2026): H1, Einleitung und FAQ
   // wörtlich. Meta-Angaben und Abschnitte (Formate, Ablauf, Vorbereitung, Ansprechpartner)
   // liegen in `appointment-page.ts`; `answer` bleibt leer, damit die Einleitung nur einmal
   // unter der H1 steht.
   appointment: {
     ...define(
       {
-        title: 'Kostenloses Erstgespräch buchen',
+        title: 'Kostenloses Erstgespräch anfragen',
         lede: 'In 15 Minuten wissen Sie, wo Sie stehen: Wir ordnen Ihre Situation ein, geben eine erste Preisorientierung und sagen Ihnen ehrlich, welcher nächste Schritt sinnvoll ist. Kostenlos, unverbindlich und ohne Verkaufsdruck.',
         answer: '',
         description:
-          'Buchen Sie Ihr kostenloses Erstgespräch mit Immonation: 15 Minuten, vor Ort in Zirndorf, telefonisch oder per Video. Direkt online einen freien Termin wählen.',
+          'Fragen Sie Ihr kostenloses Erstgespräch mit Immonation an: 15 Minuten, vor Ort in Zirndorf, telefonisch oder per Video. Wir melden uns innerhalb eines Werktags mit einem Terminvorschlag.',
         sectionTitles: [],
         sectionTexts: [],
         faq: [
@@ -252,16 +252,16 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
           },
         ],
         ctaSecondary: {
-          label: 'Erstgespräch buchen',
+          label: 'Erstgespräch anfragen',
           href: { pathname: '/appointment', hash: 'kontakt' },
         },
       },
       {
-        title: 'Book a free initial consultation',
+        title: 'Request a free initial consultation',
         lede: 'In 15 minutes you will know where you stand: we assess your situation, give you a first indication of price and tell you honestly which next step makes sense. Free of charge, non-binding and without sales pressure.',
         answer: '',
         description:
-          'Book your free initial consultation with Immonation: 15 minutes, on site in Zirndorf, by phone or by video. Choose an available slot directly online.',
+          'Request your free initial consultation with Immonation: 15 minutes, on site in Zirndorf, by phone or by video. We get back to you within one working day with a suggested time.',
         sectionTitles: [],
         sectionTexts: [],
         faq: [
@@ -283,7 +283,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
           },
         ],
         ctaSecondary: {
-          label: 'Book an initial consultation',
+          label: 'Request an initial consultation',
           href: { pathname: '/appointment', hash: 'kontakt' },
         },
       },
@@ -319,7 +319,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         },
       ],
       ctaSecondary: {
-        label: 'Erstgespräch buchen',
+        label: 'Erstgespräch anfragen',
         href: { pathname: '/appointment', hash: 'kontakt' },
       },
     },
@@ -349,7 +349,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         },
       ],
       ctaSecondary: {
-        label: 'Book an initial consultation',
+        label: 'Request an initial consultation',
         href: { pathname: '/appointment', hash: 'kontakt' },
       },
     },
@@ -384,7 +384,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         },
       ],
       ctaSecondary: {
-        label: 'Erstgespräch buchen',
+        label: 'Erstgespräch anfragen',
         href: { pathname: '/appointment', hash: 'kontakt' },
       },
     },
@@ -413,7 +413,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         },
       ],
       ctaSecondary: {
-        label: 'Book an initial consultation',
+        label: 'Request an initial consultation',
         href: { pathname: '/appointment', hash: 'kontakt' },
       },
     },
@@ -571,7 +571,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         },
       ],
       ctaSecondary: {
-        label: 'Erstgespräch buchen',
+        label: 'Erstgespräch anfragen',
         href: { pathname: '/appointment', hash: 'kontakt' },
       },
     },
@@ -656,7 +656,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         },
       ],
       ctaSecondary: {
-        label: 'Book an initial consultation',
+        label: 'Request an initial consultation',
         href: { pathname: '/appointment', hash: 'kontakt' },
       },
     },
@@ -1032,7 +1032,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         },
       ],
       ctaSecondary: {
-        label: 'Erstgespräch buchen',
+        label: 'Erstgespräch anfragen',
         href: { pathname: '/appointment', hash: 'kontakt' },
       },
     },
@@ -1061,7 +1061,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         },
       ],
       ctaSecondary: {
-        label: 'Book an initial consultation',
+        label: 'Request an initial consultation',
         href: { pathname: '/appointment', hash: 'kontakt' },
       },
     },

@@ -159,43 +159,61 @@ export const CLAIM_REGISTRY: Record<ClaimId, Provenance> = {
       'Sobald die Google-Business-Profile-API Werte liefert, ersetzt der Live-Wert die Angabe.',
   },
   'trust:buyer-network': {
-    owner: 'unassigned',
-    state: 'unverified',
+    owner: 'management',
+    state: 'provisional',
+    source: 'Immonation GmbH (Eigenangabe)',
+    checkedAt: '2026-10-27',
+    expiresAt: '2027-04-30',
     note:
       'Client statement, owner-confirmed 2026-09-23 as the source; no external evidence. ' +
       'Research had recorded 5,000+; the site publishes 8,000+.',
   },
   'trust:annual-sales': {
-    owner: 'unassigned',
-    state: 'unverified',
+    owner: 'management',
+    state: 'provisional',
+    source: 'Immonation GmbH (Eigenangabe)',
+    checkedAt: '2026-10-27',
+    expiresAt: '2027-04-30',
     note:
       'Client statement, owner-confirmed 2026-09-23 as the source; no external evidence. ' +
       'The older 40 figure no longer appears anywhere; the site publishes 60+.',
   },
   'trust:transaction-volume': {
-    owner: 'unassigned',
-    state: 'unverified',
+    owner: 'management',
+    state: 'provisional',
+    source: 'Immonation GmbH (Eigenangabe)',
+    checkedAt: '2026-10-27',
+    expiresAt: '2027-04-30',
     note:
       'Client statement, owner-confirmed 2026-09-23 as the source; no dated external source. ' +
       'Covers the 30 million euro transaction volume.',
   },
   'trust:floor-area-statistic': {
-    owner: 'unassigned',
-    state: 'unverified',
+    owner: 'management',
+    state: 'provisional',
+    source: 'Immonation GmbH (Eigenangabe)',
+    checkedAt: '2026-10-27',
+    expiresAt: '2027-04-30',
     note:
       'Client statement, owner-confirmed 2026-09-23 as the source; no external evidence. ' +
       'The "fast jede zweite Immobilie" floor-area claim comes from the client brief.',
   },
   'founder:own-units': {
-    owner: 'unassigned',
-    state: 'unverified',
+    owner: 'management',
+    state: 'provisional',
+    source: 'Immonation GmbH (Eigenangabe)',
+    checkedAt: '2026-10-27',
+    expiresAt: '2027-04-30',
     note:
       'Client statement from the founder-page brief (2026-10-22): around 120 residential units ' +
       'held privately by Erman Karabacak. No register or external evidence on file.',
   },
   'founder:linkedin-network': {
-    owner: 'unassigned',
-    state: 'unverified',
+    owner: 'management',
+    state: 'provisional',
+    source: 'Immonation GmbH (Eigenangabe)',
+    checkedAt: '2026-10-27',
+    expiresAt: '2027-04-30',
     note:
       'Client statement from the founder-page brief (2026-10-22): more than 1,000 LinkedIn ' +
       'contacts. Checkable once the profile URL is supplied (src/lib/content/founder.ts).',

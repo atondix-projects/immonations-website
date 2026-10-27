@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server'
+import { Link } from '@/i18n/navigation'
 import { FREE_DOCS, type FreeDocCategory, type FreeDocId } from '@/lib/content/freedocs'
 import {
   FreedocsDownloadGate,
@@ -32,7 +33,17 @@ export async function FreedocsSection() {
     emailLabel: t('gate.email'),
     emailPlaceholder: t('gate.emailPlaceholder'),
     continueLabel: t('gate.continue'),
+    submitting: t('gate.submitting'),
     invalid: t('gate.invalid'),
+    consentRequired: t('gate.consentRequired'),
+    error: t('gate.error'),
+    consent: t.rich('gate.consent', {
+      link: (chunks) => (
+        <Link href="/privacy" className="text-primary font-semibold underline underline-offset-2">
+          {chunks}
+        </Link>
+      ),
+    }),
     helper: t('gate.helper'),
     unlockedHint: t('gate.unlockedHint'),
     lockedCta: t('gate.lockedCta'),

@@ -8,6 +8,8 @@
  * "Production data and conversions". Only `searchRequestNotes` has to change for that.
  */
 
+import { isSpamName, isSpamText } from './content-filter'
+
 export const SEARCH_PROPERTY_TYPES = {
   house: 'Haus',
   apartment: 'Wohnung',
@@ -110,8 +112,12 @@ export function parseSearchRequest(input: Record<string, unknown>): SearchReques
   const financing = keyOf(input.financing, SEARCH_FINANCING)
   const name = text(input.name, 120)
   const email = text(input.email, 254).toLowerCase()
+  const message = text(input.message, 2000)
 
   if (
+    isSpamName(name) ||
+    isSpamName(districts) ||
+    isSpamText(message) ||
     !propertyTypes?.length ||
     !cities ||
     (cities.length === 0 && !districts) ||
@@ -141,7 +147,7 @@ export function parseSearchRequest(input: Record<string, unknown>): SearchReques
     name,
     email,
     phone: text(input.phone, 40),
-    message: text(input.message, 2000),
+    message,
   }
 }
 

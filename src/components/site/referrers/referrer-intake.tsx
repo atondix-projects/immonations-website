@@ -5,13 +5,13 @@ import { useState } from 'react'
 import { Check, LoaderCircle, Send } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
+import { useSpamGuard } from '@/lib/forms/use-spam-guard'
 
-type SubmissionState = 'idle' | 'pending' | 'success' | 'success-without-confirmation' | 'error'
+type SubmissionState = 'idle' | 'pending' | 'success' | 'error'
 
 type ApiResponse = {
   ok?: boolean
-  confirmationSent?: boolean
-  error?: string
+  code?: string
 }
 
 const fieldClassName =
@@ -20,6 +20,7 @@ const fieldClassName =
 export function ReferrerIntake() {
   const t = useTranslations('ReferrersPage.form')
   const locale = useLocale()
+  const spamGuard = useSpamGuard()
   const [submissionState, setSubmissionState] = useState<SubmissionState>('idle')
   const [errorCode, setErrorCode] = useState<string | null>(null)
 
@@ -42,28 +43,29 @@ export function ReferrerIntake() {
     const payload = Object.fromEntries(formData.entries())
 
     try {
+      const altcha = await spamGuard.token()
       const response = await fetch('/api/referrals', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...payload, locale }),
+        body: JSON.stringify({ ...payload, locale, altcha }),
       })
       const result = (await response.json()) as ApiResponse
 
       if (!response.ok || !result.ok) {
-        setErrorCode(result.error ?? 'send_failed')
+        setErrorCode(result.code ?? 'provider_error')
         setSubmissionState('error')
         return
       }
 
       form.reset()
-      setSubmissionState(result.confirmationSent ? 'success' : 'success-without-confirmation')
+      setSubmissionState('success')
     } catch {
       setErrorCode('network')
       setSubmissionState('error')
     }
   }
 
-  const errorMessage = errorCode === 'unavailable' ? t('unavailable') : t('error')
+  const errorMessage = errorCode === 'not_configured' ? t('unavailable') : t('error')
 
   return (
     <form
@@ -71,6 +73,7 @@ export function ReferrerIntake() {
       className="border-border bg-background scroll-mt-28 border p-6 sm:p-8 lg:p-10"
       onSubmit={handleSubmit}
       onChange={resetStatus}
+      onFocus={spamGuard.prime}
     >
       <p className="text-brand-700 text-[11px] font-semibold tracking-[0.18em] uppercase">
         {t('label')}
@@ -201,8 +204,8 @@ export function ReferrerIntake() {
       </div>
 
       <div className="sr-only" aria-hidden="true">
-        <label htmlFor="referrer-company">Company</label>
-        <input id="referrer-company" name="company" tabIndex={-1} autoComplete="off" />
+        <label htmlFor="referrer-website">Website</label>
+        <input id="referrer-website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
       <div className="border-border mt-7 grid gap-4 border-t pt-6">
@@ -269,12 +272,6 @@ export function ReferrerIntake() {
           <p className="text-success flex items-start gap-2 text-sm font-semibold" role="status">
             <Check className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             {t('success')}
-          </p>
-        ) : null}
-        {submissionState === 'success-without-confirmation' ? (
-          <p className="text-success flex items-start gap-2 text-sm font-semibold" role="status">
-            <Check className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-            {t('successWithoutConfirmation')}
           </p>
         ) : null}
         {submissionState === 'error' ? (

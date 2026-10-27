@@ -112,8 +112,8 @@ const DEFINITIONS: NavigationGroupDefinition[] = [
       ),
       link(
         'appointment',
-        'Erstgespräch buchen',
-        'Book an initial call',
+        'Erstgespräch anfragen',
+        'Request an initial call',
         'Kostenlos & unverbindlich',
         'Free and non-binding',
         '/appointment',

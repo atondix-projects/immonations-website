@@ -2,6 +2,9 @@ import { describe, expect, it, vi } from 'vitest'
 import { handleSearchRequest } from '@/app/api/search-request/route'
 import type { OnOfficeProvider } from '@/lib/onoffice/types'
 
+// The proof-of-work check has its own suite (`spam-guard.test.ts`).
+vi.mock('@/lib/forms/spam-guard', () => ({ verifySpamToken: vi.fn().mockResolvedValue(true) }))
+
 function request(body: unknown, ip = crypto.randomUUID()) {
   return new Request('https://immonationgmbh.de/api/search-request', {
     method: 'POST',

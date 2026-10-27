@@ -1,6 +1,9 @@
+import { verifySpamToken } from './spam-guard'
+
 const MAX_BODY_BYTES = 64 * 1024
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000
 const RATE_LIMIT_MAX = 5
+const RATE_LIMIT_MAX_KEYS = 10_000
 
 type RateLimitEntry = { count: number; resetsAt: number }
 const rateLimits = new Map<string, RateLimitEntry>()
@@ -18,21 +21,36 @@ function sameOrigin(request: Request) {
   }
 }
 
-function isRateLimited(request: Request, scope: string) {
-  const ip =
+/**
+ * The reverse proxy in front of the app must overwrite `x-forwarded-for` with the real
+ * client address; otherwise a client can choose its own rate-limit key.
+ */
+function clientIp(request: Request) {
+  return (
     request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
-    request.headers.get('x-real-ip')?.trim()
+    request.headers.get('x-real-ip')?.trim() ??
+    null
+  )
+}
+
+export function isRateLimited(request: Request, scope: string, max = RATE_LIMIT_MAX) {
+  const ip = clientIp(request)
   if (!ip) return false
 
   const key = `${scope}:${ip}`
   const now = Date.now()
+  if (rateLimits.size > RATE_LIMIT_MAX_KEYS) {
+    for (const [entryKey, entry] of rateLimits) {
+      if (entry.resetsAt <= now) rateLimits.delete(entryKey)
+    }
+  }
   const current = rateLimits.get(key)
   if (!current || current.resetsAt <= now) {
     rateLimits.set(key, { count: 1, resetsAt: now + RATE_LIMIT_WINDOW_MS })
     return false
   }
   current.count += 1
-  return current.count > RATE_LIMIT_MAX
+  return current.count > max
 }
 
 export async function readGuardedJson(
@@ -49,15 +67,17 @@ export async function readGuardedJson(
   if (!raw || new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) {
     return { error: 'invalid' }
   }
+  let record: Record<string, unknown>
   try {
     const data = JSON.parse(raw) as unknown
     if (!data || typeof data !== 'object' || Array.isArray(data)) return { error: 'invalid' }
-    const record = data as Record<string, unknown>
-    if (typeof record.website === 'string' && record.website.trim()) return { error: 'blocked' }
-    return { data: record }
+    record = data as Record<string, unknown>
   } catch {
     return { error: 'invalid' }
   }
+  if (typeof record.website === 'string' && record.website.trim()) return { error: 'blocked' }
+  if (!(await verifySpamToken(record.altcha))) return { error: 'blocked' }
+  return { data: record }
 }
 
 export function leadResponse(code: GuardFailure | 'not_configured' | 'provider_error') {

@@ -50,7 +50,7 @@ exports[`navigation contract > locks the full bilingual navigation content 1`] =
         "href": "/appointment",
         "icon": "calendar",
         "id": "appointment",
-        "label": "Erstgespräch buchen",
+        "label": "Erstgespräch anfragen",
       },
       {
         "description": "Grundstück, Energie, Familie",
@@ -454,7 +454,7 @@ exports[`navigation contract > locks the full bilingual navigation content 2`] =
         "href": "/appointment",
         "icon": "calendar",
         "id": "appointment",
-        "label": "Book an initial call",
+        "label": "Request an initial call",
       },
       {
         "description": "Land, energy and family needs",
