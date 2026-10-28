@@ -22,7 +22,7 @@ export async function PremiumMarketing({
   return (
     <section
       id="virtuelle-besichtigung"
-      className="scroll-mt-24 overflow-hidden border-y border-neutral-200 bg-neutral-50 py-16 text-neutral-950 md:py-24"
+      className="scroll-mt-24 overflow-clip border-y border-neutral-200 bg-neutral-50 py-16 text-neutral-950 md:py-24"
     >
       <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
         <div className="mx-auto max-w-[900px] text-center">
@@ -85,6 +85,14 @@ export async function PremiumMarketing({
               tabList: t('tabList'),
               included: t('included'),
               result: t('result'),
+              sheet: {
+                included: t('included'),
+                result: t('result'),
+                close: t('sheetClose'),
+                previous: t('sheetPrevious'),
+                next: t('sheetNext'),
+                progress: t.raw('sheetProgress') as string,
+              },
               videoLabel: t('videoLabel'),
               videoFallback: t('videoFallback'),
               aiVisualization: t('aiVisualization'),

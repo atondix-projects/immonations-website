@@ -27,7 +27,7 @@ export function FaqCategoryNav({
             key={item.id}
             href={`#${item.id}`}
             className={cn(
-              'text-muted-foreground hover:text-foreground hover:border-border shrink-0 border border-transparent px-3 py-2 text-sm whitespace-nowrap transition-colors',
+              'text-muted-foreground hover:text-foreground hover:border-border shrink-0 border border-transparent px-3 py-2 text-sm whitespace-nowrap transition-colors max-lg:inline-flex max-lg:min-h-11 max-lg:items-center',
               'focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none',
             )}
           >
@@ -45,7 +45,7 @@ export function FaqHubLink({ label, className }: { label: string; className?: st
     <p className={cn('mt-8 text-sm', className)}>
       <Link
         href="/faq"
-        className="text-brand-700 hover:text-brand-800 underline-offset-4 hover:underline"
+        className="text-brand-700 hover:text-brand-800 tap-area inline-block underline-offset-4 hover:underline"
       >
         {label}
       </Link>

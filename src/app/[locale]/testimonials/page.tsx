@@ -44,7 +44,7 @@ const VIDEO_ANCHOR = 'im-video'
 const SECTION_HEADING =
   'hyphens-headline max-w-[22ch] font-serif text-[2.35rem] leading-[1.04] font-medium tracking-[-0.025em] text-balance break-words md:text-[3.2rem]'
 const INLINE_LINK =
-  'text-brand-700 hover:text-brand-800 border-brand-700/30 hover:border-brand-700 border-b pb-0.5 font-semibold transition-colors'
+  'text-brand-700 hover:text-brand-800 border-brand-700/30 hover:border-brand-700 tap-area inline-block border-b pb-0.5 font-semibold transition-colors'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))

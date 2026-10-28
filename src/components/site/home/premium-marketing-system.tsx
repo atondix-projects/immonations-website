@@ -1,10 +1,12 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { useRef, useState, type KeyboardEvent } from 'react'
 import {
   BadgeCheck,
   Camera,
+  ChevronRight,
   ClipboardList,
   FileText,
   Megaphone,
@@ -16,6 +18,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import type { MarketingSheetLabels } from '@/components/site/home/premium-marketing-sheet'
 import { AnimatedNumber } from '@/components/site/animated-number'
 import { TourEmbed, type TourEmbedLabels } from '@/components/site/home/tour-embed'
 import {
@@ -59,6 +62,7 @@ type MarketingSystemLabels = {
   tabList: string
   included: string
   result: string
+  sheet: MarketingSheetLabels
   videoLabel: string
   videoFallback: string
   aiVisualization: string
@@ -90,6 +94,16 @@ const PRESENTATION_MEDIA = {
   /** Der Film hat Ton; die WebVTT-Spur steht noch aus. Eintrag hier genügt. */
   captions: undefined as readonly VideoCaptionTrack[] | undefined,
 } as const
+
+const PremiumMarketingSheet = dynamic(() =>
+  import('@/components/site/home/premium-marketing-sheet').then(
+    (module) => module.PremiumMarketingSheet,
+  ),
+)
+const preloadSheet = () => void import('@/components/site/home/premium-marketing-sheet')
+
+/** Erster Satz als einzeilige Vorschau in der mobilen Liste. */
+const teaser = (text: string) => text.split(/(?<=[.!?])\s/)[0] ?? text
 
 const SERVICE_ICONS: Record<MarketingServiceId, LucideIcon> = {
   system: Route,
@@ -132,6 +146,7 @@ function ServiceBlueprint({
   tourUrl,
   visualizationExamples,
   isActive,
+  compact = false,
 }: {
   service: MarketingService
   index: number
@@ -139,13 +154,19 @@ function ServiceBlueprint({
   tourUrl: string | null
   visualizationExamples: VisualizationExample[]
   isActive: boolean
+  compact?: boolean
 }) {
   const Icon = SERVICE_ICONS[service.id]
   const serviceNumber = String(index + 1).padStart(2, '0')
   const isTour = service.id === 'tour'
 
   return (
-    <div className="bg-surface-dark relative flex min-h-[420px] flex-col overflow-hidden p-7 text-white sm:p-9 lg:p-11">
+    <div
+      className={cn(
+        'bg-surface-dark relative flex flex-col overflow-hidden p-7 text-white sm:p-9 lg:p-11',
+        compact ? 'min-h-0' : 'min-h-[420px]',
+      )}
+    >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         {/* Nur die offene Kachel traegt ihr Bild. Alle zehn Panels stehen im DOM, die
             inaktiven auf `hidden` — dort greift `loading="lazy"` nicht, weil ein
@@ -317,12 +338,22 @@ export function PremiumMarketingSystem({
 }) {
   const [activeId, setActiveId] = useState<MarketingServiceId>(services[0]?.id ?? 'system')
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const rowRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const [sheetIndex, setSheetIndex] = useState(0)
+  const [sheetOpen, setSheetOpen] = useState(false)
+  const [sheetLoaded, setSheetLoaded] = useState(false)
   const activeIndex = Math.max(
     0,
     services.findIndex((service) => service.id === activeId),
   )
 
   if (services.length === 0) return null
+
+  function openSheet(index: number) {
+    setSheetIndex(index)
+    setSheetLoaded(true)
+    setSheetOpen(true)
+  }
 
   function activateAndFocus(index: number) {
     const nextService = services[index]
@@ -352,11 +383,77 @@ export function PremiumMarketingSystem({
 
   return (
     <div>
+      {/* Unter lg: Index aller zehn Schritte; Detail oeffnet im Bottom-Sheet. Die
+          Panels darunter bleiben im DOM (SSR/SEO), nur ab lg sichtbar. */}
+      <ol
+        aria-label={labels.tabList}
+        className="divide-y divide-neutral-200 bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.08)] lg:hidden"
+      >
+        {services.map((service, index) => {
+          const Icon = SERVICE_ICONS[service.id]
+
+          return (
+            <li key={service.id}>
+              <button
+                ref={(node) => {
+                  rowRefs.current[index] = node
+                }}
+                type="button"
+                aria-haspopup="dialog"
+                aria-expanded={sheetOpen && sheetIndex === index}
+                onPointerDown={preloadSheet}
+                onClick={() => openSheet(index)}
+                className="focus-visible:ring-brand-600 flex min-h-[60px] w-full items-center gap-3 px-4 py-2.5 text-left transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-inset active:bg-neutral-100 motion-reduce:transition-none"
+              >
+                <span className="w-6 shrink-0 font-mono text-xs text-neutral-400 tabular-nums">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <Icon
+                  className="text-brand-600 size-5 shrink-0"
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[15px] leading-tight font-semibold text-neutral-950">
+                    {service.tab}
+                  </span>
+                  <span className="mt-0.5 block truncate text-[13px] leading-snug text-neutral-500">
+                    {teaser(service.text)}
+                  </span>
+                </span>
+                <ChevronRight className="size-4 shrink-0 text-neutral-400" aria-hidden="true" />
+              </button>
+            </li>
+          )
+        })}
+      </ol>
+      {sheetLoaded ? (
+        <PremiumMarketingSheet
+          open={sheetOpen}
+          onOpenChange={setSheetOpen}
+          services={services}
+          index={sheetIndex}
+          onIndexChange={setSheetIndex}
+          labels={labels.sheet}
+          getFinalFocus={() => rowRefs.current[sheetIndex] ?? null}
+          renderBlueprint={(service, index) => (
+            <ServiceBlueprint
+              service={service}
+              index={index}
+              labels={labels}
+              tourUrl={tourUrl}
+              visualizationExamples={visualizationExamples}
+              isActive
+              compact
+            />
+          )}
+        />
+      ) : null}
       <div
         role="tablist"
         aria-orientation="horizontal"
         aria-label={labels.tabList}
-        className="grid grid-cols-2 gap-1 bg-neutral-100 p-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-10"
+        className="hidden gap-1 bg-neutral-100 p-2 lg:grid lg:grid-cols-5 xl:grid-cols-10"
       >
         {services.map((service, index) => {
           const Icon = SERVICE_ICONS[service.id]
@@ -398,7 +495,7 @@ export function PremiumMarketingSystem({
         })}
       </div>
 
-      <div className="mt-6 shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_2px_4px_rgba(0,0,0,0.04),0_16px_44px_rgba(0,0,0,0.05)]">
+      <div className="mt-6 hidden shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_2px_4px_rgba(0,0,0,0.04),0_16px_44px_rgba(0,0,0,0.05)] lg:block">
         {services.map((service, index) => {
           const isActive = index === activeIndex
 

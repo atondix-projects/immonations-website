@@ -7,6 +7,7 @@ import {
   type VideoCaptionTrack,
   type VideoDialogLabels,
 } from '@/components/site/video-dialog'
+import { useSwipe } from '@/lib/use-swipe'
 import { cn } from '@/lib/utils'
 
 export type TestimonialVideoSlide = {
@@ -55,8 +56,15 @@ export function ReviewRotator({ slides, labels, fallback }: ReviewRotatorProps) 
     return () => window.cancelAnimationFrame(frame)
   }, [slides.length])
 
+  const swipeTo = (delta: number) => {
+    setActiveIndex((current) => (current + delta + slides.length) % slides.length)
+    setInteractionCount((count) => count + 1)
+  }
+  const swipe = useSwipe({ onPrev: () => swipeTo(-1), onNext: () => swipeTo(1) })
+  const paused = isPaused || swipe.touching
+
   useEffect(() => {
-    if (slides.length < 2 || isPaused) return
+    if (slides.length < 2 || paused) return
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (reducedMotion.matches) return
@@ -68,7 +76,7 @@ export function ReviewRotator({ slides, labels, fallback }: ReviewRotatorProps) 
     }, ROTATION_INTERVAL)
 
     return () => window.clearInterval(interval)
-  }, [interactionCount, isPaused, slides.length])
+  }, [interactionCount, paused, slides.length])
 
   if (slides.length === 0) return null
 
@@ -81,7 +89,8 @@ export function ReviewRotator({ slides, labels, fallback }: ReviewRotatorProps) 
     <div
       role="region"
       aria-roledescription={labels.carousel}
-      className="border-border bg-background relative overflow-hidden border"
+      className={cn('border-border bg-background relative overflow-hidden border', swipe.className)}
+      {...swipe.handlers}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}
@@ -164,7 +173,7 @@ export function ReviewRotator({ slides, labels, fallback }: ReviewRotatorProps) 
             <ChevronLeft className="size-4" aria-hidden="true" />
           </button>
 
-          <div className="flex items-center justify-center gap-2.5">
+          <div className="flex items-center justify-center gap-2.5 max-lg:gap-4">
             {slides.map((slide, index) => (
               <button
                 key={slide.video.src}
@@ -173,7 +182,7 @@ export function ReviewRotator({ slides, labels, fallback }: ReviewRotatorProps) 
                 aria-current={index === activeIndex ? 'true' : undefined}
                 onClick={() => selectSlide(index)}
                 className={cn(
-                  'focus-visible:ring-brand-700 h-2 rounded-full transition-[width,background-color] duration-300 focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:outline-none motion-reduce:transition-none',
+                  'focus-visible:ring-brand-700 relative h-2 rounded-full transition-[width,background-color] duration-300 focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:outline-none motion-reduce:transition-none max-lg:before:absolute max-lg:before:top-1/2 max-lg:before:left-1/2 max-lg:before:h-11 max-lg:before:w-6 max-lg:before:-translate-1/2 max-lg:before:content-[""]',
                   index === activeIndex ? 'bg-brand-700 w-7' : 'w-2 bg-neutral-300',
                 )}
               />

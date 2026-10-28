@@ -67,7 +67,7 @@ export async function GuidePage({ id, locale }: { id: GuideId; locale: GuideLoca
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="hover:text-brand-700 hover:border-brand-700 -ml-px block border-l border-transparent py-1.5 pl-4 text-sm leading-snug text-neutral-600 transition-colors"
+                    className="hover:text-brand-700 hover:border-brand-700 -ml-px block border-l border-transparent py-1.5 pl-4 text-sm leading-snug text-neutral-600 transition-colors max-lg:py-3.5"
                   >
                     {section.heading}
                   </a>

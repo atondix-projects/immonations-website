@@ -23,7 +23,7 @@ const H2 =
   'font-serif text-[1.75rem] leading-[1.15] font-medium tracking-[-0.02em] text-balance md:text-[2.1rem]'
 const TEXT = 'text-[17px] leading-[1.75] text-pretty text-neutral-700'
 const LINK =
-  'text-brand-700 border-brand-700/30 hover:border-brand-700 inline-flex w-fit items-center gap-2 border-b pb-1 text-sm font-semibold transition-colors'
+  'text-brand-700 border-brand-700/30 hover:border-brand-700 tap-area inline-flex w-fit items-center gap-2 border-b pb-1 text-sm font-semibold transition-colors'
 const TH = 'bg-brand-800 px-4 py-3 text-left text-sm font-semibold text-white'
 const TD = 'border-border border-t px-4 py-3 text-neutral-700 tabular-nums'
 

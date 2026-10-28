@@ -140,7 +140,7 @@ export default async function ReferrersPage({ params }: { params: Promise<{ loca
               <p className="mt-3 text-sm leading-7 text-neutral-300">{t('safeguards.ownerText')}</p>
               <Link
                 href="/contact"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white underline decoration-white/45 underline-offset-4 hover:decoration-white"
+                className="tap-area mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white underline decoration-white/45 underline-offset-4 hover:decoration-white"
               >
                 {t('safeguards.ownerCta')}
                 <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -155,7 +155,7 @@ export default async function ReferrersPage({ params }: { params: Promise<{ loca
               </p>
               <Link
                 href="/partners"
-                className="text-brand-700 mt-5 inline-flex items-center gap-2 text-sm font-semibold"
+                className="text-brand-700 tap-area mt-5 inline-flex items-center gap-2 text-sm font-semibold"
               >
                 {t('partnerTrack.link')}
                 <ArrowUpRight className="size-4" aria-hidden="true" />

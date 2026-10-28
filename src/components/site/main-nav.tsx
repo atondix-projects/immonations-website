@@ -29,7 +29,7 @@ import {
   Users,
   Video,
 } from 'lucide-react'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -188,6 +188,7 @@ export function MainNav({
 }) {
   const locale = useLocale() as Locale
   const groups = getNavigation(locale)
+  const tSite = useTranslations('Site')
   const navItemSurface = light
     ? 'text-white hover:bg-white/10 focus:bg-white/10'
     : 'text-foreground hover:bg-muted focus:bg-muted'
@@ -201,6 +202,7 @@ export function MainNav({
 
   return (
     <NavigationMenu
+      aria-label={tSite('mainNavigation')}
       align="center"
       className="hidden justify-center md:flex"
       positionerClassName={cn(

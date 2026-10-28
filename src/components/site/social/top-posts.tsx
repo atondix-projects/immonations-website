@@ -99,7 +99,7 @@ export async function SocialTopPosts({ locale }: { locale: Locale }) {
               die Auswahl des Kanals gehört dem Besucher. */}
           <a
             href="#folgen"
-            className="text-brand-700 hover:text-brand-800 inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold transition-colors"
+            className="text-brand-700 tap-area hover:text-brand-800 inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold transition-colors"
           >
             {t('allChannels')}
             <ArrowDown className="size-4" aria-hidden="true" />

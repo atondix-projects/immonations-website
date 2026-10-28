@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { useSwipe } from '@/lib/use-swipe'
 import { cn } from '@/lib/utils'
 
 export type SlideshowReview = {
@@ -81,7 +82,7 @@ function QuotedText({
         <button
           type="button"
           onClick={() => setExpanded((current) => !current)}
-          className="text-brand-700 mt-4 text-sm font-semibold underline-offset-4 hover:underline"
+          className="text-brand-700 mt-4 text-sm font-semibold underline-offset-4 hover:underline max-lg:-mb-2 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
         >
           {showFull ? collapseLabel : expandLabel}
         </button>
@@ -100,8 +101,15 @@ export function ReviewSlideshow({
   const [isPaused, setIsPaused] = useState(false)
   const [interactionCount, setInteractionCount] = useState(0)
 
+  const swipeTo = (delta: number) => {
+    setActiveIndex((current) => (current + delta + reviews.length) % reviews.length)
+    setInteractionCount((count) => count + 1)
+  }
+  const swipe = useSwipe({ onPrev: () => swipeTo(-1), onNext: () => swipeTo(1) })
+  const paused = isPaused || swipe.touching
+
   useEffect(() => {
-    if (reviews.length < 2 || isPaused) return
+    if (reviews.length < 2 || paused) return
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (reducedMotion.matches) return
@@ -113,7 +121,7 @@ export function ReviewSlideshow({
     }, ROTATION_INTERVAL)
 
     return () => window.clearInterval(interval)
-  }, [interactionCount, isPaused, reviews.length])
+  }, [interactionCount, paused, reviews.length])
 
   if (reviews.length === 0) return null
 
@@ -126,7 +134,8 @@ export function ReviewSlideshow({
     <div
       role="region"
       aria-roledescription={labels.carousel}
-      className="relative"
+      className={cn('relative', swipe.className)}
+      {...swipe.handlers}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}
@@ -187,7 +196,7 @@ export function ReviewSlideshow({
                       href={item.authorUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-foreground underline-offset-4 hover:underline"
+                      className="hover:text-foreground underline-offset-4 hover:underline max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
                     >
                       {item.author}
                     </a>
@@ -199,7 +208,7 @@ export function ReviewSlideshow({
                     href={item.sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-foreground underline-offset-4 hover:underline"
+                    className="hover:text-foreground underline-offset-4 hover:underline max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
                   >
                     {item.source}
                     <span className="sr-only">. {labels.openSource}</span>
@@ -234,7 +243,7 @@ export function ReviewSlideshow({
             <ChevronLeft className="size-4" aria-hidden="true" />
           </button>
 
-          <div className="flex min-w-[4.5rem] items-center justify-center gap-2">
+          <div className="flex min-w-[4.5rem] items-center justify-center gap-2 max-lg:gap-4">
             {reviews.length <= 7 ? (
               reviews.map((item, index) => (
                 <button
@@ -244,7 +253,7 @@ export function ReviewSlideshow({
                   aria-current={index === activeIndex ? 'true' : undefined}
                   onClick={() => selectSlide(index)}
                   className={cn(
-                    'focus-visible:ring-brand-700 h-2 rounded-full transition-[width,background-color] duration-300 focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:outline-none motion-reduce:transition-none',
+                    'focus-visible:ring-brand-700 relative h-2 rounded-full transition-[width,background-color] duration-300 focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:outline-none motion-reduce:transition-none max-lg:before:absolute max-lg:before:top-1/2 max-lg:before:left-1/2 max-lg:before:h-11 max-lg:before:w-6 max-lg:before:-translate-1/2 max-lg:before:content-[""]',
                     index === activeIndex ? 'bg-brand-500 w-7' : 'w-2 bg-neutral-300',
                   )}
                 />

@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { solveChallenge } from 'altcha-lib'
+import { deriveKey } from 'altcha-lib/algorithms/sha'
+import { MIN_FILL_MS } from '@/lib/forms/spam-guard'
 
 const VIEWPORTS = [
   { name: 'mobile', width: 390, height: 844 },
@@ -602,6 +605,10 @@ for (const viewport of VIEWPORTS) {
 }
 
 test('PDF-T-03 keeps an unconfigured valuation request distinguishable', async ({ request }) => {
+  // Every form must carry a solved ALTCHA challenge that is at least MIN_FILL_MS old.
+  const challenge = await (await request.get('/api/challenge')).json()
+  const solution = await solveChallenge({ challenge, deriveKey })
+  await new Promise((resolve) => setTimeout(resolve, MIN_FILL_MS + 500))
   const response = await request.post('/api/valuation', {
     headers: {
       origin: 'http://127.0.0.1:3000',
@@ -612,16 +619,16 @@ test('PDF-T-03 keeps an unconfigured valuation request distinguishable', async (
       locale: 'de',
       propertyType: 'apartment',
       website: '',
+      altcha: { challenge, solution },
       answers: {
-        postcode: '90475',
-        city: 'Nürnberg',
-        timing: 'concrete',
+        atlasCity: 'nuernberg',
+        district: 'St. Johannis',
         livingArea: '80',
         rooms: '3',
         constructionYear: '1995',
-        floorLevel: 'upper-2',
         condition: 'maintained',
-        rented: 'no',
+        occasion: 'sale',
+        timing: 'within-12-months',
         firstName: 'PDF',
         lastName: 'Test',
         email: 'pdf-test@example.com',
@@ -678,6 +685,8 @@ test('PDF-R4-A4 orders the reviews page: video, profiles, overview, Google revie
   }
   expect(tops).toEqual([...tops].sort((a, b) => a - b))
 
+  // The scoreboard figures count up once the section scrolls into view.
+  await page.locator('#uebersicht').scrollIntoViewIfNeeded()
   await expect(page.locator('#uebersicht')).toContainText('300+')
   await expect(page.locator('#uebersicht')).toContainText('Maklersieger')
   await expect(page.getByText('So stehen die Bewertungen im Original')).toHaveCount(0)

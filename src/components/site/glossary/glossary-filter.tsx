@@ -3,6 +3,10 @@
 import { useMemo, useState } from 'react'
 import { GLOSSARY_LETTERS, type LocalizedGlossaryEntry } from '@/lib/content/glossary'
 import { cn } from '@/lib/utils'
+import { MobileChipSlider } from '@/components/site/mobile-chip-slider'
+
+/** Chip id of the "all" entry; no glossary letter can collide with it. */
+const ALL_CHIP = '__all'
 
 function groupByLetter(entries: LocalizedGlossaryEntry[]) {
   const groups = new Map<string, LocalizedGlossaryEntry[]>()
@@ -42,16 +46,27 @@ export function GlossaryFilter({
       }),
     [activeLetter, grouped],
   )
+  const chipItems = useMemo(
+    () => [
+      { id: ALL_CHIP, label: allLabel },
+      ...GLOSSARY_LETTERS.map((letter) => ({
+        id: letter,
+        label: letter,
+        disabled: !availableLetters.has(letter),
+      })),
+    ],
+    [allLabel, availableLetters],
+  )
   const visibleCount = activeLetter ? (grouped.get(activeLetter)?.length ?? 0) : entries.length
 
   return (
     <div>
-      <div className="border-border bg-background/96 reduce-transparency:bg-background reduce-transparency:backdrop-blur-none border-y py-5 backdrop-blur-sm contrast-more:border-neutral-900/60 md:sticky md:top-[var(--header-height)] md:z-10">
+      <div className="border-border bg-background/96 reduce-transparency:bg-background reduce-transparency:backdrop-blur-none border-y py-5 backdrop-blur-sm contrast-more:border-neutral-900/60 lg:sticky lg:top-[var(--header-height)] lg:z-10">
         <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-7 lg:px-12">
-          <p className="text-foreground mb-4 max-w-[62ch] text-[1.05rem] leading-[1.7] font-semibold text-pretty">
+          <p className="text-foreground mb-4 max-w-[62ch] text-[1.05rem] leading-[1.7] font-semibold text-pretty max-lg:mb-0">
             {filterHint}
           </p>
-          <div className="flex flex-wrap gap-2" role="group" aria-label={filterLabel}>
+          <div className="hidden flex-wrap gap-2 lg:flex" role="group" aria-label={filterLabel}>
             <button
               type="button"
               aria-pressed={activeLetter === null}
@@ -97,6 +112,17 @@ export function GlossaryFilter({
           </p>
         </div>
       </div>
+
+      {/* Unter lg: A–Z als sticky Streifen unter dem Header, die Liste scrollt darunter. */}
+      <MobileChipSlider
+        items={chipItems}
+        activeId={activeLetter ?? ALL_CHIP}
+        onSelect={(id) => setActiveLetter(id === ALL_CHIP ? null : id)}
+        label={filterLabel}
+        mode="pressed"
+        idPrefix="glossary-chip"
+        scrollerClassName="px-5 sm:px-7"
+      />
 
       <div className="bg-muted/35">
         <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-14 px-5 py-14 sm:px-7 md:gap-16 md:py-20 lg:px-12">

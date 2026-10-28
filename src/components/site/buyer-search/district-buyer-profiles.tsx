@@ -52,7 +52,7 @@ export function DistrictBuyerProfiles({
               pathname: '/buyer-search',
               query: { stadt: city, stadtteil: district.name },
             }}
-            className="text-brand-700 border-brand-700/30 hover:border-brand-700 inline-flex items-center gap-1.5 self-start border-b pb-1 text-sm font-semibold whitespace-nowrap transition-colors lg:self-end"
+            className="text-brand-700 border-brand-700/30 hover:border-brand-700 tap-area inline-flex items-center gap-1.5 self-start border-b pb-1 text-sm font-semibold whitespace-nowrap transition-colors lg:self-end"
           >
             {copy.districtPage.link}
             <ArrowUpRight className="size-4" aria-hidden="true" />

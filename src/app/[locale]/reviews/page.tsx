@@ -210,7 +210,7 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
                 pathname: '/blog/[slug]',
                 params: { slug: REAL_REVIEWS_POST_SLUG[language] },
               }}
-              className="text-brand-700 hover:text-brand-800 font-semibold transition-colors"
+              className="text-brand-700 hover:text-brand-800 tap-area inline-block font-semibold transition-colors"
             >
               {tHome('guideLink')}
             </Link>

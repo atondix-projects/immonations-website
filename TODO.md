@@ -8,8 +8,9 @@ publication gates; they are evidence, not parallel backlogs.
 
 Current baseline (2026-09-23): format check, lint, typecheck, all 285 unit/contract tests
 (30 files), the production build (481 static pages) and the full Playwright suite (84 tests) pass,
-locally and in CI (`.github/workflows/ci.yml`). Re-run 2026-10-27 locally: 395 unit/contract tests
-(40 files) and lint pass; build and Playwright were not re-run.
+locally and in CI (`.github/workflows/ci.yml`). Re-run 2026-10-28 locally: format check, lint,
+typecheck, 400 unit/contract tests (42 files), the production build (519 static pages) and the full
+Playwright suite (232 tests, including the per-route mobile layout guard) pass.
 `python scripts/verify-ek-source-assets.py docs/source-material/asset-manifest.csv .` reconciles all
 108 manifest rows and matches all 104 curated files by size and SHA-256.
 

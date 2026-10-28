@@ -5,13 +5,13 @@ import { ImmonationMark } from '@/components/site/brand/immonation-mark'
 import { PROVENEXPERT_SEAL } from '@/lib/content/review-portals'
 
 const LINK_CLASSES =
-  'text-[15px] leading-snug text-neutral-400 transition-colors hover:text-white focus-visible:text-white focus-visible:underline focus-visible:outline-none'
+  'max-lg:flex max-lg:min-h-11 max-lg:items-center text-[15px] leading-snug text-neutral-400 transition-colors hover:text-white focus-visible:text-white focus-visible:underline focus-visible:outline-none'
 const COLUMN_TITLE_CLASSES = 'text-brand-500 mb-1 text-xs font-semibold uppercase tracking-[0.14em]'
 /** Zweitrangige Gruppe innerhalb einer Spalte — leiser als die Spaltenüberschrift. */
 const SUBGROUP_TITLE_CLASSES =
   'mt-4 mb-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-600'
 const SUBGROUP_LINK_CLASSES =
-  'text-sm leading-snug text-neutral-500 transition-colors hover:text-white focus-visible:text-white focus-visible:underline focus-visible:outline-none'
+  'max-lg:flex max-lg:min-h-11 max-lg:items-center text-sm leading-snug text-neutral-500 transition-colors hover:text-white focus-visible:text-white focus-visible:underline focus-visible:outline-none'
 const BADGE_CLASSES = 'border border-white/15 px-3 py-2 text-[13px] leading-none text-neutral-400'
 
 export async function SiteFooter() {
@@ -88,7 +88,7 @@ export async function SiteFooter() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col gap-2.5 max-lg:gap-0">
             <span className={COLUMN_TITLE_CLASSES}>{t('sell.title')}</span>
             <Link href="/sell" className={LINK_CLASSES}>
               {t('sell.sell')}
@@ -150,7 +150,7 @@ export async function SiteFooter() {
             </Link>
           </div>
 
-          <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col gap-2.5 max-lg:gap-0">
             <span className={COLUMN_TITLE_CLASSES}>{t('buy.title')}</span>
             <Link href="/buy" className={LINK_CLASSES}>
               {t('buy.listings')}
@@ -175,7 +175,7 @@ export async function SiteFooter() {
             </Link>
           </div>
 
-          <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col gap-2.5 max-lg:gap-0">
             <span className={COLUMN_TITLE_CLASSES}>{t('company.title')}</span>
             <Link href="/about" className={LINK_CLASSES}>
               {t('company.about')}
@@ -218,28 +218,28 @@ export async function SiteFooter() {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="text-sm text-neutral-600">{t('copyright', { year })}</span>
           </div>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
+          <div className="flex flex-wrap gap-x-6 gap-y-2 max-lg:gap-y-0">
             <Link
               href="/imprint"
-              className="text-sm text-neutral-600 transition-colors hover:text-white"
+              className="text-sm text-neutral-600 transition-colors hover:text-white max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
             >
               {t('imprint')}
             </Link>
             <Link
               href="/privacy"
-              className="text-sm text-neutral-600 transition-colors hover:text-white"
+              className="text-sm text-neutral-600 transition-colors hover:text-white max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
             >
               {t('privacy')}
             </Link>
             <Link
               href="/terms"
-              className="text-sm text-neutral-600 transition-colors hover:text-white"
+              className="text-sm text-neutral-600 transition-colors hover:text-white max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
             >
               {t('terms')}
             </Link>
             <Link
               href="/withdrawal"
-              className="text-sm text-neutral-600 transition-colors hover:text-white"
+              className="text-sm text-neutral-600 transition-colors hover:text-white max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
             >
               {t('withdrawal')}
             </Link>

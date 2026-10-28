@@ -26,7 +26,7 @@ type StaticRouteDefinition = Omit<RouteRecord, 'paths' | 'indexing' | 'contentSt
   internal: keyof typeof PATHNAMES
 }
 
-const STATIC_ROUTES: StaticRouteDefinition[] = [
+export const STATIC_ROUTES: StaticRouteDefinition[] = [
   route('home', '/', 1, 'published', 1, 'weekly'),
   route('valuation', '/property-valuation', 1, 'published', 0.9, 'monthly'),
   route('price-atlas', '/price-atlas', 1, 'published', 0.8, 'monthly'),

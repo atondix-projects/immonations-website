@@ -75,7 +75,7 @@ function QuoteBody({
         <button
           type="button"
           onClick={() => setExpanded((current) => !current)}
-          className="text-brand-700 mt-3 text-sm font-semibold underline-offset-4 hover:underline"
+          className="text-brand-700 mt-3 text-sm font-semibold underline-offset-4 hover:underline max-lg:-mb-2 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
         >
           {expanded ? collapseLabel : expandLabel}
         </button>
@@ -137,7 +137,7 @@ export function ReviewWall({ reviews, locale, filters, labels }: ReviewWallProps
                   href={item.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-brand-700 text-xs font-semibold transition-colors"
+                  className="text-muted-foreground hover:text-brand-700 text-xs font-semibold transition-colors max-lg:-my-3 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
                 >
                   {item.sourceLabel}
                   <span className="sr-only">. {labels.openSource}</span>

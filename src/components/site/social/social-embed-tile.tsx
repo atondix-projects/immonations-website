@@ -120,7 +120,7 @@ export function SocialEmbedTile({
       {/* Der Verlauf trägt die Schrift über dem Standbild — sonst steht weiße
           Schrift je nach Objektfoto auf hellem Himmel. */}
       <span
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/40"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 via-35% to-black/40"
         aria-hidden="true"
       />
       <span className="relative flex h-full flex-col justify-between p-3.5 sm:p-4">
@@ -137,9 +137,11 @@ export function SocialEmbedTile({
           </span>
         </span>
 
-        <span className="flex flex-col gap-1">
-          <span className="flex items-baseline gap-1.5">
-            <span className="font-serif text-[1.75rem] leading-none font-medium tracking-[-0.03em] text-white tabular-nums">
+        {/* Eigene Fläche statt nur Verlauf: Standbilder tragen oft eingebrannten
+            Untertitel-Text, der sonst durch die Aufrufzahl scheint. */}
+        <span className="-mx-3.5 -mb-3.5 flex min-w-0 flex-col gap-1 border-t border-white/10 bg-black/75 px-3.5 pt-3 pb-3.5 backdrop-blur-md sm:-mx-4 sm:-mb-4 sm:px-4 sm:pb-4">
+          <span className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+            <span className="font-serif text-[1.5rem] leading-none font-medium tracking-[-0.03em] text-white tabular-nums sm:text-[1.75rem]">
               {views}
             </span>
             <span className="text-[10px] font-semibold tracking-[0.14em] text-white/70 uppercase">

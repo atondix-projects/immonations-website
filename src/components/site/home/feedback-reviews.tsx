@@ -83,7 +83,7 @@ export async function FeedbackReviews({
             href={GOOGLE_PROFILE}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-brand-700 inline-flex shrink-0 items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
+            className="text-brand-700 inline-flex shrink-0 items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline max-lg:min-h-11"
           >
             {testimonialsT('allLink')}
             <ArrowUpRight className="size-4" aria-hidden="true" />

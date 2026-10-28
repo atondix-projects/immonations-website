@@ -1,25 +1,23 @@
 'use client'
 
 import Image from 'next/image'
+import type { ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
-import { useMotionValueEvent, useScroll } from 'motion/react'
 import { useCallback, useEffect, useState } from 'react'
 import { Link, usePathname } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 import { LocaleSwitcher } from './locale-switcher'
-import { MainNav } from './main-nav'
-import { MobileNav } from './mobile-nav'
+import { MainNavIsland } from './main-nav-island'
 
 const SCROLL_THRESHOLD = 24
 const HEADER_PROBE_Y = 34
 
-export function SiteHeader() {
+export function SiteHeader({ navFallback }: { navFallback: ReactNode }) {
   const tSite = useTranslations('Site')
   const tAudience = useTranslations('Audience')
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [overDarkHomeHero, setOverDarkHomeHero] = useState(pathname === '/')
-  const { scrollY } = useScroll()
 
   const isHome = pathname === '/'
   const updateHeaderState = useCallback(
@@ -43,13 +41,15 @@ export function SiteHeader() {
     [isHome],
   )
 
-  useMotionValueEvent(scrollY, 'change', updateHeaderState)
-
   useEffect(() => {
     const update = () => updateHeaderState(window.scrollY)
     update()
+    window.addEventListener('scroll', update, { passive: true })
     window.addEventListener('resize', update)
-    return () => window.removeEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
   }, [updateHeaderState])
 
   const darkTone = isHome && overDarkHomeHero
@@ -58,8 +58,9 @@ export function SiteHeader() {
   return (
     <header
       data-header-tone={darkTone ? 'dark' : 'light'}
+      data-compact={compact}
       className={cn(
-        'reduce-transparency:backdrop-blur-none fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 ease-out motion-reduce:transition-none',
+        'group/header reduce-transparency:backdrop-blur-none fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 ease-out motion-reduce:transition-none',
         // Reduced transparency keeps each tone's own ground, so the matching logo stays legible.
         darkTone
           ? 'reduce-transparency:bg-surface-dark border-white/15 bg-neutral-900/[0.18] shadow-none contrast-more:border-white/60'
@@ -110,9 +111,9 @@ export function SiteHeader() {
           />
         </Link>
         <div className="hidden justify-self-center lg:block">
-          <MainNav light={darkTone} compact={compact} />
+          <MainNavIsland light={darkTone} compact={compact} fallback={navFallback} />
         </div>
-        <div className="relative z-10 flex items-center gap-3 justify-self-end">
+        <div className="relative z-10 hidden items-center gap-3 justify-self-end lg:flex">
           <LocaleSwitcher light={darkTone} />
           <Link
             href="/property-valuation"
@@ -123,7 +124,6 @@ export function SiteHeader() {
           >
             {tAudience('sellerCta')}
           </Link>
-          <MobileNav light={darkTone} />
         </div>
       </div>
     </header>

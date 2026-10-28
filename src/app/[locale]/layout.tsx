@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Jost, Source_Serif_4, Geist_Mono } from 'next/font/google'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -9,9 +9,11 @@ import { BRAND_TITLE_TEMPLATE, buildMetadata } from '@/lib/seo/metadata'
 import { JsonLd } from '@/components/site/json-ld'
 import { organization, website } from '@/lib/seo/jsonld'
 import { SiteHeader } from '@/components/site/site-header'
+import { MainNavStatic } from '@/components/site/main-nav-static'
 import { SiteFooter } from '@/components/site/site-footer'
 import { CookieNotice } from '@/components/site/consent/cookie-notice'
-import { CornerDock } from '@/components/site/corner-dock/corner-dock'
+import { DesktopCornerDock } from '@/components/site/corner-dock/desktop-corner-dock'
+import { ActionBar } from '@/components/site/mobile-shell/action-bar'
 import '../globals.css'
 
 const jost = Jost({
@@ -31,6 +33,17 @@ const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
   subsets: ['latin'],
 })
+
+// Colours mirror --neutral-0 (light --background) and --surface-dark in globals.css.
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fffdf9' },
+    { media: '(prefers-color-scheme: dark)', color: '#202322' },
+  ],
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -82,13 +95,19 @@ export default async function LocaleLayout({
           >
             {locale === 'de' ? 'Zum Inhalt springen' : 'Skip to content'}
           </a>
-          <SiteHeader />
+          <SiteHeader navFallback={<MainNavStatic />} />
           <main id="main-content" className="flex flex-1 flex-col pt-[var(--header-height)]">
             {children}
           </main>
           <SiteFooter />
+          {/* Keeps the footer's last line clear of the fixed action bar (below lg only). */}
+          <div
+            aria-hidden
+            className="bg-surface-dark h-action-bar pb-safe-bottom box-content lg:hidden"
+          />
+          <ActionBar />
           <CookieNotice />
-          <CornerDock />
+          <DesktopCornerDock />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
+import { MobileChipSlider } from '@/components/site/mobile-chip-slider'
 
 export type VoiceCard = {
   id: string
@@ -149,7 +150,7 @@ export function TestimonialVoiceList({
                   aria-expanded={open}
                   aria-controls={`stimme-${voice.id}`}
                   onClick={() => toggle(voice.id)}
-                  className="text-brand-700 hover:text-brand-800 -mt-3 mb-6 self-start text-sm font-semibold transition-colors"
+                  className="text-brand-700 hover:text-brand-800 -mt-3 mb-6 self-start text-sm font-semibold transition-colors max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
                 >
                   {open ? labels.collapse : labels.expand}
                 </button>
@@ -165,7 +166,7 @@ export function TestimonialVoiceList({
                 {voice.referenceSlug ? (
                   <Link
                     href={{ pathname: '/references/[slug]', params: { slug: voice.referenceSlug } }}
-                    className="text-brand-700 hover:text-brand-800 inline-flex items-center gap-1 font-semibold transition-colors"
+                    className="text-brand-700 hover:text-brand-800 inline-flex items-center gap-1 font-semibold transition-colors max-lg:min-h-11"
                   >
                     {labels.reference}
                     <ArrowRight className="size-3.5" aria-hidden="true" />
@@ -199,7 +200,7 @@ export function TestimonialVoiceList({
 
 function SourceLink({ href, label }: { href: string; label: string }) {
   const className =
-    'text-brand-700 hover:text-brand-800 inline-flex items-center gap-1 font-semibold transition-colors'
+    'text-brand-700 hover:text-brand-800 inline-flex items-center gap-1 font-semibold transition-colors max-lg:min-h-11'
   if (href.startsWith('#')) {
     return (
       <a href={href} className={className}>
@@ -229,30 +230,48 @@ function FilterRow({
   value: string
   onChange: (value: string) => void
 }) {
+  const entries = [{ id: ALL, label: all }, ...options]
+  const labelClassName = 'text-muted-foreground text-xs font-semibold tracking-[0.16em] uppercase'
+
   return (
-    <div role="group" aria-label={label} className="flex flex-wrap items-center gap-2">
-      <span className="text-muted-foreground mr-2 w-full text-xs font-semibold tracking-[0.16em] uppercase sm:w-24">
-        {label}
-      </span>
-      {[{ id: ALL, label: all }, ...options].map((option) => {
-        const active = option.id === value
-        return (
-          <button
-            key={option.id}
-            type="button"
-            aria-pressed={active}
-            onClick={() => onChange(option.id)}
-            className={cn(
-              'min-h-10 border px-4 py-2 text-sm transition-colors',
-              active
-                ? 'border-foreground bg-foreground text-background'
-                : 'border-border hover:border-foreground',
-            )}
-          >
-            {option.label}
-          </button>
-        )
-      })}
-    </div>
+    <>
+      {/* Unter lg: eine Zeile zum Wischen statt umbrechender Chips. */}
+      <div className="lg:hidden">
+        <span className={cn(labelClassName, 'block')}>{label}</span>
+        <MobileChipSlider
+          items={entries}
+          activeId={value}
+          onSelect={onChange}
+          label={label}
+          mode="pressed"
+          sticky={false}
+          idPrefix="voice-filter"
+          className="-mx-5 sm:-mx-7"
+          scrollerClassName="px-5 sm:px-7"
+        />
+      </div>
+      <div role="group" aria-label={label} className="hidden flex-wrap items-center gap-2 lg:flex">
+        <span className={cn(labelClassName, 'mr-2 w-24')}>{label}</span>
+        {entries.map((option) => {
+          const active = option.id === value
+          return (
+            <button
+              key={option.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onChange(option.id)}
+              className={cn(
+                'min-h-10 border px-4 py-2 text-sm transition-colors',
+                active
+                  ? 'border-foreground bg-foreground text-background'
+                  : 'border-border hover:border-foreground',
+              )}
+            >
+              {option.label}
+            </button>
+          )
+        })}
+      </div>
+    </>
   )
 }

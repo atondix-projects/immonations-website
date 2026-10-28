@@ -7,12 +7,39 @@ import { useTransition } from 'react'
 import { getRouteByPath, type CatalogLocale } from '@/lib/routing/route-catalog'
 import { cn } from '@/lib/utils'
 
-/** Single-button locale toggle: shows the language you would switch TO. */
-export function LocaleSwitcher({ light = false }: { light?: boolean }) {
+/** Locale change that follows the translated route identity (shared by all switchers). */
+export function useLocaleSwitch() {
   const locale = useLocale()
   const pathname = usePathname()
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
+
+  const switchTo = (target: string) => {
+    if (target === locale) return
+    const currentLocale = locale as CatalogLocale
+    const targetLocale = target as CatalogLocale
+    const publicPath =
+      window.location.pathname.replace(new RegExp(`^/${currentLocale}(?=/|$)`), '') || '/'
+    const catalogRoute = getRouteByPath(currentLocale, publicPath)
+
+    if (catalogRoute) {
+      window.location.assign(
+        `/${targetLocale}${catalogRoute.paths[targetLocale]}`.replace(/\/$/, ''),
+      )
+      return
+    }
+
+    startTransition(() => {
+      router.replace(pathname as Parameters<typeof router.replace>[0], { locale: target })
+    })
+  }
+
+  return { locale, isPending, switchTo }
+}
+
+/** Single-button locale toggle: shows the language you would switch TO. */
+export function LocaleSwitcher({ light = false }: { light?: boolean }) {
+  const { locale, isPending, switchTo } = useLocaleSwitch()
 
   const target = routing.locales.find((loc) => loc !== locale) ?? routing.defaultLocale
 
@@ -20,24 +47,7 @@ export function LocaleSwitcher({ light = false }: { light?: boolean }) {
     <button
       type="button"
       disabled={isPending}
-      onClick={() => {
-        const currentLocale = locale as CatalogLocale
-        const targetLocale = target as CatalogLocale
-        const publicPath =
-          window.location.pathname.replace(new RegExp(`^/${currentLocale}(?=/|$)`), '') || '/'
-        const catalogRoute = getRouteByPath(currentLocale, publicPath)
-
-        if (catalogRoute) {
-          window.location.assign(
-            `/${targetLocale}${catalogRoute.paths[targetLocale]}`.replace(/\/$/, ''),
-          )
-          return
-        }
-
-        startTransition(() => {
-          router.replace(pathname as Parameters<typeof router.replace>[0], { locale: target })
-        })
-      }}
+      onClick={() => switchTo(target)}
       aria-label={target === 'de' ? 'Zu Deutsch wechseln' : 'Switch to English'}
       className={cn(
         'border px-2.5 py-1.5 text-xs font-semibold tracking-wider uppercase transition-colors',
