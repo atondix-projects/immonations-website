@@ -14,6 +14,8 @@
 @custom-variant reduce-transparency (@media (prefers-reduced-transparency: reduce));
 
 @theme inline {
+  --spacing-action-bar: var(--action-bar-height);
+  --spacing-safe-bottom: var(--safe-bottom);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
@@ -185,6 +187,8 @@
 
   --surface-dark: #202322;
   --success: #2e8b57;
+  --action-bar-height: 4rem; /* Future mobile bottom action bar (below lg) */
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
   --header-height: 68px; /* Compact fixed-header height; main padding and hero offset reference this */
 
   /* Semantische Zuordnung (Design System v2 §02) */
@@ -277,6 +281,56 @@
   :focus-visible {
     outline: 2px solid var(--brand-600);
     outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  /*
+   * Mobile action bar clearance. Last-resort utilities (CLAUDE.md section 5): Tailwind
+   * variants cannot express "apply only below lg" together with a calc() over two
+   * tokens, and the safe-area inset must be summed with the bar height in one place.
+   * `pb-action-bar` reserves room in flow; `bottom-action-bar` lifts fixed elements.
+   */
+  @media (width < 64rem) {
+    .pb-action-bar {
+      padding-bottom: calc(var(--action-bar-height) + var(--safe-bottom));
+    }
+    .bottom-action-bar {
+      bottom: calc(var(--action-bar-height) + var(--safe-bottom));
+    }
+  }
+}
+
+@layer utilities {
+  /*
+   * Touch hit area below lg. Last-resort utility (CLAUDE.md section 5): grows the tap
+   * target of a small text link or dot to 44px tall without moving anything visually.
+   * Needs a non-inline element (block, inline-block, flex) that has no ::after of its own.
+   */
+  @media (width < 64rem) {
+    .tap-area {
+      position: relative;
+    }
+    .tap-area::after {
+      content: '';
+      position: absolute;
+      inset-block: -0.75rem;
+      inset-inline: 0;
+    }
+  }
+}
+
+@layer utilities {
+  /*
+   * Hidden scrollbar for swipe strips (MobileChipSlider). Last-resort utility
+   * (CLAUDE.md section 5): Tailwind v4 ships no scrollbar-width / ::-webkit-scrollbar
+   * utility. The strip stays scrollable by touch, wheel and keyboard focus.
+   */
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
   }
 }
 

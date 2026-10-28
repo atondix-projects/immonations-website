@@ -15,7 +15,7 @@ export function CookieNotice() {
 
   return (
     <aside
-      className="border-border bg-neutral-0 fixed right-4 bottom-4 z-40 w-[min(390px,calc(100vw-2rem))] border p-5 shadow-[0_20px_55px_-35px_rgba(38,36,34,0.65)]"
+      className="border-border bg-neutral-0 bottom-action-bar fixed right-4 z-40 mb-3 w-[min(390px,calc(100vw-2rem))] border p-5 shadow-[0_20px_55px_-35px_rgba(38,36,34,0.65)] lg:bottom-4 lg:mb-0"
       aria-label={t('label')}
     >
       <p className="font-serif text-xl font-medium">{t('title')}</p>

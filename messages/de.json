@@ -1,6 +1,7 @@
 {
   "Site": {
     "name": "Immonation",
+    "mainNavigation": "Hauptnavigation",
     "tagline": "Ihr Partner für Immobilien in Zirndorf, Nürnberg, Fürth und Erlangen",
     "description": "Die Immonation GmbH begleitet Eigentümer in Zirndorf, Nürnberg, Fürth, Erlangen und im Umkreis von 60 km durch den gesamten Verkaufsprozess – von der fundierten Wertermittlung über die professionelle Vermarktung bis zum Notartermin."
   },
@@ -4102,6 +4103,10 @@
     "tabList": "Leistungen im Immonation-Verkaufssystem",
     "included": "Das ist enthalten",
     "result": "Ihr Vorteil",
+    "sheetClose": "Schließen",
+    "sheetPrevious": "Vorheriger Schritt",
+    "sheetNext": "Nächster Schritt",
+    "sheetProgress": "Schritt {current} von {total}",
     "videoLabel": "Beispiel einer digitalen Immobilienpräsentation von Immonation",
     "videoFallback": "Ihr Browser kann das Präsentationsvideo nicht abspielen.",
     "tourTitle": "360°-Rundgang ansehen: Einfamilienhaus in Hagenbüchach",
@@ -5991,6 +5996,23 @@
     "close": "Hinweis schließen",
     "later": "Das Video finden Sie später jederzeit über das Fragezeichen unten rechts.",
     "watch": "Website-Tour ansehen"
+  },
+  "MobileShell": {
+    "label": "Schnellzugriff",
+    "home": "Start",
+    "valuation": "Bewertung",
+    "call": "Anrufen",
+    "help": "Hilfe",
+    "menu": "Menü",
+    "close": "Menü schließen",
+    "callLabel": "Anrufen: {phone}",
+    "menuDescription": "Alle Bereiche der Website, Schnellzugriffe und Sprachwahl.",
+    "back": "Zurück zum Menü",
+    "topics": "{count} Themen",
+    "quickContact": "Kontakt",
+    "quickAppointment": "Termin buchen",
+    "language": "Sprache",
+    "currentPage": "Aktuelle Seite"
   },
   "CornerDock": {
     "open": "Hilfe öffnen",

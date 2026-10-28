@@ -1,62 +1,31 @@
 'use client'
 
-import { useId, useRef, useState, useSyncExternalStore } from 'react'
-import {
-  motion,
-  useMotionValue,
-  useMotionValueEvent,
-  useScroll,
-  useSpring,
-  useTransform,
-} from 'motion/react'
+import { lazy, Suspense, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
+import { motion, useMotionValue } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { ImmonationMark } from '@/components/site/brand/immonation-mark'
 import { ValuationEntryBar } from '@/components/site/valuation/valuation-entry-bar'
+import { useMediaQuery } from '@/lib/use-media-query'
+import { DESKTOP_QUERY } from '@/lib/viewport'
 import { HeroHouse } from './hero-house'
 import { HeroSealStrip } from './hero-seal-strip'
-import { toHouseProgress } from './hero-scroll-choreography'
+import type { HeroPhase } from './hero-phase'
 import { EASE, RevealTitle, STAGE_DELAYS, getRise } from './hero-motion'
 
-type HeroPhase = 'logo' | 'fold' | 'house'
+/** Scroll-driven house build: a desktop-only behaviour layer, fetched on demand. */
+const HeroScrollHouse = lazy(() =>
+  import('./hero-scroll-house').then((module) => ({ default: module.HeroScrollHouse })),
+)
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
-const PROGRESS_SPRING = { stiffness: 140, damping: 30, mass: 0.5, restDelta: 0.0005 } as const
-/** Unpinned, the story completes once the stage centre reaches the viewport centre. */
-const MIN_FLOW_TRAVEL = 0.45
+// Capped by the height left under the header, so short screens keep air above and below.
+const HOUSE_CLASS = 'mx-auto w-full max-w-[min(72svh,calc((100svh-12rem)*1.09))]'
 
-function getHeroPhase(progress: number): HeroPhase {
-  if (progress < 0.03) return 'logo'
-  if (progress < 0.62) return 'fold'
-  return 'house'
-}
-
-const clampProgress = (value: number) => Math.min(Math.max(value, 0), 1)
-
-/**
- * The `hero-pin` variant in globals.css decides whether the story pins (wide and tall
- * enough, motion welcome). Reading the resulting `position: sticky` keeps that CSS the
- * single source of truth: pinned, the house builds over the section's extra scroll
- * height; unpinned, it builds as the stage scrolls towards the middle of the viewport.
- */
-function readHouseProgress(
-  scrollPosition: number,
-  section: HTMLElement | null,
-  pin: HTMLElement | null,
-  stage: HTMLElement | null,
-): number {
-  if (!section || !pin || !stage) return 0
-  const viewport = window.innerHeight
-
-  if (getComputedStyle(pin).position === 'sticky') {
-    const sectionTop = section.getBoundingClientRect().top + scrollPosition
-    const travel = Math.max(section.offsetHeight - viewport, 1)
-    return toHouseProgress((scrollPosition - sectionTop) / travel, true)
-  }
-
-  const stageBox = stage.getBoundingClientRect()
-  const stageMiddle = stageBox.top + scrollPosition + stageBox.height / 2
-  const travel = Math.max(stageMiddle - viewport / 2, viewport * MIN_FLOW_TRAVEL)
-  return toHouseProgress(clampProgress(scrollPosition / travel), false)
+/** A house at a fixed point of the build: the finished one, or the logo frame. */
+function StaticHouse({ built }: { built: boolean }) {
+  const progress = useMotionValue(built ? 1 : 0)
+  useEffect(() => progress.set(built ? 1 : 0), [built, progress])
+  return <HeroHouse progress={progress} idPrefix="home-hero" className={HOUSE_CLASS} />
 }
 
 function subscribeToReducedMotion(onChange: () => void) {
@@ -87,18 +56,14 @@ export function HomeHeroStory() {
   )
   const [phase, setPhase] = useState<HeroPhase>('logo')
 
-  const { scrollY } = useScroll()
-  const scrollProgress = useTransform(scrollY, (position) =>
-    readHouseProgress(position, sectionRef.current, pinRef.current, stageRef.current),
-  )
-  const houseProgress = useSpring(scrollProgress, PROGRESS_SPRING)
-  const builtHouse = useMotionValue(1)
-  const progress = reduceMotion ? builtHouse : houseProgress
+  const isDesktop = useMediaQuery(DESKTOP_QUERY)
+  // Below lg (or with reduced motion) the house is simply finished: no scroll subscription.
+  const scrollDriven = isDesktop === true && !reduceMotion
+  // Server and phones render the finished house; only the lazy desktop layer starts unbuilt.
+  const builtHouse = reduceMotion || !scrollDriven
 
-  useMotionValueEvent(scrollProgress, 'change', (value) => {
-    const nextPhase = getHeroPhase(value)
+  const onPhase = (nextPhase: HeroPhase) =>
     setPhase((currentPhase) => (currentPhase === nextPhase ? currentPhase : nextPhase))
-  })
 
   return (
     <section
@@ -106,7 +71,7 @@ export function HomeHeroStory() {
       aria-labelledby={titleId}
       className="bg-surface-dark hero-pin:h-[180svh] relative -mt-[var(--header-height)]"
       data-home-hero-story
-      data-hero-phase={reduceMotion ? 'house' : phase}
+      data-hero-phase={builtHouse ? 'house' : phase}
     >
       <div
         ref={pinRef}
@@ -164,13 +129,19 @@ export function HomeHeroStory() {
             className="min-w-0"
             {...getRise(reduceMotion, STAGE_DELAYS.eyebrow)}
           >
-            <HeroHouse
-              progress={progress}
-              idPrefix="home-hero"
-              // Capped by the height left under the header, so short screens keep air
-              // above and below the house.
-              className="mx-auto w-full max-w-[min(72svh,calc((100svh-12rem)*1.09))]"
-            />
+            {scrollDriven ? (
+              <Suspense fallback={<StaticHouse built={false} />}>
+                <HeroScrollHouse
+                  sectionRef={sectionRef}
+                  pinRef={pinRef}
+                  stageRef={stageRef}
+                  onPhase={onPhase}
+                  className={HOUSE_CLASS}
+                />
+              </Suspense>
+            ) : (
+              <StaticHouse built={builtHouse} />
+            )}
           </motion.div>
         </div>
       </div>

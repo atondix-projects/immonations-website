@@ -164,14 +164,14 @@ export async function TsvZirndorf({ locale }: { locale: Locale }) {
                 href={TSV_SOURCE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-brand-700 inline-flex items-center gap-2 text-sm font-semibold"
+                className="text-brand-700 tap-area inline-flex items-center gap-2 text-sm font-semibold"
               >
                 {copy.sourceLabel}
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </a>
               <Link
                 href={{ pathname: '/blog/[slug]', params: { slug: TSV_ARTICLE_SLUG[locale] } }}
-                className="text-brand-700 inline-flex items-center gap-2 text-sm font-semibold"
+                className="text-brand-700 tap-area inline-flex items-center gap-2 text-sm font-semibold"
               >
                 {copy.articleLabel}
                 <ArrowUpRight className="size-4" aria-hidden="true" />

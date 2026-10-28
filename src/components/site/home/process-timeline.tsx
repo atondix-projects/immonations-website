@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Link } from '@/i18n/navigation'
+import { useSwipe } from '@/lib/use-swipe'
 import { cn } from '@/lib/utils'
 import { CONTAINER } from './section-shell'
 
@@ -122,6 +123,7 @@ export function ProcessTimeline({
   const [direction, setDirection] = useState<1 | -1>(1)
   const prefersReducedMotion = useReducedMotion()
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const tabListRef = useRef<HTMLDivElement | null>(null)
   const activeIndex = Math.max(
     0,
     steps.findIndex((step) => step.id === activeId),
@@ -140,6 +142,23 @@ export function ProcessTimeline({
 
     return () => window.clearTimeout(timer)
   }, [activeIndex, isHovered, prefersReducedMotion, steps, timerReset])
+
+  useEffect(() => {
+    const container = tabListRef.current
+    const tab = tabRefs.current[activeIndex]
+    if (!container || !tab) return
+    // Scroll only the strip itself (no page jump): centre the active tab.
+    const left = tab.offsetLeft - (container.clientWidth - tab.offsetWidth) / 2
+    container.scrollTo({
+      left: Math.max(0, left),
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    })
+  }, [activeIndex, prefersReducedMotion])
+
+  const swipe = useSwipe({
+    onPrev: () => selectStep((activeIndex - 1 + steps.length) % steps.length, true, -1),
+    onNext: () => selectStep((activeIndex + 1) % steps.length, true, 1),
+  })
 
   if (steps.length === 0) return null
 
@@ -221,9 +240,10 @@ export function ProcessTimeline({
               ? 'min-h-[720px] sm:min-h-[660px] lg:min-h-[600px]'
               : 'min-h-[540px] sm:min-h-[500px] lg:min-h-[460px]',
           )}
-          onMouseOver={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-          onPointerEnter={() => setIsHovered(true)}
+          onPointerEnter={(event) => setIsHovered(event.pointerType === 'mouse')}
+          onPointerMove={(event) => {
+            if (event.pointerType === 'mouse') setIsHovered(true)
+          }}
           onPointerLeave={() => setIsHovered(false)}
         >
           <AnimatePresence initial={false} custom={direction}>
@@ -261,7 +281,9 @@ export function ProcessTimeline({
           />
 
           <div
+            {...swipe.handlers}
             className={cn(
+              swipe.className,
               'relative z-10 flex flex-col p-7 pb-28 sm:p-9 sm:pb-32 lg:p-12 lg:pb-32 xl:p-14 xl:pb-32',
               showDetails
                 ? 'min-h-[720px] sm:min-h-[660px] lg:min-h-[600px]'
@@ -309,15 +331,15 @@ export function ProcessTimeline({
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className={cn(
-                    'focus-visible:ring-brand-300 grid gap-7 outline-none focus-visible:ring-2',
+                    'focus-visible:ring-brand-300 grid grid-cols-1 gap-7 outline-none focus-visible:ring-2',
                     showDetails && 'lg:grid-cols-[minmax(0,1fr)_340px] lg:items-end lg:gap-12',
                   )}
                 >
-                  <div className="max-w-[650px]">
+                  <div className="max-w-[650px] min-w-0">
                     <span className="flex size-11 items-center justify-center border border-white/25 bg-white/10 backdrop-blur-md">
                       <ActiveIcon className="size-5" aria-hidden="true" />
                     </span>
-                    <h3 className="mt-5 max-w-[17ch] font-serif text-4xl leading-[1.04] font-semibold tracking-[-0.025em] text-balance sm:text-5xl md:text-[54px]">
+                    <h3 className="mt-5 max-w-[17ch] font-serif text-[30px] leading-[1.06] font-semibold tracking-[-0.025em] text-balance break-words hyphens-auto sm:text-5xl sm:break-normal md:text-[54px]">
                       {activeStep.title}
                     </h3>
                     <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.65] text-pretty text-neutral-200 sm:text-[17px]">
@@ -326,7 +348,7 @@ export function ProcessTimeline({
                   </div>
 
                   {showDetails ? (
-                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+                    <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
                       <article className="border border-white/20 bg-black/30 p-4 backdrop-blur-md">
                         <p className="text-[11px] font-semibold tracking-[0.14em] text-neutral-300 uppercase">
                           {labels.activities}
@@ -358,10 +380,11 @@ export function ProcessTimeline({
 
           <div className="absolute inset-x-0 bottom-0 z-20 border-t border-white/15 bg-black/35 px-3 py-3.5 backdrop-blur-md sm:px-6">
             <div
+              ref={tabListRef}
               role="tablist"
               aria-label={labels.tabList}
               aria-orientation="horizontal"
-              className="relative mx-auto flex max-w-[940px] [scrollbar-width:none] items-center gap-5 overflow-x-auto [mask-image:linear-gradient(90deg,transparent_0%,black_7%,black_93%,transparent_100%)] px-12 py-1.5 sm:gap-7 sm:px-16 [&::-webkit-scrollbar]:hidden"
+              className="relative mx-auto flex max-w-[940px] scroll-px-12 [scrollbar-width:none] items-center gap-5 overflow-x-auto [mask-image:linear-gradient(90deg,transparent_0%,black_7%,black_93%,transparent_100%)] px-12 py-1.5 sm:gap-7 sm:px-16 [&::-webkit-scrollbar]:hidden"
             >
               <span
                 className="absolute top-1/2 right-12 left-12 h-px -translate-y-1/2 bg-white/25 sm:right-16 sm:left-16"

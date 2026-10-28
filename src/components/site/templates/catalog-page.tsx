@@ -78,7 +78,7 @@ export function CatalogPage({
                 {section.href ? (
                   <Link
                     href={section.href}
-                    className="text-brand-700 mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold"
+                    className="text-brand-700 tap-area mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold"
                   >
                     {section.title}
                     <ArrowUpRight className="size-4" aria-hidden="true" />

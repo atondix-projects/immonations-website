@@ -195,35 +195,24 @@ test('corner dock is one help button that reveals the assistant and back-to-top'
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
 })
 
-test.describe('corner dock on touch screens', () => {
+test.describe('action bar on touch screens', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } })
 
-  test('a tap opens the menu, a tap elsewhere closes it', async ({ page }) => {
+  test('help opens the assistant overview with the tour; the corner dock is desktop only', async ({
+    page,
+  }) => {
     await page.goto('/de')
     await page.getByRole('button', { name: 'Nur notwendige' }).click()
-    const dock = page.locator('[data-corner-dock]')
-    const assistant = dock.getByRole('button', { name: 'Immonation KI-Assistent öffnen' })
+    await expect(page.locator('[data-corner-dock]')).toHaveCount(0)
+    const bar = page.getByRole('navigation', { name: 'Schnellzugriff' })
 
-    await dock.getByRole('button', { name: 'Hilfe öffnen' }).tap()
-    await expect(dock.getByRole('button', { name: 'Hilfe schließen' })).toHaveAttribute(
-      'aria-expanded',
-      'true',
-    )
-    await expect(assistant).toBeVisible()
-    await page.locator('main h1').tap()
-    await expect(assistant).toBeHidden()
-
-    await dock.getByRole('button', { name: 'Hilfe öffnen' }).tap()
-    await assistant.tap()
+    await bar.getByRole('button', { name: 'Hilfe', exact: true }).tap()
     const chat = page.getByRole('dialog', { name: 'Immonation KI-Assistent' })
     await expect(chat).toBeVisible()
-    await expect(chat.getByRole('textbox')).toBeVisible()
-    await chat.getByRole('button', { name: 'Assistent schließen' }).tap()
-
-    // Without hover, the menu itself leads to the tour on the assistant's start screen.
-    await dock.getByRole('button', { name: 'Hilfe öffnen' }).tap()
-    await dock.getByRole('button', { name: 'Website-Tour ansehen' }).tap()
+    // The overview carries the website tour; the conversation starts from there.
     await expect(chat.getByRole('button', { name: /Video abspielen/ })).toBeVisible()
+    await chat.getByRole('button', { name: 'Assistent schließen' }).tap()
+    await expect(chat).toBeHidden()
   })
 })
 

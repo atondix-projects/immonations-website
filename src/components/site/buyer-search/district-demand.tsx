@@ -82,7 +82,7 @@ export function DistrictDemandSection({
                           pathname: '/districts/[city]/[slug]',
                           params: { city: group.city, slug: district.slug },
                         }}
-                        className="hover:text-brand-300 inline-flex items-center gap-2 text-[15px] font-medium text-white transition-colors"
+                        className="hover:text-brand-300 tap-area inline-flex items-center gap-2 text-[15px] font-medium text-white transition-colors"
                       >
                         <MapPin className="text-brand-300 size-3.5 shrink-0" aria-hidden="true" />
                         {district.name}

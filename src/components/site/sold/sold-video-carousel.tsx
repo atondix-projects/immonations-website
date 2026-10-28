@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { SoldVideo } from '@/lib/content/sold-videos'
+import { useSwipe } from '@/lib/use-swipe'
 import { SoldVideoTile } from './sold-video-tile'
 
 export type SoldVideoCarouselEntry = {
@@ -45,10 +46,11 @@ export function SoldVideoCarousel({
 }) {
   const [active, setActive] = useState(0)
 
-  if (entries.length === 0) return null
-
   const go = (delta: number) =>
     setActive((current) => (current + delta + entries.length) % entries.length)
+  const swipe = useSwipe({ onPrev: () => go(-1), onNext: () => go(1) })
+
+  if (entries.length === 0) return null
 
   const current = entries[active]!
 
@@ -90,7 +92,8 @@ export function SoldVideoCarousel({
         role="group"
         aria-roledescription={labels.slide}
         aria-label={`${active + 1} / ${entries.length}`}
-        className="mx-auto w-full max-w-[380px] lg:mx-0 lg:w-[380px] lg:max-w-none xl:w-[420px]"
+        className={`${swipe.className} mx-auto w-full max-w-[380px] lg:mx-0 lg:w-[380px] lg:max-w-none xl:w-[420px]`}
+        {...swipe.handlers}
       >
         <Link
           key={current.item.id}

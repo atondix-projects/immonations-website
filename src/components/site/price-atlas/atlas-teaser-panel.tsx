@@ -67,7 +67,7 @@ export async function AtlasTeaserPanel({ locale }: { locale: Locale }) {
 
       <Link
         href="/price-atlas"
-        className="text-brand-700 hover:text-brand-800 mt-4 inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
+        className="text-brand-700 hover:text-brand-800 tap-area mt-4 inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
       >
         {t('link')}
         <ArrowUpRight className="size-4" aria-hidden="true" />

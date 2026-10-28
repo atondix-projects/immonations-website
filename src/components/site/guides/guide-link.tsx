@@ -19,7 +19,7 @@ export async function GuideLink({ id, className }: { id: GuideId; className?: st
     <Link
       href={guide.internal}
       className={cn(
-        'text-brand-700 hover:text-brand-800 inline-flex items-center gap-2 text-sm font-semibold transition-colors',
+        'text-brand-700 hover:text-brand-800 tap-area inline-flex items-center gap-2 text-sm font-semibold transition-colors',
         className,
       )}
     >

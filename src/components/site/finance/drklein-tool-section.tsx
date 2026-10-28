@@ -84,7 +84,7 @@ export async function DrKleinToolSection({
                 href={tool.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-foreground underline underline-offset-4"
+                className="hover:text-foreground tap-area inline-block underline underline-offset-4"
               >
                 {tool.sourceUrl.replace('https://www.', '')}
               </a>

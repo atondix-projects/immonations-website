@@ -222,7 +222,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             </p>
             <Link
               href="/group"
-              className="text-brand-700 hover:text-brand-800 mt-2 inline-flex items-center gap-2 self-start text-sm font-semibold transition-colors"
+              className="text-brand-700 hover:text-brand-800 tap-area mt-2 inline-flex items-center gap-2 self-start text-sm font-semibold transition-colors"
             >
               {t('group.link')}
               <ArrowUpRight className="size-4" aria-hidden="true" />

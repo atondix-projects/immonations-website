@@ -157,7 +157,7 @@ export function AtlasRow({
                   pathname: '/districts/[city]/[slug]',
                   params: { city: entry.city, slug: entry.districtLink.slug },
                 }}
-                className="text-brand-700 hover:text-brand-800 inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
+                className="text-brand-700 hover:text-brand-800 tap-area inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
               >
                 {t('atlas.detail.districtLink', { district: entry.districtLink.name })}
               </Link>

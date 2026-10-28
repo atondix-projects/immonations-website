@@ -47,7 +47,7 @@ export default async function HtmlSitemapPage({ params }: { params: Promise<{ lo
               {routes.map((routeRecord) => (
                 <li key={routeRecord.id}>
                   <a
-                    className="text-brand-700 hover:text-brand-800 text-sm font-medium underline-offset-4 hover:underline"
+                    className="text-brand-700 hover:text-brand-800 text-sm font-medium underline-offset-4 hover:underline max-lg:inline-block max-lg:min-w-11 max-lg:py-3"
                     href={`/${locale}${routeRecord.paths[locale as Locale]}`.replace(/\/$/, '')}
                   >
                     {routeRecord.paths[locale as Locale] || '/'}

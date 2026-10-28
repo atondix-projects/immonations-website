@@ -6,6 +6,7 @@ import type { GroupCompany, GroupCompanyId } from '@/content/group-page'
 import { COMPANY_LOGOS } from '../home/company-logos'
 import { EYEBROW } from '../home/section-shell'
 import { cn } from '@/lib/utils'
+import { MobileChipSlider } from '../mobile-chip-slider'
 
 /**
  * Organigramm der Gruppe (Kundenvorlage Seite 17): Holding oben, darunter Immonation GmbH
@@ -76,7 +77,19 @@ export function GroupOrgChart({
     <div className="mt-10">
       <p className="text-muted-foreground text-[15px]">{hint}</p>
 
-      <div role="group" aria-label={label} className="mt-8">
+      {/* Unter lg: Chip-Streifen statt gestapelter Logo-Karten; Organigramm bleibt ab lg. */}
+      <MobileChipSlider
+        items={companies.map((company) => ({ id: company.id, label: company.name }))}
+        activeId={activeId}
+        onSelect={(id) => setActiveId(id as GroupCompanyId)}
+        label={label}
+        mode="pressed"
+        idPrefix="gruppe-chip"
+        className="-mx-5 mt-6 sm:-mx-7"
+        scrollerClassName="px-5 sm:px-7"
+      />
+
+      <div role="group" aria-label={label} className="mt-8 hidden lg:block">
         {holding ? (
           <div className="mx-auto max-w-md">
             <LogoButton company={holding} active={activeId === holding.id} onSelect={setActiveId} />

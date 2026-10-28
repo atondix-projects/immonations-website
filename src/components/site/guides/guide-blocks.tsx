@@ -157,7 +157,7 @@ export function GuideBlockView({
       return (
         <Link
           href={block.href}
-          className="text-brand-700 border-brand-700/30 hover:border-brand-700 inline-flex w-fit items-center gap-2 border-b pb-1 text-sm font-semibold transition-colors"
+          className="text-brand-700 border-brand-700/30 hover:border-brand-700 tap-area inline-flex w-fit items-center gap-2 border-b pb-1 text-sm font-semibold transition-colors"
         >
           {block.label}
           <ArrowRight className="size-4" aria-hidden="true" />

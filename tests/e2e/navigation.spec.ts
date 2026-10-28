@@ -15,20 +15,28 @@ test('desktop mega menu supports pointer and keyboard access', async ({ page }) 
   await expect(page.getByRole('link', { name: /Immobilienpreise & Trends/ })).toBeVisible()
 })
 
-test('mobile drawer is complete, scrollable, dismissible and navigates', async ({ page }) => {
+test('mobile menu sheet is complete, scrollable, dismissible and navigates', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/de')
-  await page.getByRole('button', { name: 'Menü öffnen' }).click()
+  const bar = page.getByRole('navigation', { name: 'Schnellzugriff' })
+  await expect(page.getByRole('button', { name: 'Menü öffnen' })).toHaveCount(0)
+  await bar.getByRole('button', { name: 'Menü', exact: true }).click()
   const drawer = page.locator('[data-slot="sheet-content"]')
   await expect(drawer).toBeVisible()
-  await expect(
-    drawer.getByRole('navigation').getByRole('heading', { name: 'Immonation' }),
-  ).toBeVisible()
+  const menuNav = drawer.getByRole('navigation', { name: 'Menü' })
+  await expect(menuNav.getByRole('button', { name: /Immonation/ })).toBeVisible()
   await expect(drawer.getByText('Kundenbereich')).toHaveCount(0)
+  // Level 2: a group opens, Escape steps back before it closes the sheet.
+  await menuNav.getByRole('button', { name: /Ich will verkaufen/ }).click()
+  await expect(menuNav.getByRole('link', { name: /Was ist meine Immobilie wert/ })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(drawer).toBeVisible()
+  await expect(menuNav.getByRole('button', { name: /Ich will kaufen/ })).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(drawer).toBeHidden()
 
-  await page.getByRole('button', { name: 'Menü öffnen' }).click()
+  await bar.getByRole('button', { name: 'Menü', exact: true }).click()
+  await menuNav.getByRole('button', { name: /Ich will verkaufen/ }).click()
   await drawer.getByRole('link', { name: /Was ist meine Immobilie wert/ }).click()
   await expect(page).toHaveURL(/\/de\/bewertung$/)
 })

@@ -32,7 +32,7 @@ export function DistrictIndex({ groups }: { groups: DistrictIndexGroup[] }) {
             <p className="text-muted-foreground mt-1.5 text-sm">{group.countLabel}</p>
             <Link
               href={{ pathname: '/locations/[slug]', params: { slug: group.citySlug } }}
-              className="text-brand-700 border-brand-700/30 hover:border-brand-700 mt-5 inline-block border-b pb-0.5 text-sm font-semibold transition-colors"
+              className="text-brand-700 border-brand-700/30 hover:border-brand-700 tap-area mt-5 inline-block border-b pb-0.5 text-sm font-semibold transition-colors"
             >
               {group.cityLinkLabel}
             </Link>
@@ -45,7 +45,7 @@ export function DistrictIndex({ groups }: { groups: DistrictIndexGroup[] }) {
                     pathname: '/districts/[city]/[slug]',
                     params: { city: group.citySlug, slug: district.slug },
                   }}
-                  className="hover:text-brand-700 decoration-brand-700/40 inline-block py-1.5 text-[15px] underline-offset-4 transition-colors hover:underline"
+                  className="hover:text-brand-700 decoration-brand-700/40 inline-block py-1.5 text-[15px] underline-offset-4 transition-colors hover:underline max-lg:py-3"
                 >
                   {district.name}
                 </Link>

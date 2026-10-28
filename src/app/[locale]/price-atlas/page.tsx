@@ -101,7 +101,7 @@ export default async function PriceAtlasPage({ params }: { params: Promise<{ loc
                 trotzdem die erste Antwort der Seite (CLAUDE.md §8). */}
             <Link
               href="/property-valuation"
-              className="text-brand-700 hover:text-brand-800 mt-4 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4"
+              className="text-brand-700 hover:text-brand-800 tap-area mt-4 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4"
             >
               {t('valuation.jumpLink')}
               <ArrowRight className="size-4" aria-hidden="true" />

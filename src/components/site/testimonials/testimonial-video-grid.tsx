@@ -106,7 +106,7 @@ export async function TestimonialVideoGrid({
                   {voice.referenceId ? (
                     <Link
                       href={{ pathname: '/references/[slug]', params: { slug: voice.referenceId } }}
-                      className="text-brand-700 hover:text-brand-800 mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold transition-colors"
+                      className="text-brand-700 hover:text-brand-800 mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold transition-colors max-lg:min-h-11 max-lg:pt-3"
                     >
                       {t('voice.reference')}
                       <ArrowRight className="size-4" aria-hidden="true" />

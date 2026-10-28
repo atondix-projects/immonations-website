@@ -248,7 +248,7 @@ export function MarketOverviewPage({ locale }: { locale: Locale }) {
             </div>
             <Link
               href="/market-data"
-              className="text-brand-700 mt-7 inline-flex items-center gap-2 text-sm font-semibold"
+              className="text-brand-700 tap-area mt-7 inline-flex items-center gap-2 text-sm font-semibold"
             >
               {copy.methodology.reportLabel}
               <ArrowUpRight className="size-4" aria-hidden="true" />

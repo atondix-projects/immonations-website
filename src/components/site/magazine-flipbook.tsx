@@ -248,7 +248,7 @@ export function MagazineFlipbook({
 
       <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
         <span className="text-muted-foreground text-sm tabular-nums">{progressLabel}</span>
-        <div className="flex flex-wrap justify-center gap-[7px]">
+        <div className="flex flex-wrap justify-center gap-[7px] max-lg:gap-[36px]">
           {spreads.map((spread, index) => (
             <button
               key={`${spread[0] ?? 'cover'}-${spread[1] ?? 'back'}-${index}`}
@@ -259,7 +259,7 @@ export function MagazineFlipbook({
                 .replace('{to}', String((spread[1] ?? spread[0] ?? 0) + 1))
                 .replace('{total}', String(pages.length))}
               className={cn(
-                'bg-brand-600 focus-visible:ring-brand-400 size-[9px] cursor-pointer rounded-full border-0 p-0 transition-opacity focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
+                'focus-visible:ring-brand-400 bg-brand-600 relative size-[9px] cursor-pointer rounded-full border-0 p-0 transition-opacity before:absolute before:top-1/2 before:left-1/2 before:size-11 before:-translate-1/2 before:content-[""] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
                 index === spreadIndex ? 'opacity-100' : 'opacity-30 hover:opacity-60',
               )}
             />

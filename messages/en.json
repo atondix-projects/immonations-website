@@ -1,6 +1,7 @@
 {
   "Site": {
     "name": "Immonation",
+    "mainNavigation": "Main navigation",
     "tagline": "Your real-estate partner in Zirndorf, Nuremberg, Fürth, and Erlangen",
     "description": "Immonation GmbH guides property owners in Zirndorf, Nuremberg, Fürth, Erlangen, and within a 60 km radius through the entire selling process – from a well-founded valuation to professional marketing to the notary appointment."
   },
@@ -4096,6 +4097,10 @@
     "tabList": "Services in the Immonation sales system",
     "included": "What is included",
     "result": "Your advantage",
+    "sheetClose": "Close",
+    "sheetPrevious": "Previous step",
+    "sheetNext": "Next step",
+    "sheetProgress": "Step {current} of {total}",
     "videoLabel": "Example of a digital property presentation by Immonation",
     "videoFallback": "Your browser cannot play the presentation video.",
     "tourTitle": "View the 360° tour: detached house in Hagenbüchach",
@@ -5985,6 +5990,23 @@
     "close": "Close hint",
     "later": "You can find the video again any time via the question mark in the bottom-right corner.",
     "watch": "Watch the website tour"
+  },
+  "MobileShell": {
+    "label": "Quick actions",
+    "home": "Home",
+    "valuation": "Valuation",
+    "call": "Call",
+    "help": "Help",
+    "menu": "Menu",
+    "close": "Close menu",
+    "callLabel": "Call: {phone}",
+    "menuDescription": "All sections of the website, quick actions and the language switch.",
+    "back": "Back to menu",
+    "topics": "{count} topics",
+    "quickContact": "Contact",
+    "quickAppointment": "Book a call",
+    "language": "Language",
+    "currentPage": "Current page"
   },
   "CornerDock": {
     "open": "Open help",

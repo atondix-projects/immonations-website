@@ -45,7 +45,7 @@ export function FaqHubLink({ label, className }: { label: string; className?: st
     <p className={cn('mt-8 text-sm', className)}>
       <Link
         href="/faq"
-        className="text-brand-700 hover:text-brand-800 underline-offset-4 hover:underline"
+        className="text-brand-700 hover:text-brand-800 tap-area inline-block underline-offset-4 hover:underline"
       >
         {label}
       </Link>

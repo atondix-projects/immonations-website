@@ -389,7 +389,7 @@ export async function MarketDataTeaser({ compact = false }: { compact?: boolean 
             </p>
             <Link
               href="/market-data"
-              className="text-brand-200 border-brand-200/35 mt-6 inline-flex items-center gap-2 border-b pb-1 text-sm font-semibold"
+              className="text-brand-200 border-brand-200/35 tap-area mt-6 inline-flex items-center gap-2 border-b pb-1 text-sm font-semibold"
             >
               {t('link')}
               <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -655,7 +655,7 @@ export async function DigitalAssistant({
             <div className="mt-10 flex justify-center">
               <Link
                 href="/ai"
-                className="text-brand-200 border-brand-200/35 hover:border-brand-200 inline-flex items-center gap-2 border-b pb-1 text-sm font-semibold transition-colors"
+                className="text-brand-200 border-brand-200/35 hover:border-brand-200 tap-area inline-flex items-center gap-2 border-b pb-1 text-sm font-semibold transition-colors"
               >
                 {t('link')}
                 <ArrowUpRight className="size-4" aria-hidden="true" />

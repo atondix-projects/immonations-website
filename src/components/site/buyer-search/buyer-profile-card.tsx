@@ -112,7 +112,7 @@ export function BuyerProfileCard({
                     pathname: '/districts/[city]/[slug]',
                     params: { city: profile.city, slug: district.slug },
                   }}
-                  className="text-brand-800 decoration-brand-700/30 hover:decoration-brand-700 text-sm font-medium underline underline-offset-4 transition-colors"
+                  className="text-brand-800 decoration-brand-700/30 hover:decoration-brand-700 text-sm font-medium underline underline-offset-4 transition-colors max-lg:inline-block max-lg:py-3"
                 >
                   {district.name}
                 </Link>

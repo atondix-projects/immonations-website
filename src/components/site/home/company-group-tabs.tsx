@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { useId, useState, type KeyboardEvent } from 'react'
 import { motion, useReducedMotion, type Transition } from 'motion/react'
 import { cn } from '@/lib/utils'
+import { MobileChipSlider } from '@/components/site/mobile-chip-slider'
 import { COMPANY_LOGOS, type CompanyId } from './company-logos'
 import { EYEBROW } from './section-shell'
 
@@ -106,7 +107,7 @@ export function CompanyGroupTabs({ items, label }: { items: CompanyItem[]; label
   const activeIndex = subsidiaries.findIndex((item) => item.id === activeId)
 
   const tabId = (id: CompanyId) => `${baseId}-tab-${id}`
-  const panelId = (id: CompanyId) => `${baseId}-panel-${id}`
+  const panelId = (id: string) => `${baseId}-panel-${id}`
 
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const last = companies.length - 1
@@ -169,7 +170,23 @@ export function CompanyGroupTabs({ items, label }: { items: CompanyItem[]; label
 
   return (
     <div className="mt-12 md:mt-14">
-      <div role="tablist" aria-label={label} aria-orientation="horizontal">
+      {/* Unter lg: ein sticky Chip-Streifen statt dreier gestapelter Logo-Karten. */}
+      <MobileChipSlider
+        items={companies.map((item) => ({ id: item.id, label: item.name }))}
+        activeId={activeId}
+        onSelect={(id) => setActiveId(id as CompanyId)}
+        label={label}
+        idPrefix={`${baseId}-chip`}
+        controlsId={panelId}
+        className="bg-muted/92 -mx-5 sm:-mx-7"
+        scrollerClassName="px-5 sm:px-7"
+      />
+      <div
+        role="tablist"
+        aria-label={label}
+        aria-orientation="horizontal"
+        className="hidden lg:block"
+      >
         {holding ? (
           <motion.div {...reveal(0)} className="mx-auto max-w-sm">
             <LogoTab {...tabProps(holding)} />

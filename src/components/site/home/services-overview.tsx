@@ -128,7 +128,7 @@ export async function ServicesOverview({ compact = false }: { compact?: boolean 
               {t('title')}
             </h3>
           </div>
-          <Link href="/sell" className="text-brand-700 text-sm font-semibold">
+          <Link href="/sell" className="text-brand-700 tap-area text-sm font-semibold">
             {t('link')}
           </Link>
         </div>
