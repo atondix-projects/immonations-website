@@ -27,7 +27,7 @@ export function FaqCategoryNav({
             key={item.id}
             href={`#${item.id}`}
             className={cn(
-              'text-muted-foreground hover:text-foreground hover:border-border shrink-0 border border-transparent px-3 py-2 text-sm whitespace-nowrap transition-colors',
+              'text-muted-foreground hover:text-foreground hover:border-border shrink-0 border border-transparent px-3 py-2 text-sm whitespace-nowrap transition-colors max-lg:inline-flex max-lg:min-h-11 max-lg:items-center',
               'focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none',
             )}
           >
