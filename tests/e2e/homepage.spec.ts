@@ -239,6 +239,15 @@ test('homepage statistics show their final values with reduced motion', async ({
   await expect(rating).toContainText('4,9 / 5')
 })
 
+test('header shows the Impressum phone number as a call link', async ({ page }) => {
+  await page.goto('/de')
+
+  // Mobile carries it in the main row, lg+ in the utility row — exactly one is visible.
+  const phone = page.locator('header a[href="tel:+4991121283890"]:visible')
+  await expect(phone).toBeVisible()
+  await expect(phone).toContainText('0911 / 212 838 90')
+})
+
 test('homepage staging teaser compares a labelled original and links to the staging page', async ({
   page,
 }) => {

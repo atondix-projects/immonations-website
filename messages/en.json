@@ -2,6 +2,8 @@
   "Site": {
     "name": "Immonation",
     "mainNavigation": "Main navigation",
+    "callLabel": "Call us: {phone}",
+    "mailLabel": "Email {email}",
     "tagline": "Your real-estate partner in Zirndorf, Nuremberg, Fürth, and Erlangen",
     "description": "Immonation GmbH guides property owners in Zirndorf, Nuremberg, Fürth, Erlangen, and within a 60 km radius through the entire selling process – from a well-founded valuation to professional marketing to the notary appointment."
   },
@@ -1910,6 +1912,7 @@
   },
   "Audience": {
     "sellerCta": "Start your free valuation",
+    "sellerCtaShort": "Free valuation",
     "buyerCta": "Find a property",
     "iAmA": "I am a",
     "seller": "Seller",

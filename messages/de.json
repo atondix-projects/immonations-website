@@ -2,6 +2,8 @@
   "Site": {
     "name": "Immonation",
     "mainNavigation": "Hauptnavigation",
+    "callLabel": "Rufen Sie uns an: {phone}",
+    "mailLabel": "E-Mail an {email}",
     "tagline": "Ihr Partner für Immobilien in Zirndorf, Nürnberg, Fürth und Erlangen",
     "description": "Die Immonation GmbH begleitet Eigentümer in Zirndorf, Nürnberg, Fürth, Erlangen und im Umkreis von 60 km durch den gesamten Verkaufsprozess – von der fundierten Wertermittlung über die professionelle Vermarktung bis zum Notartermin."
   },
@@ -1907,6 +1909,7 @@
   },
   "Audience": {
     "sellerCta": "Kostenlose Bewertung starten",
+    "sellerCtaShort": "Bewertung starten",
     "buyerCta": "Immobilie suchen",
     "iAmA": "Ich bin",
     "seller": "Verkäufer",

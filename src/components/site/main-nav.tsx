@@ -1,34 +1,6 @@
 'use client'
 
-import type { LucideIcon } from 'lucide-react'
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Award,
-  Banknote,
-  BookOpen,
-  Bot,
-  Briefcase,
-  Building2,
-  Calculator,
-  CalendarDays,
-  ChartNoAxesCombined,
-  CircleHelp,
-  Download,
-  HeartHandshake,
-  Home,
-  KeyRound,
-  Landmark,
-  MapPinned,
-  Newspaper,
-  Ruler,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  Star,
-  Users,
-  Video,
-} from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import {
   NavigationMenu,
@@ -38,37 +10,11 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu'
-import { getNavigation, type NavigationIcon, type NavigationLink } from '@/content/navigation'
+import { getNavigation, type NavigationLink } from '@/content/navigation'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { cn } from '@/lib/utils'
-
-const ICONS: Record<NavigationIcon, LucideIcon> = {
-  award: Award,
-  banknote: Banknote,
-  book: BookOpen,
-  bot: Bot,
-  briefcase: Briefcase,
-  building: Building2,
-  calculator: Calculator,
-  calendar: CalendarDays,
-  chart: ChartNoAxesCombined,
-  'circle-help': CircleHelp,
-  download: Download,
-  heart: HeartHandshake,
-  home: Home,
-  key: KeyRound,
-  landmark: Landmark,
-  map: MapPinned,
-  newspaper: Newspaper,
-  ruler: Ruler,
-  search: Search,
-  shield: ShieldCheck,
-  sparkles: Sparkles,
-  star: Star,
-  users: Users,
-  video: Video,
-}
+import { NAVIGATION_ICONS as ICONS } from './navigation-icons'
 
 function splitLinks(links: NavigationLink[]) {
   const columnCount = links.length <= 4 ? 1 : links.length <= 10 ? 2 : 3
@@ -207,7 +153,9 @@ export function MainNav({
       className="hidden justify-center md:flex"
       positionerClassName={cn(
         '!fixed !left-1/2 !right-auto !bottom-auto !h-auto !w-auto !max-w-[calc(100vw-48px)] !-translate-x-1/2 !transition-none',
-        compact ? '!top-[68px]' : '!top-[84px]',
+        // --header-height is the compact height (utility row included on lg+); the
+        // expanded main row is 16px taller.
+        compact ? '!top-[var(--header-height)]' : '!top-[calc(var(--header-height)+16px)]',
       )}
       popupClassName="!h-auto !w-auto !scale-100 !rounded-none !border-0 !bg-transparent !shadow-none !ring-0 !transition-opacity !duration-150"
     >

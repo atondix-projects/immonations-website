@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'
 import { Link, usePathname } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
-import { LocaleSwitcher } from './locale-switcher'
+import { HeaderPhoneLink, HeaderUtilityBar } from './header-utility-bar'
 import { MainNavIsland } from './main-nav-island'
 
 const SCROLL_THRESHOLD = 24
@@ -67,9 +67,10 @@ export function SiteHeader({ navFallback }: { navFallback: ReactNode }) {
           : 'reduce-transparency:bg-background border-neutral-900/10 bg-white/[0.82] shadow-[0_16px_42px_-34px_rgba(0,0,0,0.45)] contrast-more:border-neutral-900/60',
       )}
     >
+      <HeaderUtilityBar light={darkTone} compact={compact} />
       <div
         className={cn(
-          'mx-auto grid w-full origin-top grid-cols-[1fr_auto] items-center gap-3 px-4 transition-[max-width,min-height,padding,transform] duration-300 ease-out motion-reduce:transition-none sm:gap-4 sm:px-6 lg:grid-cols-[minmax(180px,1fr)_auto_minmax(180px,1fr)] lg:px-10',
+          'mx-auto grid w-full origin-top grid-cols-[1fr_auto] items-center gap-3 px-4 transition-[max-width,min-height,padding,transform] duration-300 ease-out motion-reduce:transition-none sm:gap-4 sm:px-6 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:px-6 xl:px-10',
           compact
             ? 'min-h-[68px] max-w-[1240px] scale-[0.985] py-2'
             : 'min-h-[84px] max-w-[1320px] scale-100 py-3.5',
@@ -113,8 +114,9 @@ export function SiteHeader({ navFallback }: { navFallback: ReactNode }) {
         <div className="hidden justify-self-center lg:block">
           <MainNavIsland light={darkTone} compact={compact} fallback={navFallback} />
         </div>
-        <div className="relative z-10 hidden items-center gap-3 justify-self-end lg:flex">
-          <LocaleSwitcher light={darkTone} />
+        <div className="relative z-10 flex items-center justify-self-end">
+          {/* Below lg there is no utility row: the main row carries the phone. */}
+          <HeaderPhoneLink light={darkTone} className="text-sm lg:hidden" />
           <Link
             href="/property-valuation"
             className={cn(
@@ -122,7 +124,9 @@ export function SiteHeader({ navFallback }: { navFallback: ReactNode }) {
               compact ? 'px-4 py-2.5' : 'px-5 py-3',
             )}
           >
-            {tAudience('sellerCta')}
+            {/* lg–xl: the short label leaves room for logo and navigation. */}
+            <span className="lg:max-xl:hidden">{tAudience('sellerCta')}</span>
+            <span className="hidden lg:max-xl:inline">{tAudience('sellerCtaShort')}</span>
           </Link>
         </div>
       </div>

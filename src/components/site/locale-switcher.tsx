@@ -38,7 +38,14 @@ export function useLocaleSwitch() {
 }
 
 /** Single-button locale toggle: shows the language you would switch TO. */
-export function LocaleSwitcher({ light = false }: { light?: boolean }) {
+export function LocaleSwitcher({
+  light = false,
+  compact = false,
+}: {
+  light?: boolean
+  /** Slim variant for the header's utility row. */
+  compact?: boolean
+}) {
   const { locale, isPending, switchTo } = useLocaleSwitch()
 
   const target = routing.locales.find((loc) => loc !== locale) ?? routing.defaultLocale
@@ -50,7 +57,8 @@ export function LocaleSwitcher({ light = false }: { light?: boolean }) {
       onClick={() => switchTo(target)}
       aria-label={target === 'de' ? 'Zu Deutsch wechseln' : 'Switch to English'}
       className={cn(
-        'border px-2.5 py-1.5 text-xs font-semibold tracking-wider uppercase transition-colors',
+        'border font-semibold tracking-wider uppercase transition-colors',
+        compact ? 'px-2 py-0.5 text-[0.6875rem]' : 'px-2.5 py-1.5 text-xs',
         light
           ? 'border-white/30 text-white hover:border-white hover:bg-white/10'
           : 'border-border text-muted-foreground hover:border-foreground hover:text-foreground',

@@ -190,6 +190,7 @@
   --action-bar-height: 4rem; /* Future mobile bottom action bar (below lg) */
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --header-height: 68px; /* Compact fixed-header height; main padding and hero offset reference this */
+  --header-utility-height: 2.25rem; /* lg+: slim utility row (address, mail, phone, language) above the main row */
 
   /* Semantische Zuordnung (Design System v2 §02) */
   --background: var(--neutral-0);
@@ -225,6 +226,14 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+}
+
+/* lg+: the fixed header gains its utility row, so everything that clears the header
+   (main padding, hero offsets, sticky tops, scroll margins) grows with it. */
+@media (width >= 64rem) {
+  :root {
+    --header-height: calc(68px + var(--header-utility-height));
+  }
 }
 
 .dark {
