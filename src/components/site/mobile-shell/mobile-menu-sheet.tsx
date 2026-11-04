@@ -1,7 +1,6 @@
 'use client'
 
 import {
-  ArrowRight,
   Building2,
   CalendarCheck,
   ChevronLeft,
@@ -19,17 +18,14 @@ import { useParams } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { useLocaleSwitch } from '@/components/site/locale-switcher'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
-import {
-  getNavigation,
-  type NavigationGroup,
-  type NavigationHref,
-  type NavigationLink,
-} from '@/content/navigation'
+import { getMobileNavigation, type MobileNavigationGroup } from '@/content/mobile-navigation'
+import type { NavigationHref } from '@/content/navigation'
 import { Link, usePathname } from '@/i18n/navigation'
 import { routing, type Locale } from '@/i18n/routing'
 import { SITE } from '@/lib/seo/site'
 import { useSwipe } from '@/lib/use-swipe'
 import { cn } from '@/lib/utils'
+import { FeaturedLink, MENU_FOCUS as FOCUS, MenuSection } from './mobile-menu-sections'
 
 const GROUP_ICONS: Record<string, LucideIcon> = {
   sell: Home,
@@ -40,8 +36,6 @@ const GROUP_ICONS: Record<string, LucideIcon> = {
 
 const PANEL =
   'absolute inset-0 flex flex-col overflow-y-auto overscroll-contain px-5 transition-[transform,translate,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:duration-150'
-const FOCUS =
-  'focus-visible:ring-brand-700 focus-visible:ring-2 focus-visible:ring-inset focus-visible:outline-none'
 
 /** True when a nav link points at the visitor's page (hash links are shortcuts, never "current"). */
 function isCurrent(href: NavigationHref, pathname: string, params: Record<string, unknown>) {
@@ -53,9 +47,17 @@ function isCurrent(href: NavigationHref, pathname: string, params: Record<string
   )
 }
 
-const visibleLinks = (group: NavigationGroup) => group.links.filter((item) => !item.hiddenFromList)
+/** Every destination a group shows on mobile: its featured card plus all section links. */
+const groupLinks = (group: MobileNavigationGroup) => [
+  ...(group.featured ? [group.featured] : []),
+  ...group.sections.flatMap((section) => section.links),
+]
 
-/** Bottom sheet with a two-level, app-style navigation stack: groups first, links one tap deeper. */
+/**
+ * Bottom sheet with a two-level, app-style navigation stack. Level 1 lists the four groups with
+ * a one-line preview; level 2 opens one group as a featured card plus short labelled sections
+ * (see `src/content/mobile-navigation.ts`), so no group reads as one long undifferentiated list.
+ */
 export function MobileMenuSheet({
   open,
   onOpenChange,
@@ -67,16 +69,20 @@ export function MobileMenuSheet({
   const t = useTranslations('MobileShell')
   const pathname = usePathname()
   const params = useParams() as Record<string, unknown>
-  const groups = getNavigation(locale)
+  const groups = getMobileNavigation(locale)
   const [activeId, setActiveId] = useState<string | null>(null)
   const rowRefs = useRef<Record<string, HTMLButtonElement | null>>({})
   const backRef = useRef<HTMLButtonElement | null>(null)
+  const detailRef = useRef<HTMLDivElement | null>(null)
   const lastOpened = useRef<string | null>(null)
   const active = groups.find((group) => group.id === activeId) ?? null
   const close = () => onOpenChange(false)
+  const current = (href: NavigationHref) => isCurrent(href, pathname, params)
 
   const push = (id: string) => {
     lastOpened.current = id
+    // The level-2 panel is reused across groups; start each one at the top.
+    if (detailRef.current) detailRef.current.scrollTop = 0
     setActiveId(id)
   }
   const back = () => setActiveId(null)
@@ -172,9 +178,7 @@ export function MobileMenuSheet({
             <ul className="border-border/70 bg-card divide-border/70 divide-y overflow-hidden rounded-2xl border">
               {groups.map((group) => {
                 const Icon = GROUP_ICONS[group.id] ?? Home
-                const hasCurrent = visibleLinks(group).some((item) =>
-                  isCurrent(item.href, pathname, params),
-                )
+                const hasCurrent = groupLinks(group).some((item) => current(item.href))
                 return (
                   <li key={group.id}>
                     <button
@@ -197,7 +201,7 @@ export function MobileMenuSheet({
                           {group.label}
                         </span>
                         <span className="text-muted-foreground mt-0.5 block text-[13px] leading-tight">
-                          {t('topics', { count: visibleLinks(group).length })}
+                          {group.summary}
                         </span>
                       </span>
                       {hasCurrent ? (
@@ -222,6 +226,7 @@ export function MobileMenuSheet({
 
           {/* Level 2 */}
           <div
+            ref={detailRef}
             inert={active ? undefined : true}
             onPointerDown={swipe.handlers.onPointerDown}
             onPointerUp={swipe.handlers.onPointerUp}
@@ -237,68 +242,31 @@ export function MobileMenuSheet({
             )}
           >
             {active ? (
-              <>
-                <ul className="divide-border/70 divide-y">
-                  {visibleLinks(active).map((item) => (
-                    <li key={item.id}>
-                      <GroupLink
-                        item={item}
-                        current={isCurrent(item.href, pathname, params)}
-                        currentLabel={t('currentPage')}
-                        onNavigate={close}
-                      />
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href={active.footer.href}
-                  onClick={close}
-                  className={cn(
-                    'text-brand-700 border-border/70 mb-3 flex min-h-12 items-center justify-between gap-3 border-t py-3 text-base font-semibold',
-                    FOCUS,
-                  )}
-                >
-                  {active.footer.label}
-                  <ArrowRight className="size-5 shrink-0" aria-hidden />
-                </Link>
-              </>
+              <div className="pt-1 pb-3">
+                {active.featured ? (
+                  <FeaturedLink
+                    item={active.featured}
+                    current={current(active.featured.href)}
+                    currentLabel={t('currentPage')}
+                    onNavigate={close}
+                  />
+                ) : null}
+                {active.sections.map((section) => (
+                  <MenuSection
+                    key={section.id}
+                    section={section}
+                    isCurrent={current}
+                    currentLabel={t('currentPage')}
+                    onNavigate={close}
+                  />
+                ))}
+              </div>
             ) : null}
           </div>
         </nav>
         <div className="pb-safe-bottom shrink-0 pb-3" />
       </SheetContent>
     </Sheet>
-  )
-}
-
-function GroupLink({
-  item,
-  current,
-  currentLabel,
-  onNavigate,
-}: {
-  item: NavigationLink
-  current: boolean
-  currentLabel: string
-  onNavigate: () => void
-}) {
-  return (
-    <Link
-      href={item.href}
-      onClick={onNavigate}
-      aria-current={current ? 'page' : undefined}
-      className={cn(
-        'active:bg-muted flex min-h-12 items-center justify-between gap-3 py-3 text-base transition-colors',
-        current ? 'text-brand-700 font-semibold' : 'text-foreground font-medium',
-        FOCUS,
-      )}
-    >
-      <span>
-        {item.label}
-        {current ? <span className="sr-only"> ({currentLabel})</span> : null}
-      </span>
-      {current ? <span aria-hidden className="bg-brand-700 size-2 shrink-0 rounded-full" /> : null}
-    </Link>
   )
 }
 
