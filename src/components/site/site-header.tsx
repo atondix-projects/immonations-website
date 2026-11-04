@@ -116,7 +116,8 @@ export function SiteHeader({ navFallback }: { navFallback: ReactNode }) {
         </div>
         <div className="relative z-10 flex items-center justify-self-end">
           {/* Below lg there is no utility row: the main row carries the phone. */}
-          <HeaderPhoneLink light={darkTone} className="text-sm lg:hidden" />
+          {/* min-h-11: the mobile layout guard requires a 44px touch target. */}
+          <HeaderPhoneLink light={darkTone} className="min-h-11 text-sm lg:hidden" />
           <Link
             href="/property-valuation"
             className={cn(
