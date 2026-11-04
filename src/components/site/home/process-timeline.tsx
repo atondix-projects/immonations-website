@@ -40,16 +40,16 @@ export type SalesProcessStep = {
  * illustrieren die abstrakten Prozessschritte und sind keinem bestimmten Kundenobjekt
  * zugeordnet, damit kein realer Referenzfall in einem unpassenden Kontext auftaucht. */
 const STEP_IMAGES = [
-  '/images/generic/generic-exterior-garden-view.webp',
-  '/images/generic/generic-living-kitchen-open.webp',
-  '/images/generic/generic-storage-documents-nook.webp',
-  '/images/generic/generic-loft-kitchen-skylights.webp',
-  '/images/generic/generic-loft-staircase-dining.webp',
-  '/images/generic/generic-bathroom-balcony.webp',
-  '/images/generic/generic-living-room-lounge.webp',
-  '/images/generic/generic-house-driveway-exterior.webp',
-  '/images/generic/generic-aerial-house-garage.webp',
-  '/images/generic/generic-empty-living-room.webp',
+  '/images/projects/exterior-garden-view.webp',
+  '/images/projects/living-kitchen-open.webp',
+  '/images/projects/storage-documents-nook.webp',
+  '/images/projects/loft-kitchen-skylights.webp',
+  '/images/projects/loft-staircase-dining.webp',
+  '/images/projects/bathroom-balcony.webp',
+  '/images/projects/living-room-lounge.webp',
+  '/images/projects/house-driveway-exterior.webp',
+  '/images/projects/aerial-house-garage.webp',
+  '/images/projects/empty-living-room.webp',
 ] as const
 
 const STEP_ICONS = [

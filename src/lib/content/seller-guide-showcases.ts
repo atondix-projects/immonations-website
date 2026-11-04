@@ -114,7 +114,7 @@ const SHOWCASES: Readonly<Record<string, readonly LocalizedSlide[]>> = {
   'sell-land': [
     {
       id: 'micro-location',
-      image: '/images/generic/generic-aerial-townscape.webp',
+      image: '/images/projects/aerial-townscape.webp',
       width: 1440,
       height: 810,
       title: { de: 'Mikrolage aus der Luft', en: 'Micro-location from above' },
@@ -129,7 +129,7 @@ const SHOWCASES: Readonly<Record<string, readonly LocalizedSlide[]>> = {
     },
     {
       id: 'plot-access',
-      image: '/images/generic/generic-aerial-house-garage.webp',
+      image: '/images/projects/aerial-house-garage.webp',
       width: 1440,
       height: 992,
       title: { de: 'Zufahrt und Grundstückszuschnitt', en: 'Access and plot shape' },
@@ -144,7 +144,7 @@ const SHOWCASES: Readonly<Record<string, readonly LocalizedSlide[]>> = {
     },
     {
       id: 'planning-context',
-      image: '/images/generic/generic-aerial-apartment-complex.webp',
+      image: '/images/projects/aerial-apartment-complex.webp',
       width: 1440,
       height: 861,
       title: { de: 'Bebauung im Umfeld', en: 'Surrounding development' },

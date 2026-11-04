@@ -19,16 +19,16 @@ type ServiceItem = { title: string; text: string }
 /**
  * Nur die drei Schwerpunktleistungen tragen ein Motiv — und nur dort, wo es die Leistung
  * tatsächlich zeigt: der Grundriss ist die echte Ingenieurs-Zeichnung von der Leistungsseite,
- * die beiden Objektfotos sind anonymisierte Gattungsbilder ohne konkretes Kundenobjekt.
+ * die Objektfotos sind echte Aufnahmen aus Kundenprojekten (`public/images/projects/`).
  * Für Bewertungsanlässe, Käufersuche oder Finanzierung gibt es kein ehrliches Motiv;
  * diese Kacheln bleiben deshalb bewusst textbasiert statt mit Stockfotos gefüllt.
  */
 const SERVICES = [
-  { href: '/sell', icon: KeyRound, image: '/images/generic/generic-sandstone-house-exterior.webp' },
+  { href: '/sell', icon: KeyRound, image: '/images/projects/sandstone-house-exterior.webp' },
   {
     href: '/property-valuation',
     icon: Calculator,
-    image: '/images/generic/generic-aerial-house-alt.webp',
+    image: '/images/projects/aerial-house-alt.webp',
   },
   {
     // Nicht die Grundriss-Zeichnung: Sie besteht aus hellen Haarlinien auf Weiß und ist in
@@ -37,7 +37,7 @@ const SERVICES = [
     // Der leere, unmöblierte Raum zeigt dagegen genau das, was hier aufgemessen wird.
     href: '/floor-plans',
     icon: ScanLine,
-    image: '/images/generic/generic-empty-living-room.webp',
+    image: '/images/projects/empty-living-room.webp',
   },
   { href: '/selling-situations', icon: Waypoints, image: null },
   { href: '/virtual-tour', icon: Search, image: null },
