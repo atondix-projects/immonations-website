@@ -31,8 +31,10 @@ const COPY = {
     result: 'Ergebnis',
     requests: 'Anfragen',
     viewings: 'Besichtigungen',
+    viewing: 'Besichtigung',
     duration: 'Vermarktungsdauer',
-    weeksValue: 'Wochen',
+    week: 'Woche',
+    weeks: 'Wochen',
     saleResult: 'Verkaufsergebnis',
     review: 'Freigegebene Kundenstimme',
     source: 'Quellennachweis',
@@ -61,8 +63,10 @@ const COPY = {
     result: 'Outcome',
     requests: 'Enquiries',
     viewings: 'Viewings',
+    viewing: 'Viewing',
     duration: 'Marketing period',
-    weeksValue: 'weeks',
+    week: 'week',
+    weeks: 'weeks',
     saleResult: 'Sale result',
     review: 'Approved client feedback',
     source: 'Source evidence',
@@ -84,6 +88,19 @@ const COPY = {
 } as const
 
 export const dynamic = 'force-static'
+
+/** Exactly one — „1" takes the singular, „1.5" and „4.5" stay plural. */
+function isOne(value: string | undefined) {
+  return value !== undefined && Number(value) === 1
+}
+
+/** Marketing period in weeks, with a German decimal comma and „1 Woche" in the singular. */
+function formatWeeks(duration: string | undefined, locale: keyof typeof COPY) {
+  if (!duration) return undefined
+  const copy = COPY[locale]
+  const value = locale === 'de' ? duration.replace('.', ',') : duration
+  return `${value} ${isOne(duration) ? copy.week : copy.weeks}`
+}
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
@@ -189,11 +206,11 @@ export default async function ReferenceDetailPage({
             <div className="grid gap-px bg-white/20 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 [reference.metrics.requests, copy.requests],
-                [reference.metrics.viewings, copy.viewings],
                 [
-                  `${locale === 'de' ? reference.metrics.duration?.replace('.', ',') : reference.metrics.duration} ${copy.weeksValue}`,
-                  copy.duration,
+                  reference.metrics.viewings,
+                  isOne(reference.metrics.viewings) ? copy.viewing : copy.viewings,
                 ],
+                [formatWeeks(reference.metrics.duration, locale), copy.duration],
                 [reference.metrics.resultValue?.[locale], copy.saleResult],
               ].map(([value, label]) => (
                 <div key={label} className="bg-surface-dark px-4 py-5">

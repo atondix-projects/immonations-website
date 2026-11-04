@@ -4935,6 +4935,7 @@
       "title": "Ausgangslage, Herausforderung, Ergebnis",
       "text": "Drei freigegebene Verkaufsfälle mit konkreten Kennzahlen – von der Denkmalwohnung bis zur Terrassenwohnung, die nie online ging.",
       "soldLabel": "Verkauft",
+      "weeks": "{count, plural, one {# Woche} other {# Wochen}}",
       "viewSold": "Alle verkauften Objekte ansehen",
       "note": "Weitere freigegebene Referenzobjekte mit Objektfotos, Vermarktungskennzahlen und Verkaufsergebnissen finden Sie in der Galerie und den ausführlichen Referenzseiten.",
       "labels": {
@@ -4950,7 +4951,7 @@
           "name": "Frau Hartmann",
           "kpis": [
             {
-              "value": "6 Wochen",
+              "weeks": 6,
               "label": "bis verkauft"
             },
             {
@@ -4974,7 +4975,7 @@
           "name": "Herr Sippel",
           "kpis": [
             {
-              "value": "12 Wochen",
+              "weeks": 12,
               "label": "bis verkauft"
             },
             {
@@ -4998,7 +4999,7 @@
           "name": "Frau Berthold",
           "kpis": [
             {
-              "value": "2 Wochen",
+              "weeks": 2,
               "label": "bis reserviert"
             },
             {

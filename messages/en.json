@@ -4929,6 +4929,7 @@
       "title": "Starting point, challenge, outcome",
       "text": "Three approved sales cases with concrete metrics — from a heritage apartment to a terrace home that never went online.",
       "soldLabel": "Sold",
+      "weeks": "{count, plural, one {# week} other {# weeks}}",
       "viewSold": "View all sold properties",
       "note": "More approved reference properties, including property photography, marketing figures, and sale results, are available in the gallery and on the detailed reference pages.",
       "labels": {
@@ -4944,7 +4945,7 @@
           "name": "Ms Hartmann",
           "kpis": [
             {
-              "value": "6 weeks",
+              "weeks": 6,
               "label": "to sold"
             },
             {
@@ -4968,7 +4969,7 @@
           "name": "Mr Sippel",
           "kpis": [
             {
-              "value": "12 weeks",
+              "weeks": 12,
               "label": "to sold"
             },
             {
@@ -4992,7 +4993,7 @@
           "name": "Ms Berthold",
           "kpis": [
             {
-              "value": "2 weeks",
+              "weeks": 2,
               "label": "to reserved"
             },
             {

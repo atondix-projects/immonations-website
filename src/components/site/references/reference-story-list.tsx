@@ -1,12 +1,18 @@
 import { getTranslations } from 'next-intl/server'
 import { ArrowRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
-import { listReferenceStories, type ReferenceStoryItem } from '@/lib/content/reference-stories'
+import {
+  listReferenceStories,
+  type ReferenceStoryItemSource,
+} from '@/lib/content/reference-stories'
 import { ReferenceStoryCard } from './reference-story-card'
 
 export async function ReferenceStoryList({ locale }: { locale: 'de' | 'en' }) {
   const t = await getTranslations('ReferencesPage')
-  const stories = listReferenceStories(t.raw('stories.items') as ReferenceStoryItem[])
+  const stories = listReferenceStories(
+    t.raw('stories.items') as ReferenceStoryItemSource[],
+    (count) => t('stories.weeks', { count }),
+  )
   if (stories.length === 0) return null
 
   const labels = t.raw('stories.labels') as {
