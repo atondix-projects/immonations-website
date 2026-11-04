@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import {
   listReferenceStories,
+  REFERENCE_STORIES_ANCHOR,
   type ReferenceStoryItemSource,
 } from '@/lib/content/reference-stories'
 import { ReferenceStoryCard } from './reference-story-card'
@@ -22,7 +23,7 @@ export async function ReferenceStoryList({ locale }: { locale: 'de' | 'en' }) {
   }
 
   return (
-    <section className="py-16 md:py-24">
+    <section id={REFERENCE_STORIES_ANCHOR} className="scroll-mt-24 py-16 md:py-24">
       <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
         <div className="mb-10 grid gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
           <div>

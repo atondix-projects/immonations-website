@@ -7,6 +7,13 @@ export const REFERENCE_STORY_IDS = ['frau-hartmann', 'herr-sippel', 'frau-bertho
 
 export type ReferenceStoryId = (typeof REFERENCE_STORY_IDS)[number]
 
+/** Anker der Kundengeschichten auf der Referenzseite — Kundenstimmen verlinken dorthin. */
+export const REFERENCE_STORIES_ANCHOR = 'kundengeschichten'
+
+export function isReferenceStoryId(id: string): id is ReferenceStoryId {
+  return (REFERENCE_STORY_IDS as readonly string[]).includes(id)
+}
+
 const REFERENCE_STORY_MEDIA: Record<
   ReferenceStoryId,
   {

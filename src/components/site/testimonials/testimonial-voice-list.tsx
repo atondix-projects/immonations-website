@@ -1,7 +1,7 @@
 'use client'
 
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type ComponentProps } from 'react'
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 import { MobileChipSlider } from '@/components/site/mobile-chip-slider'
@@ -19,7 +19,8 @@ export type VoiceCard = {
   date: string | null
   /** Externer Link (Google-Profil) oder Seitenanker (`#…`); `null` = kein Link. */
   sourceHref: string | null
-  referenceSlug: string | null
+  /** Referenzdetailseite oder Kundengeschichte auf der Referenzseite; `null` = kein Link. */
+  referenceHref: ComponentProps<typeof Link>['href'] | null
   /** Sprache des Zitats, wenn es von der Seitensprache abweichen kann (Originalbewertung). */
   quoteLang?: 'de'
 }
@@ -163,9 +164,9 @@ export function TestimonialVoiceList({
                 {voice.sourceHref ? (
                   <SourceLink href={voice.sourceHref} label={labels.openSource} />
                 ) : null}
-                {voice.referenceSlug ? (
+                {voice.referenceHref ? (
                   <Link
-                    href={{ pathname: '/references/[slug]', params: { slug: voice.referenceSlug } }}
+                    href={voice.referenceHref}
                     className="text-brand-700 hover:text-brand-800 inline-flex items-center gap-1 font-semibold transition-colors max-lg:min-h-11"
                   >
                     {labels.reference}

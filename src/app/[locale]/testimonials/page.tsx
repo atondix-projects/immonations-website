@@ -31,6 +31,7 @@ import {
   VOICE_SITUATIONS,
   type ResolvedVoice,
 } from '@/lib/content/testimonial-voices'
+import { isReferenceStoryId, REFERENCE_STORIES_ANCHOR } from '@/lib/content/reference-stories'
 import type { TestimonialStory } from '@/lib/content/testimonials'
 import { breadcrumbList, faqPage } from '@/lib/seo/jsonld'
 import { listReferencesByPropertyType } from '@/lib/content/references'
@@ -45,6 +46,21 @@ const SECTION_HEADING =
   'hyphens-headline max-w-[22ch] font-serif text-[2.35rem] leading-[1.04] font-medium tracking-[-0.025em] text-balance break-words md:text-[3.2rem]'
 const INLINE_LINK =
   'text-brand-700 hover:text-brand-800 border-brand-700/30 hover:border-brand-700 tap-area inline-block border-b pb-0.5 font-semibold transition-colors'
+
+/**
+ * Ziel des „Zur Referenz"-Links: die Detailseite, wenn die Stimme an einer Referenz
+ * hängt; sonst die Kundengeschichte derselben Person auf der Referenzseite.
+ */
+function referenceHrefFor(voice: ResolvedVoice): VoiceCard['referenceHref'] {
+  if (voice.referenceId) {
+    return { pathname: '/references/[slug]', params: { slug: voice.referenceId } }
+  }
+  const source = voice.quoteSource
+  if (source.kind === 'story' && isReferenceStoryId(source.storyId)) {
+    return { pathname: '/references', hash: REFERENCE_STORIES_ANCHOR }
+  }
+  return null
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -115,7 +131,7 @@ export default async function TestimonialsPage({
       date: voice.review ? formatReviewDate(voice.review, language) : null,
       // Video-Interviews verweisen auf die Videosektion dieser Seite.
       sourceHref: voice.review?.sourceUrl ?? (medium === 'video' ? `#${VIDEO_ANCHOR}` : null),
-      referenceSlug: voice.referenceId,
+      referenceHref: referenceHrefFor(voice),
       // Originalbewertungen erscheinen im deutschen Wortlaut, auch auf /en.
       quoteLang: voice.review ? 'de' : undefined,
     }
