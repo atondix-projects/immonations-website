@@ -1940,7 +1940,8 @@
       "playWithAudio": "Film mit Ton starten",
       "videoLabel": "Persönliche Website-Tour",
       "videoTitle": "Willkommen bei Immonation",
-      "videoFallback": "Ihr Browser kann dieses Vorstellungsvideo nicht abspielen."
+      "videoFallback": "Ihr Browser kann dieses Vorstellungsvideo nicht abspielen.",
+      "scrollHint": "Scrollen"
     },
     "intro": {
       "title": "Immobilienberatung mit lokaler Marktkenntnis und digitaler Vermarktungsstärke.",

@@ -8,6 +8,7 @@ import { ValuationEntryBar } from '@/components/site/valuation/valuation-entry-b
 import { useMediaQuery } from '@/lib/use-media-query'
 import { DESKTOP_QUERY } from '@/lib/viewport'
 import { HeroHouse } from './hero-house'
+import { HeroScrollHint } from './hero-scroll-hint'
 import { HeroSealStrip } from './hero-seal-strip'
 import type { HeroPhase } from './hero-phase'
 import { EASE, RevealTitle, STAGE_DELAYS, getRise } from './hero-motion'
@@ -144,6 +145,7 @@ export function HomeHeroStory() {
             )}
           </motion.div>
         </div>
+        <HeroScrollHint label={t('scrollHint')} />
       </div>
     </section>
   )

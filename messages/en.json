@@ -1943,7 +1943,8 @@
       "playWithAudio": "Restart with sound",
       "videoLabel": "Personal website tour",
       "videoTitle": "Welcome to Immonation",
-      "videoFallback": "Your browser cannot play this introduction video."
+      "videoFallback": "Your browser cannot play this introduction video.",
+      "scrollHint": "Scroll"
     },
     "intro": {
       "title": "Real-estate advisory with local market knowledge and digital marketing strength.",
