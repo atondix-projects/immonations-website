@@ -7,7 +7,8 @@ export type GuideHref = ComponentProps<typeof Link>['href']
 /**
  * Inhaltsbausteine eines Ratgebers. Alles, was eine Suchmaschine oder ein
  * Sprachmodell zitieren soll, bleibt serverseitig gerendertes HTML — Listen als
- * `<ul>/<ol>`, Tabellen als echte `<table>` (Runde 3, B4).
+ * `<ul>/<ol>`, Tabellen als `<dl>`-/`<ul>`-Struktur statt `<table>` (zwei Spalten = Schlüssel-Wert-Liste,
+ * ab drei Spalten = Einträge mit beschrifteten Zellen), Marker `data-guide-table`.
  */
 export type GuideBlock =
   | { kind: 'paragraph'; text: string }

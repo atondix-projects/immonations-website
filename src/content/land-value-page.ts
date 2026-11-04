@@ -5,7 +5,7 @@ import type { NavigationHref } from './navigation'
  * „Umsetzungsvorlage" vom 07.10.2026. H1, Einleitung, Meta-Description, FAQ und CTA-Texte
  * stehen weiter in `messages/{de,en}.json` (`LandValuePage`), ebenso die Spannen der
  * Bodenrichtwert-Kacheln (`values.rows`), die auch die lokalen Verkaufsseiten lesen. Hier
- * liegen Meta-Titel, Quellenzeile und die neuen Abschnitte (Fundstellen-Tabelle,
+ * liegen Meta-Titel, Quellenzeile und die neuen Abschnitte (Fundstellen-Verzeichnis,
  * Unterschied zum Verkaufspreis, Rechenbeispiel, Potenzialprüfung mit internen Links).
  *
  * Der Meta-Titel ist der Kundentitel wörtlich (inkl. „| Immonation") und wird mit

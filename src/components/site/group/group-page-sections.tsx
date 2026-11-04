@@ -6,14 +6,12 @@ import { GroupOrgChart } from './group-org-chart'
 
 /**
  * Abschnitte der Seite „Unternehmensgruppe" (Kundenvorlage Seite 17, 07.10.2026).
- * Tabelle und Liste bleiben echtes `<table>` / `<ul>`, damit Crawler und
+ * Gesellschaften und Liste sind serverseitig gerenderte `<ul>` / `<dl>`, damit Crawler und
  * Antwortmaschinen die Fakten ohne JavaScript lesen.
  */
 
 const H2 =
   'font-serif text-[2rem] leading-[1.08] font-medium tracking-[-0.02em] text-balance md:text-[2.6rem]'
-const TH = 'bg-brand-800 px-4 py-3 text-sm font-semibold text-white'
-const TD = 'border-border border-t px-4 py-3 align-top text-neutral-700'
 
 function GroupStructure({ copy }: { copy: GroupPageCopy['structure'] }) {
   return (
@@ -21,34 +19,38 @@ function GroupStructure({ copy }: { copy: GroupPageCopy['structure'] }) {
       <div className={CONTAINER}>
         <h2 className={H2}>{copy.title}</h2>
         <GroupOrgChart companies={copy.companies} label={copy.chartLabel} hint={copy.chartHint} />
-        <div className="border-border mt-14 overflow-x-auto border">
-          <table className="w-full min-w-[40rem] border-collapse text-left text-[15px] leading-[1.6]">
-            <thead>
-              <tr>
-                <th scope="col" className={TH}>
-                  {copy.columns.company}
-                </th>
-                <th scope="col" className={TH}>
-                  {copy.columns.role}
-                </th>
-                <th scope="col" className={TH}>
-                  {copy.columns.relevant}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {copy.rows.map((row) => (
-                <tr key={row.company} className="even:bg-muted/50">
-                  <th scope="row" className={`${TD} text-foreground font-semibold`}>
-                    {row.company}
-                  </th>
-                  <td className={TD}>{row.role}</td>
-                  <td className={TD}>{row.relevant}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ul className="border-border mt-14 grid gap-px border bg-neutral-900/10 md:grid-cols-3">
+          {copy.rows.map((row, index) => (
+            <li key={row.company} className="bg-background">
+              <article className="flex h-full flex-col p-7 md:p-9">
+                <p className="text-brand-700 font-serif text-sm tabular-nums">
+                  {String(index + 1).padStart(2, '0')}
+                </p>
+                <h3 className="mt-4 font-serif text-xl leading-tight font-semibold text-balance md:text-2xl">
+                  {row.company}
+                </h3>
+                <dl className="mt-6 flex flex-1 flex-col gap-5">
+                  <div>
+                    <dt className="text-brand-700 text-[11px] font-semibold tracking-[0.18em] uppercase">
+                      {copy.columns.role}
+                    </dt>
+                    <dd className="mt-1.5 text-[17px] leading-[1.6] text-neutral-700">
+                      {row.role}
+                    </dd>
+                  </div>
+                  <div className="border-border mt-auto border-t pt-5">
+                    <dt className="text-brand-700 text-[11px] font-semibold tracking-[0.18em] uppercase">
+                      {copy.columns.relevant}
+                    </dt>
+                    <dd className="mt-1.5 text-[17px] leading-[1.6] font-medium text-pretty">
+                      {row.relevant}
+                    </dd>
+                  </div>
+                </dl>
+              </article>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
@@ -74,7 +76,7 @@ function GroupForOwners({ copy }: { copy: GroupPageCopy['owners'] }) {
   )
 }
 
-// Reihenfolge laut Vorlage: Aufbau (Organigramm + Tabelle), Nutzen für Eigentümer,
+// Reihenfolge laut Vorlage: Aufbau (Organigramm + Gesellschaftskarten), Nutzen für Eigentümer,
 // interne Links. FAQ und Abschluss-CTA kommen aus der Prototyp-Shell.
 export function GroupContent({ locale }: { locale: Locale }) {
   const page = getGroupPageCopy(locale)

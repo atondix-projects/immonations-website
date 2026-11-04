@@ -5,14 +5,13 @@ import { CONTAINER } from '../home/section-shell'
 
 /**
  * Abschnitte der Seite „Auszeichnungen" (Kundenvorlage Seite 16, 07.10.2026).
- * Tabelle und Listen bleiben echtes `<table>` / `<ul>` / `<ol>`, damit Crawler und
- * Antwortmaschinen die Fakten ohne JavaScript lesen.
+ * Überblick, Listen und Zeitleiste sind serverseitig gerenderte `<ul>` / `<ol>` / `<dl>`,
+ * damit Crawler und Antwortmaschinen die Fakten ohne JavaScript lesen.
  */
 
 const H2 =
   'font-serif text-[2rem] leading-[1.08] font-medium tracking-[-0.02em] text-balance md:text-[2.6rem]'
-const TH = 'bg-brand-800 px-4 py-3 text-sm font-semibold text-white'
-const TD = 'border-border border-t px-4 py-3 align-top text-neutral-700'
+const DT = 'text-brand-700 text-[11px] font-semibold tracking-[0.18em] uppercase'
 
 /**
  * Siegelbilder nur aus bereits freigegebenen Dateien in `public/images/awards`
@@ -58,38 +57,35 @@ export function AwardsOverview({ copy }: { copy: AwardsPageCopy['overview'] }) {
     <section className="py-16 md:py-20">
       <div className={CONTAINER}>
         <h2 className={H2}>{copy.title}</h2>
-        <div className="border-border mt-10 overflow-x-auto border">
-          <table className="w-full min-w-[44rem] border-collapse text-left text-[15px] leading-[1.6]">
-            <thead>
-              <tr>
-                <th scope="col" className={TH}>
-                  {copy.columns.award}
-                </th>
-                <th scope="col" className={TH}>
-                  {copy.columns.issuer}
-                </th>
-                <th scope="col" className={`${TH} whitespace-nowrap`}>
-                  {copy.columns.year}
-                </th>
-                <th scope="col" className={TH}>
-                  {copy.columns.basis}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {copy.rows.map((row) => (
-                <tr key={row.id} className="even:bg-muted/50">
-                  <th scope="row" className={`${TD} text-foreground font-semibold`}>
+        <ul className="border-border mt-10 border-y">
+          {copy.rows.map((row) => (
+            <li key={row.id} className="border-border border-b last:border-b-0">
+              <article className="grid gap-x-10 gap-y-5 py-8 md:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1.25fr)] md:py-10">
+                <p className="text-brand-700 font-serif text-[2rem] leading-none font-medium tracking-[-0.02em] tabular-nums md:text-[2.4rem]">
+                  <span className="sr-only">{copy.columns.year}: </span>
+                  {row.year}
+                </p>
+                <div className="min-w-0">
+                  <h3 className="font-serif text-xl leading-tight font-semibold text-balance md:text-2xl">
                     {row.award}
-                  </th>
-                  <td className={TD}>{row.issuer}</td>
-                  <td className={`${TD} whitespace-nowrap tabular-nums`}>{row.year}</td>
-                  <td className={TD}>{row.basis}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                  </h3>
+                  <dl className="mt-3">
+                    <dt className={DT}>{copy.columns.issuer}</dt>
+                    <dd className="mt-1 text-[17px] leading-[1.5] text-neutral-700">
+                      {row.issuer}
+                    </dd>
+                  </dl>
+                </div>
+                <dl className="md:border-border min-w-0 md:border-l md:pl-10">
+                  <dt className={DT}>{copy.columns.basis}</dt>
+                  <dd className="mt-1 text-[17px] leading-[1.65] text-pretty text-neutral-700">
+                    {row.basis}
+                  </dd>
+                </dl>
+              </article>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

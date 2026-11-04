@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
-import { ArrowUpRight, ExternalLink } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { DataProvenance } from '@/components/site/data-provenance'
 import { JsonLd } from '@/components/site/json-ld'
+import { AuthorityList } from '@/components/site/land-value/authority-list'
 import {
   RegionValuesGrid,
   type RegionLandValue,
@@ -56,8 +57,6 @@ const EYEBROW_LIGHT =
 const SECTION_TITLE =
   'mt-4 font-serif text-[2.35rem] leading-[1.04] font-medium tracking-[-0.025em] text-balance break-words hyphens-headline md:text-[3.2rem]'
 const CONTAINER = 'mx-auto w-full max-w-[1320px] px-5 sm:px-7 lg:px-12'
-const TH = 'bg-brand-800 px-4 py-3 text-sm font-semibold text-white'
-const TD = 'border-border border-t px-4 py-3 align-top text-neutral-700'
 
 export default async function LandValuePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
@@ -92,46 +91,14 @@ export default async function LandValuePage({ params }: { params: Promise<{ loca
           <p className="mt-6 max-w-[68ch] text-[17px] leading-[1.75] text-pretty">
             {copy.find.text}
           </p>
-          <div className="border-border bg-background mt-10 overflow-x-auto border">
-            <table className="w-full min-w-[36rem] border-collapse text-left text-[15px] leading-[1.6]">
-              <thead>
-                <tr>
-                  <th scope="col" className={TH}>
-                    {copy.find.columns.area}
-                  </th>
-                  <th scope="col" className={TH}>
-                    {copy.find.columns.authority}
-                  </th>
-                  <th scope="col" className={TH}>
-                    {copy.find.columns.online}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {copy.find.rows.map((row) => (
-                  <tr key={row.area} className="even:bg-muted/50">
-                    <th
-                      scope="row"
-                      className="border-border border-t px-4 py-3 align-top font-semibold text-neutral-900"
-                    >
-                      {row.area}
-                    </th>
-                    <td className={TD}>{row.authority}</td>
-                    <td className={TD}>
-                      <a
-                        href={BORIS_BAYERN_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-brand-700 inline-flex items-center gap-1.5 font-semibold underline-offset-4 hover:underline"
-                      >
-                        {copy.find.onlineLabel}
-                        <ExternalLink className="size-3.5" aria-hidden="true" />
-                      </a>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="mt-10">
+            <AuthorityList
+              rows={copy.find.rows}
+              columns={copy.find.columns}
+              onlineLabel={copy.find.onlineLabel}
+              onlineHref={BORIS_BAYERN_URL}
+              ariaLabel={copy.find.title}
+            />
           </div>
         </div>
       </section>
