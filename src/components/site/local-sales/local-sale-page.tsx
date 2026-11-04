@@ -13,6 +13,7 @@ import {
   type LocalSaleData,
 } from '@/lib/content/local-sales'
 import { referenceImage } from '@/lib/content/references'
+import { DistrictPriceList } from './district-price-list'
 import { LocalSaleLinks, LocalSaleTypeLinks } from './local-sale-links'
 import { getRouteById } from '@/lib/routing/route-catalog'
 import { breadcrumbList, faqPage, service } from '@/lib/seo/jsonld'
@@ -24,10 +25,8 @@ const H2 =
 const TEXT = 'text-[17px] leading-[1.75] text-pretty text-neutral-700'
 const LINK =
   'text-brand-700 border-brand-700/30 hover:border-brand-700 tap-area inline-flex w-fit items-center gap-2 border-b pb-1 text-sm font-semibold transition-colors'
-const TH = 'bg-brand-800 px-4 py-3 text-left text-sm font-semibold text-white'
-const TD = 'border-border border-t px-4 py-3 text-neutral-700 tabular-nums'
 
-/** Wie viele Stadtteile oben und unten in der Preistabelle stehen. */
+/** Wie viele Stadtteile oben und unten in der Preisliste stehen. */
 const PRICE_ROWS_EACH_END = 5
 
 const SELLER_GUIDE_SLUG = {
@@ -129,21 +128,6 @@ export async function LocalSalePage({
   ]
 
   const rows = priceRows(data)
-  const renderRow = (entry: LocalSaleData['atlas']['entries'][number]) => (
-    <tr key={entry.district} className="even:bg-muted/50">
-      <th
-        scope="row"
-        className="border-border border-t px-4 py-3 text-left font-semibold text-neutral-900"
-      >
-        {entry.district}
-      </th>
-      <td className={TD}>
-        {n(entry.low)} – {n(entry.high)}
-      </td>
-      <td className={TD}>{n(entry.median)}</td>
-    </tr>
-  )
-
   const url = `${SITE.url}/${locale}/${page.slugs[locale]}`
   const hasCityHub = Boolean(getRouteById(`city:${page.city}`))
 
@@ -194,38 +178,15 @@ export async function LocalSalePage({
           ) : (
             <>
               <p className={TEXT}>{t('prices.intro', vars)}</p>
-              <div className="border-border overflow-x-auto border">
-                <table className="w-full min-w-[30rem] border-collapse text-[15px]">
-                  <caption className="sr-only">{t('prices.intro', vars)}</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col" className={TH}>
-                        {t('prices.district')}
-                      </th>
-                      <th scope="col" className={TH}>
-                        {t('prices.range')}
-                      </th>
-                      <th scope="col" className={TH}>
-                        {t('prices.median')}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {rows.top.map(renderRow)}
-                    {rows.hidden ? (
-                      <tr>
-                        <td
-                          colSpan={3}
-                          className="border-border text-muted-foreground border-t px-4 py-2.5 text-center text-sm"
-                        >
-                          {t('prices.gap', { count: rows.hidden })}
-                        </td>
-                      </tr>
-                    ) : null}
-                    {rows.bottom.map(renderRow)}
-                  </tbody>
-                </table>
-              </div>
+              <DistrictPriceList
+                top={rows.top}
+                bottom={rows.bottom}
+                gapLabel={rows.hidden ? t('prices.gap', { count: rows.hidden }) : null}
+                scale={{ low: data.atlas.low ?? 0, high: data.atlas.high ?? 0 }}
+                labels={{ range: t('prices.range'), median: t('prices.median') }}
+                intlLocale={locale === 'de' ? 'de-DE' : 'en-GB'}
+                ariaLabel={t('prices.intro', vars)}
+              />
               <p className="text-muted-foreground text-sm">
                 {t('prices.source', { count: formatNumber(data.atlas.sampleSize, locale) })}
               </p>

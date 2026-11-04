@@ -12,8 +12,6 @@ import { CONTAINER, SECTION_LINK } from '../home/section-shell'
 const H2 =
   'font-serif text-[2rem] leading-[1.08] font-medium tracking-[-0.02em] text-balance md:text-[2.6rem]'
 const BODY = 'text-muted-foreground mt-5 max-w-[66ch] text-[17px] leading-[1.7] text-pretty'
-const TH = 'bg-brand-800 px-4 py-3 text-sm font-semibold text-white'
-const TD = 'border-border border-t px-4 py-3 align-top text-neutral-700'
 
 export function MagazineIssue({ copy }: { copy: MagazinePageCopy['issue'] }) {
   if (copy.contents.length === 0 && copy.stories.length === 0) return null
@@ -24,28 +22,23 @@ export function MagazineIssue({ copy }: { copy: MagazinePageCopy['issue'] }) {
         {copy.contents.length > 0 ? (
           <>
             <h2 className={H2}>{copy.contentsTitle}</h2>
-            <div className="border-border bg-background mt-8 max-w-[56rem] overflow-x-auto border">
-              <table className="w-full border-collapse text-left text-[15px] leading-[1.6]">
-                <thead>
-                  <tr>
-                    <th scope="col" className={`${TH} w-24`}>
-                      {copy.contentsColumns.page}
-                    </th>
-                    <th scope="col" className={TH}>
-                      {copy.contentsColumns.topic}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {copy.contents.map((entry) => (
-                    <tr key={`${entry.page}-${entry.topic}`}>
-                      <td className={`${TD} font-mono tabular-nums`}>{entry.page}</td>
-                      <td className={TD}>{entry.topic}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <ol className="border-border mt-8 max-w-[56rem] border-y">
+              {copy.contents.map((entry) => (
+                <li
+                  key={`${entry.page}-${entry.topic}`}
+                  className="border-border grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-x-5 border-b py-4 last:border-b-0 md:grid-cols-[6rem_minmax(0,1fr)] md:py-5"
+                >
+                  <span className="text-brand-700 font-serif text-2xl leading-none tabular-nums md:text-3xl">
+                    <span className="sr-only">{copy.contentsColumns.page} </span>
+                    {entry.page}
+                  </span>
+                  <span className="font-serif text-lg leading-snug font-medium text-balance md:text-xl">
+                    <span className="sr-only">{copy.contentsColumns.topic}: </span>
+                    {entry.topic}
+                  </span>
+                </li>
+              ))}
+            </ol>
           </>
         ) : null}
 

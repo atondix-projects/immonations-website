@@ -2,6 +2,8 @@
   "Site": {
     "name": "Immonation",
     "mainNavigation": "Main navigation",
+    "callLabel": "Call us: {phone}",
+    "mailLabel": "Email {email}",
     "tagline": "Your real-estate partner in Zirndorf, Nuremberg, Fürth, and Erlangen",
     "description": "Immonation GmbH guides property owners in Zirndorf, Nuremberg, Fürth, Erlangen, and within a 60 km radius through the entire selling process – from a well-founded valuation to professional marketing to the notary appointment."
   },
@@ -1910,6 +1912,7 @@
   },
   "Audience": {
     "sellerCta": "Start your free valuation",
+    "sellerCtaShort": "Free valuation",
     "buyerCta": "Find a property",
     "iAmA": "I am a",
     "seller": "Seller",
@@ -1943,7 +1946,8 @@
       "playWithAudio": "Restart with sound",
       "videoLabel": "Personal website tour",
       "videoTitle": "Welcome to Immonation",
-      "videoFallback": "Your browser cannot play this introduction video."
+      "videoFallback": "Your browser cannot play this introduction video.",
+      "scrollHint": "Scroll"
     },
     "intro": {
       "title": "Real-estate advisory with local market knowledge and digital marketing strength.",
@@ -4928,6 +4932,7 @@
       "title": "Starting point, challenge, outcome",
       "text": "Three approved sales cases with concrete metrics — from a heritage apartment to a terrace home that never went online.",
       "soldLabel": "Sold",
+      "weeks": "{count, plural, one {# week} other {# weeks}}",
       "viewSold": "View all sold properties",
       "note": "More approved reference properties, including property photography, marketing figures, and sale results, are available in the gallery and on the detailed reference pages.",
       "labels": {
@@ -4943,7 +4948,7 @@
           "name": "Ms Hartmann",
           "kpis": [
             {
-              "value": "6 weeks",
+              "weeks": 6,
               "label": "to sold"
             },
             {
@@ -4967,7 +4972,7 @@
           "name": "Mr Sippel",
           "kpis": [
             {
-              "value": "12 weeks",
+              "weeks": 12,
               "label": "to sold"
             },
             {
@@ -4991,7 +4996,7 @@
           "name": "Ms Berthold",
           "kpis": [
             {
-              "value": "2 weeks",
+              "weeks": 2,
               "label": "to reserved"
             },
             {
@@ -6002,7 +6007,6 @@
     "callLabel": "Call: {phone}",
     "menuDescription": "All sections of the website, quick actions and the language switch.",
     "back": "Back to menu",
-    "topics": "{count} topics",
     "quickContact": "Contact",
     "quickAppointment": "Book a call",
     "language": "Language",

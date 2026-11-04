@@ -1,14 +1,13 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { GuideBlock, GuideLocale } from '@/content/guides'
+import { cn } from '@/lib/utils'
 import { getPriceAtlasGroup } from '@/lib/content/price-atlas'
+import { RecordList } from '@/components/site/content/record-list'
 
 const PARAGRAPH = 'text-[17px] leading-[1.75] text-pretty text-neutral-700'
-const TABLE_WRAP = 'border-border overflow-x-auto border'
-const TABLE = 'w-full min-w-[34rem] border-collapse text-left text-[15px] leading-[1.6]'
-const TH = 'bg-brand-800 px-4 py-3 text-sm font-semibold text-white'
-const TD = 'border-border border-t px-4 py-3 align-top text-neutral-700'
-const TD_FIRST = 'border-border border-t px-4 py-3 align-top font-semibold text-neutral-900'
+const EYEBROW = 'text-[11px] font-semibold tracking-[0.18em] uppercase text-brand-700'
+const ROW_TITLE = 'text-[17px] leading-[1.5] font-semibold text-neutral-900'
 
 function formatRange(low: number, high: number, locale: GuideLocale) {
   const format = new Intl.NumberFormat(locale === 'de' ? 'de-DE' : 'en-GB')
@@ -31,38 +30,38 @@ function PriceExtract({
   const { entries } = getPriceAtlasGroup('nuernberg', 'apartment')
   const rows = [...entries.slice(0, 2), ...entries.slice(-2)]
 
+  const groups = [rows.slice(0, 2), rows.slice(2)]
+
   return (
-    <figure className="flex flex-col gap-3">
-      <div className={TABLE_WRAP}>
-        <table className={TABLE}>
-          <caption className="sr-only">{block.caption}</caption>
-          <thead>
-            <tr>
-              <th scope="col" className={TH}>
-                {block.head[0]}
-              </th>
-              <th scope="col" className={TH}>
-                {block.head[1]}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((entry) => (
-              <tr key={entry.district} className="even:bg-muted/50">
-                <th scope="row" className={TD_FIRST}>
-                  {entry.district}
-                </th>
-                <td className={`${TD} tabular-nums`}>
+    <figure data-guide-table="price-extract" className="flex flex-col gap-3">
+      <figcaption className={EYEBROW}>{block.caption}</figcaption>
+      <div className="border-border border-y">
+        <div className="text-muted-foreground border-border flex justify-between gap-4 border-b py-2.5 text-xs font-semibold tracking-wide uppercase">
+          <span>{block.head[0]}</span>
+          <span>{block.head[1]}</span>
+        </div>
+        {groups.map((group, index) => (
+          <dl
+            key={group[0]?.district ?? index}
+            className={cn('border-border flex flex-col', index > 0 && 'border-t-4 border-double')}
+          >
+            {group.map((entry) => (
+              <div
+                key={entry.district}
+                className="border-border flex items-baseline justify-between gap-4 border-b py-4 last:border-b-0"
+              >
+                <dt className={ROW_TITLE}>{entry.district}</dt>
+                <dd className="font-serif text-xl leading-none whitespace-nowrap text-neutral-900 tabular-nums">
                   {formatRange(entry.low, entry.high, locale)}
-                </td>
-              </tr>
+                </dd>
+              </div>
             ))}
-          </tbody>
-        </table>
+          </dl>
+        ))}
       </div>
-      <figcaption className="text-muted-foreground text-sm leading-relaxed text-pretty">
+      <p className="text-muted-foreground text-sm leading-relaxed text-pretty">
         {block.note} {sourceLabel}
-      </figcaption>
+      </p>
     </figure>
   )
 }
@@ -103,39 +102,7 @@ export function GuideBlockView({
         </ol>
       )
     case 'table':
-      return (
-        <div className={TABLE_WRAP}>
-          <table className={TABLE}>
-            <caption className="sr-only">{block.caption}</caption>
-            <thead>
-              <tr>
-                {block.head.map((cell) => (
-                  <th key={cell} scope="col" className={TH}>
-                    {cell}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {block.rows.map((row) => (
-                <tr key={row[0]} className="even:bg-muted/50">
-                  {row.map((cell, index) =>
-                    index === 0 ? (
-                      <th key={cell} scope="row" className={TD_FIRST}>
-                        {cell}
-                      </th>
-                    ) : (
-                      <td key={`${row[0]}-${index}`} className={TD}>
-                        {cell}
-                      </td>
-                    ),
-                  )}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )
+      return <RecordList caption={block.caption} head={block.head} rows={block.rows} />
     case 'price-extract':
       return <PriceExtract block={block} locale={locale} sourceLabel={priceSourceLabel} />
     case 'quote':

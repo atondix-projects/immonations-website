@@ -47,7 +47,7 @@ export function ValuationPage({
       <section className="border-border relative overflow-hidden border-b">
         <div className="pointer-events-none absolute inset-0" aria-hidden>
           <Image
-            src="/images/generic/generic-aerial-townscape.webp"
+            src="/images/projects/aerial-townscape.webp"
             alt=""
             fill
             sizes="100vw"

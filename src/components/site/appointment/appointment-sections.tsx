@@ -1,56 +1,46 @@
 import Image from 'next/image'
+import { Clock } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { AppointmentPageCopy } from '@/content/appointment-page'
 import { FOUNDER } from '@/lib/content/founder'
 import { CONTAINER, SECTION_LINK } from '../home/section-shell'
 
 /**
- * Abschnitte der Seite „Erstgespräch anfragen" (Kundenvorlage 07.10.2026). Tabelle und
- * Listen bleiben echtes `<table>` / `<ol>` / `<ul>`, damit Crawler und Antwortmaschinen
+ * Abschnitte der Seite „Erstgespräch anfragen" (Kundenvorlage 07.10.2026). Formate und
+ * Listen bleiben echtes `<ul>` / `<ol>`, damit Crawler und Antwortmaschinen
  * die Struktur ohne JavaScript lesen.
  */
 
 const H2 =
   'font-serif text-[2rem] leading-[1.08] font-medium tracking-[-0.02em] text-balance md:text-[2.6rem]'
-const TH = 'bg-brand-800 px-4 py-3 text-sm font-semibold text-white'
-const TD = 'border-border border-t px-4 py-3 align-top text-neutral-700'
 
 export function AppointmentFormats({ copy }: { copy: AppointmentPageCopy['formats'] }) {
   return (
     <section className="py-16 md:py-20">
       <div className={CONTAINER}>
         <h2 className={H2}>{copy.title}</h2>
-        <div className="border-border mt-8 overflow-x-auto border">
-          <table className="w-full min-w-[34rem] border-collapse text-left text-[15px] leading-[1.6]">
-            <thead>
-              <tr>
-                <th scope="col" className={TH}>
-                  {copy.columns.format}
-                </th>
-                <th scope="col" className={TH}>
+        <ul className="mt-8 grid gap-px bg-neutral-900/10 sm:grid-cols-3">
+          {copy.rows.map((row) => (
+            <li key={row.format} className="bg-background flex flex-col p-6 md:p-8">
+              <article className="flex h-full flex-col">
+                <p className="text-brand-700 flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] uppercase">
+                  <Clock aria-hidden="true" className="size-3.5" />
+                  <span className="sr-only">{copy.columns.duration}: </span>
+                  {row.duration}
+                </p>
+                <h3 className="mt-4 font-serif text-2xl leading-[1.12] font-semibold tracking-[-0.02em] text-balance">
+                  {row.format}
+                </h3>
+                <p className="mt-5 text-[11px] font-semibold tracking-[0.18em] text-neutral-500 uppercase">
                   {copy.columns.idealFor}
-                </th>
-                <th scope="col" className={TH}>
-                  {copy.columns.duration}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {copy.rows.map((row) => (
-                <tr key={row.format} className="even:bg-muted/50">
-                  <th
-                    scope="row"
-                    className="border-border border-t px-4 py-3 align-top font-semibold text-neutral-900"
-                  >
-                    {row.format}
-                  </th>
-                  <td className={TD}>{row.idealFor}</td>
-                  <td className={`${TD} whitespace-nowrap`}>{row.duration}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                </p>
+                <p className="mt-1.5 text-[16px] leading-[1.65] text-pretty text-neutral-700">
+                  {row.idealFor}
+                </p>
+              </article>
+            </li>
+          ))}
+        </ul>
         <Link href={copy.link.href} className={`${SECTION_LINK} mt-6 inline-block`}>
           {copy.link.label}
         </Link>

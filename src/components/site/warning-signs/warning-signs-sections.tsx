@@ -4,15 +4,14 @@ import { CONTAINER, SECTION_LINK } from '../home/section-shell'
 
 /**
  * Abschnitte der Seite „Warnsignale beim Immobilienverkauf" (Kundenvorlage 07.10.2026).
- * Listen und Tabellen bleiben echtes `<ol>` / `<ul>` / `<table>`, damit Crawler und
- * Antwortmaschinen die Struktur ohne JavaScript lesen.
+ * Alles ist serverseitig gerenderte Semantik (`<ol>` / `<ul>` / `<dl>`, keine Tabellen),
+ * damit Crawler und Antwortmaschinen die Struktur ohne JavaScript lesen.
  */
 
 const H2 =
   'font-serif text-[2rem] leading-[1.08] font-medium tracking-[-0.02em] text-balance md:text-[2.6rem]'
 const BODY = 'text-muted-foreground mt-5 max-w-[66ch] text-[17px] leading-[1.7] text-pretty'
-const TH = 'bg-brand-800 px-4 py-3 text-sm font-semibold text-white'
-const TD = 'border-border border-t px-4 py-3 align-top text-neutral-700'
+const LABEL = 'text-brand-700 text-[11px] font-semibold tracking-[0.18em] uppercase'
 const LINK = `${SECTION_LINK} inline-block`
 
 export function WarningSignsPattern({ copy }: { copy: WarningSignsPageCopy['pattern'] }) {
@@ -48,41 +47,41 @@ export function WarningSignsStatements({ copy }: { copy: WarningSignsPageCopy['s
       <div className={CONTAINER}>
         <h2 className={H2}>{copy.title}</h2>
         <p className={BODY}>{copy.text}</p>
-        <div className="border-border bg-background mt-10 overflow-x-auto border">
-          <table className="w-full min-w-[56rem] border-collapse text-left text-[15px] leading-[1.6]">
-            <thead>
-              <tr>
-                <th scope="col" className={TH}>
-                  {copy.columns.sign}
-                </th>
-                <th scope="col" className={TH}>
-                  {copy.columns.statement}
-                </th>
-                <th scope="col" className={TH}>
-                  {copy.columns.scheme}
-                </th>
-                <th scope="col" className={TH}>
-                  {copy.columns.risk}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {copy.rows.map((row) => (
-                <tr key={row.sign} className="even:bg-muted/50">
-                  <th
-                    scope="row"
-                    className="border-border text-foreground border-t px-4 py-3 align-top font-semibold"
-                  >
-                    {row.sign}
-                  </th>
-                  <td className={`${TD} italic`}>{row.statement}</td>
-                  <td className={TD}>{row.scheme}</td>
-                  <td className={TD}>{row.risk}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ol className="mt-10 grid gap-4">
+          {copy.rows.map((row, index) => (
+            <li
+              key={row.sign}
+              className="border-border bg-background grid border md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+            >
+              <div className="p-6 md:p-8">
+                <span className="text-brand-700 font-mono text-xs tabular-nums" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 className="mt-3 font-serif text-xl leading-tight font-semibold tracking-[-0.015em] text-balance md:text-2xl">
+                  {row.sign}
+                </h3>
+                <p className="sr-only">{copy.columns.statement}</p>
+                <blockquote className="border-brand-600 mt-5 border-l-2 pl-4 font-serif text-[17px] leading-[1.55] text-neutral-700 italic">
+                  {row.statement}
+                </blockquote>
+              </div>
+              <dl className="border-border grid gap-6 border-t p-6 md:border-t-0 md:border-l md:p-8">
+                <div>
+                  <dt className={LABEL}>{copy.columns.scheme}</dt>
+                  <dd className="mt-2 text-[15px] leading-[1.65] text-pretty text-neutral-700">
+                    {row.scheme}
+                  </dd>
+                </div>
+                <div>
+                  <dt className={LABEL}>{copy.columns.risk}</dt>
+                  <dd className="text-foreground mt-2 text-[15px] leading-[1.65] text-pretty">
+                    {row.risk}
+                  </dd>
+                </div>
+              </dl>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )
@@ -120,28 +119,32 @@ export function WarningSignsComparison({ copy }: { copy: WarningSignsPageCopy['c
       <div className={CONTAINER}>
         <h2 className={H2}>{copy.title}</h2>
         <p className={BODY}>{copy.text}</p>
-        <div className="border-border mt-10 overflow-x-auto border">
-          <table className="w-full min-w-[34rem] border-collapse text-left text-[15px] leading-[1.6]">
-            <thead>
-              <tr>
-                <th scope="col" className={TH}>
-                  {copy.columns.dubious}
-                </th>
-                <th scope="col" className={TH}>
-                  {copy.columns.immonation}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {copy.rows.map((row) => (
-                <tr key={row.dubious} className="even:bg-muted/50">
-                  <td className={TD}>{row.dubious}</td>
-                  <td className={`${TD} text-foreground font-medium`}>{row.immonation}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="mt-10 hidden grid-cols-2 gap-px md:grid" aria-hidden="true">
+          <p className="bg-neutral-700 px-8 py-3 text-sm font-semibold text-white">
+            {copy.columns.dubious}
+          </p>
+          <p className="bg-brand-800 px-8 py-3 text-sm font-semibold text-white">
+            {copy.columns.immonation}
+          </p>
         </div>
+        <ul className="mt-10 grid gap-4 md:mt-px md:gap-px">
+          {copy.rows.map((row) => (
+            <li key={row.dubious} className="grid gap-px md:grid-cols-2">
+              <div className="border-border bg-muted/60 border p-6 md:border-0 md:px-8 md:py-6">
+                <p className={`${LABEL} md:sr-only`}>{copy.columns.dubious}</p>
+                <p className="mt-2 text-[15px] leading-[1.65] text-pretty text-neutral-600 md:mt-0">
+                  {row.dubious}
+                </p>
+              </div>
+              <div className="border-border border-l-brand-600 bg-background border border-l-2 p-6 md:border-0 md:border-l-2 md:px-8 md:py-6">
+                <p className={`${LABEL} md:sr-only`}>{copy.columns.immonation}</p>
+                <p className="text-foreground mt-2 text-[15px] leading-[1.65] font-medium text-pretty md:mt-0">
+                  {row.immonation}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
         <Link href={copy.link.href} className={`${LINK} mt-8`}>
           {copy.link.label}
         </Link>

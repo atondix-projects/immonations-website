@@ -8,12 +8,10 @@ import {
 } from '@/lib/content/market-insights'
 import { cn } from '@/lib/utils'
 
-const HEAD_CELL = 'text-muted-foreground px-3 pb-3 text-[12px] font-semibold first:pl-0'
-
 /**
- * House ranges pivoted to one row per city and type with the years as columns —
- * twelve rows instead of the 36 a flat list needs, and the latest year reads down
- * a single highlighted column.
+ * House ranges grouped per city. Each property type is one row: its name, then the
+ * years side by side as small figures, the latest year on a tinted ground. Three
+ * short columns fit at 375px, so nothing scrolls sideways.
  */
 export function HouseCorridorTable({
   locale,
@@ -30,69 +28,59 @@ export function HouseCorridorTable({
   const latest = Math.max(...years)
 
   return (
-    <div className={cn('overflow-x-auto', className)}>
-      <table className="w-full min-w-[620px] border-collapse text-left text-sm">
-        <caption className="text-muted-foreground pb-4 text-left text-[12.5px]">
-          {labels.unit}
-        </caption>
-        <thead>
-          <tr className="border-b border-neutral-900/80">
-            <th scope="col" className={HEAD_CELL}>
-              {labels.city}
-            </th>
-            <th scope="col" className={HEAD_CELL}>
-              {labels.propertyType}
-            </th>
-            {years.map((year) => (
-              <th
-                key={year}
-                scope="col"
-                className={cn(
-                  HEAD_CELL,
-                  'text-right tabular-nums',
-                  year === latest && 'text-brand-700',
-                )}
-              >
-                {year}
-              </th>
-            ))}
-          </tr>
-        </thead>
+    <div data-market-table="house-corridor" className={className}>
+      <p className="text-muted-foreground pb-4 text-[12.5px]">{labels.unit}</p>
+      <div className="grid gap-x-12 gap-y-px md:grid-cols-2">
         {groupByCity(HOUSING_MARKET).map((group) => (
-          <tbody key={group.key} className="border-border border-b">
-            {group.series.map((series, index) => (
-              <tr key={series.propertyType.de}>
-                {index === 0 ? (
-                  <th
-                    scope="rowgroup"
-                    rowSpan={group.series.length}
-                    className="py-3 pr-3 align-top font-serif text-[17px] font-medium"
-                  >
-                    {series.city[locale]}
-                  </th>
-                ) : null}
-                <td className="text-muted-foreground px-3 py-3">{series.propertyType[locale]}</td>
-                {years.map((year) => {
-                  const value = series.years.find((item) => item.year === year)
-                  return (
-                    <td
-                      key={year}
-                      className={cn(
-                        'px-3 py-3 text-right tabular-nums',
-                        year === latest
-                          ? 'bg-brand-50 text-foreground font-semibold'
-                          : 'text-muted-foreground',
-                      )}
-                    >
-                      {value ? formatThousandsRange(value.lowK, value.highK, locale) : '–'}
-                    </td>
-                  )
-                })}
-              </tr>
-            ))}
-          </tbody>
+          <article key={group.key} aria-label={`${labels.city}: ${group.series[0]?.city[locale]}`}>
+            <h4 className="border-b border-neutral-900/80 pb-3 font-serif text-[19px] font-medium">
+              {group.series[0]?.city[locale]}
+            </h4>
+            <ul>
+              {group.series.map((series) => (
+                <li key={series.propertyType.de} className="border-border border-b py-4">
+                  <p className="text-muted-foreground mb-2 text-[12px] font-semibold">
+                    {series.propertyType[locale]}
+                  </p>
+                  <dl className="flex gap-px">
+                    {years.map((year) => {
+                      const value = series.years.find((item) => item.year === year)
+                      return (
+                        <div
+                          key={year}
+                          className={cn(
+                            'min-w-0 flex-1 px-2.5 py-2',
+                            year === latest ? 'bg-brand-50' : 'bg-muted/50',
+                          )}
+                        >
+                          <dt
+                            className={cn(
+                              'text-[11px] font-semibold tabular-nums',
+                              year === latest ? 'text-brand-700' : 'text-muted-foreground',
+                            )}
+                          >
+                            {year}
+                          </dt>
+                          <dd
+                            className={cn(
+                              'mt-0.5 text-[13px] whitespace-nowrap tabular-nums sm:text-sm',
+                              year === latest
+                                ? 'text-foreground font-semibold'
+                                : 'text-muted-foreground',
+                            )}
+                          >
+                            {value ? formatThousandsRange(value.lowK, value.highK, locale) : '–'}
+                          </dd>
+                        </div>
+                      )
+                    })}
+                  </dl>
+                </li>
+              ))}
+            </ul>
+          </article>
         ))}
-      </table>
+      </div>
     </div>
   )
 }
@@ -117,70 +105,49 @@ export function DistrictTable({
   const scaleMax = Math.ceil(Math.max(...rows.map((row) => row.price)) / 100_000) * 100_000
 
   return (
-    <div className={cn('overflow-x-auto', className)}>
-      {/* No min-width: below sm the bars are hidden and three text columns fit, so the
-          sale price stays on screen instead of behind a horizontal scroll. */}
-      <table className="w-full border-collapse text-left text-[13px] sm:text-sm">
-        <thead>
-          <tr className="border-b border-neutral-900/80">
-            <th scope="col" className={HEAD_CELL}>
-              {labels.district}
-            </th>
-            <th scope="col" className={HEAD_CELL}>
-              {labels.propertyType}
-            </th>
-            <th scope="col" className={cn(HEAD_CELL, 'text-right')}>
-              {labels.salePrice}
-            </th>
-          </tr>
-        </thead>
-        {years.map((year) => (
-          <tbody key={year}>
-            <tr>
-              <th
-                scope="rowgroup"
-                colSpan={3}
-                className="text-brand-700 pt-6 pb-2 text-left text-[13px] font-semibold tabular-nums"
-              >
-                {year}
-              </th>
-            </tr>
+    <div data-market-table="district" className={className}>
+      {years.map((year) => (
+        <section key={year} aria-label={`${labels.salePrice} ${year}`}>
+          <h4 className="text-brand-700 pt-6 pb-2 text-[13px] font-semibold tabular-nums">
+            {year}
+          </h4>
+          <ul className="border-t border-neutral-900/80">
             {rows
               .filter((row) => row.year === year)
               .sort((a, b) => b.price - a.price)
               .map((row) => (
-                <tr
+                <li
                   key={`${row.district.de}-${row.propertyType.de}`}
-                  className="border-border border-t"
+                  className="border-border border-b py-3"
                 >
-                  <th scope="row" className="py-3 pr-3 font-semibold">
-                    {row.district[locale]}
-                  </th>
-                  <td className="text-muted-foreground px-2 py-3 sm:px-3">
-                    {row.propertyType[locale]}
-                  </td>
-                  <td className="py-3 pl-2 sm:pl-3">
-                    <span className="flex items-center justify-end gap-4">
-                      <span
-                        aria-hidden="true"
-                        className="bg-brand-100 relative hidden h-1.5 w-28 sm:block md:w-40"
-                      >
-                        {/* Datengetriebene Breite — einzige Inline-Style-Ausnahme, wie im Preisatlas. */}
-                        <span
-                          className="bg-brand-600 absolute inset-y-0 left-0"
-                          style={{ width: `${(row.price / scaleMax) * 100}%` }}
-                        />
-                      </span>
-                      <span className="text-right font-semibold whitespace-nowrap tabular-nums sm:min-w-[6.5rem]">
+                  <dl className="flex items-baseline justify-between gap-4">
+                    <div className="min-w-0">
+                      <dt className="sr-only">{labels.district}</dt>
+                      <dd className="text-sm font-semibold">{row.district[locale]}</dd>
+                      <dt className="sr-only">{labels.propertyType}</dt>
+                      <dd className="text-muted-foreground text-[12.5px]">
+                        {row.propertyType[locale]}
+                      </dd>
+                    </div>
+                    <div className="shrink-0 text-right">
+                      <dt className="sr-only">{labels.salePrice}</dt>
+                      <dd className="text-sm font-semibold whitespace-nowrap tabular-nums">
                         {formatCurrency(row.price, locale)}
-                      </span>
-                    </span>
-                  </td>
-                </tr>
+                      </dd>
+                    </div>
+                  </dl>
+                  <span aria-hidden="true" className="bg-brand-100 relative mt-2 block h-1">
+                    {/* Datengetriebene Breite — einzige Inline-Style-Ausnahme, wie im Preisatlas. */}
+                    <span
+                      className="bg-brand-600 absolute inset-y-0 left-0"
+                      style={{ width: `${(row.price / scaleMax) * 100}%` }}
+                    />
+                  </span>
+                </li>
               ))}
-          </tbody>
-        ))}
-      </table>
+          </ul>
+        </section>
+      ))}
     </div>
   )
 }

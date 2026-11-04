@@ -494,6 +494,15 @@ const DEFINITIONS: NavigationGroupDefinition[] = [
         '/contact',
         'map',
       ),
+      link(
+        'founder',
+        'Erman Karabacak',
+        'Erman Karabacak',
+        'Gründer & Geschäftsführer',
+        'Founder & managing director',
+        '/about/erman-karabacak',
+        'users',
+      ),
     ],
     footer: {
       text: text(

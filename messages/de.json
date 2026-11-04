@@ -2,6 +2,8 @@
   "Site": {
     "name": "Immonation",
     "mainNavigation": "Hauptnavigation",
+    "callLabel": "Rufen Sie uns an: {phone}",
+    "mailLabel": "E-Mail an {email}",
     "tagline": "Ihr Partner für Immobilien in Zirndorf, Nürnberg, Fürth und Erlangen",
     "description": "Die Immonation GmbH begleitet Eigentümer in Zirndorf, Nürnberg, Fürth, Erlangen und im Umkreis von 60 km durch den gesamten Verkaufsprozess – von der fundierten Wertermittlung über die professionelle Vermarktung bis zum Notartermin."
   },
@@ -1907,6 +1909,7 @@
   },
   "Audience": {
     "sellerCta": "Kostenlose Bewertung starten",
+    "sellerCtaShort": "Bewertung starten",
     "buyerCta": "Immobilie suchen",
     "iAmA": "Ich bin",
     "seller": "Verkäufer",
@@ -1940,7 +1943,8 @@
       "playWithAudio": "Film mit Ton starten",
       "videoLabel": "Persönliche Website-Tour",
       "videoTitle": "Willkommen bei Immonation",
-      "videoFallback": "Ihr Browser kann dieses Vorstellungsvideo nicht abspielen."
+      "videoFallback": "Ihr Browser kann dieses Vorstellungsvideo nicht abspielen.",
+      "scrollHint": "Scrollen"
     },
     "intro": {
       "title": "Immobilienberatung mit lokaler Marktkenntnis und digitaler Vermarktungsstärke.",
@@ -4934,6 +4938,7 @@
       "title": "Ausgangslage, Herausforderung, Ergebnis",
       "text": "Drei freigegebene Verkaufsfälle mit konkreten Kennzahlen – von der Denkmalwohnung bis zur Terrassenwohnung, die nie online ging.",
       "soldLabel": "Verkauft",
+      "weeks": "{count, plural, one {# Woche} other {# Wochen}}",
       "viewSold": "Alle verkauften Objekte ansehen",
       "note": "Weitere freigegebene Referenzobjekte mit Objektfotos, Vermarktungskennzahlen und Verkaufsergebnissen finden Sie in der Galerie und den ausführlichen Referenzseiten.",
       "labels": {
@@ -4949,7 +4954,7 @@
           "name": "Frau Hartmann",
           "kpis": [
             {
-              "value": "6 Wochen",
+              "weeks": 6,
               "label": "bis verkauft"
             },
             {
@@ -4973,7 +4978,7 @@
           "name": "Herr Sippel",
           "kpis": [
             {
-              "value": "12 Wochen",
+              "weeks": 12,
               "label": "bis verkauft"
             },
             {
@@ -4997,7 +5002,7 @@
           "name": "Frau Berthold",
           "kpis": [
             {
-              "value": "2 Wochen",
+              "weeks": 2,
               "label": "bis reserviert"
             },
             {
@@ -6008,7 +6013,6 @@
     "callLabel": "Anrufen: {phone}",
     "menuDescription": "Alle Bereiche der Website, Schnellzugriffe und Sprachwahl.",
     "back": "Zurück zum Menü",
-    "topics": "{count} Themen",
     "quickContact": "Kontakt",
     "quickAppointment": "Termin buchen",
     "language": "Sprache",

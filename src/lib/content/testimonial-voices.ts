@@ -12,12 +12,15 @@
  *   Google-Bewertung und der Bestand nennen eine Eigentumswohnung in Schwabach;
  *   sie steht deshalb unter Wohnungsverkauf und „nach privatem Verkaufsversuch".
  * - Viktor Emter nennt die Vorlage mit „Terrassenwohnung Fürth". Das deckt sich
- *   weder mit dem Referenzkatalog (Zirndorf) noch mit einer Referenz; Ort und
- *   Referenzlink bleiben offen, bis der Kunde das bestätigt.
+ *   weder mit dem Referenzkatalog (Zirndorf) noch mit einer Referenz; der Ort
+ *   bleibt offen, „Zur Referenz" führt auf die Referenzübersicht (bestätigt
+ *   2026-11-04).
  */
 
+import type { NavigationHref } from '@/content/navigation'
 import { REFERENCE_RECORDS, type ReferenceId } from '@/lib/content/references'
 import { getCuratedReview, GOOGLE_PROFILE, type DisplayReview } from '@/lib/content/google-reviews'
+import { isReferenceStoryId, REFERENCE_STORIES_ANCHOR } from '@/lib/content/reference-stories'
 import { storyForReference, type StoryId } from '@/lib/content/testimonials'
 
 export const VOICE_SITUATIONS = [
@@ -64,6 +67,8 @@ type VoiceRecord = {
   /** Ortsname, wie er in beiden Sprachen erscheint; `null` = nicht belegt. */
   place: string | null
   quote: VoiceQuoteSource
+  /** Kein einzelnes Objekt bestätigt, „Zur Referenz" führt auf die Übersicht. */
+  referenceOverview?: true
 }
 
 const VOICES: readonly VoiceRecord[] = [
@@ -74,6 +79,7 @@ const VOICES: readonly VoiceRecord[] = [
     propertyTypes: ['apartment'],
     place: null,
     quote: { kind: 'curated', reviewId: 'viktor-emter' },
+    referenceOverview: true,
   },
   {
     id: 'sandra-boerschlein',
@@ -148,6 +154,11 @@ export type ResolvedVoice = Omit<VoiceRecord, 'quote'> & {
   review: DisplayReview | null
   /** Referenz genau dieses Objekts — nur bei bestätigter Zuordnung. */
   referenceId: ReferenceId | null
+  /**
+   * Ziel von „Zur Referenz": Detailseite der Referenz, sonst die Kundengeschichte
+   * derselben Person auf der Referenzseite, sonst die Übersicht; `null` = kein Link.
+   */
+  referenceHref: NavigationHref | null
 }
 
 /**
@@ -186,14 +197,28 @@ function reviewFor(record: VoiceRecord): ResolvedVoice['review'] {
   return null
 }
 
+function referenceHrefFor(
+  quote: VoiceQuoteSource,
+  overview: boolean,
+  referenceId: ReferenceId | null,
+): NavigationHref | null {
+  if (referenceId) return { pathname: '/references/[slug]', params: { slug: referenceId } }
+  if (quote.kind === 'story' && isReferenceStoryId(quote.storyId)) {
+    return { pathname: '/references', hash: REFERENCE_STORIES_ANCHOR }
+  }
+  return overview ? '/references' : null
+}
+
 export function listTestimonialVoices(): ResolvedVoice[] {
   return VOICES.map((record) => {
-    const { quote, ...rest } = record
+    const { quote, referenceOverview, ...rest } = record
+    const referenceId = referenceFor(record)
     return {
       ...rest,
       quoteSource: quote,
       review: reviewFor(record),
-      referenceId: referenceFor(record),
+      referenceId,
+      referenceHref: referenceHrefFor(quote, referenceOverview === true, referenceId),
     }
   })
 }

@@ -253,9 +253,13 @@ export function storyForLocation(slug: string): StoryId | null {
  * wenn feststeht, dass die Person dieses Objekt verkauft hat — Andreas Gugel
  * ist der Verkäufer des Gewerbegrundstücks Carl-Benz-Straße in Zirndorf. Die
  * Straße bleibt wie bei allen Referenzen aus dem öffentlichen Text heraus.
+ * Markus Burkhardt (Weiherhof) und Sandra Börschlein (Abenberger Straße) hat
+ * Andreas am 2026-11-04 bestätigt.
  */
 const REFERENCE_STORIES: Partial<Record<ReferenceId, StoryId>> = {
   'zirndorf-carl-benz': 'andreas-gugel',
+  'zirndorf-gartenwohnung': 'markus-burkhardt',
+  'schwabach-abenberger': 'sandra-boerschlein',
 }
 
 export function storyForReference(id: ReferenceId): StoryId | null {

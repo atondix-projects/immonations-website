@@ -7,6 +7,13 @@ export const REFERENCE_STORY_IDS = ['frau-hartmann', 'herr-sippel', 'frau-bertho
 
 export type ReferenceStoryId = (typeof REFERENCE_STORY_IDS)[number]
 
+/** Anker der Kundengeschichten auf der Referenzseite — Kundenstimmen verlinken dorthin. */
+export const REFERENCE_STORIES_ANCHOR = 'kundengeschichten'
+
+export function isReferenceStoryId(id: string): id is ReferenceStoryId {
+  return (REFERENCE_STORY_IDS as readonly string[]).includes(id)
+}
+
 const REFERENCE_STORY_MEDIA: Record<
   ReferenceStoryId,
   {
@@ -42,6 +49,16 @@ const REFERENCE_STORY_MEDIA: Record<
   },
 }
 
+/**
+ * KPI wie in `ReferencesPage.stories.items`: Freitext oder eine Wochenzahl, die erst
+ * beim Rendern über `stories.weeks` (ICU-Plural, „1 Woche" / „2 Wochen") Text wird.
+ */
+export type ReferenceStoryKpiSource = { label: string } & ({ value: string } | { weeks: number })
+
+export type ReferenceStoryItemSource = Omit<ReferenceStoryItem, 'kpis'> & {
+  kpis: ReferenceStoryKpiSource[]
+}
+
 export type ReferenceStoryItem = {
   id: ReferenceStoryId
   type: string
@@ -66,10 +83,22 @@ export function referenceStoryPropertyAlt(id: ReferenceStoryId, locale: 'de' | '
   return REFERENCE_STORY_MEDIA[id].propertyAlt[locale]
 }
 
-export function listReferenceStories(items: ReferenceStoryItem[]): ReferenceStoryItem[] {
+/**
+ * Stories in fixed order, with week KPIs rendered through `formatWeeks` so a single
+ * week reads „1 Woche" rather than „1 Wochen".
+ */
+export function listReferenceStories(
+  items: ReferenceStoryItemSource[],
+  formatWeeks: (count: number) => string,
+): ReferenceStoryItem[] {
   const byId = new Map(items.map((item) => [item.id, item]))
   return REFERENCE_STORY_IDS.flatMap((id) => {
     const item = byId.get(id)
-    return item ? [item] : []
+    if (!item) return []
+    const kpis = item.kpis.map((kpi) => ({
+      label: kpi.label,
+      value: 'weeks' in kpi ? formatWeeks(kpi.weeks) : kpi.value,
+    }))
+    return [{ ...item, kpis }]
   })
 }

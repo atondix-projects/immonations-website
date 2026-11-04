@@ -27,8 +27,20 @@ test('mobile menu sheet is complete, scrollable, dismissible and navigates', asy
   await expect(menuNav.getByRole('button', { name: /Immonation/ })).toBeVisible()
   await expect(drawer.getByText('Kundenbereich')).toHaveCount(0)
   // Level 2: a group opens, Escape steps back before it closes the sheet.
+  // Level 1 previews what each group holds instead of a bare item count.
+  await expect(
+    menuNav.getByRole('button', { name: /Bewertung · Ablauf · Objektarten/ }),
+  ).toBeVisible()
   await menuNav.getByRole('button', { name: /Ich will verkaufen/ }).click()
   await expect(menuNav.getByRole('link', { name: /Was ist meine Immobilie wert/ })).toBeVisible()
+  // Level 2 is a featured card plus labelled sections, not one long list.
+  await expect(menuNav.getByRole('region', { name: 'Nach Objektart verkaufen' })).toBeVisible()
+  await expect(
+    menuNav
+      .getByRole('region', { name: 'Nach Objektart verkaufen' })
+      .getByRole('link', { name: 'Mehrfamilienhaus verkaufen' }),
+  ).toBeVisible()
+  await expect(menuNav.getByRole('region', { name: 'Leistungen' })).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(drawer).toBeVisible()
   await expect(menuNav.getByRole('button', { name: /Ich will kaufen/ })).toBeVisible()

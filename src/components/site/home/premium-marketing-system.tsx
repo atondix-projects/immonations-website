@@ -127,16 +127,16 @@ const SERVICE_ICONS: Record<MarketingServiceId, LucideIcon> = {
  * das fruehere Linienraster als Flaeche.
  */
 const SERVICE_BACKDROPS: Record<MarketingServiceId, string> = {
-  system: '/images/generic/generic-aerial-house-garage.webp',
-  valuation: '/images/generic/generic-aerial-gable-house.webp',
-  intake: '/images/generic/generic-living-dining-staircase.webp',
-  floorplans: '/images/generic/generic-apartment-facade.webp',
-  media: '/images/generic/generic-sandstone-house-exterior.webp',
-  tour: '/images/generic/generic-aerial-house-pool.webp',
-  visualisation: '/images/generic/generic-apartment-balconies.webp',
-  listing: '/images/generic/generic-house-carport-exterior.webp',
-  visibility: '/images/generic/generic-aerial-apartment-complex.webp',
-  qualification: '/images/generic/generic-aerial-house-alt.webp',
+  system: '/images/projects/aerial-house-garage.webp',
+  valuation: '/images/projects/aerial-gable-house.webp',
+  intake: '/images/projects/living-dining-staircase.webp',
+  floorplans: '/images/projects/apartment-facade.webp',
+  media: '/images/projects/sandstone-house-exterior.webp',
+  tour: '/images/projects/aerial-house-pool.webp',
+  visualisation: '/images/projects/apartment-balconies.webp',
+  listing: '/images/projects/house-carport-exterior.webp',
+  visibility: '/images/projects/aerial-apartment-complex.webp',
+  qualification: '/images/projects/aerial-house-alt.webp',
 }
 
 function ServiceBlueprint({

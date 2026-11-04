@@ -103,9 +103,9 @@ export async function TestimonialVideoGrid({
                   <blockquote className="mt-4 text-[15px] leading-[1.65] text-pretty">
                     “{story.quote}”
                   </blockquote>
-                  {voice.referenceId ? (
+                  {voice.referenceHref ? (
                     <Link
-                      href={{ pathname: '/references/[slug]', params: { slug: voice.referenceId } }}
+                      href={voice.referenceHref}
                       className="text-brand-700 hover:text-brand-800 mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold transition-colors max-lg:min-h-11 max-lg:pt-3"
                     >
                       {t('voice.reference')}

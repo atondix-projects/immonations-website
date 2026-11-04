@@ -49,10 +49,10 @@ const PROPERTY_ICONS = [House, Building2, Map, ChartNoAxesCombined] as const
  * würde hier ein konkretes Kundenobjekt behaupten, das mit dem Ratgeber nichts zu tun hat.
  */
 const PROPERTY_TYPE_IMAGES: Record<string, string> = {
-  'sell-house': '/images/generic/generic-house-carport-exterior.webp',
-  'sell-apartment': '/images/generic/generic-apartment-balconies.webp',
-  'sell-land': '/images/generic/generic-aerial-building-plot.webp',
-  'sell-apartment-building': '/images/generic/generic-apartment-facade.webp',
+  'sell-house': '/images/projects/house-carport-exterior.webp',
+  'sell-apartment': '/images/projects/apartment-balconies.webp',
+  'sell-land': '/images/projects/aerial-building-plot.webp',
+  'sell-apartment-building': '/images/projects/apartment-facade.webp',
 }
 
 /**

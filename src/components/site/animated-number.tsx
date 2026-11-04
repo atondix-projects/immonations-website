@@ -1,6 +1,13 @@
 'use client'
 
-import { useEffect, useRef, type ComponentPropsWithoutRef } from 'react'
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+} from 'react'
 import { useLocale } from 'next-intl'
 import { useInView, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
 import { cn } from '@/lib/utils'
@@ -41,6 +48,17 @@ function parseStatNumber(raw: string): ParsedNumber | null {
   return { value, decimalPlaces, suffix }
 }
 
+/**
+ * `false` renders every number below it as a constant — no count-up. Used for the
+ * clone tracks of endless marquees, so a tile that loops back into view a second
+ * time does not count up again.
+ */
+const CountUpContext = createContext(true)
+
+export function StaticNumbers({ children }: { children: ReactNode }) {
+  return <CountUpContext.Provider value={false}>{children}</CountUpContext.Provider>
+}
+
 type AnimatedNumberProps = Omit<ComponentPropsWithoutRef<'span'>, 'children'> & {
   /** Display string from messages, e.g. `300+` or `4,9`. */
   value: string
@@ -61,6 +79,7 @@ function formatLocaleNumber(value: number, locale: string, decimalPlaces: number
  */
 export function AnimatedNumber({ value, delay = 0, className, ...props }: AnimatedNumberProps) {
   const locale = useLocale()
+  const countUp = useContext(CountUpContext)
   const parsed = parseStatNumber(value)
 
   if (!parsed) {
@@ -82,6 +101,7 @@ export function AnimatedNumber({ value, delay = 0, className, ...props }: Animat
         decimalPlaces={parsed.decimalPlaces}
         delay={delay}
         locale={locale}
+        animate={countUp}
         className="tracking-[inherit] text-inherit"
       />
       {/* `whitespace-pre`: in inline-flex fällt das führende Leerzeichen von
@@ -98,6 +118,15 @@ export function AnimatedNumber({ value, delay = 0, className, ...props }: Animat
 /**
  * Locale-aware ticker. The registry NumberTicker hardcodes `en-US` and dark text;
  * this keeps the same spring motion but formats with the active site locale.
+ *
+ * Crawler contract: the element's text is the final value — in the server HTML and
+ * in the live DOM, before, during and after the count. The count is drawn purely
+ * visually: while it runs, the real text is faded out and the moving value is shown
+ * through `::after { content: attr(data-count) }`. Generated content is not part of
+ * `textContent`/`innerText`, so a JS-rendering crawler (Googlebot, LLM scrapers)
+ * that snapshots mid-animation or before the element scrolls into view still reads
+ * the end value, never `0`. The final width also reserves the space, so the suffix
+ * does not shift while the digits climb.
  */
 function LocaleNumberTicker({
   value,
@@ -106,6 +135,7 @@ function LocaleNumberTicker({
   delay = 0,
   decimalPlaces = 0,
   locale,
+  animate = true,
   className,
 }: {
   value: number
@@ -114,6 +144,8 @@ function LocaleNumberTicker({
   delay?: number
   decimalPlaces?: number
   locale: string
+  /** `false` (see `StaticNumbers`) shows the final value without counting. */
+  animate?: boolean
   className?: string
 }) {
   const ref = useRef<HTMLSpanElement>(null)
@@ -125,76 +157,59 @@ function LocaleNumberTicker({
   const isInView = useInView(ref, { once: true, margin: '0px' })
   const prefersReducedMotion = useReducedMotion()
   const intlLocale = locale === 'de' ? 'de-DE' : 'en-US'
+  const counts = animate && !prefersReducedMotion
+  const formattedValue = formatLocaleNumber(value, intlLocale, decimalPlaces)
 
-  // Server-HTML trägt den Endwert (Crawler, kein JS). Im Browser auf den
-  // Startwert zurücksetzen, damit die Zahl nicht erst steht und dann auf 0 springt.
+  // Mount: show the start value visually only. The text node keeps the end value.
   useEffect(() => {
-    if (!prefersReducedMotion && ref.current) {
-      ref.current.textContent = formatLocaleNumber(
-        direction === 'down' ? value : startValue,
-        intlLocale,
-        decimalPlaces,
-      )
-    }
+    const element = ref.current
+    if (!counts || !element) return
+    element.dataset.count = formatLocaleNumber(
+      direction === 'down' ? value : startValue,
+      intlLocale,
+      decimalPlaces,
+    )
+    element.dataset.counting = ''
     // Nur beim Mounten — danach führt die Feder.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
-    let timer: ReturnType<typeof setTimeout> | null = null
-
-    if (prefersReducedMotion) {
-      if (ref.current)
-        ref.current.textContent = formatLocaleNumber(value, intlLocale, decimalPlaces)
-    } else if (isInView) {
-      timer = setTimeout(() => {
-        motionValue.set(direction === 'down' ? startValue : value)
-      }, delay * 1000)
-    }
-
-    return () => {
-      if (timer !== null) clearTimeout(timer)
-    }
-  }, [
-    motionValue,
-    isInView,
-    delay,
-    value,
-    direction,
-    startValue,
-    prefersReducedMotion,
-    intlLocale,
-    decimalPlaces,
-  ])
+    if (!counts || !isInView) return
+    const timer = setTimeout(() => {
+      motionValue.set(direction === 'down' ? startValue : value)
+    }, delay * 1000)
+    return () => clearTimeout(timer)
+  }, [motionValue, isInView, delay, value, direction, startValue, counts])
 
   useEffect(() => {
-    if (prefersReducedMotion) {
-      if (ref.current) {
-        ref.current.textContent = formatLocaleNumber(value, intlLocale, decimalPlaces)
-      }
+    const element = ref.current
+    if (!counts) {
+      // Reduced motion switched on mid-count: drop the overlay, show the real text.
+      if (element) delete element.dataset.counting
       return
     }
 
+    const target = direction === 'down' ? startValue : value
     return springValue.on('change', (latest) => {
-      if (ref.current) {
-        ref.current.textContent = formatLocaleNumber(
-          Number(latest.toFixed(decimalPlaces)),
-          intlLocale,
-          decimalPlaces,
-        )
-      }
+      if (!ref.current) return
+      const rounded = Number(latest.toFixed(decimalPlaces))
+      ref.current.dataset.count = formatLocaleNumber(rounded, intlLocale, decimalPlaces)
+      if (rounded === target) delete ref.current.dataset.counting
     })
-  }, [springValue, decimalPlaces, intlLocale, prefersReducedMotion, value])
-
-  const formattedValue = formatLocaleNumber(value, intlLocale, decimalPlaces)
+  }, [springValue, decimalPlaces, intlLocale, counts, value, direction, startValue])
 
   return (
     <span
       ref={ref}
       aria-hidden="true"
-      className={cn('inline-block tracking-wider tabular-nums', className)}
+      className={cn(
+        'group/count relative inline-block tracking-wider tabular-nums',
+        'data-counting:after:absolute data-counting:after:inset-y-0 data-counting:after:left-0 data-counting:after:whitespace-nowrap data-counting:after:content-[attr(data-count)]',
+        className,
+      )}
     >
-      {formattedValue}
+      <span className="group-data-counting/count:opacity-0">{formattedValue}</span>
     </span>
   )
 }

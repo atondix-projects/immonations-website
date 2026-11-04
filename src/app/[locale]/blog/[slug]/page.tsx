@@ -23,6 +23,7 @@ import { ImmonationMark } from '@/components/site/brand/immonation-mark'
 import { ArticleToc } from '@/components/site/blog/article-toc'
 import { ReadingProgress } from '@/components/site/blog/reading-progress'
 import { ArticleVideo } from '@/components/site/blog/article-video'
+import { MdxTable } from '@/components/site/blog/mdx-table'
 import { ReferenceProofRail } from '@/components/site/references/reference-proof-rail'
 import type { VideoDialogLabels } from '@/components/site/video-dialog'
 import { article, breadcrumbList, faqPage } from '@/lib/seo/jsonld'
@@ -148,28 +149,8 @@ function createMdxComponents({
         decoding="async"
       />
     ),
-    table: (props: React.TableHTMLAttributes<HTMLTableElement>) => (
-      <div
-        className="border-border my-8 overflow-x-auto border"
-        tabIndex={0}
-        role="region"
-        aria-label="Tabelle"
-      >
-        <table className="w-full min-w-[36rem] border-collapse text-left" {...props} />
-      </div>
-    ),
-    th: (props: React.ThHTMLAttributes<HTMLTableCellElement>) => (
-      <th
-        className="border-border bg-muted/70 border-b px-4 py-3 font-mono text-[11px] tracking-[0.14em] uppercase"
-        {...props}
-      />
-    ),
-    td: (props: React.TdHTMLAttributes<HTMLTableCellElement>) => (
-      <td
-        className="border-border text-foreground/85 border-b px-4 py-3 align-top text-[15px] leading-relaxed"
-        {...props}
-      />
-    ),
+    /* Markdown-Tabellen werden zur RecordList (siehe MdxTable) — kein <table>. */
+    table: MdxTable,
     code: (props: React.HTMLAttributes<HTMLElement>) => (
       <code className="bg-muted rounded-sm px-1.5 py-0.5 font-mono text-[0.9em]" {...props} />
     ),

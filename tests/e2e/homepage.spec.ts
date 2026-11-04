@@ -239,6 +239,47 @@ test('homepage statistics show their final values with reduced motion', async ({
   await expect(rating).toContainText('4,9 / 5')
 })
 
+test('count-up numbers keep their final value in the DOM text while animating', async ({
+  page,
+}) => {
+  await page.goto('/de')
+
+  // Crawlers that run JS read textContent/innerText; the moving digits live in
+  // `::after`, so the text must already be the end value before anything scrolls in.
+  await expect(page.locator('[data-count]').first()).toBeAttached()
+  const texts = await page
+    .locator('[data-count]')
+    .evaluateAll((nodes) =>
+      nodes.map((node) => ({ text: node.textContent ?? '', label: node.parentElement?.ariaLabel })),
+    )
+  expect(texts.length).toBeGreaterThan(0)
+  for (const { text, label } of texts) {
+    expect(label?.startsWith(text)).toBe(true)
+  }
+})
+
+test('review-portal marquee counts up only on the real track, never on its loop copy', async ({
+  page,
+}) => {
+  await page.goto('/de/bewertungen')
+
+  const region = page.locator('[role="region"]').filter({ has: page.locator('ul[inert]') })
+  // Hydrated: the real track has its counters armed.
+  await expect(region.locator('ul:not([aria-hidden]) [data-count]').first()).toBeAttached()
+  const copy = region.locator('ul[aria-hidden="true"]')
+  await expect(copy.locator('span.tabular-nums').first()).toBeAttached()
+  await expect(copy.locator('[data-count]')).toHaveCount(0)
+})
+
+test('header shows the Impressum phone number as a call link', async ({ page }) => {
+  await page.goto('/de')
+
+  // Mobile carries it in the main row, lg+ in the utility row — exactly one is visible.
+  const phone = page.locator('header a[href="tel:+4991121283890"]:visible')
+  await expect(phone).toBeVisible()
+  await expect(phone).toContainText('0911 / 212 838 90')
+})
+
 test('homepage staging teaser compares a labelled original and links to the staging page', async ({
   page,
 }) => {

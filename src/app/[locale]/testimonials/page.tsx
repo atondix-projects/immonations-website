@@ -115,7 +115,7 @@ export default async function TestimonialsPage({
       date: voice.review ? formatReviewDate(voice.review, language) : null,
       // Video-Interviews verweisen auf die Videosektion dieser Seite.
       sourceHref: voice.review?.sourceUrl ?? (medium === 'video' ? `#${VIDEO_ANCHOR}` : null),
-      referenceSlug: voice.referenceId,
+      referenceHref: voice.referenceHref,
       // Originalbewertungen erscheinen im deutschen Wortlaut, auch auf /en.
       quoteLang: voice.review ? 'de' : undefined,
     }

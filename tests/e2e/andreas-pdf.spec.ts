@@ -536,7 +536,7 @@ for (const viewport of VIEWPORTS) {
     await expect(report).toHaveCount(1)
     await expect(report.locator('[data-market-trend] article')).toHaveCount(3)
     await expect(report.locator('[data-market-factor]')).toHaveCount(6)
-    await expect(report.locator('table')).toHaveCount(2)
+    await expect(report.locator('[data-market-table]')).toHaveCount(2)
     await expect(report.getByRole('link', { name: /immobilien-preisatlas/i })).toBeVisible()
     await expect(page.locator('[data-site-footer]')).toHaveCount(1)
     await expect(page.locator('body')).not.toContainText(/Stand:? September(?: 2026)?/i)
@@ -725,7 +725,8 @@ test('PDF-G-09 serves the guide pages as server-rendered HTML with FAQ schema', 
 
     expect(response.ok()).toBe(true)
     expect(html).toContain(heading)
-    expect(html).toMatch(/<table[\s>]/)
+    expect(html).toContain('data-guide-table=')
+    expect(html).not.toMatch(/<table[\s>]/)
     expect(html).toContain('"@type":"FAQPage"')
     expect(html).toContain('"@type":"BreadcrumbList"')
   }

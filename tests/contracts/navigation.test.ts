@@ -49,6 +49,7 @@ describe('navigation contract', () => {
         'partners',
         'referrers-company',
         'contact',
+        'founder',
       ],
     ])
   })
