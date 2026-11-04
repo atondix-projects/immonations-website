@@ -51,6 +51,7 @@ export const SELL_IN_INSOLVENCY: GuideDefinition = {
               kind: 'table',
               caption: 'Freihändiger Verkauf und Zwangsversteigerung im Vergleich',
               head: ['', 'Freihändiger Verkauf', 'Zwangsversteigerung'],
+              tones: [null, 'pro', 'con'],
               rows: [
                 [
                   'Erlös',
@@ -181,6 +182,7 @@ export const SELL_IN_INSOLVENCY: GuideDefinition = {
               kind: 'table',
               caption: 'Private sale and forced auction compared',
               head: ['', 'Private sale', 'Forced auction'],
+              tones: [null, 'pro', 'con'],
               rows: [
                 [
                   'Proceeds',
