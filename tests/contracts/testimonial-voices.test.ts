@@ -37,6 +37,19 @@ describe('testimonial voices', () => {
     expect(linked).toEqual({
       'andreas-gugel': 'zirndorf-carl-benz',
       'markus-biegel': 'fuerth-mehrfamilienhaus',
+      // Bestätigt 2026-11-04.
+      'markus-burkhardt': 'zirndorf-gartenwohnung',
+      'sandra-boerschlein': 'schwabach-abenberger',
+    })
+  })
+
+  it('gives every video voice a reference link target', () => {
+    const hrefs = Object.fromEntries(voices.map((voice) => [voice.id, voice.referenceHref]))
+    expect(hrefs['viktor-emter']).toBe('/references')
+    expect(hrefs['herr-sippel']).toEqual({ pathname: '/references', hash: 'kundengeschichten' })
+    expect(hrefs['sandra-boerschlein']).toEqual({
+      pathname: '/references/[slug]',
+      params: { slug: 'schwabach-abenberger' },
     })
   })
 
