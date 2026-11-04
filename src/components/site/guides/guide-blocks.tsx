@@ -102,7 +102,14 @@ export function GuideBlockView({
         </ol>
       )
     case 'table':
-      return <RecordList caption={block.caption} head={block.head} rows={block.rows} />
+      return (
+        <RecordList
+          caption={block.caption}
+          head={block.head}
+          rows={block.rows}
+          tones={block.tones}
+        />
+      )
     case 'price-extract':
       return <PriceExtract block={block} locale={locale} sourceLabel={priceSourceLabel} />
     case 'quote':

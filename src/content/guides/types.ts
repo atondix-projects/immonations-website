@@ -19,6 +19,11 @@ export type GuideBlock =
       caption: string
       head: readonly string[]
       rows: readonly (readonly string[])[]
+      /**
+       * Optional je Spalte (parallel zu `head`): markiert Pro-/Contra-Spalten, die in der
+       * Vergleichsmatrix ein Vorteil-/Risiko-Symbol bekommen.
+       */
+      tones?: readonly ('pro' | 'con' | null)[]
     }
   /** Ausschnitt des Preisatlas: teuerste und günstigste Lagen einer Stadt. */
   | { kind: 'price-extract'; caption: string; head: readonly [string, string]; note: string }

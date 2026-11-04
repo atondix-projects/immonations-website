@@ -37,6 +37,7 @@ export const SELL_WHEN_RELOCATING: GuideDefinition = {
               kind: 'table',
               caption: 'Erst verkaufen, erst kaufen oder Brückenfinanzierung im Vergleich',
               head: ['Variante', 'Vorteil', 'Risiko'],
+              tones: [null, 'pro', 'con'],
               rows: [
                 [
                   'Erst verkaufen',
@@ -149,6 +150,7 @@ export const SELL_WHEN_RELOCATING: GuideDefinition = {
               kind: 'table',
               caption: 'Selling first, buying first or bridging finance compared',
               head: ['Option', 'Advantage', 'Risk'],
+              tones: [null, 'pro', 'con'],
               rows: [
                 [
                   'Sell first',

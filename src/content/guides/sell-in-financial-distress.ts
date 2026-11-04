@@ -48,6 +48,7 @@ export const SELL_IN_FINANCIAL_DISTRESS: GuideDefinition = {
               kind: 'table',
               caption: 'Rechtzeitiger Verkauf und Zwangsversteigerung im Vergleich',
               head: ['', 'Rechtzeitiger Verkauf', 'Zwangsversteigerung'],
+              tones: [null, 'pro', 'con'],
               rows: [
                 ['Preis', 'Marktpreis durch gezielte Vermarktung', 'Häufig deutlich darunter'],
                 [
@@ -161,6 +162,7 @@ export const SELL_IN_FINANCIAL_DISTRESS: GuideDefinition = {
               kind: 'table',
               caption: 'A timely sale and a forced auction compared',
               head: ['', 'Timely sale', 'Forced auction'],
+              tones: [null, 'pro', 'con'],
               rows: [
                 ['Price', 'Market price through targeted marketing', 'Often well below'],
                 [
