@@ -2,6 +2,7 @@
 
 import { Pause, Play } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
+import { StaticNumbers } from '@/components/site/animated-number'
 import { cn } from '@/lib/utils'
 
 /** Copies needed so the row never runs out on wide screens (10 cards × ~18 rem each). */
@@ -51,7 +52,9 @@ export function ReviewPortalMarquee({
               copy > 0 && 'motion-reduce:hidden',
             )}
           >
-            {children}
+            {/* Only the real track counts up; the loop copy shows constant values,
+                so a rating that scrolls into view a second time does not count again. */}
+            {copy > 0 ? <StaticNumbers>{children}</StaticNumbers> : children}
           </ul>
         ))}
       </div>
