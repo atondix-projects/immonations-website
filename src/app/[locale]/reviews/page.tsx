@@ -115,8 +115,6 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
             description: t('metadata.description', {
               rating: ratingLabel,
             }),
-            ratingValue: rating,
-            reviewCount,
             sameAs: listReviewPortalUrls(),
           }),
           faqPage(faq),

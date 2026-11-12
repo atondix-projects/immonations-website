@@ -58,8 +58,9 @@ const MOVED_PAGES = [
 /**
  * Adressen der bisherigen Website (Baukasten, nur Deutsch), eindeutig zugeordnet laut
  * `docs/seo/weiterleitungen-altseite.csv` — Quelle: deren Sitemap plus Internet Archive.
- * Offene Zeilen der Liste (Mietverwaltung, Neubauprojekt Brunn, Partner) und die
- * Vorschläge (Unternehmen, Immobilienpreise) kommen erst nach Abstimmung dazu.
+ * Unternehmen und regionaler Preisvergleich sind nach Inhaltsabgleich zugeordnet.
+ * Mietverwaltung entfällt laut Nutzerentscheidung (410-Handler); Neubauprojekt
+ * Brunn und Partner bleiben offene Archiv-Zuordnungen.
  * Ohne eigenen Eintrag würde next-intl `/faq` nur mit 307 auf `/de/faq` schicken.
  * Varianten mit Schrägstrich (`/kontakt/`) kürzt Next vorab per 308, dann greift der 301.
  */
@@ -73,6 +74,8 @@ const OLD_SITE_PAGES = [
   { source: '/karriere', destination: '/de/karriere' },
   { source: '/immobilienverkauf-mit-der-immonation-gmbh', destination: '/de/verkaufen' },
   { source: '/immobilienmakler-nuernberg-das-sind-wir', destination: '/de/ueber' },
+  { source: '/unternehmen', destination: '/de/gruppe' },
+  { source: '/immobilienpreise-nuernberg-furth-erlangen', destination: '/de/preisatlas' },
   { source: '/virtuelle-immobilienbesichtigung', destination: '/de/virtuell' },
   { source: '/finanzierung', destination: '/de/finanzierung' },
   { source: '/faq', destination: '/de/faq' },
@@ -85,6 +88,15 @@ const OLD_SITE_PAGES = [
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host' as const, value: 'immonationgmbh.sites.atondix.de' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+    ]
+  },
   async redirects() {
     return [...MOVED_PAGES, ...OLD_SITE_PAGES].map((entry) => ({
       ...entry,

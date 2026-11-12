@@ -12,6 +12,9 @@
 - [KI-Visualisierung und Home Staging](https://www.immonationgmbh.de/de/ki-visualisierung-home-staging) · [AI visualisation and home staging](https://www.immonationgmbh.de/en/ai-visualisation-home-staging)
 - [Social Media und Video](https://www.immonationgmbh.de/de/social) · [Social media and video](https://www.immonationgmbh.de/en/social)
 - [Aktuelle Angebote](https://www.immonationgmbh.de/de/angebote) · [Current properties](https://www.immonationgmbh.de/en/properties)
+- [Aktive Suchkunden](https://www.immonationgmbh.de/de/suchkunden) · [Active buyers](https://www.immonationgmbh.de/en/active-buyers)
+- [Wohnfläche und Grundrisse](https://www.immonationgmbh.de/de/wohnflaeche) · [Living area and floor plans](https://www.immonationgmbh.de/en/living-area)
+- [Virtuelle Besichtigung](https://www.immonationgmbh.de/de/virtuell) · [Virtual viewing](https://www.immonationgmbh.de/en/virtual-viewing)
 - [Suchauftrag anlegen](https://www.immonationgmbh.de/de/suchauftrag) · [Place a search request](https://www.immonationgmbh.de/en/search-request)
 - [Baufinanzierung](https://www.immonationgmbh.de/de/finanzierung) · [Property financing](https://www.immonationgmbh.de/en/financing)
 - [Immobilienpreise und Trends](https://www.immonationgmbh.de/de/marktdaten) · [Property prices and trends](https://www.immonationgmbh.de/en/market-data)
@@ -19,6 +22,8 @@
 - [Städte und Stadtteile](https://www.immonationgmbh.de/de/staedte) · [Cities and districts](https://www.immonationgmbh.de/en/cities)
 - [Bodenrichtwert](https://www.immonationgmbh.de/de/bodenrichtwert) · [Standard land value](https://www.immonationgmbh.de/en/land-value)
 - [Ratgeber und News](https://www.immonationgmbh.de/de/news) · [Guides and news](https://www.immonationgmbh.de/en/news)
+- [Downloads](https://www.immonationgmbh.de/de/downloads) · [Downloads EN](https://www.immonationgmbh.de/en/downloads)
+- [REVIER Magazin](https://www.immonationgmbh.de/de/magazin) · [REVIER magazine](https://www.immonationgmbh.de/en/magazine)
 - [Immobilienlexikon A–Z](https://www.immonationgmbh.de/de/lexikon) · [Property glossary A–Z](https://www.immonationgmbh.de/en/glossary)
 - [FAQ](https://www.immonationgmbh.de/de/faq) · [FAQ EN](https://www.immonationgmbh.de/en/faq)
 - [Wer ist Immonation?](https://www.immonationgmbh.de/de/ueber) · [Who is Immonation?](https://www.immonationgmbh.de/en/about)
@@ -91,9 +96,8 @@
 ## Struktur
 
 - Objektarten: `/de/objektart/{slug}` ↔ `/en/property-type/{slug}`
-- Verkaufsanlässe: Hub `/de/nischen` ↔ `/en/selling-situations`; jeder Anlass hat eine eigene Ratgeber-URL (siehe „Meine Situation“ und Ratgeber oben). Unter `/de/nische/{slug}` ↔ `/en/selling-situation/{slug}` stehen nur noch `trennung`/`separation`, `erbfall`/`inheritance`, `sanierung`/`renovation` und `kapitalanlage`/`investment-property`, jeweils mit Canonical auf den passenden Ratgeber; alle übrigen früheren Slugs leiten per 301 auf die neue Seite weiter.
+- Verkaufsanlässe: Hub `/de/nischen` ↔ `/en/selling-situations`; die kanonischen Ratgeber stehen unter „Meine Situation“ und „Ratgeber“. Ältere Kurzseiten und umgezogene URLs sind keine zusätzlichen Inhaltsquellen.
 - Städte: `/de/stadt/{slug}` ↔ `/en/city/{slug}`
-- Stadtteile: `/de/stadtteil/{stadt}/{stadtteil}` ↔ `/en/district/{city}/{district}`
 - Objekte: `/de/objekt/{slug}` ↔ `/en/property/{slug}`
 - Kundenstimmen: `/de/kundenstimmen` ↔ `/en/testimonials`
 - Einzelne Stimmen: `/de/stimme/{slug}` ↔ `/en/testimonial/{slug}`

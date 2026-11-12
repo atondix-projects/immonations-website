@@ -10,6 +10,7 @@ import { routing } from '@/i18n/routing'
 import {
   getAdjacentPosts,
   getPost,
+  getPostAuthor,
   getPostAlternates,
   listAllPosts,
   readingTimeMinutes,
@@ -64,7 +65,12 @@ export async function generateMetadata({
     title: post.title,
     description: post.description,
     image: post.cover,
+    article: {
+      publishedTime: post.date,
+      authors: [getPostAuthor(post).authorName],
+    },
     localizedPaths,
+    availableLocales: Object.keys(alternates) as (typeof routing.locales)[number][],
   })
 }
 
@@ -215,7 +221,7 @@ export default async function BlogPostPage({
       description: post.description,
       datePublished: post.date,
       image: post.cover,
-      authorName: post.author,
+      ...getPostAuthor(post),
     }),
     ...(post.faqs?.length ? [faqPage(post.faqs)] : []),
   ]

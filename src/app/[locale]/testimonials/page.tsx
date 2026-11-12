@@ -32,6 +32,7 @@ import {
   type ResolvedVoice,
 } from '@/lib/content/testimonial-voices'
 import type { TestimonialStory } from '@/lib/content/testimonials'
+import { PUBLIC_TESTIMONIALS } from '@/lib/content/public-testimonials'
 import { breadcrumbList, faqPage } from '@/lib/seo/jsonld'
 import { listReferencesByPropertyType } from '@/lib/content/references'
 import { buildMetadata } from '@/lib/seo/metadata'
@@ -207,6 +208,15 @@ export default async function TestimonialsPage({
             <Link href="/reviews" className={INLINE_LINK}>
               {t('links.reviews')}
             </Link>
+            {PUBLIC_TESTIMONIALS.map((testimonial) => (
+              <Link
+                key={testimonial.slug}
+                href={{ pathname: '/testimonials/[slug]', params: { slug: testimonial.slug } }}
+                className={INLINE_LINK}
+              >
+                {testimonial.name}
+              </Link>
+            ))}
             <Link href="/references" className={INLINE_LINK}>
               {t('links.references')}
             </Link>

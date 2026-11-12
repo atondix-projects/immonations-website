@@ -42,7 +42,7 @@ export async function generateMetadata({
   return buildMetadata({
     locale,
     path: `/locations/${slug}`,
-    title: location.title,
+    title: location.metaTitle,
     description: location.description,
     localizedPaths: {
       de: localizePath('/locations/[slug]', 'de').replace('[slug]', slug),

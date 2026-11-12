@@ -1,0 +1,3256 @@
+{
+  "auditDate": "2026-11-13",
+  "scope": "Initial launch keyword optimization of existing content; no historical organic performance inferred.",
+  "limitations": [
+    "20 bounded web-search queries; no standardized localized Google/Maps rank capture",
+    "No GSC, Keyword Planner, search volume, difficulty or conversion data",
+    "Search results demonstrate page/intent examples only, not demand magnitude or guaranteed rankings",
+    "No additional app routes or publication requested by this research"
+  ],
+  "legacyMapping": "keyword-map.json",
+  "pageCount": 276,
+  "priorityOwnership": {
+    "Immobilienmakler Nürnberg": "/de",
+    "Immobilie verkaufen Nürnberg": "/de/verkaufen",
+    "Immobilienbewertung Nürnberg": "/de/bewertung",
+    "Nürnberg Stadtteile Immobilienmarkt": "/de/stadt/nuernberg"
+  },
+  "sources": [
+    {
+      "id": "old-home",
+      "url": "https://www.immonationgmbh.de/",
+      "purpose": "Historical intended regional agent/seller/valuation positioning; no ranking evidence"
+    },
+    {
+      "id": "old-sell",
+      "url": "https://www.immonationgmbh.de/immobilienverkauf-mit-der-immonation-gmbh",
+      "purpose": "Historical seller services and service area"
+    },
+    {
+      "id": "old-prices",
+      "url": "https://www.immonationgmbh.de/immobilienpreise-nuernberg-furth-erlangen",
+      "purpose": "Historical multi-city market-price intent"
+    },
+    {
+      "id": "old-management",
+      "url": "https://www.immonationgmbh.de/mietverwaltung",
+      "purpose": "Historically advertised separate rental-management service"
+    },
+    {
+      "id": "serp-nuremberg",
+      "url": "https://www.immonuernberg.de/immobilie-verkaufen/",
+      "purpose": "Example first-party regional seller service result"
+    },
+    {
+      "id": "serp-fuerth",
+      "url": "https://www.weisser-immobilien.de/",
+      "purpose": "Example first-party local agent service result"
+    },
+    {
+      "id": "serp-erlangen",
+      "url": "https://www.assmakler.com/immobilie-verkaufen-erlangen.xhtml",
+      "purpose": "Example first-party local seller page"
+    },
+    {
+      "id": "serp-zirndorf",
+      "url": "https://www.bdz-zirndorf.de/leistungen/immobilie-verkaufen/",
+      "purpose": "Example first-party local seller page"
+    },
+    {
+      "id": "serp-schwabach",
+      "url": "https://www.silbernest-nuernberg.de/immobilienmakler/schwabach",
+      "purpose": "Example first-party city hub covering agent + selling + valuation"
+    },
+    {
+      "id": "serp-forchheim",
+      "url": "https://immo-roessler.de/",
+      "purpose": "Example first-party Forchheim local agent positioning"
+    },
+    {
+      "id": "serp-valuation",
+      "url": "https://my-home.de/",
+      "purpose": "Example first-party regional valuation-service result"
+    },
+    {
+      "id": "serp-apartment-fuerth",
+      "url": "https://www.maja-prenzel.immobilien/wohnung-verkaufen-fuerth/",
+      "purpose": "Example first-party city×property-type seller page"
+    },
+    {
+      "id": "serp-apartment-forchheim",
+      "url": "https://sandyhellrung-immobilien.de/regionen/immobilienmaklerin-forchheim/wohnung-verkaufen-forchheim/",
+      "purpose": "Example first-party Forchheim apartment seller page"
+    },
+    {
+      "id": "serp-house-erlangen",
+      "url": "https://www.ulrichs-immobilien.de/hausverkauf/",
+      "purpose": "Example first-party house seller service in Erlangen"
+    },
+    {
+      "id": "serp-mfh",
+      "url": "https://sedatum.com/mehrfamilienhaus-verkaufen-nuernberg.html",
+      "purpose": "Example first-party apartment-building/off-market seller page"
+    },
+    {
+      "id": "serp-discreet",
+      "url": "https://www.immopartner.de/eigentuemer/verkaufen/wohnung/diskreter-verkauf/",
+      "purpose": "Example first-party discreet-sale service result"
+    },
+    {
+      "id": "serp-floor-area",
+      "url": "https://www.bauexperts-nuernberg.de/beratung-und-begutachtung/wohnflaechenberechnung",
+      "purpose": "Example first-party local floor-area service result"
+    },
+    {
+      "id": "serp-english",
+      "url": "https://www.engelvoelkers.com/de/en/shops/nuernberg-zentrum",
+      "purpose": "Example first-party English Nuremberg estate-agent service result"
+    },
+    {
+      "id": "serp-schwabach-official",
+      "url": "https://www.schwabach.de/de/detail.html?company_id=887",
+      "purpose": "Official city listing of local estate agent observed in Q05"
+    }
+  ],
+  "queries": [
+    {
+      "id": "Q01",
+      "query": "Immobilienmakler Nürnberg Immobilie verkaufen",
+      "sourceId": "serp-nuremberg",
+      "assessment": "Observed relevant first-party service page in search sample; no position or volume claim"
+    },
+    {
+      "id": "Q02",
+      "query": "Immobilienmakler Fürth Haus verkaufen",
+      "sourceId": "serp-fuerth",
+      "assessment": "Observed relevant first-party service page in search sample; no position or volume claim"
+    },
+    {
+      "id": "Q03",
+      "query": "Immobilienmakler Erlangen Immobilie verkaufen",
+      "sourceId": "serp-erlangen",
+      "assessment": "Observed relevant first-party service page in search sample; no position or volume claim"
+    },
+    {
+      "id": "Q04",
+      "query": "Immobilienmakler Zirndorf Haus verkaufen",
+      "sourceId": "serp-zirndorf",
+      "assessment": "Observed relevant first-party service page in search sample; no position or volume claim"
+    },
+    {
+      "id": "Q05",
+      "query": "Immobilienmakler Schwabach",
+      "sourceId": "serp-schwabach-official",
+      "assessment": "Observed relevant first-party service page in search sample; no position or volume claim"
+    },
+    {
+      "id": "Q06",
+      "query": "Immobilienmakler Forchheim",
+      "sourceId": "serp-forchheim",
+      "assessment": "Observed relevant first-party service page in search sample; no position or volume claim"
+    },
+    {
+      "id": "Q07",
+      "query": "Immobilienbewertung Nürnberg kostenlos",
+      "sourceId": "serp-valuation",
+      "assessment": "Observed relevant first-party service page in search sample; no position or volume claim"
+    },
+    {
+      "id": "Q08",
+      "query": "Immobilienbewertung Zirndorf Fürth Erlangen",
+      "sourceId": "serp-valuation",
+      "assessment": "Observed relevant first-party service page in search sample; no position or volume claim"
+    },
+    {
+      "id": "Q09",
+      "query": "Haus verkaufen Nürnberg",
+      "sourceId": null,
+      "assessment": "Mixed seller-service and buyer-listing sample; existing Nuremberg house page supported by project plan, not a separate demand claim"
+    },
+    {
+      "id": "Q10",
+      "query": "Wohnung verkaufen Fürth",
+      "sourceId": "serp-apartment-fuerth",
+      "assessment": "Observed relevant first-party service page in search sample; no position or volume claim"
+    },
+    {
+      "id": "Q11",
+      "query": "Haus verkaufen Erlangen",
+      "sourceId": null,
+      "assessment": "Mixed/noisy result sample; no demand or page-expansion inference made"
+    },
+    {
+      "id": "Q12",
+      "query": "Wohnung verkaufen Zirndorf",
+      "sourceId": null,
+      "assessment": "Mixed/noisy result sample; no demand or page-expansion inference made"
+    },
+    {
+      "id": "Q13",
+      "query": "Haus verkaufen Schwabach",
+      "sourceId": "serp-schwabach",
+      "assessment": "Observed relevant first-party service page in search sample; no position or volume claim"
+    },
+    {
+      "id": "Q14",
+      "query": "Wohnung verkaufen Forchheim",
+      "sourceId": "serp-apartment-forchheim",
+      "assessment": "Observed relevant first-party service page in search sample; no position or volume claim"
+    },
+    {
+      "id": "Q15",
+      "query": "Grundstück verkaufen Forchheim",
+      "sourceId": null,
+      "assessment": "Mixed/noisy result sample; no demand or page-expansion inference made"
+    },
+    {
+      "id": "Q16",
+      "query": "Mehrfamilienhaus verkaufen Nürnberg",
+      "sourceId": "serp-mfh",
+      "assessment": "Observed relevant first-party service page in search sample; no position or volume claim"
+    },
+    {
+      "id": "Q17",
+      "query": "Wohnflächenberechnung Nürnberg",
+      "sourceId": "serp-floor-area",
+      "assessment": "Observed relevant first-party service page in search sample; no position or volume claim"
+    },
+    {
+      "id": "Q18",
+      "query": "Immobilie diskret verkaufen Nürnberg",
+      "sourceId": "serp-discreet",
+      "assessment": "Observed relevant first-party service page in search sample; no position or volume claim"
+    },
+    {
+      "id": "Q19",
+      "query": "estate agent Nuremberg sell property English speaking",
+      "sourceId": "serp-english",
+      "assessment": "Observed relevant first-party service page in search sample; no position or volume claim"
+    },
+    {
+      "id": "Q20",
+      "query": "Haus verkaufen Erlangen Makler",
+      "sourceId": "serp-house-erlangen",
+      "assessment": "Observed relevant first-party service page in search sample; no position or volume claim"
+    }
+  ],
+  "cityCoverage": [
+    {
+      "city": "nuernberg",
+      "name": "Nürnberg",
+      "agent": {
+        "owner": "/de",
+        "status": "covered"
+      },
+      "genericSelling": {
+        "owner": "/de/verkaufen",
+        "status": "covered; strengthen metadata"
+      },
+      "valuation": {
+        "owner": "/de/bewertung",
+        "status": "regional service owner; use city context without creating near-duplicate valuation URLs"
+      },
+      "house": {
+        "owner": "/de/haus-verkaufen-nuernberg",
+        "status": "dedicated published type×city page"
+      },
+      "apartment": {
+        "owner": "/de/wohnung-verkaufen-nuernberg",
+        "status": "dedicated published type×city page"
+      },
+      "land": {
+        "owner": "/de/grundstueck-verkaufen-nuernberg",
+        "status": "dedicated published type×city page"
+      },
+      "apartmentBuilding": {
+        "owner": "/de/objektart/mehrfamilienhaus",
+        "status": "regional service; city modifier secondary only"
+      }
+    },
+    {
+      "city": "fuerth",
+      "name": "Fürth",
+      "agent": {
+        "owner": "/de/stadt/fuerth",
+        "status": "covered"
+      },
+      "genericSelling": {
+        "owner": "/de/stadt/fuerth",
+        "status": "secondary intent on existing agent hub"
+      },
+      "valuation": {
+        "owner": "/de/bewertung",
+        "status": "regional service owner; use city context without creating near-duplicate valuation URLs"
+      },
+      "house": {
+        "owner": "/de/haus-verkaufen-fuerth",
+        "status": "dedicated published type×city page"
+      },
+      "apartment": {
+        "owner": "/de/wohnung-verkaufen-fuerth",
+        "status": "dedicated published type×city page"
+      },
+      "land": {
+        "owner": "/de/grundstueck-verkaufen-fuerth",
+        "status": "dedicated published type×city page"
+      },
+      "apartmentBuilding": {
+        "owner": "/de/objektart/mehrfamilienhaus",
+        "status": "regional service; city modifier secondary only"
+      }
+    },
+    {
+      "city": "erlangen",
+      "name": "Erlangen",
+      "agent": {
+        "owner": "/de/stadt/erlangen",
+        "status": "covered"
+      },
+      "genericSelling": {
+        "owner": "/de/stadt/erlangen",
+        "status": "secondary intent on existing agent hub"
+      },
+      "valuation": {
+        "owner": "/de/bewertung",
+        "status": "regional service owner; use city context without creating near-duplicate valuation URLs"
+      },
+      "house": {
+        "owner": "/de/haus-verkaufen-erlangen",
+        "status": "dedicated published type×city page"
+      },
+      "apartment": {
+        "owner": "/de/wohnung-verkaufen-erlangen",
+        "status": "dedicated published type×city page"
+      },
+      "land": {
+        "owner": "/de/grundstueck-verkaufen-erlangen",
+        "status": "dedicated published type×city page"
+      },
+      "apartmentBuilding": {
+        "owner": "/de/objektart/mehrfamilienhaus",
+        "status": "regional service; city modifier secondary only"
+      }
+    },
+    {
+      "city": "zirndorf",
+      "name": "Zirndorf",
+      "agent": {
+        "owner": "/de/stadt/zirndorf",
+        "status": "covered"
+      },
+      "genericSelling": {
+        "owner": "/de/stadt/zirndorf",
+        "status": "secondary intent on existing agent hub"
+      },
+      "valuation": {
+        "owner": "/de/bewertung",
+        "status": "regional service owner; use city context without creating near-duplicate valuation URLs"
+      },
+      "house": {
+        "owner": "/de/haus-verkaufen-zirndorf",
+        "status": "dedicated published type×city page"
+      },
+      "apartment": {
+        "owner": "/de/wohnung-verkaufen-zirndorf",
+        "status": "dedicated published type×city page"
+      },
+      "land": {
+        "owner": "/de/grundstueck-verkaufen-zirndorf",
+        "status": "dedicated published type×city page"
+      },
+      "apartmentBuilding": {
+        "owner": "/de/objektart/mehrfamilienhaus",
+        "status": "regional service; city modifier secondary only"
+      }
+    },
+    {
+      "city": "schwabach",
+      "name": "Schwabach",
+      "agent": {
+        "owner": "/de/stadt/schwabach",
+        "status": "covered"
+      },
+      "genericSelling": {
+        "owner": "/de/stadt/schwabach",
+        "status": "secondary intent on existing agent hub"
+      },
+      "valuation": {
+        "owner": "/de/bewertung",
+        "status": "regional service owner; use city context without creating near-duplicate valuation URLs"
+      },
+      "house": {
+        "owner": "/de/stadt/schwabach",
+        "status": "secondary coverage; no dedicated type URL"
+      },
+      "apartment": {
+        "owner": "/de/stadt/schwabach",
+        "status": "secondary coverage; no dedicated type URL"
+      },
+      "land": {
+        "owner": "/de/stadt/schwabach",
+        "status": "city hub + regional land guide; no dedicated type URL"
+      },
+      "apartmentBuilding": {
+        "owner": "/de/objektart/mehrfamilienhaus",
+        "status": "regional service; city modifier secondary only"
+      }
+    },
+    {
+      "city": "forchheim",
+      "name": "Forchheim",
+      "agent": {
+        "owner": null,
+        "status": "future opportunity; no new page in current scope",
+        "support": [
+          "/de/haus-verkaufen-forchheim",
+          "/de/wohnung-verkaufen-forchheim",
+          "/de/preisatlas",
+          "/de/staedte"
+        ]
+      },
+      "genericSelling": {
+        "owner": null,
+        "status": "supported by house/apartment sales pages; generic city intent has no dedicated owner"
+      },
+      "valuation": {
+        "owner": "/de/bewertung",
+        "status": "regional service owner; use city context without creating near-duplicate valuation URLs"
+      },
+      "house": {
+        "owner": "/de/haus-verkaufen-forchheim",
+        "status": "dedicated published type×city page"
+      },
+      "apartment": {
+        "owner": "/de/wohnung-verkaufen-forchheim",
+        "status": "dedicated published type×city page"
+      },
+      "land": {
+        "owner": "/de/objektart/grundstueck",
+        "status": "regional fallback; Forchheim local route remains phased without sourced land values"
+      },
+      "apartmentBuilding": {
+        "owner": "/de/objektart/mehrfamilienhaus",
+        "status": "regional service; city modifier secondary only"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "routeId": "home",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de",
+      "primaryKeyword": "Immobilienmakler Nürnberg",
+      "secondaryKeywords": ["Makler Nürnberg", "Immobilienmakler Nürnberg Verkauf"],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-agent",
+      "researchBasis": "Launch intent and existing-content review; representative query samples where recorded"
+    },
+    {
+      "routeId": "home",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en",
+      "primaryKeyword": "estate agent Nuremberg",
+      "secondaryKeywords": ["real estate agent Nuremberg", "sell property Nuremberg agent"],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-agent",
+      "researchBasis": "Launch intent and existing-content review; representative query samples where recorded"
+    },
+    {
+      "routeId": "valuation",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/bewertung",
+      "primaryKeyword": "Immobilienbewertung Nürnberg",
+      "secondaryKeywords": [
+        "kostenlose Immobilienbewertung Nürnberg",
+        "Immobilienbewertung Fürth",
+        "Immobilienbewertung Erlangen",
+        "Immobilienbewertung Zirndorf",
+        "Haus bewerten",
+        "Wohnung bewerten"
+      ],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Launch intent and existing-content review; representative query samples where recorded"
+    },
+    {
+      "routeId": "valuation",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/valuation",
+      "primaryKeyword": "property valuation Nuremberg",
+      "secondaryKeywords": [
+        "free property valuation Nuremberg",
+        "property appraisal Nuremberg region"
+      ],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Launch intent and existing-content review; representative query samples where recorded"
+    },
+    {
+      "routeId": "price-atlas",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/preisatlas",
+      "primaryKeyword": "Immobilien Preisatlas Nürnberg Stadtteile",
+      "secondaryKeywords": [],
+      "intent": "informational / data lookup",
+      "cluster": "market",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "price-atlas",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/price-atlas",
+      "primaryKeyword": "Nuremberg district property price atlas",
+      "secondaryKeywords": [],
+      "intent": "informational / data lookup",
+      "cluster": "market",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "sell",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/verkaufen",
+      "primaryKeyword": "Immobilie verkaufen Nürnberg",
+      "secondaryKeywords": [
+        "Immobilienverkauf Nürnberg",
+        "Immobilie verkaufen Metropolregion Nürnberg"
+      ],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Launch intent and existing-content review; representative query samples where recorded"
+    },
+    {
+      "routeId": "sell",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell",
+      "primaryKeyword": "sell property Nuremberg",
+      "secondaryKeywords": [
+        "selling property Nuremberg region",
+        "estate agent property sale Nuremberg"
+      ],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Launch intent and existing-content review; representative query samples where recorded"
+    },
+    {
+      "routeId": "selling-situations",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/nischen",
+      "primaryKeyword": "Immobilie verkaufen besondere Situationen",
+      "secondaryKeywords": [],
+      "intent": "informational / topic navigation",
+      "cluster": "information-hub",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "selling-situations",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/selling-situations",
+      "primaryKeyword": "property selling situations",
+      "secondaryKeywords": [],
+      "intent": "informational / topic navigation",
+      "cluster": "information-hub",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "living-area",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/wohnflaeche",
+      "primaryKeyword": "Wohnflächenberechnung Nürnberg",
+      "secondaryKeywords": [
+        "Grundriss erstellen Nürnberg",
+        "Wohnflächenberechnung Immobilienverkauf"
+      ],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Launch intent and existing-content review; representative query samples where recorded"
+    },
+    {
+      "routeId": "living-area",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/living-area",
+      "primaryKeyword": "floor area calculation Nuremberg",
+      "secondaryKeywords": ["floor plans Nuremberg", "living area measurement property sale"],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Launch intent and existing-content review; representative query samples where recorded"
+    },
+    {
+      "routeId": "buyer-search",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/suchkunden",
+      "primaryKeyword": "Immobilie diskret verkaufen Nürnberg",
+      "secondaryKeywords": [
+        "diskreter Immobilienverkauf Nürnberg",
+        "Off Market Immobilienverkauf",
+        "Käufer für Immobilie finden",
+        "Suchkunden Immobilien Nürnberg"
+      ],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Launch intent and existing-content review; representative query samples where recorded"
+    },
+    {
+      "routeId": "buyer-search",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/active-buyers",
+      "primaryKeyword": "sell property discreetly Nuremberg",
+      "secondaryKeywords": [
+        "off market property sale Nuremberg",
+        "matched property buyers Nuremberg"
+      ],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Launch intent and existing-content review; representative query samples where recorded"
+    },
+    {
+      "routeId": "virtual-tour",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/virtuell",
+      "primaryKeyword": "360 Grad Rundgang Immobilie Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "virtual-tour",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/virtual-viewing",
+      "primaryKeyword": "360 virtual property tour Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "ai",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/ki",
+      "primaryKeyword": "Immonation Immobilien KI",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "ai",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/ai",
+      "primaryKeyword": "Immonation property AI",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "warning-signs",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/warnsignale-immobilienverkauf",
+      "primaryKeyword": "unseriöse Immobilienmakler erkennen",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "warning-signs",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/property-sale-warning-signs",
+      "primaryKeyword": "unreliable estate agent warning signs",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "referrers",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/tippgeber",
+      "primaryKeyword": "Immobilien Tippgeber Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "referrers",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/referrers",
+      "primaryKeyword": "property referral Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "appointment",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/termin",
+      "primaryKeyword": "Immonation Beratungstermin",
+      "secondaryKeywords": [],
+      "intent": "transactional / contact or appointment",
+      "cluster": "contact",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "appointment",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/appointment",
+      "primaryKeyword": "Immonation consultation appointment",
+      "secondaryKeywords": [],
+      "intent": "transactional / contact or appointment",
+      "cluster": "contact",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "properties",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/angebote",
+      "primaryKeyword": "Immobilien kaufen Nürnberg",
+      "secondaryKeywords": [
+        "Haus kaufen Nürnberg",
+        "Wohnung kaufen Nürnberg",
+        "Immobilienangebote Nürnberg Region"
+      ],
+      "intent": "transactional / property search",
+      "cluster": "buyers",
+      "researchBasis": "Launch intent and existing-content review; representative query samples where recorded"
+    },
+    {
+      "routeId": "properties",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/properties",
+      "primaryKeyword": "property for sale Nuremberg",
+      "secondaryKeywords": ["buy property Nuremberg", "houses apartments for sale Nuremberg"],
+      "intent": "transactional / property search",
+      "cluster": "buyers",
+      "researchBasis": "Launch intent and existing-content review; representative query samples where recorded"
+    },
+    {
+      "routeId": "search-request",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/suchauftrag",
+      "primaryKeyword": "Immobilien Suchauftrag Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "transactional / property search",
+      "cluster": "buyers",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "search-request",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/search-request",
+      "primaryKeyword": "property search request Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "transactional / property search",
+      "cluster": "buyers",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "financing",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/finanzierung",
+      "primaryKeyword": "Baufinanzierung Nürnberg",
+      "secondaryKeywords": [
+        "Immobilienfinanzierung Nürnberg",
+        "Baufinanzierung Fürth",
+        "Baufinanzierung Erlangen",
+        "Dr. Klein Stefan Vogelsang"
+      ],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Launch intent and existing-content review; representative query samples where recorded"
+    },
+    {
+      "routeId": "financing",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/financing",
+      "primaryKeyword": "property financing Nuremberg",
+      "secondaryKeywords": ["mortgage advice Nuremberg", "Dr. Klein financing partner"],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Launch intent and existing-content review; representative query samples where recorded"
+    },
+    {
+      "routeId": "market-data",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/marktdaten",
+      "primaryKeyword": "Immobilienmarktdaten beurkundete Kaufpreise Region Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "informational / data lookup",
+      "cluster": "market",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "market-data",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/market-data",
+      "primaryKeyword": "Nuremberg region completed property sale data",
+      "secondaryKeywords": [],
+      "intent": "informational / data lookup",
+      "cluster": "market",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "market",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/markt",
+      "primaryKeyword": "Immobilienmarkt Metropolregion Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "informational / data lookup",
+      "cluster": "market",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "market",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/property-market",
+      "primaryKeyword": "Nuremberg region property market overview",
+      "secondaryKeywords": [],
+      "intent": "informational / data lookup",
+      "cluster": "market",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "cities",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/staedte",
+      "primaryKeyword": "Immobilienmakler Metropolregion Nürnberg Standorte",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-agent",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "cities",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/cities",
+      "primaryKeyword": "Nuremberg region estate agent service areas",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-agent",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "land-value",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/bodenrichtwert",
+      "primaryKeyword": "Bodenrichtwert Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "informational / data lookup",
+      "cluster": "market",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "land-value",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/land-value",
+      "primaryKeyword": "standard land value Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "informational / data lookup",
+      "cluster": "market",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "news",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/news",
+      "primaryKeyword": "Immobilien Ratgeber Immonation",
+      "secondaryKeywords": [],
+      "intent": "informational / topic navigation",
+      "cluster": "information-hub",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "news",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/news",
+      "primaryKeyword": "Immonation property guides and news",
+      "secondaryKeywords": [],
+      "intent": "informational / topic navigation",
+      "cluster": "information-hub",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "glossary",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/lexikon",
+      "primaryKeyword": "Immobilienlexikon",
+      "secondaryKeywords": [],
+      "intent": "informational / topic navigation",
+      "cluster": "information-hub",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "glossary",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/glossary",
+      "primaryKeyword": "property glossary Germany",
+      "secondaryKeywords": [],
+      "intent": "informational / topic navigation",
+      "cluster": "information-hub",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "faq",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/faq",
+      "primaryKeyword": "Immobilienverkauf häufige Fragen",
+      "secondaryKeywords": [],
+      "intent": "informational / topic navigation",
+      "cluster": "information-hub",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "faq",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/faq",
+      "primaryKeyword": "property sale frequently asked questions Germany",
+      "secondaryKeywords": [],
+      "intent": "informational / topic navigation",
+      "cluster": "information-hub",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "downloads",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/downloads",
+      "primaryKeyword": "Immobilien Dokumente Vorlagen Download",
+      "secondaryKeywords": [],
+      "intent": "informational / topic navigation",
+      "cluster": "information-hub",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "downloads",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/downloads",
+      "primaryKeyword": "property document templates download",
+      "secondaryKeywords": [],
+      "intent": "informational / topic navigation",
+      "cluster": "information-hub",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "about",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/ueber",
+      "primaryKeyword": "Immonation GmbH Unternehmen",
+      "secondaryKeywords": [],
+      "intent": "navigational / branded information",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "about",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/about",
+      "primaryKeyword": "about Immonation GmbH",
+      "secondaryKeywords": [],
+      "intent": "navigational / branded information",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "about:erman-karabacak",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/ueber/erman-karabacak",
+      "primaryKeyword": "Erman Karabacak Immonation",
+      "secondaryKeywords": [],
+      "intent": "navigational / branded information",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "about:erman-karabacak",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/about/erman-karabacak",
+      "primaryKeyword": "Erman Karabacak Immonation",
+      "secondaryKeywords": [],
+      "intent": "navigational / branded information",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "magazine",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/magazin",
+      "primaryKeyword": "REVIER Immobilienmagazin Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "navigational / branded information",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "magazine",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/magazine",
+      "primaryKeyword": "REVIER property magazine Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "navigational / branded information",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "references",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen",
+      "primaryKeyword": "Immonation Referenzimmobilien",
+      "secondaryKeywords": [],
+      "intent": "commercial / sale evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "references",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references",
+      "primaryKeyword": "Immonation property sale references",
+      "secondaryKeywords": [],
+      "intent": "commercial / sale evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "sold",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/verkauft",
+      "primaryKeyword": "Immonation verkaufte Immobilien",
+      "secondaryKeywords": [],
+      "intent": "commercial / sale evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "sold",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sold-properties",
+      "primaryKeyword": "Immonation sold properties",
+      "secondaryKeywords": [],
+      "intent": "commercial / sale evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reviews",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/bewertungen",
+      "primaryKeyword": "Immonation Bewertungen Portale",
+      "secondaryKeywords": [],
+      "intent": "navigational / branded information",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reviews",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/reviews",
+      "primaryKeyword": "Immonation ratings review platforms",
+      "secondaryKeywords": [],
+      "intent": "navigational / branded information",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "testimonials",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/kundenstimmen",
+      "primaryKeyword": "Immonation Kundenstimmen Videos",
+      "secondaryKeywords": [],
+      "intent": "navigational / branded information",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "testimonials",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/testimonials",
+      "primaryKeyword": "Immonation client video testimonials",
+      "secondaryKeywords": [],
+      "intent": "navigational / branded information",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "awards",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/auszeichnungen",
+      "primaryKeyword": "Immonation Auszeichnungen",
+      "secondaryKeywords": [],
+      "intent": "navigational / branded information",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "awards",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/awards",
+      "primaryKeyword": "Immonation awards",
+      "secondaryKeywords": [],
+      "intent": "navigational / branded information",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "engagement",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/engagement",
+      "primaryKeyword": "Immonation Engagement Sponsoring",
+      "secondaryKeywords": [],
+      "intent": "navigational / branded information",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "engagement",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/engagement",
+      "primaryKeyword": "Immonation community engagement sponsorship",
+      "secondaryKeywords": [],
+      "intent": "navigational / branded information",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "group",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/gruppe",
+      "primaryKeyword": "Immonation Unternehmensgruppe",
+      "secondaryKeywords": [],
+      "intent": "navigational / branded information",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "group",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/group",
+      "primaryKeyword": "Immonation group companies",
+      "secondaryKeywords": [],
+      "intent": "navigational / branded information",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "careers",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/karriere",
+      "primaryKeyword": "Immonation Stellenangebote Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "transactional / job search",
+      "cluster": "careers",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "careers",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/careers",
+      "primaryKeyword": "Immonation jobs Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "transactional / job search",
+      "cluster": "careers",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "partners",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/partnermakler",
+      "primaryKeyword": "Partnermakler werden Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "partners",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/partner-agents",
+      "primaryKeyword": "partner estate agent Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "contact",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/kontakt",
+      "primaryKeyword": "Immonation Kontakt",
+      "secondaryKeywords": [],
+      "intent": "transactional / contact or appointment",
+      "cluster": "contact",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "contact",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/contact",
+      "primaryKeyword": "Immonation contact",
+      "secondaryKeywords": [],
+      "intent": "transactional / contact or appointment",
+      "cluster": "contact",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "imprint",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/impressum",
+      "primaryKeyword": "Immonation Impressum",
+      "secondaryKeywords": [],
+      "intent": "navigational / legal information",
+      "cluster": "legal",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "imprint",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/imprint",
+      "primaryKeyword": "Immonation legal notice",
+      "secondaryKeywords": [],
+      "intent": "navigational / legal information",
+      "cluster": "legal",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "privacy",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/datenschutz",
+      "primaryKeyword": "Immonation Datenschutz",
+      "secondaryKeywords": [],
+      "intent": "navigational / legal information",
+      "cluster": "legal",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "privacy",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/privacy",
+      "primaryKeyword": "Immonation privacy policy",
+      "secondaryKeywords": [],
+      "intent": "navigational / legal information",
+      "cluster": "legal",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "terms",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/agb",
+      "primaryKeyword": "Immonation AGB",
+      "secondaryKeywords": [],
+      "intent": "navigational / legal information",
+      "cluster": "legal",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "terms",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/terms",
+      "primaryKeyword": "Immonation terms and conditions",
+      "secondaryKeywords": [],
+      "intent": "navigational / legal information",
+      "cluster": "legal",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "withdrawal",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/widerruf",
+      "primaryKeyword": "Immonation Widerruf",
+      "secondaryKeywords": [],
+      "intent": "navigational / legal information",
+      "cluster": "legal",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "withdrawal",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/withdrawal",
+      "primaryKeyword": "Immonation right of withdrawal",
+      "secondaryKeywords": [],
+      "intent": "navigational / legal information",
+      "cluster": "legal",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "directions",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/anfahrt",
+      "primaryKeyword": "Immonation Anfahrt Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "transactional / contact or appointment",
+      "cluster": "contact",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "directions",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/directions",
+      "primaryKeyword": "Immonation office directions Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "transactional / contact or appointment",
+      "cluster": "contact",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "staging",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/ki-visualisierung-home-staging",
+      "primaryKeyword": "KI Home Staging Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "staging",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/ai-visualisation-home-staging",
+      "primaryKeyword": "AI home staging Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "video",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/video",
+      "primaryKeyword": "Immobilienvideo Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "video",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/video",
+      "primaryKeyword": "property video marketing Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "service",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "social",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/social",
+      "primaryKeyword": "Immonation Social Media",
+      "secondaryKeywords": [],
+      "intent": "navigational / branded information",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "social",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/social",
+      "primaryKeyword": "Immonation social media",
+      "secondaryKeywords": [],
+      "intent": "navigational / branded information",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "html-sitemap",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/sitemap",
+      "primaryKeyword": "Immonation Seitenübersicht",
+      "secondaryKeywords": [],
+      "intent": "informational / topic navigation",
+      "cluster": "information-hub",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "html-sitemap",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sitemap",
+      "primaryKeyword": "Immonation sitemap",
+      "secondaryKeywords": [],
+      "intent": "informational / topic navigation",
+      "cluster": "information-hub",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:speculation-tax",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/spekulationssteuer-immobilie",
+      "primaryKeyword": "Spekulationssteuer Immobilie",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:speculation-tax",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/speculation-tax-property",
+      "primaryKeyword": "property speculation tax Germany",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-without-agent",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/immobilie-verkaufen-ohne-makler",
+      "primaryKeyword": "Immobilie verkaufen ohne Makler",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-without-agent",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-property-without-agent",
+      "primaryKeyword": "sell property without estate agent Germany",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:property-prices-nuremberg-2026",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/immobilienpreise-nuernberg-2026",
+      "primaryKeyword": "Immobilienpreise Nürnberg 2026",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question",
+      "cluster": "market",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:property-prices-nuremberg-2026",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/property-prices-nuremberg-2026",
+      "primaryKeyword": "property prices Nuremberg 2026",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question",
+      "cluster": "market",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:energy-certificate",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/energieausweis-pflicht-kosten",
+      "primaryKeyword": "Energieausweis Pflicht Kosten",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:energy-certificate",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/energy-certificate-requirements-cost",
+      "primaryKeyword": "energy certificate requirements cost Germany",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:documents-checklist",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/immobilie-verkaufen-checkliste-unterlagen",
+      "primaryKeyword": "Immobilie verkaufen Unterlagen Checkliste",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:documents-checklist",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-property-documents-checklist",
+      "primaryKeyword": "property sale documents checklist Germany",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-renovation-property",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/sanierungsbeduerftige-immobilie-verkaufen",
+      "primaryKeyword": "sanierungsbedürftige Immobilie verkaufen",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-renovation-property",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-property-in-need-of-renovation",
+      "primaryKeyword": "sell property needing renovation Germany",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:immonation-experiences",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/immonation-erfahrungen",
+      "primaryKeyword": "Immonation Erfahrungen",
+      "secondaryKeywords": [],
+      "intent": "commercial / branded trust evaluation",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:immonation-experiences",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/immonation-reviews-experiences",
+      "primaryKeyword": "Immonation reviews and experiences",
+      "secondaryKeywords": [],
+      "intent": "commercial / branded trust evaluation",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sales-process",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/ablauf-immobilienverkauf",
+      "primaryKeyword": "Ablauf Hausverkauf",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sales-process",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/property-sale-process",
+      "primaryKeyword": "house sale process Germany",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:valuation-methods",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/immobilie-bewerten-verfahren",
+      "primaryKeyword": "Immobilie bewerten Verfahren",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:valuation-methods",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/property-valuation-methods",
+      "primaryKeyword": "property valuation methods Germany",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:agent-commission",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/maklerprovision-bayern",
+      "primaryKeyword": "Maklerprovision Bayern",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:agent-commission",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/estate-agent-commission-bavaria",
+      "primaryKeyword": "estate agent commission Bavaria",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-inherited-property",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/erbimmobilie-verkaufen",
+      "primaryKeyword": "Erbimmobilie verkaufen",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-inherited-property",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-inherited-property",
+      "primaryKeyword": "sell inherited property Germany",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-in-divorce",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/immobilie-verkaufen-scheidung",
+      "primaryKeyword": "Immobilie verkaufen Scheidung",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-in-divorce",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-property-divorce",
+      "primaryKeyword": "sell property divorce Germany",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:early-repayment-penalty",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/vorfaelligkeitsentschaedigung",
+      "primaryKeyword": "Vorfälligkeitsentschädigung Hausverkauf",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:early-repayment-penalty",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/early-repayment-penalty-property-sale",
+      "primaryKeyword": "early mortgage repayment penalty Germany property sale",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:notary-appointment",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/notartermin-kaufvertrag",
+      "primaryKeyword": "Notartermin Immobilienverkauf Ablauf",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:notary-appointment",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/notary-appointment-purchase-contract",
+      "primaryKeyword": "notary appointment property sale Germany",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-rented-apartment",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/vermietete-wohnung-verkaufen",
+      "primaryKeyword": "vermietete Wohnung verkaufen",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-rented-apartment",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-rented-apartment",
+      "primaryKeyword": "sell rented apartment Germany",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:purchase-costs",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/kaufnebenkosten-grunderwerbsteuer",
+      "primaryKeyword": "Kaufnebenkosten Bayern Grunderwerbsteuer",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:purchase-costs",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/purchase-costs-property-transfer-tax",
+      "primaryKeyword": "property purchase costs transfer tax Bavaria",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-in-insolvency",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/immobilie-verkaufen-insolvenz",
+      "primaryKeyword": "Immobilie verkaufen Insolvenz",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-in-insolvency",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-property-insolvency",
+      "primaryKeyword": "sell property insolvency Germany",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:property-annuity",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/immobilienverrentung-nuernberg",
+      "primaryKeyword": "Immobilienverrentung Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:property-annuity",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/property-annuity-nuremberg",
+      "primaryKeyword": "property annuity Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-for-care-home",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/immobilie-verkaufen-pflegeheim",
+      "primaryKeyword": "Haus verkaufen Pflegeheim",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-for-care-home",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-property-care-home",
+      "primaryKeyword": "sell house to pay for care home Germany",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-when-relocating",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/immobilie-verkaufen-umzug",
+      "primaryKeyword": "Immobilie verkaufen Umzug",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-when-relocating",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-property-relocation",
+      "primaryKeyword": "sell property relocation Germany",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-in-financial-distress",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/immobilie-verkaufen-finanzielle-notlage",
+      "primaryKeyword": "Immobilie verkaufen finanzielle Notlage",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-in-financial-distress",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-property-financial-distress",
+      "primaryKeyword": "sell property financial distress Germany",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-with-power-of-attorney",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/immobilie-verkaufen-mit-vollmacht",
+      "primaryKeyword": "Immobilie verkaufen mit Vollmacht",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-with-power-of-attorney",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-property-power-of-attorney",
+      "primaryKeyword": "sell property power of attorney Germany",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-commercial-property",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/gewerbeimmobilie-verkaufen-nuernberg",
+      "primaryKeyword": "Gewerbeimmobilie verkaufen Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-commercial-property",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-commercial-property-nuremberg",
+      "primaryKeyword": "sell commercial property Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-vacant-property",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/leerstehende-immobilie-verkaufen",
+      "primaryKeyword": "leerstehende Immobilie verkaufen",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "guide:sell-vacant-property",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-vacant-property",
+      "primaryKeyword": "sell vacant property Germany",
+      "secondaryKeywords": [],
+      "intent": "informational + commercial / situation decision",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:house-nuernberg",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/haus-verkaufen-nuernberg",
+      "primaryKeyword": "Haus verkaufen Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:house-nuernberg",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-house-nuremberg",
+      "primaryKeyword": "sell house Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:apartment-nuernberg",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/wohnung-verkaufen-nuernberg",
+      "primaryKeyword": "Wohnung verkaufen Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:apartment-nuernberg",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-apartment-nuremberg",
+      "primaryKeyword": "sell apartment Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:land-nuernberg",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/grundstueck-verkaufen-nuernberg",
+      "primaryKeyword": "Grundstück verkaufen Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:land-nuernberg",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-land-nuremberg",
+      "primaryKeyword": "sell land Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:house-fuerth",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/haus-verkaufen-fuerth",
+      "primaryKeyword": "Haus verkaufen Fürth",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:house-fuerth",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-house-fuerth",
+      "primaryKeyword": "sell house Fürth",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:apartment-fuerth",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/wohnung-verkaufen-fuerth",
+      "primaryKeyword": "Wohnung verkaufen Fürth",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:apartment-fuerth",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-apartment-fuerth",
+      "primaryKeyword": "sell apartment Fürth",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:land-fuerth",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/grundstueck-verkaufen-fuerth",
+      "primaryKeyword": "Grundstück verkaufen Fürth",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:land-fuerth",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-land-fuerth",
+      "primaryKeyword": "sell land Fürth",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:house-erlangen",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/haus-verkaufen-erlangen",
+      "primaryKeyword": "Haus verkaufen Erlangen",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:house-erlangen",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-house-erlangen",
+      "primaryKeyword": "sell house Erlangen",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:apartment-erlangen",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/wohnung-verkaufen-erlangen",
+      "primaryKeyword": "Wohnung verkaufen Erlangen",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:apartment-erlangen",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-apartment-erlangen",
+      "primaryKeyword": "sell apartment Erlangen",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:land-erlangen",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/grundstueck-verkaufen-erlangen",
+      "primaryKeyword": "Grundstück verkaufen Erlangen",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:land-erlangen",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-land-erlangen",
+      "primaryKeyword": "sell land Erlangen",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:house-zirndorf",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/haus-verkaufen-zirndorf",
+      "primaryKeyword": "Haus verkaufen Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:house-zirndorf",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-house-zirndorf",
+      "primaryKeyword": "sell house Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:apartment-zirndorf",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/wohnung-verkaufen-zirndorf",
+      "primaryKeyword": "Wohnung verkaufen Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:apartment-zirndorf",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-apartment-zirndorf",
+      "primaryKeyword": "sell apartment Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:land-zirndorf",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/grundstueck-verkaufen-zirndorf",
+      "primaryKeyword": "Grundstück verkaufen Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:land-zirndorf",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-land-zirndorf",
+      "primaryKeyword": "sell land Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:house-forchheim",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/haus-verkaufen-forchheim",
+      "primaryKeyword": "Haus verkaufen Forchheim",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:house-forchheim",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-house-forchheim",
+      "primaryKeyword": "sell house Forchheim",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:apartment-forchheim",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/wohnung-verkaufen-forchheim",
+      "primaryKeyword": "Wohnung verkaufen Forchheim",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "local-sale:apartment-forchheim",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/sell-apartment-forchheim",
+      "primaryKeyword": "sell apartment Forchheim",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-sales",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "property-type:haus",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/objektart/haus",
+      "primaryKeyword": "Haus verkaufen Metropolregion Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "property-type",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "property-type:haus",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/property-type/house",
+      "primaryKeyword": "sell house Nuremberg region",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "property-type",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "property-type:wohnung",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/objektart/wohnung",
+      "primaryKeyword": "Wohnung verkaufen Metropolregion Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "property-type",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "property-type:wohnung",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/property-type/apartment",
+      "primaryKeyword": "sell apartment Nuremberg region",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "property-type",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "property-type:grundstueck",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/objektart/grundstueck",
+      "primaryKeyword": "Grundstück verkaufen Metropolregion Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "property-type",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "property-type:grundstueck",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/property-type/land",
+      "primaryKeyword": "sell land Nuremberg region",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "property-type",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "property-type:mehrfamilienhaus",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/objektart/mehrfamilienhaus",
+      "primaryKeyword": "Mehrfamilienhaus verkaufen Nürnberg",
+      "secondaryKeywords": [
+        "Zinshaus verkaufen Nürnberg",
+        "Anlageobjekt verkaufen Nürnberg",
+        "Renditeimmobilie verkaufen"
+      ],
+      "intent": "commercial / service evaluation",
+      "cluster": "property-type",
+      "researchBasis": "Launch intent and existing-content review; representative query samples where recorded"
+    },
+    {
+      "routeId": "property-type:mehrfamilienhaus",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/property-type/apartment-building",
+      "primaryKeyword": "sell apartment building Nuremberg",
+      "secondaryKeywords": ["sell investment property Nuremberg", "income property sale Nuremberg"],
+      "intent": "commercial / service evaluation",
+      "cluster": "property-type",
+      "researchBasis": "Launch intent and existing-content review; representative query samples where recorded"
+    },
+    {
+      "routeId": "city:nuernberg",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/stadt/nuernberg",
+      "primaryKeyword": "Nürnberg Stadtteile Immobilienmarkt",
+      "secondaryKeywords": [
+        "Immobilien Nürnberg Stadtteile",
+        "Immobilienverkauf Nürnberger Stadtteile"
+      ],
+      "intent": "informational / local market and district support guide",
+      "cluster": "local-agent",
+      "researchBasis": "Launch intent and existing-content review; representative query samples where recorded"
+    },
+    {
+      "routeId": "city:nuernberg",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/city/nuernberg",
+      "primaryKeyword": "Nuremberg districts property market",
+      "secondaryKeywords": ["Nuremberg property locations", "selling property Nuremberg districts"],
+      "intent": "informational / local market and district support guide",
+      "cluster": "local-agent",
+      "researchBasis": "Launch intent and existing-content review; representative query samples where recorded"
+    },
+    {
+      "routeId": "city:fuerth",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/stadt/fuerth",
+      "primaryKeyword": "Immobilienmakler Fürth",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-agent",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "city:fuerth",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/city/fuerth",
+      "primaryKeyword": "estate agent Fürth",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-agent",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "city:erlangen",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/stadt/erlangen",
+      "primaryKeyword": "Immobilienmakler Erlangen",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-agent",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "city:erlangen",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/city/erlangen",
+      "primaryKeyword": "estate agent Erlangen",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-agent",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "city:zirndorf",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/stadt/zirndorf",
+      "primaryKeyword": "Immobilienmakler Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-agent",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "city:zirndorf",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/city/zirndorf",
+      "primaryKeyword": "estate agent Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-agent",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "city:schwabach",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/stadt/schwabach",
+      "primaryKeyword": "Immobilienmakler Schwabach",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-agent",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "city:schwabach",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/city/schwabach",
+      "primaryKeyword": "estate agent Schwabach",
+      "secondaryKeywords": [],
+      "intent": "commercial / service evaluation",
+      "cluster": "local-agent",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "testimonial:carmen-verwold",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/stimme/carmen-verwold",
+      "primaryKeyword": "Immonation Erfahrung Carmen Verwold",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific client evidence",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "testimonial:carmen-verwold",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/testimonial/carmen-verwold",
+      "primaryKeyword": "Immonation testimonial Carmen Verwold",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific client evidence",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "testimonial:golocal-nutzer-2022",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/stimme/golocal-nutzer-2022",
+      "primaryKeyword": "Immonation Erfahrung golocal-Nutzer",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific client evidence",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "testimonial:golocal-nutzer-2022",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/testimonial/golocal-nutzer-2022",
+      "primaryKeyword": "Immonation testimonial golocal-Nutzer",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific client evidence",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:deining-neubauwohnung",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/deining-neubauwohnung",
+      "primaryKeyword": "Immonation Referenz Neubauwohnung in Deining",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:deining-neubauwohnung",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/deining-neubauwohnung",
+      "primaryKeyword": "Immonation sale reference New-build apartment in Deining",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:erlangen-eigentumswohnung",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/erlangen-eigentumswohnung",
+      "primaryKeyword": "Immonation Referenz Eigentumswohnung in Erlangen",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:erlangen-eigentumswohnung",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/erlangen-eigentumswohnung",
+      "primaryKeyword": "Immonation sale reference Condominium in Erlangen",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:forchheim-eigentumswohnung",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/forchheim-eigentumswohnung",
+      "primaryKeyword": "Immonation Referenz Eigentumswohnung in Forchheim",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:forchheim-eigentumswohnung",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/forchheim-eigentumswohnung",
+      "primaryKeyword": "Immonation sale reference Condominium in Forchheim",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:forchheim-reihenhaus",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/forchheim-reihenhaus",
+      "primaryKeyword": "Immonation Referenz Reihenhaus in Forchheim",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:forchheim-reihenhaus",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/forchheim-reihenhaus",
+      "primaryKeyword": "Immonation sale reference Townhouse in Forchheim",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:fuerth-altbauwohnung",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/fuerth-altbauwohnung",
+      "primaryKeyword": "Immonation Referenz Altbauwohnung in Fürth",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:fuerth-altbauwohnung",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/fuerth-altbauwohnung",
+      "primaryKeyword": "Immonation sale reference Period apartment in Fürth",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:fuerth-renovierte-wohnung",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/fuerth-renovierte-wohnung",
+      "primaryKeyword": "Immonation Referenz Renovierte Wohnung in Fürth",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:fuerth-renovierte-wohnung",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/fuerth-renovierte-wohnung",
+      "primaryKeyword": "Immonation sale reference Renovated apartment in Fürth",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:fuerth-versorgungszentrum",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/fuerth-versorgungszentrum",
+      "primaryKeyword": "Immonation Referenz Medizinisches Versorgungszentrum in Fürth",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:fuerth-versorgungszentrum",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/fuerth-versorgungszentrum",
+      "primaryKeyword": "Immonation sale reference Medical centre in Fürth",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:fuerth-mehrfamilienhaus",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/fuerth-mehrfamilienhaus",
+      "primaryKeyword": "Immonation Referenz Mehrfamilienhaus in Fürth",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:fuerth-mehrfamilienhaus",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/fuerth-mehrfamilienhaus",
+      "primaryKeyword": "Immonation sale reference Apartment building in Fürth",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:heroldsbach-mehrfamilienhaus",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/heroldsbach-mehrfamilienhaus",
+      "primaryKeyword": "Immonation Referenz Zweifamilienhaus in Heroldsbach",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:heroldsbach-mehrfamilienhaus",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/heroldsbach-mehrfamilienhaus",
+      "primaryKeyword": "Immonation sale reference Two-family home in Heroldsbach",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:langenzenn-terrassenwohnung",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/langenzenn-terrassenwohnung",
+      "primaryKeyword": "Immonation Referenz Terrassenwohnung in Langenzenn",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:langenzenn-terrassenwohnung",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/langenzenn-terrassenwohnung",
+      "primaryKeyword": "Immonation sale reference Terrace apartment in Langenzenn",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:nuernberg-einfamilienhaus",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/nuernberg-einfamilienhaus",
+      "primaryKeyword": "Immonation Referenz Einfamilienhaus in Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:nuernberg-einfamilienhaus",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/nuernberg-einfamilienhaus",
+      "primaryKeyword": "Immonation sale reference Single-family home in Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:nuernberg-eigentumswohnung",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/nuernberg-eigentumswohnung",
+      "primaryKeyword": "Immonation Referenz Eigentumswohnung in Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:nuernberg-eigentumswohnung",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/nuernberg-eigentumswohnung",
+      "primaryKeyword": "Immonation sale reference Condominium in Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:nuernberg-reihenendhaus",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/nuernberg-reihenendhaus",
+      "primaryKeyword": "Immonation Referenz Reihenendhaus in Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:nuernberg-reihenendhaus",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/nuernberg-reihenendhaus",
+      "primaryKeyword": "Immonation sale reference End-of-terrace home in Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:oberasbach-einfamilienhaus",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/oberasbach-einfamilienhaus",
+      "primaryKeyword": "Immonation Referenz Einfamilienhaus in Oberasbach",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:oberasbach-einfamilienhaus",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/oberasbach-einfamilienhaus",
+      "primaryKeyword": "Immonation sale reference Single-family home in Oberasbach",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:zirndorf-gartenwohnung",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/zirndorf-gartenwohnung",
+      "primaryKeyword": "Immonation Referenz Gartenwohnung in Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:zirndorf-gartenwohnung",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/zirndorf-gartenwohnung",
+      "primaryKeyword": "Immonation sale reference Garden apartment in Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:adelsdorf-reuthseering",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/adelsdorf-reuthseering",
+      "primaryKeyword": "Immonation Referenz Reihenmittelhaus in Adelsdorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:adelsdorf-reuthseering",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/adelsdorf-reuthseering",
+      "primaryKeyword": "Immonation sale reference Mid-terrace home in Adelsdorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:nuernberg-willy-wunder",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/nuernberg-willy-wunder",
+      "primaryKeyword": "Immonation Referenz Doppelhaushälfte in Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:nuernberg-willy-wunder",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/nuernberg-willy-wunder",
+      "primaryKeyword": "Immonation sale reference Semi-detached home in Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:nuernberg-neutrograben",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/nuernberg-neutrograben",
+      "primaryKeyword": "Immonation Referenz Eigentumswohnung in Nürnbergs Altstadt",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:nuernberg-neutrograben",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/nuernberg-neutrograben",
+      "primaryKeyword": "Immonation sale reference Condominium in Nuremberg Old Town",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:nuernberg-zuericher-52",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/nuernberg-zuericher-52",
+      "primaryKeyword": "Immonation Referenz Eigentumswohnung in Nürnberg Südost",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:nuernberg-zuericher-52",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/nuernberg-zuericher-52",
+      "primaryKeyword": "Immonation sale reference Condominium in southeast Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:nuernberg-zuericher-40",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/nuernberg-zuericher-40",
+      "primaryKeyword": "Immonation Referenz Eigentumswohnung in Nürnberg Südost",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:nuernberg-zuericher-40",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/nuernberg-zuericher-40",
+      "primaryKeyword": "Immonation sale reference Condominium in southeast Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:nuernberg-haderastrasse",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/nuernberg-haderastrasse",
+      "primaryKeyword": "Immonation Referenz Reihenmittelhaus in Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:nuernberg-haderastrasse",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/nuernberg-haderastrasse",
+      "primaryKeyword": "Immonation sale reference Mid-terrace home in Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:nuernberg-woernitzstrasse",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/nuernberg-woernitzstrasse",
+      "primaryKeyword": "Immonation Referenz Reihenmittelhaus in Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:nuernberg-woernitzstrasse",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/nuernberg-woernitzstrasse",
+      "primaryKeyword": "Immonation sale reference Mid-terrace home in Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:schwabach-abenberger",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/schwabach-abenberger",
+      "primaryKeyword": "Immonation Referenz Eigentumswohnung in Schwabach",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:schwabach-abenberger",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/schwabach-abenberger",
+      "primaryKeyword": "Immonation sale reference Condominium in Schwabach",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:zirndorf-carl-benz",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/zirndorf-carl-benz",
+      "primaryKeyword": "Immonation Referenz Gewerbeimmobilie in Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:zirndorf-carl-benz",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/zirndorf-carl-benz",
+      "primaryKeyword": "Immonation sale reference Commercial property in Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:zirndorf-gutenbergstrasse",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/zirndorf-gutenbergstrasse",
+      "primaryKeyword": "Immonation Referenz Reihenmittelhaus in Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:zirndorf-gutenbergstrasse",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/zirndorf-gutenbergstrasse",
+      "primaryKeyword": "Immonation sale reference Mid-terrace home in Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:zirndorf-homburger",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/zirndorf-homburger",
+      "primaryKeyword": "Immonation Referenz Einfamilienhaus in Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:zirndorf-homburger",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/zirndorf-homburger",
+      "primaryKeyword": "Immonation sale reference Single-family home in Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:zirndorf-marienbader",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/zirndorf-marienbader",
+      "primaryKeyword": "Immonation Referenz Einfamilienhaus in Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:zirndorf-marienbader",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/zirndorf-marienbader",
+      "primaryKeyword": "Immonation sale reference Single-family home in Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:herzogenaurach-schuetzengraben",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/herzogenaurach-schuetzengraben",
+      "primaryKeyword": "Immonation Referenz Eigentumswohnung in Herzogenaurach",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:herzogenaurach-schuetzengraben",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/herzogenaurach-schuetzengraben",
+      "primaryKeyword": "Immonation sale reference Condominium in Herzogenaurach",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:hagenbuechach-hausaeckern",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/hagenbuechach-hausaeckern",
+      "primaryKeyword": "Immonation Referenz Einfamilienhaus in Hagenbüchach",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:hagenbuechach-hausaeckern",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/hagenbuechach-hausaeckern",
+      "primaryKeyword": "Immonation sale reference Single-family home in Hagenbüchach",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:zirndorf-einfamilienhaus",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/zirndorf-einfamilienhaus",
+      "primaryKeyword": "Immonation Referenz Einfamilienhaus in Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:zirndorf-einfamilienhaus",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/zirndorf-einfamilienhaus",
+      "primaryKeyword": "Immonation sale reference Single-family home in Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:nuernberg-loft",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/referenzen/nuernberg-loft",
+      "primaryKeyword": "Immonation Referenz Loft in Nürnberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "reference:nuernberg-loft",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/references/nuernberg-loft",
+      "primaryKeyword": "Immonation sale reference Loft in Nuremberg",
+      "secondaryKeywords": [],
+      "intent": "commercial / specific case evidence",
+      "cluster": "sale-evidence",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "job:real-estate-agent",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/karriere/immobilienmakler-nuernberg",
+      "primaryKeyword": "Immobilienmakler (m/w/d) Stelle Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "transactional / job application",
+      "cluster": "careers",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "job:real-estate-agent",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/careers/real-estate-agent-nuremberg",
+      "primaryKeyword": "Real Estate Agent (m/f/d) job Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "transactional / job application",
+      "cluster": "careers",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "job:sales-assistant",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/karriere/vertriebsassistenz-zirndorf",
+      "primaryKeyword": "Vertriebsassistenz Immobilien (m/w/d) Stelle Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "transactional / job application",
+      "cluster": "careers",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "job:sales-assistant",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/careers/sales-assistant-zirndorf",
+      "primaryKeyword": "Real Estate Sales Assistant (m/f/d) job Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "transactional / job application",
+      "cluster": "careers",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "job:marketing-manager",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/karriere/marketing-manager-immobilien",
+      "primaryKeyword": "Marketing Manager Immobilien (m/w/d) Stelle Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "transactional / job application",
+      "cluster": "careers",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "job:marketing-manager",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/careers/real-estate-marketing-manager",
+      "primaryKeyword": "Real Estate Marketing Manager (m/f/d) job Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "transactional / job application",
+      "cluster": "careers",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "job:accountant",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/karriere/buchhalter-zirndorf",
+      "primaryKeyword": "Buchhalter (m/w/d) Stelle Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "transactional / job application",
+      "cluster": "careers",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "job:accountant",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/careers/accountant-zirndorf",
+      "primaryKeyword": "Accountant (m/f/d) job Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "transactional / job application",
+      "cluster": "careers",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "job:apprenticeship",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/karriere/ausbildung-immobilienkaufmann",
+      "primaryKeyword": "Ausbildung Immobilienkaufmann/-frau (m/w/d) Stelle Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "transactional / job application",
+      "cluster": "careers",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "job:apprenticeship",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/careers/real-estate-apprenticeship",
+      "primaryKeyword": "Apprenticeship as a Real Estate Specialist (m/f/d) job Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "transactional / job application",
+      "cluster": "careers",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "job:content-creator",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/karriere/content-creator-foto-video",
+      "primaryKeyword": "Content Creator Foto & Video (m/w/d) Stelle Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "transactional / job application",
+      "cluster": "careers",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "job:content-creator",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/careers/content-creator-photo-video",
+      "primaryKeyword": "Content Creator Photo & Video (m/f/d) job Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "transactional / job application",
+      "cluster": "careers",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "job:draughtsperson",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/karriere/bauzeichner-grundrisse",
+      "primaryKeyword": "Bauzeichner / Technischer Zeichner (m/w/d) Stelle Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "transactional / job application",
+      "cluster": "careers",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "job:draughtsperson",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/careers/draughtsperson-floor-plans",
+      "primaryKeyword": "Draughtsperson / Technical Draughtsperson (m/f/d) job Zirndorf",
+      "secondaryKeywords": [],
+      "intent": "transactional / job application",
+      "cluster": "careers",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "blog:angebotspreis-einordnen",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/news/angebotspreis-richtig-einordnen",
+      "primaryKeyword": "Angebotspreis Immobilie richtig einschätzen",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question or documented event",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "blog:bildungsspende-uganda",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/news/bildungsspende-uganda",
+      "primaryKeyword": "Immonation Pateka Bildungsspende Uganda",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question or documented event",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "blog:echte-bewertungen",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/news/echte-bewertungen-immobilienmakler",
+      "primaryKeyword": "echte Google Bewertungen Immobilienmakler erkennen",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question or documented event",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "blog:verkauf-vorbereiten-unterlagen",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/news/immobilienverkauf-vorbereiten-unterlagen",
+      "primaryKeyword": "Immobilienverkauf Unterlagen vorbereiten",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question or documented event",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "blog:sponsoring-tsv-zirndorf",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/news/sponsoring-tsv-zirndorf-leichtathletik",
+      "primaryKeyword": "Immonation TSV Zirndorf Leichtathletik Sponsoring",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question or documented event",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "blog:welcome",
+      "locale": "de",
+      "url": "https://www.immonationgmbh.de/de/news/willkommen",
+      "primaryKeyword": "Immonation Journal Willkommen",
+      "secondaryKeywords": [],
+      "intent": "navigational / journal introduction",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "blog:verkauf-vorbereiten-unterlagen",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/news/prepare-property-sale-documents",
+      "primaryKeyword": "prepare property sale documents",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question or documented event",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "blog:echte-bewertungen",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/news/real-google-reviews-real-estate-agents",
+      "primaryKeyword": "spot fake estate agent Google reviews",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question or documented event",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "blog:sponsoring-tsv-zirndorf",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/news/tsv-zirndorf-athletics-sponsorship",
+      "primaryKeyword": "Immonation TSV Zirndorf athletics sponsorship",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question or documented event",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "blog:bildungsspende-uganda",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/news/uganda-education-donation",
+      "primaryKeyword": "Immonation Pateka Uganda education donation",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question or documented event",
+      "cluster": "trust",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "blog:angebotspreis-einordnen",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/news/understand-property-asking-price",
+      "primaryKeyword": "understand property asking price",
+      "secondaryKeywords": [],
+      "intent": "informational / specific question or documented event",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    },
+    {
+      "routeId": "blog:welcome",
+      "locale": "en",
+      "url": "https://www.immonationgmbh.de/en/news/welcome",
+      "primaryKeyword": "Immonation journal welcome",
+      "secondaryKeywords": [],
+      "intent": "navigational / journal introduction",
+      "cluster": "seller-guides",
+      "researchBasis": "Existing full per-page source mapping; no separate SERP claimed for this individual URL"
+    }
+  ],
+  "changesInThisLane": "launch-keyword-copy-edits.json",
+  "futureOpportunities": [
+    "General Forchheim agent/city hub, if separately scoped and supported by unique local content",
+    "Schwabach house/apartment landing pages if unique type-specific evidence warrants them",
+    "Forchheim land page only after existing publication gate is satisfied",
+    "Rental-management landing page only if the business confirms that service remains offered"
+  ],
+  "guardrails": [
+    "Keep narrative seller/valuation H1; use precise metadata and existing lede/service context",
+    "No generic seller-primary reassignment to Nuremberg support city guide",
+    "No new URLs for synonyms or every valuation city",
+    "No cross-language canonical consolidation",
+    "No paid appraisal, instant valuation, certified appraiser or standalone paid floor-area-service promises inferred from competitor pages"
+  ]
+}

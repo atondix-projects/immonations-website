@@ -6,6 +6,7 @@ export type LocationGuide = {
   slug: string
   name: string
   title: string
+  metaTitle: string
   description: string
   lede: string
   answer: string
@@ -132,7 +133,22 @@ function createLocation(locale: Locale, slug: keyof typeof cityFacts): LocationG
     locale,
     slug,
     name: city.name,
-    title: isGerman ? `Immobilienmakler für ${city.name}` : `Real-estate agent for ${city.name}`,
+    title:
+      slug === 'nuernberg'
+        ? isGerman
+          ? 'Immobilien in Nürnberg: Stadtteile & Verkauf'
+          : 'Property in Nuremberg: districts & selling'
+        : isGerman
+          ? `Immobilienmakler für ${city.name}`
+          : `Real-estate agent for ${city.name}`,
+    metaTitle:
+      slug === 'nuernberg'
+        ? isGerman
+          ? 'Nürnberg: Stadtteile, Immobilienmarkt & Verkauf'
+          : 'Nuremberg: districts, property market & selling'
+        : isGerman
+          ? `Immobilienmakler für ${city.name}`
+          : `Real-estate agent for ${city.name}`,
     description: isGerman
       ? `Immobilienverkauf und Immobilienbewertung in ${city.name}: lokal eingeordnet, professionell vermarktet und persönlich begleitet.`
       : `Property sales and valuation in ${city.name}: locally assessed, professionally marketed, and personally guided.`,

@@ -123,11 +123,16 @@ export async function generateMetadata({
   const { locale, slug } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   const { reference, route } = pageRecord(slug)
+  const sharesTitle = listAllReferences().some(
+    (other) => other.id !== reference.id && other.title[locale] === reference.title[locale],
+  )
   return buildMetadata({
     locale,
     path: route.internal,
     localizedPaths: route.paths,
-    title: reference.title[locale],
+    title: sharesTitle
+      ? `${reference.title[locale]}: ${reference.feature[locale]}`
+      : reference.title[locale],
     description: reference.description[locale],
     image: `${SITE.url}${reference.media[0].src}`,
   })

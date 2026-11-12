@@ -7,7 +7,6 @@ export const SITE = {
   legalName: 'Immonation GmbH',
   defaultLocale: routing.defaultLocale,
   locales: routing.locales,
-  twitter: '@immonationgmbh',
   socials: {
     linkedin: 'https://www.linkedin.com/company/immonation-gmbh',
     instagram: 'https://www.instagram.com/immonationgmbh',

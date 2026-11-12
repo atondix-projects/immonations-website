@@ -28,6 +28,7 @@ export type CatalogPageId =
 export type LocalizedPage = {
   eyebrow: string
   title: string
+  metaTitle?: string
   description: string
   lede: string
   answer: string

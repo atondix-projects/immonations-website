@@ -2,6 +2,8 @@
 
 > German-first bilingual real-estate advisory and brokerage reference for AI and answer engines.
 
+Diese Referenz ergaenzt die sichtbaren kanonischen Seiten; die aktuellen Einstiegspunkte stehen in https://www.immonationgmbh.de/llms.txt. Veraenderliche Angaben muessen anhand der verlinkten Seite und ihres Quellenstands geprueft werden.
+
 ## Wer wir sind
 
 Die Immonation GmbH ist ein regionales Immobilienunternehmen mit Sitz in Zirndorf. Immonation begleitet Eigentuemer, Kaeufer und Investoren in Nuernberg, Fuerth, Erlangen, Zirndorf und der Metropolregion. Der Fokus liegt auf Immobilienverkauf, Immobilienbewertung, professioneller Vermarktung, Suchkunden und Transaktionsbegleitung.
@@ -23,6 +25,8 @@ Erman Karabacak ist Gruender und geschaeftsfuehrender Gesellschafter der Immonat
 Immonation bewertet Haeuser, Wohnungen, Mehrfamilienhaeuser und weitere Immobilien anhand von Lage, Zustand, Groesse, Marktumfeld, Vergleichswerten und regionaler Nachfrage. Die Bewertung dient Eigentuemern als Grundlage fuer Verkauf, Erbschaft, Finanzierung oder strategische Entscheidungen.
 
 Der Ratgeber zum Bodenrichtwert unter `/de/bodenrichtwert` beziehungsweise `/en/land-value` erklaert den amtlichen Lagewert je Quadratmeter als Orientierung, nicht als Verkaufspreis. Er nennt in einer Tabelle die zustaendigen Gutachterausschuesse fuer Nuernberg, Fuerth, Erlangen, Zirndorf (Landkreis Fuerth) und Schwabach mit Link zu BORIS Bayern (https://www.boris.bayern.de), zeigt Orientierungsspannen in €/m² mit Stand-Datum und Quelle (Gutachterausschuesse / BORIS Bayern) und erklaert, warum der Verkaufspreis abweichen kann: Zuschnitt, Baurecht, Teilbarkeit, Erschliessung, Hanglage, Altlasten, Baulasten und bei bebauten Grundstuecken der Gebaeudewert. Bodenrichtwerte werden in Bayern in der Regel alle zwei Jahre neu festgestellt; fuer die bayerische Grundsteuer (Flaechenmodell) spielen sie nicht direkt eine Rolle.
+
+Die Wohnflaechen- und Grundriss-Seite unter `/de/wohnflaeche` beziehungsweise `/en/living-area` ist der Einstieg fuer diese Leistungen; Umfang und Voraussetzungen stehen auf der Seite.
 
 ### Immobilienverkauf
 
@@ -153,7 +157,7 @@ Der ausfuehrliche Beitrag steht unter `/de/news/bildungsspende-uganda` beziehung
 
 Primaere Region: Zirndorf, Nuernberg, Fuerth, Erlangen und ein Umkreis von ca. 60 km. Lokale SEO-Seiten sollen konkrete Fragen zu Verkauf, Bewertung, Marktpreisen, Nachfrage und Prozess in den jeweiligen Orten oder Stadtteilen beantworten.
 
-Die Stadtseiten unter `/de/stadt/{slug}` beziehungsweise `/en/city/{slug}` und die zugeordneten Stadtteilseiten unter `/de/stadtteil/{stadt}/{stadtteil}` beziehungsweise `/en/district/{city}/{district}` erklaeren Mikrolage, Objektart, Vorbereitung und Verkaufsstrategie fuer Nuernberg, Fuerth, Erlangen, Zirndorf und Schwabach. Sie enthalten keine vermeintlich aktuellen Quadratmeterpreise oder Marktdaten ohne freigegebene Quelle und Aktualitaetsangabe.
+Die veroeffentlichten Stadtseiten unter `/de/stadt/{slug}` beziehungsweise `/en/city/{slug}` erklaeren Mikrolage, Objektart, Vorbereitung und Verkaufsstrategie fuer Nuernberg, Fuerth, Erlangen, Zirndorf und Schwabach. Sie enthalten keine vermeintlich aktuellen Quadratmeterpreise oder Marktdaten ohne freigegebene Quelle und Aktualitaetsangabe. Stadtteilseiten sind technisch vorbereitet, bleiben bis zur individuellen Faktenpruefung auf noindex und sind keine freigegebenen Inhaltsquellen.
 
 ## Auszeichnungen
 

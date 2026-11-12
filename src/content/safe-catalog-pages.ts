@@ -6,7 +6,7 @@ type Copy = Pick<
   LocalizedPage,
   'title' | 'lede' | 'answer' | 'sectionTitles' | 'sectionTexts' | 'sectionHrefs' | 'faq'
 > &
-  Partial<Pick<LocalizedPage, 'eyebrow' | 'description' | 'ctaSecondary'>>
+  Partial<Pick<LocalizedPage, 'eyebrow' | 'description' | 'ctaSecondary' | 'metaTitle'>>
 
 function localize(copy: Copy, locale: 'de' | 'en'): LocalizedPage {
   return {
@@ -62,6 +62,7 @@ const guides = (slugs: string[]): NavigationHref[] =>
 export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinition>> = {
   'buyer-search': define(
     {
+      metaTitle: 'Diskret Immobilie verkaufen: Suchkunden in Nürnberg',
       title: 'Beschreibt gerade jemand Ihre Immobilie?',
       lede: 'Konkrete Suchprofile aus der Region können den passenden Käufer schon vor dem öffentlichen Inserat sichtbar machen.',
       answer:
@@ -113,6 +114,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
     },
     {
       title: 'Is someone already looking for your property?',
+      metaTitle: 'Sell property discreetly in Nuremberg: matched buyers',
       lede: 'Specific buyer profiles from the region can reveal a suitable buyer before a public listing is needed.',
       answer:
         'Immonation maintains search profiles for homes, apartments, land, and investment property. If your property fits one of them, a discreet sale without public marketing may be sensible – with qualified enquiries, agreed communication, and your approval.',
@@ -857,6 +859,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
   ),
   video: define(
     {
+      metaTitle: 'Immobilienvideos & Videomarketing in Nürnberg',
       title: 'Immobilien werden inszeniert, nicht nur inseriert',
       lede: 'Ein Objektvideo übersetzt Raum, Lage und Nutzung in eine klare Erzählung. Es ergänzt Fotos, Grundrisse und 360°-Rundgang – als Film für die Website und als Kurzvideo für Social Media.',
       answer:
@@ -901,6 +904,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
     },
     {
       title: 'Properties are staged, not just listed',
+      metaTitle: 'Property videos & real estate video marketing in Nuremberg',
       lede: 'A property video turns space, location, and use into a clear story. It complements photography, floor plans, and the 360° tour – as a film for the website and as short clips for social media.',
       answer:
         'At Immonation, video marketing means we film the property, cut vertical clips for Instagram, TikTok, and YouTube Shorts, and publish both where the right buyers are looking. Before filming we agree the audience, the central message, and sensitive areas; before publication the owner approves every edit.',

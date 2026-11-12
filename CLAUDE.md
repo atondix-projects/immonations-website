@@ -9,8 +9,8 @@ This file is the canonical, expanded guide for Claude Code. The short form lives
 Immonation is a bilingual (German / English) marketing website for a real-estate advisory firm. The site is content-heavy by design: many sub-pages (services, blog posts, location pages) will land over time, and every one of them must ship SEO-, AEO-, and GEO-correct out of the gate.
 
 - **SEO** — search engine crawlers (Google, Bing). Every page exposes canonical URL, hreflang alternates, OG tags, and at least one JSON-LD block.
-- **AEO** — answer-engine optimization (Perplexity, Copilot, etc.). FAQ schema on service pages, `llms.txt` at the root, prose answers near the top of each page.
-- **GEO** — generative-engine optimization (LLM-driven search). Same machinery as AEO; `llms-full.txt` is the long-form companion to `llms.txt`.
+- **AEO** — answer-engine optimization (Perplexity, Copilot, etc.). Clear, sourced prose answers and useful visible FAQs; matching FAQ schema describes that content without guaranteeing citations.
+- **GEO** — generative-engine optimization (LLM-driven search). Use the same accurate public facts as SEO and AEO; `llms.txt` and its long-form companion are optional discovery references, not special ranking requirements.
 
 ## 2. Stack
 
@@ -195,7 +195,7 @@ When you add a new sub-page under `src/app/[locale]/...`:
 3. **Update `routing.pathnames`** in `src/i18n/routing.ts` if the URL slug differs by locale.
 4. **Update `STATIC_ROUTES`** in `src/lib/routing/route-catalog.ts` so the sitemap picks the page up (`src/lib/seo/routes.ts` only exports `localizePath`). (Dynamic routes — blog posts, services — are sourced automatically via `listAllPosts` / `listAllServices`.)
 5. **Add translation keys** to both `messages/de.json` and `messages/en.json`.
-6. **Service pages**: include a FAQ section and emit `faqPage()` JSON-LD. This is the AEO win.
+6. **Service pages**: include useful visible FAQs and emit `faqPage()` JSON-LD only for the same questions and answers. FAQ rich results ended in May 2026; markup does not guarantee AI citations.
 7. **`params` is async in Next.js 16** — always `const { locale } = await params`.
 
 ## 7b. Authoring MDX articles
@@ -218,10 +218,10 @@ convention images use.
 
 ## 8. AEO / GEO guidance
 
-- Every service page emits `Service` + `FAQPage` + `BreadcrumbList` JSON-LD. Keep FAQs concrete: the question users actually ask, answered in 1–3 sentences.
-- Lead with a prose paragraph near the top of each page that *answers* the page's implicit question. LLMs lift the first answer-shaped paragraph.
-- Keep `public/llms.txt` short and link-heavy (an index for AI crawlers). Keep `public/llms-full.txt` substantive (the model can quote it).
-- Avoid hiding key facts behind interactive components — server-rendered prose is what gets indexed and cited.
+- Service pages emit `Service` + `BreadcrumbList` JSON-LD and `FAQPage` only where matching visible FAQs exist. Keep answers concrete and as long as needed to answer accurately; 1–3 sentences is an editorial preference.
+- Lead with a prose paragraph near the top of each page that answers the page's implicit question. This improves clarity; retrieval and citation depend on the engine and query and are not guaranteed.
+- Keep `public/llms.txt` short and link-heavy and `public/llms-full.txt` substantive and consistent with visible canonical pages. Include published, indexable destinations only; exclude phased/noindex pages and moved or duplicate URLs. These optional files are not required for Google AI features and do not improve Google rankings.
+- Make key facts available in accessible server-rendered prose, with sources and dates for changing claims. Indexing and citation remain separate outcomes. No special AI schema is required; validate Schema.org meaning separately from current Google rich-result eligibility. See https://developers.google.com/search/docs/appearance/ai-features and https://developers.google.com/search/updates.
 
 ## 9. Commands
 

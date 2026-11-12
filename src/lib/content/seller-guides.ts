@@ -162,7 +162,7 @@ const guides: Record<Locale, SellerGuide[]> = {
       ],
       sections: [
         {
-          heading: 'Die Zahlen sind das Exposé',
+          heading: 'Mehrfamilienhaus oder Zinshaus: Die Zahlen sind das Exposé',
           body: 'Mieterliste, Ist- und Soll-Miete, Faktor, Rendite und Instandhaltungsstau entscheiden, ob Anleger weiterprüfen. Plausible Daten schaffen mehr Vertrauen als pauschale Renditeversprechen.',
         },
         {

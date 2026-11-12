@@ -1,0 +1,121 @@
+import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+import { createServer } from 'node:net'
+import { once } from 'node:events'
+import { get } from 'node:http'
+import { readFile, writeFile } from 'node:fs/promises'
+
+const socket = createServer()
+await new Promise((resolve) => socket.listen(0, '127.0.0.1', resolve))
+const port = socket.address().port
+await new Promise((resolve) => socket.close(resolve))
+const origin = `http://localhost:${port}`
+const child = spawn(
+  process.execPath,
+  ['node_modules/next/dist/bin/next', 'start', '--hostname', 'localhost', '--port', String(port)],
+  {
+    stdio: 'ignore',
+    windowsHide: true,
+    env: {
+      ...process.env,
+      ONOFFICE_API_TOKEN: '',
+      ONOFFICE_API_SECRET: '',
+      GOOGLE_BUSINESS_REFRESH_TOKEN: '',
+      CHAT_ENABLED: 'false',
+    },
+  },
+)
+const exited = once(child, 'exit')
+try {
+  let ready = false
+  for (let attempt = 0; attempt < 120; attempt++) {
+    if (child.exitCode !== null) throw new Error('Production renderer exited')
+    try {
+      ready = (await fetch(`${origin}/de`, { signal: AbortSignal.timeout(1000) })).ok
+    } catch {
+      /* starting */
+    }
+    if (ready) break
+    await new Promise((resolve) => setTimeout(resolve, 500))
+  }
+  assert(ready, 'Production renderer startup')
+  const checks = []
+  for (const pathname of [
+    '/de',
+    '/en',
+    '/de/angebote',
+    '/en/properties',
+    '/de/opengraph-image',
+    '/en/opengraph-image',
+    '/robots.txt',
+    '/sitemap.xml',
+    '/de/bewertung',
+  ]) {
+    const response = await fetch(`${origin}${pathname}`, {
+      redirect: 'manual',
+      signal: AbortSignal.timeout(30000),
+    })
+    assert.equal(response.status, 200, pathname)
+    const type = response.headers.get('content-type')
+    if (pathname.endsWith('/opengraph-image')) {
+      assert.match(type, /^image\//)
+      assert((await response.arrayBuffer()).byteLength > 1000)
+    } else {
+      const body = await response.text()
+      if (pathname === '/sitemap.xml') {
+        const urls = [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+        const map = JSON.parse(await readFile('docs/seo-2026/keyword-map.json', 'utf8'))
+        assert.deepEqual([...urls].sort(), map.pages.map((page) => page.canonicalUrl).sort())
+      }
+      if (pathname === '/robots.txt')
+        assert(body.includes('Sitemap: https://www.immonationgmbh.de/sitemap.xml'))
+      if (type?.includes('text/html'))
+        assert(body.includes('rel="canonical" href="https://www.immonationgmbh.de/'))
+    }
+    assert.equal(
+      response.headers.get('x-robots-tag'),
+      null,
+      'Local/main host must remain indexable',
+    )
+    checks.push({ pathname, status: response.status, contentType: type })
+  }
+  for (const pathname of ['/mietverwaltung', '/professionelle-mietverwaltung']) {
+    const response = await fetch(`${origin}${pathname}`, { redirect: 'manual' })
+    assert.equal(response.status, 410, pathname)
+    assert.equal(response.headers.get('x-robots-tag'), 'noindex, follow')
+    checks.push({ pathname, status: response.status })
+  }
+  for (const [pathname, target] of [
+    ['/unternehmen', '/de/gruppe'],
+    ['/immobilienpreise-nuernberg-furth-erlangen', '/de/preisatlas'],
+  ]) {
+    const response = await fetch(`${origin}${pathname}`, { redirect: 'manual' })
+    assert.equal(response.status, 301, pathname)
+    assert.equal(new URL(response.headers.get('location'), origin).pathname, target)
+    checks.push({ pathname, status: response.status, target })
+  }
+  for (const host of [
+    'immonationgmbh.sites.atondix.de',
+    'www.immonationgmbh.de',
+    'immonationgmbh.de',
+  ]) {
+    // Node's fetch discards a custom Host header; node:http sends the host under test.
+    const response = await new Promise((resolve, reject) => {
+      get(`${origin}/de`, { headers: { Host: host }, timeout: 30000 }, (response) => {
+        response.resume()
+        resolve(response)
+      }).on('error', reject)
+    })
+    const robots = response.headers['x-robots-tag'] ?? null
+    assert.equal(robots, host.endsWith('.sites.atondix.de') ? 'noindex, nofollow' : null, host)
+    checks.push({ host, xRobotsTag: robots, status: response.statusCode })
+  }
+  await writeFile(
+    'docs/seo-2026/http-verification.json',
+    JSON.stringify({ checkedAt: new Date().toISOString(), checks }, null, 2) + '\n',
+  )
+  console.log(`SEO production HTTP checks passed: ${checks.length}`)
+} finally {
+  child.kill()
+  await exited
+}

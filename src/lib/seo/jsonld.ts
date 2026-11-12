@@ -3,16 +3,26 @@ import { SITE } from './site'
 type Thing = Record<string, unknown>
 
 const ctx = { '@context': 'https://schema.org' as const }
+const organizationId = `${SITE.url}/#organization`
+const websiteId = `${SITE.url}/#website`
+const logoUrl = `${SITE.url}/brand/immonation-logo.svg`
+
+function absoluteUrl(url: string | undefined): string | undefined {
+  return url ? new URL(url, `${SITE.url}/`).href : undefined
+}
 
 export function organization(input: { locale: string; url: string; name: string }): Thing {
   return {
     ...ctx,
     '@type': 'Organization',
-    '@id': `${input.url}/#organization`,
+    '@id': organizationId,
     name: input.name,
     legalName: SITE.legalName,
     url: input.url,
-    inLanguage: input.locale,
+    logo: logoUrl,
+    address: { '@type': 'PostalAddress', ...SITE.address },
+    telephone: SITE.contact.phone,
+    email: SITE.contact.email,
     sameAs: Object.values(SITE.socials),
     contactPoint: [
       {
@@ -30,19 +40,11 @@ export function website(input: { locale: string; url: string; name: string }): T
   return {
     ...ctx,
     '@type': 'WebSite',
-    '@id': `${input.url}/#website`,
+    '@id': websiteId,
     url: input.url,
     name: input.name,
-    inLanguage: input.locale,
-    publisher: { '@id': `${input.url}/#organization` },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${input.url}/${input.locale}/search?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
+    inLanguage: [...SITE.locales],
+    publisher: { '@id': organizationId },
   }
 }
 
@@ -73,7 +75,7 @@ export function itemList(
         '@type': 'CreativeWork',
         name: item.name,
         description: item.description,
-        image: item.image,
+        image: absoluteUrl(item.image),
         url: item.url,
       },
     })),
@@ -118,9 +120,9 @@ export function creativeWork(input: {
     url: input.url,
     name: input.name,
     description: input.description,
-    image: input.image,
+    image: absoluteUrl(input.image),
     inLanguage: input.locale,
-    publisher: { '@id': `${SITE.url}/#organization` },
+    publisher: { '@id': organizationId },
   }
 }
 
@@ -147,18 +149,27 @@ export function article(input: {
   authorName?: string
   /** An editorial team rather than a named person, e.g. "Immonation Redaktion". */
   authorType?: 'Person' | 'Organization'
+  /** A verified author profile or organization page; never inferred for a named person. */
+  authorUrl?: string
 }): Thing {
   return {
     ...ctx,
     '@type': 'Article',
+    '@id': `${input.url}#article`,
+    url: input.url,
     inLanguage: input.locale,
     headline: input.title,
     description: input.description,
-    image: input.image,
+    image: absoluteUrl(input.image),
     datePublished: input.datePublished,
-    dateModified: input.dateModified ?? input.datePublished,
-    author: { '@type': input.authorType ?? 'Person', name: input.authorName ?? SITE.legalName },
-    publisher: { '@id': `${SITE.url}/#organization` },
+    dateModified: input.dateModified,
+    author: {
+      '@type': input.authorType ?? (input.authorName ? 'Person' : 'Organization'),
+      '@id': input.authorName ? undefined : organizationId,
+      name: input.authorName ?? SITE.legalName,
+      url: absoluteUrl(input.authorUrl) ?? (input.authorName ? undefined : SITE.url),
+    },
+    publisher: { '@id': organizationId },
     mainEntityOfPage: { '@type': 'WebPage', '@id': input.url },
   }
 }
@@ -192,7 +203,7 @@ export function videoObject(input: {
     contentUrl: input.contentUrl,
     uploadDate: input.uploadDate,
     duration: isoDuration(input.durationSeconds),
-    publisher: { '@id': `${SITE.url}/#organization` },
+    publisher: { '@id': organizationId },
   }
 }
 
@@ -207,12 +218,11 @@ export function service(input: {
   return {
     ...ctx,
     '@type': 'Service',
-    inLanguage: input.locale,
     name: input.name,
     description: input.description,
     serviceType: input.serviceType,
     areaServed: input.areaServed,
-    provider: { '@id': `${SITE.url}/#organization` },
+    provider: { '@id': organizationId },
     url: input.url,
   }
 }
@@ -227,7 +237,7 @@ export function jobPosting(input: {
   title: string
   description: string
   datePosted: string
-  validThrough: string
+  validThrough?: string
   employmentType: string
 }): Thing {
   return {
@@ -242,7 +252,7 @@ export function jobPosting(input: {
     directApply: false,
     hiringOrganization: {
       '@type': 'Organization',
-      '@id': `${SITE.url}/#organization`,
+      '@id': organizationId,
       name: SITE.legalName,
       sameAs: SITE.url,
     },
@@ -281,17 +291,17 @@ export function person(input: {
     ...ctx,
     '@type': 'Person',
     '@id': input.id,
+    url: input.url,
     name: input.name,
     givenName: input.givenName,
     familyName: input.familyName,
-    image: input.image,
+    image: absoluteUrl(input.image),
     sameAs: input.sameAs?.length ? input.sameAs : undefined,
     jobTitle: input.jobTitle,
     description: input.description,
-    inLanguage: input.locale,
     knowsAbout: input.knowsAbout,
     alumniOf: input.alumniOf ? { '@type': 'CollegeOrUniversity', name: input.alumniOf } : undefined,
-    worksFor: { '@id': `${SITE.url}/#organization` },
+    worksFor: { '@id': organizationId },
     mainEntityOfPage: { '@type': 'WebPage', '@id': input.url },
   }
 }
@@ -311,7 +321,7 @@ export function profilePage(input: {
     name: input.name,
     inLanguage: input.locale,
     mainEntity: { '@id': input.personId },
-    isPartOf: { '@id': `${SITE.url}/#website` },
+    isPartOf: { '@id': websiteId },
   }
 }
 
@@ -338,9 +348,11 @@ export function localBusiness(input: {
 }): Thing {
   return {
     ...ctx,
-    '@type': 'LocalBusiness',
+    '@type': 'RealEstateAgent',
+    '@id': organizationId,
     name: input.name,
-    inLanguage: input.locale,
+    legalName: SITE.legalName,
+    logo: logoUrl,
     address: { '@type': 'PostalAddress', ...input.address },
     geo: input.geo ? { '@type': 'GeoCoordinates', ...input.geo } : undefined,
     telephone: input.telephone ?? SITE.contact.phone,
@@ -356,38 +368,30 @@ export function localBusiness(input: {
 }
 
 /**
- * Real-estate agent entity with a published aggregate rating and the public
- * review profiles that back it. Used on `/reviews` so answer engines can cite
- * the same figures the page shows.
+ * The same business entity on the reviews page, linked to its review profiles.
+ * Third-party ratings remain visible but are not republished as aggregateRating:
+ * Google excludes externally aggregated and self-serving business review snippets.
  */
 export function realEstateAgent(input: {
   locale: string
   url: string
   name: string
   description: string
-  ratingValue: number
-  reviewCount: number
   sameAs: string[]
 }): Thing {
   return {
     ...ctx,
     '@type': 'RealEstateAgent',
-    '@id': `${input.url}#agent`,
+    '@id': organizationId,
     name: input.name,
     legalName: SITE.legalName,
-    url: input.url,
-    inLanguage: input.locale,
+    url: SITE.url,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': input.url },
+    logo: logoUrl,
     description: input.description,
     address: { '@type': 'PostalAddress', ...SITE.address },
     telephone: SITE.contact.phone,
     email: SITE.contact.email,
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: input.ratingValue,
-      reviewCount: input.reviewCount,
-      bestRating: 5,
-      worstRating: 1,
-    },
     sameAs: input.sameAs,
   }
 }

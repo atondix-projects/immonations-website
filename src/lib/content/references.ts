@@ -170,7 +170,7 @@ const REFERENCE_SEEDS = [
     area: city('Forchheim'),
     type: 'townhouse',
     typeLabel: city('Townhouse'),
-    title: city('Townhouse in Forchheim', 'Townhouse in Forchheim'),
+    title: city('Reihenhaus in Forchheim', 'Townhouse in Forchheim'),
     feature: city('Modernes Wohnkonzept', 'Modern living concept'),
     tags: ['family', 'townhouse', 'viewings'],
   },

@@ -23,6 +23,9 @@ type BuildMetadataInput = {
   absoluteTitle?: boolean
   /** Override OG image absolute URL. Defaults to the locale-level opengraph-image route handler. */
   image?: string
+  /** Only the translations which exist (for partially translated dynamic content). */
+  availableLocales?: readonly (typeof routing.locales)[number][]
+  article?: { publishedTime: string; modifiedTime?: string; authors?: string[] }
   noindex?: boolean
   /** Optional per-locale path overrides (used when the URL slug differs by locale). */
   localizedPaths?: Partial<Record<(typeof routing.locales)[number], string>>
@@ -59,6 +62,8 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
     titleTemplate,
     absoluteTitle,
     image,
+    availableLocales = routing.locales,
+    article,
     noindex,
     localizedPaths,
     canonicalPaths,
@@ -76,13 +81,13 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
 
   const canonical = `${SITE.url}${localePath(locale)}`
   const ogLocale = OG_LOCALES[locale as keyof typeof OG_LOCALES] ?? 'de_DE'
-  const ogImage = image ?? `${SITE.url}/${locale}/opengraph-image`
+  const ogImage = new URL(image ?? `/${locale}/opengraph-image`, SITE.url).href
 
   const languages: Record<string, string> = {}
-  for (const loc of routing.locales) {
+  for (const loc of availableLocales) {
     languages[loc] = `${SITE.url}${localePath(loc)}`
   }
-  languages['x-default'] = `${SITE.url}${localePath(SITE.defaultLocale)}`
+  languages['x-default'] = languages[SITE.defaultLocale] ?? languages[locale] ?? canonical
 
   return {
     metadataBase: new URL(SITE.url),
@@ -97,24 +102,38 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
       languages,
     },
     openGraph: {
-      type: 'website',
+      ...(article ? { type: 'article' as const, ...article } : { type: 'website' as const }),
       url: canonical,
       title: brandedTitle,
       description,
       siteName: SITE.name,
       locale: ogLocale,
-      alternateLocale: Object.values(OG_LOCALES).filter((l) => l !== ogLocale),
-      images: [{ url: ogImage, width: 1200, height: 630, alt: brandedTitle }],
+      alternateLocale: availableLocales
+        .filter((loc) => loc !== locale)
+        .map((loc) => OG_LOCALES[loc]),
+      // Custom covers have their own aspect ratio; only the generated card is 1200 × 630.
+      images: [
+        { url: ogImage, ...(!image ? { width: 1200, height: 630 } : {}), alt: brandedTitle },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
-      site: SITE.twitter,
       title: brandedTitle,
       description,
-      images: [ogImage],
+      images: [{ url: ogImage, alt: brandedTitle }],
     },
     robots: noindex
       ? { index: false, follow: false }
-      : { index: true, follow: true, googleBot: { index: true, follow: true } },
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            'max-image-preview': 'large',
+            'max-snippet': -1,
+            'max-video-preview': -1,
+          },
+        },
   }
 }

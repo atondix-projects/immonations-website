@@ -810,7 +810,7 @@
   },
   "ValuationPage": {
     "metadata": {
-      "title": "Kostenlose Immobilienbewertung",
+      "title": "Immobilienbewertung Nürnberg – kostenlos & vor Ort",
       "description": "Kostenlose, unverbindliche Immobilienbewertung für Zirndorf, Nürnberg, Fürth, Erlangen und Umgebung — fundiert, vor Ort und mit schriftlichem Ergebnis."
     },
     "hero": {
@@ -1930,7 +1930,7 @@
       },
       "buyer": {
         "eyebrow": "Kaufen in der Region",
-        "title": "Finden Sie Ihr Zuhause, bevor es alle anderen sehen.",
+        "title": "Immobilien kaufen in Nürnberg & der Region",
         "subtitle": "Aktuelle Angebote aus Zirndorf, Nürnberg, Fürth und Erlangen — mit Suchauftrag, Finanzierungsberatung und persönlicher Begleitung bis zum Einzug.",
         "ctaPrimary": "Immobilie suchen",
         "ctaSecondary": "Suchauftrag anlegen"
@@ -3134,7 +3134,7 @@
     "serviceType": "Wohnflächenberechnung und Grundrisserstellung",
     "areaServed": "Metropolregion Nürnberg",
     "metadata": {
-      "title": "Wohnflächenberechnung & Grundrisse vom Ingenieur im Haus",
+      "title": "Wohnflächenberechnung Nürnberg & professionelle Grundrisse",
       "description": "Unser angestellter Ingenieur erstellt Wohnflächenberechnungen und professionelle Grundrisse – für Eigentümer in Nürnberg, Fürth, Erlangen und Zirndorf. Kein externer Dienstleister, keine Zusatzkosten."
     },
     "hero": {
@@ -3451,7 +3451,7 @@
   },
   "TestimonialsPage": {
     "metadata": {
-      "title": "Kundenstimmen & Erfahrungen mit Immonation | Immobilienmakler Nürnberg",
+      "title": "Immonation Kundenstimmen: Videos & Verkaufserfahrungen",
       "description": "Echte Erfahrungen von Eigentümern, die mit Immonation verkauft haben – im Video und im Originaltext, mit Quelle und Datum. {rating} von 5 Sternen bei Google."
     },
     "eyebrow": "Kundenstimmen",
@@ -3899,7 +3899,7 @@
     "areaServed": "Metropolregion Nürnberg",
     "metadata": {
       "title": "Baufinanzierung Nürnberg, Fürth, Erlangen & Zirndorf – Partner Dr. Klein",
-      "description": "Baufinanzierung in der Metropolregion Nürnberg mit unserem festen Partner Stefan Vogelsang (Dr. Klein): optimale Finanzierung, Lösungen auch für schwierige Fälle, priorisierte Bearbeitung und schnelle Rückmeldung."
+      "description": "Immobilienfinanzierung in der Metropolregion Nürnberg mit unserem festen Partner Stefan Vogelsang (Dr. Klein): optimale Finanzierung, Lösungen auch für schwierige Fälle, priorisierte Bearbeitung und schnelle Rückmeldung."
     },
     "hero": {
       "eyebrow": "Baufinanzierung · Metropolregion Nürnberg",
@@ -4435,7 +4435,7 @@
   },
   "SellerHubPage": {
     "metadata": {
-      "title": "Immobilie verkaufen",
+      "title": "Immobilie verkaufen Nürnberg & Region",
       "description": "Haus, Wohnung, Grundstück oder Mehrfamilienhaus verkaufen: fundierte Bewertung, klare Strategie und Premium-Vermarktung in der Region Nürnberg."
     },
     "eyebrow": "Für Eigentümer",
@@ -5407,7 +5407,8 @@
       "ai": "Immobilien-KI",
       "appointment": "Terminbuchung",
       "downloads": "Downloads",
-      "faq": "FAQ"
+      "faq": "FAQ",
+      "searchRequest": "Suchauftrag"
     },
     "company": {
       "title": "Unternehmen",
@@ -5421,14 +5422,16 @@
       "guide": "News & Ratgeber",
       "contact": "Kontakt",
       "directions": "Öffnungszeiten & Anfahrt",
-      "referrers": "Tippgeber"
+      "referrers": "Tippgeber",
+      "magazine": "REVIER Magazin"
     },
     "copyright": "© {year} Immonation GmbH · Zirndorf",
     "imprint": "Impressum",
     "privacy": "Datenschutz",
     "terms": "AGB",
     "withdrawal": "Widerrufsbelehrung",
-    "backToTop": "Zurück nach oben"
+    "backToTop": "Zurück nach oben",
+    "sitemap": "Sitemap"
   },
   "LegalWithdrawal": {
     "metadata": {

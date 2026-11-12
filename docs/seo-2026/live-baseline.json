@@ -1,0 +1,472 @@
+{
+  "checkedAt": "2026-11-12T18:54:05.462Z",
+  "scope": "All URLs in public production sitemap; existing Baukasten site, distinct from local Next.js repository.",
+  "sitemapUrls": 16,
+  "robots": "User-Agent: *\nDisallow: /impressum\n\nSitemap: https://www.immonationgmbh.de/sitemap.xml\n\n\nUser-Agent: Googlebot\nAllow: *.js\nAllow: *.css",
+  "pages": [
+    {
+      "url": "https://www.immonationgmbh.de",
+      "finalUrl": "https://www.immonationgmbh.de/",
+      "status": 200,
+      "title": "Immonation GmbH - Immobilienmakler in Nürnberg",
+      "h1": [
+        "Die Immonation GmbH – Ihr Immobilienmakler für Nürnberg, Fürth, Erlangen und Zirndorf .",
+        "FAQ - Häufig gestellte Fragen zum Immobilienverkauf in Nürnberg & Metropolregion"
+      ],
+      "canonical": "https://www.immonationgmbh.de",
+      "alternates": {},
+      "meta": {
+        "undefined": "text/html; charset=utf-8",
+        "keywords": "Hausverkauf, Immonation GmbH, Eigentumswohnungen, Immobilienmakler Nürnberg",
+        "description": "Wir sind Ihr kompetenter Partner für alle Fragen rund um den Immobilienverkauf, die Vermietung, Entwicklung und die Verwaltung.",
+        "og:description": "Wir sind Ihr kompetenter Partner für alle Fragen rund um den Immobilienverkauf, die Vermietung, Entwicklung und die Verwaltung.",
+        "icbm": "49.4405434,10.9597624",
+        "geo.position": "49.4405434;10.9597624",
+        "geo.placename": "Zirndorf",
+        "og:title": "Immonation GmbH - Immobilienmakler in Nürnberg",
+        "og:type": "website",
+        "og:locale": "de",
+        "og:image": "https://cdn1.site-media.eu/images/1200x630/6740552/DesignohneTitel.png",
+        "og:url": "https://www.immonationgmbh.de",
+        "viewport": "width=device-width, initial-scale=1"
+      },
+      "schemaTypes": ["Product"],
+      "issues": ["h1-count:2", "missing-twitter:card"]
+    },
+    {
+      "url": "https://www.immonationgmbh.de/immobilien-angebote",
+      "finalUrl": "https://www.immonationgmbh.de/immobilien-angebote",
+      "status": 200,
+      "title": "Immobilien Angebote - Immonation GmbH",
+      "h1": ["Immobilienangebote"],
+      "canonical": "https://www.immonationgmbh.de/immobilien-angebote",
+      "alternates": {},
+      "meta": {
+        "undefined": "text/html; charset=utf-8",
+        "icbm": "49.4405434,10.9597624",
+        "geo.position": "49.4405434;10.9597624",
+        "geo.placename": "Zirndorf",
+        "og:title": "Immobilien Angebote - Immonation GmbH",
+        "og:type": "website",
+        "og:locale": "de",
+        "og:image": "https://cdn1.site-media.eu/images/1200x630/6740552/DesignohneTitel.png",
+        "og:url": "https://www.immonationgmbh.de/immobilien-angebote",
+        "viewport": "width=device-width, initial-scale=1"
+      },
+      "schemaTypes": [],
+      "issues": [
+        "missing-description",
+        "missing-og:description",
+        "missing-twitter:card",
+        "missing-jsonld"
+      ]
+    },
+    {
+      "url": "https://www.immonationgmbh.de/referenzobjekte",
+      "finalUrl": "https://www.immonationgmbh.de/referenzobjekte",
+      "status": 200,
+      "title": "Referenzobjekte - Immonation GmbH",
+      "h1": ["Referenzobjekte"],
+      "canonical": "https://www.immonationgmbh.de/referenzobjekte",
+      "alternates": {},
+      "meta": {
+        "undefined": "text/html; charset=utf-8",
+        "icbm": "49.4405434,10.9597624",
+        "geo.position": "49.4405434;10.9597624",
+        "geo.placename": "Zirndorf",
+        "og:title": "Referenzobjekte - Immonation GmbH",
+        "og:type": "website",
+        "og:locale": "de",
+        "og:image": "https://cdn1.site-media.eu/images/1200x630/6740552/DesignohneTitel.png",
+        "og:url": "https://www.immonationgmbh.de/referenzobjekte",
+        "viewport": "width=device-width, initial-scale=1"
+      },
+      "schemaTypes": [],
+      "issues": [
+        "missing-description",
+        "missing-og:description",
+        "missing-twitter:card",
+        "missing-jsonld"
+      ]
+    },
+    {
+      "url": "https://www.immonationgmbh.de/mietverwaltung",
+      "finalUrl": "https://www.immonationgmbh.de/mietverwaltung",
+      "status": 200,
+      "title": "Mietverwaltung - Immonation GmbH",
+      "h1": ["Professionelle Mietverwaltung"],
+      "canonical": "https://www.immonationgmbh.de/mietverwaltung",
+      "alternates": {},
+      "meta": {
+        "undefined": "text/html; charset=utf-8",
+        "icbm": "49.4405434,10.9597624",
+        "geo.position": "49.4405434;10.9597624",
+        "geo.placename": "Zirndorf",
+        "og:title": "Mietverwaltung - Immonation GmbH",
+        "og:type": "website",
+        "og:locale": "de",
+        "og:image": "https://cdn1.site-media.eu/images/1200x630/6740552/DesignohneTitel.png",
+        "og:url": "https://www.immonationgmbh.de/mietverwaltung",
+        "viewport": "width=device-width, initial-scale=1"
+      },
+      "schemaTypes": [],
+      "issues": [
+        "missing-description",
+        "missing-og:description",
+        "missing-twitter:card",
+        "missing-jsonld"
+      ]
+    },
+    {
+      "url": "https://www.immonationgmbh.de/suchauftrag",
+      "finalUrl": "https://www.immonationgmbh.de/suchauftrag",
+      "status": 200,
+      "title": "Suchauftrag - Immonation GmbH",
+      "h1": ["Suchauftrag"],
+      "canonical": "https://www.immonationgmbh.de/suchauftrag",
+      "alternates": {},
+      "meta": {
+        "undefined": "text/html; charset=utf-8",
+        "icbm": "49.4405434,10.9597624",
+        "geo.position": "49.4405434;10.9597624",
+        "geo.placename": "Zirndorf",
+        "og:title": "Suchauftrag - Immonation GmbH",
+        "og:type": "website",
+        "og:locale": "de",
+        "og:image": "https://cdn1.site-media.eu/images/1200x630/6740552/DesignohneTitel.png",
+        "og:url": "https://www.immonationgmbh.de/suchauftrag",
+        "viewport": "width=device-width, initial-scale=1"
+      },
+      "schemaTypes": [],
+      "issues": [
+        "missing-description",
+        "missing-og:description",
+        "missing-twitter:card",
+        "missing-jsonld"
+      ]
+    },
+    {
+      "url": "https://www.immonationgmbh.de/jobs",
+      "finalUrl": "https://www.immonationgmbh.de/jobs",
+      "status": 200,
+      "title": "Jobs - Immonation GmbH",
+      "h1": ["Dein neuer arbeitsplatz ?"],
+      "canonical": "https://www.immonationgmbh.de/jobs",
+      "alternates": {},
+      "meta": {
+        "undefined": "text/html; charset=utf-8",
+        "icbm": "49.4405434,10.9597624",
+        "geo.position": "49.4405434;10.9597624",
+        "geo.placename": "Zirndorf",
+        "og:title": "Jobs - Immonation GmbH",
+        "og:type": "website",
+        "og:locale": "de",
+        "og:image": "https://cdn1.site-media.eu/images/1200x630/6740552/DesignohneTitel.png",
+        "og:url": "https://www.immonationgmbh.de/jobs",
+        "viewport": "width=device-width, initial-scale=1"
+      },
+      "schemaTypes": [],
+      "issues": [
+        "missing-description",
+        "missing-og:description",
+        "missing-twitter:card",
+        "missing-jsonld"
+      ]
+    },
+    {
+      "url": "https://www.immonationgmbh.de/unternehmen",
+      "finalUrl": "https://www.immonationgmbh.de/unternehmen",
+      "status": 200,
+      "title": "Unternehmen - Immonation GmbH",
+      "h1": [""],
+      "canonical": "https://www.immonationgmbh.de/unternehmen",
+      "alternates": {},
+      "meta": {
+        "undefined": "text/html; charset=utf-8",
+        "icbm": "49.4405434,10.9597624",
+        "geo.position": "49.4405434;10.9597624",
+        "geo.placename": "Zirndorf",
+        "og:title": "Unternehmen - Immonation GmbH",
+        "og:type": "website",
+        "og:locale": "de",
+        "og:image": "https://cdn1.site-media.eu/images/1200x630/6740552/DesignohneTitel.png",
+        "og:url": "https://www.immonationgmbh.de/unternehmen",
+        "viewport": "width=device-width, initial-scale=1"
+      },
+      "schemaTypes": [],
+      "issues": [
+        "missing-description",
+        "missing-og:description",
+        "missing-twitter:card",
+        "missing-jsonld"
+      ]
+    },
+    {
+      "url": "https://www.immonationgmbh.de/immobilienpreise-nuernberg-furth-erlangen",
+      "finalUrl": "https://www.immonationgmbh.de/immobilienpreise-nuernberg-furth-erlangen",
+      "status": 200,
+      "title": "Immobilienpreise Nürnberg, Fürth, Erlangen  - Immonation GmbH",
+      "h1": [],
+      "canonical": "https://www.immonationgmbh.de/immobilienpreise-nuernberg-furth-erlangen",
+      "alternates": {},
+      "meta": {
+        "undefined": "text/html; charset=utf-8",
+        "icbm": "49.4405434,10.9597624",
+        "geo.position": "49.4405434;10.9597624",
+        "geo.placename": "Zirndorf",
+        "og:title": "Immobilienpreise Nürnberg, Fürth, Erlangen  - Immonation GmbH",
+        "og:type": "website",
+        "og:locale": "de",
+        "og:image": "https://cdn1.site-media.eu/images/1200x630/6740552/DesignohneTitel.png",
+        "og:url": "https://www.immonationgmbh.de/immobilienpreise-nuernberg-furth-erlangen",
+        "viewport": "width=device-width, initial-scale=1"
+      },
+      "schemaTypes": [],
+      "issues": [
+        "missing-description",
+        "h1-count:0",
+        "missing-og:description",
+        "missing-twitter:card",
+        "missing-jsonld"
+      ]
+    },
+    {
+      "url": "https://www.immonationgmbh.de/immobilienverkauf-mit-der-immonation-gmbh",
+      "finalUrl": "https://www.immonationgmbh.de/immobilienverkauf-mit-der-immonation-gmbh",
+      "status": 200,
+      "title": "Immobilienverkauf mit der Immonation GmbH - Immonation GmbH",
+      "h1": ["Immobilienverkauf mit der Immonation GmbH"],
+      "canonical": "https://www.immonationgmbh.de/immobilienverkauf-mit-der-immonation-gmbh",
+      "alternates": {},
+      "meta": {
+        "undefined": "text/html; charset=utf-8",
+        "keywords": "Immobilienmakler Erstgespräch Nürnberg, Haus verkaufen Beratung Fürth.",
+        "icbm": "49.4405434,10.9597624",
+        "geo.position": "49.4405434;10.9597624",
+        "geo.placename": "Zirndorf",
+        "og:title": "Immobilienverkauf mit der Immonation GmbH - Immonation GmbH",
+        "og:type": "website",
+        "og:locale": "de",
+        "og:image": "https://cdn1.site-media.eu/images/1200x630/6740552/DesignohneTitel.png",
+        "og:url": "https://www.immonationgmbh.de/immobilienverkauf-mit-der-immonation-gmbh",
+        "viewport": "width=device-width, initial-scale=1"
+      },
+      "schemaTypes": [],
+      "issues": [
+        "missing-description",
+        "missing-og:description",
+        "missing-twitter:card",
+        "missing-jsonld"
+      ]
+    },
+    {
+      "url": "https://www.immonationgmbh.de/immobilienmakler-nuernberg-das-sind-wir",
+      "finalUrl": "https://www.immonationgmbh.de/immobilienmakler-nuernberg-das-sind-wir",
+      "status": 200,
+      "title": "Immobilienmakler Nürnberg - Das sind Wir!  - Immonation GmbH",
+      "h1": [
+        "",
+        "uNSERE erfolge",
+        "Ihr starker Immobilienpartner in Nürnberg, Fürth, Erlangen, Zirndorf & Umgebung"
+      ],
+      "canonical": "https://www.immonationgmbh.de/immobilienmakler-nuernberg-das-sind-wir",
+      "alternates": {},
+      "meta": {
+        "undefined": "text/html; charset=utf-8",
+        "icbm": "49.4405434,10.9597624",
+        "geo.position": "49.4405434;10.9597624",
+        "geo.placename": "Zirndorf",
+        "og:title": "Immobilienmakler Nürnberg - Das sind Wir!  - Immonation GmbH",
+        "og:type": "website",
+        "og:locale": "de",
+        "og:image": "https://cdn1.site-media.eu/images/1200x630/6740552/DesignohneTitel.png",
+        "og:url": "https://www.immonationgmbh.de/immobilienmakler-nuernberg-das-sind-wir",
+        "viewport": "width=device-width, initial-scale=1"
+      },
+      "schemaTypes": [],
+      "issues": [
+        "missing-description",
+        "h1-count:3",
+        "missing-og:description",
+        "missing-twitter:card",
+        "missing-jsonld"
+      ]
+    },
+    {
+      "url": "https://www.immonationgmbh.de/virtuelle-immobilienbesichtigung",
+      "finalUrl": "https://www.immonationgmbh.de/virtuelle-immobilienbesichtigung",
+      "status": 200,
+      "title": "Virtuelle Immobilienbesichtigung  - Immonation GmbH",
+      "h1": [],
+      "canonical": "https://www.immonationgmbh.de/virtuelle-immobilienbesichtigung",
+      "alternates": {},
+      "meta": {
+        "undefined": "text/html; charset=utf-8",
+        "icbm": "49.4405434,10.9597624",
+        "geo.position": "49.4405434;10.9597624",
+        "geo.placename": "Zirndorf",
+        "og:title": "Virtuelle Immobilienbesichtigung  - Immonation GmbH",
+        "og:type": "website",
+        "og:locale": "de",
+        "og:image": "https://cdn1.site-media.eu/images/1200x630/6740552/DesignohneTitel.png",
+        "og:url": "https://www.immonationgmbh.de/virtuelle-immobilienbesichtigung",
+        "viewport": "width=device-width, initial-scale=1"
+      },
+      "schemaTypes": [],
+      "issues": [
+        "missing-description",
+        "h1-count:0",
+        "missing-og:description",
+        "missing-twitter:card",
+        "missing-jsonld"
+      ]
+    },
+    {
+      "url": "https://www.immonationgmbh.de/finanzierung",
+      "finalUrl": "https://www.immonationgmbh.de/finanzierung",
+      "status": 200,
+      "title": "Finanzierung  - Immonation GmbH",
+      "h1": [],
+      "canonical": "https://www.immonationgmbh.de/finanzierung",
+      "alternates": {},
+      "meta": {
+        "undefined": "text/html; charset=utf-8",
+        "icbm": "49.4405434,10.9597624",
+        "geo.position": "49.4405434;10.9597624",
+        "geo.placename": "Zirndorf",
+        "og:title": "Finanzierung  - Immonation GmbH",
+        "og:type": "website",
+        "og:locale": "de",
+        "og:image": "https://cdn1.site-media.eu/images/1200x630/6740552/DesignohneTitel.png",
+        "og:url": "https://www.immonationgmbh.de/finanzierung",
+        "viewport": "width=device-width, initial-scale=1"
+      },
+      "schemaTypes": [],
+      "issues": [
+        "missing-description",
+        "h1-count:0",
+        "missing-og:description",
+        "missing-twitter:card",
+        "missing-jsonld"
+      ]
+    },
+    {
+      "url": "https://www.immonationgmbh.de/impressum",
+      "finalUrl": "https://www.immonationgmbh.de/impressum",
+      "status": 200,
+      "title": "Impressum - Immonation GmbH",
+      "h1": [],
+      "canonical": "https://www.immonationgmbh.de/impressum",
+      "alternates": {},
+      "meta": {
+        "undefined": "text/html; charset=utf-8",
+        "icbm": "49.4405434,10.9597624",
+        "geo.position": "49.4405434;10.9597624",
+        "geo.placename": "Zirndorf",
+        "og:title": "Impressum - Immonation GmbH",
+        "og:type": "website",
+        "og:locale": "de",
+        "og:image": "https://cdn1.site-media.eu/images/1200x630/6740552/DesignohneTitel.png",
+        "og:url": "https://www.immonationgmbh.de/impressum",
+        "viewport": "width=device-width, initial-scale=1"
+      },
+      "schemaTypes": [],
+      "issues": [
+        "missing-description",
+        "h1-count:0",
+        "missing-og:description",
+        "missing-twitter:card",
+        "missing-jsonld"
+      ]
+    },
+    {
+      "url": "https://www.immonationgmbh.de/agb",
+      "finalUrl": "https://www.immonationgmbh.de/agb",
+      "status": 200,
+      "title": "AGB - Immonation GmbH",
+      "h1": [],
+      "canonical": "https://www.immonationgmbh.de/agb",
+      "alternates": {},
+      "meta": {
+        "undefined": "text/html; charset=utf-8",
+        "icbm": "49.4405434,10.9597624",
+        "geo.position": "49.4405434;10.9597624",
+        "geo.placename": "Zirndorf",
+        "og:title": "AGB - Immonation GmbH",
+        "og:type": "website",
+        "og:locale": "de",
+        "og:image": "https://cdn1.site-media.eu/images/1200x630/6740552/DesignohneTitel.png",
+        "og:url": "https://www.immonationgmbh.de/agb",
+        "viewport": "width=device-width, initial-scale=1"
+      },
+      "schemaTypes": [],
+      "issues": [
+        "missing-description",
+        "h1-count:0",
+        "missing-og:description",
+        "missing-twitter:card",
+        "missing-jsonld"
+      ]
+    },
+    {
+      "url": "https://www.immonationgmbh.de/datenschutz",
+      "finalUrl": "https://www.immonationgmbh.de/datenschutz",
+      "status": 200,
+      "title": "Datenschutz - Immonation GmbH",
+      "h1": ["Datenschutz"],
+      "canonical": "https://www.immonationgmbh.de/datenschutz",
+      "alternates": {},
+      "meta": {
+        "undefined": "text/html; charset=utf-8",
+        "icbm": "49.4405434,10.9597624",
+        "geo.position": "49.4405434;10.9597624",
+        "geo.placename": "Zirndorf",
+        "og:title": "Datenschutz - Immonation GmbH",
+        "og:type": "website",
+        "og:locale": "de",
+        "og:image": "https://cdn1.site-media.eu/images/1200x630/6740552/DesignohneTitel.png",
+        "og:url": "https://www.immonationgmbh.de/datenschutz",
+        "viewport": "width=device-width, initial-scale=1"
+      },
+      "schemaTypes": [],
+      "issues": [
+        "missing-description",
+        "missing-og:description",
+        "missing-twitter:card",
+        "missing-jsonld"
+      ]
+    },
+    {
+      "url": "https://www.immonationgmbh.de/faq",
+      "finalUrl": "https://www.immonationgmbh.de/faq",
+      "status": 200,
+      "title": "FAQ - Immonation GmbH",
+      "h1": [
+        "FAQ Immobilienmakler Nürnberg – Alles, was Eigentümer wissen sollten",
+        "FAQ - Häufig gestellte Fragen zum Immobilienverkauf in Nürnberg & Metropolregion"
+      ],
+      "canonical": "https://www.immonationgmbh.de/faq",
+      "alternates": {},
+      "meta": {
+        "undefined": "text/html; charset=utf-8",
+        "icbm": "49.4405434,10.9597624",
+        "geo.position": "49.4405434;10.9597624",
+        "geo.placename": "Zirndorf",
+        "og:title": "FAQ - Immonation GmbH",
+        "og:type": "website",
+        "og:locale": "de",
+        "og:image": "https://cdn1.site-media.eu/images/1200x630/6740552/DesignohneTitel.png",
+        "og:url": "https://www.immonationgmbh.de/faq",
+        "viewport": "width=device-width, initial-scale=1"
+      },
+      "schemaTypes": [],
+      "issues": [
+        "missing-description",
+        "h1-count:2",
+        "missing-og:description",
+        "missing-twitter:card",
+        "missing-jsonld"
+      ]
+    }
+  ]
+}

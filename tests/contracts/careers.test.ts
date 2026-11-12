@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import de from '../../messages/de.json'
 import en from '../../messages/en.json'
 import { JOB_IDS, JOBS } from '@/lib/content/jobs'
+import { jobPosting } from '@/lib/seo/jsonld'
 import { getRouteById, listIndexableRoutes } from '@/lib/routing/route-catalog'
 
 const LIST_KEYS = ['tasks', 'profile', 'offer'] as const
@@ -31,10 +32,23 @@ describe('careers contract', () => {
     }
   })
 
-  it('keeps every posting valid after it was posted', () => {
+  it('does not invent an expiry for permanently open vacancies', () => {
     for (const job of JOBS) {
-      expect(job.validThrough > job.datePosted).toBe(true)
+      expect(job.validThrough).toBeUndefined()
+      expect(job.datePosted).toBe('2026-10-05')
     }
+  })
+
+  it('omits unknown expiry from serialized schema but preserves a supplied real deadline', () => {
+    const posting = {
+      url: 'https://www.immonationgmbh.de/de/karriere/beispiel',
+      title: 'Example vacancy',
+      description: '<p>Example vacancy</p>',
+      datePosted: '2026-10-05',
+      employmentType: 'FULL_TIME',
+    }
+    expect(JSON.parse(JSON.stringify(jobPosting(posting)))).not.toHaveProperty('validThrough')
+    expect(jobPosting({ ...posting, validThrough: '2026-12-31' }).validThrough).toBe('2026-12-31')
   })
 
   it('indexes open postings only', () => {

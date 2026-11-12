@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-11-12T23:54:39.556Z",
+  "htmlPages": 504,
+  "indexable": 282,
+  "issueCounts": {},
+  "duplicateTitles": [],
+  "duplicateDescriptions": [],
+  "duplicateH1s": [
+    {
+      "value": "Sitemap",
+      "urls": [
+        "https://www.immonationgmbh.de/de/sitemap",
+        "https://www.immonationgmbh.de/en/sitemap"
+      ]
+    },
+    {
+      "value": "Reihenmittelhaus in Nürnberg",
+      "urls": [
+        "https://www.immonationgmbh.de/de/referenzen/nuernberg-haderastrasse",
+        "https://www.immonationgmbh.de/de/referenzen/nuernberg-woernitzstrasse"
+      ]
+    },
+    {
+      "value": "Eigentumswohnung in Nürnberg Südost",
+      "urls": [
+        "https://www.immonationgmbh.de/de/referenzen/nuernberg-zuericher-40",
+        "https://www.immonationgmbh.de/de/referenzen/nuernberg-zuericher-52"
+      ]
+    },
+    {
+      "value": "Einfamilienhaus in Zirndorf",
+      "urls": [
+        "https://www.immonationgmbh.de/de/referenzen/zirndorf-einfamilienhaus",
+        "https://www.immonationgmbh.de/de/referenzen/zirndorf-homburger",
+        "https://www.immonationgmbh.de/de/referenzen/zirndorf-marienbader"
+      ]
+    },
+    {
+      "value": "Mid-terrace home in Nuremberg",
+      "urls": [
+        "https://www.immonationgmbh.de/en/references/nuernberg-haderastrasse",
+        "https://www.immonationgmbh.de/en/references/nuernberg-woernitzstrasse"
+      ]
+    },
+    {
+      "value": "Condominium in southeast Nuremberg",
+      "urls": [
+        "https://www.immonationgmbh.de/en/references/nuernberg-zuericher-40",
+        "https://www.immonationgmbh.de/en/references/nuernberg-zuericher-52"
+      ]
+    },
+    {
+      "value": "Single-family home in Zirndorf",
+      "urls": [
+        "https://www.immonationgmbh.de/en/references/zirndorf-einfamilienhaus",
+        "https://www.immonationgmbh.de/en/references/zirndorf-homburger",
+        "https://www.immonationgmbh.de/en/references/zirndorf-marienbader"
+      ]
+    }
+  ],
+  "unresolvedInternalLinks": [],
+  "orphanCanonicalPages": []
+}

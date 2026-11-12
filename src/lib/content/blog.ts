@@ -1,4 +1,5 @@
 import { routing } from '@/i18n/routing'
+import { SITE } from '@/lib/seo/site'
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
@@ -18,6 +19,8 @@ type PostFrontmatter = {
   tags?: string[]
   cover?: string
   author?: string
+  authorType?: 'Person' | 'Organization'
+  authorUrl?: string
   faqs?: PostFaq[]
 }
 
@@ -28,6 +31,19 @@ export type PostSummary = PostFrontmatter & {
 
 export type PostFull = PostSummary & {
   body: string
+}
+
+/** Existing editorial bylines identify a team; unknown bylines remain named people. */
+export function getPostAuthor(post: Pick<PostFrontmatter, 'author' | 'authorType' | 'authorUrl'>) {
+  const authorName = post.author ?? SITE.legalName
+  const isCompanyAuthor = [SITE.legalName, 'Immonation Redaktion', 'Immonation Editorial'].includes(
+    authorName,
+  )
+  return {
+    authorName,
+    authorType: post.authorType ?? (isCompanyAuthor ? 'Organization' : 'Person'),
+    authorUrl: post.authorUrl ?? (isCompanyAuthor ? SITE.url : undefined),
+  } as const
 }
 
 const CONTENT_ROOT = path.join(process.cwd(), 'content', 'blog')
