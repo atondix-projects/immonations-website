@@ -6,6 +6,7 @@ import { motion, useReducedMotion, type Variants } from 'motion/react'
 import ImageTrail, { ImageTrailItem } from '@/components/fancy/image/image-trail'
 import { AnimatedNumber } from '@/components/site/animated-number'
 import { cn } from '@/lib/utils'
+import { useMediaQuery } from '@/lib/use-media-query'
 
 /**
  * Gemeinsame Felder jeder Trail-Karte. `srLabel` ist der Name, unter dem die
@@ -168,6 +169,7 @@ const tileVariants: Variants = {
 
 export function TrustProofGrid({ items }: { items: TrustProofItem[] }) {
   const prefersReducedMotion = useReducedMotion()
+  const showTrail = useMediaQuery('(hover: hover) and (prefers-reduced-motion: no-preference)')
 
   return (
     // Runde 3: Die Kennzahlen stehen als eigene Karten statt als schlichte Zeile —
@@ -189,38 +191,40 @@ export function TrustProofGrid({ items }: { items: TrustProofItem[] }) {
             variants={tileVariants}
             className="border-t-brand-600 relative flex flex-col overflow-visible rounded-sm border border-t-2 border-black/5 bg-white px-4 py-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_16px_-6px_rgba(0,0,0,0.08),0_24px_48px_-16px_rgba(13,103,138,0.18)] transition-shadow duration-300 hover:shadow-[0_1px_2px_rgba(0,0,0,0.05),0_12px_24px_-8px_rgba(0,0,0,0.12),0_32px_64px_-20px_rgba(13,103,138,0.26)] sm:px-6 sm:py-8"
           >
-            <ImageTrail
-              aria-hidden="true"
-              threshold={48}
-              intensity={0.45}
-              repeatChildren={2}
-              baseZIndex={20}
-              keyframes={{
-                opacity: [0, 1, 1, 0],
-                scale: [0.88, 1, 1, 0.96],
-                filter: ['blur(4px)', 'blur(0px)', 'blur(0px)', 'blur(2px)'],
-              }}
-              keyframesOptions={{
-                duration: 3.6,
-                opacity: { times: [0, 0.08, 0.88, 1] },
-                scale: { times: [0, 0.08, 0.88, 1] },
-                filter: { times: [0, 0.08, 0.88, 1] },
-              }}
-              className="absolute inset-0 z-20 hidden overflow-visible motion-reduce:hidden [@media(hover:hover)]:block"
-            >
-              {item.examples.map((example, exampleIndex) => (
-                <ImageTrailItem
-                  key={example.id}
-                  className={cn(
-                    'pointer-events-none rounded-xl bg-white p-1.5 text-neutral-950 shadow-[0_18px_50px_-18px_rgba(0,0,0,0.55),0_0_0_1px_rgba(0,0,0,0.08)]',
-                    CARD_WIDTH[example.kind],
-                    rotations[exampleIndex % rotations.length],
-                  )}
-                >
-                  <TrailCardBody example={example} />
-                </ImageTrailItem>
-              ))}
-            </ImageTrail>
+            {showTrail && (
+              <ImageTrail
+                aria-hidden="true"
+                threshold={48}
+                intensity={0.45}
+                repeatChildren={2}
+                baseZIndex={20}
+                keyframes={{
+                  opacity: [0, 1, 1, 0],
+                  scale: [0.88, 1, 1, 0.96],
+                  filter: ['blur(4px)', 'blur(0px)', 'blur(0px)', 'blur(2px)'],
+                }}
+                keyframesOptions={{
+                  duration: 3.6,
+                  opacity: { times: [0, 0.08, 0.88, 1] },
+                  scale: { times: [0, 0.08, 0.88, 1] },
+                  filter: { times: [0, 0.08, 0.88, 1] },
+                }}
+                className="absolute inset-0 z-20 hidden overflow-visible motion-reduce:hidden [@media(hover:hover)]:block"
+              >
+                {item.examples.map((example, exampleIndex) => (
+                  <ImageTrailItem
+                    key={example.id}
+                    className={cn(
+                      'pointer-events-none rounded-xl bg-white p-1.5 text-neutral-950 shadow-[0_18px_50px_-18px_rgba(0,0,0,0.55),0_0_0_1px_rgba(0,0,0,0.08)]',
+                      CARD_WIDTH[example.kind],
+                      rotations[exampleIndex % rotations.length],
+                    )}
+                  >
+                    <TrailCardBody example={example} />
+                  </ImageTrailItem>
+                ))}
+              </ImageTrail>
+            )}
 
             <div className="pointer-events-none relative z-10 flex flex-col">
               <Icon className="text-brand-700 size-5" strokeWidth={1.6} aria-hidden="true" />

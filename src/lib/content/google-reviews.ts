@@ -6,12 +6,13 @@ import {
   type GoogleBusinessReviewSnapshot,
 } from './google-business-reviews'
 import { PUBLIC_TESTIMONIALS } from './public-testimonials'
+import { SITE } from '@/lib/seo/site'
 
 /**
  * Öffentliches Google-Profil der Immonation GmbH (Zirndorf).
  * CID 3199252424447906498 — dieselbe Quelle wie auf der Startseite.
  */
-export const GOOGLE_PROFILE = 'https://www.google.com/maps?cid=3199252424447906498'
+export const GOOGLE_PROFILE = SITE.googleMapsUrl
 
 import {
   formatGoogleCheckedAt,

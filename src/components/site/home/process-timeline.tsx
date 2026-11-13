@@ -264,7 +264,6 @@ export function ProcessTimeline({
                 src={activeImage}
                 alt=""
                 fill
-                priority={activeIndex === 0}
                 quality={75}
                 sizes="(min-width: 1280px) 1160px, 100vw"
                 className="object-cover object-center"

@@ -1,6 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
+import { useEffect } from 'react'
 import { storeConsentChoice } from '@/lib/consent/store'
 import { useConsentChoice, useIsHydrated } from '@/components/site/consent/use-consent'
 
@@ -9,13 +10,17 @@ export function CookieNotice() {
   const choice = useConsentChoice()
   const isHydrated = useIsHydrated()
 
-  // Vor der Hydration ist die gespeicherte Auswahl unbekannt — erst danach
-  // entscheidet sich, ob der Hinweis überhaupt nötig ist.
-  if (!isHydrated || choice !== null) return null
+  useEffect(() => {
+    if (isHydrated) document.documentElement.removeAttribute('data-consent-saved')
+  }, [isHydrated])
+
+  // The prepaint marker avoids flashing the SSR notice for returning visitors.
+  if (choice !== null) return null
 
   return (
     <aside
-      className="border-border bg-neutral-0 bottom-action-bar fixed right-4 z-40 mb-3 w-[min(390px,calc(100vw-2rem))] border p-5 shadow-[0_20px_55px_-35px_rgba(38,36,34,0.65)] lg:bottom-4 lg:mb-0"
+      data-cookie-notice
+      className="border-border bg-neutral-0 bottom-action-bar fixed right-4 z-40 mb-3 w-[min(390px,calc(100vw-2rem))] border p-5 shadow-[0_20px_55px_-35px_rgba(38,36,34,0.65)] lg:bottom-4 lg:mb-0 [[data-consent-saved]_&]:hidden"
       aria-label={t('label')}
     >
       <p className="font-serif text-xl font-medium">{t('title')}</p>

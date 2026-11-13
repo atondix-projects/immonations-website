@@ -21,6 +21,7 @@ export function ReferenceDetailGallery({
             alt={reference.media[0].alt[locale]}
             fill
             priority
+            fetchPriority="high"
             sizes="(min-width: 1024px) 68vw, 100vw"
             className="object-cover"
           />

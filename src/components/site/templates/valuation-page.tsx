@@ -45,14 +45,13 @@ export function ValuationPage({
   return (
     <div className="bg-background">
       <section className="border-border relative overflow-hidden border-b">
-        <div className="pointer-events-none absolute inset-0" aria-hidden>
+        <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden>
           <Image
             src="/images/projects/aerial-townscape.webp"
             alt=""
             fill
             sizes="100vw"
             className="object-cover opacity-[0.09] grayscale"
-            priority
           />
         </div>
 

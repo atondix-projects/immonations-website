@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
 import { SITE } from '@/lib/seo/site'
 import { buildMetadata, withBrand } from '@/lib/seo/metadata'
-import { faqPage, localBusiness } from '@/lib/seo/jsonld'
+import { faqPage, localBusiness, OFFICE_OPENING_HOURS } from '@/lib/seo/jsonld'
 import { JsonLd } from '@/components/site/json-ld'
 import { HOME_INTRO_VIDEO } from '@/lib/content/home-intro-video'
 import { videoObjectFor } from '@/lib/content/video-metadata'
@@ -117,6 +117,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             locale,
             name: SITE.legalName,
             address: { ...SITE.address },
+            email: SITE.contact.email,
+            openingHours: OFFICE_OPENING_HOURS,
           }),
           faqPage(homeFaqItems),
           ...(introVideoLd ? [introVideoLd] : []),

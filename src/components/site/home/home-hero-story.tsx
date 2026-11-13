@@ -112,12 +112,15 @@ export function HomeHeroStory() {
               />
               <motion.p
                 className="max-w-[48ch] text-[17px] leading-[1.55] text-neutral-300 xl:text-lg"
-                {...getRise(reduceMotion, STAGE_DELAYS.subtitle)}
+                {...getRise(reduceMotion, STAGE_DELAYS.subtitle, true)}
               >
                 {t('seller.subtitle')}
               </motion.p>
             </div>
-            <motion.div className="max-w-[600px]" {...getRise(reduceMotion, STAGE_DELAYS.ctas)}>
+            <motion.div
+              className="max-w-[600px]"
+              {...getRise(reduceMotion, STAGE_DELAYS.ctas, true)}
+            >
               <ValuationEntryBar />
             </motion.div>
             <motion.div className="max-w-[600px]" {...getRise(reduceMotion, STAGE_DELAYS.rating)}>

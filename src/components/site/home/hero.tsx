@@ -84,14 +84,14 @@ export function Hero({ mode, showRating = true }: { mode: Audience; showRating?:
             />
             <motion.p
               className="max-w-[56ch] text-lg leading-[1.55] text-neutral-300 md:text-[19px]"
-              {...getRise(reduceMotion, STAGE_DELAYS.subtitle)}
+              {...getRise(reduceMotion, STAGE_DELAYS.subtitle, true)}
             >
               {t(`${mode}.subtitle`)}
             </motion.p>
             <div className="flex flex-col gap-3">
               <motion.div
                 className="flex flex-wrap gap-4"
-                {...getRise(reduceMotion, STAGE_DELAYS.ctas)}
+                {...getRise(reduceMotion, STAGE_DELAYS.ctas, true)}
               >
                 {mode === 'buyer' ? (
                   <motion.span
@@ -130,7 +130,7 @@ export function Hero({ mode, showRating = true }: { mode: Audience; showRating?:
               {mode === 'seller' ? (
                 <motion.div
                   className="mt-2 w-full max-w-[440px] lg:hidden"
-                  {...getRise(reduceMotion, STAGE_DELAYS.ctas)}
+                  {...getRise(reduceMotion, STAGE_DELAYS.ctas, true)}
                 >
                   <ValuationEntryCard variant="glass" />
                 </motion.div>

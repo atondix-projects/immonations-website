@@ -37,6 +37,10 @@ describe('structured data identity and search eligibility', () => {
     expect(reviews).not.toHaveProperty('aggregateRating')
     expect(site.inLanguage).toEqual(SITE.locales)
     expect(company.logo).toBe(`${SITE.url}/brand/immonation-logo.svg`)
+    expect(company.sameAs).toContain(SITE.googleMapsUrl)
+    expect(office.hasMap).toBe(SITE.googleMapsUrl)
+    expect(office.sameAs).toContain(SITE.googleMapsUrl)
+    expect(office.email).toBe(SITE.contact.email)
     expect(existsSync(path.join(process.cwd(), 'public/brand/immonation-logo.svg'))).toBe(true)
   })
 

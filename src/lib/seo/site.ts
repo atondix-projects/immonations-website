@@ -5,6 +5,7 @@ export const SITE = {
   url: 'https://www.immonationgmbh.de',
   name: 'Immonation',
   legalName: 'Immonation GmbH',
+  googleMapsUrl: 'https://www.google.com/maps?cid=3199252424447906498',
   defaultLocale: routing.defaultLocale,
   locales: routing.locales,
   socials: {
