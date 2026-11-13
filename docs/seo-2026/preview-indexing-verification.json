@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-11-12T18:58:25.607Z",
+  "checks": [
+    {
+      "url": "https://immonationgmbh.sites.atondix.de/de",
+      "status": 200,
+      "xRobots": "noindex, nofollow"
+    },
+    {
+      "url": "https://immonationgmbh.sites.atondix.de/en",
+      "status": 200,
+      "xRobots": "noindex, nofollow"
+    },
+    {
+      "url": "https://www.immonationgmbh.de/",
+      "status": 200,
+      "xRobots": null
+    }
+  ]
+}

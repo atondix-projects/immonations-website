@@ -32,7 +32,7 @@ export function createCatalogMetadata(id: CatalogPageId) {
       locale,
       path: routeRecord.internal,
       localizedPaths: routeRecord.paths,
-      title: content.title,
+      title: content.metaTitle ?? content.title,
       description: content.description,
       noindex: isRouteNoindex(routeRecord),
     })

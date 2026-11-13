@@ -9,11 +9,13 @@ Die Website soll für lokale Immobilienanfragen in der Metropolregion Nürnberg 
 - Eine kanonische Filesystem-Route pro Seitentyp, lokalisierte URLs über `src/i18n/routing.ts`.
 - Jede öffentliche Seite exportiert `generateMetadata` mit `buildMetadata`.
 - Jede öffentliche Seite rendert JSON-LD über `<JsonLd />`.
-- Neue statische Seiten werden in `src/lib/seo/routes.ts` registriert.
-- Neue Inhalte aktualisieren `public/llms.txt` und `public/llms-full.txt`.
+- Neue statische Seiten werden in `src/lib/routing/route-catalog.ts` registriert; `src/lib/seo/routes.ts` enthält den Lokalisierungshelfer.
+- Veröffentlichte Inhalte aktualisieren `public/llms.txt` und `public/llms-full.txt`; nur indexierbare kanonische Zielseiten aufnehmen, keine phased/noindex-, verschobenen oder kanonisch zusammengeführten URLs.
 - Deutsche Inhalte sind primär, englische Inhalte bleiben vollständig und nicht halb übersetzt.
 
 ## Sitemap-Zielstruktur
+
+Die folgenden Tabellen sind ein ursprünglicher Planungsstand, kein Verzeichnis freigegebener URLs. Verbindlich sind `src/i18n/pathnames.ts`, `src/lib/routing/route-catalog.ts` und dessen `listIndexableRoutes()`. Vor Übernahme eines Pfads dessen aktuellen lokalisierten Canonical und Veröffentlichungsstatus prüfen; der Keyword-/Content-Plan wird separat gepflegt.
 
 ### Core
 
@@ -96,24 +98,26 @@ Content-Strategie: ein gemeinsamer Hub mit getrennten Seitentypen für Ratgeber,
 ## AEO/GEO Regeln
 
 - Jeder Service beginnt mit einer Antwort auf die implizite Nutzerfrage.
-- FAQ-Antworten bleiben kurz: 1 bis 3 Sätze.
+- FAQ-Antworten bleiben konkret und vollständig; 1 bis 3 Sätze sind eine redaktionelle Orientierung, keine technische Zitieranforderung.
 - Keine wichtigen Fakten nur in Bildern, Akkordeons ohne SSR oder interaktiven Widgets verstecken.
-- `llms.txt` bleibt kurz und linkorientiert.
+- `llms.txt` bleibt kurz und linkorientiert. Diese Datei und `llms-full.txt` sind optionale Inhaltsreferenzen, keine Voraussetzungen für Google AI Overviews oder AI Mode und kein bestätigter Rankinghebel.
 - `llms-full.txt` enthält die ausführliche Unternehmens-, Leistungs-, Prozess- und Regionalbeschreibung.
 - Für wichtige Seiten klare Begriffe statt Marketingfloskeln: Kosten, Dauer, Ablauf, Unterlagen, Provision, Bewertung, Finanzierung.
 - Öffentliche Claims von `immonationgmbh.de` dürfen genutzt werden, müssen aber vor Launch live geprüft und je Seite konsistent formuliert werden.
 
 ## Strukturierte Daten
 
-Pflicht je Seitentyp:
+Projektvorgaben je Seitentyp, jeweils nur für tatsächlich sichtbare und zutreffende Inhalte. JSON-LD muss syntaktisch gültig sein und zum Schema.org-Typ passen. Google-Featureberechtigung separat anhand der aktuellen Dokumentation prüfen; es gibt kein erforderliches Spezial-Schema für KI-Suche. `FAQPage` beschreibt sichtbare Fragen und Antworten, garantiert aber keine KI-Zitierung. Google zeigt seit 7. Mai 2026 keine FAQ-Rich-Results mehr. Quellen: [Google AI features](https://developers.google.com/search/docs/appearance/ai-features), [Google-Dokumentationsänderungen](https://developers.google.com/search/updates), [unterstützte strukturierte Daten](https://developers.google.com/search/docs/appearance/structured-data/search-gallery).
+
+Vorgaben:
 
 - Startseite: `Organization`, `WebSite`, `LocalBusiness`.
 - Kontakt: `LocalBusiness`.
-- Service: `Service`, `FAQPage`, `BreadcrumbList`.
+- Service: `Service`, `BreadcrumbList`; `FAQPage` nur bei passenden sichtbaren FAQ.
 - Ratgeber/News: `Article`, `BreadcrumbList`.
 - Referenz/Case Study: `Article` oder `CreativeWork`, zusätzlich Objekt-Fakten als sichtbarer Inhalt.
 - Objektübersicht: `ItemList`; konkrete Immobilien-Schemas erst nach Prüfung der Datenqualität aus OnOffice.
-- Finanzierungsseite: `Service`, `FAQPage`, ggf. Partnerhinweis.
+- Finanzierungsseite: `Service`, ggf. passende sichtbare `FAQPage` und Partnerhinweis.
 
 ## Interne Verlinkung
 

@@ -2,11 +2,11 @@
 1;/;aktuelle Sitemap;/de;Startseite;eindeutig;Läuft über die Sprachweiche, kein eigener Eintrag nötig.
 2;/immobilien-angebote;aktuelle Sitemap;/de/angebote;Immobilien kaufen (Angebote);eindeutig;Eingebaut (301).
 3;/referenzobjekte;aktuelle Sitemap;/de/referenzen;Referenzen;eindeutig;Eingebaut (301).
-4;/mietverwaltung;aktuelle Sitemap;/de/gruppe;Unternehmensgruppe;OFFEN;Die neue Website hat keine Mietverwaltungsseite. Die alte Seite wirbt mit „+300 Einheiten“. Optionen: Weiterleitung auf /de/gruppe (Vermögensverwaltung), auf /de/kontakt, oder eine eigene Mietverwaltungsseite anlegen.
+4;/mietverwaltung;aktuelle Sitemap;410 Gone;Entfallene Seite;entfernt;Nutzerentscheidung 13.11.2026: Mietverwaltung ist kein SEO-Ziel mehr. Keine unpassende Weiterleitung auf die Unternehmensgruppe.
 5;/suchauftrag;aktuelle Sitemap;/de/suchauftrag;Suchauftrag;eindeutig;Eingebaut (301).
 6;/jobs;aktuelle Sitemap;/de/karriere;Karriere;eindeutig;Eingebaut (301).
-7;/unternehmen;aktuelle Sitemap;/de/gruppe;Unternehmensgruppe;Vorschlag;Die alte Seite stellt die „Immonation Unternehmensgruppe“ vor. Alternative: /de/ueber (Über uns).
-8;/immobilienpreise-nuernberg-furth-erlangen;aktuelle Sitemap;/de/immobilienpreise-nuernberg-2026;Ratgeber Immobilienpreise Nürnberg 2026;Vorschlag;Engste Keyword-Übereinstimmung. Alternative: /de/preisatlas (deckt auch Fürth und Erlangen ab).
+7;/unternehmen;aktuelle Sitemap;/de/gruppe;Unternehmensgruppe;eindeutig;SEO-Abgleich 13.11.2026: alter und neuer Inhalt stellen dieselbe Unternehmensgruppe vor. Eingebaut (301).
+8;/immobilienpreise-nuernberg-furth-erlangen;aktuelle Sitemap;/de/preisatlas;Regionaler Immobilien-Preisatlas;eindeutig;SEO-Abgleich 13.11.2026: Mehrstadt-Preisvergleich passt zum regionalen Atlas besser als zum Jahresratgeber nur für Nürnberg. Eingebaut (301).
 9;/immobilienverkauf-mit-der-immonation-gmbh;aktuelle Sitemap;/de/verkaufen;Immobilie verkaufen;eindeutig;Eingebaut (301).
 10;/immobilienmakler-nuernberg-das-sind-wir;aktuelle Sitemap;/de/ueber;Über uns;eindeutig;Eingebaut (301).
 11;/virtuelle-immobilienbesichtigung;aktuelle Sitemap;/de/virtuell;Virtuelle Besichtigung;eindeutig;Eingebaut (301).
@@ -22,7 +22,7 @@
 21;/neubauprojekt-brunn/;Internet Archive (heute 404);/de/angebote;Immobilien kaufen (Angebote);OFFEN;Das Neubauprojekt Brunn hat auf der neuen Website keine eigene Seite. Bitte bestätigen: auf die Angebote, auf die Neubau-Sektion der Startseite (/de), oder weglassen.
 22;/partner;Internet Archive (heute 404);/de/partnermakler;Partnermakler;OFFEN;Unklar, ob die alte Seite Partnermakler oder Kooperationspartner (Banken, Notare) meinte. Alternative: /de/gruppe.
 23;/unsere-partner;Internet Archive (heute 404);/de/partnermakler;Partnermakler;OFFEN;Wie Nr. 22.
-24;/professionelle-mietverwaltung/;Internet Archive (heute 404);/de/gruppe;Unternehmensgruppe;OFFEN;Wie Nr. 4.
+24;/professionelle-mietverwaltung/;Internet Archive (heute 404);410 Gone;Entfallene Seite;entfernt;Wie Nr. 4. Endpunkt ohne Schrägstrich liefert 410 und noindex.
 25;/verkaufte-objekte/;Internet Archive (heute 404);/de/verkauft;Verkaufte Immobilien;eindeutig;Eingebaut (301).
 26;/de/nische/insolvenz;Relaunch-Umzug;/de/immobilie-verkaufen-insolvenz;Meine Situation · Insolvenz;eindeutig;Schon eingerichtet.
 27;/de/nische/verrentung;Relaunch-Umzug;/de/immobilienverrentung-nuernberg;Meine Situation · Immobilienverrentung;eindeutig;Schon eingerichtet.

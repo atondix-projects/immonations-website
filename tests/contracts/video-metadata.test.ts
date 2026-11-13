@@ -17,29 +17,59 @@ describe('video structured data', () => {
     }),
   ]
 
-  it('records an upload date and running time for every published video with sound', () => {
+  it('retains source-date provenance and measured duration for every video with sound', () => {
     expect(sources.filter((src) => !VIDEO_METADATA[src])).toEqual([])
     for (const src of sources) {
       const metadata = VIDEO_METADATA[src]
-      expect(metadata?.uploadDate).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      expect(metadata?.sourceDate).toMatch(/^\d{4}-\d{2}-\d{2}$/)
       expect(metadata?.durationSeconds).toBeGreaterThan(0)
+      expect(['recorded', 'file-date']).toContain(metadata?.basis)
     }
   })
 
-  it('builds a VideoObject with absolute URLs and an ISO duration', () => {
-    const ld = videoObjectFor('/videos/testimonials/markus-burkhardt.mp4', {
-      locale: 'de',
-      name: 'Markus Burkhardt',
-      description: 'Kundenstimme',
-      thumbnail: '/images/testimonials/markus-burkhardt.webp',
-    })
-    expect(ld).toMatchObject({
-      '@type': 'VideoObject',
-      uploadDate: '2026-05-07',
-      duration: 'PT2M30S',
-      contentUrl: expect.stringMatching(
-        /^https:\/\/.+\/videos\/testimonials\/markus-burkhardt\.mp4$/,
-      ),
-    })
+  const src = '/videos/testimonials/markus-burkhardt.mp4'
+  const input = {
+    locale: 'de',
+    name: 'Markus Burkhardt',
+    description: 'Kundenstimme',
+    thumbnail: '/images/testimonials/markus-burkhardt.webp',
+  }
+
+  it('does not treat recording or delivery dates as first-publication evidence', () => {
+    for (const videoSrc of sources) {
+      if (!VIDEO_METADATA[videoSrc]?.publication) {
+        expect(videoObjectFor(videoSrc, input)).toBeNull()
+      }
+    }
+    expect(videoObjectFor('/videos/unknown.mp4', input)).toBeNull()
+  })
+
+  it('uses the verified publication date, not recording date, when evidence is supplied', () => {
+    const original = VIDEO_METADATA[src]
+    try {
+      Object.defineProperty(VIDEO_METADATA, src, {
+        value: {
+          ...original,
+          publication: { date: '2026-09-22', source: 'test publication record' },
+        },
+        configurable: true,
+      })
+      const ld = videoObjectFor(src, input)
+      expect(ld).toMatchObject({
+        '@type': 'VideoObject',
+        uploadDate: '2026-09-22',
+        duration: 'PT2M30S',
+        contentUrl: expect.stringMatching(
+          /^https:\/\/.+\/videos\/testimonials\/markus-burkhardt\.mp4$/,
+        ),
+      })
+      Object.defineProperty(VIDEO_METADATA, src, {
+        value: { ...original, publication: { date: '2026-09-22', source: ' ' } },
+        configurable: true,
+      })
+      expect(videoObjectFor(src, input)).toBeNull()
+    } finally {
+      Object.defineProperty(VIDEO_METADATA, src, { value: original, configurable: true })
+    }
   })
 })

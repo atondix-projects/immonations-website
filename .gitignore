@@ -18,6 +18,8 @@
 
 # local test/debug output
 /output/
+# Raw per-page SEO snapshots are reproducible local audit output (5 MB each).
+/docs/seo-2026/*-rendered.json
 /tmp/
 /.impeccable/
 

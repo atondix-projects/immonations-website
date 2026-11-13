@@ -155,6 +155,9 @@ export async function SiteFooter() {
             <Link href="/buy" className={LINK_CLASSES}>
               {t('buy.listings')}
             </Link>
+            <Link href="/search-request" className={LINK_CLASSES}>
+              {t('buy.searchRequest')}
+            </Link>
             <Link href="/virtual-tour" className={LINK_CLASSES}>
               {t('buy.virtualTour')}
             </Link>
@@ -204,6 +207,9 @@ export async function SiteFooter() {
             <Link href="/blog" className={LINK_CLASSES}>
               {t('company.guide')}
             </Link>
+            <Link href="/magazine" className={LINK_CLASSES}>
+              {t('company.magazine')}
+            </Link>
             <Link href="/contact" className={LINK_CLASSES}>
               {t('company.contact')}
             </Link>
@@ -242,6 +248,12 @@ export async function SiteFooter() {
               className="text-sm text-neutral-600 transition-colors hover:text-white max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
             >
               {t('withdrawal')}
+            </Link>
+            <Link
+              href="/html-sitemap"
+              className="text-sm text-neutral-600 transition-colors hover:text-white max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
+            >
+              {t('sitemap')}
             </Link>
           </div>
         </div>

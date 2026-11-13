@@ -810,7 +810,7 @@
   },
   "ValuationPage": {
     "metadata": {
-      "title": "Free property valuation",
+      "title": "Property valuation Nuremberg – free & on site",
       "description": "Free, non-binding property valuation for Zirndorf, Nuremberg, Fürth, Erlangen, and the surrounding region — well-founded, on site, with a written result."
     },
     "hero": {
@@ -1933,7 +1933,7 @@
       },
       "buyer": {
         "eyebrow": "Buying in the region",
-        "title": "Find your home before everyone else sees it.",
+        "title": "Buy property in Nuremberg & the region",
         "subtitle": "Current listings from Zirndorf, Nuremberg, Fürth, and Erlangen — with search requests, financing advice, and personal support until you move in.",
         "ctaPrimary": "Find a property",
         "ctaSecondary": "Create a search request"
@@ -3128,7 +3128,7 @@
     "serviceType": "Living-area calculation and floor plan production",
     "areaServed": "Nuremberg metropolitan region",
     "metadata": {
-      "title": "Living-area calculation & floor plans from our in-house engineer",
+      "title": "Floor area calculation in Nuremberg & professional floor plans",
       "description": "Our salaried engineer produces living-area calculations and professional floor plans for owners in Nuremberg, Fürth, Erlangen, and Zirndorf. No external contractor, no extra cost."
     },
     "hero": {
@@ -3445,7 +3445,7 @@
   },
   "TestimonialsPage": {
     "metadata": {
-      "title": "Client testimonials & experiences with Immonation | Estate agent Nuremberg",
+      "title": "Immonation client testimonials: videos & sale stories",
       "description": "Real experiences from owners who sold with Immonation – on video and in the original wording, with source and date. {rating} out of 5 stars on Google."
     },
     "eyebrow": "Client testimonials",
@@ -4429,7 +4429,7 @@
   },
   "SellerHubPage": {
     "metadata": {
-      "title": "Sell a property",
+      "title": "Sell property in Nuremberg & the region",
       "description": "Sell a house, apartment, land, or apartment building with sound valuation, clear strategy, and premium marketing in the Nuremberg region."
     },
     "eyebrow": "For owners",
@@ -5401,7 +5401,8 @@
       "ai": "Property AI",
       "appointment": "Request an appointment",
       "downloads": "Downloads",
-      "faq": "FAQ"
+      "faq": "FAQ",
+      "searchRequest": "Register a property search"
     },
     "company": {
       "title": "Company",
@@ -5415,14 +5416,16 @@
       "guide": "News & guide",
       "contact": "Contact",
       "directions": "Opening hours & directions",
-      "referrers": "Referrers"
+      "referrers": "Referrers",
+      "magazine": "REVIER magazine"
     },
     "copyright": "© {year} Immonation GmbH · Zirndorf",
     "imprint": "Imprint",
     "privacy": "Privacy",
     "terms": "Terms",
     "withdrawal": "Right of withdrawal",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "sitemap": "Sitemap"
   },
   "LegalWithdrawal": {
     "metadata": {

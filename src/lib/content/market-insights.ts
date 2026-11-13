@@ -398,7 +398,7 @@ export type MarketDataCopy = {
 const MARKET_DATA_COPY: Record<Locale, MarketDataCopy> = {
   de: {
     metadata: {
-      title: 'Immobilienpreise Nürnberg, Fürth & Erlangen 2026 – echte Abschlüsse',
+      title: 'Immobilienmarktdaten Nürnberg & Region: beurkundete Kaufpreise',
       description:
         'Echte beurkundete Immobilienverkäufe aus der Metropolregion Nürnberg: Preiskorridore für Häuser, Spannen für Eigentumswohnungen und ausgewählte Stadtteil-Transaktionen.',
     },
@@ -659,7 +659,7 @@ const MARKET_DATA_COPY: Record<Locale, MarketDataCopy> = {
   },
   en: {
     metadata: {
-      title: 'Property prices Nuremberg, Fürth & Erlangen 2026 — real sales',
+      title: 'Nuremberg property market data: completed sales',
       description:
         'Real notarised property sales from the Nuremberg metropolitan region: price ranges for houses, apartment ranges, and selected district-level transactions.',
     },

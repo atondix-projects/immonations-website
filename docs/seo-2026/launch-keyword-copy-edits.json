@@ -1,0 +1,92 @@
+[
+  {
+    "file": "messages/de.json",
+    "key": "SellerHubPage.metadata.title",
+    "before": "Immobilie verkaufen",
+    "after": "Immobilie verkaufen Nürnberg & Region"
+  },
+  {
+    "file": "messages/de.json",
+    "key": "ValuationPage.metadata.title",
+    "before": "Kostenlose Immobilienbewertung",
+    "after": "Immobilienbewertung Nürnberg – kostenlos & vor Ort"
+  },
+  {
+    "file": "messages/de.json",
+    "key": "Home.hero.buyer.title",
+    "before": "Finden Sie Ihr Zuhause, bevor es alle anderen sehen.",
+    "after": "Immobilien kaufen in Nürnberg & der Region"
+  },
+  {
+    "file": "messages/de.json",
+    "key": "FloorPlansPage.metadata.title",
+    "before": "Wohnflächenberechnung & Grundrisse vom Ingenieur im Haus",
+    "after": "Wohnflächenberechnung Nürnberg & professionelle Grundrisse"
+  },
+  {
+    "file": "messages/de.json",
+    "key": "FinancingPage.metadata.description",
+    "before": "Baufinanzierung in der Metropolregion Nürnberg mit unserem festen Partner Stefan Vogelsang (Dr. Klein): optimale Finanzierung, Lösungen auch für schwierige Fälle, priorisierte Bearbeitung und schnelle Rückmeldung.",
+    "after": "Immobilienfinanzierung in der Metropolregion Nürnberg mit unserem festen Partner Stefan Vogelsang (Dr. Klein): optimale Finanzierung, Lösungen auch für schwierige Fälle, priorisierte Bearbeitung und schnelle Rückmeldung."
+  },
+  {
+    "file": "messages/en.json",
+    "key": "SellerHubPage.metadata.title",
+    "before": "Sell a property",
+    "after": "Sell property in Nuremberg & the region"
+  },
+  {
+    "file": "messages/en.json",
+    "key": "ValuationPage.metadata.title",
+    "before": "Free property valuation",
+    "after": "Property valuation Nuremberg – free & on site"
+  },
+  {
+    "file": "messages/en.json",
+    "key": "Home.hero.buyer.title",
+    "before": "Find your home before everyone else sees it.",
+    "after": "Buy property in Nuremberg & the region"
+  },
+  {
+    "file": "messages/en.json",
+    "key": "FloorPlansPage.metadata.title",
+    "before": "Living-area calculation & floor plans from our in-house engineer",
+    "after": "Floor area calculation in Nuremberg & professional floor plans"
+  },
+  {
+    "file": "messages/de.json",
+    "key": "Footer.sitemap",
+    "before": null,
+    "after": "Sitemap"
+  },
+  {
+    "file": "messages/en.json",
+    "key": "Footer.sitemap",
+    "before": null,
+    "after": "Sitemap"
+  },
+  {
+    "file": "messages/de.json",
+    "key": "Footer.buy.searchRequest",
+    "before": null,
+    "after": "Suchauftrag"
+  },
+  {
+    "file": "messages/de.json",
+    "key": "Footer.company.magazine",
+    "before": null,
+    "after": "REVIER Magazin"
+  },
+  {
+    "file": "messages/en.json",
+    "key": "Footer.buy.searchRequest",
+    "before": null,
+    "after": "Register a property search"
+  },
+  {
+    "file": "messages/en.json",
+    "key": "Footer.company.magazine",
+    "before": null,
+    "after": "REVIER magazine"
+  }
+]

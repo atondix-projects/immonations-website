@@ -10,8 +10,8 @@
  *              und ist `noindex` (die Vorlage verlangt: offline nehmen oder als besetzt
  *              markieren).
  *
- * `validThrough`: Die Stellen sind dauerhaft ausgeschrieben (Entscheidung 2026-10-23), daher
- * ein weit entferntes Datum. Wird eine Stelle besetzt, auf `filled` stellen.
+ * Die Stellen sind dauerhaft ausgeschrieben (Entscheidung 2026-10-23): ohne bekanntes
+ * Ablaufdatum kein `validThrough`. Wird eine Stelle besetzt, auf `filled` stellen.
  */
 
 import type { CatalogLocale } from '@/lib/routing/route-catalog'
@@ -40,13 +40,12 @@ export type JobRecord = {
   status: JobStatus
   /** ISO-Datum (YYYY-MM-DD). */
   datePosted: string
-  /** ISO-Datum (YYYY-MM-DD), danach fällt die Stelle aus Google Jobs. */
-  validThrough: string
+  /** Tatsächliches Ablaufdatum (ISO), nur wenn eine Bewerbungsfrist bekannt ist. */
+  validThrough?: string
   employmentType: 'FULL_TIME'
 }
 
 const DATE_POSTED = '2026-10-05'
-const VALID_THROUGH = '2030-12-31'
 
 function job(id: JobId, de: string, en: string, kind: JobKind = 'employment'): JobRecord {
   return {
@@ -55,7 +54,6 @@ function job(id: JobId, de: string, en: string, kind: JobKind = 'employment'): J
     kind,
     status: 'open',
     datePosted: DATE_POSTED,
-    validThrough: VALID_THROUGH,
     employmentType: 'FULL_TIME',
   }
 }

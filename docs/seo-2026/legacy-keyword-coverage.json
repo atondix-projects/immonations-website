@@ -1,0 +1,772 @@
+{
+  "auditDate": "2026-11-13",
+  "purpose": "Initial-launch keyword coverage review; no historic-ranking optimization assumed",
+  "mapReference": "docs/seo-2026/keyword-map.json",
+  "mappedUrlsReviewed": 276,
+  "scope": "Existing 276 URL intent map reviewed; bounded close reading of buyers, financing, seller type and geographic source families; legacy 16 sitemap URLs reconstructed. No application edits.",
+  "limitations": [
+    "No GSC, query-volume, rank-history or Google-position evidence. Targets do not establish rankings.",
+    "Current web search sample is not a controlled location-specific Google SERP capture; no result positions claimed.",
+    "Current route source can change while other agents implement; recommendations are observations at review time."
+  ],
+  "legacySnapshot": {
+    "path": "docs/seo-2026/live-baseline.json",
+    "checkedAt": "2026-11-12T18:54:05.462Z",
+    "urlCount": 16
+  },
+  "legacyTargets": [
+    {
+      "legacyUrl": "https://www.immonationgmbh.de",
+      "observedTitle": "Immonation GmbH - Immobilienmakler in Nürnberg",
+      "observedH1": [
+        "Die Immonation GmbH – Ihr Immobilienmakler für Nürnberg, Fürth, Erlangen und Zirndorf .",
+        "FAQ - Häufig gestellte Fragen zum Immobilienverkauf in Nürnberg & Metropolregion"
+      ],
+      "inferredTargetTerms": [
+        "Immobilienmakler Nürnberg",
+        "Immobilienmakler Fürth",
+        "Immobilienmakler Erlangen",
+        "Immobilienmakler Zirndorf"
+      ],
+      "rankingEvidence": "none",
+      "newDestination": "/de",
+      "coverage": "covered",
+      "evidence": "docs/seo-2026/live-baseline.json#pages[0]",
+      "note": "Terms inferred from title, headings, URL and public page text; not search queries, volumes or proven rankings."
+    },
+    {
+      "legacyUrl": "https://www.immonationgmbh.de/immobilien-angebote",
+      "observedTitle": "Immobilien Angebote - Immonation GmbH",
+      "observedH1": ["Immobilienangebote"],
+      "inferredTargetTerms": [
+        "Immobilienangebote Nürnberg",
+        "Immobilien kaufen Fürth",
+        "Immobilien kaufen Erlangen",
+        "Immobilien kaufen Zirndorf"
+      ],
+      "rankingEvidence": "none",
+      "newDestination": "/de/angebote",
+      "coverage": "covered",
+      "evidence": "docs/seo-2026/live-baseline.json#pages[1]",
+      "note": "Terms inferred from title, headings, URL and public page text; not search queries, volumes or proven rankings."
+    },
+    {
+      "legacyUrl": "https://www.immonationgmbh.de/referenzobjekte",
+      "observedTitle": "Referenzobjekte - Immonation GmbH",
+      "observedH1": ["Referenzobjekte"],
+      "inferredTargetTerms": ["Referenzobjekte", "verkaufte Immobilien"],
+      "rankingEvidence": "none",
+      "newDestination": "/de/referenzen",
+      "coverage": "covered",
+      "evidence": "docs/seo-2026/live-baseline.json#pages[2]",
+      "note": "Terms inferred from title, headings, URL and public page text; not search queries, volumes or proven rankings."
+    },
+    {
+      "legacyUrl": "https://www.immonationgmbh.de/mietverwaltung",
+      "observedTitle": "Mietverwaltung - Immonation GmbH",
+      "observedH1": ["Professionelle Mietverwaltung"],
+      "inferredTargetTerms": ["Mietverwaltung", "professionelle Mietverwaltung"],
+      "rankingEvidence": "none",
+      "newDestination": "/de/gruppe",
+      "coverage": "intent-gap-needs-business-scope-confirmation",
+      "evidence": "docs/seo-2026/live-baseline.json#pages[3]",
+      "note": "Terms inferred from title, headings, URL and public page text; not search queries, volumes or proven rankings."
+    },
+    {
+      "legacyUrl": "https://www.immonationgmbh.de/suchauftrag",
+      "observedTitle": "Suchauftrag - Immonation GmbH",
+      "observedH1": ["Suchauftrag"],
+      "inferredTargetTerms": ["Immobilien Suchauftrag"],
+      "rankingEvidence": "none",
+      "newDestination": "/de/suchauftrag",
+      "coverage": "covered",
+      "evidence": "docs/seo-2026/live-baseline.json#pages[4]",
+      "note": "Terms inferred from title, headings, URL and public page text; not search queries, volumes or proven rankings."
+    },
+    {
+      "legacyUrl": "https://www.immonationgmbh.de/jobs",
+      "observedTitle": "Jobs - Immonation GmbH",
+      "observedH1": ["Dein neuer arbeitsplatz ?"],
+      "inferredTargetTerms": ["Jobs Immobilienmakler", "Arbeitsplatz Immonation"],
+      "rankingEvidence": "none",
+      "newDestination": "/de/karriere",
+      "coverage": "covered",
+      "evidence": "docs/seo-2026/live-baseline.json#pages[5]",
+      "note": "Terms inferred from title, headings, URL and public page text; not search queries, volumes or proven rankings."
+    },
+    {
+      "legacyUrl": "https://www.immonationgmbh.de/unternehmen",
+      "observedTitle": "Unternehmen - Immonation GmbH",
+      "observedH1": [""],
+      "inferredTargetTerms": ["Immonation Unternehmensgruppe"],
+      "rankingEvidence": "none",
+      "newDestination": "/de/gruppe",
+      "coverage": "covered",
+      "evidence": "docs/seo-2026/live-baseline.json#pages[6]",
+      "note": "Terms inferred from title, headings, URL and public page text; not search queries, volumes or proven rankings."
+    },
+    {
+      "legacyUrl": "https://www.immonationgmbh.de/immobilienpreise-nuernberg-furth-erlangen",
+      "observedTitle": "Immobilienpreise Nürnberg, Fürth, Erlangen  - Immonation GmbH",
+      "observedH1": [],
+      "inferredTargetTerms": [
+        "Immobilienpreise Nürnberg",
+        "Immobilienpreise Fürth",
+        "Immobilienpreise Erlangen"
+      ],
+      "rankingEvidence": "none",
+      "newDestination": "/de/immobilienpreise-nuernberg-2026",
+      "coverage": "regional-price-intent-split-across-existing-hubs",
+      "evidence": "docs/seo-2026/live-baseline.json#pages[7]",
+      "note": "Terms inferred from title, headings, URL and public page text; not search queries, volumes or proven rankings."
+    },
+    {
+      "legacyUrl": "https://www.immonationgmbh.de/immobilienverkauf-mit-der-immonation-gmbh",
+      "observedTitle": "Immobilienverkauf mit der Immonation GmbH - Immonation GmbH",
+      "observedH1": ["Immobilienverkauf mit der Immonation GmbH"],
+      "inferredTargetTerms": ["Immobilienverkauf", "Immobilie verkaufen"],
+      "rankingEvidence": "none",
+      "newDestination": "/de/verkaufen",
+      "coverage": "covered",
+      "evidence": "docs/seo-2026/live-baseline.json#pages[8]",
+      "note": "Terms inferred from title, headings, URL and public page text; not search queries, volumes or proven rankings."
+    },
+    {
+      "legacyUrl": "https://www.immonationgmbh.de/immobilienmakler-nuernberg-das-sind-wir",
+      "observedTitle": "Immobilienmakler Nürnberg - Das sind Wir!  - Immonation GmbH",
+      "observedH1": [
+        "",
+        "uNSERE erfolge",
+        "Ihr starker Immobilienpartner in Nürnberg, Fürth, Erlangen, Zirndorf & Umgebung"
+      ],
+      "inferredTargetTerms": ["Immobilienmakler Nürnberg", "Immonation Team"],
+      "rankingEvidence": "none",
+      "newDestination": "/de/ueber",
+      "coverage": "covered",
+      "evidence": "docs/seo-2026/live-baseline.json#pages[9]",
+      "note": "Terms inferred from title, headings, URL and public page text; not search queries, volumes or proven rankings."
+    },
+    {
+      "legacyUrl": "https://www.immonationgmbh.de/virtuelle-immobilienbesichtigung",
+      "observedTitle": "Virtuelle Immobilienbesichtigung  - Immonation GmbH",
+      "observedH1": [],
+      "inferredTargetTerms": ["virtuelle Immobilienbesichtigung", "360 Grad Rundgang"],
+      "rankingEvidence": "none",
+      "newDestination": "/de/virtuell",
+      "coverage": "covered",
+      "evidence": "docs/seo-2026/live-baseline.json#pages[10]",
+      "note": "Terms inferred from title, headings, URL and public page text; not search queries, volumes or proven rankings."
+    },
+    {
+      "legacyUrl": "https://www.immonationgmbh.de/finanzierung",
+      "observedTitle": "Finanzierung  - Immonation GmbH",
+      "observedH1": [],
+      "inferredTargetTerms": ["Immobilienfinanzierung Nürnberg", "Immonation Dr. Klein"],
+      "rankingEvidence": "none",
+      "newDestination": "/de/finanzierung",
+      "coverage": "covered",
+      "evidence": "docs/seo-2026/live-baseline.json#pages[11]",
+      "note": "Terms inferred from title, headings, URL and public page text; not search queries, volumes or proven rankings."
+    },
+    {
+      "legacyUrl": "https://www.immonationgmbh.de/impressum",
+      "observedTitle": "Impressum - Immonation GmbH",
+      "observedH1": [],
+      "inferredTargetTerms": ["Immonation Impressum"],
+      "rankingEvidence": "none",
+      "newDestination": "/de/impressum",
+      "coverage": "covered",
+      "evidence": "docs/seo-2026/live-baseline.json#pages[12]",
+      "note": "Terms inferred from title, headings, URL and public page text; not search queries, volumes or proven rankings."
+    },
+    {
+      "legacyUrl": "https://www.immonationgmbh.de/agb",
+      "observedTitle": "AGB - Immonation GmbH",
+      "observedH1": [],
+      "inferredTargetTerms": ["Immonation AGB"],
+      "rankingEvidence": "none",
+      "newDestination": "/de/agb",
+      "coverage": "covered",
+      "evidence": "docs/seo-2026/live-baseline.json#pages[13]",
+      "note": "Terms inferred from title, headings, URL and public page text; not search queries, volumes or proven rankings."
+    },
+    {
+      "legacyUrl": "https://www.immonationgmbh.de/datenschutz",
+      "observedTitle": "Datenschutz - Immonation GmbH",
+      "observedH1": ["Datenschutz"],
+      "inferredTargetTerms": ["Immonation Datenschutz"],
+      "rankingEvidence": "none",
+      "newDestination": "/de/datenschutz",
+      "coverage": "covered",
+      "evidence": "docs/seo-2026/live-baseline.json#pages[14]",
+      "note": "Terms inferred from title, headings, URL and public page text; not search queries, volumes or proven rankings."
+    },
+    {
+      "legacyUrl": "https://www.immonationgmbh.de/faq",
+      "observedTitle": "FAQ - Immonation GmbH",
+      "observedH1": [
+        "FAQ Immobilienmakler Nürnberg – Alles, was Eigentümer wissen sollten",
+        "FAQ - Häufig gestellte Fragen zum Immobilienverkauf in Nürnberg & Metropolregion"
+      ],
+      "inferredTargetTerms": ["FAQ Immobilienmakler Nürnberg", "Immobilienverkauf Fragen"],
+      "rankingEvidence": "none",
+      "newDestination": "/de/faq",
+      "coverage": "covered",
+      "evidence": "docs/seo-2026/live-baseline.json#pages[15]",
+      "note": "Terms inferred from title, headings, URL and public page text; not search queries, volumes or proven rankings."
+    }
+  ],
+  "customerDraftFocusGroups": [
+    {
+      "source": "docs/source-material/customer-files/documents/bodenrichtwert-d707188c.md",
+      "line": 33,
+      "keywords": [
+        "Bodenrichtwert Nürnberg",
+        "Bodenrichtwert Fürth",
+        "Bodenrichtwert Erlangen 2026",
+        "Grundstückswert ermitteln"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/haus-verkaufen-88d17d63.md",
+      "line": 33,
+      "keywords": [
+        "Haus verkaufen Nürnberg",
+        "Einfamilienhaus verkaufen Fürth",
+        "Haus verkaufen Zirndorf"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 51,
+      "keywords": [
+        "Eigentumswohnung Deining verkaufen",
+        "Immobilienmakler Neumarkt",
+        "Neubau ETW Deining"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 92,
+      "keywords": [
+        "Eigentumswohnung Erlangen verkaufen",
+        "Immobilienmakler Erlangen",
+        "ETW Röthelheimpark"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 133,
+      "keywords": [
+        "Eigentumswohnung Forchheim verkaufen",
+        "Immobilienmakler Forchheim",
+        "ETW Buckenhofen"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 174,
+      "keywords": [
+        "Town-House Forchheim verkaufen",
+        "Immobilienmakler Forchheim",
+        "Reihenhaus Forchheim"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 215,
+      "keywords": [
+        "Eigentumswohnung Fürth verkaufen",
+        "Immobilienmakler Fürth",
+        "Altbauwohnung Fürth Südstadt"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 256,
+      "keywords": [
+        "Eigentumswohnung Fürth verkaufen",
+        "sanierte Wohnung Fürth",
+        "Immobilienmakler Fürth"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 297,
+      "keywords": [
+        "Kapitalanlage Fürth verkaufen",
+        "Gewerbeimmobilie Fürth",
+        "Immobilienmakler Fürth"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 338,
+      "keywords": [
+        "Mehrfamilienhaus Fürth verkaufen",
+        "Kapitalanlage Fürth",
+        "Denkmalimmobilie Fürth"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 379,
+      "keywords": [
+        "Einfamilienhaus Hagenbüchach verkaufen",
+        "Haus verkaufen Landkreis NEA",
+        "Immobilienmakler Hagenbüchach"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 420,
+      "keywords": [
+        "Dreifamilienhaus Heroldsbach verkaufen",
+        "Mehrfamilienhaus verkaufen Forchheim",
+        "Immobilienmakler Heroldsbach"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 461,
+      "keywords": [
+        "Eigentumswohnung Herzogenaurach verkaufen",
+        "Immobilienmakler Herzogenaurach",
+        "ETW Herzogenaurach"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 502,
+      "keywords": [
+        "Eigentumswohnung Langenzenn verkaufen",
+        "Terrassenwohnung Langenzenn",
+        "Immobilienmakler Langenzenn"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 543,
+      "keywords": [
+        "Doppelhaushälfte Nürnberg verkaufen",
+        "Haus verkaufen Nürnberg",
+        "Immobilienmakler Nürnberg"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 584,
+      "keywords": [
+        "Einfamilienhaus Nürnberg verkaufen",
+        "Haus verkaufen Nürnberg",
+        "Immobilienmakler Nürnberg"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 625,
+      "keywords": [
+        "Eigentumswohnung Nürnberg Altstadt verkaufen",
+        "Wohnung mit Burgblick Nürnberg",
+        "Immobilienmakler Nürnberg"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 666,
+      "keywords": [
+        "Eigentumswohnung Nürnberg verkaufen",
+        "Wohnung Rennweg Nürnberg",
+        "Immobilienmakler Nürnberg"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 707,
+      "keywords": [
+        "Eigentumswohnung Nürnberg verkaufen",
+        "renovierte Wohnung Nürnberg",
+        "Immobilienmakler Nürnberg"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 748,
+      "keywords": [
+        "Eigentumswohnung Nürnberg verkaufen",
+        "Wohnung mit Balkon Nürnberg",
+        "Immobilienmakler Nürnberg"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 789,
+      "keywords": [
+        "Reihenendhaus Nürnberg verkaufen",
+        "Haus Zerzabelshof verkaufen",
+        "Immobilienmakler Nürnberg"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 830,
+      "keywords": [
+        "Reihenmittelhaus Nürnberg verkaufen",
+        "Haus verkaufen Nürnberg",
+        "Immobilienmakler Nürnberg"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 871,
+      "keywords": [
+        "Reihenmittelhaus Nürnberg verkaufen",
+        "energieeffizientes Haus Nürnberg",
+        "Immobilienmakler Nürnberg"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 912,
+      "keywords": [
+        "Einfamilienhaus Oberasbach verkaufen",
+        "Haus mit Einliegerwohnung verkaufen",
+        "Immobilienmakler Oberasbach"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 953,
+      "keywords": [
+        "Eigentumswohnung Zirndorf verkaufen",
+        "Maisonette Zirndorf",
+        "Immobilienmakler Zirndorf"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 994,
+      "keywords": [
+        "Neubauwohnung Zirndorf verkaufen",
+        "Terrassenwohnung Zirndorf",
+        "Immobilienmakler Zirndorf"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 1035,
+      "keywords": [
+        "Neubauwohnung Zirndorf verkaufen",
+        "Gartenwohnung Zirndorf",
+        "Immobilienmakler Zirndorf"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md",
+      "line": 1076,
+      "keywords": [
+        "Eigentumswohnung Zirndorf verkaufen",
+        "Wohnung mit Wintergarten Zirndorf",
+        "Immobilienmakler Zirndorf"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/immonation-text-echte-bewertungen-b6e82e90.md",
+      "line": 35,
+      "keywords": [
+        "echte Google Bewertungen Immobilienmakler Nürnberg",
+        "Fake-Bewertungen erkennen",
+        "bestbewerteter Immobilienmakler Nürnberg Fürth Erlangen Zirndorf",
+        "Immonation Bewertungen"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/mehrfamilienhaus-verkaufen-a5da4240.md",
+      "line": 33,
+      "keywords": [
+        "Mehrfamilienhaus verkaufen Nürnberg",
+        "Anlageobjekt verkaufen Fürth",
+        "Zinshaus verkaufen"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/unbenanntes-dokument-723fcbdb.md",
+      "line": 36,
+      "keywords": [
+        "geerbtes Haus verkaufen Erlangen",
+        "sanierungsbedürftige Doppelhaushälfte verkaufen",
+        "Doppelhaushälfte Erlangen verkaufen"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/unbenanntes-dokument-72b3720c.md",
+      "line": 34,
+      "keywords": [
+        "Eigentumswohnung verkaufen St. Johannis",
+        "denkmalgeschützte Wohnung Nürnberg verkaufen",
+        "sanierte Altbauwohnung Nürnberg"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    },
+    {
+      "source": "docs/source-material/customer-files/documents/wohnung-verkaufen-e5d582a0.md",
+      "line": 33,
+      "keywords": [
+        "Wohnung verkaufen Nürnberg",
+        "Eigentumswohnung verkaufen Fürth",
+        "ETW verkaufen Erlangen"
+      ],
+      "evidenceType": "customer-draft-targets-not-ranking-data"
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "L01",
+      "priority": "P1",
+      "coverageStatus": "covered-but-title-understates-intent",
+      "targetRouteIds": ["sell"],
+      "terms": ["Immobilie verkaufen Nürnberg"],
+      "sourceFields": [
+        "messages/de.json#SellerHubPage.metadata.title",
+        "messages/en.json#SellerHubPage.metadata.title"
+      ],
+      "recommendation": "DE: Immobilie verkaufen in Nürnberg & Region; EN: Sell property in Nuremberg & the region. Preserve existing seller body and independent canonical.",
+      "reason": "Mapped launch intent and real regional service already exist; title currently only Immobilie verkaufen.",
+      "rankingEvidence": "none"
+    },
+    {
+      "id": "L02",
+      "priority": "P1",
+      "coverageStatus": "covered-but-title-understates-intent",
+      "targetRouteIds": ["valuation"],
+      "terms": ["Immobilienbewertung Nürnberg", "kostenlose Immobilienbewertung"],
+      "sourceFields": [
+        "messages/de.json#ValuationPage.metadata.title",
+        "messages/en.json#ValuationPage.metadata.title"
+      ],
+      "recommendation": "DE: Kostenlose Immobilienbewertung in Nürnberg & Region; EN equivalent. No unverified valuation guarantees.",
+      "reason": "Mapped local lead intent already exists in description, hero and source; metadata lacks regional qualifier.",
+      "rankingEvidence": "none"
+    },
+    {
+      "id": "L03",
+      "priority": "P1",
+      "coverageStatus": "covered-but-actual-heading-vague",
+      "targetRouteIds": ["properties"],
+      "terms": ["Immobilien kaufen Nürnberg", "Haus kaufen", "Wohnung kaufen"],
+      "sourceFields": [
+        "messages/de.json#Home.hero.buyer.title",
+        "messages/en.json#Home.hero.buyer.title",
+        "src/components/site/home/hero.tsx#Hero",
+        "src/app/[locale]/buy/page.tsx#BuyPage"
+      ],
+      "recommendation": "Prefer a clear buyer H1 such as Immobilien kaufen in Nürnberg & Region; retain emotional line as supporting copy if desired. Use real onOffice inventory and search request fallback. Do not create indexable city/type result pages with empty stock.",
+      "reason": "276 map currentHeading reads Home.buy.title; actual H1 comes from shared Hero mode buyer and Home.hero.buyer.title. Correct map evidence after implementation.",
+      "rankingEvidence": "none"
+    },
+    {
+      "id": "L04",
+      "priority": "P1",
+      "coverageStatus": "covered-but-title-vague",
+      "targetRouteIds": ["buyer-search", "video"],
+      "terms": ["Käufer für Immobilie finden", "Immobilienvideo Nürnberg"],
+      "sourceFields": [
+        "src/content/safe-catalog-pages.ts#SAFE_CATALOG_OVERRIDES[buyer-search].de.title",
+        "src/content/safe-catalog-pages.ts#SAFE_CATALOG_OVERRIDES[video].de.title",
+        "src/lib/content/catalog-page-route.tsx#createCatalogMetadata"
+      ],
+      "recommendation": "Use descriptive titles/H1s such as Käufer für Ihre Immobilie in Nürnberg & Region finden and Immobilienvideo: Vermarktung in Nürnberg & Region, with translated equivalents. content.title currently supplies BOTH metadata and H1; avoid accidental design changes.",
+      "reason": "Generic questions/slogans leave a strong service topic implicit; no new content needed.",
+      "rankingEvidence": "none"
+    },
+    {
+      "id": "L05",
+      "priority": "P2",
+      "coverageStatus": "covered-secondary-financing-terms",
+      "targetRouteIds": ["financing"],
+      "terms": [
+        "Baufinanzierung Nürnberg",
+        "Immobilienfinanzierung Nürnberg",
+        "Baufinanzierungsrechner",
+        "Eigenkapital",
+        "Finanzierungsberatung"
+      ],
+      "sourceFields": [
+        "messages/de.json#FinancingPage.metadata",
+        "messages/de.json#FinancingPage.hero",
+        "messages/de.json#FinancingPage.answer",
+        "src/lib/content/drklein-tools.ts#TOOLS[].quote",
+        "src/app/[locale]/financing/page.tsx"
+      ],
+      "recommendation": "Keep one financing destination and explicit Dr. Klein partner role. Optional shorter title Baufinanzierung Nürnberg & Region – Partner Dr. Klein; synonym Immobilienfinanzierung can appear naturally in description. No new finance-city clones or unverified bank-comparison claims.",
+      "reason": "Legacy public H2 explicitly targets Immobilienfinanzierung in Nürnberg. Current synonym already appears in server-rendered partner-tool copy; primary Baufinanzierung is already strongly covered, not a gap.",
+      "rankingEvidence": "none"
+    },
+    {
+      "id": "L06",
+      "priority": "P2",
+      "coverageStatus": "archived-secondary-synonym-not-public-prose",
+      "targetRouteIds": ["property-type:mehrfamilienhaus"],
+      "terms": ["Zinshaus verkaufen", "Anlageobjekt verkaufen Fürth"],
+      "sourceFields": [
+        "src/lib/content/seller-guides.ts#guides.de[translationKey=sell-apartment-building].answer",
+        "docs/source-material/customer-files/documents/mehrfamilienhaus-verkaufen-a5da4240.md:33"
+      ],
+      "recommendation": "One natural explanation of vermietetes Mehrfamilienhaus (Zinshaus) in existing MFH answer/body. Keep Anlageobjekt and earnings-based evidence; no additional Zinshaus landing page.",
+      "reason": "Explicit draft target Zinshaus verkaufen is absent from public editorial copy; backend enum zinshaus_renditeobjekt is not visible coverage.",
+      "rankingEvidence": "none"
+    },
+    {
+      "id": "L07",
+      "priority": "P2",
+      "coverageStatus": "covered-with-overlap",
+      "targetRouteIds": [
+        "property-type:haus",
+        "property-type:wohnung",
+        "property-type:grundstueck"
+      ],
+      "terms": [
+        "Haus verkaufen Nürnberg",
+        "Eigentumswohnung verkaufen Fürth",
+        "ETW verkaufen Erlangen",
+        "Grundstück verkaufen"
+      ],
+      "sourceFields": [
+        "src/lib/content/seller-guides.ts#guides[locale].title",
+        "src/app/[locale]/sell/[slug]/page.tsx#generateMetadata title guide.title",
+        "docs/source-material/customer-files/documents/haus-verkaufen-88d17d63.md:33",
+        "docs/source-material/customer-files/documents/wohnung-verkaufen-e5d582a0.md:33"
+      ],
+      "recommendation": "Keep distinct type pages and existing local sale destinations. If shortening repeated city lists to Metropolregion Nürnberg, note guide.title also renders H1; add a separate metadata field only if preserving H1 is required. Treat ETW and Einfamilienhaus as natural variants, not mandatory exact matches or new pages.",
+      "reason": "True property-type content differentiates land/boundaries, house/energy, flat/WEG; overlap is editorial ownership issue, not proven cannibalization.",
+      "rankingEvidence": "none"
+    },
+    {
+      "id": "L08",
+      "priority": "P2",
+      "coverageStatus": "legacy-service-intent-unresolved",
+      "targetRouteIds": ["group"],
+      "terms": [
+        "Mietverwaltung Nürnberg",
+        "Mietverwaltung Zirndorf",
+        "professionelle Mietverwaltung"
+      ],
+      "sourceFields": [
+        "docs/seo/weiterleitungen-altseite.csv#row4",
+        "src/content/group-page.ts#COPY.de.structure.companies",
+        "src/content/safe-catalog-pages.ts#SAFE_CATALOG_OVERRIDES[group]"
+      ],
+      "recommendation": "Confirm whether third-party rental management remains an offered service. If yes, add an accurately scoped service page/module with deliverables/contact; if discontinued, communicate service change at the nearest relevant page. Do not equate own-portfolio Vermögensverwaltung with third-party Mietverwaltung.",
+      "reason": "Old sitemap contains dedicated Mietverwaltung page; new group describes own holdings. A redirect alone does not preserve that service intent. No assumption of current offer.",
+      "rankingEvidence": "none"
+    },
+    {
+      "id": "L09",
+      "priority": "P2",
+      "coverageStatus": "geographic-broad-agent-intent-no-single-owner",
+      "targetRouteIds": ["local-sale:house-forchheim", "local-sale:apartment-forchheim"],
+      "terms": ["Immobilienmakler Forchheim"],
+      "sourceFields": [
+        "src/lib/content/locations.ts#cityFacts",
+        "src/content/locations/copy.ts#LocationHubSlug",
+        "src/lib/routing/route-catalog.ts#CITIES",
+        "docs/source-material/customer-files/documents/immonation-referenztexte-94c5ebd5.md:133"
+      ],
+      "recommendation": "Existing Forchheim type pages and reference stories already cover sales. Consider one city hub only with factual city context, approved cases, service area and links, not copied city text; no implication of a physical Forchheim office.",
+      "reason": "Forchheim appears in public service footprint and archived focus terms but is absent from five-city hub registry. This is a real information-architecture opportunity; no ranking demand quantified.",
+      "rankingEvidence": "none"
+    },
+    {
+      "id": "L10",
+      "priority": "P3",
+      "coverageStatus": "covered-geography-no-case-for-expansion",
+      "targetRouteIds": ["city:schwabach"],
+      "terms": [
+        "Immobilienmakler Schwabach",
+        "Haus verkaufen Schwabach",
+        "Wohnung verkaufen Schwabach"
+      ],
+      "sourceFields": [
+        "src/content/locations/copy.ts#schwabach",
+        "src/lib/routing/route-catalog.ts#PUBLISHED_LOCAL_SALES"
+      ],
+      "recommendation": "Use current Schwabach city hub and approved reference; do not invent price atlas coverage or publish 103 district pages to fill query permutations. New type pages require unique practical content and evidence.",
+      "reason": "City hub already covers service intent. Draft district inventory and search-profile counts do not prove unique local SEO value.",
+      "rankingEvidence": "none"
+    }
+  ],
+  "serpSample": [
+    {
+      "query": "Baufinanzierung Nürnberg Immobilienfinanzierung",
+      "observedIntent": "local financing advice/provider pages; transparent partner/service role and calculators",
+      "primaryExamples": [
+        "https://www.interhyp.de/standorte/nuernberg/",
+        "https://www.baufi24.de/standorte/baufi24-baufinanzierung-in-nuernberg"
+      ]
+    },
+    {
+      "query": "Haus verkaufen Fürth Grundstück verkaufen Erlangen",
+      "observedIntent": "seller brokerage and developer direct-purchase are distinct intents",
+      "primaryExamples": [
+        "https://bwp-wohnbau.de/ankauf",
+        "https://www.schultheiss-wohnbau.de/ankauf"
+      ]
+    },
+    {
+      "query": "\"Haus verkaufen\" \"Fürth\" Makler",
+      "observedIntent": "local seller service, valuation, process and documents",
+      "primaryExamples": [
+        "https://www.bohngmbh.de/leistungen/immobilienverkauf",
+        "https://www.assmakler.com/immobilie-verkaufen.xhtml"
+      ]
+    },
+    {
+      "query": "\"Wohnung kaufen\" \"Zirndorf\" Immobilienmakler",
+      "observedIntent": "real inventory and listing filters, not generic seller guides",
+      "primaryExamples": ["https://www.immobilie1.de/immobilien/bayern/zirndorf/wohnung/kaufen"]
+    },
+    {
+      "query": "\"Immobilienmakler\" \"Forchheim\"",
+      "observedIntent": "local-agent selection and local service proof",
+      "primaryExamples": ["https://immo-roessler.de/"]
+    }
+  ],
+  "overOptimizationRules": [
+    "Avoid four-to-five city lists in every title and H1; keep regional type owner versus local transaction pages distinct.",
+    "No exact-match quota or keyword density; ETW and Eigentumswohnung share one intent.",
+    "No merging independently useful pages merely for similar keywords; no proven ranking cannibalization here.",
+    "Keep seller case stories as evidence, not separate promises to rank for every draft reference focus keyword.",
+    "No unsupported best/guaranteed/fastest sale or loan claims."
+  ]
+}

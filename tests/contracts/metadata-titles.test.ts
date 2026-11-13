@@ -93,7 +93,8 @@ async function collectTitleCases(): Promise<TitleCase[]> {
 
   for (const locale of LOCALES) {
     for (const id of CATALOG_IDS) {
-      cases.push({ source: `catalog:${id}:${locale}`, title: getCatalogPage(id, locale).title })
+      const page = getCatalogPage(id, locale)
+      cases.push({ source: `catalog:${id}:${locale}`, title: page.metaTitle ?? page.title })
     }
     cases.push({
       source: `appointment:${locale}`,

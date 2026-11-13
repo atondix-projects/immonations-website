@@ -1,0 +1,83 @@
+{
+  "checkedAt": "2026-11-12T23:54:42.384Z",
+  "checks": [
+    {
+      "pathname": "/de",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "pathname": "/en",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "pathname": "/de/angebote",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "pathname": "/en/properties",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "pathname": "/de/opengraph-image",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "pathname": "/en/opengraph-image",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "pathname": "/robots.txt",
+      "status": 200,
+      "contentType": "text/plain"
+    },
+    {
+      "pathname": "/sitemap.xml",
+      "status": 200,
+      "contentType": "application/xml"
+    },
+    {
+      "pathname": "/de/bewertung",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "pathname": "/mietverwaltung",
+      "status": 410
+    },
+    {
+      "pathname": "/professionelle-mietverwaltung",
+      "status": 410
+    },
+    {
+      "pathname": "/unternehmen",
+      "status": 301,
+      "target": "/de/gruppe"
+    },
+    {
+      "pathname": "/immobilienpreise-nuernberg-furth-erlangen",
+      "status": 301,
+      "target": "/de/preisatlas"
+    },
+    {
+      "host": "immonationgmbh.sites.atondix.de",
+      "xRobotsTag": "noindex, nofollow",
+      "status": 200
+    },
+    {
+      "host": "www.immonationgmbh.de",
+      "xRobotsTag": null,
+      "status": 200
+    },
+    {
+      "host": "immonationgmbh.de",
+      "xRobotsTag": null,
+      "status": 200
+    }
+  ]
+}

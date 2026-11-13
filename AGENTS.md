@@ -74,8 +74,8 @@ When you create a new route in `src/app/[locale]/...`:
 3. Register the canonical internal path in `STATIC_ROUTES` in `src/lib/routing/route-catalog.ts` so the sitemap picks it up. Dynamic routes (services, blog) are sourced from the content libraries automatically.
 4. If the URL differs by locale, add the mapping to `routing.pathnames` in `src/i18n/routing.ts`. Never create parallel `[locale]/de-route/` and `[locale]/en-route/` folders — one canonical filesystem route + pathnames table.
 5. Add translations to `messages/{de,en}.json`. Both locales required.
-6. For service pages, include a FAQ block and emit `faqPage()` JSON-LD — this is the AEO win.
-7. Keep `public/llms.txt` and `public/llms-full.txt` accurate as new sections land.
+6. For service pages, include useful visible FAQs and emit `faqPage()` JSON-LD only for those exact questions and answers. This describes content; it guarantees neither AI citations nor Google rich results (FAQ rich results ended in May 2026).
+7. Keep `public/llms.txt` and `public/llms-full.txt` accurate as published sections land. Link only current indexable canonical destinations; omit phased/noindex pages and moved or duplicate URLs. These optional discovery files are not ranking requirements.
 
 ## File map
 
