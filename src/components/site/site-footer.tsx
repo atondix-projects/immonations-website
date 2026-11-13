@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { ImmonationMark } from '@/components/site/brand/immonation-mark'
 import { PROVENEXPERT_SEAL } from '@/lib/content/review-portals'
+import { SITE } from '@/lib/seo/site'
 
 const LINK_CLASSES =
   'max-lg:flex max-lg:min-h-11 max-lg:items-center text-[15px] leading-snug text-neutral-400 transition-colors hover:text-white focus-visible:text-white focus-visible:underline focus-visible:outline-none'
@@ -17,6 +18,7 @@ const BADGE_CLASSES = 'border border-white/15 px-3 py-2 text-[13px] leading-none
 export async function SiteFooter() {
   const t = await getTranslations('Footer')
   const tSite = await getTranslations('Site')
+  const tOffice = await getTranslations('ContactPage.office')
   const locale = await getLocale()
   const year = new Date().getFullYear()
 
@@ -43,6 +45,33 @@ export async function SiteFooter() {
             <p className="max-w-[34ch] text-[15px] leading-relaxed text-neutral-500">
               {t('claim')}
             </p>
+            <address className="flex flex-col gap-1 text-sm leading-relaxed text-neutral-300 not-italic">
+              <span>{SITE.legalName}</span>
+              <span>{SITE.address.streetAddress}</span>
+              <span>
+                {SITE.address.postalCode} {SITE.address.addressLocality}
+              </span>
+              <a
+                href={`tel:${SITE.contact.phone.replace(/\s/g, '')}`}
+                className="hover:text-white focus-visible:underline max-lg:flex max-lg:min-h-11 max-lg:items-center"
+              >
+                {SITE.contact.phoneDisplay}
+              </a>
+              <a
+                href={`mailto:${SITE.contact.email}`}
+                className="hover:text-white focus-visible:underline max-lg:flex max-lg:min-h-11 max-lg:items-center"
+              >
+                {SITE.contact.email}
+              </a>
+              <a
+                href={SITE.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 underline underline-offset-4 hover:text-white max-lg:flex max-lg:min-h-11 max-lg:items-center"
+              >
+                {tOffice('routeCta')}
+              </a>
+            </address>
             <div className="flex flex-col items-start gap-2.5">
               <span className={BADGE_CLASSES}>{t('badges.immowelt')}</span>
               {/* Führt zum Markenschutz-Abschnitt mit Registernummer und Zertifikat. */}

@@ -19,7 +19,12 @@ export function ActionBarLink({
   const current = exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`)
 
   return (
-    <Link href={href} aria-current={current ? 'page' : undefined} className={SLOT_CLASS}>
+    <Link
+      href={href}
+      prefetch={false}
+      aria-current={current ? 'page' : undefined}
+      className={SLOT_CLASS}
+    >
       {children}
     </Link>
   )

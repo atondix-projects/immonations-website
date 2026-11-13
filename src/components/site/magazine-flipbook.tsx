@@ -56,7 +56,6 @@ function PageImage({
       src={page.src}
       alt={labels.pageAlt.replace('{page}', String(page.number))}
       fill
-      priority={page.number <= 3}
       sizes="(min-width: 1024px) 460px, 42vw"
       className="pointer-events-none object-cover select-none"
       draggable={false}

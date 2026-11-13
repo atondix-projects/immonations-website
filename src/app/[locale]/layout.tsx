@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from 'next'
 import { Jost, Source_Serif_4, Geist_Mono } from 'next/font/google'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
+import { getClientMessages } from '@/i18n/client-messages'
 import { SITE } from '@/lib/seo/site'
 import { BRAND_TITLE_TEMPLATE, buildMetadata } from '@/lib/seo/metadata'
 import { JsonLd } from '@/components/site/json-ld'
@@ -26,12 +27,12 @@ const sourceSerif = Source_Serif_4({
   variable: '--font-serif',
   subsets: ['latin'],
   style: ['normal', 'italic'],
-  axes: ['opsz'],
 })
 
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
   subsets: ['latin'],
+  preload: false,
 })
 
 // Colours mirror --neutral-0 (light --background) and --surface-dark in globals.css.
@@ -77,6 +78,7 @@ export default async function LocaleLayout({
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
+  const messages = getClientMessages(await getMessages({ locale }))
 
   return (
     <html
@@ -85,8 +87,17 @@ export default async function LocaleLayout({
       className={`${jost.variable} ${sourceSerif.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          id="consent-prepaint"
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var c=localStorage.getItem('immonation.consent.v1');if(c==='all'||c==='necessary')document.documentElement.setAttribute('data-consent-saved','')}catch(e){}",
+          }}
+        />
+      </head>
       <body className="bg-background text-foreground flex min-h-full flex-col">
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>
           <JsonLd data={organization({ locale, url: SITE.url, name: SITE.name })} />
           <JsonLd data={website({ locale, url: SITE.url, name: SITE.name })} />
           <a

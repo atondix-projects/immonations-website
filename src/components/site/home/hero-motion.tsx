@@ -22,9 +22,9 @@ export const STAGE_DELAYS = {
 export const PRESS_SPRING = { type: 'spring', bounce: 0, duration: 0.3 } as const
 
 /** Rise-in: opacity + translateY, disabled entirely under prefers-reduced-motion. */
-export function getRise(reduceMotion: boolean, delay: number) {
+export function getRise(reduceMotion: boolean, delay: number, visibleOnLoad = false) {
   return {
-    initial: reduceMotion ? false : { opacity: 0, y: 26 },
+    initial: reduceMotion ? false : { opacity: visibleOnLoad ? 1 : 0, y: visibleOnLoad ? 4 : 26 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: reduceMotion ? 0 : 0.9, ease: EASE, delay: reduceMotion ? 0 : delay },
   } as const
@@ -53,11 +53,11 @@ export function RevealTitle({
     >
       {words.map((word, index) => (
         <Fragment key={`${word}-${index}`}>
-          <span className="-mb-[0.08em] inline-flex overflow-hidden pb-[0.08em] align-bottom">
+          <span className="-mb-[0.08em] inline-flex pb-[0.08em] align-bottom">
             <motion.span
-              className="inline-block will-change-transform"
-              initial={reduceMotion ? false : { y: '115%' }}
-              animate={{ y: '0%' }}
+              className="inline-block"
+              initial={reduceMotion ? false : { y: 4 }}
+              animate={{ y: 0 }}
               transition={{
                 duration: reduceMotion ? 0 : 0.85,
                 ease: EASE,

@@ -23,7 +23,7 @@ export function organization(input: { locale: string; url: string; name: string 
     address: { '@type': 'PostalAddress', ...SITE.address },
     telephone: SITE.contact.phone,
     email: SITE.contact.email,
-    sameAs: Object.values(SITE.socials),
+    sameAs: [...Object.values(SITE.socials), SITE.googleMapsUrl],
     contactPoint: [
       {
         '@type': 'ContactPoint',
@@ -356,7 +356,9 @@ export function localBusiness(input: {
     address: { '@type': 'PostalAddress', ...input.address },
     geo: input.geo ? { '@type': 'GeoCoordinates', ...input.geo } : undefined,
     telephone: input.telephone ?? SITE.contact.phone,
-    email: input.email,
+    email: input.email ?? SITE.contact.email,
+    hasMap: SITE.googleMapsUrl,
+    sameAs: [...Object.values(SITE.socials), SITE.googleMapsUrl],
     openingHoursSpecification: input.openingHours?.map((slot) => ({
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: slot.dayOfWeek,
