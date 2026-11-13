@@ -1,0 +1,51 @@
+{
+  "origin": "http://localhost:3225",
+  "phase": "local-early-consent-devtools",
+  "results": [
+    {
+      "name": "home-mobile-1",
+      "pathname": "/de",
+      "formFactor": "mobile",
+      "throttlingMethod": "devtools",
+      "score": 72,
+      "accessibility": 87,
+      "fcp": 2683.156,
+      "lcp": 2683.156,
+      "tbt": 895.1190000000001,
+      "cls": 0,
+      "bytes": 753401,
+      "fetchedAt": "2026-11-13T14:42:02.585Z",
+      "lighthouseVersion": "13.6.0"
+    },
+    {
+      "name": "home-mobile-2",
+      "pathname": "/de",
+      "formFactor": "mobile",
+      "throttlingMethod": "devtools",
+      "score": 73,
+      "accessibility": 87,
+      "fcp": 2674.576,
+      "lcp": 2674.576,
+      "tbt": 829.8119999999985,
+      "cls": 0,
+      "bytes": 753401,
+      "fetchedAt": "2026-11-13T14:42:42.149Z",
+      "lighthouseVersion": "13.6.0"
+    },
+    {
+      "name": "reference-mobile",
+      "pathname": "/de/referenzen/forchheim-reihenhaus",
+      "formFactor": "mobile",
+      "throttlingMethod": "devtools",
+      "score": 89,
+      "accessibility": 96,
+      "fcp": 2893.941,
+      "lcp": 2893.941,
+      "tbt": 122.45200000000023,
+      "cls": 0,
+      "bytes": 737475,
+      "fetchedAt": "2026-11-13T14:43:22.077Z",
+      "lighthouseVersion": "13.6.0"
+    }
+  ]
+}

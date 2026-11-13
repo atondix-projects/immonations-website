@@ -1,0 +1,40 @@
+{
+  "results": [
+    "SSR consent prepaint: null",
+    "SSR third-party gate: null",
+    "SSR consent prepaint: necessary",
+    "SSR third-party gate: necessary",
+    "SSR consent prepaint: all",
+    "SSR third-party gate: all",
+    "SSR consent prepaint: invalid",
+    "SSR third-party gate: invalid",
+    "blocked storage keeps necessary consent in session",
+    "blocked storage reload defaults to no external media",
+    "consent dismisses",
+    "stored consent survives reload",
+    "de mobile menu",
+    "de visible office",
+    "de no horizontal overflow",
+    "en mobile menu",
+    "en visible office",
+    "en no horizontal overflow",
+    "valuation validation remains interactive",
+    "district selection enabled",
+    "no runtime errors"
+  ],
+  "errors": [],
+  "labInteractionEvents": [
+    {
+      "name": "pointerdown",
+      "duration": 24
+    },
+    {
+      "name": "pointerup",
+      "duration": 24
+    },
+    {
+      "name": "click",
+      "duration": 24
+    }
+  ]
+}

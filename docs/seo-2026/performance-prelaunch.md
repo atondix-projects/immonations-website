@@ -24,6 +24,18 @@ Local iteration 2: valuation and listings each scored 100 with approximately 1.2
 
 An independent source review found model sensitivity in Lighthouse 13.6's Lantern LCP calculation: text uses its narrower FCP graph only when the raw FCP/LCP timestamps are exactly equal. Home iteration 3 differs by 1 microsecond (both round to 601 ms observed) and uses the broader graph, producing 5.112 s simulated LCP. Valuation/listings have exact equality and take the fast path. Reference images also use the broader model. This does not prove good field performance: controlled DevTools-throttled measurements on the same public origin are required in addition to the default simulation. Do not change application content to target this cutoff. The LCP reference image is already eager, discoverable, high priority and only about 43 KB. The remaining verified low-impact cleanup removes the below-fold flipbook's 25 KB cover preload.
 
+### Controlled browser results and narrow follow-up
+
+The existing public demo's three DevTools-throttled mobile home runs measured median LCP **7.385 s**, FCP **5.335 s**, TBT **756.6 ms**, transfer **1.149 MB**. The same old release measured valuation LCP 4.597 s and reference LCP 3.726 s. These are actual browser-throttled results, not Lantern estimates; see `performance-baseline-devtools.json`.
+
+Local HTTP/1.1 runs of merged release `edda093` measured home LCP **3.803 / 3.699 s**, FCP **2.620 / 2.616 s**, TBT **979 / 877 ms**, zero CLS and approximately **753 KB** transfer. These are not a valid public before/after comparison because the origin/protocol differ.
+
+The trace identified progressive HTML parsing and layout as the reason the fixed consent paragraph first painted late. The paragraph first paints at 3724.713 ms; Geist Mono loads later at 3743.993 ms, excluding that font as its prerequisite. Before LCP, layout/style dominates; substantial React scripting follows LCP and remains a separate responsiveness concern.
+
+Moving the identical fixed notice immediately after the skip link is a controlled local A/B: mobile LCP becomes **2.683 / 2.675 s**, zero CLS, unchanged payload and appearance. The two-run median improves by **1.073 s (28.6%)**. TBT remains **895 / 830 ms**, so this follow-up does not certify field INP or eliminate hydration work. No fonts, animations or visible content were removed. The reference sample remains within run-to-run variability (2.768 s before, 2.894 s after).
+
+PR #21 is merged as `edda09340df4404b820fd97e14de0d81f5069e14`; its final branch and main CI both passed all 235 browser tests. Demo deployment is pending renewed AtondixSSH approval: the reused grant was revoked and the subsequent new request returned `APPROVAL_DENIED`. No server action was taken using an inactive grant. The main domain remains untouched. Public post-deployment measurements remain outstanding.
+
 ## Verification / remaining external work
 
 Formatting, lint (zero errors; one pre-existing radio ARIA warning), 420 contract tests and production generation of 521 routes plus all 276 public chat documents passed before the last small priority/hover changes. Release CI and final public verification remain the completion gates.

@@ -106,6 +106,8 @@ export default async function LocaleLayout({
           >
             {locale === 'de' ? 'Zum Inhalt springen' : 'Skip to content'}
           </a>
+          {/* Fixed UI must not wait for the long page body to finish parsing. */}
+          <CookieNotice />
           <SiteHeader navFallback={<MainNavStatic />} />
           <main id="main-content" className="flex flex-1 flex-col pt-[var(--header-height)]">
             {children}
@@ -117,7 +119,6 @@ export default async function LocaleLayout({
             className="bg-surface-dark h-action-bar pb-safe-bottom box-content lg:hidden"
           />
           <ActionBar />
-          <CookieNotice />
           <DesktopCornerDock />
         </NextIntlClientProvider>
       </body>
