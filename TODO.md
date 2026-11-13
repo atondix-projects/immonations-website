@@ -37,7 +37,8 @@ items below remain open.
 
 Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorhandenen Inhalts abgeschlossen; 426 Tests, Build (521 Seiten/Endpunkte), 276-URL-HTTP-Korpus, strenger Link-/HTML-Audit und 16 HTTP-Prüfungen bestanden. Mietverwaltung ist auf Nutzerentscheidung kein SEO-Ziel; entfernte Endpunkte liefern 410. Aktuelle Abnahmegrenzen und Releasebelege: [Initial-Launch SEO](docs/seo-2026/LAUNCH-RESULT.md).
 
-- [ ] Deploy the locally verified SEO changes through the existing customer-demo deployment workflow, then validate the deployed markup. Fresh production build (519 pages), 424 tests, complete 276-page HTTP corpus, strict HTML SEO audit and 12 additional HTTP checks pass. Audit, complete keyword map and exact continuation steps: [SEO handoff](docs/seo-2026/HANDOFF.md). The demo is for customer acceptance only and now has a verified live `X-Robots-Tag: noindex, nofollow`; its generated Caddy rule must remain until the matching application header is deployed. Later launch on the main domain/WWW, retire the demo host, inspect redirects and submit/inspect the sitemap through Search Console/Bing.
+- [x] Commit, push, merge and deploy the initial-launch SEO changes to the customer demo. PR #19 merged; code d2fe32b deployed through the existing site service; CI (404 tests + 235 browser tests) and all 276 live canonical URLs verified. Demo stays noindex; unrelated local work preserved. See [release evidence](docs/seo-2026/LAUNCH-RESULT.md).
+- [ ] At the later main-domain launch, validate apex/WWW redirects, remaining archive mappings, official rich-results eligibility and Search Console/Bing submission. Repository policy forbids deploy keys; configure an organization-approved GitHub authentication method for future unattended deploys. Publication evidence for eight videos remains necessary before restoring their VideoObject markup.
 
 ### Business, content, rights, and legal
 

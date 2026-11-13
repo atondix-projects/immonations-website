@@ -1,0 +1,18 @@
+{
+  "codeCommit": "d2fe32b512ccf251d71700d44bf0808c62df9ab3",
+  "pullRequest": 19,
+  "ciRun": "43333708131",
+  "ciTests": 404,
+  "browserTests": 235,
+  "localTests": 426,
+  "operationId": "cmwe83n7y0001oxe2f0lskfqq",
+  "deploymentStatus": "SUCCESS",
+  "siteStatus": "RUNNING",
+  "demoUrl": "https://immonationgmbh.sites.atondix.de",
+  "checkedAt": "2026-11-13T09:14:09.088Z",
+  "verifiedCanonicalPages": 276,
+  "sourceOriginRestored": true,
+  "mainDomainChanged": false,
+  "persistentDeployKeyAdded": false,
+  "futureDeploymentAuth": "Organization-approved repository authentication required; deploy keys disabled by repository policy."
+}

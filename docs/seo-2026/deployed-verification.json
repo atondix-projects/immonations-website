@@ -1,0 +1,1941 @@
+{
+  "checkedAt": "2026-11-13T09:14:09.088Z",
+  "demo": "https://immonationgmbh.sites.atondix.de",
+  "pageCount": 276,
+  "sitemapUrls": 276,
+  "mainDomainTouched": false,
+  "pages": [
+    {
+      "pathname": "/de",
+      "title": "Immobilienmakler Nürnberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de",
+      "schemas": ["Organization", "WebSite", "RealEstateAgent", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en",
+      "title": "Real Estate Agent Nuremberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en",
+      "schemas": ["Organization", "WebSite", "RealEstateAgent", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/bewertung",
+      "title": "Immobilienbewertung Nürnberg – kostenlos & vor Ort · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/bewertung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/valuation",
+      "title": "Property valuation Nuremberg – free & on site · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/valuation",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/preisatlas",
+      "title": "Immobilien-Preisatlas Metropolregion Nürnberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/preisatlas",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "ItemList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/price-atlas",
+      "title": "Property price atlas, Nuremberg metropolitan region · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/price-atlas",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "ItemList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/verkaufen",
+      "title": "Immobilie verkaufen Nürnberg & Region · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/verkaufen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell",
+      "title": "Sell property in Nuremberg & the region · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/nischen",
+      "title": "Ratgeber für besondere Verkaufssituationen · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/nischen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/selling-situations",
+      "title": "Guides for specific selling situations · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/selling-situations",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/wohnflaeche",
+      "title": "Wohnflächenberechnung Nürnberg & professionelle Grundrisse · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/wohnflaeche",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "Person", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/living-area",
+      "title": "Floor area calculation in Nuremberg & professional floor plans · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/living-area",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "Person", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/suchkunden",
+      "title": "Diskret Immobilie verkaufen: Suchkunden in Nürnberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/suchkunden",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/active-buyers",
+      "title": "Sell property discreetly in Nuremberg: matched buyers · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/active-buyers",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/virtuell",
+      "title": "Virtuelle Besichtigung per 360°-Rundgang · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/virtuell",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/virtual-viewing",
+      "title": "Virtual viewings with a 360° tour · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/virtual-viewing",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/ki",
+      "title": "Immobilien-KI von Immonation – Fragen zum Verkauf rund um die Uhr",
+      "canonical": "https://www.immonationgmbh.de/de/ki",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/ai",
+      "title": "Property AI by Immonation – questions about selling, around the clock",
+      "canonical": "https://www.immonationgmbh.de/en/ai",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/warnsignale-immobilienverkauf",
+      "title": "Warnsignale beim Immobilienverkauf – 9 Makler-Maschen erkennen | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/warnsignale-immobilienverkauf",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/property-sale-warning-signs",
+      "title": "Warning signs when selling property – spot 9 estate agent tricks | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/property-sale-warning-signs",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/tippgeber",
+      "title": "Tippgeber werden · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/tippgeber",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/referrers",
+      "title": "Become a referrer · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/referrers",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/termin",
+      "title": "Erstgespräch anfragen – kostenlos & unverbindlich | Immonation Nürnberg",
+      "canonical": "https://www.immonationgmbh.de/de/termin",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/appointment",
+      "title": "Request an initial consultation – free & non-binding | Immonation Nuremberg",
+      "canonical": "https://www.immonationgmbh.de/en/appointment",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/angebote",
+      "title": "Immobilien kaufen in Zirndorf, Nürnberg, Fürth & Erlangen · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/angebote",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/properties",
+      "title": "Buying property in Zirndorf, Nuremberg, Fürth & Erlangen · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/properties",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/suchauftrag",
+      "title": "Suchauftrag anlegen – Immobilie in Nürnberg, Fürth, Erlangen & Zirndorf finden · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/suchauftrag",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/search-request",
+      "title": "Place a search request – find property in Nuremberg, Fürth, Erlangen & Zirndorf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/search-request",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/finanzierung",
+      "title": "Baufinanzierung Nürnberg, Fürth, Erlangen & Zirndorf – Partner Dr. Klein · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/finanzierung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/financing",
+      "title": "Property financing in Nuremberg, Fürth, Erlangen & Zirndorf – partner Dr. Klein · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/financing",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/marktdaten",
+      "title": "Immobilienmarktdaten Nürnberg & Region: beurkundete Kaufpreise · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/marktdaten",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/market-data",
+      "title": "Nuremberg property market data: completed sales · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/market-data",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/markt",
+      "title": "Immobilienmarkt – Kaufpreise €/m² · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/markt",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/property-market",
+      "title": "Property market — prices per m² · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/property-market",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/staedte",
+      "title": "Immobilienmakler in der Region Nürnberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/staedte",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "ItemList"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/cities",
+      "title": "Real-estate agents in the Nuremberg region · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/cities",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "ItemList"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/bodenrichtwert",
+      "title": "Bodenrichtwert Nürnberg, Fürth, Erlangen 2026 – was er aussagt | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/bodenrichtwert",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/land-value",
+      "title": "Standard land value Nuremberg, Fürth, Erlangen 2026 – what it tells you | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/land-value",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/news",
+      "title": "Immobilien-Ratgeber & Wissen · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/news",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/news",
+      "title": "Property guides & knowledge · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/news",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/lexikon",
+      "title": "Immobilienlexikon A–Z · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/lexikon",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "DefinedTermSet"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/glossary",
+      "title": "Property glossary A–Z · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/glossary",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "DefinedTermSet"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/faq",
+      "title": "Häufige Fragen zum Immobilienverkauf in Nürnberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/faq",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/faq",
+      "title": "Frequently asked questions about selling property in Nuremberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/faq",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/downloads",
+      "title": "Kostenlose Dokumente, REVIER Magazin & Handbuch · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/downloads",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "ItemList"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/downloads",
+      "title": "Free documents, REVIER magazine & handbook · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/downloads",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "ItemList"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/ueber",
+      "title": "Wer ist Immonation? Inhabergeführter Immobilienmakler in Zirndorf bei Nürnberg",
+      "canonical": "https://www.immonationgmbh.de/de/ueber",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Organization", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/about",
+      "title": "Who is Immonation? Owner-managed estate agent in Zirndorf near Nuremberg",
+      "canonical": "https://www.immonationgmbh.de/en/about",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Organization", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/ueber/erman-karabacak",
+      "title": "Erman Karabacak – Immobilienmakler Nürnberg & Gründer · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/ueber/erman-karabacak",
+      "schemas": ["Organization", "WebSite", "ProfilePage", "Person", "BreadcrumbList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/about/erman-karabacak",
+      "title": "Erman Karabacak – Real Estate Agent Nuremberg & Founder · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/about/erman-karabacak",
+      "schemas": ["Organization", "WebSite", "ProfilePage", "Person", "BreadcrumbList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/magazin",
+      "title": "REVIER – das Immobilienmagazin für den Großraum Nürnberg | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/magazin",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/magazine",
+      "title": "REVIER – the property magazine for greater Nuremberg | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/magazine",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen",
+      "title": "Referenzobjekte in Nürnberg, Fürth & Region · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "ItemList"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references",
+      "title": "Reference properties in Nuremberg, Fürth & region · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "ItemList"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/verkauft",
+      "title": "Verkaufte Immobilien – echte Abschlüsse aus der Region · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/verkauft",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sold-properties",
+      "title": "Sold properties – genuine completions from the region · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sold-properties",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/bewertungen",
+      "title": "Bewertungen auf 10 Portalen · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/bewertungen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "RealEstateAgent", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/reviews",
+      "title": "Reviews on 10 platforms · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/reviews",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "RealEstateAgent", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/kundenstimmen",
+      "title": "Immonation Kundenstimmen: Videos & Verkaufserfahrungen",
+      "canonical": "https://www.immonationgmbh.de/de/kundenstimmen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/testimonials",
+      "title": "Immonation client testimonials: videos & sale stories",
+      "canonical": "https://www.immonationgmbh.de/en/testimonials",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/auszeichnungen",
+      "title": "Ausgezeichneter Immobilienmakler Nürnberg – F.A.Z. TOP Makler 2026 | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/auszeichnungen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/awards",
+      "title": "Award-winning estate agent in Nuremberg – F.A.Z. TOP Makler 2026 | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/awards",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/engagement",
+      "title": "Engagement, das man nachsehen kann · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/engagement",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/engagement",
+      "title": "Support you can look up · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/engagement",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/gruppe",
+      "title": "Immonation Unternehmensgruppe – Immonation GmbH, IN Beteiligung, Capital Holding",
+      "canonical": "https://www.immonationgmbh.de/de/gruppe",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/group",
+      "title": "Immonation group of companies – Immonation GmbH, IN Beteiligung, Capital Holding",
+      "canonical": "https://www.immonationgmbh.de/en/group",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/karriere",
+      "title": "Karriere: Stellenangebote in Zirndorf bei Nürnberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/karriere",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/careers",
+      "title": "Careers: Jobs in Zirndorf near Nuremberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/careers",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/partnermakler",
+      "title": "Partnermakler werden in Nürnberg, Fürth & Erlangen · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/partnermakler",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/partner-agents",
+      "title": "Become a partner agent in Nuremberg, Fürth & Erlangen · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/partner-agents",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/kontakt",
+      "title": "Kontakt, Öffnungszeiten & Anfahrt · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/kontakt",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "RealEstateAgent", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/contact",
+      "title": "Contact, opening hours & directions · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/contact",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "RealEstateAgent", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/impressum",
+      "title": "Impressum · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/impressum",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/imprint",
+      "title": "Imprint · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/imprint",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/datenschutz",
+      "title": "Datenschutzerklärung · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/datenschutz",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/privacy",
+      "title": "Privacy policy · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/privacy",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/agb",
+      "title": "Allgemeine Geschäftsbedingungen (AGB) · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/agb",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/terms",
+      "title": "Terms and conditions (AGB) · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/terms",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/widerruf",
+      "title": "Widerrufsbelehrung · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/widerruf",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/withdrawal",
+      "title": "Right of withdrawal · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/withdrawal",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/anfahrt",
+      "title": "Anfahrt zum Immonation-Büro in Zirndorf",
+      "canonical": "https://www.immonationgmbh.de/de/anfahrt",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "RealEstateAgent", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/directions",
+      "title": "Directions to the Immonation office in Zirndorf",
+      "canonical": "https://www.immonationgmbh.de/en/directions",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "RealEstateAgent", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/ki-visualisierung-home-staging",
+      "title": "KI-Visualisierung & digitales Home Staging Nürnberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/ki-visualisierung-home-staging",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/ai-visualisation-home-staging",
+      "title": "AI visualisation & digital home staging in Nuremberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/ai-visualisation-home-staging",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/video",
+      "title": "Immobilienvideos & Videomarketing in Nürnberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/video",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/video",
+      "title": "Property videos & real estate video marketing in Nuremberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/video",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/social",
+      "title": "Social Media mit Freigabe und klarer Rolle · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/social",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/social",
+      "title": "Social media with approval and a clear role · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/social",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/sitemap",
+      "title": "Alle Seiten · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/sitemap",
+      "schemas": ["Organization", "WebSite"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sitemap",
+      "title": "All pages · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sitemap",
+      "schemas": ["Organization", "WebSite"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/spekulationssteuer-immobilie",
+      "title": "Spekulationssteuer Immobilie – Fristen, Ausnahmen, Erbfall | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/spekulationssteuer-immobilie",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/speculation-tax-property",
+      "title": "Speculation tax on property – holding period, exemptions, inheritance | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/speculation-tax-property",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/immobilie-verkaufen-ohne-makler",
+      "title": "Immobilie verkaufen ohne Makler – Privatverkauf-Ratgeber | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/immobilie-verkaufen-ohne-makler",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-property-without-agent",
+      "title": "Selling property without an agent – private sale guide | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-property-without-agent",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/immobilienpreise-nuernberg-2026",
+      "title": "Immobilienpreise Nürnberg 2026 – €/m² nach Stadtteil | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/immobilienpreise-nuernberg-2026",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/property-prices-nuremberg-2026",
+      "title": "Property prices Nuremberg 2026 – €/m² by district | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/property-prices-nuremberg-2026",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/energieausweis-pflicht-kosten",
+      "title": "Energieausweis – Pflicht, Bedarf vs. Verbrauch, Kosten | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/energieausweis-pflicht-kosten",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/energy-certificate-requirements-cost",
+      "title": "Energy certificate – requirements, demand vs. consumption, costs | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/energy-certificate-requirements-cost",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/immobilie-verkaufen-checkliste-unterlagen",
+      "title": "Immobilie verkaufen – Unterlagen-Checkliste je Objektart | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/immobilie-verkaufen-checkliste-unterlagen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-property-documents-checklist",
+      "title": "Selling a property – document checklist by property type | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-property-documents-checklist",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/sanierungsbeduerftige-immobilie-verkaufen",
+      "title": "Sanierungsbedürftiges Haus/Wohnung verkaufen | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/sanierungsbeduerftige-immobilie-verkaufen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-property-in-need-of-renovation",
+      "title": "Selling a house/flat in need of renovation | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-property-in-need-of-renovation",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/immonation-erfahrungen",
+      "title": "Immonation Erfahrungen – echte Bewertungen & Ergebnisse",
+      "canonical": "https://www.immonationgmbh.de/de/immonation-erfahrungen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/immonation-reviews-experiences",
+      "title": "Immonation reviews & experiences – real ratings and results",
+      "canonical": "https://www.immonationgmbh.de/en/immonation-reviews-experiences",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/ablauf-immobilienverkauf",
+      "title": "Ablauf Hausverkauf – Schritt für Schritt erklärt | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/ablauf-immobilienverkauf",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/property-sale-process",
+      "title": "Selling a house – the process step by step | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/property-sale-process",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/immobilie-bewerten-verfahren",
+      "title": "Immobilie bewerten – Vergleichs-, Ertrags-, Sachwert | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/immobilie-bewerten-verfahren",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/property-valuation-methods",
+      "title": "Valuing a property – comparison, income and cost approach | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/property-valuation-methods",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/maklerprovision-bayern",
+      "title": "Maklerprovision Bayern – wer zahlt, wie viel | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/maklerprovision-bayern",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/estate-agent-commission-bavaria",
+      "title": "Agent commission in Bavaria – who pays, how much | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/estate-agent-commission-bavaria",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/erbimmobilie-verkaufen",
+      "title": "Erbimmobilie verkaufen – Erbengemeinschaft, Erbschein, Steuern | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/erbimmobilie-verkaufen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-inherited-property",
+      "title": "Selling an inherited property – heirs, certificate, taxes | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-inherited-property",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/immobilie-verkaufen-scheidung",
+      "title": "Immobilie verkaufen bei Scheidung – Optionen & Fallstricke | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/immobilie-verkaufen-scheidung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-property-divorce",
+      "title": "Selling property in a divorce – options and pitfalls | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-property-divorce",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/vorfaelligkeitsentschaedigung",
+      "title": "Vorfälligkeitsentschädigung – Verkauf mit laufendem Kredit | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/vorfaelligkeitsentschaedigung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/early-repayment-penalty-property-sale",
+      "title": "Early repayment penalty – selling with a mortgage | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/early-repayment-penalty-property-sale",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/notartermin-kaufvertrag",
+      "title": "Notartermin & Kaufvertrag – Ablauf beim Hausverkauf | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/notartermin-kaufvertrag",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/notary-appointment-purchase-contract",
+      "title": "Notary appointment & purchase contract – the process | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/notary-appointment-purchase-contract",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/vermietete-wohnung-verkaufen",
+      "title": "Vermietete Wohnung verkaufen – Mieter, Preis, Ablauf | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/vermietete-wohnung-verkaufen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-rented-apartment",
+      "title": "Selling a rented flat – tenants, price, process | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-rented-apartment",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/kaufnebenkosten-grunderwerbsteuer",
+      "title": "Kaufnebenkosten & Grunderwerbsteuer Bayern | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/kaufnebenkosten-grunderwerbsteuer",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/purchase-costs-property-transfer-tax",
+      "title": "Purchase costs & property transfer tax in Bavaria | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/purchase-costs-property-transfer-tax",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/immobilie-verkaufen-insolvenz",
+      "title": "Immobilie verkaufen bei Insolvenz – freihändig statt Zwangsversteigerung | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/immobilie-verkaufen-insolvenz",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-property-insolvency",
+      "title": "Selling property in insolvency – private sale instead of a forced auction | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-property-insolvency",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/immobilienverrentung-nuernberg",
+      "title": "Immobilienverrentung Nürnberg – Leibrente, Nießbrauch, Teilverkauf im Vergleich | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/immobilienverrentung-nuernberg",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/property-annuity-nuremberg",
+      "title": "Property annuity in Nuremberg – life annuity, usufruct and partial sale compared | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/property-annuity-nuremberg",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/immobilie-verkaufen-pflegeheim",
+      "title": "Haus verkaufen für Pflegeheim – Ablauf, Kosten, Fristen | Immonation Nürnberg",
+      "canonical": "https://www.immonationgmbh.de/de/immobilie-verkaufen-pflegeheim",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-property-care-home",
+      "title": "Selling a house for a care home – process, costs, deadlines | Immonation Nuremberg",
+      "canonical": "https://www.immonationgmbh.de/en/sell-property-care-home",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/immobilie-verkaufen-umzug",
+      "title": "Immobilie verkaufen wegen Umzug – Timing, Brückenfinanzierung, Tipps | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/immobilie-verkaufen-umzug",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-property-relocation",
+      "title": "Selling property because of a move – timing, bridging finance, tips | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-property-relocation",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/immobilie-verkaufen-finanzielle-notlage",
+      "title": "Immobilie verkaufen bei finanzieller Notlage – Zwangsversteigerung vermeiden | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/immobilie-verkaufen-finanzielle-notlage",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-property-financial-distress",
+      "title": "Selling property in financial distress – avoid a forced auction | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-property-financial-distress",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/immobilie-verkaufen-mit-vollmacht",
+      "title": "Immobilie verkaufen mit Vollmacht oder als Betreuer – was gilt? | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/immobilie-verkaufen-mit-vollmacht",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-property-power-of-attorney",
+      "title": "Selling property with power of attorney or as a guardian – what applies? | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-property-power-of-attorney",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/gewerbeimmobilie-verkaufen-nuernberg",
+      "title": "Gewerbeimmobilie verkaufen in Nürnberg & Region | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/gewerbeimmobilie-verkaufen-nuernberg",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-commercial-property-nuremberg",
+      "title": "Selling commercial property in Nuremberg & the region | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-commercial-property-nuremberg",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/leerstehende-immobilie-verkaufen",
+      "title": "Leerstehende Immobilie verkaufen – Kosten stoppen, Wert sichern | Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/leerstehende-immobilie-verkaufen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-vacant-property",
+      "title": "Selling a vacant property – stop the costs, protect the value | Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-vacant-property",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/haus-verkaufen-nuernberg",
+      "title": "Haus verkaufen Nürnberg – Preise, Käufer, Ablauf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/haus-verkaufen-nuernberg",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-house-nuremberg",
+      "title": "Sell a house in Nuremberg – prices, buyers, process · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-house-nuremberg",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/wohnung-verkaufen-nuernberg",
+      "title": "Wohnung verkaufen Nürnberg – Preise, Käufer, Ablauf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/wohnung-verkaufen-nuernberg",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-apartment-nuremberg",
+      "title": "Sell a flat in Nuremberg – prices, buyers, process · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-apartment-nuremberg",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/grundstueck-verkaufen-nuernberg",
+      "title": "Grundstück verkaufen Nürnberg – Preise, Käufer, Ablauf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/grundstueck-verkaufen-nuernberg",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-land-nuremberg",
+      "title": "Sell a plot in Nuremberg – prices, buyers, process · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-land-nuremberg",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/haus-verkaufen-fuerth",
+      "title": "Haus verkaufen Fürth – Preise, Käufer, Ablauf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/haus-verkaufen-fuerth",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-house-fuerth",
+      "title": "Sell a house in Fürth – prices, buyers, process · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-house-fuerth",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/wohnung-verkaufen-fuerth",
+      "title": "Wohnung verkaufen Fürth – Preise, Käufer, Ablauf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/wohnung-verkaufen-fuerth",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-apartment-fuerth",
+      "title": "Sell a flat in Fürth – prices, buyers, process · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-apartment-fuerth",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/grundstueck-verkaufen-fuerth",
+      "title": "Grundstück verkaufen Fürth – Preise, Käufer, Ablauf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/grundstueck-verkaufen-fuerth",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-land-fuerth",
+      "title": "Sell a plot in Fürth – prices, buyers, process · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-land-fuerth",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/haus-verkaufen-erlangen",
+      "title": "Haus verkaufen Erlangen – Preise, Käufer, Ablauf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/haus-verkaufen-erlangen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-house-erlangen",
+      "title": "Sell a house in Erlangen – prices, buyers, process · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-house-erlangen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/wohnung-verkaufen-erlangen",
+      "title": "Wohnung verkaufen Erlangen – Preise, Käufer, Ablauf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/wohnung-verkaufen-erlangen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-apartment-erlangen",
+      "title": "Sell a flat in Erlangen – prices, buyers, process · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-apartment-erlangen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/grundstueck-verkaufen-erlangen",
+      "title": "Grundstück verkaufen Erlangen – Preise, Käufer, Ablauf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/grundstueck-verkaufen-erlangen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-land-erlangen",
+      "title": "Sell a plot in Erlangen – prices, buyers, process · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-land-erlangen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/haus-verkaufen-zirndorf",
+      "title": "Haus verkaufen Zirndorf – Preise, Käufer, Ablauf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/haus-verkaufen-zirndorf",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-house-zirndorf",
+      "title": "Sell a house in Zirndorf – prices, buyers, process · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-house-zirndorf",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/wohnung-verkaufen-zirndorf",
+      "title": "Wohnung verkaufen Zirndorf – Preise, Käufer, Ablauf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/wohnung-verkaufen-zirndorf",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-apartment-zirndorf",
+      "title": "Sell a flat in Zirndorf – prices, buyers, process · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-apartment-zirndorf",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/grundstueck-verkaufen-zirndorf",
+      "title": "Grundstück verkaufen Zirndorf – Preise, Käufer, Ablauf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/grundstueck-verkaufen-zirndorf",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-land-zirndorf",
+      "title": "Sell a plot in Zirndorf – prices, buyers, process · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-land-zirndorf",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/haus-verkaufen-forchheim",
+      "title": "Haus verkaufen Forchheim – Preise, Käufer, Ablauf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/haus-verkaufen-forchheim",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-house-forchheim",
+      "title": "Sell a house in Forchheim – prices, buyers, process · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-house-forchheim",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/wohnung-verkaufen-forchheim",
+      "title": "Wohnung verkaufen Forchheim – Preise, Käufer, Ablauf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/wohnung-verkaufen-forchheim",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/sell-apartment-forchheim",
+      "title": "Sell a flat in Forchheim – prices, buyers, process · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/sell-apartment-forchheim",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/objektart/haus",
+      "title": "Haus verkaufen in Nürnberg, Fürth, Erlangen & Zirndorf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/objektart/haus",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/property-type/house",
+      "title": "Selling a house in Nuremberg, Fürth, Erlangen & Zirndorf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/property-type/house",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/objektart/wohnung",
+      "title": "Eigentumswohnung verkaufen in Nürnberg, Fürth, Erlangen & Zirndorf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/objektart/wohnung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/property-type/apartment",
+      "title": "Selling a condominium in Nuremberg, Fürth, Erlangen & Zirndorf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/property-type/apartment",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/objektart/grundstueck",
+      "title": "Grundstück verkaufen in Nürnberg, Fürth, Erlangen & Zirndorf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/objektart/grundstueck",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/property-type/land",
+      "title": "Selling land in Nuremberg, Fürth, Erlangen & Zirndorf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/property-type/land",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/objektart/mehrfamilienhaus",
+      "title": "Mehrfamilienhaus & Anlageobjekt verkaufen in der Metropolregion Nürnberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/objektart/mehrfamilienhaus",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/property-type/apartment-building",
+      "title": "Selling an apartment building or investment property in the Nuremberg metropolitan region · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/property-type/apartment-building",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/stadt/nuernberg",
+      "title": "Nürnberg: Stadtteile, Immobilienmarkt & Verkauf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/stadt/nuernberg",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "ItemList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/city/nuernberg",
+      "title": "Nuremberg: districts, property market & selling · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/city/nuernberg",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "ItemList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/stadt/fuerth",
+      "title": "Immobilienmakler für Fürth · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/stadt/fuerth",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "ItemList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/city/fuerth",
+      "title": "Real-estate agent for Fürth · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/city/fuerth",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "ItemList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/stadt/erlangen",
+      "title": "Immobilienmakler für Erlangen · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/stadt/erlangen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "ItemList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/city/erlangen",
+      "title": "Real-estate agent for Erlangen · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/city/erlangen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "ItemList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/stadt/zirndorf",
+      "title": "Immobilienmakler für Zirndorf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/stadt/zirndorf",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "ItemList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/city/zirndorf",
+      "title": "Real-estate agent for Zirndorf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/city/zirndorf",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "ItemList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/stadt/schwabach",
+      "title": "Immobilienmakler für Schwabach · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/stadt/schwabach",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "ItemList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/city/schwabach",
+      "title": "Real-estate agent for Schwabach · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/city/schwabach",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Service", "ItemList", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/stimme/carmen-verwold",
+      "title": "Erfahrung von Carmen Verwold · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/stimme/carmen-verwold",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/testimonial/carmen-verwold",
+      "title": "Experience shared by Carmen Verwold · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/testimonial/carmen-verwold",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/stimme/golocal-nutzer-2022",
+      "title": "Erfahrung von golocal-Nutzer · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/stimme/golocal-nutzer-2022",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/testimonial/golocal-nutzer-2022",
+      "title": "Experience shared by golocal-Nutzer · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/testimonial/golocal-nutzer-2022",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/deining-neubauwohnung",
+      "title": "Neubauwohnung in Deining · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/deining-neubauwohnung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/deining-neubauwohnung",
+      "title": "New-build apartment in Deining · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/deining-neubauwohnung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/erlangen-eigentumswohnung",
+      "title": "Eigentumswohnung in Erlangen · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/erlangen-eigentumswohnung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/erlangen-eigentumswohnung",
+      "title": "Condominium in Erlangen · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/erlangen-eigentumswohnung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/forchheim-eigentumswohnung",
+      "title": "Eigentumswohnung in Forchheim · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/forchheim-eigentumswohnung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/forchheim-eigentumswohnung",
+      "title": "Condominium in Forchheim · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/forchheim-eigentumswohnung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/forchheim-reihenhaus",
+      "title": "Reihenhaus in Forchheim · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/forchheim-reihenhaus",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/forchheim-reihenhaus",
+      "title": "Townhouse in Forchheim · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/forchheim-reihenhaus",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/fuerth-altbauwohnung",
+      "title": "Altbauwohnung in Fürth · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/fuerth-altbauwohnung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/fuerth-altbauwohnung",
+      "title": "Period apartment in Fürth · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/fuerth-altbauwohnung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/fuerth-renovierte-wohnung",
+      "title": "Renovierte Wohnung in Fürth · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/fuerth-renovierte-wohnung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/fuerth-renovierte-wohnung",
+      "title": "Renovated apartment in Fürth · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/fuerth-renovierte-wohnung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/fuerth-versorgungszentrum",
+      "title": "Medizinisches Versorgungszentrum in Fürth · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/fuerth-versorgungszentrum",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/fuerth-versorgungszentrum",
+      "title": "Medical centre in Fürth · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/fuerth-versorgungszentrum",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/fuerth-mehrfamilienhaus",
+      "title": "Mehrfamilienhaus in Fürth · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/fuerth-mehrfamilienhaus",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/fuerth-mehrfamilienhaus",
+      "title": "Apartment building in Fürth · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/fuerth-mehrfamilienhaus",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/heroldsbach-mehrfamilienhaus",
+      "title": "Zweifamilienhaus in Heroldsbach · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/heroldsbach-mehrfamilienhaus",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/heroldsbach-mehrfamilienhaus",
+      "title": "Two-family home in Heroldsbach · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/heroldsbach-mehrfamilienhaus",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/langenzenn-terrassenwohnung",
+      "title": "Terrassenwohnung in Langenzenn · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/langenzenn-terrassenwohnung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/langenzenn-terrassenwohnung",
+      "title": "Terrace apartment in Langenzenn · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/langenzenn-terrassenwohnung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/nuernberg-einfamilienhaus",
+      "title": "Einfamilienhaus in Nürnberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/nuernberg-einfamilienhaus",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/nuernberg-einfamilienhaus",
+      "title": "Single-family home in Nuremberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/nuernberg-einfamilienhaus",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/nuernberg-eigentumswohnung",
+      "title": "Eigentumswohnung in Nürnberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/nuernberg-eigentumswohnung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/nuernberg-eigentumswohnung",
+      "title": "Condominium in Nuremberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/nuernberg-eigentumswohnung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/nuernberg-reihenendhaus",
+      "title": "Reihenendhaus in Nürnberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/nuernberg-reihenendhaus",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/nuernberg-reihenendhaus",
+      "title": "End-of-terrace home in Nuremberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/nuernberg-reihenendhaus",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/oberasbach-einfamilienhaus",
+      "title": "Einfamilienhaus in Oberasbach · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/oberasbach-einfamilienhaus",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/oberasbach-einfamilienhaus",
+      "title": "Single-family home in Oberasbach · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/oberasbach-einfamilienhaus",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/zirndorf-gartenwohnung",
+      "title": "Gartenwohnung in Zirndorf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/zirndorf-gartenwohnung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/zirndorf-gartenwohnung",
+      "title": "Garden apartment in Zirndorf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/zirndorf-gartenwohnung",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/adelsdorf-reuthseering",
+      "title": "Reihenmittelhaus in Adelsdorf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/adelsdorf-reuthseering",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/adelsdorf-reuthseering",
+      "title": "Mid-terrace home in Adelsdorf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/adelsdorf-reuthseering",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/nuernberg-willy-wunder",
+      "title": "Doppelhaushälfte in Nürnberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/nuernberg-willy-wunder",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/nuernberg-willy-wunder",
+      "title": "Semi-detached home in Nuremberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/nuernberg-willy-wunder",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/nuernberg-neutrograben",
+      "title": "Eigentumswohnung in Nürnbergs Altstadt · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/nuernberg-neutrograben",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/nuernberg-neutrograben",
+      "title": "Condominium in Nuremberg Old Town · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/nuernberg-neutrograben",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/nuernberg-zuericher-52",
+      "title": "Eigentumswohnung in Nürnberg Südost: Alltagstauglicher Grundriss · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/nuernberg-zuericher-52",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/nuernberg-zuericher-52",
+      "title": "Condominium in southeast Nuremberg: Practical layout · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/nuernberg-zuericher-52",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/nuernberg-zuericher-40",
+      "title": "Eigentumswohnung in Nürnberg Südost: Wohnung mit klarer Präsentation · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/nuernberg-zuericher-40",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/nuernberg-zuericher-40",
+      "title": "Condominium in southeast Nuremberg: Apartment with clear presentation · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/nuernberg-zuericher-40",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/nuernberg-haderastrasse",
+      "title": "Reihenmittelhaus in Nürnberg: Strukturiert vermarktet · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/nuernberg-haderastrasse",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/nuernberg-haderastrasse",
+      "title": "Mid-terrace home in Nuremberg: Structured marketing · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/nuernberg-haderastrasse",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/nuernberg-woernitzstrasse",
+      "title": "Reihenmittelhaus in Nürnberg: Familiengerechte Wohnlage · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/nuernberg-woernitzstrasse",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/nuernberg-woernitzstrasse",
+      "title": "Mid-terrace home in Nuremberg: Family-oriented setting · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/nuernberg-woernitzstrasse",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/schwabach-abenberger",
+      "title": "Eigentumswohnung in Schwabach · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/schwabach-abenberger",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/schwabach-abenberger",
+      "title": "Condominium in Schwabach · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/schwabach-abenberger",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/zirndorf-carl-benz",
+      "title": "Gewerbeimmobilie in Zirndorf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/zirndorf-carl-benz",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/zirndorf-carl-benz",
+      "title": "Commercial property in Zirndorf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/zirndorf-carl-benz",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/zirndorf-gutenbergstrasse",
+      "title": "Reihenmittelhaus in Zirndorf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/zirndorf-gutenbergstrasse",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/zirndorf-gutenbergstrasse",
+      "title": "Mid-terrace home in Zirndorf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/zirndorf-gutenbergstrasse",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/zirndorf-homburger",
+      "title": "Einfamilienhaus in Zirndorf: Haus mit persönlicher Beratung · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/zirndorf-homburger",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/zirndorf-homburger",
+      "title": "Single-family home in Zirndorf: Home with personal guidance · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/zirndorf-homburger",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/zirndorf-marienbader",
+      "title": "Einfamilienhaus in Zirndorf: Klar positionierter Hausverkauf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/zirndorf-marienbader",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/zirndorf-marienbader",
+      "title": "Single-family home in Zirndorf: Clearly positioned house sale · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/zirndorf-marienbader",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/herzogenaurach-schuetzengraben",
+      "title": "Eigentumswohnung in Herzogenaurach · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/herzogenaurach-schuetzengraben",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/herzogenaurach-schuetzengraben",
+      "title": "Condominium in Herzogenaurach · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/herzogenaurach-schuetzengraben",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/hagenbuechach-hausaeckern",
+      "title": "Einfamilienhaus in Hagenbüchach · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/hagenbuechach-hausaeckern",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/hagenbuechach-hausaeckern",
+      "title": "Single-family home in Hagenbüchach · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/hagenbuechach-hausaeckern",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/zirndorf-einfamilienhaus",
+      "title": "Einfamilienhaus in Zirndorf: Winkelbungalow mit drei Garagen · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/zirndorf-einfamilienhaus",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/zirndorf-einfamilienhaus",
+      "title": "Single-family home in Zirndorf: L-shaped bungalow with three garages · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/zirndorf-einfamilienhaus",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/referenzen/nuernberg-loft",
+      "title": "Loft in Nürnberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/referenzen/nuernberg-loft",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/references/nuernberg-loft",
+      "title": "Loft in Nuremberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/references/nuernberg-loft",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "CreativeWork"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/karriere/immobilienmakler-nuernberg",
+      "title": "Immobilienmakler (m/w/d) Festanstellung Nürnberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/karriere/immobilienmakler-nuernberg",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "JobPosting"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/careers/real-estate-agent-nuremberg",
+      "title": "Real Estate Agent (m/f/d), Permanent Position, Nuremberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/careers/real-estate-agent-nuremberg",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "JobPosting"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/karriere/vertriebsassistenz-zirndorf",
+      "title": "Vertriebsassistenz Immobilien (m/w/d) Zirndorf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/karriere/vertriebsassistenz-zirndorf",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "JobPosting"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/careers/sales-assistant-zirndorf",
+      "title": "Real Estate Sales Assistant (m/f/d), Zirndorf · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/careers/sales-assistant-zirndorf",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "JobPosting"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/karriere/marketing-manager-immobilien",
+      "title": "Marketing Manager Immobilien (m/w/d) Nürnberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/karriere/marketing-manager-immobilien",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "JobPosting"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/careers/real-estate-marketing-manager",
+      "title": "Real Estate Marketing Manager (m/f/d), Nuremberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/careers/real-estate-marketing-manager",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "JobPosting"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/karriere/buchhalter-zirndorf",
+      "title": "Buchhalter (m/w/d) Zirndorf bei Nürnberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/karriere/buchhalter-zirndorf",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "JobPosting"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/careers/accountant-zirndorf",
+      "title": "Accountant (m/f/d), Zirndorf near Nuremberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/careers/accountant-zirndorf",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "JobPosting"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/karriere/ausbildung-immobilienkaufmann",
+      "title": "Ausbildung Immobilienkaufmann/-frau (m/w/d) Nürnberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/karriere/ausbildung-immobilienkaufmann",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "JobPosting"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/careers/real-estate-apprenticeship",
+      "title": "Real Estate Apprenticeship (Immobilienkaufmann/-frau) (m/f/d), Nuremberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/careers/real-estate-apprenticeship",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "JobPosting"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/karriere/content-creator-foto-video",
+      "title": "Content Creator Foto & Video Immobilien (m/w/d) · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/karriere/content-creator-foto-video",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "JobPosting"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/careers/content-creator-photo-video",
+      "title": "Real Estate Content Creator Photo & Video (m/f/d) · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/careers/content-creator-photo-video",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "JobPosting"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/karriere/bauzeichner-grundrisse",
+      "title": "Bauzeichner / Technischer Zeichner (m/w/d) Nürnberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/karriere/bauzeichner-grundrisse",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "JobPosting"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/careers/draughtsperson-floor-plans",
+      "title": "Draughtsperson for Floor Plans and Living Areas (m/f/d), Nuremberg · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/careers/draughtsperson-floor-plans",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "JobPosting"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/news/angebotspreis-richtig-einordnen",
+      "title": "Angebotspreis richtig einordnen · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/news/angebotspreis-richtig-einordnen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/news/bildungsspende-uganda",
+      "title": "Bildungsspende Uganda – was belegt ist und was nicht · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/news/bildungsspende-uganda",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/news/echte-bewertungen-immobilienmakler",
+      "title": "Echte Google-Bewertungen & Fake-Reviews erkennen · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/news/echte-bewertungen-immobilienmakler",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/news/immobilienverkauf-vorbereiten-unterlagen",
+      "title": "Immobilienverkauf vorbereiten: Diese Unterlagen schaffen Klarheit · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/news/immobilienverkauf-vorbereiten-unterlagen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/news/sponsoring-tsv-zirndorf-leichtathletik",
+      "title": "Sponsoring beim TSV Zirndorf – belegt vom Verein, nicht von uns · Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/news/sponsoring-tsv-zirndorf-leichtathletik",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/de/news/willkommen",
+      "title": "Willkommen bei Immonation",
+      "canonical": "https://www.immonationgmbh.de/de/news/willkommen",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/news/prepare-property-sale-documents",
+      "title": "Preparing a property sale: the documents that create clarity · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/news/prepare-property-sale-documents",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/news/real-google-reviews-real-estate-agents",
+      "title": "How to spot real Google reviews vs fake ones · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/news/real-google-reviews-real-estate-agents",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/news/tsv-zirndorf-athletics-sponsorship",
+      "title": "Sponsoring TSV Zirndorf athletics – evidenced by the club, not by us · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/news/tsv-zirndorf-athletics-sponsorship",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/news/uganda-education-donation",
+      "title": "Uganda education donation – what is documented and what is not · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/news/uganda-education-donation",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/news/understand-property-asking-price",
+      "title": "How to understand an asking price · Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/news/understand-property-asking-price",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article", "FAQPage"],
+      "issues": []
+    },
+    {
+      "pathname": "/en/news/welcome",
+      "title": "Welcome to Immonation",
+      "canonical": "https://www.immonationgmbh.de/en/news/welcome",
+      "schemas": ["Organization", "WebSite", "BreadcrumbList", "Article"],
+      "issues": []
+    }
+  ]
+}
