@@ -1,0 +1,85 @@
+{
+  "origin": "https://immonationgmbh.sites.atondix.de",
+  "completedAt": "2026-11-13T20:27:14.720Z",
+  "fieldINPCertified": false,
+  "results": [
+    {
+      "locale": "de",
+      "errors": [],
+      "events": [
+        {
+          "name": "pointerdown",
+          "duration": 64
+        },
+        {
+          "name": "pointerup",
+          "duration": 64
+        },
+        {
+          "name": "click",
+          "duration": 64
+        },
+        {
+          "name": "pointerdown",
+          "duration": 88
+        },
+        {
+          "name": "pointerup",
+          "duration": 88
+        },
+        {
+          "name": "click",
+          "duration": 88
+        },
+        {
+          "name": "keydown",
+          "duration": 272
+        },
+        {
+          "name": "keyup",
+          "duration": 248
+        }
+      ],
+      "method": "4x CPU, cold cache, 562.5ms request latency, 1474.56kbps download; automated earliest available consent/menu interactions; lab only"
+    },
+    {
+      "locale": "en",
+      "errors": [],
+      "events": [
+        {
+          "name": "pointerdown",
+          "duration": 56
+        },
+        {
+          "name": "pointerup",
+          "duration": 56
+        },
+        {
+          "name": "click",
+          "duration": 56
+        },
+        {
+          "name": "pointerdown",
+          "duration": 56
+        },
+        {
+          "name": "pointerup",
+          "duration": 56
+        },
+        {
+          "name": "click",
+          "duration": 56
+        },
+        {
+          "name": "keydown",
+          "duration": 56
+        },
+        {
+          "name": "keyup",
+          "duration": 48
+        }
+      ],
+      "method": "4x CPU, cold cache, 562.5ms request latency, 1474.56kbps download; automated earliest available consent/menu interactions; lab only"
+    }
+  ]
+}

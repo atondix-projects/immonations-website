@@ -1,5 +1,7 @@
 # SEO / AEO / GEO — Arbeitsstand 12. November 2026
 
+**Aktueller Performance-/Local-SEO-Stand:** [PRELAUNCH-RESULT.md](PRELAUNCH-RESULT.md) und [Fortsetzungsbriefing](PRELAUNCH-HANDOFF.md). Release `b2fbc4f` ist auf der noindex-Demo veröffentlicht; die Hauptdomain ist unverändert. Die folgenden Abschnitte dokumentieren frühere Auditphasen.
+
 **Abschluss am 13. November:** Demo erfolgreich deployed und alle 276 URLs online geprüft; Release-Details und verbleibende Launch-/Wartungspunkte stehen im folgenden Ergebnisbericht. Die alten Shell-Fortsetzungsschritte sind erledigt.
 
 **Fortsetzung am 13. November:** Die nachträglich ausdrücklich bestätigte Keyword-Optimierung wurde recherchiert, umgesetzt und erneut geprüft. Maßgeblicher aktueller Ergebnis-/Releasebericht: [LAUNCH-RESULT.md](LAUNCH-RESULT.md). Der folgende Text dokumentiert den ersten technischen Durchlauf; dessen offene Schritte wurden teilweise bereits erledigt.

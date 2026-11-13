@@ -1,5 +1,7 @@
 # Initial-Launch SEO — 13. November 2026
 
+Nachträgliche Performance-/Local-SEO-Verbesserungen und aktuelle Messwerte: [PRELAUNCH-RESULT.md](PRELAUNCH-RESULT.md). Dieser Bericht bleibt der Nachweis der Keyword-/Schema-Grundüberarbeitung.
+
 **Abgeschlossen:** Keyword- und technische Änderungen sind committed, nach main gemergt, auf der Demo deployed und online geprüft. Der Hauptdomain-Launch bleibt gesondert. Aktuelle Release-Belege stehen unten.
 
 Dieser Stand ergänzt und ersetzt die offenen Keyword-Aufgaben des ersten technischen Audits in `HANDOFF.md`.

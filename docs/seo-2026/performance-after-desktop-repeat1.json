@@ -1,0 +1,21 @@
+{
+  "origin": "https://immonationgmbh.sites.atondix.de",
+  "phase": "after-desktop-repeat1",
+  "results": [
+    {
+      "name": "home-desktop",
+      "pathname": "/de",
+      "formFactor": "desktop",
+      "throttlingMethod": "simulate",
+      "score": 99,
+      "accessibility": 83,
+      "fcp": 449.41499999999996,
+      "lcp": 449.41499999999996,
+      "tbt": 84.5,
+      "cls": 0.0003802657627045801,
+      "bytes": 989593,
+      "fetchedAt": "2026-11-13T15:11:13.396Z",
+      "lighthouseVersion": "13.6.0"
+    }
+  ]
+}

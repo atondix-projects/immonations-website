@@ -1,0 +1,81 @@
+{
+  "origin": "https://immonationgmbh.sites.atondix.de",
+  "phase": "after-devtools",
+  "results": [
+    {
+      "name": "home-mobile-1",
+      "pathname": "/de",
+      "formFactor": "mobile",
+      "throttlingMethod": "devtools",
+      "score": 65,
+      "accessibility": 87,
+      "fcp": 2626.803,
+      "lcp": 2626.803,
+      "tbt": 1942.3680000000018,
+      "cls": 0,
+      "bytes": 741802,
+      "fetchedAt": "2026-11-13T15:03:25.421Z",
+      "lighthouseVersion": "13.6.0"
+    },
+    {
+      "name": "home-mobile-2",
+      "pathname": "/de",
+      "formFactor": "mobile",
+      "throttlingMethod": "devtools",
+      "score": 63,
+      "accessibility": 87,
+      "fcp": 2642.923,
+      "lcp": 2642.923,
+      "tbt": 3076.32,
+      "cls": 0,
+      "bytes": 741825,
+      "fetchedAt": "2026-11-13T15:04:30.575Z",
+      "lighthouseVersion": "13.6.0"
+    },
+    {
+      "name": "home-mobile-3",
+      "pathname": "/de",
+      "formFactor": "mobile",
+      "throttlingMethod": "devtools",
+      "score": 71,
+      "accessibility": 87,
+      "fcp": 2550.354,
+      "lcp": 2550.354,
+      "tbt": 1058.7920000000017,
+      "cls": 0,
+      "bytes": 741816,
+      "fetchedAt": "2026-11-13T15:05:25.478Z",
+      "lighthouseVersion": "13.6.0"
+    },
+    {
+      "name": "valuation-mobile",
+      "pathname": "/de/bewertung",
+      "formFactor": "mobile",
+      "throttlingMethod": "devtools",
+      "score": 85,
+      "accessibility": 93,
+      "fcp": 2554.254,
+      "lcp": 2554.254,
+      "tbt": 354.37199999618497,
+      "cls": 0,
+      "bytes": 620898,
+      "fetchedAt": "2026-11-13T15:06:05.092Z",
+      "lighthouseVersion": "13.6.0"
+    },
+    {
+      "name": "reference-mobile",
+      "pathname": "/de/referenzen/forchheim-reihenhaus",
+      "formFactor": "mobile",
+      "throttlingMethod": "devtools",
+      "score": 83,
+      "accessibility": 96,
+      "fcp": 2687.032,
+      "lcp": 2887.043,
+      "tbt": 333.62199999999984,
+      "cls": 0,
+      "bytes": 726652,
+      "fetchedAt": "2026-11-13T15:07:10.268Z",
+      "lighthouseVersion": "13.6.0"
+    }
+  ]
+}

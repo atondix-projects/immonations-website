@@ -1,0 +1,66 @@
+{
+  "origin": "http://localhost:3225",
+  "phase": "font-control",
+  "results": [
+    {
+      "name": "home-mobile-1",
+      "pathname": "/de",
+      "formFactor": "mobile",
+      "throttlingMethod": "devtools",
+      "score": 71,
+      "accessibility": 87,
+      "fcp": 2893.728,
+      "lcp": 2893.728,
+      "tbt": 797.094000000001,
+      "cls": 0,
+      "bytes": 753415,
+      "fetchedAt": "2026-11-13T20:29:12.662Z",
+      "lighthouseVersion": "13.6.0"
+    },
+    {
+      "name": "home-mobile-2",
+      "pathname": "/de",
+      "formFactor": "mobile",
+      "throttlingMethod": "devtools",
+      "score": 72,
+      "accessibility": 87,
+      "fcp": 2649.717,
+      "lcp": 2649.717,
+      "tbt": 852.0779999923693,
+      "cls": 0,
+      "bytes": 752352,
+      "fetchedAt": "2026-11-13T20:29:55.529Z",
+      "lighthouseVersion": "13.6.0"
+    },
+    {
+      "name": "article-mobile",
+      "pathname": "/de/news/bildungsspende-uganda",
+      "formFactor": "mobile",
+      "throttlingMethod": "devtools",
+      "score": 87,
+      "accessibility": 96,
+      "fcp": 2587.088,
+      "lcp": 2587.088,
+      "tbt": 269.5939999999996,
+      "cls": 0.06034386073039866,
+      "bytes": 851844,
+      "fetchedAt": "2026-11-13T20:30:34.960Z",
+      "lighthouseVersion": "13.6.0"
+    },
+    {
+      "name": "home-desktop",
+      "pathname": "/de",
+      "formFactor": "desktop",
+      "throttlingMethod": "devtools",
+      "score": 100,
+      "accessibility": 83,
+      "fcp": 463.814,
+      "lcp": 463.814,
+      "tbt": 0,
+      "cls": 0.0003802657627045801,
+      "bytes": 1069321,
+      "fetchedAt": "2026-11-13T20:31:05.380Z",
+      "lighthouseVersion": "13.6.0"
+    }
+  ]
+}

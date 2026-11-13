@@ -1,0 +1,66 @@
+{
+  "verifiedAt": "2026-11-13T15:13:01.133Z",
+  "releaseCommit": "b2fbc4f610d970e65b31bced61c674e84aad3255",
+  "pullRequests": [
+    21,
+    22
+  ],
+  "ciRuns": [
+    43441592559,
+    43442839984,
+    43445866171,
+    43447170603
+  ],
+  "operationId": "cmwf3l7k30001z6nv9grf4z55",
+  "operationStatus": "SUCCESS",
+  "domain": "https://immonationgmbh.sites.atondix.de",
+  "canonicalDomain": "https://www.immonationgmbh.de",
+  "mainDomainChanged": false,
+  "demoNoindex": true,
+  "verifiedCanonicalPages": 276,
+  "runtimeBefore": "22.23.5",
+  "freshBuildBase": "22.23.5",
+  "runtimeAfter": "22.23.5",
+  "containerImage": "sha256:30d4f75a44d63a3e9d5c44a51823338a741b1a4b32e012c874d5dfc10b0eb48b",
+  "sourceOriginRestored": "https://github.com/atondix-projects/immonations-website.git",
+  "stagingFilesRemoved": true,
+  "performance": {
+    "simulatedBefore": {
+      "score": 74,
+      "lcp": 6037.868,
+      "tbt": 145,
+      "cls": 0,
+      "bytes": 1144252
+    },
+    "simulatedAfter": {
+      "score": 97,
+      "lcp": 1774.231,
+      "tbt": 150.5,
+      "cls": 0,
+      "bytes": 737130
+    },
+    "measuredBefore": {
+      "score": 42,
+      "lcp": 7385.146,
+      "tbt": 756.6060000000016,
+      "cls": 0.003424571052483751,
+      "bytes": 1149037
+    },
+    "measuredAfter": {
+      "score": 65,
+      "lcp": 2626.803,
+      "tbt": 1942.3680000000018,
+      "cls": 0,
+      "bytes": 741816
+    }
+  },
+  "fieldCoreWebVitalsCertified": false,
+  "publicRecheckedAt": "2026-11-13T20:41:14.082Z",
+  "measurementScopes": {
+    "standardScenarios": 15,
+    "additionalDesktopRepeats": 2,
+    "throttledScenarios": 5,
+    "rejectedFontExperimentScenarios": 6,
+    "fontExperimentDeployed": false
+  }
+}
