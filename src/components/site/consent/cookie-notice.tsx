@@ -28,15 +28,17 @@ export function CookieNotice() {
       <div className="mt-4 flex gap-2">
         <button
           type="button"
+          disabled={!isHydrated}
           onClick={() => storeConsentChoice('all')}
-          className="bg-brand-700 hover:bg-brand-800 min-h-10 flex-1 px-4 text-xs font-semibold text-white active:translate-y-px"
+          className="bg-brand-700 hover:bg-brand-800 min-h-11 flex-1 px-4 text-xs font-semibold text-white active:translate-y-px disabled:cursor-wait"
         >
           {t('accept')}
         </button>
         <button
           type="button"
+          disabled={!isHydrated}
           onClick={() => storeConsentChoice('necessary')}
-          className="border-border min-h-10 flex-1 border px-4 text-xs font-semibold hover:border-neutral-600"
+          className="border-border min-h-11 flex-1 border px-4 text-xs font-semibold hover:border-neutral-600 disabled:cursor-wait"
         >
           {t('necessary')}
         </button>
