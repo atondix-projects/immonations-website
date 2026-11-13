@@ -22,6 +22,8 @@ Baseline mobile home median: score **74**, LCP **6.04 s**, TBT **145 ms**, CLS *
 
 Local iteration 2: valuation and listings each scored 100 with approximately 1.21 s simulated LCP and zero CLS. Homepage still needed investigation (5.16 s simulated LCP, 0.58 s observed unthrottled LCP); reference priority and hover-only markup changes followed this iteration. These are diagnostics, not final production results.
 
+An independent source review found model sensitivity in Lighthouse 13.6's Lantern LCP calculation: text uses its narrower FCP graph only when the raw FCP/LCP timestamps are exactly equal. Home iteration 3 differs by 1 microsecond (both round to 601 ms observed) and uses the broader graph, producing 5.112 s simulated LCP. Valuation/listings have exact equality and take the fast path. Reference images also use the broader model. This does not prove good field performance: controlled DevTools-throttled measurements on the same public origin are required in addition to the default simulation. Do not change application content to target this cutoff. The LCP reference image is already eager, discoverable, high priority and only about 43 KB. The remaining verified low-impact cleanup removes the below-fold flipbook's 25 KB cover preload.
+
 ## Verification / remaining external work
 
 Formatting, lint (zero errors; one pre-existing radio ARIA warning), 420 contract tests and production generation of 521 routes plus all 276 public chat documents passed before the last small priority/hover changes. Release CI and final public verification remain the completion gates.
