@@ -53,13 +53,13 @@ export async function SiteFooter() {
               </span>
               <a
                 href={`tel:${SITE.contact.phone.replace(/\s/g, '')}`}
-                className="hover:text-white focus-visible:underline"
+                className="hover:text-white focus-visible:underline max-lg:flex max-lg:min-h-11 max-lg:items-center"
               >
                 {SITE.contact.phoneDisplay}
               </a>
               <a
                 href={`mailto:${SITE.contact.email}`}
-                className="hover:text-white focus-visible:underline"
+                className="hover:text-white focus-visible:underline max-lg:flex max-lg:min-h-11 max-lg:items-center"
               >
                 {SITE.contact.email}
               </a>
@@ -67,7 +67,7 @@ export async function SiteFooter() {
                 href={SITE.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-1 underline underline-offset-4 hover:text-white"
+                className="mt-1 underline underline-offset-4 hover:text-white max-lg:flex max-lg:min-h-11 max-lg:items-center"
               >
                 {tOffice('routeCta')}
               </a>
