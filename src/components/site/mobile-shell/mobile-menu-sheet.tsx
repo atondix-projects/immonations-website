@@ -115,6 +115,7 @@ export function MobileMenuSheet({
       }}
     >
       <SheetContent
+        data-mobile-menu
         side="bottom"
         showCloseButton={false}
         className="max-h-[85dvh] gap-0 rounded-t-3xl border-t p-0 duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-[side=bottom]:data-ending-style:translate-y-full data-[side=bottom]:data-starting-style:translate-y-full motion-reduce:data-[side=bottom]:data-ending-style:translate-y-0 motion-reduce:data-[side=bottom]:data-starting-style:translate-y-0"
