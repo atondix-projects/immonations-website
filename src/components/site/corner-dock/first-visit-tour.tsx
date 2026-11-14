@@ -13,6 +13,8 @@ import {
   recordPage,
   recordScroll,
   shouldOfferTour,
+  uncertaintyScore,
+  type TourTriggerState,
 } from '@/lib/site-tour/trigger'
 import {
   canOfferTour,
@@ -20,7 +22,9 @@ import {
   readOfferRecord,
   readOfferSession,
   recordDismissed,
+  recordEvents,
   recordOffer,
+  recordSeen,
   writeOfferRecord,
   writeOfferSession,
 } from '@/lib/site-tour/offer-policy'
@@ -33,7 +37,17 @@ const CHECK_INTERVAL_MS = 2_000
 
 /** No unasked offer can follow (watched, or offered often enough): stop listening. */
 function readRetired() {
-  return isRetired(readOfferRecord(Date.now()), Date.now())
+  return isRetired(readOfferRecord(), Date.now())
+}
+
+/** Being on the site keeps the record alive; a long absence has already dropped it. */
+function touchRecord() {
+  writeOfferRecord(recordSeen(readOfferRecord(), Date.now()))
+}
+
+/** Counts towards the next offer of this session, but only while the card is closed. */
+function countEvents(count: number) {
+  writeOfferSession(recordEvents(readOfferSession(), count))
 }
 
 function readSessionStart() {
@@ -60,7 +74,8 @@ function isVisitorBusy() {
  * The unasked offer of the website tour: a card above the corner dock with the intro video.
  * It opens only after some time on the site and signs that the visitor is not finding their
  * way (`lib/site-tour/trigger.ts`), never takes focus, and comes back only as
- * `lib/site-tour/offer-policy.ts` allows — not after the video was watched. The video always
+ * `lib/site-tour/offer-policy.ts` allows — not after the video was started or the card was
+ * closed twice. The video always
  * stays on the Immo-KI start screen.
  */
 export function FirstVisitTour({
@@ -81,15 +96,33 @@ export function FirstVisitTour({
   const [retired, setRetired] = useState(readRetired)
   const [sessionStart] = useState(readSessionStart)
   const signals = useRef(INITIAL_TRIGGER_STATE)
+  const openRef = useRef(open)
+  const lastPathname = useRef<string | null>(null)
   const { scrollY } = useScroll()
 
   useEffect(() => {
-    signals.current = recordPage(signals.current, pathname)
-  }, [pathname])
+    openRef.current = open
+  }, [open])
+
+  useEffect(touchRecord, [])
+
+  /** New signs of searching count as events towards a repeat offer. */
+  const updateSignals = useCallback((next: TourTriggerState) => {
+    const gained = uncertaintyScore(next) - uncertaintyScore(signals.current)
+    signals.current = next
+    if (gained > 0 && !openRef.current) countEvents(gained)
+  }, [])
+
+  useEffect(() => {
+    const changed = lastPathname.current !== null && lastPathname.current !== pathname
+    lastPathname.current = pathname
+    updateSignals(recordPage(signals.current, pathname))
+    if (changed && !openRef.current) countEvents(1)
+  }, [pathname, updateSignals])
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
     if (retired) return
-    signals.current = recordScroll(signals.current, latest, Date.now(), window.innerHeight)
+    updateSignals(recordScroll(signals.current, latest, Date.now(), window.innerHeight))
   })
 
   // Hesitation: no scroll, click or key for `IDLE_MS`.
@@ -99,7 +132,7 @@ export function FirstVisitTour({
     const restart = () => {
       window.clearTimeout(timer)
       timer = window.setTimeout(() => {
-        signals.current = recordIdle(signals.current, window.innerHeight)
+        updateSignals(recordIdle(signals.current, window.innerHeight))
       }, IDLE_MS)
     }
     const events = ['scroll', 'pointerdown', 'keydown'] as const
@@ -109,7 +142,7 @@ export function FirstVisitTour({
       window.clearTimeout(timer)
       events.forEach((name) => window.removeEventListener(name, restart))
     }
-  }, [retired])
+  }, [retired, updateSignals])
 
   // Time on the site keeps growing without any event, so the offer is checked on a clock.
   useEffect(() => {
@@ -117,30 +150,36 @@ export function FirstVisitTour({
     const interval = window.setInterval(() => {
       if (document.hidden || isVisitorBusy()) return
       const now = Date.now()
-      const record = readOfferRecord(now)
+      const record = readOfferRecord()
       // Watching happens elsewhere too (the assistant's start screen), so re-read each tick.
       if (isRetired(record, now)) {
         setRetired(true)
         return
       }
+      if (openRef.current) return
       const session = readOfferSession()
       if (!canOfferTour(record, session, now)) return
-      if (!shouldOfferTour(signals.current, now - sessionStart)) return
-      const next = recordOffer(record, session, now)
+      // The first offer of a session waits for the trigger; a repeat only for enough events.
+      if (session.offeredAt === null && !shouldOfferTour(signals.current, now - sessionStart))
+        return
+      const next = recordOffer(record, now)
       writeOfferRecord(next.record)
       writeOfferSession(next.session)
       // A second offer needs fresh signs of searching, not the ones that raised the first.
       signals.current = recordPage(INITIAL_TRIGGER_STATE, pathname)
+      openRef.current = true
       onOpen()
     }, CHECK_INTERVAL_MS)
     return () => window.clearInterval(interval)
   }, [retired, sessionStart, onOpen, pathname])
 
-  /** ✕ or Escape: a clear "no" for this visit (see the offer policy). */
+  /** ✕ or Escape: counts towards the block (see the offer policy). */
   const dismiss = useCallback(
     (returnFocus: boolean) => {
       const now = Date.now()
-      writeOfferRecord(recordDismissed(readOfferRecord(now), now))
+      const next = recordDismissed(readOfferRecord(), now)
+      writeOfferRecord(next)
+      if (isRetired(next, now)) setRetired(true)
       onClose(returnFocus)
     },
     [onClose],
