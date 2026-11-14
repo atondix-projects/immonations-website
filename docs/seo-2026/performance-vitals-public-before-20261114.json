@@ -1,0 +1,66 @@
+{
+  "origin": "https://immonationgmbh.sites.atondix.de",
+  "phase": "vitals-public-before",
+  "results": [
+    {
+      "name": "home-mobile-1",
+      "pathname": "/de",
+      "formFactor": "mobile",
+      "throttlingMethod": "devtools",
+      "score": 75,
+      "accessibility": 87,
+      "fcp": 2537.695,
+      "lcp": 2537.695,
+      "tbt": 779.8410000000003,
+      "cls": 0,
+      "bytes": 741322,
+      "fetchedAt": "2026-11-14T09:03:13.206Z",
+      "lighthouseVersion": "13.6.0"
+    },
+    {
+      "name": "home-mobile-2",
+      "pathname": "/de",
+      "formFactor": "mobile",
+      "throttlingMethod": "devtools",
+      "score": 75,
+      "accessibility": 87,
+      "fcp": 2484.024,
+      "lcp": 2484.024,
+      "tbt": 794.4320000000016,
+      "cls": 0,
+      "bytes": 741302,
+      "fetchedAt": "2026-11-14T09:03:50.891Z",
+      "lighthouseVersion": "13.6.0"
+    },
+    {
+      "name": "home-mobile-3",
+      "pathname": "/de",
+      "formFactor": "mobile",
+      "throttlingMethod": "devtools",
+      "score": 76,
+      "accessibility": 87,
+      "fcp": 2497.628,
+      "lcp": 2497.628,
+      "tbt": 724.3289999999988,
+      "cls": 0,
+      "bytes": 741435,
+      "fetchedAt": "2026-11-14T09:04:35.387Z",
+      "lighthouseVersion": "13.6.0"
+    },
+    {
+      "name": "reference-mobile",
+      "pathname": "/de/referenzen/forchheim-reihenhaus",
+      "formFactor": "mobile",
+      "throttlingMethod": "devtools",
+      "score": 91,
+      "accessibility": 96,
+      "fcp": 2759.744,
+      "lcp": 2793.071,
+      "tbt": 90.33899999999994,
+      "cls": 0,
+      "bytes": 726627,
+      "fetchedAt": "2026-11-14T09:05:12.973Z",
+      "lighthouseVersion": "13.6.0"
+    }
+  ]
+}

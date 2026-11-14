@@ -31,4 +31,10 @@ Alle nachher geprüften LCP- und CLS-Werte liegen damit lokal unter 2,5 s bzw. 0
 - Vollständiger Produktionsbuild: 521 Routen/Endpunkte, 276 öffentliche Chat-Dokumente. Kein Startseitenkapitel fehlt im vollständigen SSR-HTML.
 - Lokale Vertrags-, Format-, Typ- und Browserprüfungen sowie CI und öffentliche Nachmessung sind die Freigabeschritte. Eine reale CWV-/INP-Bestätigung bleibt erst mit Felddaten möglich.
 
-Öffentlich ist bis zum abgeschlossenen Deployment weiterhin der im [vorigen Ergebnisbericht](PRELAUNCH-RESULT.md) dokumentierte Stand maßgeblich. Die Hauptdomain bleibt während dieser Arbeit unverändert; die Demo bleibt noindex.
+## Release-Stand
+
+PR [#23](https://github.com/atondix-projects/immonations-website/pull/23) wurde nach vollständiger erfolgreicher CI (Format, Lint, Typen, Vertragstests, Build und Browserprüfungen) am 14. November nach main gemergt: `10a713e0f107e7a35159c011468942fe4b91f2c7`. Lokal bestehen 422 Vertragstests. Das geprüfte inkrementelle Deployment-Bundle liegt bereit.
+
+Das anschließende Demo-Deployment ist noch ausstehend: Die neue AtondixSSH-Anfrage wurde mit `APPROVAL_DENIED` abgelehnt. Eine erneute Anfrage wurde dem Nutzer zur Entscheidung gestellt; die Ablehnung wird nicht umgangen. Öffentliche Nachmessungen des neuen Codes dürfen erst nach dessen Deployment als Ergebnis bezeichnet werden.
+
+Öffentlich ist bis zum abgeschlossenen Deployment weiterhin der im [vorigen Ergebnisbericht](PRELAUNCH-RESULT.md) dokumentierte Stand maßgeblich. Die frische öffentliche Kontrollmessung vom 14. November ergibt Startseiten-LCP 2,538 / 2,484 / 2,498 s und Referenz-LCP 2,793 s, jeweils CLS 0. Die Hauptdomain bleibt während dieser Arbeit unverändert; die Demo bleibt noindex.

@@ -1,5 +1,9 @@
 # Fortsetzung Immonation — Performance / Local SEO
 
+> Fortsetzung 14. November: Performance-PR #23 mit vollständiger erfolgreicher CI nach main gemergt (`10a713e0f107e7a35159c011468942fe4b91f2c7`), aber noch nicht deployed. AtondixSSH-Anfrage `APPROVAL_DENIED`; Nutzer wurde um Entscheidung zur erneuten Anfrage gebeten. Nicht umgehen. [Aktueller Bericht](PERFORMANCE-2026-11-14.md). Die folgenden Deployment-Werte beschreiben weiterhin den öffentlichen Stand vom 13. November.
+
+Für die Fortsetzung liegen im eigenen Arbeitsbaum ignoriert `output/immonation-prelaunch-vitals-20261114.bundle` (geprüft; Basis b2fbc4f), `output/deploy-vitals.py` (erwarteter Source-HEAD b2fbc4f), `output/verify-vitals-release.mjs` (neuer Nachweisname), `output/run-public-vitals-validation.mjs` und `output/run-startup-interactions.mjs` bereit. Nach neuer freigegebener SSH-Anfrage zuerst aktuellen Serverplan lesen, Main-CI prüfen, Bundle und Wrapper an eindeutige temporäre Pfade übertragen, nur die Demo mit dem bestehenden Site-Service deployen. Danach alle 276 URLs und alle 15 öffentlichen Lighthouse-Fälle mit DevTools-Drosselung prüfen; öffentliche Kontrollmessung liegt in `performance-vitals-public-before-20261114.json`. Lokale Ergebnisse sind kein öffentlicher Deployment-Nachweis.
+
 ## Verbindlicher Stand
 
 - Kunden-Demo: https://immonationgmbh.sites.atondix.de, weiterhin `noindex, nofollow`.
