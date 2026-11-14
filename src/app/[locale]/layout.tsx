@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Jost, Source_Serif_4, Geist_Mono } from 'next/font/google'
+import { Geist_Mono } from 'next/font/google'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
@@ -16,18 +16,6 @@ import { CookieNotice } from '@/components/site/consent/cookie-notice'
 import { DesktopCornerDock } from '@/components/site/corner-dock/desktop-corner-dock'
 import { ActionBar } from '@/components/site/mobile-shell/action-bar'
 import '../globals.css'
-
-const jost = Jost({
-  variable: '--font-sans',
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-})
-
-const sourceSerif = Source_Serif_4({
-  variable: '--font-serif',
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-})
 
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
@@ -84,10 +72,24 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       data-scroll-behavior="smooth"
-      className={`${jost.variable} ${sourceSerif.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
+        <link
+          rel="preload"
+          href="/fonts/jost/v1/normal-latin-235d8f8964bf.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/source-serif-4/v1/normal-latin-8e38e3fbd74d.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <script
           id="consent-prepaint"
           dangerouslySetInnerHTML={{

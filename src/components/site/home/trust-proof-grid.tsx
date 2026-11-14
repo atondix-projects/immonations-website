@@ -1,12 +1,14 @@
 'use client'
 
-import Image from 'next/image'
+import { lazy, Suspense } from 'react'
 import { KeyRound, Landmark, Star, Users } from 'lucide-react'
 import { motion, useReducedMotion, type Variants } from 'motion/react'
-import ImageTrail, { ImageTrailItem } from '@/components/fancy/image/image-trail'
 import { AnimatedNumber } from '@/components/site/animated-number'
-import { cn } from '@/lib/utils'
 import { useMediaQuery } from '@/lib/use-media-query'
+
+const TrustProofTrail = lazy(() =>
+  import('./trust-proof-trail').then((module) => ({ default: module.TrustProofTrail })),
+)
 
 /**
  * Gemeinsame Felder jeder Trail-Karte. `srLabel` ist der Name, unter dem die
@@ -60,97 +62,6 @@ export type TrustProofItem = {
   examples: TrustProofExample[]
 }
 
-const rotations = ['-rotate-2', 'rotate-1', '-rotate-1', 'rotate-2'] as const
-
-const CARD_WIDTH = {
-  property: 'w-44',
-  review: 'w-56',
-  person: 'w-40',
-} as const
-
-const CARD_SIZES = {
-  property: '176px',
-  review: '224px',
-  person: '160px',
-} as const
-
-const BADGE =
-  'text-brand-700 block truncate font-mono text-[9px] font-semibold tracking-[0.12em] uppercase'
-const CARD_TITLE = 'mt-1 truncate font-serif text-[15px] leading-tight font-semibold'
-const CARD_META = 'mt-1 truncate text-[10px] text-neutral-500'
-
-function TrailCardBody({ example }: { example: TrustProofExample }) {
-  if (example.kind === 'review') {
-    return (
-      <>
-        {/* Intrinsische Maße statt festem Seitenverhältnis: Sternzeile und
-            Kopf der Bewertung bleiben bei jedem Screenshot sichtbar. `max-h-44`
-            deckelt nur die hochformatigen Screenshots (bis 522×749), damit eine
-            einzelne Karte den Zahlenstreifen nicht überragt. */}
-        <Image
-          src={example.image}
-          alt=""
-          width={example.width}
-          height={example.height}
-          sizes={CARD_SIZES.review}
-          className="h-auto max-h-44 w-full rounded-md bg-neutral-100 object-cover object-top outline -outline-offset-1 outline-black/10"
-        />
-        <div className="px-2 pt-2 pb-1.5">
-          <span className={BADGE}>{example.badge}</span>
-          <p className={CARD_TITLE}>{example.reviewer}</p>
-          <span aria-hidden="true" className="text-brand-700 mt-1 flex gap-0.5">
-            {Array.from({ length: 5 }, (_, index) => (
-              <Star key={index} className="size-2.5 fill-current" strokeWidth={0} />
-            ))}
-          </span>
-        </div>
-      </>
-    )
-  }
-
-  if (example.kind === 'person') {
-    return (
-      <>
-        <div className="relative aspect-3/4 overflow-hidden rounded-md bg-neutral-200 outline -outline-offset-1 outline-black/10">
-          <Image
-            src={example.image}
-            alt=""
-            fill
-            sizes={CARD_SIZES.person}
-            className="object-cover"
-          />
-        </div>
-        <div className="px-2 pt-2 pb-1.5">
-          <span className={BADGE}>{example.badge}</span>
-          <p className={CARD_TITLE}>{example.name}</p>
-          <p className={CARD_META}>{example.role}</p>
-        </div>
-      </>
-    )
-  }
-
-  return (
-    <>
-      <div className="relative aspect-4/3 overflow-hidden rounded-md bg-neutral-200 outline -outline-offset-1 outline-black/10">
-        <Image
-          src={example.image}
-          alt=""
-          fill
-          sizes={CARD_SIZES.property}
-          className="object-cover"
-        />
-      </div>
-      <div className="px-2 pt-2 pb-1.5">
-        <span className={BADGE}>{example.badge}</span>
-        <p className={CARD_TITLE}>{example.title}</p>
-        <p className={CARD_META}>
-          {example.type} · {example.location}
-        </p>
-      </div>
-    </>
-  )
-}
-
 /** Reihenfolge wie `Home.proof.items`: Bewertung, Verkäufe, Volumen, Suchkunden. */
 const PROOF_ICONS = [Star, KeyRound, Landmark, Users] as const
 
@@ -192,38 +103,9 @@ export function TrustProofGrid({ items }: { items: TrustProofItem[] }) {
             className="border-t-brand-600 relative flex flex-col overflow-visible rounded-sm border border-t-2 border-black/5 bg-white px-4 py-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_16px_-6px_rgba(0,0,0,0.08),0_24px_48px_-16px_rgba(13,103,138,0.18)] transition-shadow duration-300 hover:shadow-[0_1px_2px_rgba(0,0,0,0.05),0_12px_24px_-8px_rgba(0,0,0,0.12),0_32px_64px_-20px_rgba(13,103,138,0.26)] sm:px-6 sm:py-8"
           >
             {showTrail && (
-              <ImageTrail
-                aria-hidden="true"
-                threshold={48}
-                intensity={0.45}
-                repeatChildren={2}
-                baseZIndex={20}
-                keyframes={{
-                  opacity: [0, 1, 1, 0],
-                  scale: [0.88, 1, 1, 0.96],
-                  filter: ['blur(4px)', 'blur(0px)', 'blur(0px)', 'blur(2px)'],
-                }}
-                keyframesOptions={{
-                  duration: 3.6,
-                  opacity: { times: [0, 0.08, 0.88, 1] },
-                  scale: { times: [0, 0.08, 0.88, 1] },
-                  filter: { times: [0, 0.08, 0.88, 1] },
-                }}
-                className="absolute inset-0 z-20 hidden overflow-visible motion-reduce:hidden [@media(hover:hover)]:block"
-              >
-                {item.examples.map((example, exampleIndex) => (
-                  <ImageTrailItem
-                    key={example.id}
-                    className={cn(
-                      'pointer-events-none rounded-xl bg-white p-1.5 text-neutral-950 shadow-[0_18px_50px_-18px_rgba(0,0,0,0.55),0_0_0_1px_rgba(0,0,0,0.08)]',
-                      CARD_WIDTH[example.kind],
-                      rotations[exampleIndex % rotations.length],
-                    )}
-                  >
-                    <TrailCardBody example={example} />
-                  </ImageTrailItem>
-                ))}
-              </ImageTrail>
+              <Suspense fallback={null}>
+                <TrustProofTrail examples={item.examples} />
+              </Suspense>
             )}
 
             <div className="pointer-events-none relative z-10 flex flex-col">
