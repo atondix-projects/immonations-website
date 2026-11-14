@@ -895,8 +895,8 @@
     "stepLabel": "Schritt {current} von {total}",
     "back": "Zurück",
     "next": "Weiter",
-    "showResult": "Ergebnis anzeigen",
-    "finish": "Persönliche Bewertung anfordern",
+    "toContact": "Weiter zur Einschätzung",
+    "finish": "Kostenlose Einschätzung anfordern",
     "submitting": "Sicher an onOffice übergeben …",
     "optionalBadge": "optional",
     "propertyTypeLabel": "Art der Immobilie",
@@ -904,7 +904,7 @@
       "location": "Lage",
       "property": "Objekt",
       "occasion": "Anlass & Zeitpunkt",
-      "result": "Ergebnis"
+      "result": "Einschätzung"
     },
     "propertyTypes": {
       "house": "Haus",
@@ -920,15 +920,15 @@
       },
       "property": {
         "title": "Um welche Immobilie geht es?",
-        "text": "Art, Größe, Baujahr und Zustand genügen für eine erste Spanne."
+        "text": "Art, Größe, Baujahr und Zustand bereiten den Termin vor. Was Sie nicht genau wissen, lassen Sie einfach leer."
       },
       "occasion": {
         "title": "Anlass und Zeitpunkt",
-        "text": "So wissen wir, welche Begleitung zu Ihrer Situation passt."
+        "text": "So wissen wir, welche Begleitung zu Ihrer Situation passt. Beides ist optional."
       },
       "result": {
-        "title": "Ihr Ergebnis",
-        "text": "Die Spanne sehen Sie sofort — ohne Anmeldung. Für eine belastbare Bewertung vor Ort genügt danach das kurze Formular."
+        "title": "Ihre Einschätzung erstellen wir persönlich",
+        "text": "Den konkreten Marktwert ermitteln wir mit Ihren Angaben, aktuellen Vergleichsverkäufen und einem Blick auf Zuschnitt und Ausstattung — kostenlos und unverbindlich."
       }
     },
     "location": {
@@ -937,7 +937,7 @@
       "choose": "Bitte wählen",
       "chooseCityFirst": "Zuerst Stadt wählen",
       "otherCity": "Anderer Ort",
-      "otherNote": "Für Orte außerhalb des Preisatlas zeigen wir keine Online-Spanne — die Einschätzung erstellen wir persönlich."
+      "otherNote": "Auch außerhalb des Preisatlas bewerten wir Ihre Immobilie — persönlich, kostenlos und unverbindlich."
     },
     "units": {
       "sqm": "m²",
@@ -998,12 +998,14 @@
         "label": "Nachname"
       },
       "email": {
-        "label": "E-Mail",
-        "hint": "An diese Adresse geht Ihre Auswertung."
+        "label": "E-Mail"
       },
       "phone": {
-        "label": "Telefon",
-        "hint": "Für die Vor-Ort-Einschätzung rufen wir kurz zurück."
+        "label": "Telefon"
+      },
+      "propertyAddress": {
+        "label": "Adresse der Immobilie",
+        "hint": "Straße und Hausnummer. So beziehen wir Vergleichsverkäufe aus der direkten Nachbarschaft ein."
       },
       "consent": {
         "label": "Ich willige ein, dass die Immonation GmbH meine Angaben zur Bewertung und Kontaktaufnahme verarbeitet. <link>Datenschutzerklärung</link>"
@@ -1034,28 +1036,27 @@
         "undecided": "Noch offen"
       }
     },
-    "result": {
-      "context": "{district}, {city} · {category} · {area} m²",
-      "title": "Ihre geschätzte Preisspanne",
-      "labels": {
-        "low": "Untere Grenze",
-        "mid": "Mittlerer Wert",
-        "high": "Obere Grenze"
+    "highlights": {
+      "title": "Was wir schon sagen können",
+      "uplift": {
+        "badge": "+{percent} %",
+        "label": "durch Bestpreis-Vermarktung"
       },
-      "perSqm": "{value} €/m²",
-      "basis": "Grundlage: Median der Quadratmeterpreise in {district} laut Preisatlas, angepasst an den angegebenen Zustand.",
-      "thinData": "Für {district} liegen nur wenige Vergleichsobjekte vor. Die Spanne ist deshalb grober als in anderen Stadtteilen — umso mehr lohnt sich eine persönliche Bewertung.",
-      "disclaimerLead": "Bitte beachten:",
-      "disclaimer": "Die Spanne ist eine erste Orientierung auf Basis der Stadtteilwerte des Preisatlas — keine verbindliche Bewertung. Zuschnitt, Ausstattung, Lage im Gebäude, Mikrolage und die aktuelle Nachfrage kann eine Onlineberechnung nicht erfassen. Den belastbaren Wert ermitteln wir persönlich vor Ort.",
-      "unavailableTitle": "Ihre Bewertung erstellen wir persönlich",
-      "unavailable": {
-        "unsupported-type": "Für Grundstücke, Mehrfamilienhäuser und Gewerbeobjekte gibt es im Preisatlas keine Quadratmeterwerte. Hier hängt der Wert an Baurecht, Mieten und Nutzung — das bewerten wir individuell.",
-        "other-location": "Ihr Ort liegt außerhalb der Stadtteile, die der Preisatlas abdeckt. Eine geschätzte Spanne wäre geraten — deshalb ordnen wir Ihre Immobilie persönlich ein.",
-        "no-district-data": "Für {district} liegen im Preisatlas keine Werte zu dieser Objektart vor. Wir ordnen Ihre Immobilie deshalb persönlich ein.",
-        "missing-area": "Ohne Wohnfläche lässt sich keine Spanne berechnen. Bitte ergänzen Sie die Fläche im Schritt „Objekt“."
-      },
-      "contactTitle": "Kostenlose persönliche Bewertung anfordern",
-      "contactText": "Wir sehen uns Ihre Immobilie vor Ort an und melden uns innerhalb eines Werktags. Ihre Angaben aus den vorherigen Schritten werden übernommen."
+      "points": {
+        "location-upper": "Gefragte Lage: Laut unserem Preisatlas gehört {district} preislich zum oberen Drittel von {city}.",
+        "location-mid": "Solide Lage: Laut unserem Preisatlas liegt {district} preislich im Mittelfeld von {city} — ein Niveau, das viele Käufer anspricht.",
+        "location-entry": "Attraktiver Einstieg: Laut unserem Preisatlas gehört {district} zu den günstigeren Lagen von {city} — das erweitert den Kreis möglicher Käufer.",
+        "location-personal": "{district}: Für diese Lage reichen die Atlaswerte nicht aus — wir ordnen sie persönlich ein.",
+        "condition-new": "Neuwertiger Zustand: Dafür zahlen Käufer spürbar mehr.",
+        "condition-maintained": "Gepflegter Zustand: kein Sanierungsstau — das schätzen Käufer.",
+        "condition-renovation": "Renovierungsbedarf: Mit unserer KI-Visualisierung zeigen wir Käufern das Potenzial.",
+        "year-young": "Baujahr ab 2010: geringer Modernisierungsbedarf.",
+        "timing-soon": "Nach Ihrer Anfrage prüfen wir sofort, welche vorgemerkten Suchkunden passen."
+      }
+    },
+    "request": {
+      "title": "Kostenlose Einschätzung anfordern",
+      "text": "Ihre Angaben aus den vorherigen Schritten werden übernommen. Wir rufen Sie innerhalb eines Werktags an und besprechen die Einschätzung mit Ihnen."
     },
     "trust": {
       "headline": "Keine Weitergabe an Dritte, kein Spam, jederzeit widerrufbar.",
@@ -1944,7 +1945,11 @@
       "videoLabel": "Persönliche Website-Tour",
       "videoTitle": "Willkommen bei Immonation",
       "videoFallback": "Ihr Browser kann dieses Vorstellungsvideo nicht abspielen.",
-      "scrollHint": "Scrollen"
+      "scrollHint": "Scrollen",
+      "film": {
+        "pause": "Hintergrundfilm anhalten",
+        "play": "Hintergrundfilm abspielen"
+      }
     },
     "intro": {
       "title": "Immobilienberatung mit lokaler Marktkenntnis und digitaler Vermarktungsstärke.",
@@ -2210,8 +2215,8 @@
     "valuation": {
       "formTitle": "Bewertung starten",
       "prototypeLabel": "Direkte Online-Bewertung",
-      "entryTitle": "In vier Schritten zu Ihrer Preisspanne",
-      "localOnly": "Die Spanne sehen Sie sofort, ohne Anmeldung. Kontaktdaten nur, wenn Sie danach eine persönliche Bewertung wünschen.",
+      "entryTitle": "In vier Schritten zur kostenlosen Bewertung",
+      "localOnly": "Kostenlos und unverbindlich. Pflicht sind nur Lage, Objektart und Ihre Kontaktdaten — alles andere dürfen Sie leer lassen.",
       "plzLabel": "Postleitzahl des Objekts",
       "plzPlaceholder": "z. B. 90513",
       "typeLabel": "Objektart",
@@ -3639,7 +3644,7 @@
         "terrace-entenberg": {
           "title": "Dachterrasse, Einfamilienhaus Entenberg",
           "text": "Eine leere Terrasse liest sich als Restfläche. Möbliert wird aus derselben Aufnahme ein Argument — der Blick über den Höhenzug war die ganze Zeit da, nur hat ihn niemand gesehen.",
-          "beforeAlt": "Leere gefliesste Dachterrasse mit Holzgeländer und Blick auf bewaldete Hügel",
+          "beforeAlt": "Leere geflieste Dachterrasse mit Holzgeländer und Blick auf bewaldete Hügel",
           "afterAlt": "Visualisierung derselben Terrasse mit Lounge-Sofa, Sonnenschirm, Grill und Lichterkette"
         },
         "entrance-nuremberg": {
@@ -4092,7 +4097,15 @@
       "lastPage": "Rückseite",
       "pageProgress": "Seite {page} von {total}",
       "spreadProgress": "Seiten {from}-{to} von {total}",
-      "pageAlt": "REVIER Magazin Seite {page}"
+      "pageAlt": "{title}, Seite {page}"
+    },
+    "shelf": {
+      "current": "Aktuelle Ausgabe",
+      "issue": "Ausgabe {number} · Q{quarter} {year}",
+      "archiveTitle": "Das REVIER-Archiv",
+      "archiveText": "Alle Ausgaben zum Nachblättern, die neueste zuerst. Ein Klick auf das Titelbild öffnet die Ausgabe oben im Blätterbuch.",
+      "open": "{title} im Blätterbuch öffnen",
+      "showing": "Wird oben gezeigt"
     }
   },
   "PremiumMarketing": {
@@ -5377,6 +5390,7 @@
     "note": "Die Aufnahmen sind ungeschnittene Originale aus unserem Büro. Aus Rücksicht auf die Verkäuferinnen und Verkäufer nennen wir hier keine Adressen — wo wir verkaufen, zeigt die Übersicht oben mit Ort und Objektart."
   },
   "Footer": {
+    "sitemap": "Sitemap",
     "claim": "Ihr Partner für Immobilien in Zirndorf, Nürnberg, Fürth, Erlangen und Umgebung.",
     "badges": {
       "immowelt": "immowelt Business Partner 24–26",
@@ -5400,6 +5414,7 @@
       "apartmentBuilding": "Mehrfamilienhaus verkaufen"
     },
     "buy": {
+      "searchRequest": "Suchauftrag",
       "title": "Kaufen & Service",
       "listings": "Immobilienangebote",
       "virtualTour": "Virtuelle Besichtigung",
@@ -5407,10 +5422,10 @@
       "ai": "Immobilien-KI",
       "appointment": "Terminbuchung",
       "downloads": "Downloads",
-      "faq": "FAQ",
-      "searchRequest": "Suchauftrag"
+      "faq": "FAQ"
     },
     "company": {
+      "magazine": "REVIER Magazin",
       "title": "Unternehmen",
       "about": "Wer ist Immonation?",
       "group": "Unternehmensgruppe",
@@ -5422,16 +5437,14 @@
       "guide": "News & Ratgeber",
       "contact": "Kontakt",
       "directions": "Öffnungszeiten & Anfahrt",
-      "referrers": "Tippgeber",
-      "magazine": "REVIER Magazin"
+      "referrers": "Tippgeber"
     },
     "copyright": "© {year} Immonation GmbH · Zirndorf",
     "imprint": "Impressum",
     "privacy": "Datenschutz",
     "terms": "AGB",
     "withdrawal": "Widerrufsbelehrung",
-    "backToTop": "Zurück nach oben",
-    "sitemap": "Sitemap"
+    "backToTop": "Zurück nach oben"
   },
   "LegalWithdrawal": {
     "metadata": {
@@ -5592,7 +5605,7 @@
     },
     "cta": {
       "title": "Die belastbare Zahl entsteht vor Ort.",
-      "text": "Der Atlas gibt die Richtung vor, die Online-Bewertung eine erste Spanne. Im persönlichen Termin bewerten wir Ihre Immobilie am Objekt — kostenlos und unverbindlich.",
+      "text": "Der Atlas gibt die Richtung vor. Im persönlichen Termin bewerten wir Ihre Immobilie am Objekt — kostenlos und unverbindlich.",
       "label": "Termin vereinbaren",
       "secondaryLabel": "Standorte ansehen"
     },
@@ -5600,9 +5613,9 @@
       "jumpLink": "Direkt zur kostenlosen Online-Bewertung",
       "eyebrow": "Online-Bewertung",
       "title": "Was ist Ihre Immobilie wert?",
-      "lede": "Stadt und Stadtteil wählen, ein paar Eckdaten eingeben und sofort eine Preisspanne auf Basis dieses Atlas sehen —",
-      "ledeFree": "ohne Anmeldung und ohne Kontaktdaten.",
-      "method": "Die Spanne wird aus dem Median der Quadratmeterpreise des gewählten Stadtteils abgeleitet und an den Zustand angepasst. Sie ist eine Orientierung — den belastbaren Wert ermitteln wir persönlich vor Ort.",
+      "lede": "Stadt und Stadtteil wählen, ein paar Eckdaten eingeben und eine persönliche Bewertung anfordern —",
+      "ledeFree": "kostenlos und unverbindlich.",
+      "method": "Grundlage sind die Stadtteilwerte dieses Atlas und Ihre Angaben zum Objekt. Den belastbaren Wert ermitteln wir persönlich vor Ort — unbekannte Angaben dürfen Sie leer lassen.",
       "open": "Meine Immobilie bewerten"
     }
   },

@@ -4,6 +4,7 @@ import { useEffect, useId, useState, type FormEvent, type ReactNode } from 'reac
 import { Download, LockKeyhole, Mail } from 'lucide-react'
 import { useLocale } from 'next-intl'
 import { useSpamGuard } from '@/lib/forms/use-spam-guard'
+import { collectLeadSource } from '@/lib/leads/lead-source'
 import { cn } from '@/lib/utils'
 import type { FreeDocCategory, FreeDocId } from '@/lib/content/freedocs'
 
@@ -105,6 +106,7 @@ export function FreedocsDownloadGate({
         privacy: true,
         website: fields.get('website'),
         altcha,
+        source: collectLeadSource(),
       }),
     }).catch(() => null)
     setSubmitting(false)

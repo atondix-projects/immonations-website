@@ -8,6 +8,7 @@ import {
   PROPERTY_FIELDS,
 } from '@/lib/valuation/fields'
 import { OTHER_CITY, listAtlasCities, listDistricts } from '@/lib/valuation/location'
+import { HIGHLIGHT_KEYS } from '@/lib/valuation/highlights'
 import { OPTION_SETS, type OptionSetId } from '@/lib/valuation/options'
 import { fieldsForStep } from '@/lib/valuation/steps'
 import {
@@ -80,6 +81,7 @@ const COMPLETE: Answers = {
   firstName: 'Anna',
   lastName: 'Bauer',
   email: 'anna@example.de',
+  phone: '0911 123456',
   consent: 'yes',
 }
 
@@ -119,7 +121,7 @@ describe('valuation schema — bilingual contract', () => {
     }
   })
 
-  it('provides units, location labels, errors and result copy in both locales', () => {
+  it('provides units, location labels, errors and highlight copy in both locales', () => {
     for (const unit of ['sqm', 'year', 'count']) expectStringInBothLocales(`units.${unit}`)
     for (const key of ['city', 'district', 'choose', 'chooseCityFirst', 'otherCity', 'otherNote']) {
       expectStringInBothLocales(`location.${key}`)
@@ -127,13 +129,25 @@ describe('valuation schema — bilingual contract', () => {
     for (const code of ['required', 'min', 'max', 'postcode', 'email', 'futureYear', 'summary']) {
       expectStringInBothLocales(`errors.${code}`)
     }
-    for (const reason of [
-      'unsupported-type',
-      'other-location',
-      'no-district-data',
-      'missing-area',
-    ]) {
-      expectStringInBothLocales(`result.unavailable.${reason}`)
+    expectStringInBothLocales('highlights.title')
+    for (const key of HIGHLIGHT_KEYS) expectStringInBothLocales(`highlights.points.${key}`)
+    expectStringInBothLocales('request.title')
+    expectStringInBothLocales('request.text')
+  })
+
+  it('never promises the visitor an emailed result', () => {
+    for (const [locale, bundle] of Object.entries(LOCALES)) {
+      const wizard = JSON.stringify(bundle.ValuationWizard)
+      expect(wizard, `${locale}: wizard copy`).not.toMatch(
+        /per E-Mail|Auswertung|by email|analysis goes/i,
+      )
+    }
+  })
+
+  it('no longer promises an online price range in the wizard', () => {
+    for (const [locale, bundle] of Object.entries(LOCALES)) {
+      const wizard = JSON.stringify(bundle.ValuationWizard)
+      expect(wizard, `${locale}: wizard copy`).not.toMatch(/Spanne|price range|first range/i)
     }
   })
 
@@ -171,11 +185,11 @@ describe('valuation schema — fields per property type', () => {
     expect(ids('commerce')).toEqual(['usableArea', 'constructionYear', 'condition'])
   })
 
-  it('requires first name, last name, email and consent — nothing else', () => {
+  it('requires first name, last name, email, phone and consent — nothing else', () => {
     const required = CONTACT_FIELDS.filter((field) => field.status === 'required').map(
       (field) => field.id,
     )
-    expect(required).toEqual(['firstName', 'lastName', 'email', 'consent'])
+    expect(required).toEqual(['firstName', 'lastName', 'email', 'phone', 'consent'])
   })
 
   it('keeps the marketing consent optional and separate from the required one', () => {
@@ -238,21 +252,51 @@ describe('valuation validation', () => {
     expect(validateStep('property', 'apartment', COMPLETE, CURRENT_YEAR)).toEqual({})
   })
 
-  it('requires occasion and timing', () => {
-    expect(validateStep('occasion', 'apartment', {}, CURRENT_YEAR)).toEqual({
-      occasion: 'required',
-      timing: 'required',
+  it('lets occasion and timing stay blank', () => {
+    expect(validateStep('occasion', 'apartment', {}, CURRENT_YEAR)).toEqual({})
+  })
+
+  it('lets every property detail stay blank once the type is chosen', () => {
+    for (const type of PROPERTY_TYPE_IDS) {
+      expect(validateStep('property', type, {}, CURRENT_YEAR), type).toEqual({})
+    }
+  })
+
+  it('still rejects implausible values in optional fields', () => {
+    expect(validateStep('property', 'apartment', { livingArea: '3' }, CURRENT_YEAR)).toEqual({
+      livingArea: 'min',
     })
   })
 
-  it('rejects malformed email addresses and an unchecked consent', () => {
+  it('accepts a request with only location, type and contact', () => {
+    const minimal: Answers = {
+      atlasCity: 'nuernberg',
+      district: NUREMBERG_DISTRICT,
+      firstName: 'Anna',
+      lastName: 'Bauer',
+      email: 'anna@example.de',
+      phone: '0911 123456',
+      consent: 'yes',
+    }
+    for (const type of PROPERTY_TYPE_IDS) {
+      expect(validateValuation(type, minimal, CURRENT_YEAR), type).toEqual({})
+    }
+  })
+
+  it('rejects malformed email addresses, a missing phone and an unchecked consent', () => {
     const errors = validateStep(
       'result',
       'apartment',
-      { ...COMPLETE, email: 'anna@example', consent: '' },
+      { ...COMPLETE, email: 'anna@example', phone: '', consent: '' },
       CURRENT_YEAR,
     )
-    expect(errors).toEqual({ email: 'email', consent: 'required' })
+    expect(errors).toEqual({ email: 'email', phone: 'required', consent: 'required' })
+  })
+
+  it('keeps the property address optional', () => {
+    const fields = fieldsForStep('result', 'apartment', COMPLETE)
+    expect(fields.find((field) => field.id === 'propertyAddress')?.status).toBe('optional')
+    expect(validateStep('result', 'apartment', COMPLETE, CURRENT_YEAR)).toEqual({})
   })
 
   it('rejects construction years far in the future', () => {

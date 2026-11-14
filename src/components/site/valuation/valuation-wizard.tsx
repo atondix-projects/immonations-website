@@ -1,20 +1,20 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
 import { useRouter } from '@/i18n/navigation'
 import { thankYouHref } from '@/lib/forms/thank-you-kinds'
 import { useSpamGuard } from '@/lib/forms/use-spam-guard'
+import { collectLeadSource } from '@/lib/leads/lead-source'
 import { cn } from '@/lib/utils'
-import { estimateValue } from '@/lib/valuation/estimate'
 import { resolveLocation } from '@/lib/valuation/location'
+import { propertyHighlights } from '@/lib/valuation/highlights'
 import { readSeed } from '@/lib/valuation/seed'
 import { fieldsForStep } from '@/lib/valuation/steps'
 import {
   WIZARD_STEP_IDS,
-  textAnswer,
   type AnswerValue,
   type Answers,
   type FieldDescriptor,
@@ -22,18 +22,21 @@ import {
 } from '@/lib/valuation/types'
 import { hasErrors, validateStep, type FieldErrors } from '@/lib/valuation/validation'
 import { ValuationField } from './valuation-field'
+import { ValuationHighlights } from './valuation-highlights'
 import { ValuationLocationStep } from './valuation-location-step'
-import { ValuationResult } from './valuation-result'
 import { ValuationTypePicker } from './valuation-type-picker'
 
 /**
  * Die eine Bewertungsstrecke der Website.
  *
  * Lage (Stadt, Stadtteil) -> Objekt (Art, Fläche, Zimmer, Baujahr, Zustand) ->
- * Anlass & Zeitpunkt -> Ergebnis-Spanne mit Kontaktformular -> Dankeseite.
- * Datenbasis der Spanne ist der Preisatlas. Startseite und Preisatlas
- * verlinken nur hierher; der Atlas gibt Stadt, Stadtteil und Objektart als
- * geprüfte Query-Parameter mit (`seed.ts`).
+ * Anlass & Zeitpunkt -> Einschätzung (Kontaktformular) -> Dankeseite. Eine
+ * Online-Preisspanne zeigt die Strecke bewusst nicht (Entscheidung 1.11.2026);
+ * stattdessen stehen während der Eingabe kurze Aussagen auf Basis fester Fakten
+ * (`highlights.ts`). Die Atlas-Spanne rechnet nur der Server — für das Team.
+ * Außer Lage, Objektart und Kontakt ist jede Angabe optional. Startseite und Preisatlas verlinken nur
+ * hierher; der Atlas gibt Stadt, Stadtteil und Objektart als geprüfte
+ * Query-Parameter mit (`seed.ts`).
  *
  * Validiert wird immer nur gegen die *sichtbaren* Felder eines Schrittes,
  * damit ein ausgeblendetes Pflichtfeld den Abschluss nie blockiert.
@@ -74,10 +77,9 @@ export function ValuationWizard() {
     () => fieldsForStep(stepId, propertyType, answers),
     [stepId, propertyType, answers],
   )
-  const location = useMemo(() => resolveLocation(answers), [answers])
-  const estimate = useMemo(
-    () => estimateValue(propertyType, location, answers),
-    [propertyType, location, answers],
+  const highlights = useMemo(
+    () => propertyHighlights(propertyType, resolveLocation(answers), answers),
+    [propertyType, answers],
   )
 
   // Fokus beim Schrittwechsel auf die Überschrift — sonst bleibt er am Button.
@@ -134,7 +136,14 @@ export function ValuationWizard() {
     const response = await fetch('/api/valuation', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ locale, propertyType, answers, website: '', altcha }),
+      body: JSON.stringify({
+        locale,
+        propertyType,
+        answers,
+        source: collectLeadSource(),
+        website: '',
+        altcha,
+      }),
     }).catch(() => null)
     submittingRef.current = false
     if (!response?.ok) {
@@ -191,7 +200,10 @@ export function ValuationWizard() {
 
         <div className="mt-7">
           {stepId === 'location' ? (
-            <ValuationLocationStep answers={answers} errors={errors} onChange={update} />
+            <div className="flex flex-col gap-7">
+              <ValuationLocationStep answers={answers} errors={errors} onChange={update} />
+              <ValuationHighlights highlights={highlights} />
+            </div>
           ) : null}
 
           {stepId === 'property' ? (
@@ -202,35 +214,31 @@ export function ValuationWizard() {
                 onChange={selectType}
               />
               <FieldGrid fields={stepFields} answers={answers} errors={errors} onChange={update} />
+              <ValuationHighlights highlights={highlights} />
             </div>
           ) : null}
 
           {stepId === 'occasion' ? (
-            <FieldGrid fields={stepFields} answers={answers} errors={errors} onChange={update} />
+            <div className="flex flex-col gap-7">
+              <FieldGrid fields={stepFields} answers={answers} errors={errors} onChange={update} />
+              <ValuationHighlights highlights={highlights} />
+            </div>
           ) : null}
 
           {stepId === 'result' ? (
-            <div className="flex flex-col gap-8">
-              <ValuationResult
-                estimate={estimate}
-                propertyType={propertyType}
-                district={textAnswer(answers, 'district')}
-              />
-              <div className="border-t border-neutral-200 pt-7">
-                <h4 className="font-serif text-xl leading-tight font-medium">
-                  {t('result.contactTitle')}
-                </h4>
-                <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
-                  {t('result.contactText')}
+            <div className="flex flex-col gap-7">
+              <ValuationHighlights highlights={highlights} />
+              <div>
+                <p className="text-sm font-semibold">{t('request.title')}</p>
+                <p className="text-muted-foreground mt-1 mb-5 text-sm leading-relaxed">
+                  {t('request.text')}
                 </p>
-                <div className="mt-6">
-                  <FieldGrid
-                    fields={stepFields}
-                    answers={answers}
-                    errors={errors}
-                    onChange={update}
-                  />
-                </div>
+                <FieldGrid
+                  fields={stepFields}
+                  answers={answers}
+                  errors={errors}
+                  onChange={update}
+                />
                 <div className="border-border bg-muted/50 mt-6 border p-4">
                   <p className="flex items-start gap-2 text-sm leading-relaxed font-semibold">
                     <ShieldCheck
@@ -280,7 +288,7 @@ export function ValuationWizard() {
             : step === RESULT_STEP
               ? t('finish')
               : step === RESULT_STEP - 1
-                ? t('showResult')
+                ? t('toContact')
                 : t('next')}
           <ArrowRight className="size-4" aria-hidden="true" />
         </button>
@@ -299,7 +307,7 @@ function FieldGrid({
   answers: Answers
   errors: FieldErrors
   onChange: (fieldId: string, value: AnswerValue) => void
-}) {
+}): ReactNode {
   return (
     <div className="grid gap-6 sm:grid-cols-2">
       {fields.map((field) => (

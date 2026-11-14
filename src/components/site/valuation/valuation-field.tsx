@@ -21,6 +21,17 @@ const INPUT_CLASS =
 const CHIP_CLASS =
   'flex min-h-12 items-center justify-center border px-4 py-2 text-center text-sm font-semibold transition-[background-color,border-color,color] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-700'
 
+/** Autofill nur für Kontakt- und Adressfelder; Objektangaben kennt der Browser nicht. */
+const AUTOCOMPLETE: Readonly<Record<string, string>> = {
+  postcode: 'postal-code',
+  city: 'address-level2',
+  firstName: 'given-name',
+  lastName: 'family-name',
+  email: 'email',
+  phone: 'tel',
+  propertyAddress: 'street-address',
+}
+
 const CHIP_SELECTED = 'border-brand-700 bg-brand-700 text-white'
 const CHIP_IDLE = 'bg-neutral-0 border-neutral-200 text-neutral-900 hover:border-neutral-500'
 
@@ -168,21 +179,7 @@ export function ValuationField({ field, value, error, onChange }: ValuationField
                     ? 'tel'
                     : 'text'
           }
-          autoComplete={
-            field.id === 'postcode'
-              ? 'postal-code'
-              : field.id === 'city'
-                ? 'address-level2'
-                : field.id === 'firstName'
-                  ? 'given-name'
-                  : field.id === 'lastName'
-                    ? 'family-name'
-                    : field.id === 'email'
-                      ? 'email'
-                      : field.id === 'phone'
-                        ? 'tel'
-                        : 'off'
-          }
+          autoComplete={AUTOCOMPLETE[field.id] ?? 'off'}
           maxLength={field.maxLength}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy || undefined}

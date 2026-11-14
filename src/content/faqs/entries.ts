@@ -452,12 +452,12 @@ export const FAQ_ENTRIES: FaqEntryDef[] = [
     de: {
       question: 'Wie viel ist mein Haus wert?',
       answer:
-        'Seriös lässt sich das nur mit Blick auf Lage, Zustand, Ausstattung und aktuelle Vergleichsverkäufe sagen. Eine Online-Einschätzung liefert eine erste Spanne; den belastbaren Wert ermitteln wir kostenlos vor Ort – inklusive Aufmaß durch unseren Ingenieur.',
+        'Seriös lässt sich das nur mit Blick auf Lage, Zustand, Ausstattung und aktuelle Vergleichsverkäufe sagen. Der Preisatlas gibt eine erste Orientierung je Stadtteil; den belastbaren Wert ermitteln wir kostenlos vor Ort – inklusive Aufmaß durch unseren Ingenieur.',
     },
     en: {
       question: 'What is my house worth?',
       answer:
-        'A serious answer needs location, condition, fittings, and current comparable sales. An online estimate gives a first range; we establish a reliable value free of charge on site — including measurement by our engineer.',
+        'A serious answer needs location, condition, fittings, and current comparable sales. The price atlas gives a first orientation per district; we establish a reliable value free of charge on site — including measurement by our engineer.',
     },
   },
   {

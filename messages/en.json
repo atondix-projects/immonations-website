@@ -895,8 +895,8 @@
     "stepLabel": "Step {current} of {total}",
     "back": "Back",
     "next": "Continue",
-    "showResult": "Show result",
-    "finish": "Request a personal valuation",
+    "toContact": "Continue to assessment",
+    "finish": "Request a free assessment",
     "submitting": "Transferring securely to onOffice …",
     "optionalBadge": "optional",
     "propertyTypeLabel": "Type of property",
@@ -904,7 +904,7 @@
       "location": "Location",
       "property": "Property",
       "occasion": "Occasion & timing",
-      "result": "Result"
+      "result": "Assessment"
     },
     "propertyTypes": {
       "house": "House",
@@ -920,15 +920,15 @@
       },
       "property": {
         "title": "What kind of property is it?",
-        "text": "Type, size, year built and condition are enough for a first range."
+        "text": "Type, size, year built and condition prepare the appointment. Anything you don't know exactly, simply leave blank."
       },
       "occasion": {
         "title": "Occasion and timing",
-        "text": "This tells us which kind of support fits your situation."
+        "text": "This tells us which kind of support fits your situation. Both are optional."
       },
       "result": {
-        "title": "Your result",
-        "text": "You see the range right away — no sign-up. For a reliable on-site valuation, the short form below is all it takes."
+        "title": "We prepare your assessment in person",
+        "text": "We determine the actual market value from your details, recent comparable sales and a look at layout and fittings — free of charge and without obligation."
       }
     },
     "location": {
@@ -937,7 +937,7 @@
       "choose": "Please choose",
       "chooseCityFirst": "Choose a city first",
       "otherCity": "Another location",
-      "otherNote": "For locations outside the price atlas we show no online range — we prepare the assessment in person."
+      "otherNote": "We value properties outside the price atlas too — in person, free of charge and without obligation."
     },
     "units": {
       "sqm": "m²",
@@ -998,12 +998,14 @@
         "label": "Last name"
       },
       "email": {
-        "label": "Email",
-        "hint": "Your analysis goes to this address."
+        "label": "Email"
       },
       "phone": {
-        "label": "Phone",
-        "hint": "We call briefly to arrange the on-site assessment."
+        "label": "Phone"
+      },
+      "propertyAddress": {
+        "label": "Property address",
+        "hint": "Street and house number. This lets us include comparable sales from the immediate neighbourhood."
       },
       "consent": {
         "label": "I consent to Immonation GmbH processing my details for the valuation and for getting in touch. <link>Privacy policy</link>"
@@ -1034,28 +1036,27 @@
         "undecided": "Not decided yet"
       }
     },
-    "result": {
-      "context": "{district}, {city} · {category} · {area} m²",
-      "title": "Your estimated price range",
-      "labels": {
-        "low": "Lower bound",
-        "mid": "Middle value",
-        "high": "Upper bound"
+    "highlights": {
+      "title": "What we can already say",
+      "uplift": {
+        "badge": "+{percent} %",
+        "label": "through best-price marketing"
       },
-      "perSqm": "€{value}/m²",
-      "basis": "Basis: median price per square metre in {district} according to the price atlas, adjusted for the stated condition.",
-      "thinData": "Only a few comparable properties are available for {district}, so the range is broader than elsewhere — which makes a personal valuation all the more worthwhile.",
-      "disclaimerLead": "Please note:",
-      "disclaimer": "The range is a first orientation based on the price atlas district figures — not a binding valuation. Layout, fit-out, position within the building, micro-location and current demand cannot be captured by an online calculation. We determine a reliable value in person, on site.",
-      "unavailableTitle": "We prepare your valuation in person",
-      "unavailable": {
-        "unsupported-type": "The price atlas holds no per-square-metre figures for land, apartment buildings or commercial property. Their value depends on building rights, rents and use — we assess these individually.",
-        "other-location": "Your location is outside the districts covered by the price atlas. An estimated range would be guesswork — so we assess your property in person.",
-        "no-district-data": "The price atlas has no figures for this property type in {district}. We therefore assess your property in person.",
-        "missing-area": "A range cannot be calculated without the living area. Please add it in the “Property” step."
-      },
-      "contactTitle": "Request a free personal valuation",
-      "contactText": "We look at your property on site and get back to you within one working day. The details from the previous steps are carried over."
+      "points": {
+        "location-upper": "Sought-after location: according to our price atlas, {district} is in the top third of {city} by price.",
+        "location-mid": "Solid location: according to our price atlas, {district} is mid-market among the districts of {city} — a level that appeals to many buyers.",
+        "location-entry": "Attractive entry point: according to our price atlas, {district} is one of the more affordable areas of {city} — which widens the circle of potential buyers.",
+        "location-personal": "{district}: the atlas data is not enough for this location — we assess it in person.",
+        "condition-new": "As-new condition: buyers pay noticeably more for it.",
+        "condition-maintained": "Well-maintained condition: no renovation backlog — buyers value that.",
+        "condition-renovation": "Renovation needed: our AI visualisation shows buyers the potential.",
+        "year-young": "Built in 2010 or later: little need for modernisation.",
+        "timing-soon": "After your request we immediately check which registered buyers are a match."
+      }
+    },
+    "request": {
+      "title": "Request a free assessment",
+      "text": "Your details from the previous steps are carried over. We call you within one working day to talk the assessment through with you."
     },
     "trust": {
       "headline": "No sharing with third parties, no spam, revocable at any time.",
@@ -1947,7 +1948,11 @@
       "videoLabel": "Personal website tour",
       "videoTitle": "Welcome to Immonation",
       "videoFallback": "Your browser cannot play this introduction video.",
-      "scrollHint": "Scroll"
+      "scrollHint": "Scroll",
+      "film": {
+        "pause": "Pause background film",
+        "play": "Play background film"
+      }
     },
     "intro": {
       "title": "Real-estate advisory with local market knowledge and digital marketing strength.",
@@ -2204,8 +2209,8 @@
     "valuation": {
       "formTitle": "Start your valuation",
       "prototypeLabel": "Direct online valuation",
-      "entryTitle": "Your price range in four steps",
-      "localOnly": "You see the range right away, no sign-up. Contact details only if you then want a personal valuation.",
+      "entryTitle": "Your free valuation in four steps",
+      "localOnly": "Free and without obligation. Only location, property type and your contact details are required — everything else can stay blank.",
       "plzLabel": "Postal code of the property",
       "plzPlaceholder": "e.g. 90513",
       "typeLabel": "Property type",
@@ -4086,7 +4091,15 @@
       "lastPage": "Back cover",
       "pageProgress": "Page {page} of {total}",
       "spreadProgress": "Pages {from}-{to} of {total}",
-      "pageAlt": "REVIER magazine page {page}"
+      "pageAlt": "{title}, page {page}"
+    },
+    "shelf": {
+      "current": "Current issue",
+      "issue": "Issue {number} · Q{quarter} {year}",
+      "archiveTitle": "The REVIER archive",
+      "archiveText": "Every issue to leaf through, newest first. Click a cover to open that issue in the reader above.",
+      "open": "Open {title} in the reader",
+      "showing": "Shown above"
     }
   },
   "PremiumMarketing": {
@@ -5371,6 +5384,7 @@
     "note": "These are unedited originals filmed in our office, spoken in German. Out of consideration for our sellers we do not name addresses here — where we sell is shown above, by town and property type."
   },
   "Footer": {
+    "sitemap": "Sitemap",
     "claim": "Your real-estate partner in Zirndorf, Nuremberg, Fürth, Erlangen, and the surrounding region.",
     "badges": {
       "immowelt": "immowelt Business Partner 24–26",
@@ -5394,6 +5408,7 @@
       "apartmentBuilding": "Sell an apartment building"
     },
     "buy": {
+      "searchRequest": "Register a property search",
       "title": "Buying & service",
       "listings": "Property listings",
       "virtualTour": "Virtual viewing",
@@ -5401,10 +5416,10 @@
       "ai": "Property AI",
       "appointment": "Request an appointment",
       "downloads": "Downloads",
-      "faq": "FAQ",
-      "searchRequest": "Register a property search"
+      "faq": "FAQ"
     },
     "company": {
+      "magazine": "REVIER magazine",
       "title": "Company",
       "about": "Who is Immonation?",
       "group": "Company group",
@@ -5416,16 +5431,14 @@
       "guide": "News & guide",
       "contact": "Contact",
       "directions": "Opening hours & directions",
-      "referrers": "Referrers",
-      "magazine": "REVIER magazine"
+      "referrers": "Referrers"
     },
     "copyright": "© {year} Immonation GmbH · Zirndorf",
     "imprint": "Imprint",
     "privacy": "Privacy",
     "terms": "Terms",
     "withdrawal": "Right of withdrawal",
-    "backToTop": "Back to top",
-    "sitemap": "Sitemap"
+    "backToTop": "Back to top"
   },
   "LegalWithdrawal": {
     "metadata": {
@@ -5586,7 +5599,7 @@
     },
     "cta": {
       "title": "The reliable figure comes from a visit.",
-      "text": "The atlas sets the direction, the online valuation gives a first range. In a personal appointment we value your property on site — free and without obligation.",
+      "text": "The atlas sets the direction. In a personal appointment we value your property on site — free and without obligation.",
       "label": "Request an appointment",
       "secondaryLabel": "View locations"
     },
@@ -5594,9 +5607,9 @@
       "jumpLink": "Go straight to the free online valuation",
       "eyebrow": "Online valuation",
       "title": "What is your property worth?",
-      "lede": "Choose city and district, enter a few key details and see a price range based on this atlas straight away —",
-      "ledeFree": "no sign-up and no contact details.",
-      "method": "The range is derived from the median price per square metre in the chosen district and adjusted for condition. It is an orientation — we determine a reliable value in person, on site.",
+      "lede": "Choose city and district, enter a few key details and request a personal valuation —",
+      "ledeFree": "free and without obligation.",
+      "method": "It builds on this atlas's district figures and your details about the property. We determine a reliable value in person, on site — anything you don't know can stay blank.",
       "open": "Value my property"
     }
   },

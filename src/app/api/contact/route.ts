@@ -1,6 +1,10 @@
-import { contactTopicNotes, isContactTopic } from '@/lib/forms/contact-topics'
+import { CONTACT_TOPICS, contactTopicNotes, isContactTopic } from '@/lib/forms/contact-topics'
 import { isSpamName, isSpamText } from '@/lib/forms/content-filter'
 import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
+import { deliverLead } from '@/lib/leads/deliver'
+import { buildLeadMail, sectionFromNotes } from '@/lib/leads/lead-mail'
+import { parseLeadSource } from '@/lib/leads/lead-source'
+import { createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
 import { createOnOfficeProvider } from '@/lib/onoffice/provider'
 import type { OnOfficeProvider } from '@/lib/onoffice/types'
 
@@ -12,7 +16,17 @@ function validEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
 }
 
-export async function handleContact(request: Request, provider: OnOfficeProvider | null) {
+/** Formularbezeichnung in der Lead-Mail: Neubau und Karriere laufen über dieses Formular. */
+const MAIL_LABELS: Partial<Record<keyof typeof CONTACT_TOPICS, string>> = {
+  'new-build': 'Neubau-Anfrage',
+  career: 'Bewerbung / Karriere',
+}
+
+export async function handleContact(
+  request: Request,
+  provider: OnOfficeProvider | null,
+  mailer: LeadMailer | null = null,
+) {
   const guarded = await readGuardedJson(request, 'contact')
   if ('error' in guarded) return leadResponse(guarded.error)
   const input = guarded.data
@@ -33,22 +47,31 @@ export async function handleContact(request: Request, provider: OnOfficeProvider
   ) {
     return leadResponse('invalid')
   }
-  if (!provider) return leadResponse('not_configured')
 
-  try {
-    const receipt = await provider.submitLead({
+  const source = parseLeadSource(input.source)
+  const notes = { ...contactTopicNotes(topic), Nachricht: message }
+  return deliverLead(
+    { provider, mailer },
+    {
       kind: 'contact',
       locale,
       address: { Name: name, Email: email, ...(phone ? { Telefon1: phone } : {}) },
-      notes: { ...contactTopicNotes(topic), Nachricht: message },
+      notes,
       consent: { contact: true },
-    })
-    return Response.json({ ok: true, receiptId: receipt.recordId }, { status: 201 })
-  } catch {
-    return leadResponse('provider_error')
-  }
+      source,
+    },
+    () =>
+      buildLeadMail({
+        kind: 'contact',
+        label: MAIL_LABELS[topic],
+        locale,
+        contact: { name, email, phone },
+        sections: [sectionFromNotes('Anfrage', notes)],
+        source,
+      }),
+  )
 }
 
 export async function POST(request: Request) {
-  return handleContact(request, createOnOfficeProvider())
+  return handleContact(request, createOnOfficeProvider(), createLeadMailer())
 }

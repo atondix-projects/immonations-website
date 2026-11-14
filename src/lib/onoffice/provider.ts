@@ -1,4 +1,5 @@
 import { createHmac } from 'node:crypto'
+import { leadSourceLines } from '@/lib/leads/lead-source'
 import type {
   EstateListing,
   EstateStatus,
@@ -273,6 +274,8 @@ export class OnOfficeApiProvider implements OnOfficeProvider {
       ...Object.entries(input.notes).map(([key, value]) => `${key}: ${value}`),
       input.estate ? `Objektdaten: ${JSON.stringify(input.estate)}` : '',
       `Einwilligungen: ${JSON.stringify(input.consent)}`,
+      // Lead-Quelle (Protokoll 1.11.): Formular steht oben, hier Seite, Referrer, UTM.
+      ...leadSourceLines(input.source).map(([key, value]) => `Lead-Quelle ${key}: ${value}`),
     ]
       .filter(Boolean)
       .join('\n')
