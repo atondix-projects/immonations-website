@@ -128,13 +128,57 @@ test('homepage hero keeps the valuation entry in view without horizontal overflo
 
     const hero = page.locator('[data-home-hero-story]')
     await expect(hero.locator('[data-valuation-entry]:visible')).toBeInViewport()
-    // The intro video moved out of the hero into the site-tour card.
+    // Reduced motion keeps the hero film a still: the poster, no video element. `still`
+    // is only reported once the start delay has passed, so this cannot pass too early.
+    // (The intro video with sound lives in the site-tour card, not here.)
+    await expect(hero.locator('[data-hero-film] img')).toHaveCount(1)
+    await expect(hero.locator('[data-hero-film]')).toHaveAttribute('data-hero-film', 'still')
     await expect(hero.locator('video, [data-video-dialog]')).toHaveCount(0)
     const hasHorizontalOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
     )
     expect(hasHorizontalOverflow).toBe(false)
   }
+})
+
+test('homepage hero film loops silently and can be paused', async ({ page }) => {
+  await page.goto('/de')
+
+  const film = page.locator('[data-home-hero-story] [data-hero-film]')
+  const video = film.locator('video')
+  const isPaused = () => video.evaluate((element: HTMLVideoElement) => element.paused)
+
+  // The video only mounts a moment after the window load event; the poster is there
+  // from the start.
+  await expect(film.locator('img')).toHaveCount(1)
+  await expect(film).toHaveAttribute('data-hero-film', 'film')
+  await expect(video).toHaveCount(1)
+  await expect(video).toHaveJSProperty('muted', true)
+  await expect(video).toHaveJSProperty('loop', true)
+  await expect.poll(isPaused).toBe(false)
+
+  // WCAG 2.2.2: a visible control stops the loop, and starts it again.
+  await film.getByRole('button', { name: 'Hintergrundfilm anhalten' }).click()
+  await expect.poll(isPaused).toBe(true)
+  await film.getByRole('button', { name: 'Hintergrundfilm abspielen' }).click()
+  await expect.poll(isPaused).toBe(false)
+})
+
+test('homepage hero film stays a still for visitors who save data', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'connection', {
+      value: { saveData: true },
+      configurable: true,
+    })
+  })
+  await page.goto('/de')
+
+  const film = page.locator('[data-home-hero-story] [data-hero-film]')
+  await expect(film.locator('img')).toHaveCount(1)
+  // Reported once the start delay has passed and the film was decided against.
+  await expect(film).toHaveAttribute('data-hero-film', 'still')
+  await expect(film.locator('video')).toHaveCount(0)
+  await expect(film.getByRole('button')).toHaveCount(0)
 })
 
 test('corner dock is one help button that reveals the assistant and back-to-top', async ({
@@ -274,7 +318,7 @@ test('review-portal marquee counts up only on the real track, never on its loop 
 test('header shows the Impressum phone number as a call link', async ({ page }) => {
   await page.goto('/de')
 
-  // Mobile carries it in the main row, lg+ in the utility row — exactly one is visible.
+  // A plain link below lg, the top row between lg and xl, a button next to the CTA from xl.
   const phone = page.locator('header a[href="tel:+4991121283890"]:visible')
   await expect(phone).toBeVisible()
   await expect(phone).toContainText('0911 / 212 838 90')

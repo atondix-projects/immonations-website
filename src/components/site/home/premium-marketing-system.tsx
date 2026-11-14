@@ -119,24 +119,26 @@ const SERVICE_ICONS: Record<MarketingServiceId, LucideIcon> = {
 }
 
 /**
- * Kachel-Hintergrund je Leistung. Anonymisierte Gattungsbilder wie in der
- * Prozess-Strecke — kein konkretes Kundenobjekt, damit keine echte Referenz in
- * einem fremden Kontext auftaucht. Bewusst andere Motive als `STEP_IMAGES` in
+ * Kachel-Hintergrund je Leistung: ein zum Thema passendes Motiv. Wie in der
+ * Prozess-Strecke sind das lizenzfreie Stockfotos (Unsplash) — die vereinbarte
+ * Ausnahme von „nur echte Immonation-Bilder"; Quelle, Fotograf und Lizenz stehen in
+ * `docs/source-material/stock-images.md`. Bewusst andere Motive als `STEP_IMAGES` in
  * `process-timeline.tsx`, sonst laufen auf der Startseite dieselben Fotos doppelt.
- * Das Bild liegt hinter einem Scrim und traegt keine Information; es ersetzt nur
- * das fruehere Linienraster als Flaeche.
+ * Das Bild liegt hinter einem Scrim und traegt keine Information. Sichtbar bleibt nur
+ * das Band im oberen Kacheldrittel — die Dateien sind deshalb quadratisch und so
+ * beschnitten, dass das Motiv dort sitzt.
  */
 const SERVICE_BACKDROPS: Record<MarketingServiceId, string> = {
-  system: '/images/projects/aerial-house-garage.webp',
-  valuation: '/images/projects/aerial-gable-house.webp',
-  intake: '/images/projects/living-dining-staircase.webp',
-  floorplans: '/images/projects/apartment-facade.webp',
-  media: '/images/projects/sandstone-house-exterior.webp',
-  tour: '/images/projects/aerial-house-pool.webp',
-  visualisation: '/images/projects/apartment-balconies.webp',
-  listing: '/images/projects/house-carport-exterior.webp',
-  visibility: '/images/projects/aerial-apartment-complex.webp',
-  qualification: '/images/projects/aerial-house-alt.webp',
+  system: '/images/stock/marketing/system.webp',
+  valuation: '/images/stock/marketing/valuation.webp',
+  intake: '/images/stock/marketing/intake.webp',
+  floorplans: '/images/stock/marketing/floorplans.webp',
+  media: '/images/stock/marketing/media.webp',
+  tour: '/images/stock/marketing/tour.webp',
+  visualisation: '/images/stock/marketing/visualisation.webp',
+  listing: '/images/stock/marketing/listing.webp',
+  visibility: '/images/stock/marketing/visibility.webp',
+  qualification: '/images/stock/marketing/qualification.webp',
 }
 
 function ServiceBlueprint({
