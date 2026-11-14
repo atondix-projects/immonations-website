@@ -1,14 +1,25 @@
 'use client'
 
-import { lazy, Suspense, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type RefObject,
+} from 'react'
 import { motion, useMotionValue } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { ImmonationMark } from '@/components/site/brand/immonation-mark'
 import { ValuationEntryBar } from '@/components/site/valuation/valuation-entry-bar'
 import { useMediaQuery } from '@/lib/use-media-query'
-import { DESKTOP_QUERY } from '@/lib/viewport'
+import { DESKTOP_QUERY, HERO_PIN_QUERY } from '@/lib/viewport'
+import { backdropStyle, useHeroBackdrop, type HeroBackdrop } from './hero-backdrop'
 import { HeroFilm } from './hero-film'
 import { HeroHouse } from './hero-house'
+import { DockedHouse } from './hero-house-dock'
 import { HeroScrollHint } from './hero-scroll-hint'
 import { HeroSealStrip } from './hero-seal-strip'
 import type { HeroPhase } from './hero-phase'
@@ -37,18 +48,46 @@ const FILM_SIZES = '(min-width: 64rem) 34rem, 66vw'
 const FILM_CONTROL_CLASS =
   'top-[calc(var(--header-height)+2.5rem)] right-3 lg:top-auto lg:right-auto lg:bottom-3 lg:left-3'
 /**
- * Darkening above the film. Below lg white text sits on it: 72 % of surface-dark is the
- * floor everywhere (white keeps at least 6:1 even on a pure white frame) and it closes
- * towards the foot, where the seals stand. From lg nothing but the house is in front.
+ * Darkening above the film below lg, where white text sits on it: 72 % of surface-dark is
+ * the floor everywhere (white keeps at least 6:1 even on a pure white frame) and it closes
+ * towards the foot, where the seals stand. From lg the house story's veil takes over.
  */
 const FILM_SCRIM_CLASS =
-  'max-lg:from-surface-dark/72 max-lg:to-surface-dark/95 max-lg:bg-gradient-to-b max-lg:from-45% lg:bg-surface-dark/45'
+  'max-lg:from-surface-dark/72 max-lg:to-surface-dark/95 max-lg:bg-gradient-to-b max-lg:from-45%'
 
-/** A house at a fixed point of the build: the finished one, or the logo frame. */
-function StaticHouse({ built }: { built: boolean }) {
-  const progress = useMotionValue(built ? 1 : 0)
-  useEffect(() => progress.set(built ? 1 : 0), [built, progress])
-  return <HeroHouse progress={progress} idPrefix="home-hero" className={HOUSE_CLASS} />
+/**
+ * A house at a fixed point of the story: the finished one, or the logo before the build —
+ * docked in the corner when the story pins, so the scroll layer takes over without a jump.
+ */
+function StaticHouse({
+  built,
+  docked,
+  stageRef,
+  heroRef,
+  backdrop,
+}: {
+  built: boolean
+  docked: boolean
+  stageRef: RefObject<HTMLElement | null>
+  heroRef: RefObject<HTMLElement | null>
+  backdrop: HeroBackdrop
+}) {
+  const house = useMotionValue(built ? 1 : 0)
+  const dock = useMotionValue(docked ? 0 : 1)
+  useEffect(() => house.set(built ? 1 : 0), [built, house])
+  useEffect(() => dock.set(docked ? 0 : 1), [docked, dock])
+  return (
+    <DockedHouse
+      dock={dock}
+      house={house}
+      stageRef={stageRef}
+      heroRef={heroRef}
+      backdrop={backdrop}
+      className={HOUSE_CLASS}
+    >
+      <HeroHouse progress={house} idPrefix="home-hero" className="w-full" />
+    </DockedHouse>
+  )
 }
 
 function subscribeToReducedMotion(onChange: () => void) {
@@ -63,7 +102,8 @@ function getReducedMotionPreference() {
 
 /**
  * Homepage hero: headline, one line of context and the valuation entry on the left, the
- * house on the right. Pinned, the scroll builds the house; the intro video lives in the
+ * house on the right. Pinned, the mark waits small in the film panel's corner, the scroll
+ * brings it to the centre and builds the house from it; the intro video lives in the
  * site-tour button in the corner instead of competing with the form here.
  *
  * The silent property film is the ground the story plays on: from `lg` a 4:5 panel behind
@@ -81,8 +121,12 @@ export function HomeHeroStory() {
     () => false,
   )
   const [phase, setPhase] = useState<HeroPhase>('logo')
+  // The film's picture layer: the house story moves, blurs and darkens it from lg.
+  const backdrop = useHeroBackdrop()
+  const filmLayerStyle = backdropStyle(backdrop)
 
   const isDesktop = useMediaQuery(DESKTOP_QUERY)
+  const pinned = useMediaQuery(HERO_PIN_QUERY) === true
   // Below lg (or with reduced motion) the house is simply finished: no scroll subscription.
   const scrollDriven = isDesktop === true && !reduceMotion
   // Server and phones render the finished house; only the lazy desktop layer starts unbuilt.
@@ -95,7 +139,7 @@ export function HomeHeroStory() {
     <section
       ref={sectionRef}
       aria-labelledby={titleId}
-      className="bg-surface-dark hero-pin:h-[180svh] relative -mt-[var(--header-height)]"
+      className="bg-surface-dark hero-pin:h-[220svh] relative -mt-[var(--header-height)]"
       data-home-hero-story
       data-hero-phase={builtHouse ? 'house' : phase}
     >
@@ -123,6 +167,8 @@ export function HomeHeroStory() {
               className="absolute inset-0"
               scrimClassName={FILM_SCRIM_CLASS}
               controlClassName={FILM_CONTROL_CLASS}
+              layerStyle={filmLayerStyle}
+              veil={backdrop.veil}
             />
             {/* Kopf-Scrim wie oben, hier über dem Film: Kontrast für den transparenten Header. */}
             <div
@@ -135,17 +181,34 @@ export function HomeHeroStory() {
                 {...getRise(reduceMotion, STAGE_DELAYS.eyebrow)}
               >
                 {scrollDriven ? (
-                  <Suspense fallback={<StaticHouse built={false} />}>
+                  <Suspense
+                    fallback={
+                      <StaticHouse
+                        built={false}
+                        docked={pinned}
+                        stageRef={stageRef}
+                        heroRef={pinRef}
+                        backdrop={backdrop}
+                      />
+                    }
+                  >
                     <HeroScrollHouse
                       sectionRef={sectionRef}
                       pinRef={pinRef}
                       stageRef={stageRef}
+                      backdrop={backdrop}
                       onPhase={onPhase}
                       className={HOUSE_CLASS}
                     />
                   </Suspense>
                 ) : (
-                  <StaticHouse built={builtHouse} />
+                  <StaticHouse
+                    built={builtHouse}
+                    docked={false}
+                    stageRef={stageRef}
+                    heroRef={pinRef}
+                    backdrop={backdrop}
+                  />
                 )}
               </motion.div>
             )}

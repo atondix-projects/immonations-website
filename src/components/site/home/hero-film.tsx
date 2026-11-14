@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { Pause, Play } from 'lucide-react'
+import { motion, type MotionStyle, type MotionValue } from 'motion/react'
 import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react'
 import { cn } from '@/lib/utils'
 
@@ -52,23 +53,22 @@ function play(video: HTMLVideoElement) {
 type FilmLabels = { pause: string; play: string }
 
 /**
- * The moving part: video and pause control. Mounted only while the film may run, so its
- * state (playing, faded in) starts fresh with every video element. The visitor's pause
- * lives one level up and survives a remount.
+ * The moving picture. Mounted only while the film may run, so its fade-in starts fresh with
+ * every video element; playback state is reported up, where the pause control reads it.
  */
-function FilmPlayer({
-  labels,
+function FilmVideo({
+  videoRef,
   pausedByVisitorRef,
-  controlClassName,
+  revealed,
+  onReveal,
+  onPlayingChange,
 }: {
-  labels: FilmLabels
+  videoRef: RefObject<HTMLVideoElement | null>
   pausedByVisitorRef: RefObject<boolean>
-  controlClassName?: string
+  revealed: boolean
+  onReveal: (revealed: boolean) => void
+  onPlayingChange: (playing: boolean) => void
 }) {
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const [playing, setPlaying] = useState(false)
-  const [revealed, setRevealed] = useState(false)
-
   // Playback follows visibility: it starts when the film is on screen (no autoplay
   // attribute, so a film that mounts off screen never starts decoding) and stops off
   // screen, where the loop costs battery for nothing. A pause by the visitor wins.
@@ -85,7 +85,7 @@ function FilmPlayer({
     )
     observer.observe(video)
     return () => observer.disconnect()
-  }, [pausedByVisitorRef])
+  }, [videoRef, pausedByVisitorRef])
 
   // Fade in once playback has started and a frame has actually been presented: the poster
   // hands over to moving picture without a flash of empty video, a refused autoplay never
@@ -94,7 +94,7 @@ function FilmPlayer({
     const video = videoRef.current
     if (!video) return
     let frameRequest: number | null = null
-    const reveal = () => setRevealed(true)
+    const reveal = () => onReveal(true)
     const onFirstPlaying = () => {
       if (typeof video.requestVideoFrameCallback === 'function') {
         frameRequest = video.requestVideoFrameCallback(reveal)
@@ -106,61 +106,34 @@ function FilmPlayer({
     return () => {
       video.removeEventListener('playing', onFirstPlaying)
       if (frameRequest !== null) video.cancelVideoFrameCallback(frameRequest)
+      onReveal(false)
+      onPlayingChange(false)
     }
-  }, [])
-
-  const togglePlayback = () => {
-    const video = videoRef.current
-    if (!video) return
-    pausedByVisitorRef.current = !video.paused
-    if (video.paused) play(video)
-    else video.pause()
-  }
-
-  const controlLabel = playing ? labels.pause : labels.play
+  }, [videoRef, onReveal, onPlayingChange])
 
   return (
-    <>
-      <video
-        ref={videoRef}
-        className={cn(
-          'absolute inset-0 size-full transition-opacity duration-700 ease-out',
-          FOCUS_CLASS,
-          revealed ? 'opacity-100' : 'opacity-0',
-        )}
-        aria-hidden="true"
-        tabIndex={-1}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        disablePictureInPicture
-        disableRemotePlayback
-        onPlaying={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-      >
-        {FILM_SOURCES.map(({ src, type }) => (
-          <source key={type} src={src} type={type} />
-        ))}
-      </video>
-      <button
-        type="button"
-        onClick={togglePlayback}
-        aria-label={controlLabel}
-        title={controlLabel}
-        className={cn(
-          'absolute z-20 grid size-11 place-items-center border border-white/30 bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white',
-          controlClassName,
-        )}
-        data-hero-film-toggle
-      >
-        {playing ? (
-          <Pause className="size-4" aria-hidden="true" />
-        ) : (
-          <Play className="size-4" aria-hidden="true" />
-        )}
-      </button>
-    </>
+    <video
+      ref={videoRef}
+      className={cn(
+        'absolute inset-0 size-full transition-opacity duration-700 ease-out',
+        FOCUS_CLASS,
+        revealed ? 'opacity-100' : 'opacity-0',
+      )}
+      aria-hidden="true"
+      tabIndex={-1}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      disablePictureInPicture
+      disableRemotePlayback
+      onPlaying={() => onPlayingChange(true)}
+      onPause={() => onPlayingChange(false)}
+    >
+      {FILM_SOURCES.map(({ src, type }) => (
+        <source key={type} src={src} type={type} />
+      ))}
+    </video>
   )
 }
 
@@ -169,6 +142,9 @@ function FilmPlayer({
  * only thing that loads with the page; the video is mounted a moment after the window
  * `load` event and fades in over the poster once it plays. With reduced motion or
  * Save-Data the still is all there is. The visible control pauses the loop (WCAG 2.2.2).
+ *
+ * Poster, film, scrim and veil form one layer that the caller may move, scale and blur
+ * (`layerStyle`); the pause control stays outside it, sharp and where it was.
  *
  * `data-hero-film` reports the outcome: `pending` until the start delay has passed, then
  * `film` or `still`.
@@ -180,6 +156,8 @@ export function HeroFilm({
   className,
   scrimClassName,
   controlClassName,
+  layerStyle,
+  veil,
 }: {
   reduceMotion: boolean
   labels: FilmLabels
@@ -189,8 +167,15 @@ export function HeroFilm({
   scrimClassName?: string
   /** Where the pause control sits: a corner the surrounding layout keeps free. */
   controlClassName?: string
+  /** Transform and filter of the picture layer. */
+  layerStyle?: MotionStyle
+  /** Opacity of a dark veil over the picture from lg, driven by the caller. */
+  veil?: MotionValue<number>
 }) {
+  const videoRef = useRef<HTMLVideoElement>(null)
   const pausedByVisitorRef = useRef(false)
+  const [playing, setPlaying] = useState(false)
+  const [revealed, setRevealed] = useState(false)
   const pageLoaded = useSyncExternalStore(subscribeToPageLoad, isPageLoaded, () => false)
   const lessData = useSyncExternalStore(subscribeToNothing, prefersLessData, () => false)
   const [armed, setArmed] = useState(false)
@@ -204,22 +189,60 @@ export function HeroFilm({
     return () => window.clearTimeout(timer)
   }, [pageLoaded])
 
+  const togglePlayback = () => {
+    const video = videoRef.current
+    if (!video) return
+    pausedByVisitorRef.current = !video.paused
+    if (video.paused) play(video)
+    else video.pause()
+  }
+
+  const controlLabel = playing ? labels.pause : labels.play
+
   return (
-    <div className={cn('overflow-hidden', className)} data-hero-film={armed ? outcome : 'pending'}>
-      <Image src={POSTER_SRC} alt="" fill preload sizes={sizes} className={FOCUS_CLASS} />
-      {/* The scrim comes after the player in the DOM and so paints above the video; the
-          control carries its own z-index and stays on top of both. */}
-      {showFilm ? (
-        <FilmPlayer
-          labels={labels}
-          pausedByVisitorRef={pausedByVisitorRef}
-          controlClassName={controlClassName}
+    <div className={className} data-hero-film={armed ? outcome : 'pending'}>
+      <motion.div className="absolute inset-0 overflow-hidden" style={layerStyle}>
+        <Image src={POSTER_SRC} alt="" fill preload sizes={sizes} className={FOCUS_CLASS} />
+        {showFilm ? (
+          <FilmVideo
+            videoRef={videoRef}
+            pausedByVisitorRef={pausedByVisitorRef}
+            revealed={revealed}
+            onReveal={setRevealed}
+            onPlayingChange={setPlaying}
+          />
+        ) : null}
+        <div
+          className={cn('pointer-events-none absolute inset-0', scrimClassName)}
+          aria-hidden="true"
         />
+        {veil ? (
+          <motion.div
+            className="bg-surface-dark pointer-events-none absolute inset-0 hidden lg:block"
+            style={{ opacity: veil }}
+            aria-hidden="true"
+          />
+        ) : null}
+      </motion.div>
+      {showFilm ? (
+        <button
+          type="button"
+          onClick={togglePlayback}
+          aria-label={controlLabel}
+          title={controlLabel}
+          className={cn(
+            'absolute z-20 grid size-11 place-items-center border border-white/30 bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white',
+            controlClassName,
+          )}
+          data-hero-film-toggle
+        >
+          {playing ? (
+            <Pause className="size-4" aria-hidden="true" />
+          ) : (
+            <Play className="size-4" aria-hidden="true" />
+          )}
+        </button>
       ) : null}
-      <div
-        className={cn('pointer-events-none absolute inset-0', scrimClassName)}
-        aria-hidden="true"
-      />
     </div>
   )
 }
