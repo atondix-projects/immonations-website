@@ -1,5 +1,7 @@
 # Performance und Local SEO — Abschlussstand 13. November 2026
 
+> Historischer Vergleichsbericht. Die ergänzende Performance-Optimierung wurde am 14. November mit PR #23 veröffentlicht; verbindlicher aktueller Stand: [Performance-Nachtrag](PERFORMANCE-2026-11-14.md). Die hier genannten offenen LCP-Werte beziehen sich auf den vorherigen Release.
+
 Implementiert, geprüft, nach main gemergt und auf der Kunden-Demo veröffentlicht: Commit `b2fbc4f610d970e65b31bced61c674e84aad3255`. Die Hauptdomain bleibt unverändert; die Demo bleibt noindex.
 
 ## Ergebnis

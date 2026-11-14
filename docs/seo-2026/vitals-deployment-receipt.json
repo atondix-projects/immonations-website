@@ -1,0 +1,118 @@
+{
+  "verifiedAt": "2026-11-14T09:48:18.656Z",
+  "releaseCommit": "1c5c6ccd57511943fd552c088b86ee029564e9bc",
+  "applicationMergeCommit": "10a713e0f107e7a35159c011468942fe4b91f2c7",
+  "pullRequest": 23,
+  "ciRuns": [43578430028, 43579193942],
+  "ciContractTests": 409,
+  "ciBrowserTests": 235,
+  "localContractTests": 422,
+  "operationId": "cmwg7e72f0001qc13xs75yhna",
+  "operationStatus": "SUCCESS",
+  "domain": "https://immonationgmbh.sites.atondix.de",
+  "canonicalDomain": "https://www.immonationgmbh.de",
+  "mainDomainChanged": false,
+  "demoNoindex": true,
+  "verifiedCanonicalPages": 276,
+  "runtimeBefore": "22.23.5",
+  "freshBuildBase": "22.23.5",
+  "runtimeAfter": "22.23.5",
+  "containerImage": "sha256:b1985bb6051434aecee9ad2d5aeb5baf538fc9ae74ff04d13a2159ecced18175",
+  "sourceOriginRestored": "https://github.com/atondix-projects/immonations-website.git",
+  "stagingFilesRemoved": true,
+  "fieldCoreWebVitalsCertified": false,
+  "measurementScenarios": 15,
+  "supplementaryScenarios": 10,
+  "results": [
+    {
+      "name": "home-mobile-1",
+      "lcp": 2256.026,
+      "cls": 0,
+      "tbt": 1469.7169999847406
+    },
+    {
+      "name": "home-mobile-2",
+      "lcp": 2193.244,
+      "cls": 0,
+      "tbt": 1037.6419999847403
+    },
+    {
+      "name": "home-mobile-3",
+      "lcp": 2181.728,
+      "cls": 0,
+      "tbt": 884.5589999847402
+    },
+    {
+      "name": "home-en-mobile",
+      "lcp": 2145.069,
+      "cls": 0,
+      "tbt": 834.3770000000013
+    },
+    {
+      "name": "valuation-mobile",
+      "lcp": 2288.468,
+      "cls": 0,
+      "tbt": 172.84700000000066
+    },
+    {
+      "name": "sell-mobile",
+      "lcp": 2219.277,
+      "cls": 0,
+      "tbt": 181.95500000000038
+    },
+    {
+      "name": "buy-mobile",
+      "lcp": 2366.366,
+      "cls": 0,
+      "tbt": 144.538
+    },
+    {
+      "name": "city-mobile",
+      "lcp": 2265.865,
+      "cls": 0,
+      "tbt": 280.2489999999998
+    },
+    {
+      "name": "property-type-mobile",
+      "lcp": 2190.476,
+      "cls": 0,
+      "tbt": 208.9479999999994
+    },
+    {
+      "name": "contact-mobile",
+      "lcp": 2207.656,
+      "cls": 0,
+      "tbt": 328.50300000000016
+    },
+    {
+      "name": "article-mobile",
+      "lcp": 2231.323,
+      "cls": 0.06034386073039866,
+      "tbt": 173.35799999999972
+    },
+    {
+      "name": "reference-mobile",
+      "lcp": 2566.874,
+      "cls": 0,
+      "tbt": 184.1309999847408
+    },
+    {
+      "name": "atlas-mobile",
+      "lcp": 2151.886,
+      "cls": 0,
+      "tbt": 231.02800000000025
+    },
+    {
+      "name": "home-desktop",
+      "lcp": 465.267,
+      "cls": 0.0003802657627045801,
+      "tbt": 0
+    },
+    {
+      "name": "valuation-desktop",
+      "lcp": 1547.181,
+      "cls": 0.00030820739131093945,
+      "tbt": 0
+    }
+  ]
+}

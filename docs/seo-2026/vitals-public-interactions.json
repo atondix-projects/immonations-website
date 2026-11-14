@@ -1,0 +1,80 @@
+[
+  {
+    "locale": "de",
+    "errors": [],
+    "events": [
+      {
+        "name": "pointerdown",
+        "duration": 104
+      },
+      {
+        "name": "pointerup",
+        "duration": 104
+      },
+      {
+        "name": "click",
+        "duration": 104
+      },
+      {
+        "name": "pointerdown",
+        "duration": 112
+      },
+      {
+        "name": "pointerup",
+        "duration": 112
+      },
+      {
+        "name": "click",
+        "duration": 112
+      },
+      {
+        "name": "keydown",
+        "duration": 256
+      },
+      {
+        "name": "keyup",
+        "duration": 216
+      }
+    ],
+    "method": "4x CPU, cold cache, 562.5ms request latency, 1474.56kbps download; automated earliest available consent/menu interactions; lab only"
+  },
+  {
+    "locale": "en",
+    "errors": [],
+    "events": [
+      {
+        "name": "pointerdown",
+        "duration": 104
+      },
+      {
+        "name": "pointerup",
+        "duration": 104
+      },
+      {
+        "name": "click",
+        "duration": 104
+      },
+      {
+        "name": "pointerdown",
+        "duration": 96
+      },
+      {
+        "name": "pointerup",
+        "duration": 96
+      },
+      {
+        "name": "click",
+        "duration": 96
+      },
+      {
+        "name": "keydown",
+        "duration": 64
+      },
+      {
+        "name": "keyup",
+        "duration": 32
+      }
+    ],
+    "method": "4x CPU, cold cache, 562.5ms request latency, 1474.56kbps download; automated earliest available consent/menu interactions; lab only"
+  }
+]

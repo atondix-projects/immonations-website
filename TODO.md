@@ -35,7 +35,7 @@ items below remain open.
 
 ### SEO review, 2026-11-12
 
-Performance-Fortsetzung 2026-11-14: Exakte Font-Dateien gezielt priorisiert und dekorativen Desktop-Effekt getrennt geladen; PR #23 nach vollständiger CI gemergt (`10a713e`). Alle lokal gemessenen LCP-/CLS-Stichproben liegen unter 2,5 s / 0,1. Demo-Deployment und öffentliche Nachmessung warten auf einen neuen freigegebenen AtondixSSH-Zugriff; die Anfrage wurde abgelehnt. [Aktueller Performance-Bericht](docs/seo-2026/PERFORMANCE-2026-11-14.md). Kein Hauptdomain-Launch.
+Performance-Fortsetzung 2026-11-14: Exakte Font-Dateien gezielt priorisiert und dekorativen Desktop-Effekt getrennt geladen; PR #23 nach vollständiger CI gemergt (`10a713e`), geprüften Stand `1c5c6cc` auf der Demo veröffentlicht und alle 276 Inhalte erneut online geprüft. [Aktuelle öffentliche Messwerte und verbleibende Grenzen](docs/seo-2026/PERFORMANCE-2026-11-14.md). Kein Hauptdomain-Launch. Umfangreiche Startseiten-Layoutarbeit und Feld-INP bleiben zu beobachten; lokale LCP-/CLS-Messungen allein ersetzen keine öffentliche bzw. Feldprüfung.
 
 Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorhandenen Inhalts abgeschlossen; 426 Tests, Build (521 Seiten/Endpunkte), 276-URL-HTTP-Korpus, strenger Link-/HTML-Audit und 16 HTTP-Prüfungen bestanden. Mietverwaltung ist auf Nutzerentscheidung kein SEO-Ziel; entfernte Endpunkte liefern 410. Aktuelle Abnahmegrenzen und Releasebelege: [Initial-Launch SEO](docs/seo-2026/LAUNCH-RESULT.md).
 

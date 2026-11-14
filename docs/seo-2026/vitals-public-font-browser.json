@@ -1,0 +1,60 @@
+{
+  "initialFontRequests": [
+    "https://immonationgmbh.sites.atondix.de/fonts/jost/v1/normal-latin-235d8f8964bf.woff2",
+    "https://immonationgmbh.sites.atondix.de/fonts/source-serif-4/v1/normal-latin-8e38e3fbd74d.woff2"
+  ],
+  "allFontRequests": [
+    "https://immonationgmbh.sites.atondix.de/fonts/jost/v1/normal-latin-235d8f8964bf.woff2",
+    "https://immonationgmbh.sites.atondix.de/fonts/source-serif-4/v1/normal-latin-8e38e3fbd74d.woff2",
+    "https://immonationgmbh.sites.atondix.de/fonts/source-serif-4/v1/italic-latin-4dbf66388323.woff2",
+    "https://immonationgmbh.sites.atondix.de/fonts/jost/v1/italic-latin-a3d71240dfcd.woff2"
+  ],
+  "renderedFaces": [
+    {
+      "family": "Immonation Source Serif 4",
+      "rendered": {
+        "normal": [
+          {
+            "familyName": "Source Serif 4",
+            "postScriptName": "Source-Serif-4-14pt-Medium",
+            "isCustomFont": true,
+            "glyphCount": 19
+          }
+        ],
+        "italic": [
+          {
+            "familyName": "Source Serif 4",
+            "postScriptName": "Source-Serif-4-14pt-Medium-Italic",
+            "isCustomFont": true,
+            "glyphCount": 19
+          }
+        ]
+      }
+    },
+    {
+      "family": "Immonation Jost",
+      "rendered": {
+        "normal": [
+          {
+            "familyName": "Jost",
+            "postScriptName": "Jost-Medium",
+            "isCustomFont": true,
+            "glyphCount": 19
+          }
+        ],
+        "italic": [
+          {
+            "familyName": "Jost",
+            "postScriptName": "Jost-Medium-Italic",
+            "isCustomFont": true,
+            "glyphCount": 19
+          }
+        ]
+      }
+    }
+  ],
+  "mobileTrailAbsent": true,
+  "desktopTrailCount": 4,
+  "trailChunks": ["068213yv9r29-.js"],
+  "errors": []
+}

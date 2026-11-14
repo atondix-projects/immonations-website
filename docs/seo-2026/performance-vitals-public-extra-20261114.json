@@ -1,0 +1,176 @@
+[
+  {
+    "origin": "https://immonationgmbh.sites.atondix.de",
+    "phase": "vitals-reference-repeat-1",
+    "results": [
+      {
+        "name": "reference-mobile",
+        "pathname": "/de/referenzen/forchheim-reihenhaus",
+        "formFactor": "mobile",
+        "throttlingMethod": "devtools",
+        "score": 90,
+        "accessibility": 96,
+        "fcp": 2460.071,
+        "lcp": 2576.844,
+        "tbt": 200.4939999999997,
+        "cls": 0,
+        "bytes": 640071,
+        "fetchedAt": "2026-11-14T09:41:14.412Z",
+        "lighthouseVersion": "13.6.0"
+      }
+    ]
+  },
+  {
+    "origin": "https://immonationgmbh.sites.atondix.de",
+    "phase": "vitals-reference-repeat-2",
+    "results": [
+      {
+        "name": "reference-mobile",
+        "pathname": "/de/referenzen/forchheim-reihenhaus",
+        "formFactor": "mobile",
+        "throttlingMethod": "devtools",
+        "score": 89,
+        "accessibility": 96,
+        "fcp": 2462.155,
+        "lcp": 2662.152,
+        "tbt": 230.47299999999996,
+        "cls": 0,
+        "bytes": 640043,
+        "fetchedAt": "2026-11-14T09:41:46.140Z",
+        "lighthouseVersion": "13.6.0"
+      }
+    ]
+  },
+  {
+    "origin": "https://immonationgmbh.sites.atondix.de",
+    "phase": "vitals-public-standard",
+    "results": [
+      {
+        "name": "home-mobile-1",
+        "pathname": "/de",
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate",
+        "score": 98,
+        "accessibility": 87,
+        "fcp": 1801.512,
+        "lcp": 1801.512,
+        "tbt": 85.5,
+        "cls": 0,
+        "bytes": 650287,
+        "fetchedAt": "2026-11-14T09:42:17.542Z",
+        "lighthouseVersion": "13.6.0"
+      },
+      {
+        "name": "home-mobile-2",
+        "pathname": "/de",
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate",
+        "score": 93,
+        "accessibility": 87,
+        "fcp": 1738.165,
+        "lcp": 1738.165,
+        "tbt": 283.5,
+        "cls": 0,
+        "bytes": 650319,
+        "fetchedAt": "2026-11-14T09:42:40.240Z",
+        "lighthouseVersion": "13.6.0"
+      },
+      {
+        "name": "home-mobile-3",
+        "pathname": "/de",
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate",
+        "score": 89,
+        "accessibility": 87,
+        "fcp": 1761.0520000000001,
+        "lcp": 1761.0520000000001,
+        "tbt": 410.5,
+        "cls": 0,
+        "bytes": 650287,
+        "fetchedAt": "2026-11-14T09:43:04.604Z",
+        "lighthouseVersion": "13.6.0"
+      },
+      {
+        "name": "home-desktop",
+        "pathname": "/de",
+        "formFactor": "desktop",
+        "throttlingMethod": "simulate",
+        "score": 100,
+        "accessibility": 83,
+        "fcp": 432.4565,
+        "lcp": 432.4565,
+        "tbt": 3,
+        "cls": 0.0003802657627045801,
+        "bytes": 907765,
+        "fetchedAt": "2026-11-14T09:43:29.137Z",
+        "lighthouseVersion": "13.6.0"
+      }
+    ]
+  },
+  {
+    "origin": "https://immonationgmbh.sites.atondix.de",
+    "phase": "vitals-public-standard-confirm",
+    "results": [
+      {
+        "name": "home-mobile-1",
+        "pathname": "/de",
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate",
+        "score": 97,
+        "accessibility": 87,
+        "fcp": 1734.546,
+        "lcp": 1734.546,
+        "tbt": 163.5,
+        "cls": 0,
+        "bytes": 650274,
+        "fetchedAt": "2026-11-14T09:45:59.347Z",
+        "lighthouseVersion": "13.6.0"
+      },
+      {
+        "name": "home-mobile-2",
+        "pathname": "/de",
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate",
+        "score": 99,
+        "accessibility": 87,
+        "fcp": 1744.396,
+        "lcp": 1744.396,
+        "tbt": 64.5,
+        "cls": 0,
+        "bytes": 650287,
+        "fetchedAt": "2026-11-14T09:46:21.584Z",
+        "lighthouseVersion": "13.6.0"
+      },
+      {
+        "name": "home-mobile-3",
+        "pathname": "/de",
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate",
+        "score": 98,
+        "accessibility": 87,
+        "fcp": 1746.395,
+        "lcp": 1746.395,
+        "tbt": 101.5,
+        "cls": 0,
+        "bytes": 650287,
+        "fetchedAt": "2026-11-14T09:46:43.783Z",
+        "lighthouseVersion": "13.6.0"
+      },
+      {
+        "name": "home-desktop",
+        "pathname": "/de",
+        "formFactor": "desktop",
+        "throttlingMethod": "simulate",
+        "score": 100,
+        "accessibility": 83,
+        "fcp": 427.77250000000004,
+        "lcp": 427.77250000000004,
+        "tbt": 0,
+        "cls": 0.0003802657627045801,
+        "bytes": 907726,
+        "fetchedAt": "2026-11-14T09:47:06.194Z",
+        "lighthouseVersion": "13.6.0"
+      }
+    ]
+  }
+]
