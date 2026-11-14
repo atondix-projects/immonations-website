@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'
 import { Link, usePathname } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
-import { HeaderPhoneLink, HeaderUtilityBar } from './header-utility-bar'
+import { HeaderCallButton, HeaderPhoneLink, HeaderUtilityBar } from './header-utility-bar'
 import { MainNavIsland } from './main-nav-island'
 
 const SCROLL_THRESHOLD = 24
@@ -114,10 +114,10 @@ export function SiteHeader({ navFallback }: { navFallback: ReactNode }) {
         <div className="hidden justify-self-center lg:block">
           <MainNavIsland light={darkTone} compact={compact} fallback={navFallback} />
         </div>
-        <div className="relative z-10 flex items-center justify-self-end">
-          {/* Below lg there is no utility row: the main row carries the phone. */}
-          {/* min-h-11: the mobile layout guard requires a 44px touch target. */}
+        <div className="relative z-10 flex items-center justify-self-end xl:gap-2.5">
+          {/* Below lg the phone is a plain link; min-h-11 keeps the 44px touch target. */}
           <HeaderPhoneLink light={darkTone} className="min-h-11 text-sm lg:hidden" />
+          <HeaderCallButton light={darkTone} compact={compact} className="hidden xl:inline-flex" />
           <Link
             href="/property-valuation"
             className={cn(
