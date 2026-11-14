@@ -1,0 +1,655 @@
+{
+  "covers": [
+    {
+      "source": "/images/references/adelsdorf-reuthseering/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/adelsdorf-reuthseering/cover-480-eca388046dbc.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/adelsdorf-reuthseering/cover-750-0811c7311d58.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/adelsdorf-reuthseering/cover-1080-5ee2736b5d88.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/adelsdorf-reuthseering/cover-1600-57790da2b96d.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/deining-neubauwohnung/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/deining-neubauwohnung/cover-480-bb7c080731dd.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/deining-neubauwohnung/cover-750-a6d8c7cc9fb1.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/deining-neubauwohnung/cover-1080-3bf648d77d2a.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/deining-neubauwohnung/cover-1600-09c56b1671df.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/erlangen-eigentumswohnung/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/erlangen-eigentumswohnung/cover-480-5b53958bbf39.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/erlangen-eigentumswohnung/cover-750-01822009ab29.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/erlangen-eigentumswohnung/cover-1080-d7d5c0513463.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/erlangen-eigentumswohnung/cover-1600-396caabbdeec.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/forchheim-eigentumswohnung/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/forchheim-eigentumswohnung/cover-480-5bb51923ffef.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/forchheim-eigentumswohnung/cover-750-3a26d6d2cdcd.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/forchheim-eigentumswohnung/cover-1080-7c13dfdf72c3.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/forchheim-eigentumswohnung/cover-1600-0ebc65f9c13d.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/forchheim-reihenhaus/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/forchheim-reihenhaus/cover-480-79bf8f9044b3.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/forchheim-reihenhaus/cover-750-ae18dae0ca88.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/forchheim-reihenhaus/cover-1080-252f55d8f3d7.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/forchheim-reihenhaus/cover-1600-c3b09f5cc430.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/fuerth-altbauwohnung/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/fuerth-altbauwohnung/cover-480-057a0c274c9e.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/fuerth-altbauwohnung/cover-750-72e682826fe7.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/fuerth-altbauwohnung/cover-1080-09accdac706a.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/fuerth-altbauwohnung/cover-1600-8dc2bc5d5484.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/fuerth-mehrfamilienhaus/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/fuerth-mehrfamilienhaus/cover-480-3f3a5ca19c57.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/fuerth-mehrfamilienhaus/cover-750-5a64cad52540.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/fuerth-mehrfamilienhaus/cover-1080-b33f177e2250.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/fuerth-mehrfamilienhaus/cover-1600-ab40c30147ef.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/fuerth-renovierte-wohnung/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/fuerth-renovierte-wohnung/cover-480-814e83e16049.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/fuerth-renovierte-wohnung/cover-750-b0385888bf2c.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/fuerth-renovierte-wohnung/cover-1080-831b7dd59fad.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/fuerth-renovierte-wohnung/cover-1600-2bc862323773.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/fuerth-versorgungszentrum/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/fuerth-versorgungszentrum/cover-480-7d1bf0d7f1dc.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/fuerth-versorgungszentrum/cover-750-6d6f9f191058.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/fuerth-versorgungszentrum/cover-1080-7b2ac256b68a.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/fuerth-versorgungszentrum/cover-1600-d08128c0d819.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/hagenbuechach-hausaeckern/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/hagenbuechach-hausaeckern/cover-480-d02760464340.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/hagenbuechach-hausaeckern/cover-750-fc3ce9c3baea.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/hagenbuechach-hausaeckern/cover-1080-9df251658cc3.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/hagenbuechach-hausaeckern/cover-1600-7f8049e188a5.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/heroldsbach-mehrfamilienhaus/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/heroldsbach-mehrfamilienhaus/cover-480-cfc54a6c2361.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/heroldsbach-mehrfamilienhaus/cover-750-c926811ef74f.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/heroldsbach-mehrfamilienhaus/cover-1080-b0e084069e36.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/heroldsbach-mehrfamilienhaus/cover-1600-9803587499fc.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/herzogenaurach-schuetzengraben/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/herzogenaurach-schuetzengraben/cover-480-833d586207c1.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/herzogenaurach-schuetzengraben/cover-750-c03412019760.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/herzogenaurach-schuetzengraben/cover-1080-36cced53cbcd.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/herzogenaurach-schuetzengraben/cover-1600-2f16c0a5c74f.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/langenzenn-terrassenwohnung/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/langenzenn-terrassenwohnung/cover-480-787027a7ad2d.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/langenzenn-terrassenwohnung/cover-750-e8ce7f065e40.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/langenzenn-terrassenwohnung/cover-1080-7cfc433ebabe.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/langenzenn-terrassenwohnung/cover-1600-9920c16ee3f3.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/nuernberg-eigentumswohnung/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/nuernberg-eigentumswohnung/cover-480-167ae061354b.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/nuernberg-eigentumswohnung/cover-750-7e12b54bf688.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/nuernberg-eigentumswohnung/cover-1080-10f98d555a22.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/nuernberg-eigentumswohnung/cover-1600-489bc8cb7ace.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/nuernberg-einfamilienhaus/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/nuernberg-einfamilienhaus/cover-480-6583aa4e5a67.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/nuernberg-einfamilienhaus/cover-750-e88650e8dde8.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/nuernberg-einfamilienhaus/cover-1080-4788b27050f8.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/nuernberg-einfamilienhaus/cover-1600-1e308dd75701.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/nuernberg-haderastrasse/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/nuernberg-haderastrasse/cover-480-ea00e4f7412b.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/nuernberg-haderastrasse/cover-750-6445e497ec40.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/nuernberg-haderastrasse/cover-1080-9bc2270953d0.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/nuernberg-haderastrasse/cover-1600-7c5994a70d46.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/nuernberg-loft/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/nuernberg-loft/cover-480-e3768de824cc.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/nuernberg-loft/cover-750-219de9604369.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/nuernberg-loft/cover-1080-d02533946ce3.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/nuernberg-loft/cover-1600-d27f7f725386.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/nuernberg-neutrograben/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/nuernberg-neutrograben/cover-480-f56843d28c75.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/nuernberg-neutrograben/cover-750-2c718deea0c7.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/nuernberg-neutrograben/cover-1080-17f7c9f67fd5.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/nuernberg-neutrograben/cover-1600-5b5725623820.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/nuernberg-reihenendhaus/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/nuernberg-reihenendhaus/cover-480-85a565fccdc8.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/nuernberg-reihenendhaus/cover-750-d7cbc59a965a.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/nuernberg-reihenendhaus/cover-1080-b7266d5af0bc.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/nuernberg-reihenendhaus/cover-1600-cd0c45b9bfc5.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/nuernberg-willy-wunder/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/nuernberg-willy-wunder/cover-480-2f05e21d710c.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/nuernberg-willy-wunder/cover-750-54cf2e47241b.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/nuernberg-willy-wunder/cover-1080-f476913180ac.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/nuernberg-willy-wunder/cover-1600-8e4023cf5e65.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/nuernberg-woernitzstrasse/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/nuernberg-woernitzstrasse/cover-480-416741652290.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/nuernberg-woernitzstrasse/cover-750-5316565c6fcc.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/nuernberg-woernitzstrasse/cover-1080-6fb1729ae725.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/nuernberg-woernitzstrasse/cover-1600-df55b44a01eb.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/nuernberg-zuericher-40/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/nuernberg-zuericher-40/cover-480-be8146b441f6.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/nuernberg-zuericher-40/cover-750-61997ebfaefe.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/nuernberg-zuericher-40/cover-1080-9d400bbb0a6c.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/nuernberg-zuericher-40/cover-1600-20f1db58cd92.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/nuernberg-zuericher-52/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/nuernberg-zuericher-52/cover-480-36d2cf60c4f1.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/nuernberg-zuericher-52/cover-750-a9ceaee4be23.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/nuernberg-zuericher-52/cover-1080-af0a6ac9355a.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/nuernberg-zuericher-52/cover-1600-fbef4c9852e2.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/oberasbach-einfamilienhaus/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/oberasbach-einfamilienhaus/cover-480-e40e245da4f1.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/oberasbach-einfamilienhaus/cover-750-6dc033c0aea7.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/oberasbach-einfamilienhaus/cover-1080-edd18ad28eb5.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/oberasbach-einfamilienhaus/cover-1600-2e5a109036ba.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/schwabach-abenberger/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/schwabach-abenberger/cover-480-9b3b9751a297.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/schwabach-abenberger/cover-750-2e74974716c0.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/schwabach-abenberger/cover-1080-1269882e16d3.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/schwabach-abenberger/cover-1600-0de4a90a13cc.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/zirndorf-carl-benz/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/zirndorf-carl-benz/cover-480-ad5059932ab9.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/zirndorf-carl-benz/cover-750-1c884c057dfd.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/zirndorf-carl-benz/cover-1080-d1b0bc8c9947.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/zirndorf-carl-benz/cover-1600-43c624507e8e.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/zirndorf-einfamilienhaus/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/zirndorf-einfamilienhaus/cover-480-e860e6095320.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/zirndorf-einfamilienhaus/cover-750-d05479ae0c8b.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/zirndorf-einfamilienhaus/cover-1080-d3b7d63596e4.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/zirndorf-einfamilienhaus/cover-1600-93cd90c5adce.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/zirndorf-gartenwohnung/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/zirndorf-gartenwohnung/cover-480-284d2fb8f63c.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/zirndorf-gartenwohnung/cover-750-372634fb36bf.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/zirndorf-gartenwohnung/cover-1080-d07150bf137a.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/zirndorf-gartenwohnung/cover-1600-4a035b3cf964.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/zirndorf-gutenbergstrasse/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/zirndorf-gutenbergstrasse/cover-480-3cc994c470fa.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/zirndorf-gutenbergstrasse/cover-750-39ccf9de2a0b.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/zirndorf-gutenbergstrasse/cover-1080-4b24f3f8a3d2.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/zirndorf-gutenbergstrasse/cover-1600-f0ab18b29210.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/zirndorf-homburger/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/zirndorf-homburger/cover-480-e02892cd9b34.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/zirndorf-homburger/cover-750-0458b9d12a4f.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/zirndorf-homburger/cover-1080-5a80effec629.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/zirndorf-homburger/cover-1600-5aadc8c8d136.avif",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "source": "/images/references/zirndorf-marienbader/cover.webp",
+      "variants": [
+        {
+          "src": "/images/references/zirndorf-marienbader/cover-480-1f7153e6a128.avif",
+          "width": 480
+        },
+        {
+          "src": "/images/references/zirndorf-marienbader/cover-750-ba24386d50d5.avif",
+          "width": 750
+        },
+        {
+          "src": "/images/references/zirndorf-marienbader/cover-1080-d426eaf565a6.avif",
+          "width": 1080
+        },
+        {
+          "src": "/images/references/zirndorf-marienbader/cover-1600-d57e0acedb86.avif",
+          "width": 1600
+        }
+      ]
+    }
+  ]
+}

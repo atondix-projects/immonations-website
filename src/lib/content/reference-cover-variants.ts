@@ -1,4 +1,4 @@
-import manifest from '../../../docs/source-material/reference-cover-variants/manifest.json'
+import manifest from '@/content/reference-cover-variants.json'
 
 export const REFERENCE_COVER_SIZES = '(min-width: 1024px) 68vw, 100vw'
 

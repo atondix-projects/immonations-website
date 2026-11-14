@@ -104,6 +104,10 @@ if (checkOnly) {
   await mkdir(evidenceRoot, { recursive: true })
   const manifest = { schemaVersion: 1, widths, encoding, versions: sharp.versions, covers }
   await writeFile(join(evidenceRoot, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`)
+  await writeFile(
+    join(root, 'src', 'content', 'reference-cover-variants.json'),
+    `${JSON.stringify({ covers: covers.map(({ source, variants }) => ({ source, variants: variants.map(({ src, width }) => ({ src, width })) })) }, null, 2)}\n`,
+  )
   const rows = [
     'reference_id,source_public_path,source_sha256,variant_public_path,width,height,bytes,sha256',
   ]

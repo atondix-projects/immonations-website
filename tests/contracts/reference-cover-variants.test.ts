@@ -16,6 +16,9 @@ describe('pre-encoded reference covers', () => {
       expect(hash(source)).toBe(cover.sourceSha256)
       expect(source.length).toBe(cover.sourceBytes)
       expect(getReferenceCoverVariants(cover.source)?.srcSet).toContain('750w')
+      expect(getReferenceCoverVariants(cover.source)?.srcSet).toBe(
+        cover.variants.map((variant) => `${variant.src} ${variant.width}w`).join(', '),
+      )
     }
     expect(getReferenceCoverVariants('/unknown-cover.webp')).toBeNull()
   })
