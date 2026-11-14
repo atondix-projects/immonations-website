@@ -1,0 +1,1219 @@
+{
+  "schemaVersion": 1,
+  "widths": [480, 750, 1080, 1600],
+  "encoding": {
+    "quality": 55,
+    "effort": 4
+  },
+  "versions": {
+    "aom": "3.15.1",
+    "archive": "3.8.9",
+    "cairo": "1.18.6",
+    "cgif": "0.5.4",
+    "exif": "0.6.26",
+    "expat": "2.8.5",
+    "ffi": "3.8.0",
+    "fontconfig": "2.18.3",
+    "freetype": "2.14.3",
+    "fribidi": "1.0.17",
+    "glib": "2.90.0",
+    "harfbuzz": "14.5.0",
+    "heif": "1.23.5",
+    "highway": "1.4.0",
+    "imagequant": "2.4.1",
+    "lcms": "2.19.1",
+    "mozjpeg": "0826579",
+    "pango": "1.58.2",
+    "pixman": "0.46.4",
+    "png": "1.6.58",
+    "proxy-libintl": "0.5",
+    "rsvg": "2.63.2",
+    "tiff": "4.7.2",
+    "uhdr": "2.0.2",
+    "vips": "8.18.7",
+    "webp": "1.6.0",
+    "xml2": "2.15.4",
+    "zlib-ng": "2.3.3",
+    "sharp": "0.35.5"
+  },
+  "covers": [
+    {
+      "id": "adelsdorf-reuthseering",
+      "source": "/images/references/adelsdorf-reuthseering/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 201024,
+      "sourceSha256": "2ec5c2d416c870986f40b3a410d0167cb378d46173c9aa029e678114254eebf2",
+      "variants": [
+        {
+          "src": "/images/references/adelsdorf-reuthseering/cover-480-eca388046dbc.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 11309,
+          "sha256": "eca388046dbc86c1a27b087fc31ecbb1cc787ca2edd2600658e3fe5b99b82afe"
+        },
+        {
+          "src": "/images/references/adelsdorf-reuthseering/cover-750-0811c7311d58.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 24126,
+          "sha256": "0811c7311d5887d508b7a50ceca21cebe5cbc199a9250053c16472f049e4cfb1"
+        },
+        {
+          "src": "/images/references/adelsdorf-reuthseering/cover-1080-5ee2736b5d88.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 44417,
+          "sha256": "5ee2736b5d88f8f7292e30e0b919dd9e16719e24845d6af2c87d05a4419134ae"
+        },
+        {
+          "src": "/images/references/adelsdorf-reuthseering/cover-1600-57790da2b96d.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 108471,
+          "sha256": "57790da2b96da5a46fa2ddd5775713dc02b6fefbf0f772800c70b992c0a92d23"
+        }
+      ]
+    },
+    {
+      "id": "deining-neubauwohnung",
+      "source": "/images/references/deining-neubauwohnung/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 291590,
+      "sourceSha256": "129de806af3a022667abbc5178e0a0fa279b0bd8f84d9d7b9296cb6dcabf1f05",
+      "variants": [
+        {
+          "src": "/images/references/deining-neubauwohnung/cover-480-bb7c080731dd.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 13720,
+          "sha256": "bb7c080731ddd3117c46a4edfdeffd9772bd9a63e4abe928eb0e59a68eee4b0b"
+        },
+        {
+          "src": "/images/references/deining-neubauwohnung/cover-750-a6d8c7cc9fb1.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 32579,
+          "sha256": "a6d8c7cc9fb1f39e628d923eb5f2c116fc9c70e8a803abf21704c46a7797b525"
+        },
+        {
+          "src": "/images/references/deining-neubauwohnung/cover-1080-3bf648d77d2a.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 65017,
+          "sha256": "3bf648d77d2a9dfc07606c8b4a48035afb0e783d1442adc135e4d9a0bf98388e"
+        },
+        {
+          "src": "/images/references/deining-neubauwohnung/cover-1600-09c56b1671df.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 157391,
+          "sha256": "09c56b1671dfbdfeba550a114a22089e3c29750bb92fa2df8cdffe1027179680"
+        }
+      ]
+    },
+    {
+      "id": "erlangen-eigentumswohnung",
+      "source": "/images/references/erlangen-eigentumswohnung/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 62208,
+      "sourceSha256": "eca5c5c7c7de40c6399a43b13b365595e917b82cf17e0e1e9c95d0903ea796f3",
+      "variants": [
+        {
+          "src": "/images/references/erlangen-eigentumswohnung/cover-480-5b53958bbf39.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 5866,
+          "sha256": "5b53958bbf39713fd53d9b393475e994d378f8297687db1a398897b9f08db14d"
+        },
+        {
+          "src": "/images/references/erlangen-eigentumswohnung/cover-750-01822009ab29.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 11563,
+          "sha256": "01822009ab298261f31ef7bf2a90b7e97874b3c03de293a53238bf512b43aad3"
+        },
+        {
+          "src": "/images/references/erlangen-eigentumswohnung/cover-1080-d7d5c0513463.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 19447,
+          "sha256": "d7d5c05134637593825b459e813f7d736e0e42a583697a10f4fbb8d8bdbc889e"
+        },
+        {
+          "src": "/images/references/erlangen-eigentumswohnung/cover-1600-396caabbdeec.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 36242,
+          "sha256": "396caabbdeecf053036073760471ef495800b823afc55abd116eecc346fceb5b"
+        }
+      ]
+    },
+    {
+      "id": "forchheim-eigentumswohnung",
+      "source": "/images/references/forchheim-eigentumswohnung/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 125788,
+      "sourceSha256": "ec251c42b3060e11e8c37d2f3e8f037c47d41e981e52a12f981893db849cb892",
+      "variants": [
+        {
+          "src": "/images/references/forchheim-eigentumswohnung/cover-480-5bb51923ffef.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 10518,
+          "sha256": "5bb51923ffef9e54ac3c75bceb9067223524568b8796795ae82bb771233499f3"
+        },
+        {
+          "src": "/images/references/forchheim-eigentumswohnung/cover-750-3a26d6d2cdcd.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 20632,
+          "sha256": "3a26d6d2cdcdda67a9702f512cf8a6db75349966639c3858a57d34e8c5e815bc"
+        },
+        {
+          "src": "/images/references/forchheim-eigentumswohnung/cover-1080-7c13dfdf72c3.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 35885,
+          "sha256": "7c13dfdf72c372e3296bcfce9f49575fa9633766ad8e8b772e0f1340676caa14"
+        },
+        {
+          "src": "/images/references/forchheim-eigentumswohnung/cover-1600-0ebc65f9c13d.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 73065,
+          "sha256": "0ebc65f9c13ddf2535a024293729f03a567580e94f2605da99e6e2a59a58fc8d"
+        }
+      ]
+    },
+    {
+      "id": "forchheim-reihenhaus",
+      "source": "/images/references/forchheim-reihenhaus/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 231436,
+      "sourceSha256": "f052ccc552e00a3c60c99dfc307e0b45b0af7149d720545f279ac2f8de8211da",
+      "variants": [
+        {
+          "src": "/images/references/forchheim-reihenhaus/cover-480-79bf8f9044b3.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 15142,
+          "sha256": "79bf8f9044b3b5a6a90e1c753803f7551f3acf3f4bc118ea0395a8fbb597c694"
+        },
+        {
+          "src": "/images/references/forchheim-reihenhaus/cover-750-ae18dae0ca88.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 32107,
+          "sha256": "ae18dae0ca88787d4b0498b10bbf6d58ded9198cfbf735820540a04edb816375"
+        },
+        {
+          "src": "/images/references/forchheim-reihenhaus/cover-1080-252f55d8f3d7.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 58394,
+          "sha256": "252f55d8f3d73dcbb10529a5b4c0968d43730e098798fc8432d31f1abffaa0f0"
+        },
+        {
+          "src": "/images/references/forchheim-reihenhaus/cover-1600-c3b09f5cc430.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 128966,
+          "sha256": "c3b09f5cc43003102248d80d18ea85e3aa9b52bac9052a9c8f64114c742031ef"
+        }
+      ]
+    },
+    {
+      "id": "fuerth-altbauwohnung",
+      "source": "/images/references/fuerth-altbauwohnung/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 68858,
+      "sourceSha256": "6cf1be386c92ecf41ce5d18275a83dc1323f95df05a17dfffbd4ddb802d1f3ac",
+      "variants": [
+        {
+          "src": "/images/references/fuerth-altbauwohnung/cover-480-057a0c274c9e.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 7338,
+          "sha256": "057a0c274c9e4c3828face84402b6aa2b5c15084c1f9e9193041a4e376692d65"
+        },
+        {
+          "src": "/images/references/fuerth-altbauwohnung/cover-750-72e682826fe7.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 13922,
+          "sha256": "72e682826fe72bdc40f76972415440c84e6efc9f39b80fea0f7ceeb5651ebd3f"
+        },
+        {
+          "src": "/images/references/fuerth-altbauwohnung/cover-1080-09accdac706a.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 23500,
+          "sha256": "09accdac706ab7375f88d70eef941921df5d23300d4a9800a9395ce01aee0829"
+        },
+        {
+          "src": "/images/references/fuerth-altbauwohnung/cover-1600-8dc2bc5d5484.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 42752,
+          "sha256": "8dc2bc5d5484e189cd4153e08cbcb9e25a6c3d6279e95fb16b73fba2672719e3"
+        }
+      ]
+    },
+    {
+      "id": "fuerth-mehrfamilienhaus",
+      "source": "/images/references/fuerth-mehrfamilienhaus/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 158840,
+      "sourceSha256": "516c693c6178896eab1f7778025c714a6d95685b83c42e430d5f99a317e8046f",
+      "variants": [
+        {
+          "src": "/images/references/fuerth-mehrfamilienhaus/cover-480-3f3a5ca19c57.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 12188,
+          "sha256": "3f3a5ca19c576b79636bebdc8b299f300d0e246fcb9831abc741779b660b5745"
+        },
+        {
+          "src": "/images/references/fuerth-mehrfamilienhaus/cover-750-5a64cad52540.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 25916,
+          "sha256": "5a64cad52540b95d844ff9d6026eae79ee5c1fad6c68157291b48948824e48f8"
+        },
+        {
+          "src": "/images/references/fuerth-mehrfamilienhaus/cover-1080-b33f177e2250.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 47177,
+          "sha256": "b33f177e22506f3c1f680715c73dd1d14d20acb5eec5f6598bae2b6bf5089418"
+        },
+        {
+          "src": "/images/references/fuerth-mehrfamilienhaus/cover-1600-ab40c30147ef.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 100931,
+          "sha256": "ab40c30147ef808dbd081892444b0904cb5fd9579afde67d96930f5f8c6cea4a"
+        }
+      ]
+    },
+    {
+      "id": "fuerth-renovierte-wohnung",
+      "source": "/images/references/fuerth-renovierte-wohnung/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 137742,
+      "sourceSha256": "b3651bd60b497481262e668c20a80d8884827fbd1bbbf57a085fc9fb5926f2dd",
+      "variants": [
+        {
+          "src": "/images/references/fuerth-renovierte-wohnung/cover-480-814e83e16049.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 11317,
+          "sha256": "814e83e160496edbbd48edbc61144b5b67e726ef5d1ed7971a76fd856974b2a3"
+        },
+        {
+          "src": "/images/references/fuerth-renovierte-wohnung/cover-750-b0385888bf2c.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 21953,
+          "sha256": "b0385888bf2c5d687524a16fb0869a3e66d9fcff66bb2ddd5a72f2ce9561555f"
+        },
+        {
+          "src": "/images/references/fuerth-renovierte-wohnung/cover-1080-831b7dd59fad.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 37910,
+          "sha256": "831b7dd59fad15aadad6851f8bbf268fe3a984e2e8ce2028801416d3b78ba113"
+        },
+        {
+          "src": "/images/references/fuerth-renovierte-wohnung/cover-1600-2bc862323773.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 79332,
+          "sha256": "2bc8623237731c8d132c0e2849f8497f20586a8f96498d05e335c29826bc4e72"
+        }
+      ]
+    },
+    {
+      "id": "fuerth-versorgungszentrum",
+      "source": "/images/references/fuerth-versorgungszentrum/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 279302,
+      "sourceSha256": "506c4962984d838a8287e069fb59cc659a7d6ed35053fadb1b07ffb709f7f744",
+      "variants": [
+        {
+          "src": "/images/references/fuerth-versorgungszentrum/cover-480-7d1bf0d7f1dc.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 17434,
+          "sha256": "7d1bf0d7f1dcc0924ff4052796bf7b0d086470204b26cc9cf482a2dae034a32f"
+        },
+        {
+          "src": "/images/references/fuerth-versorgungszentrum/cover-750-6d6f9f191058.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 37717,
+          "sha256": "6d6f9f19105831c6ff3fd08510af8ef876e2822c907c3878690ea3fcbe379b30"
+        },
+        {
+          "src": "/images/references/fuerth-versorgungszentrum/cover-1080-7b2ac256b68a.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 67933,
+          "sha256": "7b2ac256b68a05bad61a0dbd2587369f44e5e9e6f094d9d183dc67a984728230"
+        },
+        {
+          "src": "/images/references/fuerth-versorgungszentrum/cover-1600-d08128c0d819.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 149674,
+          "sha256": "d08128c0d819fcb2adb74ab6b81c958171aaa70ae5ce4dc002f6d97c48e20b57"
+        }
+      ]
+    },
+    {
+      "id": "hagenbuechach-hausaeckern",
+      "source": "/images/references/hagenbuechach-hausaeckern/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 197694,
+      "sourceSha256": "8ea80b2ee0eaf0e56bd006641107a85ad0e2b53cf2354121ec9073305ba92dc4",
+      "variants": [
+        {
+          "src": "/images/references/hagenbuechach-hausaeckern/cover-480-d02760464340.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 9435,
+          "sha256": "d0276046434046dd08d34b607aabcca836601724ddc1817052eabc15d821fe74"
+        },
+        {
+          "src": "/images/references/hagenbuechach-hausaeckern/cover-750-fc3ce9c3baea.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 21456,
+          "sha256": "fc3ce9c3baea47fbf81f9a75106a3f73a8a770f657e614aa33229c32e827dedd"
+        },
+        {
+          "src": "/images/references/hagenbuechach-hausaeckern/cover-1080-9df251658cc3.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 41346,
+          "sha256": "9df251658cc3a52524579196795c3b20c11729cf1f5a810682874fadb862e3e1"
+        },
+        {
+          "src": "/images/references/hagenbuechach-hausaeckern/cover-1600-7f8049e188a5.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 105728,
+          "sha256": "7f8049e188a53a89440f34df8bf49f3e6ef9822d91f4c8979640f309b1c7b690"
+        }
+      ]
+    },
+    {
+      "id": "heroldsbach-mehrfamilienhaus",
+      "source": "/images/references/heroldsbach-mehrfamilienhaus/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 443084,
+      "sourceSha256": "2ab8fbc987a917c5b9daae8a097b0a5f088a4468d55d46d52e18c18c653e7da5",
+      "variants": [
+        {
+          "src": "/images/references/heroldsbach-mehrfamilienhaus/cover-480-cfc54a6c2361.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 23589,
+          "sha256": "cfc54a6c23611c69fff35c0c8013e5fc2e848335ac05c3c0eb669f6a3378b0d0"
+        },
+        {
+          "src": "/images/references/heroldsbach-mehrfamilienhaus/cover-750-c926811ef74f.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 55817,
+          "sha256": "c926811ef74fd7a90ed8b07d3a461f1c514cbb4081006008e90bca3b4dc8c266"
+        },
+        {
+          "src": "/images/references/heroldsbach-mehrfamilienhaus/cover-1080-b0e084069e36.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 102898,
+          "sha256": "b0e084069e36da4152e0e8b240e2a0a95df26f1d5a796ac221e6bf55bfa050fb"
+        },
+        {
+          "src": "/images/references/heroldsbach-mehrfamilienhaus/cover-1600-9803587499fc.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 246642,
+          "sha256": "9803587499fc0eb17e0eec34388d3681e10ca7ee6954d2626ebf0fca5bbed866"
+        }
+      ]
+    },
+    {
+      "id": "herzogenaurach-schuetzengraben",
+      "source": "/images/references/herzogenaurach-schuetzengraben/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 194590,
+      "sourceSha256": "ad4e583b5c55140725fea17d47555512fd798f191c24b8a842587134ef4c4a7d",
+      "variants": [
+        {
+          "src": "/images/references/herzogenaurach-schuetzengraben/cover-480-833d586207c1.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 13144,
+          "sha256": "833d586207c14ba4e62f30bf176b5cb44c0068112b7b9d7b552b8aa02c2a58e7"
+        },
+        {
+          "src": "/images/references/herzogenaurach-schuetzengraben/cover-750-c03412019760.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 27228,
+          "sha256": "c034120197601cc64f031897745cc586adc63fb9f20ea056a5d798918fc45a72"
+        },
+        {
+          "src": "/images/references/herzogenaurach-schuetzengraben/cover-1080-36cced53cbcd.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 48567,
+          "sha256": "36cced53cbcde44bda12d863cd6ff8dcafe074e044cb6b50f71f6cb7402254f4"
+        },
+        {
+          "src": "/images/references/herzogenaurach-schuetzengraben/cover-1600-2f16c0a5c74f.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 103759,
+          "sha256": "2f16c0a5c74f8eb79969196aecea26141803936b8ad052d5f10280eaaec0c976"
+        }
+      ]
+    },
+    {
+      "id": "langenzenn-terrassenwohnung",
+      "source": "/images/references/langenzenn-terrassenwohnung/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 231514,
+      "sourceSha256": "9ad372631916cdbbc69b923292e7769f348f4643bcbea0b6ac375cbc53e081d1",
+      "variants": [
+        {
+          "src": "/images/references/langenzenn-terrassenwohnung/cover-480-787027a7ad2d.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 13736,
+          "sha256": "787027a7ad2d9c13e8174736f3c8f1b0eae413cfab2d5cf7c7ada89ab4b534eb"
+        },
+        {
+          "src": "/images/references/langenzenn-terrassenwohnung/cover-750-e8ce7f065e40.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 30189,
+          "sha256": "e8ce7f065e403ab4c49e309b61723e22a14e1c943f19a9a7e617f022c9453952"
+        },
+        {
+          "src": "/images/references/langenzenn-terrassenwohnung/cover-1080-7cfc433ebabe.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 56215,
+          "sha256": "7cfc433ebabe1878e56334fbff98b5bec67c56f4b226e2fe53c9e8c431d6fabc"
+        },
+        {
+          "src": "/images/references/langenzenn-terrassenwohnung/cover-1600-9920c16ee3f3.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 130530,
+          "sha256": "9920c16ee3f39778a941d769899d2b3a90194ef643e1f5c42d9acbb2ce14758f"
+        }
+      ]
+    },
+    {
+      "id": "nuernberg-eigentumswohnung",
+      "source": "/images/references/nuernberg-eigentumswohnung/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 41584,
+      "sourceSha256": "b100ecce62f0fd16d09da6be3a2e7ddf4f6e09102357bfd09d53c2a16f85c167",
+      "variants": [
+        {
+          "src": "/images/references/nuernberg-eigentumswohnung/cover-480-167ae061354b.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 5193,
+          "sha256": "167ae061354b0da97e009a721a04a3bc06081307edfbc27a06df5829f153de5b"
+        },
+        {
+          "src": "/images/references/nuernberg-eigentumswohnung/cover-750-7e12b54bf688.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 9318,
+          "sha256": "7e12b54bf68805f61852132eb00a9b61311d02b20de045631ed3e21b3eab995f"
+        },
+        {
+          "src": "/images/references/nuernberg-eigentumswohnung/cover-1080-10f98d555a22.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 14997,
+          "sha256": "10f98d555a2224fecfd8b584cdae80eca274bed799f1dacc577d979958231393"
+        },
+        {
+          "src": "/images/references/nuernberg-eigentumswohnung/cover-1600-489bc8cb7ace.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 27061,
+          "sha256": "489bc8cb7acede8365088e87d8c174665153ea2001a86c907f9a1fa14ce734e1"
+        }
+      ]
+    },
+    {
+      "id": "nuernberg-einfamilienhaus",
+      "source": "/images/references/nuernberg-einfamilienhaus/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 348478,
+      "sourceSha256": "7711fc2c54e3beac966b1481bf861a532f63bd3c73f80e0cf59aa5a46ca005fa",
+      "variants": [
+        {
+          "src": "/images/references/nuernberg-einfamilienhaus/cover-480-6583aa4e5a67.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 16047,
+          "sha256": "6583aa4e5a67071bc32437edca46ac718af24905557bb590cbb35b7639a6fc2e"
+        },
+        {
+          "src": "/images/references/nuernberg-einfamilienhaus/cover-750-e88650e8dde8.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 37150,
+          "sha256": "e88650e8dde82b9e000e21231e1c25c1a7e2e12f28e67c714f235eea0972d276"
+        },
+        {
+          "src": "/images/references/nuernberg-einfamilienhaus/cover-1080-4788b27050f8.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 71451,
+          "sha256": "4788b27050f89af0050a9c60d66a29f98a9a09e63b648b6476b9cfd50186e745"
+        },
+        {
+          "src": "/images/references/nuernberg-einfamilienhaus/cover-1600-1e308dd75701.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 174563,
+          "sha256": "1e308dd75701aa79cd40d0b242c92145c3d8f1e487e0c37baf9fded4344e809e"
+        }
+      ]
+    },
+    {
+      "id": "nuernberg-haderastrasse",
+      "source": "/images/references/nuernberg-haderastrasse/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 50064,
+      "sourceSha256": "63805d70fce78b56562cbc18f07cf24031d4a8026be123a701ffe73bcb44c530",
+      "variants": [
+        {
+          "src": "/images/references/nuernberg-haderastrasse/cover-480-ea00e4f7412b.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 5040,
+          "sha256": "ea00e4f7412b567e62cfbfa5e9d3cc4cfffc57ef253cd4805a3aaf601e792316"
+        },
+        {
+          "src": "/images/references/nuernberg-haderastrasse/cover-750-6445e497ec40.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 9256,
+          "sha256": "6445e497ec40f7a9415147b6e29688d4b8b553e1dc98cad5176bc3415bc2a540"
+        },
+        {
+          "src": "/images/references/nuernberg-haderastrasse/cover-1080-9bc2270953d0.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 15054,
+          "sha256": "9bc2270953d05700b4ffc3c91099a45731f1b454bdbdbe642aed445073a65c3e"
+        },
+        {
+          "src": "/images/references/nuernberg-haderastrasse/cover-1600-7c5994a70d46.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 28156,
+          "sha256": "7c5994a70d46df51b33f9f32a0d51849db441002eed03f219e89e19962713b54"
+        }
+      ]
+    },
+    {
+      "id": "nuernberg-loft",
+      "source": "/images/references/nuernberg-loft/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 346792,
+      "sourceSha256": "0ac0ef3dc9fded5e4f706549d1761f2bbda46bbf0fe2f933539001f405e3be29",
+      "variants": [
+        {
+          "src": "/images/references/nuernberg-loft/cover-480-e3768de824cc.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 19765,
+          "sha256": "e3768de824cc639fa9fdf96d1280ff88b39c829dd4154c7b6e046e6f0c9bbe54"
+        },
+        {
+          "src": "/images/references/nuernberg-loft/cover-750-219de9604369.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 42830,
+          "sha256": "219de9604369ef926c1306c37256a6c88aa3db9b4ae086d64a034d731cd25a3a"
+        },
+        {
+          "src": "/images/references/nuernberg-loft/cover-1080-d02533946ce3.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 77070,
+          "sha256": "d02533946ce399562bfb49b62c441d3f09ec41873dd819a81b5386e96dbb10df"
+        },
+        {
+          "src": "/images/references/nuernberg-loft/cover-1600-d27f7f725386.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 173897,
+          "sha256": "d27f7f725386d479e874fa540abf04e7980529f25367e0c755b9adefc55b08f8"
+        }
+      ]
+    },
+    {
+      "id": "nuernberg-neutrograben",
+      "source": "/images/references/nuernberg-neutrograben/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 56312,
+      "sourceSha256": "9d098037c715f17737ed310b505682080bfa841807504266196f79c7613c372d",
+      "variants": [
+        {
+          "src": "/images/references/nuernberg-neutrograben/cover-480-f56843d28c75.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 5838,
+          "sha256": "f56843d28c7510aac6c8930db02e6982ae2956c614f9387b5b46b727078411dd"
+        },
+        {
+          "src": "/images/references/nuernberg-neutrograben/cover-750-2c718deea0c7.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 11159,
+          "sha256": "2c718deea0c7c52b514d11aee7e70c8c053a2621282f12573f1e547289989d67"
+        },
+        {
+          "src": "/images/references/nuernberg-neutrograben/cover-1080-17f7c9f67fd5.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 18559,
+          "sha256": "17f7c9f67fd539a144f58935b706dfe7be6067ae5e8120369159158cfbb19c14"
+        },
+        {
+          "src": "/images/references/nuernberg-neutrograben/cover-1600-5b5725623820.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 33779,
+          "sha256": "5b57256238207626299db6e3493e9b6cd82b170ab879e2c80aedf27dfb6e929e"
+        }
+      ]
+    },
+    {
+      "id": "nuernberg-reihenendhaus",
+      "source": "/images/references/nuernberg-reihenendhaus/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 45734,
+      "sourceSha256": "2faae7ba9e59a973f58b85929a51072fff1c614730b8f0aeeae7caf52d5880a2",
+      "variants": [
+        {
+          "src": "/images/references/nuernberg-reihenendhaus/cover-480-85a565fccdc8.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 6138,
+          "sha256": "85a565fccdc8c2ce833939c76f96e07836254d10d4e0734bf96a71eb2728442b"
+        },
+        {
+          "src": "/images/references/nuernberg-reihenendhaus/cover-750-d7cbc59a965a.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 10902,
+          "sha256": "d7cbc59a965a40ec73919d105c398d7ceb0dc82bf37f1df1d9f4c5c71e13d059"
+        },
+        {
+          "src": "/images/references/nuernberg-reihenendhaus/cover-1080-b7266d5af0bc.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 18200,
+          "sha256": "b7266d5af0bc78c09557894d798d0eef90e096bc9945d1c765ee80a33597df89"
+        },
+        {
+          "src": "/images/references/nuernberg-reihenendhaus/cover-1600-cd0c45b9bfc5.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 31233,
+          "sha256": "cd0c45b9bfc5c3b91a741de5bce571505a0062513a940940131399e3070faff0"
+        }
+      ]
+    },
+    {
+      "id": "nuernberg-willy-wunder",
+      "source": "/images/references/nuernberg-willy-wunder/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 380446,
+      "sourceSha256": "aa2c2f4c7f01e522171faf18e0734f9dc887f0691291d29776a5879d4ae83910",
+      "variants": [
+        {
+          "src": "/images/references/nuernberg-willy-wunder/cover-480-2f05e21d710c.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 19723,
+          "sha256": "2f05e21d710cdaecb53d9e82fb02fabe72a06ad5778f7d60cae8843d32ac5762"
+        },
+        {
+          "src": "/images/references/nuernberg-willy-wunder/cover-750-54cf2e47241b.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 45637,
+          "sha256": "54cf2e47241bdf2666d4c0bc8fa4a90daf34bad9bd462d8014f86d95ab847060"
+        },
+        {
+          "src": "/images/references/nuernberg-willy-wunder/cover-1080-f476913180ac.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 87459,
+          "sha256": "f476913180ac340a38f5e39fe56e7c1efaef0371fad7f5b24826282f980c3876"
+        },
+        {
+          "src": "/images/references/nuernberg-willy-wunder/cover-1600-8e4023cf5e65.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 202535,
+          "sha256": "8e4023cf5e65dafff7df9cb41d815c9672be22fd6f48d408454e47f604c4267b"
+        }
+      ]
+    },
+    {
+      "id": "nuernberg-woernitzstrasse",
+      "source": "/images/references/nuernberg-woernitzstrasse/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 71318,
+      "sourceSha256": "d4ba82b3f290fed3cf112f07f71ab187aa1595cc50082919674adc1b1f1fe1e2",
+      "variants": [
+        {
+          "src": "/images/references/nuernberg-woernitzstrasse/cover-480-416741652290.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 6973,
+          "sha256": "4167416522909591f8533cf2cd719e86a124dc91ab8069dfaa6b454ecfc31e9b"
+        },
+        {
+          "src": "/images/references/nuernberg-woernitzstrasse/cover-750-5316565c6fcc.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 13263,
+          "sha256": "5316565c6fcc09fd46c72f92c19865f1f2ca3a7d0a692040f61383391f8ef6ae"
+        },
+        {
+          "src": "/images/references/nuernberg-woernitzstrasse/cover-1080-6fb1729ae725.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 21726,
+          "sha256": "6fb1729ae725f8aa84d90c11cc5c0c014fece859dbe25c6d48b780fe33bb23a5"
+        },
+        {
+          "src": "/images/references/nuernberg-woernitzstrasse/cover-1600-df55b44a01eb.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 39944,
+          "sha256": "df55b44a01ebbc23f95f01af39d5b8a60a98123189e2a4f34aab2261dc075a3a"
+        }
+      ]
+    },
+    {
+      "id": "nuernberg-zuericher-40",
+      "source": "/images/references/nuernberg-zuericher-40/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 39440,
+      "sourceSha256": "792d62f3c172f47f4199d0452a76985502b853ce8e0e2eb46620f9d5da14e65b",
+      "variants": [
+        {
+          "src": "/images/references/nuernberg-zuericher-40/cover-480-be8146b441f6.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 4637,
+          "sha256": "be8146b441f6d25d5fd87bf9799ce09a2eb6662aa90a69ef0c8776f8cd22ce5f"
+        },
+        {
+          "src": "/images/references/nuernberg-zuericher-40/cover-750-61997ebfaefe.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 8976,
+          "sha256": "61997ebfaefe36e923b83401cc025fa25308f9ca9dca4917312ddc01f9c8798f"
+        },
+        {
+          "src": "/images/references/nuernberg-zuericher-40/cover-1080-9d400bbb0a6c.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 15444,
+          "sha256": "9d400bbb0a6cc66da677a8db028db7dd16128e2be12ba49592585164e9e257db"
+        },
+        {
+          "src": "/images/references/nuernberg-zuericher-40/cover-1600-20f1db58cd92.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 27320,
+          "sha256": "20f1db58cd92f6c1a82149bd99f1f3bc517ea07bfa28ac467a1b1189a11585b6"
+        }
+      ]
+    },
+    {
+      "id": "nuernberg-zuericher-52",
+      "source": "/images/references/nuernberg-zuericher-52/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 137736,
+      "sourceSha256": "676682394553ab0172ae9be3c714de3afdd897842addff75bc9714e0de839a88",
+      "variants": [
+        {
+          "src": "/images/references/nuernberg-zuericher-52/cover-480-36d2cf60c4f1.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 12689,
+          "sha256": "36d2cf60c4f1e4dd1f29526618b709fd0d56a404a2483cb29dcdf3607b07773c"
+        },
+        {
+          "src": "/images/references/nuernberg-zuericher-52/cover-750-a9ceaee4be23.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 23915,
+          "sha256": "a9ceaee4be233d3ebe50c505f04a82983bccb060322293ecc84cef6712eec811"
+        },
+        {
+          "src": "/images/references/nuernberg-zuericher-52/cover-1080-af0a6ac9355a.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 40028,
+          "sha256": "af0a6ac9355ac878e7ad29c72013f592f6e94af79d1cab1d981ef081a40e7ae4"
+        },
+        {
+          "src": "/images/references/nuernberg-zuericher-52/cover-1600-fbef4c9852e2.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 73751,
+          "sha256": "fbef4c9852e2c43f28576495d1e1a2b2382088a53f0388cc8010c12bd96cd827"
+        }
+      ]
+    },
+    {
+      "id": "oberasbach-einfamilienhaus",
+      "source": "/images/references/oberasbach-einfamilienhaus/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 110362,
+      "sourceSha256": "1fcfc89610f0eb08db92ecb99bef35b5c025f88fb5b74b06434952727a7cea57",
+      "variants": [
+        {
+          "src": "/images/references/oberasbach-einfamilienhaus/cover-480-e40e245da4f1.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 8917,
+          "sha256": "e40e245da4f167d0c80cd589b3a9ec02b609ce44a8426efeb9332e43b76827bb"
+        },
+        {
+          "src": "/images/references/oberasbach-einfamilienhaus/cover-750-6dc033c0aea7.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 17951,
+          "sha256": "6dc033c0aea7ddcbcce18f8287d69435fd58381e406bb9e58e3e1d05d1eddcf6"
+        },
+        {
+          "src": "/images/references/oberasbach-einfamilienhaus/cover-1080-edd18ad28eb5.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 31252,
+          "sha256": "edd18ad28eb5d7dc8b87d774244d55fec447ae546a440b5ec26eaac8b5cb0180"
+        },
+        {
+          "src": "/images/references/oberasbach-einfamilienhaus/cover-1600-2e5a109036ba.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 63032,
+          "sha256": "2e5a109036ba195e22e5ea8bc263d6fc42d90086dfbf23afea2a79caf44f344f"
+        }
+      ]
+    },
+    {
+      "id": "schwabach-abenberger",
+      "source": "/images/references/schwabach-abenberger/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 115420,
+      "sourceSha256": "3d996e19dfa381ad3fd23441c0d56549557760ee8daef68c7614210df37c1670",
+      "variants": [
+        {
+          "src": "/images/references/schwabach-abenberger/cover-480-9b3b9751a297.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 9086,
+          "sha256": "9b3b9751a297996eb16dcf3034eade1e85ca544ca9d36aea494398d7f78d1485"
+        },
+        {
+          "src": "/images/references/schwabach-abenberger/cover-750-2e74974716c0.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 17729,
+          "sha256": "2e74974716c0b6c5e5c75a740c4c9599a4650d4a8e610db0eebf666653381f90"
+        },
+        {
+          "src": "/images/references/schwabach-abenberger/cover-1080-1269882e16d3.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 30937,
+          "sha256": "1269882e16d3dca9d761d54c49404c57f63b6363e35fade0981d3e0901b6056c"
+        },
+        {
+          "src": "/images/references/schwabach-abenberger/cover-1600-0de4a90a13cc.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 60503,
+          "sha256": "0de4a90a13cc1fcb67b4351400b62c00b7b0c7115531ba928fa53e9e14061d34"
+        }
+      ]
+    },
+    {
+      "id": "zirndorf-carl-benz",
+      "source": "/images/references/zirndorf-carl-benz/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 362814,
+      "sourceSha256": "65bfa61c63a290030002ec36c7e77b7dc688404ba4698ec4d6c9daa43461987a",
+      "variants": [
+        {
+          "src": "/images/references/zirndorf-carl-benz/cover-480-ad5059932ab9.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 16729,
+          "sha256": "ad5059932ab92de858b9ea0e21e0ff4afc24d894682187e2c51170e101ecb3bd"
+        },
+        {
+          "src": "/images/references/zirndorf-carl-benz/cover-750-1c884c057dfd.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 39922,
+          "sha256": "1c884c057dfd946386f480841772b7d415a32aa6b439cee4b01f710f7550c914"
+        },
+        {
+          "src": "/images/references/zirndorf-carl-benz/cover-1080-d1b0bc8c9947.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 76357,
+          "sha256": "d1b0bc8c9947459a926d2621595fa7eda1eaf789037ad8f2182fb4a9a6df41f1"
+        },
+        {
+          "src": "/images/references/zirndorf-carl-benz/cover-1600-43c624507e8e.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 186772,
+          "sha256": "43c624507e8e6bad9b1f43d5815976353f8b68a62de5eb029fdb633af803588b"
+        }
+      ]
+    },
+    {
+      "id": "zirndorf-einfamilienhaus",
+      "source": "/images/references/zirndorf-einfamilienhaus/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 385856,
+      "sourceSha256": "cb667933fc3d43b7b3f3169c45e0aad0bebf3de44258183c9f7c716ae62e50e7",
+      "variants": [
+        {
+          "src": "/images/references/zirndorf-einfamilienhaus/cover-480-e860e6095320.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 17306,
+          "sha256": "e860e6095320e2fe055522b1ae52257f7175766e3fd36f050f632c98536f261e"
+        },
+        {
+          "src": "/images/references/zirndorf-einfamilienhaus/cover-750-d05479ae0c8b.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 40654,
+          "sha256": "d05479ae0c8bb0c8cd2b60eb7f36c42d03609587356621a724308f1c05660a80"
+        },
+        {
+          "src": "/images/references/zirndorf-einfamilienhaus/cover-1080-d3b7d63596e4.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 78706,
+          "sha256": "d3b7d63596e46a948674f18441b3f5fdf9d43774c2057d14562bd812ee024a4a"
+        },
+        {
+          "src": "/images/references/zirndorf-einfamilienhaus/cover-1600-93cd90c5adce.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 193412,
+          "sha256": "93cd90c5adce48b00e9ec626f80d2c9bfca9ed6231f94c96b662e6871d4d9a89"
+        }
+      ]
+    },
+    {
+      "id": "zirndorf-gartenwohnung",
+      "source": "/images/references/zirndorf-gartenwohnung/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 50012,
+      "sourceSha256": "cf6a7a4b44d4bee8fc53da09a48a385948b5f9ad0ac5c4fef909053777b9c00a",
+      "variants": [
+        {
+          "src": "/images/references/zirndorf-gartenwohnung/cover-480-284d2fb8f63c.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 5677,
+          "sha256": "284d2fb8f63cb3411bc0c2c851cdc2db104a305cf0cefd815fb19fb118024ce1"
+        },
+        {
+          "src": "/images/references/zirndorf-gartenwohnung/cover-750-372634fb36bf.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 10689,
+          "sha256": "372634fb36bf025f40fcbce063aa97b1661385f62160250a525ce57a20e684d8"
+        },
+        {
+          "src": "/images/references/zirndorf-gartenwohnung/cover-1080-d07150bf137a.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 17310,
+          "sha256": "d07150bf137a5ac2d73ac5fe0e99ed3d312773c8403323faddc7e2b3cd83c3ae"
+        },
+        {
+          "src": "/images/references/zirndorf-gartenwohnung/cover-1600-4a035b3cf964.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 31478,
+          "sha256": "4a035b3cf9647da351fddf454cfb7e75697d2b7b50475d96c600527989a7a2cd"
+        }
+      ]
+    },
+    {
+      "id": "zirndorf-gutenbergstrasse",
+      "source": "/images/references/zirndorf-gutenbergstrasse/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 138278,
+      "sourceSha256": "4976633e8869ee27f9655d1d7ed3237c059c4ab3e7271e5f09a9651f04745337",
+      "variants": [
+        {
+          "src": "/images/references/zirndorf-gutenbergstrasse/cover-480-3cc994c470fa.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 10214,
+          "sha256": "3cc994c470fa2dcf6917d0d07194047aacfd2df49f7abe0bde27ed0b66bea08c"
+        },
+        {
+          "src": "/images/references/zirndorf-gutenbergstrasse/cover-750-39ccf9de2a0b.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 21349,
+          "sha256": "39ccf9de2a0bb5f497c4429ff5563629495cc0bb10978f8e894ac100fc5c3005"
+        },
+        {
+          "src": "/images/references/zirndorf-gutenbergstrasse/cover-1080-4b24f3f8a3d2.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 36906,
+          "sha256": "4b24f3f8a3d204f2c4c505eb0b9c5d3196a35b6b674e54d7a17b782394b08e10"
+        },
+        {
+          "src": "/images/references/zirndorf-gutenbergstrasse/cover-1600-f0ab18b29210.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 72290,
+          "sha256": "f0ab18b29210effe6227a56ffc855dc547770f3efc1fb72c2fd404fd547e6c1d"
+        }
+      ]
+    },
+    {
+      "id": "zirndorf-homburger",
+      "source": "/images/references/zirndorf-homburger/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 216706,
+      "sourceSha256": "af4228c657f4db67c14f5d7680f6b9c5afc5a41c745c2e00e02f5f7401887ef3",
+      "variants": [
+        {
+          "src": "/images/references/zirndorf-homburger/cover-480-e02892cd9b34.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 16113,
+          "sha256": "e02892cd9b34b9b3c92a7c1c02e6898683464710e1d738cedff54b0716d93b50"
+        },
+        {
+          "src": "/images/references/zirndorf-homburger/cover-750-0458b9d12a4f.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 34396,
+          "sha256": "0458b9d12a4f683732e395e2fa2e484cdcfa97f03e77954cb0da49eef04cd659"
+        },
+        {
+          "src": "/images/references/zirndorf-homburger/cover-1080-5a80effec629.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 60031,
+          "sha256": "5a80effec629edf2d719003af1f84e4d225bef91bd5337864b4dd0f375eb578b"
+        },
+        {
+          "src": "/images/references/zirndorf-homburger/cover-1600-5aadc8c8d136.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 125148,
+          "sha256": "5aadc8c8d136cd2b402b97a7a99adc655efa8c45b8d5ea8e790281f02f775061"
+        }
+      ]
+    },
+    {
+      "id": "zirndorf-marienbader",
+      "source": "/images/references/zirndorf-marienbader/cover.webp",
+      "sourceWidth": 1600,
+      "sourceHeight": 1067,
+      "sourceBytes": 38310,
+      "sourceSha256": "83ebe492777fe61958a565cd9d4883ee6c91fe1463469ed162d0b6eedc877a49",
+      "variants": [
+        {
+          "src": "/images/references/zirndorf-marienbader/cover-480-1f7153e6a128.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 5083,
+          "sha256": "1f7153e6a128bea506622cd7c434782f2e2174ec6f30c3a577eb6f503bba7d38"
+        },
+        {
+          "src": "/images/references/zirndorf-marienbader/cover-750-ba24386d50d5.avif",
+          "width": 750,
+          "height": 500,
+          "bytes": 9266,
+          "sha256": "ba24386d50d58ca29c7050c52335f6418e5256c3079a333cd70cb40d63e76b59"
+        },
+        {
+          "src": "/images/references/zirndorf-marienbader/cover-1080-d426eaf565a6.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 15176,
+          "sha256": "d426eaf565a6afef413c4451cec96a655471c310a49a6844f93c2896a7c05cbd"
+        },
+        {
+          "src": "/images/references/zirndorf-marienbader/cover-1600-d57e0acedb86.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 26664,
+          "sha256": "d57e0acedb86ce79a35574d69ecf5cbcadb36d4711ac35a135ae85518ec5f747"
+        }
+      ]
+    }
+  ]
+}
