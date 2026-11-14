@@ -1,16 +1,8 @@
 {
   "verifiedAt": "2026-11-13T15:13:01.133Z",
   "releaseCommit": "b2fbc4f610d970e65b31bced61c674e84aad3255",
-  "pullRequests": [
-    21,
-    22
-  ],
-  "ciRuns": [
-    43441592559,
-    43442839984,
-    43445866171,
-    43447170603
-  ],
+  "pullRequests": [21, 22],
+  "ciRuns": [43441592559, 43442839984, 43445866171, 43447170603],
   "operationId": "cmwf3l7k30001z6nv9grf4z55",
   "operationStatus": "SUCCESS",
   "domain": "https://immonationgmbh.sites.atondix.de",

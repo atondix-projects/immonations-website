@@ -91,6 +91,14 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: '/fonts/source-serif-4/v1/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
+        source: '/fonts/jost/v1/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
         source: '/:path*',
         has: [{ type: 'host' as const, value: 'immonationgmbh.sites.atondix.de' }],
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
