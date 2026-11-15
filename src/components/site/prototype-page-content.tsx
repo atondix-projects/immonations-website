@@ -125,7 +125,7 @@ export function MagazineContent({ locale }: { locale: Locale }) {
   // „Gedruckt anfordern" und interne Links. FAQ und Abschluss-CTA kommen aus der Shell.
   return (
     <>
-      <MagazineSection showIntro={false} />
+      <MagazineSection showIntro={false} showArchive />
       <MagazineIssue copy={page.issue} />
       <MagazineWhyAndPrint why={page.why} print={page.print} />
       <MagazineLinks copy={page.links} />

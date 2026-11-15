@@ -36,20 +36,23 @@ export type SalesProcessStep = {
   outcome?: string
 }
 
-/** Anonymisierte Stimmungsbilder statt konkreter Referenzobjekte — die Karussell-Bilder
- * illustrieren die abstrakten Prozessschritte und sind keinem bestimmten Kundenobjekt
- * zugeordnet, damit kein realer Referenzfall in einem unpassenden Kontext auftaucht. */
+/** Ein Motiv je Prozessschritt, in der Reihenfolge von `Home.process.steps`. Das sind
+ * lizenzfreie Stockfotos (Unsplash) — die vereinbarte Ausnahme von der Regel „nur echte
+ * Immonation-Bilder", weil es für abstrakte Schritte wie Beratung, Prüfung oder Notar
+ * keine eigenen Aufnahmen gibt. Quelle, Fotograf und Lizenz je Datei stehen in
+ * `docs/source-material/stock-images.md`. Die Verläufe über dem Bild lassen nur die
+ * rechte Bildhälfte sichtbar; das Motiv muss deshalb rechts der Mitte sitzen. */
 const STEP_IMAGES = [
-  '/images/projects/exterior-garden-view.webp',
-  '/images/projects/living-kitchen-open.webp',
-  '/images/projects/storage-documents-nook.webp',
-  '/images/projects/loft-kitchen-skylights.webp',
-  '/images/projects/loft-staircase-dining.webp',
-  '/images/projects/bathroom-balcony.webp',
-  '/images/projects/living-room-lounge.webp',
-  '/images/projects/house-driveway-exterior.webp',
-  '/images/projects/aerial-house-garage.webp',
-  '/images/projects/empty-living-room.webp',
+  '/images/stock/process/01-valuation.webp',
+  '/images/stock/process/02-consultation.webp',
+  '/images/stock/process/03-documents.webp',
+  '/images/stock/process/04-property-capture.webp',
+  '/images/stock/process/05-marketing-strategy.webp',
+  '/images/stock/process/06-buyer-qualification.webp',
+  '/images/stock/process/07-viewings.webp',
+  '/images/stock/process/08-negotiation.webp',
+  '/images/stock/process/09-notary.webp',
+  '/images/stock/process/10-handover.webp',
 ] as const
 
 const STEP_ICONS = [
@@ -266,7 +269,7 @@ export function ProcessTimeline({
                 fill
                 quality={75}
                 sizes="(min-width: 1280px) 1160px, 100vw"
-                className="object-cover object-center"
+                className="object-cover object-[72%_50%]"
               />
             </motion.div>
           </AnimatePresence>

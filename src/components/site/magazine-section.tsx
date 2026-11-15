@@ -1,17 +1,20 @@
 import { getTranslations } from 'next-intl/server'
-import { MAGAZINE_REVIER } from '@/lib/content/magazine'
 import { cn } from '@/lib/utils'
-import { MagazineFlipbook, type MagazineFlipbookLabels } from './magazine-flipbook'
+import type { MagazineFlipbookLabels } from './magazine-flipbook'
+import { MagazineShelf, type MagazineShelfLabels } from './magazine-shelf'
 
 export async function MagazineSection({
   tone = 'light',
   compact = false,
   showIntro = true,
+  showArchive = false,
 }: {
   tone?: 'light' | 'muted'
   compact?: boolean
   /** `false` auf der Magazinseite selbst: dort tragen H1 und Einleitung den Titel. */
   showIntro?: boolean
+  /** Kacheln aller Ausgaben unter dem Blätterbuch — auf der Magazinseite. */
+  showArchive?: boolean
 }) {
   const t = await getTranslations('Magazine')
   const labels: MagazineFlipbookLabels = {
@@ -22,6 +25,14 @@ export async function MagazineSection({
     spreadProgress: t.raw('reader.spreadProgress') as string,
     pageAlt: t.raw('reader.pageAlt') as string,
     readerLabel: t('reader.label'),
+  }
+  const shelf: MagazineShelfLabels = {
+    current: t('shelf.current'),
+    issue: t.raw('shelf.issue') as string,
+    archiveTitle: t('shelf.archiveTitle'),
+    archiveText: t('shelf.archiveText'),
+    open: t.raw('shelf.open') as string,
+    showing: t('shelf.showing'),
   }
   const Heading = compact ? 'h3' : 'h2'
 
@@ -49,7 +60,7 @@ export async function MagazineSection({
           </div>
         ) : null}
 
-        <MagazineFlipbook pages={MAGAZINE_REVIER.pages} labels={labels} />
+        <MagazineShelf reader={labels} labels={shelf} showArchive={showArchive} />
       </div>
     </section>
   )

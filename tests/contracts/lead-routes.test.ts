@@ -53,6 +53,8 @@ const valuation = {
     firstName: 'Anna',
     lastName: 'Bauer',
     email: 'anna@example.de',
+    phone: '0911 1234567',
+    propertyAddress: 'Johannisstraße 12a',
     consent: 'yes',
   },
 }
@@ -118,10 +120,17 @@ describe('onOffice lead routes', () => {
         // Die Spanne rechnet der Server selbst — der Browser schickt sie nicht mit.
         notes: expect.objectContaining({
           anlass: 'sale',
+          objektadresse: 'Johannisstraße 12a',
           online_spanne: expect.stringMatching(/^\d+–\d+ EUR$/),
         }),
       }),
     )
+    // onOffice braucht die im Formular gezeigten Aussagen nicht (13.11.2026).
+    const notes = vi.mocked(target.submitLead).mock.calls[0]?.[0].notes ?? {}
+    expect(Object.keys(notes).sort()).toEqual(
+      ['anlass', 'objektadresse', 'online_spanne', 'zeithorizont'].filter((key) => key in notes),
+    )
+    expect(JSON.stringify(notes)).not.toMatch(/Preisatlas|Zustand:/)
     for (const answers of [
       { ...valuation.answers, consent: '' },
       // Stadtteil, der nicht zur gewählten Stadt gehört.

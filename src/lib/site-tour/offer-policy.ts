@@ -2,57 +2,65 @@
  * Whether the website tour may offer itself (again). `trigger.ts` decides *when* in a visit
  * the moment is right; this decides whether this visitor should be asked at all:
  *
- * - **Watched** the video (from the card or the assistant overview): no unasked offer while
- *   the record lasts — they know where to find it.
- * - **Not watched, later visit**: offered again after `REOFFER_AFTER_MS`, at most
- *   `MAX_UNWATCHED_OFFERS` times in all.
- * - **Not watched, long session**: one more offer in the same tab session, no sooner than
- *   `SESSION_REOFFER_AFTER_MS` after the first — unless the card was closed explicitly
- *   (✕ or Escape), which is a clear "no" for this visit.
- * - **Expiry**: a record untouched for `RECORD_TTL_MS` is dropped; the visitor counts as new.
+ * - **First offer of a tab session**: whenever the trigger fires.
+ * - **Again in the same session**: after `REOFFER_AFTER_EVENTS` new events since the last
+ *   offer — page changes or fresh signs of not finding the way, in any mix. Events while
+ *   the card is open do not count.
+ * - **Blocked**: once the video was started (from the card or the assistant overview), or
+ *   the card was closed explicitly (✕ or Escape) `MAX_DISMISSALS` times. No unasked offer
+ *   while blocked — they know where to find it.
+ * - **Reset**: a visitor who has not been on the site for `ABSENCE_RESET_MS` counts as new,
+ *   which also lifts the block.
  *
  * Pure functions over plain records; the storage helpers below wrap them for the browser.
  */
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
-export const RECORD_TTL_MS = 180 * DAY_MS
-export const REOFFER_AFTER_MS = 30 * DAY_MS
-export const MAX_UNWATCHED_OFFERS = 3
-export const SESSION_REOFFER_AFTER_MS = 10 * 60 * 1000
+export const ABSENCE_RESET_MS = 30 * DAY_MS
+export const REOFFER_AFTER_EVENTS = 3
+export const MAX_DISMISSALS = 2
 
 export type TourOfferRecord = {
   /** Unasked offers so far, and when the last one appeared. */
   offers: number
   lastOfferedAt: number
-  /** Played the tour video anywhere. */
+  /** Started the tour video anywhere. */
   watchedAt: number | null
-  /** Closed the card with ✕ or Escape. */
+  /** Explicit closes (✕ or Escape), and when the last one happened. */
+  dismissals: number
   dismissedAt: number | null
+  /** Last time the visitor was on the site at all. */
+  lastSeenAt: number
 }
 
-/** The current tab session's offers. */
+/** The current tab session: the last offer and what happened since. */
 export type TourOfferSession = {
   offeredAt: number | null
-  reoffered: boolean
+  eventsSinceOffer: number
 }
 
-export const EMPTY_SESSION: TourOfferSession = { offeredAt: null, reoffered: false }
+export const EMPTY_SESSION: TourOfferSession = { offeredAt: null, eventsSinceOffer: 0 }
 
 function lastTouched(record: TourOfferRecord) {
-  return Math.max(record.lastOfferedAt, record.watchedAt ?? 0, record.dismissedAt ?? 0)
+  return Math.max(
+    record.lastSeenAt,
+    record.lastOfferedAt,
+    record.watchedAt ?? 0,
+    record.dismissedAt ?? 0,
+  )
 }
 
-/** Drops a record older than its lifetime, so the visitor counts as new. */
+/** Drops the record of a visitor who stayed away long enough, so they count as new. */
 export function liveRecord(record: TourOfferRecord | null, now: number): TourOfferRecord | null {
-  if (!record || now - lastTouched(record) > RECORD_TTL_MS) return null
+  if (!record || now - lastTouched(record) > ABSENCE_RESET_MS) return null
   return record
 }
 
-/** No unasked offer can follow for the rest of the record's life: stop listening. */
+/** Watched, or turned down often enough: no unasked offer until the absence reset. */
 export function isRetired(record: TourOfferRecord | null, now: number): boolean {
   const live = liveRecord(record, now)
-  return Boolean(live && (live.watchedAt !== null || live.offers >= MAX_UNWATCHED_OFFERS))
+  return Boolean(live && (live.watchedAt !== null || live.dismissals >= MAX_DISMISSALS))
 }
 
 export function canOfferTour(
@@ -60,100 +68,111 @@ export function canOfferTour(
   session: TourOfferSession,
   now: number,
 ): boolean {
-  const live = liveRecord(record, now)
-  if (!live) return session.offeredAt === null
-  if (isRetired(live, now)) return false
+  if (isRetired(record, now)) return false
+  if (session.offeredAt === null) return true
+  return session.eventsSinceOffer >= REOFFER_AFTER_EVENTS
+}
 
-  if (session.offeredAt !== null) {
-    const dismissedThisSession = live.dismissedAt !== null && live.dismissedAt >= session.offeredAt
-    return (
-      !session.reoffered &&
-      !dismissedThisSession &&
-      now - session.offeredAt >= SESSION_REOFFER_AFTER_MS
-    )
-  }
-  return now - live.lastOfferedAt >= REOFFER_AFTER_MS
+/** A page change or a fresh sign of searching since the last offer. */
+export function recordEvents(session: TourOfferSession, count = 1): TourOfferSession {
+  if (session.offeredAt === null || count <= 0) return session
+  return { ...session, eventsSinceOffer: session.eventsSinceOffer + count }
+}
+
+function baseRecord(record: TourOfferRecord | null, now: number): TourOfferRecord {
+  return (
+    liveRecord(record, now) ?? {
+      offers: 0,
+      lastOfferedAt: 0,
+      watchedAt: null,
+      dismissals: 0,
+      dismissedAt: null,
+      lastSeenAt: now,
+    }
+  )
 }
 
 export function recordOffer(
   record: TourOfferRecord | null,
-  session: TourOfferSession,
   now: number,
 ): { record: TourOfferRecord; session: TourOfferSession } {
-  const live = liveRecord(record, now)
+  const base = baseRecord(record, now)
   return {
-    record: {
-      offers: (live?.offers ?? 0) + 1,
-      lastOfferedAt: now,
-      watchedAt: live?.watchedAt ?? null,
-      dismissedAt: live?.dismissedAt ?? null,
-    },
-    session: { offeredAt: now, reoffered: session.offeredAt !== null },
+    record: { ...base, offers: base.offers + 1, lastOfferedAt: now, lastSeenAt: now },
+    session: { offeredAt: now, eventsSinceOffer: 0 },
   }
 }
 
 export function recordWatched(record: TourOfferRecord | null, now: number): TourOfferRecord {
-  const live = liveRecord(record, now)
-  return {
-    offers: live?.offers ?? 0,
-    lastOfferedAt: live?.lastOfferedAt ?? 0,
-    dismissedAt: live?.dismissedAt ?? null,
-    watchedAt: now,
-  }
+  return { ...baseRecord(record, now), watchedAt: now, lastSeenAt: now }
 }
 
 export function recordDismissed(record: TourOfferRecord | null, now: number): TourOfferRecord {
+  const base = baseRecord(record, now)
+  return { ...base, dismissals: base.dismissals + 1, dismissedAt: now, lastSeenAt: now }
+}
+
+/** The visitor is on the site; keeps an existing record alive. Creates none. */
+export function recordSeen(record: TourOfferRecord | null, now: number): TourOfferRecord | null {
   const live = liveRecord(record, now)
-  return {
-    offers: live?.offers ?? 0,
-    lastOfferedAt: live?.lastOfferedAt ?? 0,
-    watchedAt: live?.watchedAt ?? null,
-    dismissedAt: now,
-  }
+  return live && { ...live, lastSeenAt: now }
 }
 
 /* Browser storage. Every access is guarded: with storage blocked (private mode, site data
    off) the tour simply behaves as for a new visitor. */
 
 const RECORD_KEY = 'immonation:site-tour'
-/** Pre-policy flag ("offered once, ever"); read once as a single offer, then removed. */
+/** Pre-policy flag ("offered once, ever"); dropped — such a visitor is treated as new. */
 const LEGACY_KEY = 'immonation:site-tour-offered'
 const SESSION_KEY = 'immonation:site-tour-session'
 
-function isRecord(value: unknown): value is TourOfferRecord {
-  if (!value || typeof value !== 'object') return false
-  const record = value as Record<string, unknown>
-  const stamp = (field: unknown) => field === null || typeof field === 'number'
-  return (
-    typeof record.offers === 'number' &&
-    typeof record.lastOfferedAt === 'number' &&
-    stamp(record.watchedAt) &&
-    stamp(record.dismissedAt)
-  )
+const isStamp = (field: unknown) => field === null || typeof field === 'number'
+
+/** Accepts the current shape and the earlier one (no dismissal count, no last-seen time). */
+function parseRecord(value: unknown): TourOfferRecord | null {
+  if (!value || typeof value !== 'object') return null
+  const raw = value as Record<string, unknown>
+  if (
+    typeof raw.offers !== 'number' ||
+    typeof raw.lastOfferedAt !== 'number' ||
+    !isStamp(raw.watchedAt) ||
+    !isStamp(raw.dismissedAt)
+  ) {
+    return null
+  }
+  const watchedAt = raw.watchedAt as number | null
+  const dismissedAt = raw.dismissedAt as number | null
+  const dismissals =
+    typeof raw.dismissals === 'number' ? raw.dismissals : dismissedAt !== null ? 1 : 0
+  const lastSeenAt =
+    typeof raw.lastSeenAt === 'number'
+      ? raw.lastSeenAt
+      : Math.max(raw.lastOfferedAt, watchedAt ?? 0, dismissedAt ?? 0)
+  return {
+    offers: raw.offers,
+    lastOfferedAt: raw.lastOfferedAt,
+    watchedAt,
+    dismissals,
+    dismissedAt,
+    lastSeenAt,
+  }
 }
 
-export function readOfferRecord(now: number): TourOfferRecord | null {
+export function readOfferRecord(): TourOfferRecord | null {
   try {
+    window.localStorage.removeItem(LEGACY_KEY)
     const raw = window.localStorage.getItem(RECORD_KEY)
-    if (raw) {
-      const parsed: unknown = JSON.parse(raw)
-      return isRecord(parsed) ? parsed : null
-    }
-    if (window.localStorage.getItem(LEGACY_KEY) === '1') {
-      const migrated = recordOffer(null, EMPTY_SESSION, now).record
-      writeOfferRecord(migrated)
-      window.localStorage.removeItem(LEGACY_KEY)
-      return migrated
-    }
+    return raw ? parseRecord(JSON.parse(raw)) : null
   } catch {
     // Unreadable storage or a malformed value: start fresh.
   }
   return null
 }
 
-export function writeOfferRecord(record: TourOfferRecord) {
+export function writeOfferRecord(record: TourOfferRecord | null) {
   try {
-    window.localStorage.setItem(RECORD_KEY, JSON.stringify(record))
+    if (record) window.localStorage.setItem(RECORD_KEY, JSON.stringify(record))
+    else window.localStorage.removeItem(RECORD_KEY)
   } catch {
     // Storage blocked: the tour may offer itself again next time.
   }
@@ -166,9 +185,9 @@ export function readOfferSession(): TourOfferSession {
       const session = parsed as Record<string, unknown>
       if (
         (session.offeredAt === null || typeof session.offeredAt === 'number') &&
-        typeof session.reoffered === 'boolean'
+        typeof session.eventsSinceOffer === 'number'
       ) {
-        return { offeredAt: session.offeredAt, reoffered: session.reoffered }
+        return { offeredAt: session.offeredAt, eventsSinceOffer: session.eventsSinceOffer }
       }
     }
   } catch {
@@ -185,8 +204,7 @@ export function writeOfferSession(session: TourOfferSession) {
   }
 }
 
-/** Playing the tour anywhere counts: called by the video tile itself. */
+/** Starting the tour anywhere counts: called by the video tile itself. */
 export function markTourWatched() {
-  const now = Date.now()
-  writeOfferRecord(recordWatched(readOfferRecord(now), now))
+  writeOfferRecord(recordWatched(readOfferRecord(), Date.now()))
 }

@@ -60,7 +60,7 @@ export function JobTiles({
   filledLabel: string
 }) {
   return (
-    <ul className="grid gap-px bg-neutral-900/10 md:grid-cols-2 xl:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-px bg-neutral-900/10 md:grid-cols-2 xl:grid-cols-3">
       {jobs.map(({ record, locale, title, area, teaser }) => {
         const filled = record.status === 'filled'
         return (

@@ -686,7 +686,7 @@ export async function CompanyOverview() {
         <p className="text-muted-foreground -mt-7 mb-10 max-w-[68ch] text-[17px] leading-[1.7] md:-mt-10 md:mb-14">
           {t('text')}
         </p>
-        <div className="grid gap-px bg-neutral-900/10 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-px bg-neutral-900/10 md:grid-cols-3">
           {items.map((item, index) => {
             const Icon = ABOUT_ICONS[index] ?? Users
             const href = ABOUT_LINKS[index] ?? '/about'

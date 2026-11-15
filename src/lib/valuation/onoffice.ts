@@ -12,8 +12,10 @@ import { textAnswer } from './types'
  * PLZ, Ort und Stadtteil kommen aus der aufgelösten Lage (`location.ts`), nicht
  * aus Freitext — bei einer Atlaslage stammen sie aus den Atlasdaten.
  *
- * Anlass, Zeithorizont und die online gezeigte Spanne gehören nicht in die
- * Stammdaten, sondern dienen der Lead-Priorisierung — sie landen in `notes`.
+ * Anlass, Zeithorizont und die serverseitig berechnete Atlas-Spanne gehören
+ * nicht in die Stammdaten, sondern dienen der Lead-Priorisierung — sie landen
+ * in `notes`, ebenso die Objektadresse (Freitext). Die
+ * Spanne sieht nur das Team, nicht die anfragende Person.
  */
 
 export type OnOfficeLead = {
@@ -95,6 +97,8 @@ function buildNotes(answers: Answers, onlineRange?: string): Readonly<Record<str
   let notes: Record<string, string> = {}
   notes = put(notes, 'anlass', textAnswer(answers, 'occasion'))
   notes = put(notes, 'zeithorizont', textAnswer(answers, 'timing'))
+  // Freitext, deshalb nicht in die Objekt-Stammdaten (strasse/hausnummer): Das Team prüft ihn.
+  notes = put(notes, 'objektadresse', textAnswer(answers, 'propertyAddress'))
   notes = put(notes, 'online_spanne', onlineRange)
   return notes
 }

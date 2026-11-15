@@ -5,7 +5,7 @@ import type { ReferenceItem } from '@/lib/content/references'
 /** Verkaufsreferenzen außerhalb der fünf Regionsseiten, je mit Link zur Fallstudie. */
 export function RegionTowns({ references }: { references: ReferenceItem[] }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {references.map((item) => (
         <li key={item.id}>
           <Link

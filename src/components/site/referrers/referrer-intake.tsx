@@ -6,6 +6,7 @@ import { Check, LoaderCircle, Send } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { useSpamGuard } from '@/lib/forms/use-spam-guard'
+import { collectLeadSource } from '@/lib/leads/lead-source'
 
 type SubmissionState = 'idle' | 'pending' | 'success' | 'error'
 
@@ -47,7 +48,7 @@ export function ReferrerIntake() {
       const response = await fetch('/api/referrals', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...payload, locale, altcha }),
+        body: JSON.stringify({ ...payload, locale, altcha, source: collectLeadSource() }),
       })
       const result = (await response.json()) as ApiResponse
 

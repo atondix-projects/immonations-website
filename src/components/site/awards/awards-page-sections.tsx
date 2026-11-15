@@ -59,7 +59,12 @@ export function AwardsOverview({ copy }: { copy: AwardsPageCopy['overview'] }) {
         <h2 className={H2}>{copy.title}</h2>
         <ul className="border-border mt-10 border-y">
           {copy.rows.map((row) => (
-            <li key={row.id} className="border-border border-b last:border-b-0">
+            // `id`: the homepage seal strip links straight to its award's row.
+            <li
+              key={row.id}
+              id={row.id}
+              className="border-border scroll-mt-[calc(var(--header-height)+1.5rem)] border-b last:border-b-0"
+            >
               <article className="grid gap-x-10 gap-y-5 py-8 md:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1.25fr)] md:py-10">
                 <p className="text-brand-700 font-serif text-[2rem] leading-none font-medium tracking-[-0.02em] tabular-nums md:text-[2.4rem]">
                   <span className="sr-only">{copy.columns.year}: </span>

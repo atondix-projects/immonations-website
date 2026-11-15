@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Link, useRouter } from '@/i18n/navigation'
 import { thankYouHref } from '@/lib/forms/thank-you-kinds'
 import { useSpamGuard } from '@/lib/forms/use-spam-guard'
+import { collectLeadSource } from '@/lib/leads/lead-source'
 
 const SITUATION_KEYS = ['planning', 'preparing', 'informing'] as const
 
@@ -42,6 +43,7 @@ export function HandbookRequestForm() {
             privacy: fields.get('consent') === 'yes',
             website: fields.get('website'),
             altcha,
+            source: collectLeadSource(),
           }),
         }).catch(() => null)
         if (response?.ok) {
@@ -62,7 +64,7 @@ export function HandbookRequestForm() {
       </h2>
       <p className="text-muted-foreground mt-3 text-sm leading-relaxed">{t('text')}</p>
 
-      <div className="mt-7 grid gap-5">
+      <div className="mt-7 grid grid-cols-1 gap-5">
         <label className="flex flex-col gap-2 text-sm font-semibold" htmlFor="handbook-name">
           {t('name')}
           <input

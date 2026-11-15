@@ -11,8 +11,9 @@ import type { NavigationHref } from './navigation'
  * `absoluteTitle` gerendert — die Marke erscheint so genau einmal.
  *
  * `issue.contents` (Inhaltsverzeichnis) und `issue.stories` (Textauszüge je
- * Verkaufsgeschichte) bleiben leer, bis REVIER Ausgabe 02 freigegeben ist: Die Vorlage
- * liefert dafür nur Platzhalter, und Ausgabe 01 zeigt Musterwerte. Leere Listen werden
+ * Verkaufsgeschichte) bleiben leer, bis die Texte dafür freigegeben sind: REVIER 02
+ * liegt seit 13.11.2026 als Blätterbuch vor (`src/lib/content/magazine.ts`), die
+ * Vorlage liefert für diese Abschnitte aber nur Platzhalter. Leere Listen werden
  * nicht gerendert — kein Abschnitt ohne Inhalt.
  */
 

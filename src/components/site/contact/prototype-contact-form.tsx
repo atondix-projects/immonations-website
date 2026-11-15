@@ -7,6 +7,7 @@ import { useRouter } from '@/i18n/navigation'
 import { CONTACT_TOPIC_KEYS, isContactTopic, type ContactTopic } from '@/lib/forms/contact-topics'
 import { thankYouHref, thankYouKindForContactTopic } from '@/lib/forms/thank-you-kinds'
 import { useSpamGuard } from '@/lib/forms/use-spam-guard'
+import { collectLeadSource } from '@/lib/leads/lead-source'
 
 export function PrototypeContactForm() {
   const t = useTranslations('ContactForm')
@@ -58,6 +59,7 @@ export function PrototypeContactForm() {
             privacy: fields.get('privacy') === 'yes',
             website: fields.get('website'),
             altcha,
+            source: collectLeadSource(),
           }),
         }).catch(() => null)
         if (response?.ok) {

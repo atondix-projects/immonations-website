@@ -23,7 +23,7 @@ export function SectionHeader({
 }) {
   return (
     <div className="mb-12 flex flex-wrap items-end justify-between gap-8 md:mb-16">
-      <div className="flex flex-col gap-3.5">
+      <div className="flex min-w-0 flex-col gap-3.5">
         {eyebrow ? (
           <span className="flex items-center gap-2.5">
             {/* Das CI-Element ersetzt hier den Strich, den der Hero vor seiner Eyebrow setzt. */}

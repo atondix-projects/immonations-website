@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import { useReducedMotion } from 'motion/react'
 import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
 
 type SealId =
   | 'immowelt-business-partner-2026'
@@ -20,26 +21,55 @@ type SealId =
  */
 type SealAlt = { award: string } | 'google' | 'duplicate'
 
+/**
+ * Wohin ein Siegel führt: Auszeichnungen auf ihre Zeile der Auszeichnungsseite (die Zeilen
+ * tragen die Award-ID als `id`), die Google-Bewertung auf die Bewertungsseite.
+ */
+type SealHref = { pathname: '/awards'; hash: string } | '/reviews'
+
+const awardHref = (award: string): SealHref => ({ pathname: '/awards', hash: award })
+
 /** Zuschnitte aus `assets/Siegel_grau_6er.png` mit ihren Pixelmaßen, in dessen Reihenfolge. */
-const SEALS: readonly { id: SealId; alt: SealAlt; width: number; height: number }[] = [
+const SEALS: readonly {
+  id: SealId
+  alt: SealAlt
+  href: SealHref
+  width: number
+  height: number
+}[] = [
   {
     id: 'immowelt-business-partner-2026',
     alt: { award: 'immowelt-business-partner' },
+    href: awardHref('immowelt-business-partner'),
     width: 440,
     height: 440,
   },
-  { id: 'faz-top-makler-2026', alt: { award: 'faz-top-makler-2026' }, width: 310, height: 440 },
+  {
+    id: 'faz-top-makler-2026',
+    alt: { award: 'faz-top-makler-2026' },
+    href: awardHref('faz-top-makler-2026'),
+    width: 310,
+    height: 440,
+  },
   {
     id: 'deutscher-immobilienpreis-network-2021',
     alt: { award: 'deutscher-immobilienpreis-2021' },
+    href: awardHref('deutscher-immobilienpreis-2021'),
     width: 440,
     height: 440,
   },
-  { id: 'google-rating', alt: 'google', width: 376, height: 440 },
-  { id: 'immowelt-business-partner', alt: 'duplicate', width: 440, height: 440 },
+  { id: 'google-rating', alt: 'google', href: '/reviews', width: 376, height: 440 },
+  {
+    id: 'immowelt-business-partner',
+    alt: 'duplicate',
+    href: awardHref('immowelt-business-partner'),
+    width: 440,
+    height: 440,
+  },
   {
     id: 'capital-makler-kompass-2024',
     alt: { award: 'capital-makler-kompass-2024' },
+    href: awardHref('capital-makler-kompass-2024'),
     width: 376,
     height: 440,
   },
@@ -141,24 +171,35 @@ export function HeroSealStrip() {
     >
       <ul className="flex w-max items-center py-1">
         {Array.from({ length: COPIES }, (_, copy) =>
-          SEALS.map((seal) => (
-            // Nur der erste Satz ist für Screenreader sichtbar; der Rest ist Laufband.
-            <li
-              key={`${copy}-${seal.id}`}
-              className="shrink-0 pr-8 md:pr-10"
-              aria-hidden={copy > 0}
-            >
-              <Image
-                src={`/images/awards/hero-grey/${seal.id}.webp`}
-                alt={copy === 0 ? altFor(seal.alt) : ''}
-                width={seal.width}
-                height={seal.height}
-                sizes="96px"
-                draggable={false}
-                className="h-16 w-auto select-none md:h-[72px]"
-              />
-            </li>
-          )),
+          SEALS.map((seal) => {
+            // Nur der erste Satz ist für Screenreader und Tastatur da; der Rest ist Laufband,
+            // ebenso das wiederholte immowelt-Siegel. Ihre Links bleiben per Maus erreichbar.
+            const repeat = copy > 0 || seal.alt === 'duplicate'
+            return (
+              <li
+                key={`${copy}-${seal.id}`}
+                className="shrink-0 pr-8 md:pr-10"
+                aria-hidden={repeat}
+              >
+                <Link
+                  href={seal.href}
+                  tabIndex={repeat ? -1 : undefined}
+                  draggable={false}
+                  className="focus-visible:ring-brand-200 block transition-opacity duration-200 hover:opacity-80 focus-visible:ring-2 focus-visible:outline-none"
+                >
+                  <Image
+                    src={`/images/awards/hero-grey/${seal.id}.webp`}
+                    alt={repeat ? '' : altFor(seal.alt)}
+                    width={seal.width}
+                    height={seal.height}
+                    sizes="96px"
+                    draggable={false}
+                    className="h-16 w-auto select-none md:h-[72px]"
+                  />
+                </Link>
+              </li>
+            )
+          }),
         )}
       </ul>
     </div>

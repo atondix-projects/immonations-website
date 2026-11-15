@@ -1,4 +1,8 @@
 import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
+import { deliverLead } from '@/lib/leads/deliver'
+import { buildLeadMail, sectionFromNotes } from '@/lib/leads/lead-mail'
+import { parseLeadSource } from '@/lib/leads/lead-source'
+import { createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
 import { createOnOfficeProvider } from '@/lib/onoffice/provider'
 import type { OnOfficeProvider } from '@/lib/onoffice/types'
 
@@ -6,7 +10,11 @@ function validEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
 }
 
-export async function handleDownloads(request: Request, provider: OnOfficeProvider | null) {
+export async function handleDownloads(
+  request: Request,
+  provider: OnOfficeProvider | null,
+  mailer: LeadMailer | null = null,
+) {
   const guarded = await readGuardedJson(request, 'downloads')
   if ('error' in guarded) return leadResponse(guarded.error)
   const input = guarded.data
@@ -15,22 +23,30 @@ export async function handleDownloads(request: Request, provider: OnOfficeProvid
     typeof input.email === 'string' ? input.email.trim().slice(0, 254).toLowerCase() : ''
 
   if (!validEmail(email) || input.privacy !== true) return leadResponse('invalid')
-  if (!provider) return leadResponse('not_configured')
 
-  try {
-    const receipt = await provider.submitLead({
+  const source = parseLeadSource(input.source)
+  const notes = { Kennzeichnung: 'DOWNLOAD-VORLAGEN' }
+  return deliverLead(
+    { provider, mailer },
+    {
       kind: 'download',
       locale,
       address: { Email: email },
-      notes: { Kennzeichnung: 'DOWNLOAD-VORLAGEN' },
+      notes,
       consent: { privacy: true },
-    })
-    return Response.json({ ok: true, receiptId: receipt.recordId }, { status: 201 })
-  } catch {
-    return leadResponse('provider_error')
-  }
+      source,
+    },
+    () =>
+      buildLeadMail({
+        kind: 'download',
+        locale,
+        contact: { email },
+        sections: [sectionFromNotes('Anfrage', notes)],
+        source,
+      }),
+  )
 }
 
 export async function POST(request: Request) {
-  return handleDownloads(request, createOnOfficeProvider())
+  return handleDownloads(request, createOnOfficeProvider(), createLeadMailer())
 }

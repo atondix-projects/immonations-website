@@ -153,7 +153,7 @@ export default async function TestimonialsPage({
           <p className="text-brand-700 text-[11px] font-semibold tracking-[0.22em] uppercase md:text-xs">
             {t('eyebrow')}
           </p>
-          <h1 className="hyphens-headline mx-auto mt-5 max-w-[20ch] font-serif text-[2.8rem] leading-[0.98] font-medium tracking-[-0.035em] text-balance md:text-[4.25rem] lg:text-[4.6rem]">
+          <h1 className="hyphens-headline mx-auto mt-5 max-w-[20ch] font-serif text-[2.5rem] leading-[0.98] font-medium tracking-[-0.035em] text-balance sm:text-[2.8rem] md:text-[4.25rem] lg:text-[4.6rem]">
             {t('title')}
           </h1>
           <p className="text-muted-foreground mx-auto mt-6 max-w-[58ch] text-[17px] leading-[1.75] text-pretty">

@@ -1,6 +1,6 @@
 /**
- * When the website tour may offer itself unasked. The card opens on its own at most once
- * per visitor, and only once two things hold:
+ * When the website tour may first offer itself unasked in a tab session (repeats follow
+ * `offer-policy.ts`). The card opens on its own only once two things hold:
  *
  * 1. **Time** — the visitor has spent `MIN_DWELL_MS` on the site (across pages of the tab
  *    session), so a first-second bounce never sees it.

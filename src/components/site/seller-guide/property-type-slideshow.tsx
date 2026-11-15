@@ -65,7 +65,7 @@ export function PropertyTypeSlideshow({
           <p className="text-primary text-[12px] font-semibold tracking-[0.16em] uppercase">
             {labels.eyebrow}
           </p>
-          <h2 className="mt-3 max-w-[18ch] font-serif text-3xl font-semibold tracking-[-0.02em] text-balance md:text-[42px]">
+          <h2 className="max-sm:hyphens-headline mt-3 max-w-[18ch] font-serif text-3xl font-semibold tracking-[-0.02em] text-balance md:text-[42px]">
             {labels.title}
           </h2>
           <p className="text-muted-foreground mt-5 max-w-[54ch] leading-[1.7] text-pretty">

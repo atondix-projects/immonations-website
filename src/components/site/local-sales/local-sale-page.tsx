@@ -213,7 +213,7 @@ export async function LocalSalePage({
                 {t('buyers.intro', { ...vars, count: data.buyerProfiles.length })}
               </p>
             </div>
-            <ul className="grid gap-px bg-neutral-900/10 md:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-px bg-neutral-900/10 md:grid-cols-3">
               {data.buyerProfiles.slice(0, 3).map((profile) => (
                 <li key={profile.id} className="bg-muted/40 flex flex-col gap-2 p-6">
                   <p className="font-serif text-lg leading-snug font-semibold">

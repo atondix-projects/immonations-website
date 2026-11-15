@@ -72,7 +72,7 @@ export default async function DownloadsPage({ params }: { params: Promise<{ loca
       <FreedocsSection />
       <MagazineSection />
       <section id="handbuch" className="border-border bg-muted/45 border-t py-16 md:py-24">
-        <div className="mx-auto grid w-full max-w-[1240px] gap-10 px-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(380px,0.7fr)] lg:items-start lg:gap-16 lg:px-10">
+        <div className="mx-auto grid w-full max-w-[1240px] grid-cols-1 gap-10 px-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(380px,0.7fr)] lg:items-start lg:gap-16 lg:px-10">
           <div className="max-w-[58ch] lg:pt-8">
             <p className="text-primary text-[11px] font-semibold tracking-[0.18em] uppercase">
               {t('handbook.eyebrow')}

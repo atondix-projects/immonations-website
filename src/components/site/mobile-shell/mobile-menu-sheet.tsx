@@ -23,6 +23,7 @@ import type { NavigationHref } from '@/content/navigation'
 import { Link, usePathname } from '@/i18n/navigation'
 import { routing, type Locale } from '@/i18n/routing'
 import { SITE } from '@/lib/seo/site'
+import { useDragDismiss } from '@/lib/use-drag-dismiss'
 import { useSwipe } from '@/lib/use-swipe'
 import { cn } from '@/lib/utils'
 import { FeaturedLink, MENU_FOCUS as FOCUS, MenuSection } from './mobile-menu-sections'
@@ -46,6 +47,8 @@ function isCurrent(href: NavigationHref, pathname: string, params: Record<string
     !wanted || Object.entries(wanted).every(([key, value]) => String(params[key]) === String(value))
   )
 }
+
+const isScrolled = (panel: HTMLElement | null) => (panel?.scrollTop ?? 0) > 4
 
 /** Every destination a group shows on mobile: its featured card plus all section links. */
 const groupLinks = (group: MobileNavigationGroup) => [
@@ -71,8 +74,11 @@ export function MobileMenuSheet({
   const params = useParams() as Record<string, unknown>
   const groups = getMobileNavigation(locale)
   const [activeId, setActiveId] = useState<string | null>(null)
+  // A hairline under the title row once the visible level has scrolled beneath it.
+  const [scrolled, setScrolled] = useState(false)
   const rowRefs = useRef<Record<string, HTMLButtonElement | null>>({})
   const backRef = useRef<HTMLButtonElement | null>(null)
+  const listRef = useRef<HTMLDivElement | null>(null)
   const detailRef = useRef<HTMLDivElement | null>(null)
   const lastOpened = useRef<string | null>(null)
   const active = groups.find((group) => group.id === activeId) ?? null
@@ -83,9 +89,13 @@ export function MobileMenuSheet({
     lastOpened.current = id
     // The level-2 panel is reused across groups; start each one at the top.
     if (detailRef.current) detailRef.current.scrollTop = 0
+    setScrolled(false)
     setActiveId(id)
   }
-  const back = () => setActiveId(null)
+  const back = () => {
+    setScrolled(isScrolled(listRef.current))
+    setActiveId(null)
+  }
 
   // Focus follows the visible level so keyboard and screen-reader users never sit in the hidden one.
   useEffect(() => {
@@ -94,6 +104,13 @@ export function MobileMenuSheet({
   }, [activeId])
 
   const swipe = useSwipe({ onPrev: back, onNext: () => undefined })
+  const drag = useDragDismiss({ sheetSelector: '[data-slot="sheet-content"]', onDismiss: close })
+  const resetDrag = drag.reset
+
+  // Reopened mid-close, the sheet node is reused: clear the offset a dismissing drag left on it.
+  useEffect(() => {
+    if (open) resetDrag()
+  }, [open, resetDrag])
 
   return (
     <Sheet
@@ -110,6 +127,7 @@ export function MobileMenuSheet({
       onOpenChangeComplete={(isOpen) => {
         if (!isOpen) {
           lastOpened.current = null
+          setScrolled(false)
           setActiveId(null)
         }
       }}
@@ -120,49 +138,57 @@ export function MobileMenuSheet({
         showCloseButton={false}
         className="max-h-[85dvh] gap-0 rounded-t-3xl border-t p-0 duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-[side=bottom]:data-ending-style:translate-y-full data-[side=bottom]:data-starting-style:translate-y-full motion-reduce:data-[side=bottom]:data-ending-style:translate-y-0 motion-reduce:data-[side=bottom]:data-starting-style:translate-y-0"
       >
+        {/* Grab zone: handle and title row pull the sheet down to close it. */}
         <div
-          aria-hidden
-          className="mx-auto mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-neutral-300"
-        />
-        <div className="relative flex h-14 shrink-0 items-center pr-2 pl-5">
-          {active ? (
+          data-menu-grab
+          {...drag.handlers}
+          className={cn(
+            'shrink-0 border-b transition-colors duration-200',
+            scrolled ? 'border-border/70' : 'border-transparent',
+            drag.className,
+          )}
+        >
+          <div aria-hidden className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-neutral-300" />
+          <div className="relative flex h-14 items-center pr-2 pl-5">
+            {active ? (
+              <button
+                ref={backRef}
+                type="button"
+                onClick={back}
+                aria-label={t('back')}
+                className={cn(
+                  'text-brand-700 -ml-3 flex h-11 items-center gap-0.5 pr-3 pl-1 text-base font-medium active:opacity-60',
+                  FOCUS,
+                )}
+              >
+                <ChevronLeft className="size-6" aria-hidden />
+                {t('menu')}
+              </button>
+            ) : null}
+            <SheetTitle className={cn('flex-1 text-lg font-semibold', active && 'sr-only')}>
+              {t('menu')}
+            </SheetTitle>
+            {active ? (
+              <p
+                aria-hidden
+                className="pointer-events-none absolute inset-x-24 truncate text-center text-base font-semibold"
+              >
+                {active.label}
+              </p>
+            ) : null}
+            <SheetDescription className="sr-only">{t('menuDescription')}</SheetDescription>
             <button
-              ref={backRef}
               type="button"
-              onClick={back}
-              aria-label={t('back')}
+              onClick={close}
+              aria-label={t('close')}
               className={cn(
-                'text-brand-700 -ml-3 flex h-11 items-center gap-0.5 pr-3 pl-1 text-base font-medium active:opacity-60',
+                'ml-auto grid size-11 shrink-0 place-items-center text-neutral-700 active:scale-95',
                 FOCUS,
               )}
             >
-              <ChevronLeft className="size-6" aria-hidden />
-              {t('menu')}
+              <X className="size-5" aria-hidden />
             </button>
-          ) : null}
-          <SheetTitle className={cn('flex-1 text-lg font-semibold', active && 'sr-only')}>
-            {t('menu')}
-          </SheetTitle>
-          {active ? (
-            <p
-              aria-hidden
-              className="pointer-events-none absolute inset-x-24 truncate text-center text-base font-semibold"
-            >
-              {active.label}
-            </p>
-          ) : null}
-          <SheetDescription className="sr-only">{t('menuDescription')}</SheetDescription>
-          <button
-            type="button"
-            onClick={close}
-            aria-label={t('close')}
-            className={cn(
-              'ml-auto grid size-11 shrink-0 place-items-center text-neutral-700 active:scale-95',
-              FOCUS,
-            )}
-          >
-            <X className="size-5" aria-hidden />
-          </button>
+          </div>
         </div>
         <nav
           aria-label={t('menu')}
@@ -170,9 +196,12 @@ export function MobileMenuSheet({
         >
           {/* Level 1 */}
           <div
+            ref={listRef}
             inert={active ? true : undefined}
+            onScroll={(event) => setScrolled(isScrolled(event.currentTarget))}
             className={cn(
               PANEL,
+              'pt-1',
               active && '-translate-x-[18%] opacity-0 motion-reduce:translate-x-0',
             )}
           >
@@ -221,14 +250,18 @@ export function MobileMenuSheet({
                 )
               })}
             </ul>
-            <QuickActions onNavigate={close} />
-            <LocaleSegment />
+            {/* Shortcuts and language sit at the sheet's foot, clear of the navigation. */}
+            <div className="mt-auto pt-4">
+              <QuickActions onNavigate={close} />
+              <LocaleSegment />
+            </div>
           </div>
 
           {/* Level 2 */}
           <div
             ref={detailRef}
             inert={active ? undefined : true}
+            onScroll={(event) => setScrolled(isScrolled(event.currentTarget))}
             onPointerDown={swipe.handlers.onPointerDown}
             onPointerUp={swipe.handlers.onPointerUp}
             onPointerCancel={swipe.handlers.onPointerCancel}
@@ -276,7 +309,7 @@ function QuickActions({ onNavigate }: { onNavigate: () => void }) {
   const tile =
     'border-border/70 bg-card active:bg-muted flex min-h-16 flex-col items-center justify-center gap-1 rounded-2xl border px-1 text-[13px] font-medium transition-colors'
   return (
-    <div className="mt-4 grid grid-cols-3 gap-2.5">
+    <div className="grid grid-cols-3 gap-2.5">
       <Link href="/contact" onClick={onNavigate} className={cn(tile, FOCUS)}>
         <Mail className="text-brand-700 size-5" aria-hidden />
         {t('quickContact')}

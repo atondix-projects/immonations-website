@@ -1,5 +1,9 @@
 import { isSpamName } from '@/lib/forms/content-filter'
 import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
+import { deliverLead } from '@/lib/leads/deliver'
+import { buildLeadMail, sectionFromNotes } from '@/lib/leads/lead-mail'
+import { parseLeadSource } from '@/lib/leads/lead-source'
+import { createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
 import { createOnOfficeProvider } from '@/lib/onoffice/provider'
 import type { OnOfficeProvider } from '@/lib/onoffice/types'
 
@@ -17,7 +21,11 @@ function validEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
 }
 
-export async function handleHandbook(request: Request, provider: OnOfficeProvider | null) {
+export async function handleHandbook(
+  request: Request,
+  provider: OnOfficeProvider | null,
+  mailer: LeadMailer | null = null,
+) {
   const guarded = await readGuardedJson(request, 'handbook')
   if ('error' in guarded) return leadResponse(guarded.error)
   const input = guarded.data
@@ -35,25 +43,33 @@ export async function handleHandbook(request: Request, provider: OnOfficeProvide
   ) {
     return leadResponse('invalid')
   }
-  if (!provider) return leadResponse('not_configured')
 
-  try {
-    const receipt = await provider.submitLead({
+  const source = parseLeadSource(input.source)
+  const notes = {
+    Kennzeichnung: 'HANDBUCH',
+    Situation: SITUATIONS[situation as keyof typeof SITUATIONS],
+  }
+  return deliverLead(
+    { provider, mailer },
+    {
       kind: 'handbook',
       locale,
       address: { Name: name, Email: email },
-      notes: {
-        Kennzeichnung: 'HANDBUCH',
-        Situation: SITUATIONS[situation as keyof typeof SITUATIONS],
-      },
+      notes,
       consent: { privacy: true },
-    })
-    return Response.json({ ok: true, receiptId: receipt.recordId }, { status: 201 })
-  } catch {
-    return leadResponse('provider_error')
-  }
+      source,
+    },
+    () =>
+      buildLeadMail({
+        kind: 'handbook',
+        locale,
+        contact: { name, email },
+        sections: [sectionFromNotes('Anfrage', notes)],
+        source,
+      }),
+  )
 }
 
 export async function POST(request: Request) {
-  return handleHandbook(request, createOnOfficeProvider())
+  return handleHandbook(request, createOnOfficeProvider(), createLeadMailer())
 }

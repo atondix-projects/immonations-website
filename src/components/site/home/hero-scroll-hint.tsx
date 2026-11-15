@@ -7,8 +7,8 @@ import { motion, useScroll, useTransform } from 'motion/react'
 const FADE_DISTANCE = 160
 
 /**
- * Scroll cue at the foot of the pinned hero. The hero pins for 180svh while the house
- * builds, so without a cue the first screen reads as the whole page. Decorative only:
+ * Scroll cue at the foot of the pinned hero. The hero pins for 220svh while the mark
+ * docks and the house builds, so without a cue the first screen reads as the whole page. Decorative only:
  * the content below is reachable by ordinary scrolling and keyboard navigation.
  */
 export function HeroScrollHint({ label }: { label: string }) {

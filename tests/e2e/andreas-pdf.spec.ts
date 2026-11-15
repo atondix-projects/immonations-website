@@ -632,6 +632,8 @@ test('PDF-T-03 keeps an unconfigured valuation request distinguishable', async (
         firstName: 'PDF',
         lastName: 'Test',
         email: 'pdf-test@example.com',
+        // Required since 1.11.2026: the valuation is followed up by phone.
+        phone: '0911 123456',
         consent: 'yes',
       },
     },

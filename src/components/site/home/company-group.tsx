@@ -25,7 +25,7 @@ export async function CompanyGroup({ compact = false }: { compact?: boolean }) {
               <ImmonationMark className="h-5 shrink-0" />
               <span className={EYEBROW}>{t('eyebrow')}</span>
             </span>
-            <h3 className="max-w-[18ch] font-serif text-[1.625rem] leading-[1.12] font-semibold tracking-[-0.02em] text-balance sm:text-3xl md:text-[40px]">
+            <h3 className="max-sm:hyphens-headline max-w-[18ch] font-serif text-[1.625rem] leading-[1.12] font-semibold tracking-[-0.02em] text-balance sm:text-3xl md:text-[40px]">
               {t('title')}
             </h3>
           </div>

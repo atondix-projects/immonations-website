@@ -1,5 +1,9 @@
 import { isSpamName, isSpamText } from '@/lib/forms/content-filter'
 import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
+import { deliverLead } from '@/lib/leads/deliver'
+import { buildLeadMail, sectionFromNotes } from '@/lib/leads/lead-mail'
+import { parseLeadSource } from '@/lib/leads/lead-source'
+import { createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
 import { createOnOfficeProvider } from '@/lib/onoffice/provider'
 import type { OnOfficeProvider } from '@/lib/onoffice/types'
 
@@ -31,7 +35,11 @@ function isKey<T extends object>(table: T, value: string): value is Extract<keyo
   return Object.hasOwn(table, value)
 }
 
-export async function handleReferral(request: Request, provider: OnOfficeProvider | null) {
+export async function handleReferral(
+  request: Request,
+  provider: OnOfficeProvider | null,
+  mailer: LeadMailer | null = null,
+) {
   const guarded = await readGuardedJson(request, 'referral')
   if ('error' in guarded) return leadResponse(guarded.error)
   const input = guarded.data
@@ -59,28 +67,36 @@ export async function handleReferral(request: Request, provider: OnOfficeProvide
   ) {
     return leadResponse('invalid')
   }
-  if (!provider) return leadResponse('not_configured')
 
-  try {
-    const receipt = await provider.submitLead({
+  const source = parseLeadSource(input.source)
+  const notes = {
+    Kennzeichnung: 'TIPPGEBER',
+    Objektart: PROPERTY_TYPES[propertyType],
+    'Ort / PLZ': location,
+    Zeitrahmen: TIMELINES[timeline],
+    ...(note ? { Hinweis: note } : {}),
+  }
+  return deliverLead(
+    { provider, mailer },
+    {
       kind: 'referral',
       locale,
       address: { Name: name, Email: email, Telefon1: phone },
-      notes: {
-        Kennzeichnung: 'TIPPGEBER',
-        Objektart: PROPERTY_TYPES[propertyType],
-        'Ort / PLZ': location,
-        Zeitrahmen: TIMELINES[timeline],
-        ...(note ? { Hinweis: note } : {}),
-      },
+      notes,
       consent: { privacy: true, ownerInformed: true },
-    })
-    return Response.json({ ok: true, receiptId: receipt.recordId }, { status: 201 })
-  } catch {
-    return leadResponse('provider_error')
-  }
+      source,
+    },
+    () =>
+      buildLeadMail({
+        kind: 'referral',
+        locale,
+        contact: { name, email, phone },
+        sections: [sectionFromNotes('Empfehlung', notes)],
+        source,
+      }),
+  )
 }
 
 export async function POST(request: Request) {
-  return handleReferral(request, createOnOfficeProvider())
+  return handleReferral(request, createOnOfficeProvider(), createLeadMailer())
 }

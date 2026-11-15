@@ -1,3 +1,5 @@
+import type { LeadSource } from '@/lib/leads/lead-source'
+
 export type EstateStatus = 'available' | 'reserved'
 
 export type EstateListing = {
@@ -41,6 +43,8 @@ export type OnOfficeLeadInput = {
   estate?: Readonly<Record<string, string>>
   notes: Readonly<Record<string, string>>
   consent: Readonly<Record<string, boolean>>
+  /** Seite, Referrer und UTM-Parameter — vom Server geprüft (`parseLeadSource`). */
+  source?: LeadSource
 }
 
 export type LeadReceipt = {
