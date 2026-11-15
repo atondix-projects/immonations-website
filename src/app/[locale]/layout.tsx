@@ -98,7 +98,7 @@ export default async function LocaleLayout({
           }}
         />
       </head>
-      <body className="bg-background text-foreground flex min-h-full flex-col">
+      <body className="bg-background text-foreground flex min-h-full flex-col [&:has([data-mobile-menu])_[data-slot=sheet-overlay]]:backdrop-filter-none">
         <NextIntlClientProvider messages={messages}>
           <JsonLd data={organization({ locale, url: SITE.url, name: SITE.name })} />
           <JsonLd data={website({ locale, url: SITE.url, name: SITE.name })} />

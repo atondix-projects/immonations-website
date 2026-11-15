@@ -91,6 +91,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: '/images/references/:reference/cover-:width-:hash.avif',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
         source: '/fonts/source-serif-4/v1/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
