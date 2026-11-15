@@ -1063,6 +1063,19 @@
       "doubleOptIn": "Before any mailing goes out you confirm your email address via double opt-in."
     }
   },
+  "NotFound": {
+    "metaTitle": "Page not found",
+    "eyebrow": "Error 404",
+    "title": "This page does not exist (any more).",
+    "text": "The address may have been mistyped, or the page has moved. Everything important is one step from the home page – or go straight to one of these.",
+    "home": "Go to the home page",
+    "linksLabel": "More destinations",
+    "links": {
+      "valuation": "Free valuation",
+      "contact": "Get in touch",
+      "sitemap": "All pages at a glance"
+    }
+  },
   "ThankYou": {
     "valuation": {
       "metadata": {
@@ -6024,7 +6037,7 @@
     "menuDescription": "All sections of the website, quick actions and the language switch.",
     "back": "Back to menu",
     "quickContact": "Contact",
-    "quickAppointment": "Book a call",
+    "quickAppointment": "Request a call",
     "language": "Language",
     "currentPage": "Current page"
   },

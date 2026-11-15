@@ -36,7 +36,11 @@ describe('Andreas PDF contracts', () => {
       .filter((file) => /<main[ >]/.test(readFileSync(file, 'utf-8')))
       .map((file) => relative(ROOT, file).split(sep).join('/'))
 
-    expect(offenders).toEqual(['src/app/[locale]/layout.tsx'])
+    // `global-not-found.tsx` bypasses the layout (it serves unmatched URLs) and so owns its
+    // own document, including the single <main> of that page.
+    expect(offenders.sort()).toEqual(
+      ['src/app/[locale]/layout.tsx', 'src/app/global-not-found.tsx'].sort(),
+    )
   })
 
   it('PDF-R4-A2 removes Dream Living from every public surface', () => {
