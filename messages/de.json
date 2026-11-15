@@ -1063,6 +1063,19 @@
       "doubleOptIn": "Vor dem Versand von Mailings bestätigen Sie Ihre E-Mail-Adresse per Double-Opt-in."
     }
   },
+  "NotFound": {
+    "metaTitle": "Seite nicht gefunden",
+    "eyebrow": "Fehler 404",
+    "title": "Diese Seite gibt es nicht (mehr).",
+    "text": "Vielleicht wurde die Adresse falsch eingegeben oder die Seite ist umgezogen. Von der Startseite aus finden Sie alles Wichtige – oder Sie gehen direkt zu einem dieser Ziele.",
+    "home": "Zur Startseite",
+    "linksLabel": "Weitere Ziele",
+    "links": {
+      "valuation": "Kostenlose Bewertung",
+      "contact": "Kontakt aufnehmen",
+      "sitemap": "Alle Seiten im Überblick"
+    }
+  },
   "ThankYou": {
     "valuation": {
       "metadata": {
@@ -6030,7 +6043,7 @@
     "menuDescription": "Alle Bereiche der Website, Schnellzugriffe und Sprachwahl.",
     "back": "Zurück zum Menü",
     "quickContact": "Kontakt",
-    "quickAppointment": "Termin buchen",
+    "quickAppointment": "Termin anfragen",
     "language": "Sprache",
     "currentPage": "Aktuelle Seite"
   },
