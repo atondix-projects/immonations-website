@@ -465,6 +465,17 @@
   body {
     @apply bg-background text-foreground selection:bg-brand-200 antialiased selection:text-neutral-900;
   }
+  /*
+   * Phones only (below `sm`): last resort for a word wider than its box (German compounds
+   * in large headings, raw URLs). It wraps instead of widening the page, which would push
+   * the fixed header and action bar off-screen. Headings that need it hyphenate first
+   * (`max-sm:hyphens-headline`); wider screens keep their typography untouched.
+   */
+  @media (width < 40rem) {
+    body {
+      overflow-wrap: break-word;
+    }
+  }
   html {
     @apply font-sans motion-safe:scroll-smooth;
   }
@@ -552,19 +563,18 @@
   }
 }
 
-@layer utilities {
-  /*
-   * Überschriften: Trennung nur, wenn ein Wort sonst wirklich zu breit wird.
-   * `hyphens-auto` allein trennt auch kurze Wörter und Eigennamen ("Nürn-berg",
-   * "Er-langen"). Mit der Zeichen-Untergrenze bleiben Orts- und Alltagswörter
-   * ganz, während lange Komposita ("Wohnflächenberechnung") weiter umbrechen.
-   * Ältere Browser ohne `hyphenate-limit-chars` fallen auf `hyphens: auto` zurück.
-   */
-  .hyphens-headline {
-    hyphens: auto;
-    hyphenate-limit-chars: 14 5 4;
-    -webkit-hyphenate-limit-before: 5;
-    -webkit-hyphenate-limit-after: 4;
-    -webkit-hyphenate-limit-lines: 2;
-  }
+/*
+ * Überschriften: Trennung nur, wenn ein Wort sonst wirklich zu breit wird.
+ * `hyphens-auto` allein trennt auch kurze Wörter und Eigennamen ("Nürn-berg",
+ * "Er-langen"). Mit der Zeichen-Untergrenze bleiben Orts- und Alltagswörter
+ * ganz, während lange Komposita ("Wohnflächenberechnung") weiter umbrechen.
+ * Ältere Browser ohne `hyphenate-limit-chars` fallen auf `hyphens: auto` zurück.
+ * Als `@utility` registriert, damit Varianten greifen (`max-sm:hyphens-headline`).
+ */
+@utility hyphens-headline {
+  hyphens: auto;
+  hyphenate-limit-chars: 14 5 4;
+  -webkit-hyphenate-limit-before: 5;
+  -webkit-hyphenate-limit-after: 4;
+  -webkit-hyphenate-limit-lines: 2;
 }

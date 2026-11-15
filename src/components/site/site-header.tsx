@@ -116,7 +116,10 @@ export function SiteHeader({ navFallback }: { navFallback: ReactNode }) {
         </div>
         <div className="relative z-10 flex items-center justify-self-end xl:gap-2.5">
           {/* Below lg the phone is a plain link; min-h-11 keeps the 44px touch target. */}
-          <HeaderPhoneLink light={darkTone} className="min-h-11 text-sm lg:hidden" />
+          <HeaderPhoneLink
+            light={darkTone}
+            className="min-h-11 text-sm max-[359px]:min-w-11 max-[359px]:justify-center lg:hidden"
+          />
           <HeaderCallButton light={darkTone} compact={compact} className="hidden xl:inline-flex" />
           <Link
             href="/property-valuation"

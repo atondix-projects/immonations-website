@@ -26,9 +26,13 @@ export function HeaderPhoneLink({ light, className }: { light: boolean; classNam
     >
       <Phone
         aria-hidden="true"
-        className={cn('size-3.5 shrink-0', light ? 'text-white/80' : 'text-brand-700')}
+        className={cn(
+          'size-3.5 shrink-0 max-[359px]:size-5',
+          light ? 'text-white/80' : 'text-brand-700',
+        )}
       />
-      <span>{SITE.contact.phoneDisplay}</span>
+      {/* Under 360px the logo leaves no room for the number: the icon alone stays tappable. */}
+      <span className="max-[359px]:sr-only">{SITE.contact.phoneDisplay}</span>
     </a>
   )
 }

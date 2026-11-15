@@ -36,7 +36,7 @@ export function generateStaticParams() {
 const CONTAINER = 'mx-auto w-full max-w-[1240px] px-6 lg:px-10'
 const EYEBROW = 'text-primary text-[13px] font-semibold uppercase tracking-[0.22em]'
 const SECTION_TITLE =
-  'font-serif text-4xl font-semibold tracking-[-0.025em] leading-[1.05] text-balance md:text-[58px]'
+  'max-sm:hyphens-headline font-serif text-4xl font-semibold tracking-[-0.025em] leading-[1.05] text-balance md:text-[58px]'
 
 function ListingFacts({
   listing,
@@ -163,7 +163,7 @@ export default async function BuyPage({ params }: { params: Promise<{ locale: st
 
       <section id="angebote" className="bg-background scroll-mt-24 py-16 md:py-24">
         <div className={CONTAINER}>
-          <div className="mb-12 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-start">
+          <div className="mb-12 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_auto] lg:items-start">
             <div className="flex max-w-[760px] flex-col gap-4">
               <span className={EYEBROW}>{t('eyebrow')}</span>
               <h2 className={SECTION_TITLE}>{tListing('overviewTitle')}</h2>

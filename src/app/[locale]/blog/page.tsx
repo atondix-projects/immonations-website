@@ -172,7 +172,7 @@ export default async function BlogIndexPage({ params }: { params: Promise<{ loca
           <h2 className="mt-3 font-serif text-3xl font-semibold tracking-[-0.02em] text-balance md:text-[40px]">
             {t('categories.title')}
           </h2>
-          <ul className="mt-10 grid gap-px bg-neutral-900/10 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid grid-cols-1 gap-px bg-neutral-900/10 md:grid-cols-2 lg:grid-cols-3">
             {categories.map((category) => {
               const Icon = CATEGORY_ICONS[category.id]
               return (
@@ -188,7 +188,7 @@ export default async function BlogIndexPage({ params }: { params: Promise<{ loca
                         aria-hidden="true"
                       />
                     </div>
-                    <h3 className="mt-9 font-serif text-2xl font-semibold text-balance">
+                    <h3 className="max-sm:hyphens-headline mt-9 font-serif text-2xl font-semibold text-balance">
                       {category.title}
                     </h3>
                     <p className="text-muted-foreground mt-3 text-sm leading-[1.65] text-pretty">

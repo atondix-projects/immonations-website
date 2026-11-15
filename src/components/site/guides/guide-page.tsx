@@ -89,7 +89,7 @@ export async function GuidePage({ id, locale }: { id: GuideId; locale: GuideLoca
                 id={section.id}
                 className="flex scroll-mt-28 flex-col gap-5"
               >
-                <h2 className="font-serif text-[1.75rem] leading-[1.15] font-medium tracking-[-0.02em] text-balance md:text-[2.1rem]">
+                <h2 className="max-sm:hyphens-headline font-serif text-[1.75rem] leading-[1.15] font-medium tracking-[-0.02em] text-balance md:text-[2.1rem]">
                   {section.heading}
                 </h2>
                 {section.blocks.map((block, index) => (

@@ -187,7 +187,7 @@ export default async function ReferenceDetailPage({
         <div className="mx-auto grid w-full max-w-[1240px] gap-10 px-6 pb-12 lg:grid-cols-[0.86fr_1.14fr] lg:items-end lg:px-10 lg:pb-16">
           <div>
             <p className="text-brand-700 text-sm font-semibold">{copy.eyebrow}</p>
-            <h1 className="hyphens-headline mt-4 max-w-[14ch] font-serif text-[clamp(2.6rem,6vw,5rem)] leading-[1.04] font-semibold tracking-[-0.025em] text-balance">
+            <h1 className="hyphens-headline mt-4 max-w-[14ch] font-serif text-[clamp(2.35rem,6vw,5rem)] leading-[1.04] font-semibold tracking-[-0.025em] text-balance max-sm:max-w-none">
               {reference.title[locale]}
             </h1>
             <p className="text-muted-foreground mt-6 inline-flex items-center gap-2 text-base">

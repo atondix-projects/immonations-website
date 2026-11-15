@@ -64,7 +64,7 @@ export function HandbookRequestForm() {
       </h2>
       <p className="text-muted-foreground mt-3 text-sm leading-relaxed">{t('text')}</p>
 
-      <div className="mt-7 grid gap-5">
+      <div className="mt-7 grid grid-cols-1 gap-5">
         <label className="flex flex-col gap-2 text-sm font-semibold" htmlFor="handbook-name">
           {t('name')}
           <input

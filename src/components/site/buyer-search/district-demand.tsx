@@ -47,7 +47,7 @@ export function DistrictDemandSection({
 
         {/* `grid-flow-row-dense` füllt die Lücke, die eine doppelt breite Stadt sonst am
             Zeilenende hinterlassen würde. */}
-        <div className="mt-12 grid grid-flow-row-dense gap-px border border-white/10 bg-white/10 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
+        <div className="mt-12 grid grid-flow-row-dense grid-cols-1 gap-px border border-white/10 bg-white/10 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
           {cities.map((group) => {
             // Lange Listen bekommen mehr Spalten statt einer sehr langen Spalte: ab elf
             // Stadtteilen zwei, ab 31 (Nürnberg) die volle Breite mit drei.

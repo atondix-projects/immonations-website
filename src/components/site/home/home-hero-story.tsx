@@ -238,7 +238,7 @@ export function HomeHeroStory() {
                 id={titleId}
                 title={t('seller.title')}
                 reduceMotion={reduceMotion}
-                className="text-[length:clamp(2.1rem,min(3.8vw,6.2svh),3.75rem)] leading-[1.08]"
+                className="text-[length:clamp(min(2.1rem,9.4vw),min(3.8vw,6.2svh),3.75rem)] leading-[1.08]"
               />
               <motion.p
                 className="max-w-[48ch] text-[17px] leading-[1.55] text-white lg:text-neutral-300 xl:text-lg"

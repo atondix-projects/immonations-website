@@ -142,7 +142,7 @@ export function GlossaryFilter({
                 {group.entries.map((entry) => (
                   <li key={entry.id} className="min-w-0">
                     <article className="hover:border-brand-300 h-full rounded-[10px] border border-neutral-200 bg-white p-6 shadow-[0_1px_2px_rgba(38,36,34,0.04)] transition-colors md:p-7">
-                      <h3 className="min-w-0 font-serif text-[1.2rem] leading-snug font-semibold text-pretty break-words md:text-[1.25rem]">
+                      <h3 className="max-sm:hyphens-headline min-w-0 font-serif text-[1.2rem] leading-snug font-semibold text-pretty break-words md:text-[1.25rem]">
                         {entry.term}
                       </h3>
                       <p className="text-muted-foreground mt-3 text-[15px] leading-[1.7] text-pretty md:text-base">

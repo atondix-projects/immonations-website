@@ -182,7 +182,7 @@ export async function TrustProof() {
             <p className="text-brand-700 text-[11px] font-semibold tracking-[0.2em] uppercase">
               {t('proof.eyebrow')}
             </p>
-            <h2 className="mt-5 max-w-[17ch] font-serif text-[2rem] leading-[1.04] font-medium tracking-[-0.025em] text-balance sm:text-[2.35rem] md:text-[3.35rem]">
+            <h2 className="max-sm:hyphens-headline mt-5 max-w-[17ch] font-serif text-[2rem] leading-[1.04] font-medium tracking-[-0.025em] text-balance sm:text-[2.35rem] md:text-[3.35rem]">
               {t('intro.title')}
             </h2>
           </div>

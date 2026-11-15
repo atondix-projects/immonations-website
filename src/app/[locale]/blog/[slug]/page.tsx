@@ -95,7 +95,7 @@ function createMdxComponents({
   return {
     h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
       <h2
-        className={`${HEADING_SCROLL_MARGIN} mt-14 mb-4 font-serif text-[1.9rem] leading-[1.15] font-medium tracking-[-0.02em] text-balance first:mt-0 md:text-[2.25rem]`}
+        className={`${HEADING_SCROLL_MARGIN} max-sm:hyphens-headline mt-14 mb-4 font-serif text-[1.9rem] leading-[1.15] font-medium tracking-[-0.02em] text-balance first:mt-0 md:text-[2.25rem]`}
         {...props}
       />
     ),

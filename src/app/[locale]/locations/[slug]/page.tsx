@@ -121,7 +121,7 @@ export default async function LocationPage({
 
       <section className="py-14 md:py-18">
         <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
-          <ul className="grid gap-px bg-neutral-900/10 md:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-px bg-neutral-900/10 md:grid-cols-3">
             {location.localFocus.map((item) => (
               <li key={item} className="bg-background flex min-h-28 items-start gap-3 p-6">
                 <span className="bg-brand-100 text-primary mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full">

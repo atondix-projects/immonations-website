@@ -54,7 +54,7 @@ export function CatalogPage({
         <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
           <div
             className={cn(
-              'border-border grid gap-px border bg-neutral-900/10',
+              'border-border grid grid-cols-1 gap-px border bg-neutral-900/10',
               cardGridColumns(sections.length),
             )}
           >
@@ -69,10 +69,10 @@ export function CatalogPage({
                 <span className="text-brand-700 font-mono text-xs tabular-nums">
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <h2 className="mt-6 font-serif text-2xl leading-tight font-semibold text-balance">
+                <h2 className="max-sm:hyphens-headline mt-6 font-serif text-2xl leading-tight font-semibold text-balance">
                   {section.title}
                 </h2>
-                <p className="text-muted-foreground mt-4 max-w-[62ch] text-[15px] leading-[1.75]">
+                <p className="text-muted-foreground mt-4 max-w-[62ch] text-[15px] leading-[1.75] break-words">
                   {section.text}
                 </p>
                 {section.href ? (

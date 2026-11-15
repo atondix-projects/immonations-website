@@ -148,8 +148,8 @@ export function MarketOverviewPage({ locale }: { locale: Locale }) {
 
       <section data-market-factors className="py-16 md:py-24">
         <div className={CONTAINER}>
-          <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-end lg:gap-20">
-            <h2 className="max-w-[19ch] font-serif text-[2.35rem] leading-[1.04] font-medium tracking-[-0.025em] text-balance md:text-[3.2rem]">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-end lg:gap-20">
+            <h2 className="max-sm:hyphens-headline max-w-[19ch] font-serif text-[2.35rem] leading-[1.04] font-medium tracking-[-0.025em] text-balance md:text-[3.2rem]">
               {copy.factors.title}
             </h2>
             <p className="text-muted-foreground max-w-[64ch] text-[17px] leading-[1.75] text-pretty">
@@ -183,8 +183,8 @@ export function MarketOverviewPage({ locale }: { locale: Locale }) {
 
       <section className="border-border bg-muted/45 border-y py-16 md:py-24">
         <div className={CONTAINER}>
-          <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-end lg:gap-20">
-            <h2 className="max-w-[20ch] font-serif text-[2.35rem] leading-[1.04] font-medium tracking-[-0.025em] text-balance md:text-[3.2rem]">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-end lg:gap-20">
+            <h2 className="max-sm:hyphens-headline max-w-[20ch] font-serif text-[2.35rem] leading-[1.04] font-medium tracking-[-0.025em] text-balance md:text-[3.2rem]">
               {copy.sellerPath.title}
             </h2>
             <p className="text-muted-foreground max-w-[64ch] text-[17px] leading-[1.75] text-pretty">
@@ -288,7 +288,7 @@ function SectionHeading({
       ) : null}
       <h2
         className={cn(
-          'max-w-[24ch] font-serif text-[2.2rem] leading-[1.06] font-medium tracking-[-0.025em] text-balance md:text-[3rem]',
+          'max-sm:hyphens-headline max-w-[24ch] font-serif text-[2.2rem] leading-[1.06] font-medium tracking-[-0.025em] text-balance md:text-[3rem]',
           eyebrow && 'mt-4',
         )}
       >

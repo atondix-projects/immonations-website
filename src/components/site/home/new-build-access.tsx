@@ -211,7 +211,7 @@ function NewBuildHero({
           <ImmonationMark className="h-5 shrink-0" />
           <span className={`${EYEBROW} text-brand-300`}>{eyebrow}</span>
         </span>
-        <h2 className="mt-4 max-w-[20ch] font-serif text-[2rem] leading-[1.06] font-medium tracking-[-0.025em] text-balance sm:text-[2.35rem] md:text-[3rem]">
+        <h2 className="max-sm:hyphens-headline mt-4 max-w-[20ch] font-serif text-[2rem] leading-[1.06] font-medium tracking-[-0.025em] text-balance sm:text-[2.35rem] md:text-[3rem]">
           {title}
         </h2>
         <p className="mt-5 max-w-[48ch] text-[17px] leading-[1.7] text-pretty text-neutral-300">
