@@ -40,7 +40,7 @@ Performance-Fortsetzung 2026-11-14: Exakte Font-Dateien gezielt priorisiert und 
 Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorhandenen Inhalts abgeschlossen; 426 Tests, Build (521 Seiten/Endpunkte), 276-URL-HTTP-Korpus, strenger Link-/HTML-Audit und 16 HTTP-Prüfungen bestanden. Mietverwaltung ist auf Nutzerentscheidung kein SEO-Ziel; entfernte Endpunkte liefern 410. Aktuelle Abnahmegrenzen und Releasebelege: [Initial-Launch SEO](docs/seo-2026/LAUNCH-RESULT.md).
 
 - [x] Commit, push, merge and deploy the initial-launch SEO changes to the customer demo. PR #19 merged; code d2fe32b deployed through the existing site service; CI (404 tests + 235 browser tests) and all 276 live canonical URLs verified. Demo stays noindex; unrelated local work preserved. See [release evidence](docs/seo-2026/LAUNCH-RESULT.md).
-- [ ] At the later main-domain launch, validate apex/WWW redirects, remaining archive mappings (`/neubauprojekt-brunn` → `/de#neubau` is built, 2026-11-17; `/partner` and `/unsere-partner` go to the partner section, not to `/partnermakler` — which page/anchor is still to be named), official rich-results eligibility and Search Console/Bing submission. Local checks from `docs/seo-2026/local-seo-prelaunch.md`: confirm GBP data and holiday hours; add the office Place ID to the directions link only once verified. Repository policy forbids deploy keys; configure an organization-approved GitHub authentication method for future unattended deploys. Publication evidence for eight videos remains necessary before restoring their VideoObject markup.
+- [ ] At the later main-domain launch, validate apex/WWW redirects, archive mappings (all decided and built 2026-11-17: `/neubauprojekt-brunn` → `/de#neubau`, `/partner` and `/unsere-partner` → `/de/ueber`; no row in `docs/seo/weiterleitungen-altseite.csv` is `OFFEN` any more), official rich-results eligibility and Search Console/Bing submission. Local checks from `docs/seo-2026/local-seo-prelaunch.md`: confirm GBP data and holiday hours; add the office Place ID to the directions link only once verified. Repository policy forbids deploy keys; configure an organization-approved GitHub authentication method for future unattended deploys. Publication evidence for eight videos remains necessary before restoring their VideoObject markup.
 
 ### Business, content, rights, and legal
 
@@ -367,9 +367,8 @@ person can close. Run `python scripts/content-governance-report.py` for the curr
   - [x] **Staging page decisions** (owner, 2026-11-17): the "Innenarchitektin" exists and is named
     again in `StagingPage.honesty` (DE + EN); the three held-back clips (Vogelherdstraße, An den
     Hausäckern, Carl-Benz-Straße) stay out; "Entenberg" is correct.
-  - [ ] **Notary letterhead in the proof clip.** In `videos/notary/notarial-records.mp4` the
-    letterhead of the notary office (name, address, phone) is legible for ~0.3 s at 12.0 s.
-    Decide: blur that window, or accept it.
+  - [x] **Notary letterhead in the proof clip** — legible for ~0.3 s at 12.0 s in
+    `videos/notary/notarial-records.mp4`; accepted as it is (owner, 2026-11-17).
   - [x] **Bylines stay editorial** — "Immonation Redaktion" / "Immonation Editorial" is the decided
     byline (owner, 2026-09-23); the governance report now only flags a missing author.
 - [x] Reconcile the source asset manifest with `assets/media-library/`. The governance report
@@ -427,13 +426,12 @@ written.
   - [x] Phase B review → publish: 14 pages live (sitemap, `llms.txt`, city-hub and cross-city
     links); review fixes 2026-09-22 (15 static pathnames, texts server-only, three unbacked
     claims removed, land-specific process/CTA).
-  - [ ] Grundstück Forchheim stays hidden until a Bodenrichtwert range for Forchheim is sourced.
-    Found 2026-11-17: the official list of the Gutachterausschuss Landkreis Forchheim (Stichtag
-    01.01.2026, lra-fo.de, "Bodenrichtwerte 2026") gives Wohnbauland in the Stadt Forchheim from
-    240 €/m² (Sigritzau) to 1,115 €/m² (Altstadt), erschließungsbeitragsfrei. The list states
-    that any publication, even of excerpts, needs the committee's written consent. Open: decide
-    whether a min–max range may be shown (or ask the committee), then write the local text.
-    Otherwise the page is dropped (owner, 2026-11-17).
+  - [x] Grundstück Forchheim published (2026-11-17). Range 240–1,115 €/m² for Wohnbauland in the
+    Stadt Forchheim from the official list of the Gutachterausschuss Landkreis Forchheim
+    (Stichtag 01.01.2026, lra-fo.de), now also a row on `/bodenrichtwert`; local text in
+    `src/content/local-sales/copy.ts`. The list reserves publication, even of excerpts, to the
+    committee's written consent; the owner chose to show the min–max range with the source, as
+    for the other cities (2026-11-17). Re-check at the next Stichtag (01.01.2028).
   - [x] Phase C: 9 cornerstone guides (G1–G9) live, byline "Immonation Redaktion" on all 16 guides;
     `/nische/erbfall`, `/nische/trennung`, `/nische/kapitalanlage` defer to their guides (canonical,
     guide link, no Service schema) and the situations hub links the guides directly.
@@ -480,7 +478,8 @@ with `JobPosting` JSON-LD; copy in `CareersPage`, records in `src/lib/content/jo
 ## P2 — product decisions (taken 2026-09-03)
 
 All four were decided on 2026-09-03. They are now scoped work, not open questions. None should
-start before the P0 blockers they depend on are closed.
+start before the P0 blockers they depend on are closed. 2026-11-17: deferred for now; whether
+each one has to ship before launch is to be decided before launch (owner).
 
 - [ ] **Build the Immonation Assistant, full version with lead capture.** Status 2026-11-17: the
   guarded assistant itself is built (`/api/chat`, `src/lib/chat/`, `docs/chatbot-operations.md`)
@@ -509,7 +508,8 @@ start before the P0 blockers they depend on are closed.
   profiles.
   - Needs a real submission and consent flow — the current download gate validates an address
     and transmits nothing (see P0). Reuse whatever that gap is closed with.
-- [ ] **Give community content a full homepage section.** Same weight as the marketing and
+- [x] **Dropped (owner, 2026-11-17): the homepage stays as it is** — the link to `/engagement`
+  is enough. Original plan: **Give community content a full homepage section.** Same weight as the marketing and
   testimonial sections, drawing on `/engagement` (Uganda donation, TSV Zirndorf sponsorship —
   releases filed 2026-09-03).
   - Watch the conversion path: the homepage already runs long, so verify the valuation

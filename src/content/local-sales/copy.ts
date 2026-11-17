@@ -151,6 +151,18 @@ const LOCAL_SALE_COPY: Partial<
         'For flats too, Forchheim is the most affordable of our five markets. The city centre, Jägersburg and Buckenhofen are at the top, Süd, Reuth-West and Bammersdorf at the bottom. The gap to Erlangen makes Forchheim attractive for owner-occupiers and investors alike, who get more space for their money there. We have already sold a condominium in Buckenhofen; what drives the price is the location within the town, the condition of the flat and the common property, and complete owners’ association documents.',
     },
   },
+  // Spanne und Lagen aus der Bodenrichtwertliste des Gutachterausschusses Landkreis Forchheim,
+  // Stichtag 01.01.2026 (Wohnbauflächen, erschließungsbeitragsfrei). Freigegeben 2026-11-17.
+  'land-forchheim': {
+    de: {
+      localText:
+        'Bei Grundstücken liegen die Forchheimer Lagen weiter auseinander als bei Häusern und Wohnungen. Am oberen Ende der Bodenrichtwerte stehen Altstadt und Stadtmitte, am unteren die dörflich geprägten Ortsteile Sigritzau und Serlbach; Wohngebiete wie Burk, Reuth, Buckenhofen oder Kersbach liegen dazwischen. Der Richtwert gilt für unbebautes, erschlossenes Bauland für Ein- und Zweifamilienhäuser. Was Ihr Grundstück tatsächlich erzielt, entscheiden Baurecht, Zuschnitt, Erschließung und eine mögliche Teilung. Wir klären diese Punkte vor dem Marktstart und bieten Ihr Grundstück Bauherren wie Bauträgern aus Forchheim und dem Raum Erlangen an.',
+    },
+    en: {
+      localText:
+        'For plots, Forchheim’s locations are further apart than for houses and flats. The old town and the town centre are at the top of the standard land values, the village-like districts of Sigritzau and Serlbach at the bottom; residential areas such as Burk, Reuth, Buckenhofen or Kersbach lie in between. The standard value applies to vacant, serviced building land for single- and two-family homes. What your plot actually achieves depends on building rights, shape, utilities and possible subdivision. We clarify these points before marketing starts and offer your plot to self-builders and developers from Forchheim and the Erlangen area.',
+    },
+  },
 }
 
 /** Freigegebener lokaler Text einer Seite, oder `null`, solange keiner vorliegt. Nur serverseitig. */

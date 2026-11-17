@@ -358,7 +358,8 @@ function staticRecord(definition: StaticRouteDefinition): RouteRecord {
  * Veröffentlichungsschranke in `localSaleReadiness` bestehen.
  */
 export const PUBLISHED_LOCAL_SALES: readonly LocalSalePage['id'][] = [
-  // Freigegeben 2026-09-22 (Texte geprüft). Grundstück Forchheim fehlt: keine Bodenrichtwerte.
+  // Freigegeben 2026-09-22 (Texte geprüft). Grundstück Forchheim folgt 2026-11-17 mit der
+  // Bodenrichtwertliste des Gutachterausschusses Landkreis Forchheim (Stichtag 01.01.2026).
   'house-nuernberg',
   'apartment-nuernberg',
   'land-nuernberg',
@@ -373,6 +374,7 @@ export const PUBLISHED_LOCAL_SALES: readonly LocalSalePage['id'][] = [
   'land-zirndorf',
   'house-forchheim',
   'apartment-forchheim',
+  'land-forchheim',
 ]
 
 /** Lokale Verkaufsseiten als feste Einträge — ihre Pfade stehen einzeln in `PATHNAMES`. */

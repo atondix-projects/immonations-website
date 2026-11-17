@@ -20,8 +20,8 @@
 19;/karriere;Internet Archive (heute 404);/de/karriere;Karriere;eindeutig;Eingebaut (301).
 20;/kontakt/;Internet Archive (heute 404);/de/kontakt;Kontakt;eindeutig;Eingebaut (301).
 21;/neubauprojekt-brunn/;Internet Archive (heute 404);/de#neubau;Startseite, Neubau-Sektion;eindeutig;Eingebaut (301), bestätigt 2026-11-17.
-22;/partner;Internet Archive (heute 404);?;Partner-Sektion;OFFEN;Nicht Partnermakler (Nutzer, 2026-11-17): Ziel ist die Partner-Sektion. Genaue Seite/Anker noch bestätigen.
-23;/unsere-partner;Internet Archive (heute 404);?;Partner-Sektion;OFFEN;Nicht Partnermakler (Nutzer, 2026-11-17): Ziel ist die Partner-Sektion. Genaue Seite/Anker noch bestätigen.
+22;/partner;Internet Archive (heute 404);/de/ueber;Über uns;eindeutig;Eingebaut (301), bestätigt 2026-11-17 (Partner-Sektion auf Über uns, nicht Partnermakler).
+23;/unsere-partner;Internet Archive (heute 404);/de/ueber;Über uns;eindeutig;Eingebaut (301), bestätigt 2026-11-17 (Partner-Sektion auf Über uns, nicht Partnermakler).
 24;/professionelle-mietverwaltung/;Internet Archive (heute 404);410 Gone;Entfallene Seite;entfernt;Wie Nr. 4. Endpunkt ohne Schrägstrich liefert 410 und noindex.
 25;/verkaufte-objekte/;Internet Archive (heute 404);/de/verkauft;Verkaufte Immobilien;eindeutig;Eingebaut (301).
 26;/de/nische/insolvenz;Relaunch-Umzug;/de/immobilie-verkaufen-insolvenz;Meine Situation · Insolvenz;eindeutig;Schon eingerichtet.

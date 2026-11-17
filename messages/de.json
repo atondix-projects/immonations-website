@@ -3862,6 +3862,12 @@
           "min": 300,
           "max": 650,
           "source": "Gutachterausschuss Stadt Schwabach"
+        },
+        {
+          "city": "Forchheim",
+          "min": 240,
+          "max": 1115,
+          "source": "Gutachterausschuss Landkreis Forchheim"
         }
       ]
     },

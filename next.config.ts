@@ -76,6 +76,8 @@ const OLD_SITE_PAGES = [
   { source: '/immobilienmakler-nuernberg-das-sind-wir', destination: '/de/ueber' },
   { source: '/unternehmen', destination: '/de/gruppe' },
   { source: '/neubauprojekt-brunn', destination: '/de#neubau' },
+  { source: '/partner', destination: '/de/ueber' },
+  { source: '/unsere-partner', destination: '/de/ueber' },
   { source: '/immobilienpreise-nuernberg-furth-erlangen', destination: '/de/preisatlas' },
   { source: '/virtuelle-immobilienbesichtigung', destination: '/de/virtuell' },
   { source: '/finanzierung', destination: '/de/finanzierung' },
