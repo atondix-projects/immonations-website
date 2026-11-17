@@ -232,7 +232,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         lede: 'In 15 Minuten wissen Sie, wo Sie stehen: Wir ordnen Ihre Situation ein, geben eine erste Preisorientierung und sagen Ihnen ehrlich, welcher nächste Schritt sinnvoll ist. Kostenlos, unverbindlich und ohne Verkaufsdruck.',
         answer: '',
         description:
-          'Fragen Sie Ihr kostenloses Erstgespräch mit Immonation an: 15 Minuten, vor Ort in Zirndorf, telefonisch oder per Video. Wir melden uns innerhalb eines Werktags mit einem Terminvorschlag.',
+          'Fragen Sie Ihr kostenloses Erstgespräch mit Immonation an: 15 Minuten, vor Ort in Zirndorf, telefonisch oder per Video. Wir melden uns zeitnah mit einem Terminvorschlag.',
         sectionTitles: [],
         sectionTexts: [],
         faq: [
@@ -263,7 +263,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         lede: 'In 15 minutes you will know where you stand: we assess your situation, give you a first indication of price and tell you honestly which next step makes sense. Free of charge, non-binding and without sales pressure.',
         answer: '',
         description:
-          'Request your free initial consultation with Immonation: 15 minutes, on site in Zirndorf, by phone or by video. We get back to you within one working day with a suggested time.',
+          'Request your free initial consultation with Immonation: 15 minutes, on site in Zirndorf, by phone or by video. We get back to you promptly with a suggested time.',
         sectionTitles: [],
         sectionTexts: [],
         faq: [

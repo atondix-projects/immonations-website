@@ -37,7 +37,7 @@ const COPY: Record<'de' | 'en', AppointmentPageCopy> = {
   de: {
     metaTitle: 'Erstgespräch anfragen – kostenlos & unverbindlich | Immonation Nürnberg',
     metaDescription:
-      'Fragen Sie Ihr kostenloses Erstgespräch mit Immonation an: 15 Minuten, vor Ort in Zirndorf, telefonisch oder per Video. Wir melden uns innerhalb eines Werktags mit einem Terminvorschlag.',
+      'Fragen Sie Ihr kostenloses Erstgespräch mit Immonation an: 15 Minuten, vor Ort in Zirndorf, telefonisch oder per Video. Wir melden uns zeitnah mit einem Terminvorschlag.',
     formats: {
       title: 'Wählen Sie, wie wir sprechen',
       columns: { format: 'Format', idealFor: 'Ideal für', duration: 'Dauer' },
@@ -99,7 +99,7 @@ const COPY: Record<'de' | 'en', AppointmentPageCopy> = {
   en: {
     metaTitle: 'Request an initial consultation – free & non-binding | Immonation Nuremberg',
     metaDescription:
-      'Request your free initial consultation with Immonation: 15 minutes, on site in Zirndorf, by phone or by video. We get back to you within one working day with a suggested time.',
+      'Request your free initial consultation with Immonation: 15 minutes, on site in Zirndorf, by phone or by video. We get back to you promptly with a suggested time.',
     formats: {
       title: 'Choose how we talk',
       columns: { format: 'Format', idealFor: 'Ideal for', duration: 'Duration' },

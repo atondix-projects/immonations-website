@@ -460,7 +460,7 @@
       },
       "email": {
         "label": "E-Mail",
-        "note": "Antwort innerhalb eines Werktags"
+        "note": "Wir antworten zeitnah"
       },
       "office": {
         "label": "Büro",
@@ -883,7 +883,7 @@
     },
     "cta": {
       "title": "Jetzt kostenlose Bewertung starten",
-      "text": "In 3 Minuten angefragt — wir melden uns innerhalb eines Werktags mit den nächsten Schritten.",
+      "text": "In 3 Minuten angefragt — wir melden uns zeitnah mit den nächsten Schritten.",
       "primaryLabel": "Bewertung starten",
       "secondaryLabel": "Erstgespräch vereinbaren"
     }
@@ -1056,7 +1056,7 @@
     },
     "request": {
       "title": "Kostenlose Einschätzung anfordern",
-      "text": "Ihre Angaben aus den vorherigen Schritten werden übernommen. Wir rufen Sie innerhalb eines Werktags an und besprechen die Einschätzung mit Ihnen."
+      "text": "Ihre Angaben aus den vorherigen Schritten werden übernommen. Wir rufen Sie zeitnah an und besprechen die Einschätzung mit Ihnen."
     },
     "trust": {
       "headline": "Keine Weitergabe an Dritte, kein Spam, jederzeit widerrufbar.",
@@ -1117,7 +1117,7 @@
       },
       "eyebrow": "Nachricht eingegangen",
       "title": "Vielen Dank für Ihre Nachricht.",
-      "text": "Ihre Anfrage ist bei uns angekommen. Wir melden uns persönlich bei Ihnen – in der Regel innerhalb eines Werktags.",
+      "text": "Ihre Anfrage ist bei uns angekommen. Wir melden uns zeitnah persönlich bei Ihnen.",
       "primary": "Referenzen ansehen",
       "secondary": "Zur Startseite"
     },
@@ -1165,7 +1165,7 @@
     },
     "cta": {
       "title": "Ihre Frage war nicht dabei?",
-      "text": "Rufen Sie an oder starten Sie direkt mit einer kostenlosen Bewertung — wir antworten innerhalb eines Werktags.",
+      "text": "Rufen Sie an oder starten Sie direkt mit einer kostenlosen Bewertung — wir antworten zeitnah.",
       "primaryLabel": "Kostenlose Bewertung",
       "secondaryLabel": "Kontakt aufnehmen"
     }
@@ -2557,7 +2557,7 @@
       "bookingTitle": "Erstgespräch anfragen",
       "bookingText": "15 Minuten, kostenlos und unverbindlich: Wir ordnen Ihre Situation ein und empfehlen die nächsten Schritte — ohne Verkaufsdruck.",
       "bookingCta": "Termin anfragen",
-      "bookingNote": "Wir antworten innerhalb eines Werktags."
+      "bookingNote": "Wir antworten zeitnah."
     },
     "buy": {
       "metaTitle": "Immobilien kaufen in Zirndorf, Nürnberg, Fürth & Erlangen",
@@ -3758,7 +3758,7 @@
     "honesty": {
       "eyebrow": "Unser Anspruch",
       "title": "Mit fachlichem Auge – und mit Augenmaß",
-      "text": "Jede Visualisierung wird kuratiert, bevor sie veröffentlicht wird. Wir entscheiden bewusst, was wir zeigen und was nicht: realistisch, zurückhaltend und passend zu Objekt und Zielgruppe. Eine Visualisierung darf Potenzial zeigen. Sie darf keinen Mangel verdecken und keine Ausstattung suggerieren, die es nicht gibt.",
+      "text": "Jede Visualisierung entsteht gemeinsam mit unserer Innenarchitektin und wird kuratiert, bevor sie veröffentlicht wird. Wir entscheiden bewusst, was wir zeigen und was nicht: realistisch, zurückhaltend und passend zu Objekt und Zielgruppe. Eine Visualisierung darf Potenzial zeigen. Sie darf keinen Mangel verdecken und keine Ausstattung suggerieren, die es nicht gibt.",
       "rulesLabel": "Woran wir uns halten",
       "rules": [
         "Jedes bearbeitete Bild ist eindeutig als Visualisierung gekennzeichnet.",

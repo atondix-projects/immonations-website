@@ -57,7 +57,9 @@ describe('old-site redirects contract', async () => {
   it('lands every old address on a published, indexable German page', () => {
     for (const entry of oldSiteRedirects) {
       expect(entry.source, 'sources are written without trailing slash').not.toMatch(/.\/$/)
-      const route = getRouteByPath('de', entry.destination.replace(/^\/de/, ''))
+      // A section anchor (`/de#neubau`) lands on its page; the fragment is not part of the route.
+      const path = entry.destination.replace(/#.*$/, '').replace(/^\/de/, '') || '/'
+      const route = getRouteByPath('de', path)
       expect(route, `${entry.destination} is not in the route catalog`).toBeDefined()
       expect(indexableIds.has(route!.id), `${entry.destination} is not indexable`).toBe(true)
     }

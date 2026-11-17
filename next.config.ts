@@ -75,6 +75,7 @@ const OLD_SITE_PAGES = [
   { source: '/immobilienverkauf-mit-der-immonation-gmbh', destination: '/de/verkaufen' },
   { source: '/immobilienmakler-nuernberg-das-sind-wir', destination: '/de/ueber' },
   { source: '/unternehmen', destination: '/de/gruppe' },
+  { source: '/neubauprojekt-brunn', destination: '/de#neubau' },
   { source: '/immobilienpreise-nuernberg-furth-erlangen', destination: '/de/preisatlas' },
   { source: '/virtuelle-immobilienbesichtigung', destination: '/de/virtuell' },
   { source: '/finanzierung', destination: '/de/finanzierung' },

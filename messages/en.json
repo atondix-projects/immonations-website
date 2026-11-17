@@ -460,7 +460,7 @@
       },
       "email": {
         "label": "Email",
-        "note": "Reply within one working day"
+        "note": "We reply promptly"
       },
       "office": {
         "label": "Office",
@@ -883,7 +883,7 @@
     },
     "cta": {
       "title": "Start your free valuation now",
-      "text": "Requested in 3 minutes — we respond within one business day with the next steps.",
+      "text": "Requested in 3 minutes — we get back to you promptly with the next steps.",
       "primaryLabel": "Start valuation",
       "secondaryLabel": "Request a consultation"
     }
@@ -1056,7 +1056,7 @@
     },
     "request": {
       "title": "Request a free assessment",
-      "text": "Your details from the previous steps are carried over. We call you within one working day to talk the assessment through with you."
+      "text": "Your details from the previous steps are carried over. We call you promptly to talk the assessment through with you."
     },
     "trust": {
       "headline": "No sharing with third parties, no spam, revocable at any time.",
@@ -1117,7 +1117,7 @@
       },
       "eyebrow": "Message received",
       "title": "Thank you for your message.",
-      "text": "Your enquiry has reached us. We will get back to you personally – usually within one working day.",
+      "text": "Your enquiry has reached us. We will get back to you personally and promptly.",
       "primary": "View references",
       "secondary": "To the home page"
     },
@@ -1165,7 +1165,7 @@
     },
     "cta": {
       "title": "Didn't find your question?",
-      "text": "Call us or start with a free valuation — we respond within one business day.",
+      "text": "Call us or start with a free valuation — we respond promptly.",
       "primaryLabel": "Free valuation",
       "secondaryLabel": "Get in touch"
     }
@@ -2551,7 +2551,7 @@
       "bookingTitle": "Request an initial consultation",
       "bookingText": "15 minutes, free and non-binding: we assess your situation and recommend the next steps — with no sales pressure.",
       "bookingCta": "Request an appointment",
-      "bookingNote": "We respond within one business day."
+      "bookingNote": "We respond promptly."
     },
     "buy": {
       "metaTitle": "Buying property in Zirndorf, Nuremberg, Fürth & Erlangen",
@@ -3752,7 +3752,7 @@
     "honesty": {
       "eyebrow": "Our standard",
       "title": "A trained eye – and a sense of proportion",
-      "text": "Every visualisation is curated before it is published. We decide deliberately what to show and what not to: realistic, restrained, and appropriate to the property and its audience. A visualisation may show potential. It must not conceal a defect or suggest features that do not exist.",
+      "text": "Every visualisation is created together with our interior designer and curated before it is published. We decide deliberately what to show and what not to: realistic, restrained, and appropriate to the property and its audience. A visualisation may show potential. It must not conceal a defect or suggest features that do not exist.",
       "rulesLabel": "What we hold ourselves to",
       "rules": [
         "Every edited image is clearly labelled as a visualisation.",

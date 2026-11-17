@@ -1,6 +1,6 @@
 # Outstanding work
 
-Last audited: 2026-10-27.
+Last audited: 2026-11-17 (open items checked against code, docs and session notes).
 
 This is the only active project TODO. Add new work here only after confirming that it is not
 already implemented. Source records under `docs/source-material/` may describe historical gaps or
@@ -40,12 +40,13 @@ Performance-Fortsetzung 2026-11-14: Exakte Font-Dateien gezielt priorisiert und 
 Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorhandenen Inhalts abgeschlossen; 426 Tests, Build (521 Seiten/Endpunkte), 276-URL-HTTP-Korpus, strenger Link-/HTML-Audit und 16 HTTP-Prüfungen bestanden. Mietverwaltung ist auf Nutzerentscheidung kein SEO-Ziel; entfernte Endpunkte liefern 410. Aktuelle Abnahmegrenzen und Releasebelege: [Initial-Launch SEO](docs/seo-2026/LAUNCH-RESULT.md).
 
 - [x] Commit, push, merge and deploy the initial-launch SEO changes to the customer demo. PR #19 merged; code d2fe32b deployed through the existing site service; CI (404 tests + 235 browser tests) and all 276 live canonical URLs verified. Demo stays noindex; unrelated local work preserved. See [release evidence](docs/seo-2026/LAUNCH-RESULT.md).
-- [ ] At the later main-domain launch, validate apex/WWW redirects, remaining archive mappings, official rich-results eligibility and Search Console/Bing submission. Repository policy forbids deploy keys; configure an organization-approved GitHub authentication method for future unattended deploys. Publication evidence for eight videos remains necessary before restoring their VideoObject markup.
+- [ ] At the later main-domain launch, validate apex/WWW redirects, remaining archive mappings (`/neubauprojekt-brunn` → `/de#neubau` is built, 2026-11-17; `/partner` and `/unsere-partner` go to the partner section, not to `/partnermakler` — which page/anchor is still to be named), official rich-results eligibility and Search Console/Bing submission. Local checks from `docs/seo-2026/local-seo-prelaunch.md`: confirm GBP data and holiday hours; add the office Place ID to the directions link only once verified. Repository policy forbids deploy keys; configure an organization-approved GitHub authentication method for future unattended deploys. Publication evidence for eight videos remains necessary before restoring their VideoObject markup.
 
 ### Business, content, rights, and legal
 
-- [ ] Verify the public business data: legal/contact details, the `info@immonations.de` address,
-  office hours, directions, phone number, service area, and every production environment value.
+- [x] Verify the public business data: legal/contact details, the `info@immonations.de` address,
+  office hours, directions, phone number, service area (confirmed by owner, 2026-11-17).
+  - [ ] **VAT ID** — the client will supply it; add it back to the imprint when it arrives.
   - [x] **Imprint filled from the live imprint on immonationgmbh.de** (2026-09-23): managing
     director Erman Karabacak, HRB 19278, § 34c permit and supervisory authority IHK für München und
     Oberbayern. The VAT-ID section is removed (owner, 2026-09-23): the live site's
@@ -71,7 +72,7 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
     10 minutes for rate limiting and is not stored.
   - **Dr. Klein embeds** on `/financing`: see the Dr. Klein item below; the paragraph we drafted
     on 2026-09-23 should be reviewed and taken over by the client.
-- [ ] Reconcile and date every numerical claim, especially the Google rating/review count, 8,000+
+- [x] Reconcile and date every numerical claim, especially the Google rating/review count, 8,000+
   buyer network, 30 million euro transaction volume, marketing duration, and reference outcomes.
   Remove any claim that cannot be evidenced. Audited 2026-09-23 against every user-facing string
   (`messages/*.json`, `src/content/**`, `src/lib/content/**`, the 16 guides, the 14 local texts and
@@ -183,11 +184,17 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   highest-reach Instagram posts are the TSV sponsorship reel and a partner post), and follower or
   subscriber counts are deliberately not published (Instagram 477, TikTok 874, YouTube 5).
 - [ ] **Fix the YouTube icon on the live site.** `immonationgmbh.de` links its YouTube social icon
-  to a single video (`watch?v=6YEjaovRBFk`) that no longer resolves. The channel is
-  `https://www.youtube.com/@immonationgmbh4352` — now recorded in `SITE.socials.youtube`.
-- [ ] Confirm the Dr. Klein relationship and allowed wording/linking; confirm the employee versus
-  independent-agent model, current vacancies, referral terms, and any secondary buyer-search offer.
-- [ ] **Auto-Höhe der Dr. Klein Module bei Dr. Klein melden.** Der iframe-Schnipsel aus dem
+  to a single video (`watch?v=6YEjaovRBFk`) that no longer resolves (re-checked 2026-11-17). The
+  channel is `https://www.youtube.com/@immonationgmbh4352` — recorded in `SITE.socials.youtube`,
+  so this site is already correct. The live site is the old site and is not in this repository:
+  fix it in that site's CMS, or it goes away when this site replaces it.
+- [x] Dr. Klein relationship, wording and linking confirmed as currently published (owner,
+  2026-11-17).
+- [x] Employee versus independent-agent model, vacancies and referral terms stay as published on
+  `/karriere` and `/partnermakler` (owner, 2026-11-17).
+- [x] **Auto-Höhe der Dr. Klein Module — erledigt (owner, 2026-11-17): Dr. Klein stellt kein
+  Parent-Skript bereit.** Die gemessenen Festhöhen in `src/lib/content/drklein-tools.ts` sind damit
+  die dauerhafte Lösung; bei Layoutänderungen der Module neu messen. Hintergrund: Der iframe-Schnipsel aus dem
   Partnerportal setzt `min-height: 900px` und erwartet die echte Höhe per `postMessage`
   (`drk-rechner.iframe.resized`). Diese Nachricht kommt nie: Das eingebettete Dokument ist ein
   iframe-resizer-Kind (v5.5.9) und meldet Größen erst nach dem `[iFrameSizer]`-Handshake, den
@@ -213,15 +220,33 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
 
 ### Production data and conversions
 
-- [ ] Integrate verified OnOffice inventory, media, availability states, filters, property details,
-  inquiries, empty/error states, and a documented sample-to-live migration. Remove prototype/sample
-  listings from indexable production output.
+- [ ] **OnOffice inventory — code done, credentials missing.** `/angebote` · `/properties`, the
+  detail pages `/objekt/[slug]`, the sitemap and the assistant read published, unsold estates
+  live from onOffice (`src/lib/onoffice/provider.ts`), with available/reserved status and
+  empty, error and not-configured states. No sample listings remain in the code. Checked
+  2026-11-17: the demo renders `data-estate-state="not-configured"`, so it shows no objects (and
+  the forms answer 503). Open: set `ONOFFICE_API_TOKEN`, `ONOFFICE_API_SECRET` and
+  `ONOFFICE_API_URL` in the demo/production environment (Cockpit panel), redeploy, then check
+  that objects and images appear.
 - [ ] **Lead operations for every form.** All six forms now post to server routes that validate,
   check origin, rate-limit and write an onOffice address record (`/api/contact`,
   `/api/valuation`, `/api/search-request`, `/api/referrals`, `/api/handbook`, `/api/downloads`;
   tests in `tests/contracts/lead-routes*.test.ts`). Success is shown only after onOffice returns
-  a record id. Still open: retention policy, who is notified in onOffice and within which
-  response SLA, and an end-to-end test against the real onOffice account.
+  a record id. Decided 2026-11-17: `info@immonations.de` receives every lead, and the site
+  promises no response time — every "innerhalb eines Werktags" now reads "zeitnah". Still open:
+  retention policy, and an end-to-end test against the real onOffice account (two marked test leads
+  plus an object sample, see `docs/source-material/onoffice-betrieb.md`).
+- [ ] **Lead mails are built but not sent** (found 2026-11-17). Decision 2026-11-01: every form
+  also goes to `info@immonations.de` (`LEAD_MAIL_TO`). `src/lib/leads/lead-mail.ts` builds the
+  mails and the valuation PDF, but `createLeadMailer` in `src/lib/leads/mailer.ts` returns
+  `null` — no transport is wired. Needs SMTP access to the company mailbox (host, port, user,
+  password as env vars).
+- [ ] **Live Google reviews via Business Profile API** (found 2026-11-17). API access requested
+  2026-11-17 (request 6-1069000042352, Google quotes 7–10 business days); refresh token and OAuth
+  client are in `.env.local`. After approval: fetch `GOOGLE_BUSINESS_ACCOUNT_ID`, verify the first
+  real payload, set all five `GOOGLE_BUSINESS_*` vars on the production host. Until then the
+  curated reviews and 4,9/230 render — expected. The Cloud project hangs on a personal account;
+  consider adding an Immonation owner.
 - [x] Connect the contact form and download gate to approved destinations (2026-10-27). Contact
   posts to onOffice; the download gate now asks for privacy consent and unlocks only after
   `/api/downloads` filed the address (`Kennzeichnung: DOWNLOAD-VORLAGEN`).
@@ -259,9 +284,11 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   limiting at the proxy.
 - [x] Booking promises removed (2026-10-27, no Calendly). Every "Erstgespräch buchen" / "Book …"
   now reads "anfragen" / "Request …", and `/termin` no longer promises an online slot picker —
-  it promises a reply with a suggested time within one working day.
-- [ ] Implement a production consent platform before loading analytics or non-essential third-party
-  content. Add the approved GA4/Meta measurement plan and verify consent withdrawal and blocking.
+  it promises a prompt ("zeitnah") reply with a suggested time.
+- [ ] **Analytics and consent — wanted, later.** A consent notice for external embeds exists
+  (`src/components/site/consent/`), and no analytics or pixel is loaded anywhere (checked
+  2026-11-17). Tracking is wanted (owner, 2026-11-17); the tool is not chosen yet. Then: a
+  measurement plan, consent categories for it, and a test of withdrawal and blocking.
 
 ### Release engineering
 
@@ -319,11 +346,14 @@ person can close. Run `python scripts/content-governance-report.py` for the curr
   bell, presentation, notary) carries an optional `captions` field that is passed at the call
   site — so a supplied WebVTT file renders with no code change. Alt text was already systematic,
   and AI visualizations were already labelled with the label baked into the image.
-  - [ ] **Supply WebVTT caption files** for the 12 videos that carry an audio track (measured
-    with ffprobe, not assumed — the AI-visualization clips and the 18 sold-property clips are
-    silent and need none). This is the WCAG 1.2.2 gap. 4 of 12 are done: the German captions for
-    the testimonial videos (`public/videos/testimonials/*.de.vtt`). The other 8 still need
-    a transcript.
+  - [ ] **Supply WebVTT caption files** for the videos that carry an audio track (measured
+    with ffprobe, not assumed — the AI-visualization clips and the sold-property clips are
+    silent and need none). This is the WCAG 1.2.2 gap. Done: the German captions for the four
+    testimonial videos (`public/videos/testimonials/*.de.vtt`). Open per the governance report
+    (2026-11-17): 12 files — presentation video, six bell clips, two TSV films, website intro,
+    notary clip, Wörnitzstraße tour. Music-only clips need no captions, only a note that there
+    is no speech. Some of the 12 have speech and some do not (owner, 2026-11-17) — check each
+    one by listening, then caption only those with speech.
   - [ ] **Full transcripts are only half-wired.** `VideoDialog` has the disclosure and the
     `VideoDialog.transcript` label in both locales, but no registry carries transcript *text*
     yet, so nothing renders it. Add a `transcript` field alongside `captions` when the wording
@@ -331,8 +361,15 @@ person can close. Run `python scripts/content-governance-report.py` for the curr
 - [x] Measure which situational seller topics warrant distinct pages. The governance report
   compares the 12 situational routes against the article library and the guides they defer to
   (`CANONICAL_TARGETS`): four are covered by a guide, eight have neither.
-  - [ ] **Write the articles**, and define news/newsletter ownership. `/magazine` is a static
-    one-issue flipbook with no cadence or owner, and there is no newsletter anywhere in `src/`.
+  - [x] **Situational topics covered** — the governance report shows 0 open topics (2026-11-17).
+  - [x] **Magazine and newsletter** — `/magazine` stays a single issue, no newsletter (owner,
+    2026-11-17).
+  - [x] **Staging page decisions** (owner, 2026-11-17): the "Innenarchitektin" exists and is named
+    again in `StagingPage.honesty` (DE + EN); the three held-back clips (Vogelherdstraße, An den
+    Hausäckern, Carl-Benz-Straße) stay out; "Entenberg" is correct.
+  - [ ] **Notary letterhead in the proof clip.** In `videos/notary/notarial-records.mp4` the
+    letterhead of the notary office (name, address, phone) is legible for ~0.3 s at 12.0 s.
+    Decide: blur that window, or accept it.
   - [x] **Bylines stay editorial** — "Immonation Redaktion" / "Immonation Editorial" is the decided
     byline (owner, 2026-09-23); the governance report now only flags a missing author.
 - [x] Reconcile the source asset manifest with `assets/media-library/`. The governance report
@@ -380,8 +417,7 @@ written.
   - [x] Zirndorf Gutenbergstraße (mid-terrace) and Marienbader Str. (single-family home) confirmed as
     filed by the project owner (2026-09-22).
 - [x] **`/video`:** expanded, with the Wörnitzstraße tour as the reference video.
-- [ ] **Selling situations (Runde 3):** the 12 situation pages still need real guide copy. On hold: the project
-  owner is clarifying source copy with the client (2026-09-22).
+- [x] **Selling situations (Runde 3):** the 12 situation pages have their copy (owner, 2026-11-17).
 - [x] Tests in the existing `PDF-*` scheme (`PDF-R3-…`, `PDF-R4-…`, `PDF-R5-…`, `PDF-G-…`) in
   `tests/e2e/andreas-pdf.spec.ts` / `tests/contracts/andreas-pdf.test.ts`. Also a contract test
   asserting that the `/immonation-erfahrungen` figures match the `google-reviews.ts` fallback.
@@ -392,6 +428,12 @@ written.
     links); review fixes 2026-09-22 (15 static pathnames, texts server-only, three unbacked
     claims removed, land-specific process/CTA).
   - [ ] Grundstück Forchheim stays hidden until a Bodenrichtwert range for Forchheim is sourced.
+    Found 2026-11-17: the official list of the Gutachterausschuss Landkreis Forchheim (Stichtag
+    01.01.2026, lra-fo.de, "Bodenrichtwerte 2026") gives Wohnbauland in the Stadt Forchheim from
+    240 €/m² (Sigritzau) to 1,115 €/m² (Altstadt), erschließungsbeitragsfrei. The list states
+    that any publication, even of excerpts, needs the committee's written consent. Open: decide
+    whether a min–max range may be shown (or ask the committee), then write the local text.
+    Otherwise the page is dropped (owner, 2026-11-17).
   - [x] Phase C: 9 cornerstone guides (G1–G9) live, byline "Immonation Redaktion" on all 16 guides;
     `/nische/erbfall`, `/nische/trennung`, `/nische/kapitalanlage` defer to their guides (canonical,
     guide link, no Service schema) and the situations hub links the guides directly.
@@ -440,7 +482,11 @@ with `JobPosting` JSON-LD; copy in `CareersPage`, records in `src/lib/content/jo
 All four were decided on 2026-09-03. They are now scoped work, not open questions. None should
 start before the P0 blockers they depend on are closed.
 
-- [ ] **Build the Immonation Assistant, full version with lead capture.** **Launch gate (2026-09-21):** `/ki` and the
+- [ ] **Build the Immonation Assistant, full version with lead capture.** Status 2026-11-17: the
+  guarded assistant itself is built (`/api/chat`, `src/lib/chat/`, `docs/chatbot-operations.md`)
+  and routes to contact/valuation pages; lead capture inside the chat is not built. Before launch:
+  set `OPENROUTER_API_KEY` on the host and a spending cap in the OpenRouter dashboard.
+  **Launch gate (2026-09-21):** `/ki` and the
   homepage teaser now describe the assistant as a finished product (no "preview"/"demo" wording), on
   the owner's word that it ships before the site is released. Do not release the site with the
   demo still behind that copy. Answers grounded in the
