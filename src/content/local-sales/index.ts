@@ -3,7 +3,7 @@ import type { PriceAtlasCityId } from '@/lib/content/price-atlas'
 /**
  * Objektart × Stadt — lokale Verkaufsseiten (Kundenvorlage Runde 3, Teil B2).
  *
- * Entscheidung 2026-09-22: fünf Städte des Preisatlas × Haus, Wohnung, Grundstück = 15 Seiten.
+ * Fünf Preisatlas-Städte und Schwabach, je für Haus, Wohnung und Grundstück.
  * Die Seiten tragen vor allem Daten, die es nur für diese Stadt und Objektart gibt
  * (Preisatlas, Bodenrichtwert, eigene Verkäufe, Suchprofile). Der einzige frei geschriebene
  * Teil ist der lokale Text in `./copy.ts`; solange er fehlt, bleibt die Seite unveröffentlicht
@@ -14,10 +14,7 @@ import type { PriceAtlasCityId } from '@/lib/content/price-atlas'
  */
 
 export type LocalSaleLocale = 'de' | 'en'
-export type LocalSaleCity = Extract<
-  PriceAtlasCityId,
-  'nuernberg' | 'fuerth' | 'erlangen' | 'zirndorf' | 'forchheim'
->
+export type LocalSaleCity = PriceAtlasCityId | 'schwabach'
 export type LocalSaleType = 'house' | 'apartment' | 'land'
 
 export const LOCAL_SALE_CITIES: readonly LocalSaleCity[] = [
@@ -26,6 +23,7 @@ export const LOCAL_SALE_CITIES: readonly LocalSaleCity[] = [
   'erlangen',
   'zirndorf',
   'forchheim',
+  'schwabach',
 ]
 export const LOCAL_SALE_TYPES: readonly LocalSaleType[] = ['house', 'apartment', 'land']
 
@@ -35,6 +33,7 @@ export const LOCAL_SALE_CITY_NAMES: Record<LocalSaleCity, Record<LocalSaleLocale
   erlangen: { de: 'Erlangen', en: 'Erlangen' },
   zirndorf: { de: 'Zirndorf', en: 'Zirndorf' },
   forchheim: { de: 'Forchheim', en: 'Forchheim' },
+  schwabach: { de: 'Schwabach', en: 'Schwabach' },
 }
 
 /** Stadt-Slug in englischen URLs (ohne Umlaute, „Nuremberg" statt „Nürnberg"). */
@@ -44,6 +43,7 @@ const CITY_SLUG_EN: Record<LocalSaleCity, string> = {
   erlangen: 'erlangen',
   zirndorf: 'zirndorf',
   forchheim: 'forchheim',
+  schwabach: 'schwabach',
 }
 
 const TYPE_SLUG: Record<LocalSaleType, Record<LocalSaleLocale, string>> = {

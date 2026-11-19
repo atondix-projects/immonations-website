@@ -30,12 +30,12 @@ export const FAQ_ENTRIES: FaqEntryDef[] = [
     de: {
       question: 'Wer zahlt die Maklerprovision beim Hausverkauf?',
       answer:
-        'Beim Verkauf einer Wohnung oder eines Einfamilienhauses an eine Privatperson teilen sich Käufer und Verkäufer die Provision. Der Käufer muss dabei mindestens den gleichen Anteil zahlen wie der Verkäufer. Alles Weitere klären wir vorab schriftlich und nachvollziehbar.',
+        'Beim Verkauf einer Wohnung oder eines Einfamilienhauses an eine Privatperson teilen sich Käufer und Verkäufer die Provision. Ist nur der Verkäufer Auftraggeber, darf der Käufer höchstens denselben Anteil tragen (§ 656d BGB). Alles Weitere klären wir vorab schriftlich und nachvollziehbar.',
     },
     en: {
       question: 'Who pays the agent’s commission when selling a house?',
       answer:
-        'When selling an apartment or single-family home to a private buyer, buyer and seller share the commission. The buyer must pay at least the same share as the seller. We clarify everything in writing beforehand so it is transparent and traceable.',
+        'When selling an apartment or single-family home to a private buyer, buyer and seller share the commission. If only the seller instructs the agent, the buyer may bear at most the same share (Section 656d BGB). We clarify everything in writing beforehand so it is transparent and traceable.',
     },
   },
   {

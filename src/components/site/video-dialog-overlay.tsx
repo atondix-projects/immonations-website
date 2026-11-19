@@ -1,9 +1,86 @@
 'use client'
 
-import { useCallback, useEffect, useRef, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { useTranslations } from 'next-intl'
 import type { VideoCaptionTrack, VideoDialogLabels } from './video-dialog'
+
+function VideoTranscript({
+  label,
+  transcript,
+  track,
+}: {
+  label: string
+  transcript?: ReactNode
+  track?: VideoCaptionTrack
+}) {
+  const t = useTranslations('VideoDialog')
+  const [requested, setRequested] = useState(false)
+  const [paragraphs, setParagraphs] = useState<string[] | 'failed' | null>(null)
+
+  useEffect(() => {
+    if (!requested || transcript || !track) return
+
+    const controller = new AbortController()
+    const readTranscript = async () => {
+      try {
+        const response = await fetch(track.src, {
+          mode: 'same-origin',
+          signal: controller.signal,
+        })
+        if (!response.ok) throw new Error('Caption track could not be loaded')
+
+        const vtt = await response.text()
+        const cues = vtt.split(/\r?\n(?:[ \t]*\r?\n)+/).flatMap((block) => {
+          const lines = block.split(/\r?\n/)
+          if (/^(?:WEBVTT|NOTE|STYLE|REGION)\b/.test(lines[0]?.trim() ?? '')) return []
+          const timing = lines.findIndex((line) =>
+            /^\s*(?:\d+:)?\d{2}:\d{2}\.\d{3}\s+-->\s+/.test(line),
+          )
+          if (timing < 0) return []
+
+          const cue = new VTTCue(0, 1, lines.slice(timing + 1).join('\n'))
+          const text = cue.getCueAsHTML().textContent?.trim()
+          return text ? [text] : []
+        })
+        if (!cues.length) throw new Error('Caption track has no cues')
+        if (!controller.signal.aborted) setParagraphs(cues)
+      } catch {
+        if (!controller.signal.aborted) setParagraphs('failed')
+      }
+    }
+    void readTranscript()
+    return () => controller.abort()
+  }, [requested, track, transcript])
+
+  return (
+    <details
+      className="mt-3 max-h-[24dvh] w-full max-w-[68ch] overflow-y-auto bg-white/10 text-left text-sm leading-[1.7] text-white"
+      onToggle={(event) => {
+        if (event.currentTarget.open) setRequested(true)
+      }}
+    >
+      <summary className="focus-visible:ring-brand-400 cursor-pointer px-4 py-3 font-semibold focus-visible:ring-2 focus-visible:outline-none">
+        {label}
+      </summary>
+      <div className="px-4 pb-4 text-white/85">
+        {transcript ??
+          (Array.isArray(paragraphs) ? (
+            <div lang={track?.srcLang} className="space-y-2">
+              {paragraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
+          ) : (
+            <p role="status">
+              {t(paragraphs === 'failed' ? 'transcriptUnavailable' : 'transcriptLoading')}
+            </p>
+          ))}
+      </div>
+    </details>
+  )
+}
 
 /**
  * Behaviour half of `VideoDialog`: the modal player. Loaded with `next/dynamic` on the first
@@ -34,9 +111,11 @@ export function VideoDialogOverlay({
   captions?: readonly VideoCaptionTrack[]
   transcript?: ReactNode
 }) {
+  const t = useTranslations('VideoDialog')
   const dialogRef = useRef<HTMLDialogElement>(null)
   const shouldReduceMotion = useReducedMotion()
   const close = useCallback(() => onClose(), [onClose])
+  const transcriptTrack = captions?.find((track) => track.srcLang === 'de') ?? captions?.[0]
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -128,10 +207,10 @@ export function VideoDialogOverlay({
                 : // Critically damped: a tap carries no momentum, so no overshoot.
                   { type: 'spring', bounce: 0, duration: 0.35 }
             }
-            className="relative flex max-h-full max-w-full flex-col items-center justify-center"
+            className="group/player relative flex max-h-full max-w-full flex-col items-center justify-center"
           >
             <video
-              className="block h-auto max-h-[82dvh] w-auto max-w-full bg-black object-contain"
+              className="block h-auto max-h-[82dvh] w-auto max-w-full bg-black object-contain group-has-[details[open]]/player:max-h-[62dvh]"
               controls
               autoPlay
               playsInline
@@ -155,13 +234,13 @@ export function VideoDialogOverlay({
               {fallback}
             </video>
 
-            {transcript && labels.transcript ? (
-              <details className="mt-3 max-h-[24dvh] w-full max-w-[68ch] overflow-y-auto bg-white/10 text-left text-sm leading-[1.7] text-white">
-                <summary className="focus-visible:ring-brand-400 cursor-pointer px-4 py-3 font-semibold focus-visible:ring-2 focus-visible:outline-none">
-                  {labels.transcript}
-                </summary>
-                <div className="px-4 pb-4 text-white/85">{transcript}</div>
-              </details>
+            {transcriptTrack || (transcript && labels.transcript) ? (
+              <VideoTranscript
+                key={transcriptTrack?.src}
+                label={labels.transcript ?? t('transcript')}
+                transcript={transcript}
+                track={transcriptTrack}
+              />
             ) : null}
 
             <button

@@ -108,7 +108,7 @@ export function ValuationField({ field, value, error, onChange }: ValuationField
     const options = field.optionSet ? optionsOf(field.optionSet) : []
 
     return (
-      <fieldset aria-describedby={describedBy || undefined}>
+      <fieldset aria-describedby={describedBy || undefined} aria-invalid={error ? true : undefined}>
         <legend className="text-sm font-semibold">
           {label}
           {optionalSuffix}
@@ -134,7 +134,6 @@ export function ValuationField({ field, value, error, onChange }: ValuationField
                   name={fieldId}
                   value={option}
                   checked={selected}
-                  aria-invalid={error ? true : undefined}
                   onChange={() => onChange(option)}
                   className="peer sr-only"
                 />

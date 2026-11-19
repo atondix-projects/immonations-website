@@ -18,6 +18,7 @@ import { localizePath } from '@/lib/seo/routes'
 import { Link } from '@/i18n/navigation'
 import { TrademarkCertificate } from '@/components/site/trademark-certificate'
 import { Awards } from '@/components/site/home/awards'
+import { KleeblattSealBox } from '@/components/site/kleeblatt/kleeblatt-seal-box'
 import { FOUNDER } from '@/lib/content/founder'
 
 export const dynamic = 'force-static'
@@ -267,6 +268,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       <Awards compact />
+
+      <div className="mx-auto w-full max-w-[1240px] px-6 pb-16 lg:px-10">
+        <KleeblattSealBox placement="about" />
+      </div>
 
       <AboutPlace locale={language} />
 

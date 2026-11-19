@@ -163,6 +163,26 @@ const LOCAL_SALE_COPY: Partial<
         'For plots, Forchheim’s locations are further apart than for houses and flats. The old town and the town centre are at the top of the standard land values, the village-like districts of Sigritzau and Serlbach at the bottom; residential areas such as Burk, Reuth, Buckenhofen or Kersbach lie in between. The standard value applies to vacant, serviced building land for single- and two-family homes. What your plot actually achieves depends on building rights, shape, utilities and possible subdivision. We clarify these points before marketing starts and offer your plot to self-builders and developers from Forchheim and the Erlangen area.',
     },
   },
+  'house-schwabach': {
+    de: {
+      localText:
+        'In Schwabach suchen Käufer in unseren Profilen ganz unterschiedliche Häuser. Eine Familie, die im Nürnberger Süden arbeitet, sucht ein Einfamilienhaus mit Garten in Limbach, Wolkersdorf oder Penzendorf. Die S2 verbindet Limbach mit Nürnberg. Ein Paar sucht in Unterreichenbach oder Dietersdorf ein Haus, in dem es ebenerdig wohnen kann. Beim Termin vor Ort prüfen wir, wie Ihr Haus zu diesen Wünschen passt und welche Vergleichsobjekte sich für die Bewertung eignen.',
+    },
+    en: {
+      localText:
+        'Our buyers are looking for different kinds of houses in Schwabach. One family working in southern Nuremberg wants a detached house with a garden in Limbach, Wolkersdorf or Penzendorf. The S2 suburban train connects Limbach with Nuremberg. A couple is looking for a home with single-level living in Unterreichenbach or Dietersdorf. At the on-site appointment, we check how your house fits these requirements and which properties offer a fair comparison.',
+    },
+  },
+  'apartment-schwabach': {
+    de: {
+      localText:
+        'Ob Ihre Wohnung in der Schwabacher Altstadt oder in Limbach liegt, macht für die Wege im Alltag einen Unterschied. Bei einer Besichtigung zählt auch, ob sich Aufteilung und Ausstattung für den Käufer eignen. Bei einer von uns vermittelten Eigentumswohnung in Schwabach zeigten die Fotos, wie Küche, Essplatz und Wohnbereich in einem offenen Raum angeordnet waren. Für die Preisfindung prüfen wir außerdem den Zustand der Wohnung und des Gemeinschaftseigentums, das Hausgeld und geplante Arbeiten am Gebäude.',
+    },
+    en: {
+      localText:
+        'The location of a flat in Schwabach shapes everyday journeys, whether it is in the old town or in Limbach. At a viewing, buyers also want to see how the layout and fittings suit them. For a Schwabach flat we sold, the photos showed how the kitchen, dining area and living space fitted together in an open-plan room. When valuing a flat, we also look at its condition, the shared parts of the building, service charges and any planned work.',
+    },
+  },
 }
 
 /** Freigegebener lokaler Text einer Seite, oder `null`, solange keiner vorliegt. Nur serverseitig. */

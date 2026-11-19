@@ -17,7 +17,7 @@ import {
   PUBLISH_REFERENCE_METRICS,
 } from '@/lib/content/references'
 import { storyForReference } from '@/lib/content/testimonials'
-import { getRouteById } from '@/lib/routing/route-catalog'
+import { getRouteById, isRouteNoindex } from '@/lib/routing/route-catalog'
 import { breadcrumbList, creativeWork } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { SITE } from '@/lib/seo/site'
@@ -135,6 +135,8 @@ export async function generateMetadata({
       : reference.title[locale],
     description: reference.description[locale],
     image: `${SITE.url}${reference.media[0].src}`,
+    noindex: isRouteNoindex(route),
+    followLinks: true,
   })
 }
 

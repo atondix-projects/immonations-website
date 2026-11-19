@@ -38,16 +38,6 @@ const SEEDS: SituationSeed[] = [
     ['Mediate neutrally', 'Compare buyout and sale', 'Avoid a forced partition sale'],
   ),
   seed(
-    'erbfall',
-    'inheritance',
-    'Geerbte Immobilie verkaufen',
-    'Selling an inherited property',
-    'Erbengemeinschaft, Grundbuch, Erbschein und möglicher Leerstand werden zu einem koordinierten Verkaufsweg zusammengeführt.',
-    'Co-heirs, land-register status, probate documents, and possible vacancy are brought into one coordinated sales process.',
-    ['Erben koordinieren', 'Unterlagen klären', 'Gemeinsame Wertbasis schaffen'],
-    ['Coordinate heirs', 'Clarify documents', 'Create a shared value basis'],
-  ),
-  seed(
     'sanierung',
     'renovation',
     'Sanierungsbedürftige Immobilie verkaufen',

@@ -12,7 +12,7 @@ import { buildMetadata } from '@/lib/seo/metadata'
 /**
  * Objektart × Stadt (Runde 3, B2) unter flachen URLs wie /de/haus-verkaufen-nuernberg und
  * /en/sell-house-nuremberg. Die Pfade stehen einzeln in `PATHNAMES`; next-intl schreibt die
- * englische URL auf den internen, deutschen Slug um. Nur diese 15 Slugs existieren.
+ * englische URL auf den internen, deutschen Slug um. Nur die registrierten Slugs existieren.
  */
 export const dynamicParams = false
 
@@ -59,7 +59,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             median: n(data.atlas.median),
             buyers: data.buyerProfiles.length ? 'yes' : 'no',
           })
-        : t('metaDescriptionPlain', vars)
+        : data.cityEstimate
+          ? t('metaDescriptionEstimate', {
+              ...vars,
+              estimate: n(data.cityEstimate.perSquareMetre),
+              source: data.cityEstimate.source,
+            })
+          : t('metaDescriptionPlain', vars)
 
   return buildMetadata({
     locale,

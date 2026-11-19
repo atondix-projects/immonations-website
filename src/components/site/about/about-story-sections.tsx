@@ -13,7 +13,21 @@ import { cn } from '@/lib/utils'
 
 type HistoryRow = { year: string; milestone: string }
 type ProofItem = { term: string; text: string }
-type AreaCity = { slug?: string; name: string }
+type AreaCity = { slug?: string; localSale?: string; name: string }
+
+/**
+ * Orte ohne eigene Stadtseite verlinken auf ihre Verkaufsseite (Kundenvorgabe 17.11.2026:
+ * Forchheim → `/haus-verkaufen-forchheim`).
+ */
+const LOCAL_SALE_LINKS = {
+  forchheim: '/haus-verkaufen-forchheim',
+} as const
+
+function localSaleLink(key: string | undefined) {
+  return key && Object.hasOwn(LOCAL_SALE_LINKS, key)
+    ? LOCAL_SALE_LINKS[key as keyof typeof LOCAL_SALE_LINKS]
+    : undefined
+}
 
 const CONTAINER = 'mx-auto w-full max-w-[1240px] px-6 lg:px-10'
 const SECTION_TITLE =
@@ -182,8 +196,14 @@ export async function AboutPlace({ locale }: { locale: 'de' | 'en' }) {
                     {city.name}
                   </Link>
                 </li>
+              ) : localSaleLink(city.localSale) ? (
+                <li key={city.name}>
+                  <Link href={localSaleLink(city.localSale)!} className={CHIP}>
+                    {city.name}
+                  </Link>
+                </li>
               ) : (
-                // Ohne eigene Stadtseite (z. B. Forchheim) bleibt der Ort reiner Text.
+                // Ohne Stadt- oder Verkaufsseite bleibt der Ort reiner Text.
                 <li
                   key={city.name}
                   className="border-border text-muted-foreground inline-flex min-h-11 items-center border border-dashed px-4 py-2 text-sm"

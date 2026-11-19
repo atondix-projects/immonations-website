@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import { useReducedMotion } from 'motion/react'
 import { useTranslations } from 'next-intl'
+import { KleeblattSealLink } from '@/components/site/kleeblatt/kleeblatt-seal-link'
 import { Link } from '@/i18n/navigation'
 
 type SealId =
@@ -75,6 +76,9 @@ const SEALS: readonly {
   },
 ]
 
+/** Das Kleeblatt-Siegel folgt direkt auf dieses Siegel (Kundenvorgabe). */
+const KLEEBLATT_AFTER: SealId = 'capital-makler-kompass-2024'
+
 /**
  * Vier Durchläufe: Jede Hälfte (zwei Sätze) ist breiter als die Spalte, damit der
  * Sprung von der Mitte zurück an den Anfang unsichtbar bleibt.
@@ -89,6 +93,7 @@ type AwardItem = { id: string; alt: string }
 
 export function HeroSealStrip() {
   const t = useTranslations('Home')
+  const kleeblattT = useTranslations('KleeblattSeal')
   const reduceMotion = useReducedMotion() ?? false
   const scrollerRef = useRef<HTMLDivElement>(null)
   const altById = new Map((t.raw('awards.items') as AwardItem[]).map((item) => [item.id, item.alt]))
@@ -171,11 +176,11 @@ export function HeroSealStrip() {
     >
       <ul className="flex w-max items-center py-1">
         {Array.from({ length: COPIES }, (_, copy) =>
-          SEALS.map((seal) => {
+          SEALS.flatMap((seal) => {
             // Nur der erste Satz ist für Screenreader und Tastatur da; der Rest ist Laufband,
             // ebenso das wiederholte immowelt-Siegel. Ihre Links bleiben per Maus erreichbar.
             const repeat = copy > 0 || seal.alt === 'duplicate'
-            return (
+            const item = (
               <li
                 key={`${copy}-${seal.id}`}
                 className="shrink-0 pr-8 md:pr-10"
@@ -199,6 +204,24 @@ export function HeroSealStrip() {
                 </Link>
               </li>
             )
+            if (seal.id !== KLEEBLATT_AFTER) return [item]
+            // Kleeblatt Förderer direkt nach dem Capital-Siegel: etwas kleiner als die anderen,
+            // in Originalfarbe (nicht aus `hero-grey`), extern im neuen Tab (Kundenvorgabe).
+            return [
+              item,
+              <li
+                key={`${copy}-kleeblatt`}
+                className="shrink-0 pr-8 md:pr-10"
+                aria-hidden={copy > 0}
+              >
+                <KleeblattSealLink
+                  alt={copy > 0 ? '' : kleeblattT('alt')}
+                  tabIndex={copy > 0 ? -1 : undefined}
+                  sizes="200px"
+                  imageClassName="h-12 md:h-14"
+                />
+              </li>,
+            ]
           }),
         )}
       </ul>

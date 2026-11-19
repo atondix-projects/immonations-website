@@ -1,11 +1,12 @@
 import { PDFDocument, StandardFonts } from 'pdf-lib'
-import { describe, expect, it, vi } from 'vitest'
+import { createTransport } from 'nodemailer'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { handleContact } from '@/app/api/contact/route'
 import { handleValuation } from '@/app/api/valuation/route'
 import { deliverLead } from '@/lib/leads/deliver'
 import { buildLeadMail, leadMailRecipient, type LeadMail } from '@/lib/leads/lead-mail'
 import { leadSourceLines, parseLeadSource } from '@/lib/leads/lead-source'
-import type { LeadMailer } from '@/lib/leads/mailer'
+import { createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
 import type { OnOfficeLeadInput, OnOfficeProvider } from '@/lib/onoffice/types'
 import { estimateValue } from '@/lib/valuation/estimate'
 import { resolveLocation } from '@/lib/valuation/location'
@@ -16,10 +17,11 @@ import type { Answers } from '@/lib/valuation/types'
 
 /**
  * Lead-Mail an info@immonations.de (Entscheidung 1.11.2026) und Bewertungs-PDF.
- * Der Versand selbst ist nicht angebunden; geprüft wird, was gebaut und übergeben wird.
+ * Der SMTP-Transport ist für diese Tests gemockt.
  */
 
 vi.mock('@/lib/forms/spam-guard', () => ({ verifySpamToken: vi.fn().mockResolvedValue(true) }))
+vi.mock('nodemailer', () => ({ createTransport: vi.fn() }))
 
 function request(path: string, body: unknown) {
   return new Request(`https://immonationgmbh.de${path}`, {
@@ -123,6 +125,82 @@ describe('lead mail', () => {
   })
 })
 
+describe('lead SMTP transport', () => {
+  const testEnv = { NODE_ENV: 'test' } as const
+  const smtp = {
+    ...testEnv,
+    LEAD_SMTP_HOST: 'smtp.example.test',
+    LEAD_SMTP_PORT: '587',
+    LEAD_SMTP_USER: 'notify@example.test',
+    LEAD_SMTP_PASSWORD: 'test-password',
+  }
+  const transport = vi.mocked(createTransport, { partial: true })
+
+  beforeEach(() => {
+    transport.mockReset()
+  })
+
+  it('keeps SMTP disabled when configuration is absent or incomplete', () => {
+    for (const env of [
+      testEnv,
+      { ...smtp, LEAD_SMTP_HOST: '' },
+      { ...smtp, LEAD_SMTP_PORT: '' },
+      { ...smtp, LEAD_SMTP_PORT: '65536' },
+      { ...smtp, LEAD_SMTP_USER: '' },
+      { ...smtp, LEAD_SMTP_USER: 'notify' },
+      { ...smtp, LEAD_SMTP_PASSWORD: '' },
+    ]) {
+      expect(createLeadMailer(env)).toBeNull()
+    }
+    expect(transport).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    ['465', true],
+    ['587', false],
+  ] as const)('sends the internal message and PDF via TLS on port %s', async (port, secure) => {
+    const sendMail = vi.fn().mockResolvedValue({})
+    transport.mockReturnValue({ sendMail })
+    const from = secure ? 'web@example.test' : smtp.LEAD_SMTP_USER
+    const mailer = createLeadMailer({
+      ...smtp,
+      LEAD_SMTP_PORT: port,
+      ...(secure ? { LEAD_SMTP_FROM: from } : {}),
+    })
+
+    expect(transport).toHaveBeenCalledWith(
+      expect.objectContaining({
+        host: smtp.LEAD_SMTP_HOST,
+        port: Number(port),
+        secure,
+        requireTLS: !secure,
+        auth: { user: smtp.LEAD_SMTP_USER, pass: smtp.LEAD_SMTP_PASSWORD },
+      }),
+    )
+    const attachment = {
+      filename: 'bewertung.pdf',
+      contentType: 'application/pdf',
+      content: Uint8Array.from([0, 37, 80, 68, 70, 0]).subarray(1, 5),
+    }
+    const mail = buildLeadMail({
+      kind: 'valuation',
+      locale: 'de',
+      to: 'team@example.test',
+      contact: { email: 'owner@example.test' },
+      sections: [],
+      attachments: [attachment],
+    })
+    await mailer?.send(mail)
+    expect(sendMail).toHaveBeenCalledOnce()
+    expect(sendMail).toHaveBeenCalledWith({
+      ...mail,
+      from,
+      attachments: [{ ...attachment, content: Buffer.from('%PDF') }],
+      signal: expect.any(AbortSignal),
+    })
+  })
+})
+
 describe('lead delivery', () => {
   it('lets onOffice decide the status and treats the mail as best effort', async () => {
     const lead: OnOfficeLeadInput = {
@@ -139,12 +217,16 @@ describe('lead delivery', () => {
     expect((await deliverLead({ provider: null, mailer: null }, lead, build)).status).toBe(503)
     expect(build).not.toHaveBeenCalled()
 
-    const failing: LeadMailer = { send: vi.fn().mockRejectedValue(new Error('smtp down')) }
+    const failing: LeadMailer = {
+      send: vi.fn().mockRejectedValue(new Error('SMTP rejected a@b.de')),
+    }
     const error = vi.spyOn(console, 'error').mockImplementation(() => undefined)
     expect((await deliverLead({ provider: provider(), mailer: failing }, lead, build)).status).toBe(
       201,
     )
-    expect(error).toHaveBeenCalledOnce()
+    expect(error.mock.calls).toEqual([
+      ['Lead mail failed; the lead is stored in onOffice', { kind: 'download' }],
+    ])
     error.mockRestore()
 
     const rejecting = provider()

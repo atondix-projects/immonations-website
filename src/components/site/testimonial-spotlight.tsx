@@ -83,6 +83,7 @@ export async function TestimonialSpotlight({
                 title={`${story.name}: ${story.context}`}
                 fallback={t('videoFallback')}
                 labels={{ play: tVideo('play'), close: tVideo('close') }}
+                captions={video.captions}
                 className="size-full"
                 posterClassName={coverClass}
                 posterSizes="(min-width: 1024px) 42vw, 100vw"

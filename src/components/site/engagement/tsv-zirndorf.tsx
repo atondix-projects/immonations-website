@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { videoObjectFor } from '@/lib/content/video-metadata'
 import { JsonLd } from '@/components/site/json-ld'
 import { getTranslations } from 'next-intl/server'
@@ -82,7 +83,8 @@ const COPY = {
   },
 } as const
 
-export async function TsvZirndorf({ locale }: { locale: Locale }) {
+/** `children`: Ergänzung am Ende des TSV-Blocks, z. B. der Kasten zur Sportförderung in Fürth. */
+export async function TsvZirndorf({ locale, children }: { locale: Locale; children?: ReactNode }) {
   const copy = COPY[locale]
   const tVideo = await getTranslations('VideoDialog')
   const t = await getTranslations('BlogPost')
@@ -243,6 +245,7 @@ export async function TsvZirndorf({ locale }: { locale: Locale }) {
         <p className="text-muted-foreground mt-8 max-w-[74ch] text-[13px] leading-[1.7]">
           {copy.imagesNote}
         </p>
+        {children ? <div className="mt-10">{children}</div> : null}
       </div>
     </section>
   )

@@ -174,7 +174,6 @@ describe('guide pages (PDF-G)', () => {
 
   it.each([
     ['sanierung', 'sell-renovation-property'],
-    ['erbfall', 'sell-inherited-property'],
     ['trennung', 'sell-in-divorce'],
     ['kapitalanlage', 'sell-rented-apartment'],
   ] as const)('PDF-G-11 lets the situation page "%s" defer to the %s guide', (situation, id) => {

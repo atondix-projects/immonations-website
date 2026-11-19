@@ -18,6 +18,7 @@ export const CLIENT_MESSAGE_PATHS = [
   'Home.hero',
   'Home.valuation',
   'Home.awards.items',
+  'KleeblattSeal.alt',
   'Footer.backToTop',
   'PropertyDetailPage.gallery',
   'DownloadsPage.handbook.cover',

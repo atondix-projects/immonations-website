@@ -69,9 +69,8 @@ function FilmVideo({
   onReveal: (revealed: boolean) => void
   onPlayingChange: (playing: boolean) => void
 }) {
-  // Playback follows visibility: it starts when the film is on screen (no autoplay
-  // attribute, so a film that mounts off screen never starts decoding) and stops off
-  // screen, where the loop costs battery for nothing. A pause by the visitor wins.
+  // Start loading and playing on screen. Without preload, a film that mounts after the
+  // visitor scrolls away stays on the poster. Pause playback off screen and respect manual pauses.
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
@@ -124,7 +123,7 @@ function FilmVideo({
       muted
       loop
       playsInline
-      preload="metadata"
+      preload="none"
       disablePictureInPicture
       disableRemotePlayback
       onPlaying={() => onPlayingChange(true)}

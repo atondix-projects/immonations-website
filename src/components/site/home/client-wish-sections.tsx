@@ -51,8 +51,13 @@ const PROPERTY_ICONS = [House, Building2, Map, ChartNoAxesCombined] as const
 const PROPERTY_TYPE_IMAGES: Record<string, string> = {
   'sell-house': '/images/projects/house-carport-exterior.webp',
   'sell-apartment': '/images/projects/apartment-balconies.webp',
-  'sell-land': '/images/projects/aerial-building-plot.webp',
+  'sell-land': '/images/projects/grundstueck-obere-pfaffensteig-str.webp',
   'sell-apartment-building': '/images/projects/apartment-facade.webp',
+}
+
+/** Nur das Grundstücksfoto trägt einen Alt-Text (Kundenvorgabe 17.11.2026); die übrigen sind dekorativ. */
+const PROPERTY_TYPE_ALT_KEYS: Partial<Record<string, 'landImageAlt'>> = {
+  'sell-land': 'landImageAlt',
 }
 
 /**
@@ -108,6 +113,7 @@ export async function PropertyTypePaths({
           {guides.map((guide, index) => {
             const Icon = PROPERTY_ICONS[index] ?? House
             const image = PROPERTY_TYPE_IMAGES[guide.translationKey]
+            const altKey = PROPERTY_TYPE_ALT_KEYS[guide.translationKey]
 
             return (
               <li key={guide.translationKey} className="bg-background">
@@ -119,7 +125,7 @@ export async function PropertyTypePaths({
                     <div className="relative aspect-[4/3] overflow-hidden bg-neutral-200">
                       <Image
                         src={image}
-                        alt=""
+                        alt={altKey ? t(altKey) : ''}
                         fill
                         sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                         className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
@@ -483,6 +489,11 @@ export async function RegionPreview({ locale }: { locale: Locale }) {
                 <p className="text-muted-foreground mt-3 line-clamp-4 text-sm leading-[1.65]">
                   {location.lede}
                 </p>
+                {location.slug === 'fuerth' ? (
+                  <p className="text-brand-700 mt-4 text-xs font-semibold tracking-[0.12em] uppercase">
+                    {t('fuerthHint')}
+                  </p>
+                ) : null}
                 <span className="text-brand-700 mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold">
                   {t('cardLink')}
                   <ArrowUpRight className="size-4" aria-hidden="true" />

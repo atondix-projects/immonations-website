@@ -73,7 +73,7 @@ export const IMMONATION_EXPERIENCES: GuideDefinition = {
             {
               kind: 'quote',
               text: 'Zielorientiert, kompetent und zuverlässig – auch bei einem anspruchsvollen Verkaufsprozess war jederzeit ein persönlicher Ansprechpartner erreichbar.',
-              context: 'nach dem Verkauf einer Gewerbeimmobilie',
+              context: 'nach dem Verkauf eines Gewerbegrundstücks',
             },
           ],
         },
@@ -193,7 +193,7 @@ export const IMMONATION_EXPERIENCES: GuideDefinition = {
             {
               kind: 'quote',
               text: 'Goal-oriented, competent and reliable – even in a demanding sales process, a personal contact was always available.',
-              context: 'after the sale of a commercial property',
+              context: 'after the sale of a commercial plot',
             },
           ],
         },

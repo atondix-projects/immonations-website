@@ -27,6 +27,8 @@ type BuildMetadataInput = {
   availableLocales?: readonly (typeof routing.locales)[number][]
   article?: { publishedTime: string; modifiedTime?: string; authors?: string[] }
   noindex?: boolean
+  /** With `noindex`: still let crawlers follow the page's links (`noindex, follow`). */
+  followLinks?: boolean
   /** Optional per-locale path overrides (used when the URL slug differs by locale). */
   localizedPaths?: Partial<Record<(typeof routing.locales)[number], string>>
   /**
@@ -65,6 +67,7 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
     availableLocales = routing.locales,
     article,
     noindex,
+    followLinks = false,
     localizedPaths,
     canonicalPaths,
   } = input
@@ -123,7 +126,7 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
       images: [{ url: ogImage, alt: brandedTitle }],
     },
     robots: noindex
-      ? { index: false, follow: false }
+      ? { index: false, follow: followLinks }
       : {
           index: true,
           follow: true,

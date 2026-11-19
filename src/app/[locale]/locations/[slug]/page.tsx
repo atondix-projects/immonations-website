@@ -4,6 +4,7 @@ import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { JsonLd } from '@/components/site/json-ld'
+import { KleeblattSealBox } from '@/components/site/kleeblatt/kleeblatt-seal-box'
 import { CtaBand } from '@/components/site/templates/cta-band'
 import { FaqSection } from '@/components/site/templates/faq-section'
 import { PageHero } from '@/components/site/templates/page-hero'
@@ -132,6 +133,9 @@ export default async function LocationPage({
             ))}
           </ul>
           <LocalSaleLinks city={location.slug} locale={locale} className="mt-10" />
+          {location.slug === 'fuerth' ? (
+            <KleeblattSealBox placement="fuerth" className="mt-8" />
+          ) : null}
         </div>
       </section>
 

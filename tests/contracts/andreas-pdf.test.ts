@@ -33,7 +33,7 @@ describe('Andreas PDF contracts', () => {
   it('renders exactly one <main> landmark per page (the layout)', () => {
     const offenders = listFilesRecursive(join(ROOT, 'src'))
       .filter((file) => file.endsWith('.tsx'))
-      .filter((file) => /<main[ >]/.test(readFileSync(file, 'utf-8')))
+      .filter((file) => /<main[\s>]/.test(readFileSync(file, 'utf-8')))
       .map((file) => relative(ROOT, file).split(sep).join('/'))
 
     // `global-not-found.tsx` bypasses the layout (it serves unmatched URLs) and so owns its

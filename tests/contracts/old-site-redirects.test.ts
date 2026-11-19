@@ -65,3 +65,17 @@ describe('old-site redirects contract', async () => {
     }
   })
 })
+
+describe('client brief 2026-11-17 redirects', async () => {
+  const redirects = (await nextConfig.redirects?.()) ?? []
+
+  it('TASK-03 sends /de/nische/erbe permanently to the inheritance guide', () => {
+    expect(redirects).toContainEqual({
+      source: '/de/nische/erbe',
+      destination: '/de/erbimmobilie-verkaufen',
+      statusCode: 301,
+    })
+    const route = getRouteByPath('de', '/erbimmobilie-verkaufen')
+    expect(route).toBeDefined()
+  })
+})

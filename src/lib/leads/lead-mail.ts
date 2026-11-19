@@ -5,8 +5,7 @@ import { leadSourceLines, type LeadSource } from './lead-source'
 /**
  * Lead-Mail an das Team (Entscheidung 1.11.2026: alle Anfragen an info@immonations.de,
  * zusätzlich onOffice). Diese Datei baut nur die Nachricht — Betreff, Text, HTML und
- * Anhänge. Den Versand übernimmt ein `LeadMailer` (`mailer.ts`), der noch nicht
- * angebunden ist.
+ * Anhänge. Den Versand übernimmt `LeadMailer` (`mailer.ts`).
  *
  * Die Mail ist immer deutsch: Sie geht ans Team, nicht an die anfragende Person.
  */

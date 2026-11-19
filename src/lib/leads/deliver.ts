@@ -34,11 +34,9 @@ export async function deliverLead(
   if (channels.mailer) {
     try {
       await channels.mailer.send(await buildMail())
-    } catch (error) {
+    } catch {
       console.error('Lead mail failed; the lead is stored in onOffice', {
         kind: lead.kind,
-        recordId,
-        reason: error instanceof Error ? error.message : 'unknown',
       })
     }
   }

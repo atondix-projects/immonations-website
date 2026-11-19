@@ -8,9 +8,15 @@ type Copy = Pick<
 > &
   Partial<Pick<LocalizedPage, 'eyebrow' | 'description' | 'ctaSecondary' | 'metaTitle'>>
 
+/**
+ * Ratgeber-Kennzeichnung nur für echte Ratgeberseiten (Kundenvorgabe 17.11.2026: Termin,
+ * Suchkunden, Verkauft, Engagement u. a. sind keine Ratgeber). Standard ist die Marke.
+ */
+const GUIDE_EYEBROW = { de: 'Immonation Ratgeber', en: 'Immonation guide' } as const
+
 function localize(copy: Copy, locale: 'de' | 'en'): LocalizedPage {
   return {
-    eyebrow: locale === 'de' ? 'Immonation Ratgeber' : 'Immonation guide',
+    eyebrow: 'Immonation',
     description: copy.answer,
     ctaTitle:
       locale === 'de'
@@ -40,8 +46,6 @@ function define(
 export const GUIDE_FOR_SITUATION: Readonly<Record<string, NavigationHref>> = {
   sanierung: '/sell-renovation-property',
   renovation: '/sell-renovation-property',
-  erbfall: '/sell-inherited-property',
-  inheritance: '/sell-inherited-property',
   trennung: '/sell-in-divorce',
   separation: '/sell-in-divorce',
   kapitalanlage: '/sell-rented-apartment',
@@ -493,6 +497,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
   // damit die Einleitung nur einmal unter der H1 steht.
   'warning-signs': define(
     {
+      eyebrow: GUIDE_EYEBROW.de,
       title: 'Warnsignale beim Immobilienverkauf',
       lede: 'Manche Makler-Sätze klingen im ersten Moment gut. Dahinter steckt oft eine Masche – und die kostet Sie am Ende bares Geld. Hier lesen Sie, worauf Sie achten sollten. Ehrlich, ohne Namen zu nennen: Es geht um Muster, nicht um einzelne Firmen.',
       answer: '',
@@ -578,6 +583,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
       },
     },
     {
+      eyebrow: GUIDE_EYEBROW.en,
       title: 'Warning signs when selling property',
       lede: 'Some things estate agents say sound good at first. Behind them there is often a trick – and in the end it costs you real money. Here you can read what to look out for. Honestly and without naming names: this is about patterns, not individual companies.',
       answer: '',
@@ -665,6 +671,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
   ),
   'selling-situations': define(
     {
+      eyebrow: GUIDE_EYEBROW.de,
       title: 'Ratgeber für besondere Verkaufssituationen',
       lede: 'Zwölf konkrete Einstiege zeigen, wie sich Wertbasis, Entscheidungsbefugnis, Zeitplan, Unterlagen und Diskretion je nach Anlass verändern.',
       answer:
@@ -730,6 +737,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
       ],
     },
     {
+      eyebrow: GUIDE_EYEBROW.en,
       title: 'Guides for specific selling situations',
       lede: 'Twelve focused guides explain how valuation basis, authority, timing, documents, and discretion change with the situation.',
       answer:
@@ -1014,7 +1022,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
     {
       eyebrow: 'Unternehmensgruppe',
       title: 'Die Immonation-Unternehmensgruppe',
-      lede: 'Drei rechtlich eigenständige Gesellschaften bilden die Immonation-Gruppe. Für Sie als Eigentümer ist das wichtig: Ihr Ansprechpartner für Bewertung und Verkauf ist immer die Immonation GmbH – mit der Erfahrung und dem Rückhalt einer Gruppe, die selbst in Immobilien investiert.',
+      lede: 'Drei rechtlich eigenständige Gesellschaften bilden die Immonation-Gruppe. Für Sie als Eigentümer ist das wichtig: Ihr Ansprechpartner für Bewertung und Verkauf ist immer die Immonation GmbH – mit langjähriger Erfahrung aus eigenen Abschlüssen in der Region.',
       answer: '',
       description:
         'Die Immonation-Gruppe: operative Immonation GmbH, vermögensverwaltende IN Beteiligung GmbH und Immonation Capital Holding GmbH als Muttergesellschaft – Aufgaben und Ansprechpartner.',
@@ -1043,7 +1051,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
     {
       eyebrow: 'Company group',
       title: 'The Immonation group of companies',
-      lede: 'Three legally independent companies make up the Immonation group. For you as an owner, this matters: your contact for valuation and sale is always Immonation GmbH – with the experience and backing of a group that invests in property itself.',
+      lede: 'Three legally independent companies make up the Immonation group. For you as an owner, this matters: your contact for valuation and sale is always Immonation GmbH – with many years of experience from its own transactions in the region.',
       answer: '',
       description:
         'The Immonation group: the operating Immonation GmbH, the asset-holding IN Beteiligung GmbH and Immonation Capital Holding GmbH as the parent company – responsibilities and contacts.',

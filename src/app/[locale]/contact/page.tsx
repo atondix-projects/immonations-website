@@ -155,7 +155,9 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       </section>
 
       <section className="bg-muted/45 py-18 md:py-24">
-        <div className={`${CONTAINER} grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16`}>
+        <div
+          className={`${CONTAINER} grid grid-cols-1 gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16`}
+        >
           <PrototypeContactForm />
           <div className="lg:pt-4">
             <p className={EYEBROW}>{t('steps.eyebrow')}</p>

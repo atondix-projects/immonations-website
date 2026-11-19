@@ -5,6 +5,11 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { FaqHubLink } from '@/components/site/faq-category-nav'
 import { JsonLd } from '@/components/site/json-ld'
+import {
+  LocalSaleTypeLinks,
+  LocationHubLinks,
+} from '@/components/site/local-sales/local-sale-links'
+import type { LocalSaleType } from '@/content/local-sales'
 import { CtaBand } from '@/components/site/templates/cta-band'
 import { FaqSection } from '@/components/site/templates/faq-section'
 import { PageHero } from '@/components/site/templates/page-hero'
@@ -34,6 +39,13 @@ export function generateStaticParams() {
   return listAllSellerGuides().map(({ locale, slug }) => ({ locale, slug }))
 }
 
+/** Objektart-Leitfaden → lokale Verkaufsseiten derselben Objektart (Linkleiste unter dem Ablauf). */
+const LOCAL_SALE_TYPE_FOR_GUIDE: Partial<Record<string, LocalSaleType>> = {
+  'sell-house': 'house',
+  'sell-apartment': 'apartment',
+  'sell-land': 'land',
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -58,7 +70,7 @@ export async function generateMetadata({
   return buildMetadata({
     locale,
     path: `/sell/${slug}`,
-    title: guide.title,
+    title: guide.metaTitle,
     description: guide.description,
     localizedPaths,
   })
@@ -88,6 +100,7 @@ export default async function SellerGuidePage({
   const references = listReferencesForSellerGuide(guide.translationKey)
   const showcaseSlides = listSellerGuideShowcaseSlides(guide.translationKey, locale)
   const isLandGuide = guide.translationKey === 'sell-land'
+  const localSaleType = LOCAL_SALE_TYPE_FOR_GUIDE[guide.translationKey]
 
   return (
     <article className="bg-background">
@@ -167,6 +180,19 @@ export default async function SellerGuidePage({
             ))}
           </div>
         </div>
+        {localSaleType ? (
+          <div className="mx-auto mt-12 w-full max-w-[1240px] px-6 lg:px-10">
+            <LocalSaleTypeLinks
+              type={localSaleType}
+              locale={locale}
+              label={t('cityLinks', { title: guide.metaTitle.split(':')[0] ?? guide.metaTitle })}
+            />
+          </div>
+        ) : guide.translationKey === 'sell-apartment-building' ? (
+          <div className="mx-auto mt-12 w-full max-w-[1240px] px-6 lg:px-10">
+            <LocationHubLinks locale={locale} label={t('hubLinks')} />
+          </div>
+        ) : null}
       </section>
 
       <PropertyTypeSlideshow

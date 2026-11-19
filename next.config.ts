@@ -50,6 +50,11 @@ const MOVED_PAGES = [
   // „Meine Situation" 08 · Leerstand
   { source: '/de/nische/leerstand', destination: '/de/leerstehende-immobilie-verkaufen' },
   { source: '/en/selling-situation/vacancy', destination: '/en/sell-vacant-property' },
+  // „Meine Situation" Erbfall → Erb-Ratgeber (Kundenvorgabe 17.11.2026, bis dahin Canonical)
+  { source: '/de/nische/erbfall', destination: '/de/erbimmobilie-verkaufen' },
+  { source: '/en/selling-situation/inheritance', destination: '/en/sell-inherited-property' },
+  // Kurzform aus dem Kundenbrief; „erbe" war nie ein Slug.
+  { source: '/de/nische/erbe', destination: '/de/erbimmobilie-verkaufen' },
   // Bewertungs-Dankeseite → gemeinsame Dankeseiten unter /danke/<art>
   { source: '/de/bewertung/danke', destination: '/de/danke/bewertung' },
   { source: '/en/valuation/thank-you', destination: '/en/thank-you/valuation' },
