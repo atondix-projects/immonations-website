@@ -348,8 +348,9 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   `/api/valuation`, `/api/search-request`, `/api/referrals`, `/api/handbook`, `/api/downloads`;
   tests in `tests/contracts/lead-routes*.test.ts`). Success is shown only after onOffice returns
   a record id. Decided 2026-11-17: `info@immonations.de` receives every lead, and the site
-  promises no response time — every "innerhalb eines Werktags" now reads "zeitnah". Still open:
-  retention policy, and an end-to-end test against the real onOffice account (two marked test leads
+  promises no response time — every "innerhalb eines Werktags" now reads "zeitnah". Retention
+  decided 2026-11-20 and published in `LegalPrivacy` (see the privacy item above; applying it in
+  onOffice is an open sub-item there). Still open: an end-to-end test against the real onOffice account (two marked test leads
   plus an object sample, see `docs/source-material/onoffice-betrieb.md`).
 - [ ] **Activate and verify lead mails.** Every form also goes to `info@immonations.de`
   (`LEAD_MAIL_TO`, decided 2026-11-01). Requires the company mailbox's SMTP settings
@@ -367,9 +368,12 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   `/api/downloads` filed the address (`Kennzeichnung: DOWNLOAD-VORLAGEN`).
 - [x] Build the backend for the handbook request form (2026-10-27). `/api/handbook` files the
   request in onOffice (`Kennzeichnung: HANDBUCH`) before the thank-you page shows.
-- [ ] **Send the handbook automatically by email.** Today someone has to send it by hand. Decide
-  on the sender: an onOffice automatic email/process on new `HANDBUCH` addresses (preferred, no
-  new service), or an SMTP send from the server through the company's existing mailbox. Either
+- [ ] **Send the handbook automatically by email.** Today someone has to send it by hand.
+  **Decided 2026-11-20: an onOffice automatic process on new `HANDBUCH` addresses** — no new
+  service, no visitor-facing mail from the website (so the form cannot be used to mail third
+  parties, and `LegalPrivacy` truthfully says the site sends no confirmation mail). Blocked on
+  onOffice access; the handbook PDF is not in this repository either. If the process is ever
+  built server-side instead, it needs the safeguards below and a privacy-text update. Either
   way the email carries a signed, expiring download link (PDF outside `public/`) and one email
   per address per 24 h, so the form cannot be used to mail-bomb third parties.
 - [x] **Spam protection on every form** (2026-10-27). All six form endpoints go through
@@ -388,27 +392,39 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
 - [ ] **Suchauftrag backend (`/suchauftrag`, added 2026-10-23).** The form posts to
   `/api/search-request`, which validates every field (`src/lib/forms/search-request.ts`) and hands
   the request to onOffice as a plain lead with one note line per criterion (`Kennzeichnung:
-  SUCHAUFTRAG`). Still open: create a real onOffice Suchprofil (search criteria linked to the
-  address record) so onOffice matching works; agree the field mapping (Objektart, Orte/Stadtteile,
-  Budget, Fläche, Zimmer, Nutzung, Finanzierung) with the owner; decide who confirms the profile and
-  in which SLA. Automatic match emails need separate marketing consent (double opt-in) — not built.
+  SUCHAUFTRAG`). **Decided 2026-11-20:** the field mapping is the form as built (Objektart,
+  Orte/Stadtteile, Budget, Fläche, Zimmer, Nutzung, Finanzierung → one note line each); the
+  Immonation team turns each `SUCHAUFTRAG` lead into an onOffice Suchprofil in its normal lead
+  handling, with no promised turnaround (the site says "zeitnah"); no automatic match emails at
+  launch (they would need a double opt-in). Still open, blocked on onOffice access: create the
+  Suchprofil via API instead of by hand once the account's search-criteria fields are known.
   Without `ONOFFICE_*` configured the endpoint answers 503 and the form shows its error state.
 - [x] Referrer flow moved from Resend to onOffice (2026-10-27): `/api/referrals` files a
   `TIPPGEBER` lead; no confirmation email is sent any more, and the success text and FAQ say so.
   Endpoint tests cover validation, origin checks, honeypot, provider failure and success.
-- [ ] **Rate limiting across restarts.** The limiter in `src/lib/forms/request-guard.ts` is
-  in-memory and scoped to one server process. Before launch, verify that the reverse proxy
-  replaces `x-forwarded-for` and that the app origin is inaccessible directly. Use rate
-  limiting at the proxy or shared state if limits must survive restarts or span processes.
+- [ ] **Rate limiting in production.** The limiter in `src/lib/forms/request-guard.ts` is
+  in-memory and scoped to one server process — **accepted 2026-11-20**: the site runs as one
+  container, and a restart costing a bot one fresh ten-minute window is harmless next to ALTCHA.
   - [x] Locally cap the map at 10,000 entries, replace raw IPs with keyed hashes and purge expired
     entries every minute. Counters expire after 10 minutes.
+  - [x] **Spoof-proof visitor key and shared ceiling** (2026-11-20). `x-forwarded-for` is no
+    longer read (its first entry is client-chosen behind an appending proxy, so a bot could get a
+    fresh bucket per request). The per-visitor limit (5 / 10 min) uses `x-real-ip` only when
+    `TRUST_PROXY=true` and the value is a valid IP; `CHAT_TRUST_PROXY=true` counts too. Every
+    scope also has one bucket for all visitors (12 × the per-visitor limit: 60 form submissions,
+    360 challenges per 10 min), which also is the only limit while the proxy is untrusted.
+    Production logs an error if `ALTCHA_HMAC_SECRET` is missing. Tests in `spam-guard.test.ts`.
+  - [ ] **On the production host:** set `ALTCHA_HMAC_SECRET` (`openssl rand -hex 32`); confirm the
+    Cockpit reverse proxy overwrites `X-Real-IP` with the client address and that port 3000 is
+    not reachable from outside; then set `TRUST_PROXY=true` and redeploy.
 - [x] Booking promises removed (2026-10-27, no Calendly). Every "Erstgespräch buchen" / "Book …"
   now reads "anfragen" / "Request …", and `/termin` no longer promises an online slot picker —
   it promises a prompt ("zeitnah") reply with a suggested time.
-- [ ] **Analytics and consent — wanted, later.** A consent notice for external embeds exists
-  (`src/components/site/consent/`), and no analytics or pixel is loaded anywhere (checked
-  2026-11-17). Tracking is wanted (owner, 2026-11-17); the tool is not chosen yet. Then: a
-  measurement plan, consent categories for it, and a test of withdrawal and blocking.
+- [x] **Analytics — decided 2026-11-20: launch without any tracking.** No analytics or pixel is
+  loaded (checked 2026-11-17), and `LegalPrivacy` now says so. Post-launch option, not a blocker:
+  a cookieless, self-hosted counter (e.g. Umami or Plausible CE on the same Hetzner host) — that
+  needs a measurement plan, a privacy-text section and, if it stores anything on the device, a
+  consent category with a withdrawal test.
 
 ### Release engineering
 
@@ -437,6 +453,14 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   The historical keyword map remains a snapshot of the November 12 audit.
 - [ ] Complete performance/Core Web Vitals work, especially the large video/image payloads; define
   CDN/transcoding/poster/lazy-load policies and performance budgets.
+  - [x] **Budgets and media policy decided 2026-11-20.** Field targets (p75, mobile): LCP ≤ 2.5 s,
+    INP ≤ 200 ms, CLS ≤ 0.1; lab gate: PageSpeed mobile ≥ 80 on `/de`, a city page and a city hub
+    (met 2026-11-18/19: 87 / 96 / 100). Media: posters load eagerly only above the fold, every
+    film loads on visibility and never under reduced motion or Save-Data (as on the homepage),
+    new images go through `next/image`; no CDN at launch — the single Hetzner host serves
+    everything. Remaining: check on the production host that `/_next/static` and `/videos` are
+    sent with long-lived `Cache-Control`, re-measure on the production domain after the move, and
+    confirm in Search Console's CWV report after 28 days.
   - [x] **Startseitenfilm erst bei Sichtbarkeit laden** (2026-11-19). Das Poster lädt weiter
     sofort, der Film reagiert nach der bisherigen Startverzögerung auf Sichtbarkeit. Die bisherige
     Startseite forderte den Film auch außerhalb des Viewports an. Im lokalen Chromium-A/B mit den
