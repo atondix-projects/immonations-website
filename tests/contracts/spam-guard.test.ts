@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { solveChallenge } from 'altcha-lib'
 import { deriveKey } from 'altcha-lib/algorithms/sha'
 import { deriveFormKey } from '@/lib/forms/derive-form-key'
@@ -93,10 +93,54 @@ describe('self-hosted proof-of-work spam guard', () => {
     await expect(writer.closed).rejects.toBeUndefined()
   })
 
-  it('limits repeated submissions independently per form scope', () => {
-    const form = request({})
-    expect(isRateLimited(form, 'contact-contract', 1)).toBe(false)
-    expect(isRateLimited(form, 'contact-contract', 1)).toBe(true)
-    expect(isRateLimited(form, 'valuation-contract', 1)).toBe(false)
+  describe('rate limiting', () => {
+    afterEach(() => vi.unstubAllEnvs())
+
+    function fromIp(ip: string, extra: Record<string, string> = {}) {
+      return new Request('https://immonationgmbh.de/api/contact', {
+        method: 'POST',
+        headers: { ...formOriginHeaders, 'x-real-ip': ip, ...extra },
+      })
+    }
+
+    it('limits repeated submissions per visitor and independently per form scope', () => {
+      vi.stubEnv('TRUST_PROXY', 'true')
+      const form = fromIp('198.51.100.7')
+      expect(isRateLimited(form, 'contact-contract', 1)).toBe(false)
+      expect(isRateLimited(form, 'contact-contract', 1)).toBe(true)
+      expect(isRateLimited(form, 'valuation-contract', 1)).toBe(false)
+      expect(isRateLimited(fromIp('198.51.100.8'), 'contact-contract', 1)).toBe(false)
+    })
+
+    it('never lets a spoofed x-forwarded-for pick a fresh bucket', () => {
+      vi.stubEnv('TRUST_PROXY', 'true')
+      const spoofed = () =>
+        fromIp('198.51.100.9', { 'x-forwarded-for': `${crypto.randomUUID()}, 10.0.0.1` })
+      expect(isRateLimited(spoofed(), 'spoof-contract', 1)).toBe(false)
+      expect(isRateLimited(spoofed(), 'spoof-contract', 1)).toBe(true)
+    })
+
+    it('ignores x-real-ip unless the proxy is trusted, and rejects non-addresses', () => {
+      // Untrusted: every visitor shares one ceiling of 12 × max.
+      const untrusted = Array.from({ length: 13 }, (_, index) =>
+        isRateLimited(fromIp(`198.51.100.${index + 20}`), 'untrusted-contract', 1),
+      )
+      expect(untrusted.indexOf(true)).toBe(12)
+
+      vi.stubEnv('TRUST_PROXY', 'true')
+      const garbage = Array.from({ length: 13 }, () =>
+        isRateLimited(fromIp(crypto.randomUUID()), 'garbage-contract', 1),
+      )
+      expect(garbage.indexOf(true)).toBe(12)
+    })
+
+    it('caps a scope across many addresses', () => {
+      vi.stubEnv('TRUST_PROXY', 'true')
+      const results = Array.from({ length: 61 }, (_, index) =>
+        isRateLimited(fromIp(`203.0.113.${index + 1}`), 'botnet-contract'),
+      )
+      expect(results.slice(0, 60)).not.toContain(true)
+      expect(results[60]).toBe(true)
+    })
   })
 })

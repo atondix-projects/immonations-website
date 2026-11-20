@@ -1216,7 +1216,7 @@
   "LegalPrivacy": {
     "metadata": {
       "title": "Datenschutzerklärung",
-      "description": "Datenschutzerklärung der Immonation GmbH: Verantwortlicher, Datenverarbeitung, Cookies, Einwilligung und Ihre Rechte."
+      "description": "Datenschutzerklärung der Immonation GmbH: Verantwortlicher, Hosting, Formulare, Speicherdauer, externe Inhalte und Ihre Rechte."
     },
     "eyebrow": "Rechtliches",
     "title": "Datenschutzerklärung",
@@ -1229,21 +1229,45 @@
         ]
       },
       {
-        "heading": "Hosting",
+        "heading": "Hosting und Server-Protokolle",
         "paragraphs": [
-          "Diese Website wird bei einem externen Dienstleister gehostet. Personenbezogene Daten, die auf dieser Website erfasst werden, werden auf den Servern des Hosters gespeichert."
+          "Diese Website läuft auf einem Server der Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, in einem Rechenzentrum in Deutschland. Hetzner verarbeitet die Daten ausschließlich in unserem Auftrag (Art. 28 DSGVO).",
+          "Bei jedem Seitenaufruf verarbeitet der Server technisch notwendige Zugriffsdaten: IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse, Statuscode, übertragene Datenmenge, die zuvor besuchte Seite und die Browser-Kennung. Ohne diese Daten lässt sich die Website nicht ausliefern und nicht gegen Angriffe schützen. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren und stabilen Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Die Protokolle werden nach spätestens 14 Tagen gelöscht, sofern sie nicht zur Aufklärung eines konkreten Sicherheitsvorfalls länger benötigt werden."
         ]
       },
       {
-        "heading": "Kontaktaufnahme & Formulare",
+        "heading": "Kontaktaufnahme und Formulare",
         "paragraphs": [
-          "Wenn Sie uns per Formular, E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b DSGVO). Für den Formularversand nutzen wir einen E-Mail-Dienstleister."
+          "Über die Formulare dieser Website – Kontakt und Erstgespräch, Immobilienbewertung, Suchauftrag, Tippgeber, Verkäufer-Handbuch und Vorlagen-Downloads – übermitteln Sie die Angaben, die Sie eintragen: je nach Formular etwa Name, E-Mail-Adresse, Telefonnummer, Angaben zur Immobilie oder zu Ihrem Suchwunsch und Ihre Nachricht. Wir verarbeiten sie, um Ihre Anfrage zu beantworten und gegebenenfalls einen Maklervertrag anzubahnen oder durchzuführen (Art. 6 Abs. 1 lit. b DSGVO). Pflichtfelder sind gekennzeichnet; ohne sie können wir die Anfrage nicht bearbeiten.",
+          "Unser Server überträgt die Angaben verschlüsselt direkt in unsere Kundenverwaltung bei der onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen, die als Auftragsverarbeiter für uns tätig ist (Art. 28 DSGVO). Zusätzlich geht eine Benachrichtigung mit dem Inhalt der Anfrage über eine verschlüsselte Verbindung an unser Postfach info@immonations.de. Bei einer Bewertungsanfrage liegt der Benachrichtigung die erstellte Bewertungsübersicht als PDF bei. Eine Bestätigungs-E-Mail an Sie versendet die Website nicht.",
+          "Nennen Sie uns im Tippgeber-Formular Eigentümer einer Immobilie, bestätigen Sie, dass diese mit der Weitergabe einverstanden sind. Wir verwenden diese Angaben nur, um mit den Eigentümern Kontakt aufzunehmen (Art. 6 Abs. 1 lit. f DSGVO).",
+          "Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben auf derselben Rechtsgrundlage. Werbung schicken wir Ihnen nur mit Ihrer gesonderten Einwilligung."
         ]
       },
       {
-        "heading": "Cookies & Einwilligung",
+        "heading": "Schutz vor Spam und Missbrauch",
         "paragraphs": [
-          "Technisch nicht erforderliche Cookies und Tracking-Dienste (z. B. Google Analytics 4, Meta Pixel) setzen wir nur nach Ihrer ausdrücklichen Einwilligung über den Consent-Banner ein (Art. 6 Abs. 1 lit. a DSGVO). Sie können Ihre Einwilligung jederzeit widerrufen."
+          "Damit unsere Formulare nicht automatisiert missbraucht werden, löst Ihr Browser vor dem Absenden unbemerkt eine kurze Rechenaufgabe (ALTCHA, quelloffen und auf unserem eigenen Server betrieben). Dafür wird kein Drittanbieter eingebunden und kein Cookie gesetzt. Außerdem begrenzen wir, wie oft ein Formular in kurzer Zeit abgeschickt werden kann. Dafür kann die IP-Adresse in pseudonymisierter Form (als verschlüsselter Prüfwert) im Arbeitsspeicher des Servers geführt werden. Sie wird nach höchstens zehn Minuten verworfen und nicht dauerhaft gespeichert. Rechtsgrundlage ist unser berechtigtes Interesse an einem missbrauchsfreien Betrieb (Art. 6 Abs. 1 lit. f DSGVO)."
+        ]
+      },
+      {
+        "heading": "Speicherdauer",
+        "paragraphs": [
+          "Anfragen, aus denen kein Vertrag entsteht, löschen wir spätestens drei Jahre nach dem Ende des Jahres unseres letzten Kontakts (regelmäßige Verjährungsfrist nach § 195 BGB) – auf Ihren Wunsch auch früher, soweit keine Aufbewahrungspflicht entgegensteht.",
+          "Kommt ein Maklervertrag zustande, bewahren wir die Unterlagen so lange auf, wie es handels- und steuerrechtliche Vorschriften verlangen (bis zu zehn Jahre, § 257 HGB, § 147 AO). Als Immobilienmakler sind wir zudem nach dem Geldwäschegesetz verpflichtet, Angaben zur Identifizierung unserer Vertragspartner fünf Jahre lang aufzubewahren (§ 8 GwG)."
+        ]
+      },
+      {
+        "heading": "Bewerbungen",
+        "paragraphs": [
+          "Bewerbungen, die Sie uns per E-Mail oder auf anderem Weg senden, verarbeiten wir zur Durchführung des Bewerbungsverfahrens (Art. 6 Abs. 1 lit. b DSGVO in Verbindung mit § 26 BDSG). Kommt kein Arbeitsverhältnis zustande, löschen wir Ihre Unterlagen sechs Monate nach Abschluss des Verfahrens, sofern Sie nicht in eine längere Aufbewahrung eingewilligt haben."
+        ]
+      },
+      {
+        "heading": "Cookies, lokale Speicherung und Einwilligung",
+        "paragraphs": [
+          "Wir setzen keine Analyse-, Statistik- oder Werbedienste ein und keine Cookies zu solchen Zwecken.",
+          "Ihre Auswahl im Hinweis zu externen Medien speichern wir im lokalen Speicher Ihres Browsers (localStorage, Eintrag „immonation.consent.v1“), damit der Hinweis nicht bei jedem Seitenaufruf erneut erscheint. Für einzelne Komfortfunktionen legen wir ebenfalls Einträge im lokalen Speicher oder im Sitzungsspeicher ab – etwa damit die Website-Tour nicht wiederholt angeboten wird oder ein freigeschalteter Download in derselben Sitzung offen bleibt. Diese Einträge verlassen Ihr Gerät nicht. Sie sind für die von Ihnen gewünschten Funktionen unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG) und lassen sich jederzeit über die Einstellungen Ihres Browsers löschen."
         ]
       },
       {
@@ -1254,13 +1278,7 @@
           "Auf der Finanzierungsseite binden wir Module unseres Finanzierungspartners Dr. Klein Privatkunden AG, Hansestraße 14, 23558 Lübeck, ein: Bauzinschart, Bauzinsrechner, Hauskreditrechner und ein Online-Banner. Die Module werden von immonation-gmbh.drklein-plattform.de geladen – erst, wenn Sie ein Modul einzeln freigeben oder über „Alle erlauben“ in das Laden externer Medien eingewilligt haben. Bis dahin wird keine Verbindung zu Dr. Klein aufgebaut. Nach dem Laden werden Ihre IP-Adresse, Browser- und Geräteinformationen an Dr. Klein übertragen, Dr. Klein kann Informationen auf Ihrem Endgerät speichern oder auslesen, und Angaben, die Sie in einen Rechner eingeben, verarbeitet Dr. Klein innerhalb des Moduls. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie jederzeit für die Zukunft widerrufen können, indem Sie die gespeicherte Auswahl in Ihrem Browser löschen. Es gilt die Datenschutzerklärung von Dr. Klein (https://www.drklein.de/datenschutz.html).",
           "Im Fußbereich jeder Seite und auf der Bewertungsseite zeigen wir das Bewertungssiegel von ProvenExpert, einem Dienst der Expert Systems AG, Quedlinburger Straße 1, 10589 Berlin. Das Siegelbild wird direkt von images.provenexpert.com geladen, damit es den aktuellen Bewertungsstand zeigt. Dabei werden Ihre IP-Adresse sowie Browser- und Geräteinformationen an ProvenExpert übertragen. Rechtsgrundlage ist unser berechtigtes Interesse an einer aktuellen, unabhängigen Darstellung unserer Kundenbewertungen (Art. 6 Abs. 1 lit. f DSGVO). Es gilt die Datenschutzerklärung von ProvenExpert (https://www.provenexpert.com/de-de/datenschutzbestimmungen/).",
           "Der 360°-Rundgang wird ebenfalls erst nach Klick geladen. Links zu Google, Trustpilot, Instagram, TikTok und Facebook führen zu externen Anbietern mit eigenen Datenschutzbestimmungen.",
-          "Aktuelle öffentliche Google-Bewertungen, die Gesamtbewertung und die Anzahl der Bewertungen rufen wir serverseitig direkt über die Google Business Profile API unseres eigenen Unternehmensprofils ab und zwischenspeichern sie auf unserem Server. Beim Abruf werden keine Daten von Websitebesuchern an Google übermittelt. Profilbilder der Rezensenten können direkt von Google eingebunden werden; dabei wird Ihre IP-Adresse an Google übertragen. Für Profilbilder und Ziellinks gilt die Datenschutzerklärung von Google (https://policies.google.com/privacy)."
-        ]
-      },
-      {
-        "heading": "Ihre Rechte",
-        "paragraphs": [
-          "Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch (Art. 15–21 DSGVO). Außerdem besteht ein Beschwerderecht bei der zuständigen Aufsichtsbehörde, dem Bayerischen Landesamt für Datenschutzaufsicht."
+          "Die Google-Bewertungen, die Gesamtbewertung und die Anzahl der Bewertungen stammen aus unserem eigenen Unternehmensprofil bei Google. Wir übernehmen sie von dort oder rufen sie serverseitig über die Google Business Profile API ab und speichern sie auf unserem Server zwischen. Dabei werden keine Daten von Websitebesuchern an Google übermittelt. Profilbilder von Rezensenten können direkt von Google geladen werden; dabei wird Ihre IP-Adresse an Google übertragen. Für Profilbilder und Ziellinks gilt die Datenschutzerklärung von Google (https://policies.google.com/privacy)."
         ]
       },
       {
@@ -1268,11 +1286,20 @@
         "paragraphs": [
           "Der freiwillige Immonation KI-Assistent sendet erst nach Auswahl von „Chat starten“ und Absenden einer Frage die Frage, einen begrenzten Gesprächsverlauf, die Sprache, die aufgerufene Seite und passende Website- bzw. Angebotsauszüge über unseren Server an OpenRouter und den dort eingesetzten KI-Anbieter. Geben Sie keine vertraulichen Informationen, personenbezogenen Kontaktdaten oder Zugangsdaten ein. Der Assistent erstellt keine Kontakte in onOffice und bucht keine Termine.",
           "Der Gesprächsverlauf wird nur im Arbeitsspeicher des geöffneten Tabs gehalten. Er wird beim Neuladen oder Löschen entfernt; unsere Anwendung speichert keine Gesprächsprotokolle und schreibt keine Nachrichteninhalte in Betriebslogs. Für Missbrauchsschutz werden begrenzte Zähler im Serverspeicher geführt; eine vom vertrauenswürdigen Reverse Proxy übermittelte IP-Adresse kann dafür bis zu einer Minute verwendet werden. Ohne diese Konfiguration gilt ein gemeinsames Limit.",
-          "Bei jeder KI-Anfrage werden Anbieter ohne Zero Data Retention ausgeschlossen und Datensammlung untersagt. Ist kein passender Anbieter verfügbar, wird keine weniger strenge Route verwendet. Diese technischen Einstellungen allein belegen keine vollständige Datenschutzkonformität. Vor Produktionsfreigabe sind die Rechtsgrundlage, die Vereinbarungen mit OpenRouter und dem tatsächlich eingesetzten Anbieter sowie gegebenenfalls internationale Datenübermittlungen durch den Verantwortlichen zu bestätigen."
+          "Rechtsgrundlage ist Ihre Einwilligung, die Sie mit „Chat starten“ erteilen und jederzeit widerrufen können, indem Sie den Chat schließen und nicht weiter nutzen (Art. 6 Abs. 1 lit. a DSGVO). OpenRouter, Inc. hat ihren Sitz in den USA, und je nach Modell verarbeitet ein weiterer KI-Anbieter die Anfrage, auch außerhalb der EU; eine Übermittlung in die USA oder andere Drittländer ist deshalb nicht ausgeschlossen (Art. 49 Abs. 1 lit. a DSGVO). Bei jeder Anfrage schließen wir Anbieter aus, die Eingaben speichern (Zero Data Retention), und untersagen die Verwendung für Trainingszwecke. Steht kein solcher Anbieter zur Verfügung, wird die Anfrage nicht ausgeführt."
+        ]
+      },
+      {
+        "heading": "Ihre Rechte",
+        "paragraphs": [
+          "Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15–20 DSGVO). Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO). Eine formlose Nachricht an info@immonations.de genügt.",
+          "Widerspruchsrecht: Soweit wir Daten auf Grundlage unseres berechtigten Interesses verarbeiten (Art. 6 Abs. 1 lit. f DSGVO), können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).",
+          "Eine automatisierte Entscheidungsfindung einschließlich Profiling findet nicht statt.",
+          "Sie haben außerdem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Für uns zuständig ist das Bayerische Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach."
         ]
       }
     ],
-    "note": "Diese Datenschutzerklärung ist ein strukturierter Ausgangspunkt und wird vor Launch juristisch geprüft und vervollständigt."
+    "note": "Stand: November 2026."
   },
   "LegalTerms": {
     "metadata": {
@@ -1396,7 +1423,7 @@
       {
         "heading": "§ 15 Haftung",
         "paragraphs": [
-          "(1) Immonation gibt Angaben Dritter ungeprüft weiter; deren Prüfung auf Richtigkeit und Vollständigkeit obliegt dem Kunden.",
+          "(1) Für Angaben Dritter gilt § 3 Abs. 3: Immonation gibt sie sorgfältig weiter, haftet für ihre Richtigkeit und Vollständigkeit aber nur, soweit ihr die Unrichtigkeit bekannt ist oder bekannt sein müsste.",
           "(2) Für leichte Fahrlässigkeit haftet Immonation nur bei Verletzung wesentlicher Vertragspflichten und begrenzt auf den vertragstypischen, vorhersehbaren Schaden. Die Haftung für Vorsatz und grobe Fahrlässigkeit, für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit sowie nach dem Produkthaftungsgesetz bleibt unberührt."
         ]
       },
@@ -1744,7 +1771,7 @@
         },
         {
           "title": "Sie erhalten eine Bestätigung",
-          "text": "Der Eingang wird automatisch bestätigt. Ob und wann eine Vergütung entsteht, wird erst nach Prüfung und erfolgreichem Abschluss verbindlich."
+          "text": "Den Eingang sehen Sie direkt nach dem Absenden auf der Seite bestätigt. Ob und wann eine Vergütung entsteht, wird erst nach Prüfung und erfolgreichem Abschluss verbindlich."
         }
       ]
     },

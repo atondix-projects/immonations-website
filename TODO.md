@@ -1,6 +1,7 @@
 # Outstanding work
 
-Last audited: 2026-11-19 (local implementation and remaining launch dependencies).
+Last audited: 2026-11-20 (spam hardening, privacy policy rewrite, open client decisions taken by
+the project owner's mandate of 2026-11-20: "Kundenentscheidungen selbst treffen").
 
 This is the only active project TODO. Add new work here only after confirming that it is not
 already implemented. Source records under `docs/source-material/` may describe historical gaps or
@@ -107,9 +108,10 @@ Header `X-Robots-Tag: noindex, nofollow`). Gleiches gilt für die `/partner`-Wei
 - [x] **TASK-15** (2026-11-19): Meta-Titel ohne Städteliste, H1/Meta-Beschreibung „… in der
   Metropolregion Nürnberg", Linkleiste auf die lokalen Verkaufsseiten (Haus/Wohnung/Grundstück)
   bzw. auf die Stadt-Hubs (Mehrfamilienhaus).
-- [ ] **TASK-16 JobPosting `baseSalary`** — bleibt weg, bis echte Zahlen vorliegen (entschieden
-  2026-11-19). `datePosted` ist ein fester Wert in `src/lib/content/jobs.ts`: bei jeder echten
-  Neuausschreibung, mindestens jährlich, hochsetzen.
+- [x] **TASK-16 JobPosting `baseSalary`** — endgültig entschieden 2026-11-20 (Projektinhaber):
+  keine Gehaltsangabe, weder im JobPosting noch im sichtbaren Text. Geprüft: `jobs.ts`,
+  `jsonld.ts` und `messages/*.json` nennen kein Gehalt. Pflege bleibt: `datePosted` in
+  `src/lib/content/jobs.ts` bei jeder echten Neuausschreibung, mindestens jährlich, hochsetzen.
 - [ ] **TASK-17** Google-Bewertungen dynamisch: siehe „Live Google reviews via Business Profile
   API" unten (Zugang beantragt).
 - [x] **TASK-18 Schwabach · Haus und Wohnung** sind zweisprachig im Routenkatalog zur
@@ -120,7 +122,11 @@ Header `X-Robots-Tag: noindex, nofollow`). Gleiches gilt für die `/partner`-Wei
   · [VGN](https://www.vgn.de/netz-fahrplaene/aushangfahrplaene/?dm=de%3A09565%3A4410)
 - [ ] **TASK-18 Schwabach · Grundstück** bleibt auf `noindex` und außerhalb der Sitemap, bis eine
   belegte und veröffentlichbare Bodenrichtwert-Spanne mit Stichtag sowie ein lokaler Text
-  vorliegen. Die bisher auf `/bodenrichtwert` gezeigten 300–650 €/m² waren in der
+  vorliegen. Geprüft 2026-11-20: Der Gutachterausschuss Schwabach veröffentlicht die Werte zum
+  01.01.2026 nur als Karte im BayernAtlas (über 120 Zonen), nicht als Liste wie Forchheim;
+  Portalwerte (miete-aktuell.de u. a.) sind keine amtlichen Richtwerte und werden nicht
+  übernommen. Nächster Schritt: Wohnbau-Zonen im BayernAtlas ablesen (Stadtmitte bis Ortsteile),
+  Nutzungsbedingungen beachten, dann Spanne + Text wie bei `land-forchheim` eintragen. Die bisher auf `/bodenrichtwert` gezeigten 300–650 €/m² waren in der
   Kundenvorlage ausdrücklich als Platzhalter markiert und wurden in DE/EN entfernt.
   [Kundenvorlage](docs/source-material/customer-files/documents/bodenrichtwert-d707188c.md)
   · [Gutachterausschuss Schwabach](https://www.schwabach.de/de/bauordnungsamt/dienstleistungen-des-bauordnungsamts/484-gutachterausschuss-stadt-schwabach.html)
@@ -140,7 +146,10 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
 
 - [x] Verify the public business data: legal/contact details, the `info@immonations.de` address,
   office hours, directions, phone number, service area (confirmed by owner, 2026-11-17).
-  - [ ] **VAT ID** — the client will supply it; add it back to the imprint when it arrives.
+  - [x] **VAT ID** — not put on the website (project owner, 2026-11-20); the imprint stays
+    without it. Caveat recorded for the owner: § 5 Abs. 1 Nr. 6 DDG asks for the USt-IdNr. in
+    the imprint *if one has been issued* — if Immonation holds one, adding it later is a
+    one-line change in `LegalImprint`.
   - [x] **Imprint filled from the live imprint on immonationgmbh.de** (2026-09-23): managing
     director Erman Karabacak, HRB 19278, § 34c permit and supervisory authority IHK für München und
     Oberbayern. The VAT-ID section is removed (owner, 2026-09-23): the live site's
@@ -149,11 +158,23 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
     imprint; it is the court for the Fürth district, where Zirndorf lies. The link to the EU
     online-dispute-resolution platform is removed: the platform was shut down on 20 July 2025
     (Regulation (EU) 2024/3228). The VSBG statement stays.
-- [ ] **Legal texts are written by the client, not by us** (owner, 2026-10-27). Imprint, privacy
-  policy, terms and cookie text come from Immonation (or its lawyer); we only paste them into
-  `messages/*.json` (`LegalImprint`, `LegalPrivacy`, …). The `LegalPrivacy` text is unchanged
-  and is now out of date: it still says "E-Mail-Dienstleister" for the forms. Facts to hand over
-  so the client can update it:
+- [x] **Privacy policy rewritten by us** (2026-11-20; the owner reversed the 2026-10-27 rule
+  "legal texts come from the client"). `LegalPrivacy` (DE + EN) now matches the shipped site:
+  Hetzner hosting and access logs, onOffice + lead mail to `info@immonations.de` (no visitor
+  confirmation mail), referral consent, ALTCHA and rate limiting, retention (3 years without
+  contract, § 257 HGB / § 147 AO, 5 years GwG), applications (6 months), no analytics or
+  advertising cookies, localStorage consent key, external embeds, Google reviews (true with and
+  without the live API), AI assistant on consent incl. third-country transfer, rights incl.
+  Art. 21 and BayLDA. The internal "vor Launch juristisch geprüft" note and the GA4/Meta-Pixel
+  claim are gone. Imprint, terms and withdrawal text re-read the same day: no change needed. Not
+  lawyer-reviewed — the owner accepts that. Operational promises the text now makes:
+  - [ ] **Sign the Hetzner AVV** (Hetzner Console/Robot → Auftragsverarbeitung) and confirm the
+    onOffice AVV; the text says both process on our behalf.
+  - [ ] **Rotate the server/proxy access logs at ≤ 14 days** on the production host — the text
+    promises it.
+  - [ ] **Apply the retention rule in onOffice** (delete enquiries without contract three years
+    after the year of last contact; applications after six months).
+  Facts that were handed over for the text (kept for reference):
   - **Hosting:** Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen. A root/dedicated
     server in the Falkenstein data centre (Saxony, Germany). Checked 2026-10-27: atondix.de
     resolves to 88.99.210.22, which is AS24940 Hetzner, Falkenstein. The server keeps access logs

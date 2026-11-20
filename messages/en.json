@@ -1219,7 +1219,7 @@
   "LegalPrivacy": {
     "metadata": {
       "title": "Privacy policy",
-      "description": "Privacy policy of Immonation GmbH: controller, data processing, cookies, consent, and your rights."
+      "description": "Privacy policy of Immonation GmbH: controller, hosting, forms, retention, external content and your rights."
     },
     "eyebrow": "Legal",
     "title": "Privacy policy",
@@ -1232,21 +1232,45 @@
         ]
       },
       {
-        "heading": "Hosting",
+        "heading": "Hosting and server logs",
         "paragraphs": [
-          "This website is hosted by an external service provider. Personal data collected on this website is stored on the host's servers."
+          "This website runs on a server of Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany, in a data centre in Germany. Hetzner processes the data solely on our behalf (Art. 28 GDPR).",
+          "With every page request the server processes technically necessary access data: IP address, date and time, the requested address, status code, amount of data transferred, the previously visited page and the browser identifier. Without this data the website cannot be delivered or protected against attacks. The legal basis is our legitimate interest in secure and stable operation (Art. 6(1)(f) GDPR). Logs are deleted after 14 days at the latest unless they are needed longer to investigate a specific security incident."
         ]
       },
       {
-        "heading": "Contact & forms",
+        "heading": "Contact and forms",
         "paragraphs": [
-          "If you contact us via form, email, or phone, we process your details to handle the inquiry (Art. 6(1)(b) GDPR). We use an email service provider for form delivery."
+          "Through the forms on this website – contact and first consultation, property valuation, search request, referrals, seller handbook and template downloads – you send us the details you enter: depending on the form, for example your name, email address, phone number, information on the property or your search, and your message. We process them to answer your enquiry and, where applicable, to prepare or perform a brokerage contract (Art. 6(1)(b) GDPR). Required fields are marked; without them we cannot handle the enquiry.",
+          "Our server transfers the details in encrypted form directly to our customer management system at onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen, Germany, which acts as our processor (Art. 28 GDPR). In addition, a notification with the content of the enquiry is sent over an encrypted connection to our mailbox info@immonations.de. For a valuation request, the valuation summary is attached to that notification as a PDF. The website does not send you a confirmation email.",
+          "If you name property owners in the referral form, you confirm that they agree to their details being passed on. We use these details only to contact the owners (Art. 6(1)(f) GDPR).",
+          "If you contact us by email or phone, we process your details on the same legal basis. We only send you advertising with your separate consent."
         ]
       },
       {
-        "heading": "Cookies & consent",
+        "heading": "Protection against spam and abuse",
         "paragraphs": [
-          "We only use technically non-essential cookies and tracking services (e.g., Google Analytics 4, Meta Pixel) with your explicit consent via the consent banner (Art. 6(1)(a) GDPR). You can withdraw your consent at any time."
+          "To keep our forms from being abused automatically, your browser quietly solves a short computational task before sending (ALTCHA, open source and run on our own server). No third party is involved and no cookie is set. We also limit how often a form can be sent within a short time. For this, the IP address may be held in pseudonymised form (as an encrypted check value) in the server's memory. It is discarded after ten minutes at most and never stored permanently. The legal basis is our legitimate interest in abuse-free operation (Art. 6(1)(f) GDPR)."
+        ]
+      },
+      {
+        "heading": "Retention period",
+        "paragraphs": [
+          "Enquiries that do not lead to a contract are deleted no later than three years after the end of the year of our last contact (the standard limitation period under Section 195 BGB) – earlier at your request, unless a retention obligation applies.",
+          "If a brokerage contract is concluded, we keep the records for as long as commercial and tax law requires (up to ten years, Section 257 HGB, Section 147 AO). As real estate agents we are also required under the German Anti-Money Laundering Act to keep the identification details of our contractual partners for five years (Section 8 GwG)."
+        ]
+      },
+      {
+        "heading": "Job applications",
+        "paragraphs": [
+          "Applications that you send us by email or otherwise are processed to carry out the application procedure (Art. 6(1)(b) GDPR in conjunction with Section 26 BDSG). If no employment relationship results, we delete your documents six months after the procedure ends, unless you have consented to longer retention."
+        ]
+      },
+      {
+        "heading": "Cookies, local storage and consent",
+        "paragraphs": [
+          "We do not use any analytics, statistics or advertising services, and no cookies for such purposes.",
+          "Your choice in the notice on external media is stored in your browser's local storage (localStorage, entry “immonation.consent.v1”) so that the notice does not reappear on every page. For individual convenience features we also store entries in local or session storage – for example so that the website tour is not offered repeatedly, or an unlocked download stays open in the same session. These entries never leave your device. They are strictly necessary for the features you request (Section 25(2) No. 2 TDDDG) and can be deleted at any time in your browser settings."
         ]
       },
       {
@@ -1257,13 +1281,7 @@
           "On the financing page we embed modules from our financing partner Dr. Klein Privatkunden AG, Hansestraße 14, 23558 Lübeck, Germany: a mortgage-rate chart, a mortgage calculator, a home-loan calculator and an online banner. The modules are loaded from immonation-gmbh.drklein-plattform.de – only once you release a module individually or have consented to loading external media via “Allow all”. Until then, no connection to Dr. Klein is made. Once loaded, your IP address and browser and device information are transmitted to Dr. Klein, Dr. Klein may store or read information on your device, and any details you enter into a calculator are processed by Dr. Klein within the module. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), which you can withdraw at any time with effect for the future by deleting the stored choice in your browser. Dr. Klein’s privacy policy applies (https://www.drklein.de/datenschutz.html).",
           "In the footer of every page and on the reviews page we show the review seal of ProvenExpert, a service of Expert Systems AG, Quedlinburger Straße 1, 10589 Berlin, Germany. The seal image loads directly from images.provenexpert.com so that it shows the current review status. In the process, your IP address and browser and device information are transmitted to ProvenExpert. The legal basis is our legitimate interest in an up-to-date, independent presentation of our customer reviews (Art. 6(1)(f) GDPR). ProvenExpert's privacy policy applies (https://www.provenexpert.com/en-us/privacy-policy/).",
           "The 360° tour is likewise loaded only after a click. Links to Google, Trustpilot, Instagram, TikTok and Facebook lead to external providers with their own privacy policies.",
-          "We retrieve current public Google reviews, the overall rating and the review count server-side, directly from our own business profile through the Google Business Profile API, and cache them on our server. No visitor data is sent to Google for this. Reviewer profile images can load directly from Google, which transfers your IP address to Google. Google's privacy policy (https://policies.google.com/privacy) applies to profile images and destination links."
-        ]
-      },
-      {
-        "heading": "Your rights",
-        "paragraphs": [
-          "You have the right to access, rectification, erasure, restriction of processing, data portability, and objection (Art. 15–21 GDPR). You also have the right to lodge a complaint with the competent supervisory authority, the Bavarian State Office for Data Protection Supervision."
+          "The Google reviews, the overall rating and the number of reviews come from our own business profile on Google. We take them from there or fetch them server-side via the Google Business Profile API and cache them on our server. No data of website visitors is sent to Google in the process. Reviewers' profile pictures may be loaded directly from Google; in that case your IP address is transmitted to Google. Google's privacy policy applies to profile pictures and target links (https://policies.google.com/privacy)."
         ]
       },
       {
@@ -1271,11 +1289,20 @@
         "paragraphs": [
           "The optional Immonation AI assistant sends data only after you select Start chat and submit a question. The question, a bounded conversation history, language, page you are viewing and relevant website or listing excerpts are sent through our server to OpenRouter and its selected AI provider. Do not enter confidential information, personal contact details or credentials. The assistant does not create onOffice contacts or book appointments.",
           "Conversation history remains only in the open tab’s memory and is removed on reload or clearing. Our application does not store transcripts or write message content to operational logs. Abuse prevention uses bounded counters in server memory; an IP address supplied by a trusted reverse proxy may be used for up to one minute. Without that configuration, a shared limit applies.",
-          "Every AI request excludes providers without Zero Data Retention and denies data collection. If no eligible provider is available, no less restrictive route is used. These technical settings alone do not establish complete privacy compliance. Before production release, the controller must confirm the lawful basis, arrangements with OpenRouter and the actual provider, and any international data transfers."
+          "The legal basis is your consent, which you give by selecting “Start chat” and can withdraw at any time by closing the chat and no longer using it (Art. 6(1)(a) GDPR). OpenRouter, Inc. is based in the USA, and depending on the model a further AI provider processes the request, also outside the EU; a transfer to the USA or other third countries can therefore not be ruled out (Art. 49(1)(a) GDPR). For every request we exclude providers that retain inputs (zero data retention) and prohibit use for training. If no such provider is available, the request is not carried out."
+        ]
+      },
+      {
+        "heading": "Your rights",
+        "paragraphs": [
+          "You have the right of access, rectification, erasure, restriction of processing and data portability (Art. 15–20 GDPR). You can withdraw any consent you have given at any time with effect for the future (Art. 7(3) GDPR). An informal message to info@immonations.de is sufficient.",
+          "Right to object: where we process data on the basis of our legitimate interest (Art. 6(1)(f) GDPR), you may object at any time on grounds relating to your particular situation (Art. 21 GDPR).",
+          "No automated decision-making, including profiling, takes place.",
+          "You also have the right to lodge a complaint with a data protection supervisory authority. The authority responsible for us is the Bavarian State Office for Data Protection Supervision (Bayerisches Landesamt für Datenschutzaufsicht), Promenade 18, 91522 Ansbach, Germany."
         ]
       }
     ],
-    "note": "This privacy policy is a structured starting point and will be legally reviewed and completed before launch."
+    "note": "Last updated: November 2026."
   },
   "LegalTerms": {
     "metadata": {
@@ -1399,7 +1426,7 @@
       {
         "heading": "§ 15 Liability",
         "paragraphs": [
-          "(1) Immonation forwards third-party information unchecked; checking it for accuracy and completeness is the customer’s responsibility.",
+          "(1) Section 3(3) applies to third-party information: Immonation passes it on with care but is liable for its accuracy and completeness only where it knows or ought to know that it is incorrect.",
           "(2) For slight negligence, Immonation is liable only for breach of material contractual duties and limited to the contract-typical, foreseeable damage. Liability for intent and gross negligence, for damage from injury to life, body, or health, and under the Product Liability Act remains unaffected."
         ]
       },
@@ -1747,7 +1774,7 @@
         },
         {
           "title": "You receive confirmation",
-          "text": "We automatically confirm receipt. Whether and when a fee becomes payable is only confirmed after review and a successful closing."
+          "text": "You see the receipt confirmed on the page right after sending. Whether and when a fee becomes payable is only confirmed after review and a successful closing."
         }
       ]
     },

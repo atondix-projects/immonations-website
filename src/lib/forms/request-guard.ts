@@ -1,4 +1,5 @@
 import { createHmac, randomBytes } from 'node:crypto'
+import { isIP } from 'node:net'
 import { verifySpamToken } from './spam-guard'
 
 const MAX_BODY_BYTES = 64 * 1024
@@ -6,6 +7,12 @@ const BODY_READ_TIMEOUT_MS = 5_000
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000
 const RATE_LIMIT_MAX = 5
 const RATE_LIMIT_MAX_KEYS = 10_000
+/**
+ * Every scope also has one bucket shared by all visitors, so a botnet with many addresses —
+ * or a deployment without a trusted proxy header — still hits a ceiling. Real traffic is a
+ * handful of leads a day; twelve visitors' worth per ten minutes leaves ample headroom.
+ */
+const GLOBAL_LIMIT_FACTOR = 12
 
 type RateLimitEntry = { count: number; resetsAt: number }
 const rateLimits = new Map<string, RateLimitEntry>()
@@ -32,23 +39,20 @@ function sameOrigin(request: Request) {
 }
 
 /**
- * The reverse proxy in front of the app must overwrite `x-forwarded-for` with the real
- * client address; otherwise a client can choose its own rate-limit key.
+ * The visitor's address, but only when `TRUST_PROXY=true` says that the reverse proxy
+ * overwrites `x-real-ip` and the app port is not reachable directly. `x-forwarded-for` is
+ * never read: proxies append to it, so its first entry is whatever the client sent, and a
+ * bot could pick a fresh rate-limit key for every request.
  */
 function clientIp(request: Request) {
-  return (
-    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
-    request.headers.get('x-real-ip')?.trim() ??
-    null
-  )
+  if (process.env.TRUST_PROXY !== 'true' && process.env.CHAT_TRUST_PROXY !== 'true') return null
+  const ip = request.headers.get('x-real-ip')?.trim()
+  return ip && isIP(ip) ? ip : null
 }
 
-export function isRateLimited(request: Request, scope: string, max = RATE_LIMIT_MAX) {
-  const ip = clientIp(request)
-  if (!ip) return false
-
-  const key = createHmac('sha256', rateLimitKey).update(`${scope}:${ip}`).digest('base64url')
-  const now = Date.now()
+/** Counts one hit against a bucket; true once the bucket is over `max`. */
+function hit(bucket: string, max: number, now: number) {
+  const key = createHmac('sha256', rateLimitKey).update(bucket).digest('base64url')
   const current = rateLimits.get(key)
   if (!current || current.resetsAt <= now) {
     if (!current && rateLimits.size >= RATE_LIMIT_MAX_KEYS) return true
@@ -57,6 +61,14 @@ export function isRateLimited(request: Request, scope: string, max = RATE_LIMIT_
   }
   current.count += 1
   return current.count > max
+}
+
+export function isRateLimited(request: Request, scope: string, max = RATE_LIMIT_MAX) {
+  const now = Date.now()
+  const ip = clientIp(request)
+  const visitorLimited = ip ? hit(`${scope}:ip:${ip}`, max, now) : false
+  const globalLimited = hit(`${scope}:all`, max * GLOBAL_LIMIT_FACTOR, now)
+  return visitorLimited || globalLimited
 }
 
 async function readFormBody(request: Request): Promise<string> {

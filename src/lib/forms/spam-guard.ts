@@ -25,7 +25,16 @@ const CHALLENGE_TTL_MS = 30 * 60 * 1_000
 /** 16 bits of work: about 65,000 hashes on average, roughly a second in a browser. */
 const KEY_PREFIX = '0000'
 
-const secret = process.env.ALTCHA_HMAC_SECRET?.trim() || randomBytes(32).toString('hex')
+const configuredSecret = process.env.ALTCHA_HMAC_SECRET?.trim()
+if (
+  !configuredSecret &&
+  process.env.NODE_ENV === 'production' &&
+  process.env.NEXT_PHASE !== 'phase-production-build'
+) {
+  // Not fatal — the forms keep working — but every restart invalidates open challenges.
+  console.error('ALTCHA_HMAC_SECRET is not set; form challenges reset on every restart.')
+}
+const secret = configuredSecret || randomBytes(32).toString('hex')
 const usedSignatures = new CappedMap<string, number>({ maxSize: 50_000 })
 
 export async function issueChallenge(now = Date.now()): Promise<Challenge> {
