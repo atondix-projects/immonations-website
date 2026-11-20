@@ -89,10 +89,10 @@ describe('route catalog contract', () => {
     }
   })
 
-  it('keeps Marienbader Straße out of the index pending reconciliation (client brief TASK-02)', () => {
+  it('indexes every reference once it carries its own case text (client brief TASK-02)', () => {
     const noindex = REFERENCE_IDS.filter((slug) => !hasReferenceCaseText(slug)).sort()
     expect([...REFERENCES_WITHOUT_CASE_TEXT].sort()).toEqual(noindex)
-    expect(noindex).toEqual(['zirndorf-marienbader'])
+    expect(noindex).toEqual([])
   })
 
   it('has no public collisions between static and dynamic route families', () => {

@@ -4,4 +4,4 @@
  * ins Client-Bundle gelangt. `tests/contracts/route-catalog.test.ts` prüft, dass sie zu
  * `hasReferenceCaseText` in `references.ts` passt.
  */
-export const REFERENCES_WITHOUT_CASE_TEXT: readonly string[] = ['zirndorf-marienbader']
+export const REFERENCES_WITHOUT_CASE_TEXT: readonly string[] = []

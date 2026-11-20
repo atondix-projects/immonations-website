@@ -23,8 +23,8 @@ describe('reference-object trust system', () => {
       publicDerivatives: 93,
       localizedDetailRoutes: 62,
       cities: 13,
-      draftedCases: 27,
-      additionalOrAmbiguousFolders: 4,
+      draftedCases: 28,
+      additionalOrAmbiguousFolders: 3,
       legacyCoverAliases: 15,
     })
     for (const id of REFERENCE_IDS.slice(0, 15))
@@ -76,10 +76,8 @@ describe('reference-object trust system', () => {
   it('publishes every confirmed metric set without placeholders', () => {
     const referencesWithMetrics = listAllReferences().filter((reference) => reference.metrics)
 
-    expect(referencesWithMetrics).toHaveLength(27)
-    expect(referencesWithMetrics.map((reference) => reference.id)).not.toContain(
-      'zirndorf-marienbader',
-    )
+    // Marienbader Straße = Fall 26 (Projektinhaber 2026-11-20).
+    expect(referencesWithMetrics).toHaveLength(28)
     for (const reference of referencesWithMetrics) {
       const resultValue = reference.metrics?.resultValue
       if (!resultValue) throw new Error(`Missing sale result for ${reference.id}`)

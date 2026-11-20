@@ -456,11 +456,16 @@ const REFERENCE_SEEDS = [
     citySlug: 'zirndorf',
     city: city('Zirndorf'),
     area: city('Zirndorf'),
-    type: 'house',
-    typeLabel: city('Einfamilienhaus', 'Single-family home'),
-    title: city('Einfamilienhaus in Zirndorf', 'Single-family home in Zirndorf'),
-    feature: city('Klar positionierter Hausverkauf', 'Clearly positioned house sale'),
-    tags: ['family', 'house', 'regional'],
+    // = Kunden-Referenztext Nr. 26 (Projektinhaber 2026-11-20; Fotos und Bewertungsübersicht
+    // „ETW – Marienbader Straße"). Ersetzt die Einordnung als Einfamilienhaus vom 22.09.
+    type: 'apartment',
+    typeLabel: city('Eigentumswohnung', 'Condominium'),
+    title: city(
+      'Eigentumswohnung mit Wintergarten in Zirndorf',
+      'Condominium with conservatory in Zirndorf',
+    ),
+    feature: city('Wohnwintergarten und Terrasse', 'Conservatory and terrace'),
+    tags: ['apartment', 'renovated', 'terrace'],
   },
   {
     id: 'herzogenaurach-schuetzengraben',
@@ -600,6 +605,7 @@ const draftedCaseById: Partial<Record<ReferenceId, string>> = {
   'oberasbach-einfamilienhaus': 'case-22',
   'zirndorf-gutenbergstrasse': 'case-23',
   'zirndorf-homburger': 'case-24',
+  'zirndorf-marienbader': 'case-26',
   'zirndorf-gartenwohnung': 'case-25',
 }
 
@@ -1093,6 +1099,7 @@ const APPROVED_REFERENCE_METRICS: Partial<Record<ReferenceId, ReferenceMetricSet
   ),
   'zirndorf-gutenbergstrasse': metric('18', '8', '2', 'Zum Marktpreis', 'At market price'),
   'zirndorf-homburger': metric('42', '29', '6.5', 'Zum Marktpreis', 'At market price'),
+  'zirndorf-marienbader': metric('56', '42', '12', 'Zum Marktpreis', 'At market price'),
   'zirndorf-gartenwohnung': metric('27', '13', '6.5', '2 % Verhandlung', '2% negotiation'),
   'zirndorf-einfamilienhaus': metric(
     '46',
@@ -1197,6 +1204,16 @@ const CLIENT_CASE_TEXTS: Partial<
     challenge: city(
       'Maisonette-Grundrisse bieten besonderes Wohngefühl – ihre Raumwirkung muss über Bild und Rundgang erlebbar werden.',
       'Maisonette layouts offer a special sense of living – their spatial effect has to come across in photos and the virtual tour.',
+    ),
+  },
+  'zirndorf-marienbader': {
+    startingPoint: city(
+      'Verkauf einer sanierten Eigentumswohnung in Zirndorf mit Wohnwintergarten, Terrasse und Fußbodenheizung.',
+      'Sale of a renovated condominium in Zirndorf with a living conservatory, terrace and underfloor heating.',
+    ),
+    challenge: city(
+      'Ein Wohnwintergarten ist ein seltenes Highlight – dieser Mehrwert muss gezielt herausgestellt und emotional präsentiert werden.',
+      'A living conservatory is a rare highlight – this added value has to be brought out deliberately and presented with feeling.',
     ),
   },
   'zirndorf-homburger': {

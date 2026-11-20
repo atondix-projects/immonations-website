@@ -64,13 +64,11 @@ Header `X-Robots-Tag: noindex, nofollow`). Gleiches gilt für die `/partner`-Wei
   und Zirndorf Carl-Benz stehen mit eigener Ausgangslage und Herausforderung (DE/EN) in
   `CLIENT_CASE_TEXTS` und sind zur Indexierung freigegeben. Datensätze und Originalfotos wurden
   pro Objekt durch einen eigenen Copywriting-Subagenten abgeglichen.
-- [ ] **TASK-02 Rest · Zirndorf Marienbader Straße** bleibt auf `noindex, follow` und außerhalb
-  der Sitemap. Die [Kunden-Bewertungsübersicht](docs/source-material/customer-files/documents/bewertungen-referenzobjekt-kunden-76fb938f.md)
-  bezeichnet das Objekt als Eigentumswohnung, der bestätigte Katalogdatensatz als Einfamilienhaus.
-  Die Innenfotos belegen einen Wintergarten. Objektart und Zuordnung des anonymen Falls 26 müssen
-  bestätigt werden. Die unbelegten Kennzahlen (56 Anfragen, 42 Besichtigungen, 12 Wochen und
-  Marktpreis) und der Fallverweis wurden entfernt. Danach den DE/EN-Falltext ergänzen und den Slug
-  aus `REFERENCES_WITHOUT_CASE_TEXT` nehmen.
+- [x] **TASK-02 · Zirndorf Marienbader Straße = Referenztext Nr. 26** (Projektinhaber
+  2026-11-20): Eigentumswohnung mit Wohnwintergarten und Terrasse (Fotos und
+  Bewertungsübersicht „ETW – Marienbader Straße" stützen das), Falltext und Kennzahlen
+  (56 Anfragen, 42 Besichtigungen, 12 Wochen, zum Marktpreis) aus Nr. 26, wieder indexiert.
+  Damit trägt jede Referenz einen eigenen Text.
 - [x] **TASK-03 Erbfall-Situation** (2026-11-19): Seite `situation:erbfall` entfernt,
   `/de/nische/erbfall`, `/de/nische/erbe` und `/en/selling-situation/inheritance` → 301 auf
   `/de/erbimmobilie-verkaufen` bzw. `/en/sell-inherited-property` (`MOVED_SITUATIONS` +
