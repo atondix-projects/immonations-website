@@ -7,7 +7,8 @@
  *
  * Exits 1 on the first failed group and prints every check. `--allow-incomplete` accepts
  * `configComplete: false` (local runs without production secrets); without it, a deployment
- * with missing secrets fails. Runbook: docs/operations/release-runbook.md.
+ * with missing secrets fails. Against the demo host the page checks fail by design: it sends
+ * `X-Robots-Tag: noindex` on every page. Runbook: docs/operations/release-runbook.md.
  */
 
 const [rawOrigin, ...flags] = process.argv.slice(2)

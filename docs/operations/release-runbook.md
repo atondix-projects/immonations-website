@@ -39,7 +39,9 @@ Der Container lauscht auf Port 3000. Der Proxy davor muss:
 Erst wenn 1 und 2 stimmen: `TRUST_PROXY=true`. Dann gilt das Limit von 5 Formularen je
 Besucher und 10 Minuten; vorher teilen sich alle Besucher 60 je Formular und 10 Minuten.
 
-Prüfen von außen: `curl -sI https://www.immonationgmbh.de:3000/` muss scheitern.
+Prüfen von außen (nicht vom Server selbst): `curl -sI --max-time 5 http://<Server-IP>:3000/` muss
+mit Zeitüberschreitung oder „Connection refused“ scheitern. Über `https://…:3000` scheitert der
+Aufruf immer (kein TLS auf dem Port) und beweist deshalb nichts.
 
 ## 3. Server-Logs: höchstens 14 Tage
 
@@ -93,6 +95,7 @@ Für ein Formular-Backend mit wenigen Anfragen am Tag reichen Log und Uptime-Mon
 2. Abschnitte 1–3 auf dem Host erledigt.
 3. Deployment im Cockpit; SHA notieren.
 4. `node scripts/smoke-test.mjs https://www.immonationgmbh.de` — alle Prüfungen grün.
+   Gegen die Demo schlägt die Seitenprüfung absichtlich fehl: Sie sendet `X-Robots-Tag: noindex`.
 5. Je Formular eine **markierte Testanfrage** („TEST – bitte löschen“) senden: Kontakt,
    Erstgespräch, Bewertung, Suchauftrag, Neubau, Handbuch, Downloads, Tippgeber. Eingang in
    onOffice **und** im Postfach prüfen, danach die Testdatensätze in onOffice löschen.
