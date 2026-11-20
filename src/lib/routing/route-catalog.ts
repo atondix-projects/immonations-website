@@ -2,7 +2,8 @@ import { PATHNAMES } from '@/i18n/pathnames'
 import { LOCAL_SALE_PAGES, type LocalSalePage } from '@/content/local-sales'
 import { JOBS } from '@/lib/content/jobs'
 import { THANK_YOU_KIND_KEYS, THANK_YOU_KINDS } from '@/lib/forms/thank-you-kinds'
-import { REFERENCE_IDS } from '@/lib/content/references'
+import { REFERENCE_IDS } from '@/lib/content/reference-ids'
+import { REFERENCES_WITHOUT_CASE_TEXT } from '@/lib/content/reference-indexing'
 
 export type CatalogLocale = 'de' | 'en'
 type RoutePhase = 1 | 2 | 3 | 4
@@ -157,7 +158,6 @@ const PROPERTY_TYPES = [
 
 const SITUATIONS = [
   ['trennung', 'separation'],
-  ['erbfall', 'inheritance'],
   ['sanierung', 'renovation'],
   ['kapitalanlage', 'investment-property'],
 ] as const
@@ -358,7 +358,8 @@ function staticRecord(definition: StaticRouteDefinition): RouteRecord {
  * Veröffentlichungsschranke in `localSaleReadiness` bestehen.
  */
 export const PUBLISHED_LOCAL_SALES: readonly LocalSalePage['id'][] = [
-  // Freigegeben 2026-09-22 (Texte geprüft). Grundstück Forchheim fehlt: keine Bodenrichtwerte.
+  // Freigegeben 2026-09-22 (Texte geprüft). Grundstück Forchheim folgt 2026-11-17 mit der
+  // Bodenrichtwertliste des Gutachterausschusses Landkreis Forchheim (Stichtag 01.01.2026).
   'house-nuernberg',
   'apartment-nuernberg',
   'land-nuernberg',
@@ -373,6 +374,9 @@ export const PUBLISHED_LOCAL_SALES: readonly LocalSalePage['id'][] = [
   'land-zirndorf',
   'house-forchheim',
   'apartment-forchheim',
+  'land-forchheim',
+  'house-schwabach',
+  'apartment-schwabach',
 ]
 
 /** Lokale Verkaufsseiten als feste Einträge — ihre Pfade stehen einzeln in `PATHNAMES`. */
@@ -422,8 +426,18 @@ const DYNAMIC_ROUTES: RouteRecord[] = [
   ...TESTIMONIALS.map((slug) =>
     dynamicRoute(`testimonial:${slug}`, '/testimonials/[slug]', { slug }, {}, 4, 0.6),
   ),
+  // Referenzen ohne objektspezifischen Text: noindex, follow und nicht in der Sitemap
+  // (Kundenvorgabe 17.11.2026), bis ein echter Text vorliegt.
   ...REFERENCE_IDS.map((slug) =>
-    dynamicRoute(`reference:${slug}`, '/references/[slug]', { slug }, {}, 1, 0.7),
+    dynamicRoute(
+      `reference:${slug}`,
+      '/references/[slug]',
+      { slug },
+      {},
+      1,
+      0.7,
+      REFERENCES_WITHOUT_CASE_TEXT.includes(slug) ? 'noindex' : 'published',
+    ),
   ),
   // Besetzte Stellen bleiben erreichbar, fallen aber aus Index und Sitemap.
   ...JOBS.map((job) =>
@@ -472,7 +486,6 @@ export function getRouteByPath(locale: CatalogLocale, path: string) {
  */
 export const CANONICAL_TARGETS: Readonly<Record<string, keyof typeof PATHNAMES>> = {
   'situation:sanierung': '/sell-renovation-property',
-  'situation:erbfall': '/sell-inherited-property',
   'situation:trennung': '/sell-in-divorce',
   'situation:kapitalanlage': '/sell-rented-apartment',
 }
@@ -513,6 +526,8 @@ export const MOVED_SITUATIONS: readonly MovedSituation[] = [
     target: '/sell-commercial-property',
   },
   { slugs: { de: 'leerstand', en: 'vacancy' }, target: '/sell-vacant-property' },
+  // Erbfall: bis 2026-11-19 Situationsseite mit Canonical auf den Ratgeber, jetzt 301.
+  { slugs: { de: 'erbfall', en: 'inheritance' }, target: '/sell-inherited-property' },
 ]
 
 export function getMovedSituationTarget(slug: string): keyof typeof PATHNAMES | undefined {

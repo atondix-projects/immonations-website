@@ -1,12 +1,22 @@
+import { createHmac, randomBytes } from 'node:crypto'
 import { verifySpamToken } from './spam-guard'
 
 const MAX_BODY_BYTES = 64 * 1024
+const BODY_READ_TIMEOUT_MS = 5_000
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000
 const RATE_LIMIT_MAX = 5
 const RATE_LIMIT_MAX_KEYS = 10_000
 
 type RateLimitEntry = { count: number; resetsAt: number }
 const rateLimits = new Map<string, RateLimitEntry>()
+const rateLimitKey = randomBytes(32)
+
+setInterval(() => {
+  const now = Date.now()
+  for (const [key, entry] of rateLimits) {
+    if (entry.resetsAt <= now) rateLimits.delete(key)
+  }
+}, 60_000).unref()
 
 export type GuardFailure = 'blocked' | 'limited' | 'invalid'
 
@@ -37,20 +47,56 @@ export function isRateLimited(request: Request, scope: string, max = RATE_LIMIT_
   const ip = clientIp(request)
   if (!ip) return false
 
-  const key = `${scope}:${ip}`
+  const key = createHmac('sha256', rateLimitKey).update(`${scope}:${ip}`).digest('base64url')
   const now = Date.now()
-  if (rateLimits.size > RATE_LIMIT_MAX_KEYS) {
-    for (const [entryKey, entry] of rateLimits) {
-      if (entry.resetsAt <= now) rateLimits.delete(entryKey)
-    }
-  }
   const current = rateLimits.get(key)
   if (!current || current.resetsAt <= now) {
+    if (!current && rateLimits.size >= RATE_LIMIT_MAX_KEYS) return true
     rateLimits.set(key, { count: 1, resetsAt: now + RATE_LIMIT_WINDOW_MS })
     return false
   }
   current.count += 1
   return current.count > max
+}
+
+async function readFormBody(request: Request): Promise<string> {
+  const declaredLength = request.headers.get('content-length')
+  if (
+    !request.body ||
+    (declaredLength !== null &&
+      (!/^\d+$/.test(declaredLength) || Number(declaredLength) > MAX_BODY_BYTES))
+  ) {
+    return ''
+  }
+
+  const reader = request.body.getReader()
+  const chunks: Uint8Array[] = []
+  let size = 0
+  let timedOut = false
+  const cancel = () => void reader.cancel().catch(() => undefined)
+  const timeout = setTimeout(() => {
+    timedOut = true
+    cancel()
+  }, BODY_READ_TIMEOUT_MS)
+
+  try {
+    while (true) {
+      const { value, done } = await reader.read()
+      if (done) break
+      size += value.byteLength
+      if (size > MAX_BODY_BYTES) {
+        cancel()
+        return ''
+      }
+      chunks.push(value)
+    }
+    return timedOut ? '' : new TextDecoder().decode(Buffer.concat(chunks, size))
+  } catch {
+    return ''
+  } finally {
+    clearTimeout(timeout)
+    reader.releaseLock()
+  }
 }
 
 export async function readGuardedJson(
@@ -60,16 +106,9 @@ export async function readGuardedJson(
   if (!sameOrigin(request)) return { error: 'blocked' }
   if (isRateLimited(request, scope)) return { error: 'limited' }
 
-  const declaredLength = Number(request.headers.get('content-length') ?? 0)
-  if (declaredLength > MAX_BODY_BYTES) return { error: 'invalid' }
-
-  const raw = await request.text().catch(() => '')
-  if (!raw || new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) {
-    return { error: 'invalid' }
-  }
   let record: Record<string, unknown>
   try {
-    const data = JSON.parse(raw) as unknown
+    const data = JSON.parse(await readFormBody(request)) as unknown
     if (!data || typeof data !== 'object' || Array.isArray(data)) return { error: 'invalid' }
     record = data as Record<string, unknown>
   } catch {

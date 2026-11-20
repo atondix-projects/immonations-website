@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process'
 import { createServer } from 'node:net'
 import { once } from 'node:events'
 import { get } from 'node:http'
-import { readFile, writeFile } from 'node:fs/promises'
+import { writeFile } from 'node:fs/promises'
 
 const socket = createServer()
 await new Promise((resolve) => socket.listen(0, '127.0.0.1', resolve))
@@ -49,6 +49,8 @@ try {
     '/en/opengraph-image',
     '/robots.txt',
     '/sitemap.xml',
+    '/llms.txt',
+    '/llms-full.txt',
     '/de/bewertung',
   ]) {
     const response = await fetch(`${origin}${pathname}`, {
@@ -63,12 +65,33 @@ try {
     } else {
       const body = await response.text()
       if (pathname === '/sitemap.xml') {
-        const urls = [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
-        const map = JSON.parse(await readFile('docs/seo-2026/keyword-map.json', 'utf8'))
-        assert.deepEqual([...urls].sort(), map.pages.map((page) => page.canonicalUrl).sort())
+        const urls = [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]))
+        const paths = new Set(urls.map((url) => url.pathname))
+        assert.equal(paths.size, urls.length, 'Sitemap URLs must be unique')
+        assert(urls.every((url) => url.origin === 'https://www.immonationgmbh.de'))
+        for (const path of [
+          '/de',
+          '/en',
+          '/de/haus-verkaufen-schwabach',
+          '/en/sell-house-schwabach',
+          '/de/wohnung-verkaufen-schwabach',
+          '/en/sell-apartment-schwabach',
+        ]) {
+          assert(paths.has(path), `Missing sitemap page: ${path}`)
+        }
+        for (const path of [
+          '/de/grundstueck-verkaufen-schwabach',
+          '/en/sell-land-schwabach',
+          '/de/referenzen/zirndorf-marienbader',
+          '/en/references/zirndorf-marienbader',
+        ]) {
+          assert(!paths.has(path), `Unexpected sitemap page: ${path}`)
+        }
       }
       if (pathname === '/robots.txt')
         assert(body.includes('Sitemap: https://www.immonationgmbh.de/sitemap.xml'))
+      if (pathname.startsWith('/llms'))
+        assert.match(body, /^# Immonation/, `${pathname} must serve the Immonation text`)
       if (type?.includes('text/html'))
         assert(body.includes('rel="canonical" href="https://www.immonationgmbh.de/'))
     }
@@ -88,6 +111,8 @@ try {
   for (const [pathname, target] of [
     ['/unternehmen', '/de/gruppe'],
     ['/immobilienpreise-nuernberg-furth-erlangen', '/de/preisatlas'],
+    ['/partner', '/de/ueber'],
+    ['/de/nische/erbfall', '/de/erbimmobilie-verkaufen'],
   ]) {
     const response = await fetch(`${origin}${pathname}`, { redirect: 'manual' })
     assert.equal(response.status, 301, pathname)

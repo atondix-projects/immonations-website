@@ -104,14 +104,18 @@ export default async function LocaleLayout({
           <JsonLd data={website({ locale, url: SITE.url, name: SITE.name })} />
           <a
             href="#main-content"
-            className="bg-surface-dark fixed top-3 left-3 z-[60] -translate-y-24 px-4 py-3 text-sm font-semibold text-white transition-transform focus:translate-y-0"
+            className="bg-surface-dark fixed top-3 left-3 z-[60] -translate-y-24 px-4 py-3 text-sm font-semibold text-white transition-transform focus:translate-y-0 motion-reduce:transition-none"
           >
             {locale === 'de' ? 'Zum Inhalt springen' : 'Skip to content'}
           </a>
           {/* Fixed UI must not wait for the long page body to finish parsing. */}
           <CookieNotice />
           <SiteHeader navFallback={<MainNavStatic />} />
-          <main id="main-content" className="flex flex-1 flex-col pt-[var(--header-height)]">
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className="flex flex-1 flex-col pt-[var(--header-height)]"
+          >
             {children}
           </main>
           <SiteFooter />

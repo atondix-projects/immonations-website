@@ -2,10 +2,15 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import deMessages from '../../messages/de.json'
-import { LOCAL_SALE_CITIES, LOCAL_SALE_PAGES, type LocalSaleLocale } from '@/content/local-sales'
+import enMessages from '../../messages/en.json'
+import { getLocalSalePage, LOCAL_SALE_PAGES, type LocalSaleLocale } from '@/content/local-sales'
 import { getLocalSaleCopy } from '@/content/local-sales/copy'
 import { getNavigation } from '@/content/navigation'
-import { getPriceAtlasGroup } from '@/lib/content/price-atlas'
+import {
+  getPriceAtlasGroup,
+  PRICE_ATLAS_CITIES,
+  type PriceAtlasCityId,
+} from '@/lib/content/price-atlas'
 import { PATHNAMES } from '@/i18n/pathnames'
 import {
   buildLocalSaleData,
@@ -29,8 +34,8 @@ function readiness(id: (typeof LOCAL_SALE_PAGES)[number]['id']) {
 }
 
 describe('local sale pages (Runde 3, B2)', () => {
-  it('covers 5 cities × Haus, Wohnung, Grundstück with keyword URLs', () => {
-    expect(LOCAL_SALE_PAGES).toHaveLength(15)
+  it('covers 6 cities × Haus, Wohnung, Grundstück with keyword URLs', () => {
+    expect(LOCAL_SALE_PAGES).toHaveLength(18)
     expect(LOCAL_SALE_PAGES.map((page) => page.slugs.de)).toContain('haus-verkaufen-nuernberg')
     expect(LOCAL_SALE_PAGES.map((page) => page.slugs.en)).toContain('sell-house-nuremberg')
     for (const locale of LOCALES) {
@@ -82,9 +87,9 @@ describe('local sale pages (Runde 3, B2)', () => {
   })
 
   it('keeps the comparative claims in the local texts true to the data', () => {
-    const median = (city: (typeof LOCAL_SALE_CITIES)[number], type: 'house' | 'apartment') =>
+    const median = (city: PriceAtlasCityId, type: 'house' | 'apartment') =>
       getPriceAtlasGroup(city, type).cityMedian ?? 0
-    const others = (city: string) => LOCAL_SALE_CITIES.filter((entry) => entry !== city)
+    const others = (city: PriceAtlasCityId) => PRICE_ATLAS_CITIES.filter((entry) => entry !== city)
 
     // „Häuser erzielen hier im Median mehr als in jeder anderen Stadt unseres Preisatlas" (Erlangen)
     for (const city of others('erlangen')) {
@@ -109,6 +114,30 @@ describe('local sale pages (Runde 3, B2)', () => {
     }
   })
 
+  it('keeps Schwabach portal estimates separate from the price atlas and land values', () => {
+    for (const [id, price] of [
+      ['house-schwabach', 3776],
+      ['apartment-schwabach', 3300],
+    ] as const) {
+      const page = getLocalSalePage(id)
+      if (!page) throw new Error(id)
+      const data = buildLocalSaleData(page, 'de', LAND_ROWS)
+      expect(data.cityEstimate).toEqual({
+        perSquareMetre: price,
+        asOf: '2026-11-01',
+        source: 'immowelt',
+        sourceUrl: expect.stringMatching(/^https:\/\/www\.immowelt\.de\/.*schwabach/),
+      })
+      expect(data.atlas.entries).toHaveLength(0)
+      expect(localSaleReadiness({ ...data, cityEstimate: null })).toEqual({
+        ready: false,
+        missing: ['price-atlas'],
+      })
+    }
+    expect(readiness('land-schwabach').missing).toContain('land-value')
+    expect(enMessages.LandValuePage.values.rows.map((row) => row.city)).not.toContain('Schwabach')
+  })
+
   it('has local text in both languages for every page that has copy', () => {
     for (const page of LOCAL_SALE_PAGES) {
       const copy = getLocalSaleCopy(page.id)
@@ -127,7 +156,7 @@ describe('local sale pages (Runde 3, B2)', () => {
 
   it('gives every page its own static entry in PATHNAMES', () => {
     // Ein dynamisches `/[localSale]` fängt in next-intl jede Weiterleitung von internen
-    // Pfaden wie /de/property-valuation ab — deshalb stehen die 15 Pfade einzeln da.
+    // Pfaden wie /de/property-valuation ab — deshalb stehen die Pfade einzeln da.
     expect(Object.keys(PATHNAMES)).not.toContain('/[localSale]')
     for (const page of LOCAL_SALE_PAGES) {
       expect(page.internal).toBe(`/${page.slugs.de}`)

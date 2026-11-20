@@ -57,9 +57,25 @@ describe('old-site redirects contract', async () => {
   it('lands every old address on a published, indexable German page', () => {
     for (const entry of oldSiteRedirects) {
       expect(entry.source, 'sources are written without trailing slash').not.toMatch(/.\/$/)
-      const route = getRouteByPath('de', entry.destination.replace(/^\/de/, ''))
+      // A section anchor (`/de#neubau`) lands on its page; the fragment is not part of the route.
+      const path = entry.destination.replace(/#.*$/, '').replace(/^\/de/, '') || '/'
+      const route = getRouteByPath('de', path)
       expect(route, `${entry.destination} is not in the route catalog`).toBeDefined()
       expect(indexableIds.has(route!.id), `${entry.destination} is not indexable`).toBe(true)
     }
+  })
+})
+
+describe('client brief 2026-11-17 redirects', async () => {
+  const redirects = (await nextConfig.redirects?.()) ?? []
+
+  it('TASK-03 sends /de/nische/erbe permanently to the inheritance guide', () => {
+    expect(redirects).toContainEqual({
+      source: '/de/nische/erbe',
+      destination: '/de/erbimmobilie-verkaufen',
+      statusCode: 301,
+    })
+    const route = getRouteByPath('de', '/erbimmobilie-verkaufen')
+    expect(route).toBeDefined()
   })
 })

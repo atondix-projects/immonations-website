@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { PATHNAMES } from '@/i18n/pathnames'
-import { REFERENCE_IDS } from '@/lib/content/references'
+import { REFERENCES_WITHOUT_CASE_TEXT } from '@/lib/content/reference-indexing'
+import { hasReferenceCaseText, listAllReferences, REFERENCE_IDS } from '@/lib/content/references'
 import {
   getRouteByPath,
   isRouteNoindex,
@@ -76,13 +77,22 @@ describe('route catalog contract', () => {
   })
 
   it('publishes a reciprocal localized route for every reference detail', () => {
+    expect(listAllReferences().map((reference) => reference.id)).toEqual(REFERENCE_IDS)
+
     for (const slug of REFERENCE_IDS) {
       const route = ROUTE_CATALOG.find((candidate) => candidate.id === `reference:${slug}`)
       expect(route?.internal).toBe('/references/[slug]')
       expect(route?.paths.de).toBe(`/referenzen/${slug}`)
       expect(route?.paths.en).toBe(`/references/${slug}`)
-      expect(route?.status).toBe('published')
+      // Kundenvorgabe 17.11.2026: ohne objektspezifischen Text noindex, follow.
+      expect(route?.status).toBe(hasReferenceCaseText(slug) ? 'published' : 'noindex')
     }
+  })
+
+  it('indexes every reference once it carries its own case text (client brief TASK-02)', () => {
+    const noindex = REFERENCE_IDS.filter((slug) => !hasReferenceCaseText(slug)).sort()
+    expect([...REFERENCES_WITHOUT_CASE_TEXT].sort()).toEqual(noindex)
+    expect(noindex).toEqual([])
   })
 
   it('has no public collisions between static and dynamic route families', () => {

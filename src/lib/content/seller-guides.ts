@@ -5,6 +5,12 @@ export type SellerGuide = {
   slug: string
   translationKey: string
   title: string
+  /**
+   * `<title>` ohne Markenzusatz (das Layout hängt „· Immonation" an). Bewusst ohne
+   * Städteliste, damit die Seite nicht mit den lokalen Verkaufsseiten konkurriert
+   * (Kundenvorgabe 17.11.2026); die Städte verlinkt die Linkleiste unter dem Ablauf.
+   */
+  metaTitle: string
   description: string
   eyebrow: string
   lede: string
@@ -21,9 +27,10 @@ const guides: Record<Locale, SellerGuide[]> = {
       locale: 'de',
       slug: 'haus',
       translationKey: 'sell-house',
-      title: 'Haus verkaufen in Nürnberg, Fürth, Erlangen & Zirndorf',
+      metaTitle: 'Haus verkaufen: Ablauf, Unterlagen, Preis',
+      title: 'Haus verkaufen in der Metropolregion Nürnberg',
       description:
-        'Haus verkaufen in Nürnberg, Fürth, Erlangen und Zirndorf: kostenlose Bewertung, Wohnflächenberechnung und professionelle Vermarktung.',
+        'Haus verkaufen in der Metropolregion Nürnberg: kostenlose Bewertung, Wohnflächenberechnung und professionelle Vermarktung.',
       eyebrow: 'Hausverkauf',
       lede: 'Ein Haus ist selten nur ein Objekt – meist steckt ein halbes Leben darin. Wer Grundstück, Bausubstanz und Energiestand sauber belegt, verhandelt aus einer anderen Position.',
       answer:
@@ -63,9 +70,10 @@ const guides: Record<Locale, SellerGuide[]> = {
       locale: 'de',
       slug: 'wohnung',
       translationKey: 'sell-apartment',
-      title: 'Eigentumswohnung verkaufen in Nürnberg, Fürth, Erlangen & Zirndorf',
+      metaTitle: 'Eigentumswohnung verkaufen: Ablauf, Unterlagen, Preis',
+      title: 'Eigentumswohnung verkaufen in der Metropolregion Nürnberg',
       description:
-        'Eigentumswohnung verkaufen in Nürnberg, Fürth, Erlangen und Zirndorf: WEG-Unterlagen, Wohnfläche und geprüfte Käufer.',
+        'Eigentumswohnung verkaufen in der Metropolregion Nürnberg: WEG-Unterlagen, Wohnfläche und geprüfte Käufer.',
       eyebrow: 'Wohnungsverkauf',
       lede: 'Beim Wohnungsverkauf entscheidet nicht nur die Wohnung, sondern die Eigentümergemeinschaft dahinter. Käufer und Banken prüfen Protokolle und Rücklage genauso genau wie das Bad.',
       answer:
@@ -106,9 +114,10 @@ const guides: Record<Locale, SellerGuide[]> = {
       locale: 'de',
       slug: 'grundstueck',
       translationKey: 'sell-land',
-      title: 'Grundstück verkaufen in Nürnberg, Fürth, Erlangen & Zirndorf',
+      metaTitle: 'Grundstück verkaufen: Ablauf, Bodenwert, Käufer',
+      title: 'Grundstück verkaufen in der Metropolregion Nürnberg',
       description:
-        'Grundstück verkaufen in Nürnberg, Fürth, Erlangen und Zirndorf: Baurecht prüfen, Bodenrichtwert einordnen und passende Käufer ansprechen.',
+        'Grundstück verkaufen in der Metropolregion Nürnberg: Baurecht prüfen, Bodenrichtwert einordnen und passende Käufer ansprechen.',
       eyebrow: 'Grundstücksverkauf',
       lede: 'Bei Grundstücken verkaufen Sie kein Gebäude, sondern eine Möglichkeit. Was darauf gebaut werden darf, entscheidet über den Preis – und genau das wissen viele Eigentümer nicht genau.',
       answer:
@@ -148,6 +157,7 @@ const guides: Record<Locale, SellerGuide[]> = {
       locale: 'de',
       slug: 'mehrfamilienhaus',
       translationKey: 'sell-apartment-building',
+      metaTitle: 'Mehrfamilienhaus verkaufen: Bewertung, Käufer, Ablauf',
       title: 'Mehrfamilienhaus & Anlageobjekt verkaufen in der Metropolregion Nürnberg',
       description:
         'Mehrfamilienhaus oder Anlageobjekt in der Metropolregion Nürnberg verkaufen: Ertragswert, Faktor und diskrete Vermarktung.',
@@ -193,9 +203,10 @@ const guides: Record<Locale, SellerGuide[]> = {
       locale: 'en',
       slug: 'house',
       translationKey: 'sell-house',
-      title: 'Selling a house in Nuremberg, Fürth, Erlangen & Zirndorf',
+      metaTitle: 'Selling a house: process, documents, price',
+      title: 'Selling a house in the Nuremberg metropolitan region',
       description:
-        'Sell a house in Nuremberg, Fürth, Erlangen, and Zirndorf with a considered valuation, clear documentation, and professional marketing.',
+        'Sell a house in the Nuremberg metropolitan region with a considered valuation, clear documentation, and professional marketing.',
       eyebrow: 'House sale',
       lede: 'A house is rarely just a property – it often holds a lifetime of memories. Clear evidence of the plot, building fabric, and energy condition puts you in a stronger negotiating position.',
       answer:
@@ -235,9 +246,10 @@ const guides: Record<Locale, SellerGuide[]> = {
       locale: 'en',
       slug: 'apartment',
       translationKey: 'sell-apartment',
-      title: 'Selling a condominium in Nuremberg, Fürth, Erlangen & Zirndorf',
+      metaTitle: 'Selling a condominium: process, documents, price',
+      title: 'Selling a condominium in the Nuremberg metropolitan region',
       description:
-        'Sell a condominium in Nuremberg, Fürth, Erlangen, and Zirndorf with complete association records, confirmed areas, and qualified buyers.',
+        'Sell a condominium in the Nuremberg metropolitan region with complete association records, confirmed areas, and qualified buyers.',
       eyebrow: 'Apartment sale',
       lede: 'When selling an apartment, the owners’ association matters as much as the home itself. Buyers and their lenders examine minutes and reserves as closely as the bathroom.',
       answer:
@@ -278,9 +290,10 @@ const guides: Record<Locale, SellerGuide[]> = {
       locale: 'en',
       slug: 'land',
       translationKey: 'sell-land',
-      title: 'Selling land in Nuremberg, Fürth, Erlangen & Zirndorf',
+      metaTitle: 'Selling land: process, land value, buyers',
+      title: 'Selling land in the Nuremberg metropolitan region',
       description:
-        'Sell land in Nuremberg, Fürth, Erlangen, and Zirndorf with a clear assessment of planning rights, standard land value, and suitable buyers.',
+        'Sell land in the Nuremberg metropolitan region with a clear assessment of planning rights, standard land value, and suitable buyers.',
       eyebrow: 'Land sale',
       lede: 'With land, you are not selling a building but a possibility. What can be built on it determines the price – and many owners do not know that potential in detail.',
       answer:
@@ -320,6 +333,7 @@ const guides: Record<Locale, SellerGuide[]> = {
       locale: 'en',
       slug: 'apartment-building',
       translationKey: 'sell-apartment-building',
+      metaTitle: 'Selling an apartment building: valuation, buyers, process',
       title:
         'Selling an apartment building or investment property in the Nuremberg metropolitan region',
       description:

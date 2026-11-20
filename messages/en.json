@@ -160,6 +160,7 @@
           "name": "Schwabach"
         },
         {
+          "localSale": "forchheim",
           "name": "Forchheim"
         }
       ],
@@ -460,7 +461,7 @@
       },
       "email": {
         "label": "Email",
-        "note": "Reply within one working day"
+        "note": "We reply promptly"
       },
       "office": {
         "label": "Office",
@@ -746,7 +747,9 @@
   "VideoDialog": {
     "play": "Play video",
     "close": "Close video",
-    "transcript": "Show transcript"
+    "transcript": "Show transcript",
+    "transcriptLoading": "Loading the transcript.",
+    "transcriptUnavailable": "The transcript could not be loaded."
   },
   "Testimonials": {
     "spotlightEyebrow": "Customer story",
@@ -784,7 +787,7 @@
         "name": "Andreas Gugel",
         "context": "Commercial plot in Zirndorf",
         "quote": "Focused, competent, and reliable – even through a demanding sale, a personal contact was always available.",
-        "result": "Professionally managed sale of a commercial property",
+        "result": "Professionally managed sale of a commercial plot",
         "alt": "Preview image for Andreas Gugel's sales story",
         "video": true
       },
@@ -883,7 +886,7 @@
     },
     "cta": {
       "title": "Start your free valuation now",
-      "text": "Requested in 3 minutes — we respond within one business day with the next steps.",
+      "text": "Requested in 3 minutes — we get back to you promptly with the next steps.",
       "primaryLabel": "Start valuation",
       "secondaryLabel": "Request a consultation"
     }
@@ -1056,7 +1059,7 @@
     },
     "request": {
       "title": "Request a free assessment",
-      "text": "Your details from the previous steps are carried over. We call you within one working day to talk the assessment through with you."
+      "text": "Your details from the previous steps are carried over. We call you promptly to talk the assessment through with you."
     },
     "trust": {
       "headline": "No sharing with third parties, no spam, revocable at any time.",
@@ -1117,7 +1120,7 @@
       },
       "eyebrow": "Message received",
       "title": "Thank you for your message.",
-      "text": "Your enquiry has reached us. We will get back to you personally – usually within one working day.",
+      "text": "Your enquiry has reached us. We will get back to you personally and promptly.",
       "primary": "View references",
       "secondary": "To the home page"
     },
@@ -1165,7 +1168,7 @@
     },
     "cta": {
       "title": "Didn't find your question?",
-      "text": "Call us or start with a free valuation — we respond within one business day.",
+      "text": "Call us or start with a free valuation — we respond promptly.",
       "primaryLabel": "Free valuation",
       "secondaryLabel": "Get in touch"
     }
@@ -2551,7 +2554,7 @@
       "bookingTitle": "Request an initial consultation",
       "bookingText": "15 minutes, free and non-binding: we assess your situation and recommend the next steps — with no sales pressure.",
       "bookingCta": "Request an appointment",
-      "bookingNote": "We respond within one business day."
+      "bookingNote": "We respond promptly."
     },
     "buy": {
       "metaTitle": "Buying property in Zirndorf, Nuremberg, Fürth & Erlangen",
@@ -2628,7 +2631,8 @@
         "title": "The right route for every property type",
         "text": "House, apartment, land, or apartment building: documents, valuation, and buyer outreach follow distinct rules for each.",
         "link": "How we sell →",
-        "cardLink": "Open guide"
+        "cardLink": "Open guide",
+        "landImageAlt": "Grundstück Obere Pfaffensteig Str."
       },
       "verified": {
         "eyebrow": "Not a marketing promise",
@@ -2740,7 +2744,8 @@
         "eyebrow": "Regions",
         "title": "We know every location",
         "link": "All cities & districts →",
-        "cardLink": "Explore the location"
+        "cardLink": "Explore the location",
+        "fuerthHint": "Supporting sport in Fürth"
       },
       "properties": {
         "eyebrow": "Currently available",
@@ -3752,7 +3757,7 @@
     "honesty": {
       "eyebrow": "Our standard",
       "title": "A trained eye – and a sense of proportion",
-      "text": "Every visualisation is curated before it is published. We decide deliberately what to show and what not to: realistic, restrained, and appropriate to the property and its audience. A visualisation may show potential. It must not conceal a defect or suggest features that do not exist.",
+      "text": "Every visualisation is created together with our interior designer and curated before it is published. We decide deliberately what to show and what not to: realistic, restrained, and appropriate to the property and its audience. A visualisation may show potential. It must not conceal a defect or suggest features that do not exist.",
       "rulesLabel": "What we hold ourselves to",
       "rules": [
         "Every edited image is clearly labelled as a visualisation.",
@@ -3852,10 +3857,10 @@
           "source": "Appraisal committee District of Fürth"
         },
         {
-          "city": "Schwabach",
-          "min": 300,
-          "max": 650,
-          "source": "Appraisal committee City of Schwabach"
+          "city": "Forchheim",
+          "min": 240,
+          "max": 1115,
+          "source": "Appraisal committee District of Forchheim"
         }
       ]
     },
@@ -4481,7 +4486,7 @@
     },
     "local": {
       "title": "Local context instead of a generic market figure.",
-      "text": "Zirndorf, Nuremberg, Fürth, and Erlangen vary at district and street level. Our location pages explain the sales approach without unverified live prices.",
+      "text": "Zirndorf, Nuremberg, Fürth, and Erlangen vary at district and street level. Our location pages explain how we work locally.",
       "link": "Explore locations"
     },
     "cta": {
@@ -4497,6 +4502,8 @@
     "valuationCta": "Start valuation",
     "processEyebrow": "Preparation & marketing",
     "processTitle": "The decisive steps",
+    "cityLinks": "{title} in your city",
+    "hubLinks": "Immonation in your city",
     "showcase": {
       "eyebrow": "Property types compared",
       "title": "Property details that shape buyer decisions",
@@ -4519,7 +4526,7 @@
     "references": {
       "eyebrow": "Relevant reference properties",
       "title": "Make the sales path concrete",
-      "text": "These cases are archived sales examples, not current properties. On the land guide, regional process evidence is labelled clearly and never presented as a land sale.",
+      "text": "These cases are archived sales examples, not current properties.",
       "referenceLabel": "Archived reference",
       "regionalEyebrow": "Regional marketing proof",
       "regionalTitle": "Put the land-sale process in regional context",
@@ -5233,31 +5240,31 @@
       },
       {
         "id": "zirndorf-carl-benz",
-        "title": "Commercial property in Zirndorf",
-        "type": "Commercial property",
+        "title": "Commercial plot in Zirndorf",
+        "type": "Commercial plot",
         "location": "Zirndorf",
-        "alt": "Reference photograph of a commercial property in Zirndorf"
+        "alt": "Reference photograph of a commercial plot in Zirndorf"
       },
       {
         "id": "zirndorf-gutenbergstrasse",
-        "title": "Mid-terrace home in Zirndorf",
-        "type": "Mid-terrace home",
+        "title": "Maisonette apartment in Zirndorf",
+        "type": "Maisonette apartment",
         "location": "Zirndorf",
-        "alt": "Reference photograph of a mid-terrace home in Zirndorf"
+        "alt": "Reference photograph of a maisonette apartment in Zirndorf"
       },
       {
         "id": "zirndorf-homburger",
-        "title": "Single-family home in Zirndorf",
-        "type": "Single-family home",
+        "title": "New-build maisonette in Zirndorf",
+        "type": "New-build maisonette",
         "location": "Zirndorf",
-        "alt": "Reference photograph of a single-family home in Zirndorf"
+        "alt": "Reference photograph of a new-build maisonette in Zirndorf"
       },
       {
         "id": "zirndorf-marienbader",
-        "title": "Single-family home in Zirndorf",
-        "type": "Single-family home",
+        "title": "Condominium with conservatory in Zirndorf",
+        "type": "Condominium",
         "location": "Zirndorf",
-        "alt": "Reference photograph of a single-family home in Zirndorf"
+        "alt": "Reference photograph of a condominium with a conservatory in Zirndorf"
       },
       {
         "id": "herzogenaurach-schuetzengraben",
@@ -5427,7 +5434,7 @@
       "virtualTour": "Virtual viewing",
       "financing": "Financing",
       "ai": "Property AI",
-      "appointment": "Request an appointment",
+      "appointment": "Request an initial consultation",
       "downloads": "Downloads",
       "faq": "FAQ"
     },
@@ -5822,9 +5829,11 @@
     },
     "metaTitle": "Sell a {type} in {city} – prices, buyers, process",
     "metaDescriptionPrices": "Selling a {type} in {city}: {plural} achieve €{low}–{high}/m² depending on the district, with a district median of €{median}/m². Figures from notarised sales{buyers, select, yes {, active buyers} other {}}, one dedicated contact.",
+    "metaDescriptionEstimate": "Selling a {type} in {city}? {source} estimates a citywide average of €{estimate}/m². Get an on-site valuation of your property.",
     "metaDescriptionLand": "Selling land in {city}: standard land values of €{min}–{max}/m², building rights and utilities assessed properly – with an on-site valuation and one dedicated contact.",
     "metaDescriptionPlain": "Selling a {type} in {city}: a realistic price assessment, targeted marketing and one dedicated contact up to the notary appointment.",
     "answerPrices": "{plural} in {city} achieve around €{low} to €{high} per m² in 2026, depending on the district, with a district median of €{median} per m². The figures come from notarised sales. Immonation values {your} on site, markets it in a targeted way and supports you up to the notary appointment.",
+    "answerEstimate": "{plural} in {city} cost an estimated €{estimate} per square metre on average, according to {source}. Immonation values {your} on site and supports you from marketing through to the notary appointment.",
     "answerLand": "Building land in {city} has standard land values of around €{min} to €{max} per m² (source: {source}). What your plot actually achieves depends on its shape, building rights and utilities – we clarify this on site and market your plot to vetted buyers.",
     "answerPlain": "What {your} in {city} achieves depends on location, condition and demand. Immonation values it on site, markets it in a targeted way and supports you up to the notary appointment.",
     "prices": {
@@ -5836,6 +5845,8 @@
       "range": "€/m² from – to",
       "median": "Median €/m²",
       "source": "Source: Immonation price atlas based on {count} notarised sales, as of September 2026.",
+      "estimate": "The estimated citywide average for a {type} is €{estimate}/m². Your own valuation depends on the property’s location, features and condition.",
+      "estimateSource": "Estimate as of {date} from <link>{source}</link>.",
       "landRange": "Standard land values in {city}: €{min}–{max}/m²",
       "landSource": "Source: {source}. Standard land values are official guide values per zone, not a price promise.",
       "landNoData": "We have no reliable standard land value range for {city}. We look up the value for your address on BORIS Bayern during the initial consultation.",
@@ -5882,6 +5893,7 @@
         "q": "What does a {type} in {city} cost?",
         "qApartment": "What does a flat in {city} cost?",
         "aPrices": "Depending on the district, around €{low} to €{high} per m², with a district median of €{median} per m² (price atlas, notarised sales). We determine the value of your property on site free of charge.",
+        "aEstimate": "For a {type} in {city}, {source} estimates an average of €{estimate}/m². We value your property on site free of charge.",
         "aLand": "Standard land values in {city} are around €{min} to €{max} per m². The achievable price also depends on the plot’s shape, building rights and utilities.",
         "aPlain": "That depends on location, condition and demand. We determine the value on site free of charge."
       },
@@ -5902,6 +5914,7 @@
     "cta": {
       "title": "What is {your} in {city} worth?",
       "text": "A free initial assessment – with comparable figures from notarised sales in {city}.",
+      "textEstimate": "Get a free initial assessment based on your property’s location, condition and features.",
       "primary": "Free initial assessment",
       "secondary": "Request an initial consultation",
       "textLand": "A free initial assessment – with the standard land value and planning rights for your plot in {city}."
@@ -6319,5 +6332,15 @@
       "text": "In the property industry since 2014, founder of Immonation GmbH in 2017: his path, his approach and what he advises owners before they sell.",
       "link": "Read the profile"
     }
+  },
+  "KleeblattSeal": {
+    "alt": "Siegel Kleeblatt Förderer",
+    "title": "Supporting sport in Fürth · 2026/27 season",
+    "text": {
+      "fuerth": "Fürth is not only where we sell property: since the 2026/27 season, we have also been supporting sport here.",
+      "about": "Alongside our commitment in Zirndorf, we have been supporting sport in Fürth since the 2026/27 season.",
+      "engagement": "We are rooted in the region and support local sport – in Zirndorf just as much as in Fürth."
+    },
+    "engagementLink": "Our commitment"
   }
 }

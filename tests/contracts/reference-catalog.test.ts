@@ -76,6 +76,7 @@ describe('reference-object trust system', () => {
   it('publishes every confirmed metric set without placeholders', () => {
     const referencesWithMetrics = listAllReferences().filter((reference) => reference.metrics)
 
+    // Marienbader Straße = Fall 26 (Projektinhaber 2026-11-20).
     expect(referencesWithMetrics).toHaveLength(28)
     for (const reference of referencesWithMetrics) {
       const resultValue = reference.metrics?.resultValue

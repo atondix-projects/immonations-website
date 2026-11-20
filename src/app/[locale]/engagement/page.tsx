@@ -1,3 +1,4 @@
+import { KleeblattSealBox } from '@/components/site/kleeblatt/kleeblatt-seal-box'
 import { TsvFeedbackSpotlight } from '@/components/site/engagement/tsv-feedback-spotlight'
 import { TsvZirndorf } from '@/components/site/engagement/tsv-zirndorf'
 import { UgandaDonation } from '@/components/site/engagement/uganda-donation'
@@ -12,7 +13,9 @@ export const generateMetadata = createCatalogMetadata('engagement')
  */
 export default createCatalogPage('engagement', (locale) => (
   <>
-    <TsvZirndorf locale={locale} />
+    <TsvZirndorf locale={locale}>
+      <KleeblattSealBox placement="engagement" />
+    </TsvZirndorf>
     <TsvFeedbackSpotlight locale={locale} />
     <UgandaDonation locale={locale} />
   </>

@@ -762,7 +762,6 @@ test('PDF-G-15 makes the cornerstone guides the main pages for their selling sit
   request,
 }) => {
   for (const [situation, guide] of [
-    ['/de/nische/erbfall', '/de/erbimmobilie-verkaufen'],
     ['/de/nische/trennung', '/de/immobilie-verkaufen-scheidung'],
     ['/en/selling-situation/investment-property', '/en/sell-rented-apartment'],
   ] as const) {

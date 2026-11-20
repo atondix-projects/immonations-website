@@ -7,12 +7,23 @@ import {
 } from '@/content/local-sales'
 import { getLocalSaleCopy } from '@/content/local-sales/copy'
 import { listBuyerProfileRecords, type BuyerProfileRecord } from '@/lib/content/buyer-profiles'
-import { getPriceAtlasGroup, type PriceAtlasEntry } from '@/lib/content/price-atlas'
+import {
+  getPriceAtlasGroup,
+  PRICE_ATLAS_CITIES,
+  type PriceAtlasEntry,
+} from '@/lib/content/price-atlas'
 import { listAllReferences, type ReferenceRecord } from '@/lib/content/references'
 import { listSoldVideos, type SoldVideo } from '@/lib/content/sold-videos'
 
 /** Eine Zeile aus `LandValuePage.values.rows` (Quelle: `/bodenrichtwert`). */
 export type LandValueRow = { city: string; min: number; max: number; source: string }
+
+type CityPriceEstimate = {
+  perSquareMetre: number
+  asOf: string
+  source: string
+  sourceUrl: string
+}
 
 export type LocalSaleData = {
   page: LocalSalePage
@@ -27,6 +38,8 @@ export type LocalSaleData = {
     high: number | null
     sampleSize: number
   }
+  /** Externe Stadtschätzung (Haus/Wohnung), getrennt von den Immonation-Abschlüssen. */
+  cityEstimate: CityPriceEstimate | null
   /** Bodenrichtwert-Spanne der Stadt (nur Grundstücke), sofern vorhanden. */
   landValue: LandValueRow | null
   /** Eigene Verkäufe dieser Objektart in der Stadt; sonst die nächsten in der Region. */
@@ -36,6 +49,14 @@ export type LocalSaleData = {
 }
 
 const ATLAS_CATEGORY = { house: 'house', apartment: 'apartment' } as const
+const EMPTY_ATLAS = { entries: [], median: null, low: null, high: null, sampleSize: 0 }
+
+const SCHWABACH_ESTIMATES = {
+  source: 'immowelt',
+  sourceUrl: 'https://www.immowelt.de/immobilienpreise/bayern/schwabach-91126/ad08de7634',
+  asOf: '2026-11-01',
+  prices: { house: 3_776, apartment: 3_300 },
+} as const
 
 const REFERENCE_CATEGORY: Record<LocalSaleType, ReferenceRecord['category'] | null> = {
   house: 'house',
@@ -65,6 +86,7 @@ const NEARBY_TOWNS: Record<LocalSalePage['city'], readonly string[]> = {
   erlangen: ['herzogenaurach', 'nuernberg', 'fuerth', 'forchheim', 'hagenbuechach'],
   zirndorf: ['oberasbach', 'fuerth', 'nuernberg', 'langenzenn', 'hagenbuechach'],
   forchheim: ['erlangen', 'heroldsbach', 'adelsdorf', 'herzogenaurach', 'nuernberg'],
+  schwabach: ['nuernberg', 'zirndorf', 'oberasbach', 'fuerth', 'erlangen'],
 }
 
 function byProximity(city: LocalSalePage['city']) {
@@ -82,12 +104,13 @@ export function buildLocalSaleData(
   landValueRows: readonly LandValueRow[],
 ): LocalSaleData {
   const cityNameDe = LOCAL_SALE_CITY_NAMES[page.city].de
+  const atlasCity = PRICE_ATLAS_CITIES.find((city) => city === page.city)
 
   const atlas =
-    page.type === 'land'
-      ? { entries: [], median: null, low: null, high: null, sampleSize: 0 }
+    page.type === 'land' || !atlasCity
+      ? EMPTY_ATLAS
       : (() => {
-          const group = getPriceAtlasGroup(page.city, ATLAS_CATEGORY[page.type])
+          const group = getPriceAtlasGroup(atlasCity, ATLAS_CATEGORY[page.type])
           return {
             entries: group.entries,
             median: group.cityMedian,
@@ -96,6 +119,15 @@ export function buildLocalSaleData(
             sampleSize: group.entries.reduce((sum, entry) => sum + entry.sampleSize, 0),
           }
         })()
+  const cityEstimate =
+    !atlas.entries.length && page.city === 'schwabach' && page.type !== 'land'
+      ? {
+          perSquareMetre: SCHWABACH_ESTIMATES.prices[page.type],
+          asOf: SCHWABACH_ESTIMATES.asOf,
+          source: SCHWABACH_ESTIMATES.source,
+          sourceUrl: SCHWABACH_ESTIMATES.sourceUrl,
+        }
+      : null
 
   const category = REFERENCE_CATEGORY[page.type]
   const sameCategory = category
@@ -115,6 +147,7 @@ export function buildLocalSaleData(
     copy: getLocalSaleCopy(page.id),
     cityName: LOCAL_SALE_CITY_NAMES[page.city][locale],
     atlas,
+    cityEstimate,
     landValue:
       page.type === 'land' ? (landValueRows.find((row) => row.city === cityNameDe) ?? null) : null,
     references,
@@ -131,7 +164,7 @@ export type LocalSaleReadiness = { ready: boolean; missing: readonly string[] }
 
 /**
  * Veröffentlichungsschranke gegen dünne Seiten (Runde 3, B1): Eine Seite geht nur live,
- * wenn sie eigene Preisdaten, den freigegebenen lokalen Text und mindestens einen lokalen
+ * wenn sie lokale Preisdaten mit Quelle, den freigegebenen Text und mindestens einen lokalen
  * Beleg (eigener Verkauf, Verkauft-Clip oder Suchprofil in genau dieser Stadt) hat.
  *
  * Grundstücke (Entscheidung 2026-09-22): Der lokale Beleg entfällt — für Bauland gibt es
@@ -142,7 +175,9 @@ export function localSaleReadiness(data: LocalSaleData): LocalSaleReadiness {
   const missing: string[] = []
 
   const hasPrices =
-    data.page.type === 'land' ? data.landValue !== null : data.atlas.entries.length > 0
+    data.page.type === 'land'
+      ? data.landValue !== null
+      : data.atlas.entries.length > 0 || data.cityEstimate !== null
   if (!hasPrices) missing.push(data.page.type === 'land' ? 'land-value' : 'price-atlas')
 
   if (!data.copy) missing.push('local-text')

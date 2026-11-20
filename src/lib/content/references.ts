@@ -1,4 +1,8 @@
 import type { Locale } from '@/i18n/routing'
+import type { ReferenceId } from './reference-ids'
+
+export type { ReferenceId } from './reference-ids'
+export { REFERENCE_IDS } from './reference-ids'
 
 export type ReferencePropertyType =
   'apartment' | 'house' | 'semi-detached' | 'townhouse' | 'apartment-building' | 'commercial'
@@ -8,7 +12,7 @@ export type ReferenceCategory = 'apartment' | 'house' | 'commercial' | 'investme
 export type LocalizedText = Record<Locale, string>
 
 type ReferenceSeed = {
-  id: string
+  id: ReferenceId
   sourceFolder: string
   citySlug: string
   city: LocalizedText
@@ -69,8 +73,7 @@ export type ReferencePublication = {
   lastReviewed: string
 }
 
-export type ReferenceRecord = Omit<ReferenceSeed, 'id'> & {
-  id: ReferenceId
+export type ReferenceRecord = ReferenceSeed & {
   slug: string
   propertyType: ReferencePropertyType
   category: ReferenceCategory
@@ -414,9 +417,10 @@ const REFERENCE_SEEDS = [
     // Runde 3: war als Reihenmittelhaus eingeordnet. Die Aufnahmen zeigen ein
     // Bestandsgebäude auf großem Grundstück im Gewerbeumfeld; der Verkauft-Clip
     // führt es als „Gewerbegrundstück Zirndorf".
+    // 17.11.2026 (Kunde): verkauft wurde ein Gewerbegrundstück, keine Gewerbeimmobilie.
     type: 'commercial',
-    typeLabel: city('Gewerbeimmobilie', 'Commercial property'),
-    title: city('Gewerbeimmobilie in Zirndorf', 'Commercial property in Zirndorf'),
+    typeLabel: city('Gewerbegrundstück', 'Commercial plot'),
+    title: city('Gewerbegrundstück in Zirndorf', 'Commercial plot in Zirndorf'),
     feature: city('Regional vermarktet', 'Marketed regionally'),
     tags: ['regional', 'commercial'],
   },
@@ -426,11 +430,12 @@ const REFERENCE_SEEDS = [
     citySlug: 'zirndorf',
     city: city('Zirndorf'),
     area: city('Zirndorf'),
-    type: 'townhouse',
-    typeLabel: city('Reihenmittelhaus', 'Mid-terrace home'),
-    title: city('Reihenmittelhaus in Zirndorf', 'Mid-terrace home in Zirndorf'),
-    feature: city('Wertige Wohnpräsentation', 'High-quality residential presentation'),
-    tags: ['family', 'house', 'presentation'],
+    // Objektart laut Kunden-Referenztext Nr. 23 (Entscheidung 2026-11-19: Referenztext geht vor).
+    type: 'apartment',
+    typeLabel: city('Maisonette-Wohnung', 'Maisonette apartment'),
+    title: city('Maisonette-Wohnung in Zirndorf', 'Maisonette apartment in Zirndorf'),
+    feature: city('Balkon und Fußbodenheizung', 'Balcony and underfloor heating'),
+    tags: ['apartment', 'owner-occupier', 'presentation'],
   },
   {
     id: 'zirndorf-homburger',
@@ -438,11 +443,12 @@ const REFERENCE_SEEDS = [
     citySlug: 'zirndorf',
     city: city('Zirndorf'),
     area: city('Zirndorf'),
-    type: 'house',
-    typeLabel: city('Einfamilienhaus', 'Single-family home'),
-    title: city('Einfamilienhaus in Zirndorf', 'Single-family home in Zirndorf'),
-    feature: city('Haus mit persönlicher Beratung', 'Home with personal guidance'),
-    tags: ['family', 'house', 'regional'],
+    // Objektart laut Kunden-Referenztext Nr. 24 (Entscheidung 2026-11-19: Referenztext geht vor).
+    type: 'apartment',
+    typeLabel: city('Neubau-Maisonette', 'New-build maisonette'),
+    title: city('Neubau-Maisonette in Zirndorf', 'New-build maisonette in Zirndorf'),
+    feature: city('Terrasse, Garten und Wärmepumpe', 'Terrace, garden and heat pump'),
+    tags: ['apartment', 'new-build', 'garden'],
   },
   {
     id: 'zirndorf-marienbader',
@@ -450,11 +456,16 @@ const REFERENCE_SEEDS = [
     citySlug: 'zirndorf',
     city: city('Zirndorf'),
     area: city('Zirndorf'),
-    type: 'house',
-    typeLabel: city('Einfamilienhaus', 'Single-family home'),
-    title: city('Einfamilienhaus in Zirndorf', 'Single-family home in Zirndorf'),
-    feature: city('Klar positionierter Hausverkauf', 'Clearly positioned house sale'),
-    tags: ['family', 'house', 'regional'],
+    // = Kunden-Referenztext Nr. 26 (Projektinhaber 2026-11-20; Fotos und Bewertungsübersicht
+    // „ETW – Marienbader Straße"). Ersetzt die Einordnung als Einfamilienhaus vom 22.09.
+    type: 'apartment',
+    typeLabel: city('Eigentumswohnung', 'Condominium'),
+    title: city(
+      'Eigentumswohnung mit Wintergarten in Zirndorf',
+      'Condominium with conservatory in Zirndorf',
+    ),
+    feature: city('Wohnwintergarten und Terrasse', 'Conservatory and terrace'),
+    tags: ['apartment', 'renovated', 'terrace'],
   },
   {
     id: 'herzogenaurach-schuetzengraben',
@@ -508,8 +519,6 @@ const REFERENCE_SEEDS = [
   },
 ] as const
 
-export type ReferenceId = (typeof REFERENCE_SEEDS)[number]['id']
-
 const sourceFilesById: Record<ReferenceId, readonly string[]> = {
   'adelsdorf-reuthseering': ['_DSC2868.JPG', '_DSC2873.JPG', '_DSC2889.JPG'],
   'deining-neubauwohnung': ['10.png', '11.jpg', '8.png'],
@@ -562,8 +571,6 @@ const legacyImageAliases: Partial<Record<ReferenceId, string>> = {
   'zirndorf-gartenwohnung': '/images/references/zirndorf-gartenwohnung.webp',
 } satisfies Partial<Record<ReferenceId, string>>
 
-export const REFERENCE_IDS = REFERENCE_SEEDS.map(({ id }) => id) as ReferenceId[]
-
 const propertyTypeText: Record<ReferencePropertyType, LocalizedText> = {
   apartment: city('Wohnung', 'Apartment'),
   house: city('Haus', 'House'),
@@ -598,8 +605,8 @@ const draftedCaseById: Partial<Record<ReferenceId, string>> = {
   'oberasbach-einfamilienhaus': 'case-22',
   'zirndorf-gutenbergstrasse': 'case-23',
   'zirndorf-homburger': 'case-24',
-  'zirndorf-gartenwohnung': 'case-25',
   'zirndorf-marienbader': 'case-26',
+  'zirndorf-gartenwohnung': 'case-25',
 }
 
 const reviewLabelById: Partial<Record<ReferenceId, string>> = {
@@ -1004,9 +1011,8 @@ const legacyCases: Partial<
 }
 
 /**
- * Customer-confirmed figures from the supplied reference brief. The three
- * additional archive folders without a numbered brief remain valid visual
- * references, but intentionally have no invented performance figures.
+ * Customer-confirmed figures from the supplied reference briefs that can be
+ * matched to an archive record.
  */
 const APPROVED_REFERENCE_METRICS: Partial<Record<ReferenceId, ReferenceMetricSet>> = {
   'deining-neubauwohnung': metric(
@@ -1093,8 +1099,8 @@ const APPROVED_REFERENCE_METRICS: Partial<Record<ReferenceId, ReferenceMetricSet
   ),
   'zirndorf-gutenbergstrasse': metric('18', '8', '2', 'Zum Marktpreis', 'At market price'),
   'zirndorf-homburger': metric('42', '29', '6.5', 'Zum Marktpreis', 'At market price'),
-  'zirndorf-gartenwohnung': metric('27', '13', '6.5', '2 % Verhandlung', '2% negotiation'),
   'zirndorf-marienbader': metric('56', '42', '12', 'Zum Marktpreis', 'At market price'),
+  'zirndorf-gartenwohnung': metric('27', '13', '6.5', '2 % Verhandlung', '2% negotiation'),
   'zirndorf-einfamilienhaus': metric(
     '46',
     '21',
@@ -1121,15 +1127,176 @@ function metric(
   }
 }
 
+/**
+ * Ausgangslage und Herausforderung aus den Referenztexten des Kunden
+ * (`Immonation_Referenztexte.docx.md`) für Objekte ohne eigene Fallgeschichte. Übernommen nur,
+ * wo die Objektart des Textes zur geprüften Einordnung passt; die Ergebniszeilen der Vorlage
+ * enthalten Platzhalter und bleiben deshalb weg.
+ */
+const CLIENT_CASE_TEXTS: Partial<
+  Record<ReferenceId, Pick<ReferenceNarrative, 'startingPoint' | 'challenge'>>
+> = {
+  'hagenbuechach-hausaeckern': {
+    startingPoint: city(
+      'Verkauf eines neuwertigen Einfamilienhauses aus dem Baujahr 2017 in Hagenbüchach – moderner Standard, ruhige Lage.',
+      'Sale of an almost-new single-family home built in 2017 in Hagenbüchach – modern standard, quiet location.',
+    ),
+    challenge: city(
+      'Ein junges, gepflegtes Haus im ländlichen Raum spricht Familien an, die pendeln – Reichweite über die Region hinaus ist entscheidend.',
+      'A young, well-kept house in a rural setting appeals to commuting families – reach beyond the immediate region is decisive.',
+    ),
+  },
+  'herzogenaurach-schuetzengraben': {
+    startingPoint: city(
+      'Verkauf einer gepflegten Eigentumswohnung in guter Lage in Herzogenaurach – wirtschaftsstarker, nachgefragter Standort.',
+      'Sale of a well-kept condominium in a good location in Herzogenaurach – an economically strong, sought-after town.',
+    ),
+    challenge: city(
+      'In gefragten Lagen entscheidet die richtige Preisfindung darüber, ob der volle Marktwert realisiert wird.',
+      'In sought-after locations, the right pricing decides whether the full market value is achieved.',
+    ),
+  },
+  'nuernberg-willy-wunder': {
+    startingPoint: city(
+      'Verkauf einer neuwertigen Doppelhaushälfte in Nürnberg mit Fußbodenheizung, Wärmepumpe und Klimaanlage – moderner Energiestandard.',
+      'Sale of an almost-new semi-detached home in Nuremberg with underfloor heating, heat pump and air conditioning – a modern energy standard.',
+    ),
+    challenge: city(
+      'Energieeffiziente Neubauqualität ist ein starkes Verkaufsargument, das gegenüber der richtigen Käuferschicht klar kommuniziert werden muss.',
+      'Energy-efficient new-build quality is a strong selling point that has to be communicated clearly to the right buyers.',
+    ),
+  },
+  'nuernberg-neutrograben': {
+    startingPoint: city(
+      'Verkauf einer Eigentumswohnung nahe der Kaiserburg mit großer Terrasse und Burgblick – exklusive Altstadtlage.',
+      'Sale of a condominium near the Imperial Castle with a large terrace and castle view – an exclusive old-town location.',
+    ),
+    challenge: city(
+      'Besondere Lagen mit Ausblick sind emotional stark – der Wert liegt im Erlebnis, das über Bild und Video transportiert werden muss.',
+      'Special locations with a view are emotionally strong – the value lies in the experience, which has to come across in photos and video.',
+    ),
+  },
+  'nuernberg-zuericher-52': {
+    startingPoint: city(
+      'Verkauf einer renovierten, gepflegten Eigentumswohnung in Nürnberg – bezugsfertig und ohne Investitionsstau.',
+      'Sale of a renovated, well-kept condominium in Nuremberg – ready to move into, with no maintenance backlog.',
+    ),
+    challenge: city(
+      'Bezugsfertige Wohnungen sprechen Käufer an, die sofort einziehen wollen – dieser Vorteil muss klar kommuniziert werden.',
+      'Move-in-ready apartments appeal to buyers who want to move in straight away – this advantage has to be communicated clearly.',
+    ),
+  },
+  'nuernberg-zuericher-40': {
+    startingPoint: city(
+      'Verkauf einer Eigentumswohnung in Nürnberg mit Balkon, separatem Gäste-WC und renoviertem Badezimmer.',
+      'Sale of a condominium in Nuremberg with a balcony, separate guest WC and renovated bathroom.',
+    ),
+    challenge: city(
+      'Komfortmerkmale wie Balkon und modernes Bad heben eine Wohnung im Wettbewerb ab – sie müssen ansprechend inszeniert werden.',
+      'Comfort features such as a balcony and a modern bathroom set an apartment apart – they have to be presented attractively.',
+    ),
+  },
+  'zirndorf-gutenbergstrasse': {
+    startingPoint: city(
+      'Verkauf einer Maisonette-Eigentumswohnung in Zirndorf-Weiherhof mit Balkon, Fußbodenheizung sowie Bad und separatem Gäste-WC.',
+      'Sale of a maisonette condominium in Zirndorf-Weiherhof with a balcony, underfloor heating, a bathroom and a separate guest WC.',
+    ),
+    challenge: city(
+      'Maisonette-Grundrisse bieten besonderes Wohngefühl – ihre Raumwirkung muss über Bild und Rundgang erlebbar werden.',
+      'Maisonette layouts offer a special sense of living – their spatial effect has to come across in photos and the virtual tour.',
+    ),
+  },
+  'zirndorf-marienbader': {
+    startingPoint: city(
+      'Verkauf einer sanierten Eigentumswohnung in Zirndorf mit Wohnwintergarten, Terrasse und Fußbodenheizung.',
+      'Sale of a renovated condominium in Zirndorf with a living conservatory, terrace and underfloor heating.',
+    ),
+    challenge: city(
+      'Ein Wohnwintergarten ist ein seltenes Highlight – dieser Mehrwert muss gezielt herausgestellt und emotional präsentiert werden.',
+      'A living conservatory is a rare highlight – this added value has to be brought out deliberately and presented with feeling.',
+    ),
+  },
+  'zirndorf-homburger': {
+    startingPoint: city(
+      'Verkauf einer Neubau-Maisonette in Zirndorf mit Terrasse, großem Garten, Fußbodenheizung und Wärmepumpe – moderner Energiestandard.',
+      'Sale of a new-build maisonette in Zirndorf with a terrace, large garden, underfloor heating and heat pump – a modern energy standard.',
+    ),
+    challenge: city(
+      'Neubau mit Garten und Terrasse ist stark nachgefragt – Energieeffizienz und Außenflächen müssen hochwertig inszeniert werden.',
+      'New builds with a garden and terrace are in high demand – energy efficiency and outdoor space have to be presented to a high standard.',
+    ),
+  },
+  'nuernberg-haderastrasse': {
+    startingPoint: city(
+      'Verkauf eines neuwertigen Reihenmittelhauses in Nürnberg mit großzügigen Zimmern und ausgebautem Studio.',
+      'Sale of an almost-new mid-terrace home in Nuremberg with generous rooms and a converted studio.',
+    ),
+    challenge: city(
+      'Zusätzliche ausgebaute Flächen erhöhen den Wert – der Nutzen für Familien und Homeoffice muss klar dargestellt werden.',
+      'Additional converted space adds value – its use for families and home offices has to be shown clearly.',
+    ),
+  },
+  'nuernberg-woernitzstrasse': {
+    startingPoint: city(
+      'Verkauf eines neuwertigen Reihenmittelhauses in Nürnberg mit Garage, großen Zimmern, Wärmepumpe und Fußbodenheizung.',
+      'Sale of an almost-new mid-terrace home in Nuremberg with a garage, large rooms, heat pump and underfloor heating.',
+    ),
+    challenge: city(
+      'Energieeffizienz und Stellplatz sind heute zentrale Kaufkriterien – diese Vorteile müssen prominent kommuniziert werden.',
+      'Energy efficiency and parking are key purchase criteria today – these advantages have to be communicated prominently.',
+    ),
+  },
+  'adelsdorf-reuthseering': {
+    startingPoint: city(
+      'Verkauf eines Reihenmittelhauses in Adelsdorf mit offenem Wohn- und Essbereich und einer Terrasse.',
+      'Sale of a mid-terrace home in Adelsdorf with an open-plan living and dining area and a terrace.',
+    ),
+    challenge: city(
+      'Die Präsentation sollte Familien ein Bild vom Alltag im Haus geben, vom gemeinsamen Essen bis zur Zeit auf der Terrasse.',
+      'The listing needed to help families picture everyday life in the home, from meals together to time out on the terrace.',
+    ),
+  },
+  'schwabach-abenberger': {
+    startingPoint: city(
+      'Zum Verkauf stand eine Eigentumswohnung in Schwabach mit offenem Wohn- und Essbereich, integrierter Küche und einem Bad mit Wanne.',
+      'The property for sale was an apartment in Schwabach with an open-plan living and dining area, an integrated kitchen and a bathroom with a bathtub.',
+    ),
+    challenge: city(
+      'Interessenten aus der Region sollten schon vor der Besichtigung sehen können, wie Küche, Essplatz und Wohnbereich im selben Raum angeordnet sind.',
+      'The listing needed to show local buyers how the kitchen, dining area and living space fitted together before they visited.',
+    ),
+  },
+  'zirndorf-carl-benz': {
+    startingPoint: city(
+      'Verkauf eines Gewerbegrundstücks in Zirndorf mit Bestandsgebäude und Freifläche. In der Nachbarschaft stehen weitere Gewerbebauten.',
+      'Sale of a commercial plot in Zirndorf with an existing building and open space. Other commercial buildings stand nearby.',
+    ),
+    challenge: city(
+      'Interessenten sollten auf einen Blick erkennen, wo das Gebäude auf dem Grundstück steht, welche Flächen offen sind und wie das gewerbliche Umfeld aussieht.',
+      'Prospective buyers needed to see at a glance where the building stood, which parts of the plot were open and what surrounded it.',
+    ),
+  },
+}
+
+/**
+ * Ob eine Referenz einen objektspezifischen Text trägt. Ohne ihn steht die Seite auf
+ * `noindex, follow` (Routenkatalog) — Kundenvorgabe 17.11.2026: keine generierten
+ * Satzbausteine aus Objektart und Stichwort im Index.
+ */
+export function hasReferenceCaseText(id: ReferenceId): boolean {
+  return Boolean(legacyCases[id] ?? CLIENT_CASE_TEXTS[id])
+}
+
 function defaultNarrative(seed: ReferenceSeed): ReferenceNarrative {
+  const client = CLIENT_CASE_TEXTS[seed.id]
   return {
-    startingPoint: {
-      de: `${seed.typeLabel.de} in ${seed.city.de} mit dem Merkmal ${seed.feature.de}.`,
-      en: `${seed.typeLabel.en} in ${seed.city.en} with ${seed.feature.en.toLowerCase()}.`,
+    startingPoint: client?.startingPoint ?? {
+      de: `${seed.title.de}, von Immonation verkauft.`,
+      en: `${seed.title.en}, sold by Immonation.`,
     },
-    challenge: {
-      de: `Die Immobilie sollte mit ihrem Merkmal ${seed.feature.de.toLowerCase()} klar positioniert und passenden Interessenten verständlich präsentiert werden.`,
-      en: `The property needed clear positioning around ${seed.feature.en.toLowerCase()} and a presentation that helped suitable buyers decide.`,
+    challenge: client?.challenge ?? {
+      de: 'Ziel war eine klare Darstellung der Immobilie für passende Interessenten aus der Region.',
+      en: 'The aim was a clear presentation of the property for suitable buyers from the region.',
     },
     approach: {
       de: 'Wir haben die Immobilie strukturiert aufbereitet, die Zielgruppe regional angesprochen und Besichtigungen qualifiziert gesteuert.',
@@ -1159,48 +1326,44 @@ function mediaFor(
 }
 
 function buildRecord(seed: ReferenceSeed): ReferenceRecord {
-  const legacy = legacyCases[seed.id as ReferenceId]
-  const metrics = APPROVED_REFERENCE_METRICS[seed.id as ReferenceId]
+  const legacy = legacyCases[seed.id]
+  const metrics = APPROVED_REFERENCE_METRICS[seed.id]
   const category = categoryForPropertyType(seed.type)
-  const brief = briefById[seed.id as ReferenceId]
+  const brief = briefById[seed.id]
   return {
     ...seed,
-    id: seed.id as ReferenceId,
     slug: seed.id,
     propertyType: seed.type,
     category,
     categoryLabel: REFERENCE_CATEGORY_LABELS[category],
     region: REGION,
-    description: brief?.description ?? {
-      de: `${seed.title.de}. ${seed.feature.de}. Archivierter Verkaufsfall von Immonation.`,
-      en: `${seed.title.en}. ${seed.feature.en}. Archived Immonation sales reference.`,
-    },
+    description: brief?.description ??
+      CLIENT_CASE_TEXTS[seed.id]?.startingPoint ?? {
+        de: `${seed.title.de} (${seed.feature.de}): archivierter Verkaufsfall von Immonation.`,
+        en: `${seed.title.en} (${seed.feature.en}): archived Immonation sales reference.`,
+      },
     ...(brief ? { summary: brief.summary } : {}),
     narrative: legacy?.narrative ?? defaultNarrative(seed),
     media: mediaFor(seed),
     ...(metrics ? { metrics } : {}),
     ...(legacy?.review ? { review: legacy.review } : {}),
     provenance: {
-      sourceFiles: sourceFilesById[seed.id as ReferenceId].map(
-        (file) => `${seed.sourceFolder}/${file}`,
-      ),
+      sourceFiles: sourceFilesById[seed.id].map((file) => `${seed.sourceFolder}/${file}`),
       notes: brief
         ? 'Copy, figures and image order taken from the numbered customer brief in the source folder; exact street address withheld from public copy.'
-        : draftedCaseById[seed.id as ReferenceId]
+        : draftedCaseById[seed.id]
           ? 'Source folder reconciled to the supplied numbered draft case; exact street address withheld from public copy.'
-          : reviewLabelById[seed.id as ReferenceId]
+          : reviewLabelById[seed.id]
             ? 'Additional folder resolved from supplied review labels and source documents; exact street address withheld from public copy.'
             : 'Additional source folder reconciled from the supplied inventory; exact street address withheld from public copy.',
       ...(brief
         ? { draftedCase: `${seed.sourceFolder}/${brief.file}` }
-        : draftedCaseById[seed.id as ReferenceId]
+        : draftedCaseById[seed.id]
           ? {
-              draftedCase: `${draftedCaseById[seed.id as ReferenceId]} · Immonation_Referenztexte.docx.md`,
+              draftedCase: `${draftedCaseById[seed.id]} · Immonation_Referenztexte.docx.md`,
             }
           : {}),
-      ...(reviewLabelById[seed.id as ReferenceId]
-        ? { reviewLabel: reviewLabelById[seed.id as ReferenceId] }
-        : {}),
+      ...(reviewLabelById[seed.id] ? { reviewLabel: reviewLabelById[seed.id] } : {}),
     },
     publication: {
       state: 'published',

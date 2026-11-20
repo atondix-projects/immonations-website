@@ -160,6 +160,7 @@
           "name": "Schwabach"
         },
         {
+          "localSale": "forchheim",
           "name": "Forchheim"
         }
       ],
@@ -460,7 +461,7 @@
       },
       "email": {
         "label": "E-Mail",
-        "note": "Antwort innerhalb eines Werktags"
+        "note": "Wir antworten zeitnah"
       },
       "office": {
         "label": "Büro",
@@ -746,7 +747,9 @@
   "VideoDialog": {
     "play": "Video abspielen",
     "close": "Video schließen",
-    "transcript": "Transkript anzeigen"
+    "transcript": "Transkript anzeigen",
+    "transcriptLoading": "Transkript wird geladen.",
+    "transcriptUnavailable": "Das Transkript konnte nicht geladen werden."
   },
   "Testimonials": {
     "spotlightEyebrow": "Kundenstimme",
@@ -784,7 +787,7 @@
         "name": "Andreas Gugel",
         "context": "Gewerbegrundstück in Zirndorf",
         "quote": "Zielorientiert, kompetent und zuverlässig – auch bei einem anspruchsvollen Verkaufsprozess war jederzeit ein persönlicher Ansprechpartner erreichbar.",
-        "result": "Professionell begleiteter Verkauf einer Gewerbeimmobilie",
+        "result": "Professionell begleiteter Verkauf eines Gewerbegrundstücks",
         "alt": "Vorschaubild zur Verkaufsgeschichte von Andreas Gugel",
         "video": true
       },
@@ -883,7 +886,7 @@
     },
     "cta": {
       "title": "Jetzt kostenlose Bewertung starten",
-      "text": "In 3 Minuten angefragt — wir melden uns innerhalb eines Werktags mit den nächsten Schritten.",
+      "text": "In 3 Minuten angefragt — wir melden uns zeitnah mit den nächsten Schritten.",
       "primaryLabel": "Bewertung starten",
       "secondaryLabel": "Erstgespräch vereinbaren"
     }
@@ -1056,7 +1059,7 @@
     },
     "request": {
       "title": "Kostenlose Einschätzung anfordern",
-      "text": "Ihre Angaben aus den vorherigen Schritten werden übernommen. Wir rufen Sie innerhalb eines Werktags an und besprechen die Einschätzung mit Ihnen."
+      "text": "Ihre Angaben aus den vorherigen Schritten werden übernommen. Wir rufen Sie zeitnah an und besprechen die Einschätzung mit Ihnen."
     },
     "trust": {
       "headline": "Keine Weitergabe an Dritte, kein Spam, jederzeit widerrufbar.",
@@ -1117,7 +1120,7 @@
       },
       "eyebrow": "Nachricht eingegangen",
       "title": "Vielen Dank für Ihre Nachricht.",
-      "text": "Ihre Anfrage ist bei uns angekommen. Wir melden uns persönlich bei Ihnen – in der Regel innerhalb eines Werktags.",
+      "text": "Ihre Anfrage ist bei uns angekommen. Wir melden uns zeitnah persönlich bei Ihnen.",
       "primary": "Referenzen ansehen",
       "secondary": "Zur Startseite"
     },
@@ -1165,7 +1168,7 @@
     },
     "cta": {
       "title": "Ihre Frage war nicht dabei?",
-      "text": "Rufen Sie an oder starten Sie direkt mit einer kostenlosen Bewertung — wir antworten innerhalb eines Werktags.",
+      "text": "Rufen Sie an oder starten Sie direkt mit einer kostenlosen Bewertung — wir antworten zeitnah.",
       "primaryLabel": "Kostenlose Bewertung",
       "secondaryLabel": "Kontakt aufnehmen"
     }
@@ -2557,7 +2560,7 @@
       "bookingTitle": "Erstgespräch anfragen",
       "bookingText": "15 Minuten, kostenlos und unverbindlich: Wir ordnen Ihre Situation ein und empfehlen die nächsten Schritte — ohne Verkaufsdruck.",
       "bookingCta": "Termin anfragen",
-      "bookingNote": "Wir antworten innerhalb eines Werktags."
+      "bookingNote": "Wir antworten zeitnah."
     },
     "buy": {
       "metaTitle": "Immobilien kaufen in Zirndorf, Nürnberg, Fürth & Erlangen",
@@ -2634,7 +2637,8 @@
         "title": "Für jede Objektart der richtige Weg",
         "text": "Haus, Wohnung, Grundstück oder Mehrfamilienhaus: Unterlagen, Bewertung und Käuferansprache folgen jeweils eigenen Regeln.",
         "link": "So verkaufen wir →",
-        "cardLink": "Ratgeber öffnen"
+        "cardLink": "Ratgeber öffnen",
+        "landImageAlt": "Grundstück Obere Pfaffensteig Str."
       },
       "verified": {
         "eyebrow": "Kein Marketing-Versprechen",
@@ -2746,7 +2750,8 @@
         "eyebrow": "Regionen",
         "title": "Wir kennen jede Lage",
         "link": "Alle Städte & Stadtteile →",
-        "cardLink": "Lage kennenlernen"
+        "cardLink": "Lage kennenlernen",
+        "fuerthHint": "Sportförderung in Fürth"
       },
       "properties": {
         "eyebrow": "Aktuell im Angebot",
@@ -3758,7 +3763,7 @@
     "honesty": {
       "eyebrow": "Unser Anspruch",
       "title": "Mit fachlichem Auge – und mit Augenmaß",
-      "text": "Jede Visualisierung wird kuratiert, bevor sie veröffentlicht wird. Wir entscheiden bewusst, was wir zeigen und was nicht: realistisch, zurückhaltend und passend zu Objekt und Zielgruppe. Eine Visualisierung darf Potenzial zeigen. Sie darf keinen Mangel verdecken und keine Ausstattung suggerieren, die es nicht gibt.",
+      "text": "Jede Visualisierung entsteht gemeinsam mit unserer Innenarchitektin und wird kuratiert, bevor sie veröffentlicht wird. Wir entscheiden bewusst, was wir zeigen und was nicht: realistisch, zurückhaltend und passend zu Objekt und Zielgruppe. Eine Visualisierung darf Potenzial zeigen. Sie darf keinen Mangel verdecken und keine Ausstattung suggerieren, die es nicht gibt.",
       "rulesLabel": "Woran wir uns halten",
       "rules": [
         "Jedes bearbeitete Bild ist eindeutig als Visualisierung gekennzeichnet.",
@@ -3858,10 +3863,10 @@
           "source": "Gutachterausschuss Landkreis Fürth"
         },
         {
-          "city": "Schwabach",
-          "min": 300,
-          "max": 650,
-          "source": "Gutachterausschuss Stadt Schwabach"
+          "city": "Forchheim",
+          "min": 240,
+          "max": 1115,
+          "source": "Gutachterausschuss Landkreis Forchheim"
         }
       ]
     },
@@ -4487,7 +4492,7 @@
     },
     "local": {
       "title": "Lokale Einordnung statt pauschaler Marktzahl.",
-      "text": "Zirndorf, Nürnberg, Fürth und Erlangen unterscheiden sich bis auf Quartiers- und Straßenebene. Unsere Regionsseiten erklären den Verkaufsansatz ohne unbestätigte Live-Preise.",
+      "text": "Zirndorf, Nürnberg, Fürth und Erlangen unterscheiden sich bis auf Quartiers- und Straßenebene. Unsere Regionsseiten erklären, wie wir vor Ort vorgehen.",
       "link": "Regionen entdecken"
     },
     "cta": {
@@ -4503,6 +4508,8 @@
     "valuationCta": "Bewertung starten",
     "processEyebrow": "Vorbereitung & Vermarktung",
     "processTitle": "Die entscheidenden Schritte",
+    "cityLinks": "{title} in Ihrer Stadt",
+    "hubLinks": "Immonation in Ihrer Stadt",
     "showcase": {
       "eyebrow": "Objekttypen im Vergleich",
       "title": "Objektdetails, die Käuferentscheidungen prägen",
@@ -4525,7 +4532,7 @@
     "references": {
       "eyebrow": "Passende Referenzobjekte",
       "title": "So wird der Verkaufsweg konkret",
-      "text": "Die Fälle sind archivierte Verkaufsbeispiele und keine aktuellen Angebote. Beim Grundstücksleitfaden zeigen wir regionales Vorgehen, ohne einen Wohnimmobilienverkauf als Grundstücksverkauf auszugeben.",
+      "text": "Die Fälle sind archivierte Verkaufsbeispiele und keine aktuellen Angebote.",
       "referenceLabel": "Archivierte Referenz",
       "regionalEyebrow": "Regionaler Vermarktungsbeleg",
       "regionalTitle": "Vorgehen für Grundstücke regional einordnen",
@@ -5239,31 +5246,31 @@
       },
       {
         "id": "zirndorf-carl-benz",
-        "title": "Gewerbeimmobilie in Zirndorf",
-        "type": "Gewerbeimmobilie",
+        "title": "Gewerbegrundstück in Zirndorf",
+        "type": "Gewerbegrundstück",
         "location": "Zirndorf",
-        "alt": "Referenzfoto einer Gewerbeimmobilie in Zirndorf"
+        "alt": "Referenzfoto eines Gewerbegrundstücks in Zirndorf"
       },
       {
         "id": "zirndorf-gutenbergstrasse",
-        "title": "Reihenmittelhaus in Zirndorf",
-        "type": "Reihenmittelhaus",
+        "title": "Maisonette-Wohnung in Zirndorf",
+        "type": "Maisonette-Wohnung",
         "location": "Zirndorf",
-        "alt": "Referenzfoto eines Reihenmittelhauses in Zirndorf"
+        "alt": "Referenzfoto einer Maisonette-Wohnung in Zirndorf"
       },
       {
         "id": "zirndorf-homburger",
-        "title": "Einfamilienhaus in Zirndorf",
-        "type": "Einfamilienhaus",
+        "title": "Neubau-Maisonette in Zirndorf",
+        "type": "Neubau-Maisonette",
         "location": "Zirndorf",
-        "alt": "Referenzfoto eines Einfamilienhauses in Zirndorf"
+        "alt": "Referenzfoto einer Neubau-Maisonette in Zirndorf"
       },
       {
         "id": "zirndorf-marienbader",
-        "title": "Einfamilienhaus in Zirndorf",
-        "type": "Einfamilienhaus",
+        "title": "Eigentumswohnung mit Wintergarten in Zirndorf",
+        "type": "Eigentumswohnung",
         "location": "Zirndorf",
-        "alt": "Referenzfoto eines Einfamilienhauses in Zirndorf"
+        "alt": "Referenzfoto einer Eigentumswohnung mit Wintergarten in Zirndorf"
       },
       {
         "id": "herzogenaurach-schuetzengraben",
@@ -5433,7 +5440,7 @@
       "virtualTour": "Virtuelle Besichtigung",
       "financing": "Finanzierung",
       "ai": "Immobilien-KI",
-      "appointment": "Terminbuchung",
+      "appointment": "Erstgespräch anfragen",
       "downloads": "Downloads",
       "faq": "FAQ"
     },
@@ -5828,9 +5835,11 @@
     },
     "metaTitle": "{type} verkaufen {city} – Preise, Käufer, Ablauf",
     "metaDescriptionPrices": "{type} verkaufen in {city}: {plural} erzielen je nach Stadtteil {low}–{high} €/m², im Median der Stadtteile {median} €/m². Werte aus beurkundeten Abschlüssen{buyers, select, yes {, aktive Suchkunden} other {}}, fester Ansprechpartner.",
+    "metaDescriptionEstimate": "{type} verkaufen in {city}. {source} schätzt im Stadtdurchschnitt {estimate} €/m² für {plural}. Wir bewerten Ihre Immobilie vor Ort.",
     "metaDescriptionLand": "Grundstück verkaufen in {city}: Bodenrichtwerte von {min}–{max} €/m², Baurecht und Erschließung richtig einordnen – mit Bewertung vor Ort und festem Ansprechpartner.",
     "metaDescriptionPlain": "{type} verkaufen in {city}: realistische Preiseinschätzung, gezielte Vermarktung und ein fester Ansprechpartner bis zum Notartermin.",
     "answerPrices": "{plural} in {city} erzielen 2026 je nach Stadtteil rund {low} bis {high} €/m², im Median der Stadtteile {median} €/m². Die Werte stammen aus beurkundeten Abschlüssen. Immonation bewertet {your} vor Ort, vermarktet gezielt und begleitet Sie bis zum Notartermin.",
+    "answerEstimate": "{source} schätzt den durchschnittlichen Kaufpreis für {plural} in {city} auf {estimate} €/m². Immonation bewertet {your} vor Ort und begleitet Sie von der Vermarktung bis zum Notartermin.",
     "answerLand": "Bauland in {city} liegt bei Bodenrichtwerten von rund {min} bis {max} €/m² (Quelle: {source}). Was Ihr Grundstück tatsächlich erzielt, hängt von Zuschnitt, Baurecht und Erschließung ab – das klären wir vor Ort und vermarkten Ihr Grundstück an geprüfte Käufer.",
     "answerPlain": "Was {your} in {city} erzielt, hängt von Lage, Zustand und Nachfrage ab. Immonation bewertet vor Ort, vermarktet gezielt und begleitet Sie bis zum Notartermin.",
     "prices": {
@@ -5842,6 +5851,8 @@
       "range": "€/m² von – bis",
       "median": "Median €/m²",
       "source": "Quelle: Immonation-Preisatlas auf Basis von {count} beurkundeten Abschlüssen, Stand September 2026.",
+      "estimate": "Der geschätzte Durchschnitt für {plural} im Stadtgebiet liegt bei {estimate} €/m². Für die Bewertung Ihrer Immobilie zählen die konkrete Lage, die Ausstattung und der Zustand.",
+      "estimateSource": "Stand {date}, laut <link>{source}</link>.",
       "landRange": "Bodenrichtwerte in {city}: {min}–{max} €/m²",
       "landSource": "Quelle: {source}. Bodenrichtwerte sind amtliche Orientierungswerte je Richtwertgebiet, keine Preiszusage.",
       "landNoData": "Für {city} liegt uns keine belastbare Bodenrichtwert-Spanne vor. Den Wert für Ihre Adresse schlagen wir im Erstgespräch bei BORIS Bayern nach.",
@@ -5888,6 +5899,7 @@
         "q": "Was kostet ein {type} in {city}?",
         "qApartment": "Was kostet eine Wohnung in {city}?",
         "aPrices": "Je nach Stadtteil rund {low} bis {high} €/m², im Median der Stadtteile {median} €/m² (Preisatlas, beurkundete Abschlüsse). Den Wert Ihrer Immobilie ermitteln wir kostenlos vor Ort.",
+        "aEstimate": "{source} schätzt den Durchschnitt für {plural} in {city} auf {estimate} €/m². Den Wert Ihrer Immobilie ermitteln wir kostenlos vor Ort.",
         "aLand": "Die Bodenrichtwerte in {city} liegen bei rund {min} bis {max} €/m². Der erzielbare Preis hängt zusätzlich von Zuschnitt, Baurecht und Erschließung ab.",
         "aPlain": "Das hängt von Lage, Zustand und Nachfrage ab. Den Wert ermitteln wir kostenlos vor Ort."
       },
@@ -5908,6 +5920,7 @@
     "cta": {
       "title": "Was ist {your} in {city} wert?",
       "text": "Kostenlose Ersteinschätzung – mit Vergleichswerten aus beurkundeten Abschlüssen in {city}.",
+      "textEstimate": "Sie erhalten eine kostenlose Ersteinschätzung. Wir berücksichtigen Lage, Zustand und Ausstattung Ihrer Immobilie.",
       "primary": "Kostenlose Ersteinschätzung",
       "secondary": "Erstgespräch anfragen",
       "textLand": "Kostenlose Ersteinschätzung – mit Bodenrichtwert und Baurecht für Ihr Grundstück in {city}."
@@ -6325,5 +6338,15 @@
       "text": "Seit 2014 in der Immobilienwirtschaft, 2017 Gründer der Immonation GmbH: sein Weg, seine Haltung und was er Eigentümern vor dem Verkauf rät.",
       "link": "Zum Porträt"
     }
+  },
+  "KleeblattSeal": {
+    "alt": "Siegel Kleeblatt Förderer",
+    "title": "Sportförderung in Fürth · Saison 2026/27",
+    "text": {
+      "fuerth": "Wir sind nicht nur beim Verkauf in Fürth zu Hause: Seit der Saison 2026/27 unterstützen wir hier auch den Sport.",
+      "about": "Neben unserem Engagement in Zirndorf unterstützen wir seit der Saison 2026/27 auch den Sport in Fürth.",
+      "engagement": "Wir sind in der Region verwurzelt und unterstützen den Sport vor Ort – in Zirndorf genauso wie in Fürth."
+    },
+    "engagementLink": "Unser Engagement"
   }
 }

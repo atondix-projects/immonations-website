@@ -1,6 +1,6 @@
 # Outstanding work
 
-Last audited: 2026-10-27.
+Last audited: 2026-11-19 (local implementation and remaining launch dependencies).
 
 This is the only active project TODO. Add new work here only after confirming that it is not
 already implemented. Source records under `docs/source-material/` may describe historical gaps or
@@ -33,6 +33,100 @@ items below remain open.
 
 ## P0 — launch blockers
 
+### Kundenbrief „Umsetzung vor dem Livegang" (Stand 17.11.2026, abgeglichen 2026-11-18/19)
+
+19 Aufgaben (P0: 01–08, P1: 09–16, P2: 17–19). Umgesetzt am 2026-11-18/19 auf
+`chore/todo-audit-2026-11-17`: 01, 02 (teilweise), 03, 07, 09–15; 06 vom Projektinhaber abgenommen. Bereits vorhanden:
+04 (keine Preisspanne im Browser, Spanne nur intern in onOffice-Notiz und PDF), 19 (Grundstück
+Forchheim in `ef84aeb` freigegeben — **nur auf diesem Branch**, noch nicht in `main` und nicht auf
+der Demo; die Demo zeigt dort noch `noindex, nofollow` und sendet ohnehin für *jede* Seite den
+Header `X-Robots-Tag: noindex, nofollow`). Gleiches gilt für die `/partner`-Weiterleitungen.
+
+**Rückfragen — entschieden 2026-11-19** (Projektinhaber: „wie empfohlen", Siegeldatei
+`assets/fürth-logo.png`):
+
+1. Kleeblatt-Siegel: Datei = `assets/fürth-logo.png`; „Stadtseite Fürth" = Stadt-Hub
+   `/de/stadt/fuerth`. ✔ umgesetzt (Kastentext siehe TASK-07).
+2. `baseSalary` weglassen, bis echte Zahlen da sind. ✔
+3. `/de/nische/erbfall` und `/en/selling-situation/inheritance` → 301 auf den Erb-Ratgeber. ✔
+4. „Immonation Ratgeber" auf allen Nicht-Ratgeber-Seiten entfernt — in Ordnung. ✔
+5. Website-Tour bleibt wie gebaut (3 Ereignisse, nach dem 2. Schließen dauerhaft weg). ✔
+6. Mehrfamilienhaus-Leitfaden verlinkt die Stadt-Hubs. ✔ umgesetzt
+7. Lead-Quelle: Notizzeile in onOffice reicht. ✔
+8. Objektart bei Widerspruch: **der Referenztext geht vor** (2026-11-19). Gutenbergstraße →
+   Maisonette-Wohnung, Homburger Str. → Neubau-Maisonette; beide mit Kundentext wieder indexiert.
+   Für die Marienbader Straße bleibt die Objektart nach dem Abgleich der Bewertungsübersicht
+   offen (siehe TASK-02).
+9. Objektart-Leitfäden: H1 und Meta-Beschreibung ohne Städteliste („… in der Metropolregion
+   Nürnberg"). ✔ umgesetzt
+
+- [x] **TASK-02 · Drei Referenztexte** (2026-11-19): Adelsdorf Reuthseering, Schwabach Abenberger
+  und Zirndorf Carl-Benz stehen mit eigener Ausgangslage und Herausforderung (DE/EN) in
+  `CLIENT_CASE_TEXTS` und sind zur Indexierung freigegeben. Datensätze und Originalfotos wurden
+  pro Objekt durch einen eigenen Copywriting-Subagenten abgeglichen.
+- [x] **TASK-02 · Zirndorf Marienbader Straße = Referenztext Nr. 26** (Projektinhaber
+  2026-11-20): Eigentumswohnung mit Wohnwintergarten und Terrasse (Fotos und
+  Bewertungsübersicht „ETW – Marienbader Straße" stützen das), Falltext und Kennzahlen
+  (56 Anfragen, 42 Besichtigungen, 12 Wochen, zum Marktpreis) aus Nr. 26, wieder indexiert.
+  Damit trägt jede Referenz einen eigenen Text.
+- [x] **TASK-03 Erbfall-Situation** (2026-11-19): Seite `situation:erbfall` entfernt,
+  `/de/nische/erbfall`, `/de/nische/erbe` und `/en/selling-situation/inheritance` → 301 auf
+  `/de/erbimmobilie-verkaufen` bzw. `/en/sell-inherited-property` (`MOVED_SITUATIONS` +
+  `next.config.ts`).
+- [ ] **TASK-04/05 Lead-Mails und PDF** — blockiert durch SMTP- und onOffice-Zugangsdaten.
+  Der SMTP-Transport ist lokal umgesetzt (siehe „Activate and verify lead mails" unten). Danach
+  mit Erman je eine markierte
+  Testanfrage pro Formulartyp (Kontakt, Erstgespräch, Bewertung inkl. Preisatlas-Einstieg,
+  Suchauftrag, Neubau, Handbuch, Downloads, Tippgeber) senden und Eingang in Postfach und
+  onOffice prüfen. Lead-Quelle bleibt in der onOffice-Notizzeile (entschieden 2026-11-19).
+  Karriere hat bewusst kein Formular (Entscheidung 2026-10-22).
+- [x] **TASK-06 Mobile-Test** — vom Projektinhaber als erledigt markiert (2026-11-19). Die
+  Playwright-Suite prüft weiterhin horizontalen Overflow je Route; Website-Tour bleibt wie gebaut.
+- [x] **TASK-07 Siegel „Kleeblatt Förderer"** (2026-11-19, nach Kundennachricht vom selben Tag
+  korrigiert): `public/images/seals/sportfoerderung-fuerth.png` (Byte-Kopie von
+  `assets/fürth-logo.png`, Zeile in `public-derivative-map.csv`), Komponenten in
+  `src/components/site/kleeblatt/`. Siegelleiste: direkt nach dem Capital-Siegel, etwas kleiner
+  (h-12/h-14 statt h-16/h-[72px]), Originalfarbe. Fürth-Kachel „Sportförderung in Fürth".
+  Kasten (Siegel links, Text rechts, Überschrift „Sportförderung in Fürth · Saison 2026/27") mit
+  dem Kundentext je Stelle: `/de/stadt/fuerth` unter den Objektart-Buttons, `/ueber` unter den
+  Auszeichnungen mit Link „Unser Engagement", `/engagement` im TSV-Zirndorf-Block. Link immer
+  `https://www.sgf1903.de` im neuen Tab, Alt-Text exakt „Siegel Kleeblatt Förderer", Vereinsbezug
+  sonst nirgends, nicht in Anzeigen (Vertrag in `tests/contracts/client-brief-2026-11-17.test.ts`).
+  Englische Kastentexte sind eigene Übersetzungen.
+- [x] **TASK-08 Mobile PageSpeed ≥ 80** — gemessen 2026-11-18, 20:02 auf pagespeed.web.dev
+  (Demo, Lighthouse 13.6, Moto G Power): Startseite `/de` **87** (FCP/LCP 2,3 s, TBT 10 ms,
+  CLS 0, Speed Index 4,9 s); Stadtseite `/de/haus-verkaufen-nuernberg` **96** (LCP 1,1 s,
+  TBT 20 ms, CLS 0); Stadt-Hub `/de/stadt/nuernberg` **100** (gemessen 2026-11-19, 10:42: FCP/LCP 1,2 s, TBT 10 ms, CLS 0 — die erste Messung vom 18.11. lief versehentlich gegen die 404-Adresse `/de/standorte/nuernberg`).
+  Gemessen wurde der Stand vor den Änderungen vom 2026-11-18. Werte an Erman geben; nach dem Domainumzug auf der Produktionsdomain
+  wiederholen (das neue Siegel in der Hero-Leiste ist ein zusätzliches Bild — mitmessen).
+- [x] **Referenzdaten im Client-Bundle** (2026-11-19): Der Sprachumschalter zog über den
+  Routenkatalog den gesamten Referenzbestand in einen 55.148 Byte großen Browser-Chunk. Der
+  Routenkatalog importiert jetzt nur die Kennungen aus `reference-ids.ts`. Im neuen Turbopack-Build
+  sind Falltexte und Quellordner weiterhin im Server-Bundle vorhanden, der alte Browser-Chunk
+  entfällt. Ein Vertragstest prüft, dass Kennungen und Datensätze übereinstimmen.
+- [x] **TASK-15** (2026-11-19): Meta-Titel ohne Städteliste, H1/Meta-Beschreibung „… in der
+  Metropolregion Nürnberg", Linkleiste auf die lokalen Verkaufsseiten (Haus/Wohnung/Grundstück)
+  bzw. auf die Stadt-Hubs (Mehrfamilienhaus).
+- [ ] **TASK-16 JobPosting `baseSalary`** — bleibt weg, bis echte Zahlen vorliegen (entschieden
+  2026-11-19). `datePosted` ist ein fester Wert in `src/lib/content/jobs.ts`: bei jeder echten
+  Neuausschreibung, mindestens jährlich, hochsetzen.
+- [ ] **TASK-17** Google-Bewertungen dynamisch: siehe „Live Google reviews via Business Profile
+  API" unten (Zugang beantragt).
+- [x] **TASK-18 Schwabach · Haus und Wohnung** sind zweisprachig im Routenkatalog zur
+  Indexierung freigegeben. Geschätzter stadtweiter Kaufpreis zum 01.11.2026 beträgt für Häuser
+  3.776 €/m² und für Wohnungen 3.300 €/m². Preisatlas-Stadtteilwerte fehlen für Schwabach weiterhin.
+  Die lokalen Texte stützen sich auf eigene Suchprofile und die Verkaufsreferenz sowie die S2
+  ab Limbach. [Immowelt](https://www.immowelt.de/immobilienpreise/bayern/schwabach-91126/ad08de7634)
+  · [VGN](https://www.vgn.de/netz-fahrplaene/aushangfahrplaene/?dm=de%3A09565%3A4410)
+- [ ] **TASK-18 Schwabach · Grundstück** bleibt auf `noindex` und außerhalb der Sitemap, bis eine
+  belegte und veröffentlichbare Bodenrichtwert-Spanne mit Stichtag sowie ein lokaler Text
+  vorliegen. Die bisher auf `/bodenrichtwert` gezeigten 300–650 €/m² waren in der
+  Kundenvorlage ausdrücklich als Platzhalter markiert und wurden in DE/EN entfernt.
+  [Kundenvorlage](docs/source-material/customer-files/documents/bodenrichtwert-d707188c.md)
+  · [Gutachterausschuss Schwabach](https://www.schwabach.de/de/bauordnungsamt/dienstleistungen-des-bauordnungsamts/484-gutachterausschuss-stadt-schwabach.html)
+  · [Nutzungsbedingungen BORIS Bayern](https://www.geodaten.bayern.de/bayernatlas/custom/content/bodenrichtwerte/nutzungsbedingungen_bodenrichtwerte.pdf)
+
+
 ### SEO review, 2026-11-12
 
 Performance-Fortsetzung 2026-11-14: Exakte Font-Dateien gezielt priorisiert und dekorativen Desktop-Effekt getrennt geladen; PR #23 nach vollständiger CI gemergt (`10a713e`), geprüften Stand `1c5c6cc` auf der Demo veröffentlicht und alle 276 Inhalte erneut online geprüft. [Aktuelle öffentliche Messwerte und verbleibende Grenzen](docs/seo-2026/PERFORMANCE-2026-11-14.md). Kein Hauptdomain-Launch. Umfangreiche Startseiten-Layoutarbeit und Feld-INP bleiben zu beobachten; lokale LCP-/CLS-Messungen allein ersetzen keine öffentliche bzw. Feldprüfung.
@@ -40,12 +134,13 @@ Performance-Fortsetzung 2026-11-14: Exakte Font-Dateien gezielt priorisiert und 
 Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorhandenen Inhalts abgeschlossen; 426 Tests, Build (521 Seiten/Endpunkte), 276-URL-HTTP-Korpus, strenger Link-/HTML-Audit und 16 HTTP-Prüfungen bestanden. Mietverwaltung ist auf Nutzerentscheidung kein SEO-Ziel; entfernte Endpunkte liefern 410. Aktuelle Abnahmegrenzen und Releasebelege: [Initial-Launch SEO](docs/seo-2026/LAUNCH-RESULT.md).
 
 - [x] Commit, push, merge and deploy the initial-launch SEO changes to the customer demo. PR #19 merged; code d2fe32b deployed through the existing site service; CI (404 tests + 235 browser tests) and all 276 live canonical URLs verified. Demo stays noindex; unrelated local work preserved. See [release evidence](docs/seo-2026/LAUNCH-RESULT.md).
-- [ ] At the later main-domain launch, validate apex/WWW redirects, remaining archive mappings, official rich-results eligibility and Search Console/Bing submission. Repository policy forbids deploy keys; configure an organization-approved GitHub authentication method for future unattended deploys. Publication evidence for eight videos remains necessary before restoring their VideoObject markup.
+- [ ] At the later main-domain launch, validate apex/WWW redirects, archive mappings (all decided and built 2026-11-17: `/neubauprojekt-brunn` → `/de#neubau`, `/partner` and `/unsere-partner` → `/de/ueber`; no row in `docs/seo/weiterleitungen-altseite.csv` is `OFFEN` any more), official rich-results eligibility and Search Console/Bing submission. Local checks from `docs/seo-2026/local-seo-prelaunch.md`: confirm GBP data and holiday hours; add the office Place ID to the directions link only once verified. Repository policy forbids deploy keys; configure an organization-approved GitHub authentication method for future unattended deploys. Publication evidence for eight videos remains necessary before restoring their VideoObject markup.
 
 ### Business, content, rights, and legal
 
-- [ ] Verify the public business data: legal/contact details, the `info@immonations.de` address,
-  office hours, directions, phone number, service area, and every production environment value.
+- [x] Verify the public business data: legal/contact details, the `info@immonations.de` address,
+  office hours, directions, phone number, service area (confirmed by owner, 2026-11-17).
+  - [ ] **VAT ID** — the client will supply it; add it back to the imprint when it arrives.
   - [x] **Imprint filled from the live imprint on immonationgmbh.de** (2026-09-23): managing
     director Erman Karabacak, HRB 19278, § 34c permit and supervisory authority IHK für München und
     Oberbayern. The VAT-ID section is removed (owner, 2026-09-23): the live site's
@@ -71,7 +166,7 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
     10 minutes for rate limiting and is not stored.
   - **Dr. Klein embeds** on `/financing`: see the Dr. Klein item below; the paragraph we drafted
     on 2026-09-23 should be reviewed and taken over by the client.
-- [ ] Reconcile and date every numerical claim, especially the Google rating/review count, 8,000+
+- [x] Reconcile and date every numerical claim, especially the Google rating/review count, 8,000+
   buyer network, 30 million euro transaction volume, marketing duration, and reference outcomes.
   Remove any claim that cannot be evidenced. Audited 2026-09-23 against every user-facing string
   (`messages/*.json`, `src/content/**`, `src/lib/content/**`, the 16 guides, the 14 local texts and
@@ -183,11 +278,17 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   highest-reach Instagram posts are the TSV sponsorship reel and a partner post), and follower or
   subscriber counts are deliberately not published (Instagram 477, TikTok 874, YouTube 5).
 - [ ] **Fix the YouTube icon on the live site.** `immonationgmbh.de` links its YouTube social icon
-  to a single video (`watch?v=6YEjaovRBFk`) that no longer resolves. The channel is
-  `https://www.youtube.com/@immonationgmbh4352` — now recorded in `SITE.socials.youtube`.
-- [ ] Confirm the Dr. Klein relationship and allowed wording/linking; confirm the employee versus
-  independent-agent model, current vacancies, referral terms, and any secondary buyer-search offer.
-- [ ] **Auto-Höhe der Dr. Klein Module bei Dr. Klein melden.** Der iframe-Schnipsel aus dem
+  to a single video (`watch?v=6YEjaovRBFk`) that no longer resolves (re-checked 2026-11-17). The
+  channel is `https://www.youtube.com/@immonationgmbh4352` — recorded in `SITE.socials.youtube`,
+  so this site is already correct. The live site is the old site and is not in this repository:
+  fix it in that site's CMS, or it goes away when this site replaces it.
+- [x] Dr. Klein relationship, wording and linking confirmed as currently published (owner,
+  2026-11-17).
+- [x] Employee versus independent-agent model, vacancies and referral terms stay as published on
+  `/karriere` and `/partnermakler` (owner, 2026-11-17).
+- [x] **Auto-Höhe der Dr. Klein Module — erledigt (owner, 2026-11-17): Dr. Klein stellt kein
+  Parent-Skript bereit.** Die gemessenen Festhöhen in `src/lib/content/drklein-tools.ts` sind damit
+  die dauerhafte Lösung; bei Layoutänderungen der Module neu messen. Hintergrund: Der iframe-Schnipsel aus dem
   Partnerportal setzt `min-height: 900px` und erwartet die echte Höhe per `postMessage`
   (`drk-rechner.iframe.resized`). Diese Nachricht kommt nie: Das eingebettete Dokument ist ein
   iframe-resizer-Kind (v5.5.9) und meldet Größen erst nach dem `[iFrameSizer]`-Handshake, den
@@ -213,15 +314,33 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
 
 ### Production data and conversions
 
-- [ ] Integrate verified OnOffice inventory, media, availability states, filters, property details,
-  inquiries, empty/error states, and a documented sample-to-live migration. Remove prototype/sample
-  listings from indexable production output.
+- [ ] **OnOffice inventory — code done, credentials missing.** `/angebote` · `/properties`, the
+  detail pages `/objekt/[slug]`, the sitemap and the assistant read published, unsold estates
+  live from onOffice (`src/lib/onoffice/provider.ts`), with available/reserved status and
+  empty, error and not-configured states. No sample listings remain in the code. Checked
+  2026-11-17: the demo renders `data-estate-state="not-configured"`, so it shows no objects (and
+  the forms answer 503). Open: set `ONOFFICE_API_TOKEN`, `ONOFFICE_API_SECRET` and
+  `ONOFFICE_API_URL` in the demo/production environment (Cockpit panel), redeploy, then check
+  that objects and images appear.
 - [ ] **Lead operations for every form.** All six forms now post to server routes that validate,
   check origin, rate-limit and write an onOffice address record (`/api/contact`,
   `/api/valuation`, `/api/search-request`, `/api/referrals`, `/api/handbook`, `/api/downloads`;
   tests in `tests/contracts/lead-routes*.test.ts`). Success is shown only after onOffice returns
-  a record id. Still open: retention policy, who is notified in onOffice and within which
-  response SLA, and an end-to-end test against the real onOffice account.
+  a record id. Decided 2026-11-17: `info@immonations.de` receives every lead, and the site
+  promises no response time — every "innerhalb eines Werktags" now reads "zeitnah". Still open:
+  retention policy, and an end-to-end test against the real onOffice account (two marked test leads
+  plus an object sample, see `docs/source-material/onoffice-betrieb.md`).
+- [ ] **Activate and verify lead mails.** Every form also goes to `info@immonations.de`
+  (`LEAD_MAIL_TO`, decided 2026-11-01). Requires the company mailbox's SMTP settings
+  (`LEAD_SMTP_*` in `.env.example`) and the real end-to-end checks in TASK-04/05.
+  - [x] Implement the SMTP transport with TLS and verify it locally with a mocked transport
+    (2026-11-19). SMTP sends after onOffice saves the lead and forwards the existing valuation PDF.
+- [ ] **Live Google reviews via Business Profile API** (found 2026-11-17). API access requested
+  2026-11-17 (request 6-1069000042352, Google quotes 7–10 business days); refresh token and OAuth
+  client are in `.env.local`. After approval: fetch `GOOGLE_BUSINESS_ACCOUNT_ID`, verify the first
+  real payload, set all five `GOOGLE_BUSINESS_*` vars on the production host. Until then the
+  curated reviews and 4,9/230 render — expected. The Cloud project hangs on a personal account;
+  consider adding an Immonation owner.
 - [x] Connect the contact form and download gate to approved destinations (2026-10-27). Contact
   posts to onOffice; the download gate now asks for privacy consent and unlocks only after
   `/api/downloads` filed the address (`Kennzeichnung: DOWNLOAD-VORLAGEN`).
@@ -238,6 +357,10 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   (`src/lib/forms/spam-guard.ts`, challenges from `/api/challenge`). A token is single-use,
   expires after 30 minutes and is rejected if the form was sent less than 3 s after the challenge
   was issued. The browser solves it invisibly once a form gets focus (`use-spam-guard.ts`).
+  - [x] WebKit form submissions use the browser SHA-256 implementation without one WebCrypto
+    round trip per candidate. The local contact test reached the API in 4.5 s with a valid
+    proof after previously reaching the 90-second solver limit. The work factor and server
+    verification are the same.
   Name fields reject URLs and free text rejects link markup or more than two URLs
   (`content-filter.ts`). Tests: `tests/contracts/spam-guard.test.ts`. Set `ALTCHA_HMAC_SECRET`
   in production; without it the secret changes on every restart and open forms need a reload.
@@ -253,15 +376,18 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   `TIPPGEBER` lead; no confirmation email is sent any more, and the success text and FAQ say so.
   Endpoint tests cover validation, origin checks, honeypot, provider failure and success.
 - [ ] **Rate limiting across restarts.** The limiter in `src/lib/forms/request-guard.ts` is
-  in-memory. That is enough for one server process on the Hetzner root server, but resets on
-  every restart and does not hold if more than one process runs. Before launch, confirm the
-  reverse proxy in front of Next.js overwrites (not appends to) `x-forwarded-for`, or add rate
-  limiting at the proxy.
+  in-memory and scoped to one server process. Before launch, verify that the reverse proxy
+  replaces `x-forwarded-for` and that the app origin is inaccessible directly. Use rate
+  limiting at the proxy or shared state if limits must survive restarts or span processes.
+  - [x] Locally cap the map at 10,000 entries, replace raw IPs with keyed hashes and purge expired
+    entries every minute. Counters expire after 10 minutes.
 - [x] Booking promises removed (2026-10-27, no Calendly). Every "Erstgespräch buchen" / "Book …"
   now reads "anfragen" / "Request …", and `/termin` no longer promises an online slot picker —
-  it promises a reply with a suggested time within one working day.
-- [ ] Implement a production consent platform before loading analytics or non-essential third-party
-  content. Add the approved GA4/Meta measurement plan and verify consent withdrawal and blocking.
+  it promises a prompt ("zeitnah") reply with a suggested time.
+- [ ] **Analytics and consent — wanted, later.** A consent notice for external embeds exists
+  (`src/components/site/consent/`), and no analytics or pixel is loaded anywhere (checked
+  2026-11-17). Tracking is wanted (owner, 2026-11-17); the tool is not chosen yet. Then: a
+  measurement plan, consent categories for it, and a test of withdrawal and blocking.
 
 ### Release engineering
 
@@ -276,12 +402,34 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   `/_next/image` answering normally on Linux, so visitors are not affected).
 - [ ] Complete WCAG 2.2 AA review with keyboard, screen-reader, zoom, reduced-motion, and form-error
   checks; resolve all findings.
-- [ ] Run production-like cross-browser/device regression and verify metadata, canonicals, hreflang,
-  sitemap, robots, JSON-LD, OG images, redirects, broken links, and `llms.txt` outputs.
+  - [x] Fix 320 CSS px reflow on the contact page in Firefox and make the skip-link target
+    focusable. The skip link honors reduced motion. Mark an invalid valuation radio group at
+    the fieldset and retain its link to the error text.
+  - [ ] Complete assistive-technology testing with a screen reader and the listening review of
+    the remaining videos.
+- [x] Local production regression (2026-11-19): Chromium, Firefox and WebKit on desktop, plus
+  emulated Android and iPhone profiles. The strict audit of 508 rendered HTML pages found zero
+  metadata, JSON-LD, hreflang, broken-link or orphan-page issues. Twenty HTTP checks passed
+  for canonical responses, Open Graph images, sitemap, robots, redirects and both `llms` files.
+  Lint, formatting, TypeScript, 484 contract tests and 242 Playwright tests passed. The build
+  generated 525 pages and endpoints. The sitemap and chat corpus contain 280 canonical URLs.
+  The historical keyword map remains a snapshot of the November 12 audit.
 - [ ] Complete performance/Core Web Vitals work, especially the large video/image payloads; define
   CDN/transcoding/poster/lazy-load policies and performance budgets.
+  - [x] **Startseitenfilm erst bei Sichtbarkeit laden** (2026-11-19). Das Poster lädt weiter
+    sofort, der Film reagiert nach der bisherigen Startverzögerung auf Sichtbarkeit. Die bisherige
+    Startseite forderte den Film auch außerhalb des Viewports an. Im lokalen Chromium-A/B mit den
+    Originaldateien sinkt die Videoübertragung bis zur ersten Sichtbarkeit von 2.532.512 Byte auf 0.
+    Der Film startet beim Zurückscrollen. Bei reduzierter Bewegung oder Datensparmodus bleibt das
+    Poster allein. Öffentliche CWV-Nachmessung und die übrigen Medienbudgets bleiben offen.
 - [ ] Complete security/privacy review of the API and third parties, then add production logging,
   error tracking, uptime checks, alert ownership, backups/rollback, and incident procedures.
+  - [x] Form handlers enforce the 64 KiB body limit while reading the request, with a five-second
+    deadline. The existing invalid-request response and spam checks still apply.
+  - [x] Compare the registry audit with the production standalone trace (2026-11-19). None of
+    the 15 flagged package names appears in the standalone trace. They are in shadcn CLI/build
+    dependencies, unused ALTCHA framework adapters and Next.js CSS build dependencies. Keep
+    dependency maintenance and operational security checks open before launch.
 - [ ] Configure the production domain/environment, run a deployment smoke test, and obtain explicit
   content, legal, privacy, security, and launch approval before replacing the existing site.
 
@@ -319,20 +467,30 @@ person can close. Run `python scripts/content-governance-report.py` for the curr
   bell, presentation, notary) carries an optional `captions` field that is passed at the call
   site — so a supplied WebVTT file renders with no code change. Alt text was already systematic,
   and AI visualizations were already labelled with the label baked into the image.
-  - [ ] **Supply WebVTT caption files** for the 12 videos that carry an audio track (measured
-    with ffprobe, not assumed — the AI-visualization clips and the 18 sold-property clips are
-    silent and need none). This is the WCAG 1.2.2 gap. 4 of 12 are done: the German captions for
-    the testimonial videos (`public/videos/testimonials/*.de.vtt`). The other 8 still need
-    a transcript.
-  - [ ] **Full transcripts are only half-wired.** `VideoDialog` has the disclosure and the
-    `VideoDialog.transcript` label in both locales, but no registry carries transcript *text*
-    yet, so nothing renders it. Add a `transcript` field alongside `captions` when the wording
-    is available.
+  - [ ] **Supply WebVTT caption files** for the videos that carry an audio track (measured
+    with ffprobe). The four testimonial videos already have German caption tracks. The
+    eight German speech clips (six bell clips, Marcus Grun, website intro) have timed
+    machine drafts for listening review in `assets/caption-review-2026-11-19/` (gitignored).
+    `review.json` records flagged wording, speaker changes, potential bell sounds and the
+    visual check of the intro. Compare each draft with the original audio and check cue
+    timing, reading speed and line breaks before publishing any of the tracks.
+    For the presentation and TSV signing clips, verify the soundtrack description before
+    labelling them as music without speech. The Wörnitzstraße tour has English song vocals.
+    Listen to the entire notary clip to confirm whether it has spoken content.
+  - [x] **Transcripts for the four testimonial videos.** On expanding the disclosure in
+    either site language, `VideoDialog` reads the existing German VTT and presents the
+    transcript with `lang="de"`. Approved future tracks can use the same disclosure.
 - [x] Measure which situational seller topics warrant distinct pages. The governance report
   compares the 12 situational routes against the article library and the guides they defer to
   (`CANONICAL_TARGETS`): four are covered by a guide, eight have neither.
-  - [ ] **Write the articles**, and define news/newsletter ownership. `/magazine` is a static
-    one-issue flipbook with no cadence or owner, and there is no newsletter anywhere in `src/`.
+  - [x] **Situational topics covered** — the governance report shows 0 open topics (2026-11-17).
+  - [x] **Magazine and newsletter** — `/magazine` stays a single issue, no newsletter (owner,
+    2026-11-17).
+  - [x] **Staging page decisions** (owner, 2026-11-17): the "Innenarchitektin" exists and is named
+    again in `StagingPage.honesty` (DE + EN); the three held-back clips (Vogelherdstraße, An den
+    Hausäckern, Carl-Benz-Straße) stay out; "Entenberg" is correct.
+  - [x] **Notary letterhead in the proof clip** — legible for ~0.3 s at 12.0 s in
+    `videos/notary/notarial-records.mp4`; accepted as it is (owner, 2026-11-17).
   - [x] **Bylines stay editorial** — "Immonation Redaktion" / "Immonation Editorial" is the decided
     byline (owner, 2026-09-23); the governance report now only flags a missing author.
 - [x] Reconcile the source asset manifest with `assets/media-library/`. The governance report
@@ -380,8 +538,7 @@ written.
   - [x] Zirndorf Gutenbergstraße (mid-terrace) and Marienbader Str. (single-family home) confirmed as
     filed by the project owner (2026-09-22).
 - [x] **`/video`:** expanded, with the Wörnitzstraße tour as the reference video.
-- [ ] **Selling situations (Runde 3):** the 12 situation pages still need real guide copy. On hold: the project
-  owner is clarifying source copy with the client (2026-09-22).
+- [x] **Selling situations (Runde 3):** the 12 situation pages have their copy (owner, 2026-11-17).
 - [x] Tests in the existing `PDF-*` scheme (`PDF-R3-…`, `PDF-R4-…`, `PDF-R5-…`, `PDF-G-…`) in
   `tests/e2e/andreas-pdf.spec.ts` / `tests/contracts/andreas-pdf.test.ts`. Also a contract test
   asserting that the `/immonation-erfahrungen` figures match the `google-reviews.ts` fallback.
@@ -391,7 +548,12 @@ written.
   - [x] Phase B review → publish: 14 pages live (sitemap, `llms.txt`, city-hub and cross-city
     links); review fixes 2026-09-22 (15 static pathnames, texts server-only, three unbacked
     claims removed, land-specific process/CTA).
-  - [ ] Grundstück Forchheim stays hidden until a Bodenrichtwert range for Forchheim is sourced.
+  - [x] Grundstück Forchheim published (2026-11-17). Range 240–1,115 €/m² for Wohnbauland in the
+    Stadt Forchheim from the official list of the Gutachterausschuss Landkreis Forchheim
+    (Stichtag 01.01.2026, lra-fo.de), now also a row on `/bodenrichtwert`; local text in
+    `src/content/local-sales/copy.ts`. The list reserves publication, even of excerpts, to the
+    committee's written consent; the owner chose to show the min–max range with the source, as
+    for the other cities (2026-11-17). Re-check at the next Stichtag (01.01.2028).
   - [x] Phase C: 9 cornerstone guides (G1–G9) live, byline "Immonation Redaktion" on all 16 guides;
     `/nische/erbfall`, `/nische/trennung`, `/nische/kapitalanlage` defer to their guides (canonical,
     guide link, no Service schema) and the situations hub links the guides directly.
@@ -426,8 +588,10 @@ copy in `FounderPage`, non-text facts in `src/lib/content/founder.ts`.
 Hub `/karriere` · `/careers` plus seven job pages under `/karriere/[slug]` · `/careers/[slug]`
 with `JobPosting` JSON-LD; copy in `CareersPage`, records in `src/lib/content/jobs.ts`.
 
-- [ ] **Postings run until 2030-12-31** (`validThrough`; the jobs are advertised permanently,
-  decided 2026-10-23). When a position is filled, set it to `status: 'filled'`.
+- [x] **Dauerhaft ausgeschriebene Stellen ohne künstliche Frist** (abgeglichen 2026-11-19).
+  Das im Backlog überholte Datum 2030-12-31 wurde bereits bei der SEO-Abnahme aus dem
+  `JobPosting` entfernt. `validThrough` nur bei einer tatsächlichen Bewerbungsfrist angeben.
+- [ ] Bei einer Besetzung den Status der betroffenen Stelle in `jobs.ts` auf `filled` setzen.
 - [x] **No WhatsApp** (owner, 2026-10-27) — not for applications and nowhere else on the site.
   Removed from the CTA lists in `docs/`; the code never had it.
 - Decided 2026-10-22 by the user: no Ansprechpartner block and no upload form — applications
@@ -438,9 +602,14 @@ with `JobPosting` JSON-LD; copy in `CareersPage`, records in `src/lib/content/jo
 ## P2 — product decisions (taken 2026-09-03)
 
 All four were decided on 2026-09-03. They are now scoped work, not open questions. None should
-start before the P0 blockers they depend on are closed.
+start before the P0 blockers they depend on are closed. 2026-11-17: deferred for now; whether
+each one has to ship before launch is to be decided before launch (owner).
 
-- [ ] **Build the Immonation Assistant, full version with lead capture.** **Launch gate (2026-09-21):** `/ki` and the
+- [ ] **Build the Immonation Assistant, full version with lead capture.** Status 2026-11-17: the
+  guarded assistant itself is built (`/api/chat`, `src/lib/chat/`, `docs/chatbot-operations.md`)
+  and routes to contact/valuation pages; lead capture inside the chat is not built. Before launch:
+  set `OPENROUTER_API_KEY` on the host and a spending cap in the OpenRouter dashboard.
+  **Launch gate (2026-09-21):** `/ki` and the
   homepage teaser now describe the assistant as a finished product (no "preview"/"demo" wording), on
   the owner's word that it ships before the site is released. Do not release the site with the
   demo still behind that copy. Answers grounded in the
@@ -463,7 +632,8 @@ start before the P0 blockers they depend on are closed.
   profiles.
   - Needs a real submission and consent flow — the current download gate validates an address
     and transmits nothing (see P0). Reuse whatever that gap is closed with.
-- [ ] **Give community content a full homepage section.** Same weight as the marketing and
+- [x] **Dropped (owner, 2026-11-17): the homepage stays as it is** — the link to `/engagement`
+  is enough. Original plan: **Give community content a full homepage section.** Same weight as the marketing and
   testimonial sections, drawing on `/engagement` (Uganda donation, TSV Zirndorf sponsorship —
   releases filed 2026-09-03).
   - Watch the conversion path: the homepage already runs long, so verify the valuation

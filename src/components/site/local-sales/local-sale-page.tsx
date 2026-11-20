@@ -84,6 +84,10 @@ export async function LocalSalePage({
     high: n(data.atlas.high),
     median: n(data.atlas.median),
   }
+  const estimate = data.cityEstimate
+  const estimateVars = estimate
+    ? { ...vars, estimate: n(estimate.perSquareMetre), source: estimate.source }
+    : null
   const landVars = data.landValue
     ? {
         ...vars,
@@ -100,7 +104,9 @@ export async function LocalSalePage({
         : t('answerPlain', vars)
       : data.atlas.entries.length
         ? t('answerPrices', priceVars)
-        : t('answerPlain', vars)
+        : estimateVars
+          ? t('answerEstimate', estimateVars)
+          : t('answerPlain', vars)
 
   const priceQuestion =
     page.type === 'apartment' ? t('faq.price.qApartment', vars) : t('faq.price.q', vars)
@@ -112,7 +118,11 @@ export async function LocalSalePage({
           ? landVars
             ? t('faq.price.aLand', landVars)
             : t('faq.price.aPlain', vars)
-          : t('faq.price.aPrices', priceVars),
+          : data.atlas.entries.length
+            ? t('faq.price.aPrices', priceVars)
+            : estimateVars
+              ? t('faq.price.aEstimate', estimateVars)
+              : t('faq.price.aPlain', vars),
     },
     ...(data.buyerProfiles.length
       ? [
@@ -175,7 +185,25 @@ export async function LocalSalePage({
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </>
-          ) : (
+          ) : estimate && estimateVars ? (
+            <>
+              <p className={TEXT}>{t('prices.estimate', estimateVars)}</p>
+              <p className="text-muted-foreground text-sm">
+                {t.rich('prices.estimateSource', {
+                  source: estimate.source,
+                  date: new Intl.DateTimeFormat(locale === 'de' ? 'de-DE' : 'en-GB', {
+                    dateStyle: 'long',
+                    timeZone: 'UTC',
+                  }).format(new Date(estimate.asOf)),
+                  link: (chunks) => (
+                    <a href={estimate.sourceUrl} className="underline underline-offset-2">
+                      {chunks}
+                    </a>
+                  ),
+                })}
+              </p>
+            </>
+          ) : data.atlas.entries.length ? (
             <>
               <p className={TEXT}>{t('prices.intro', vars)}</p>
               <DistrictPriceList
@@ -195,6 +223,8 @@ export async function LocalSalePage({
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </>
+          ) : (
+            <p className={TEXT}>{t('faq.price.aPlain', vars)}</p>
           )}
         </section>
 
@@ -337,7 +367,13 @@ export async function LocalSalePage({
       <FaqSection title={t('faq.title')} items={faq} />
       <CtaBand
         title={t('cta.title', vars)}
-        text={page.type === 'land' ? t('cta.textLand', vars) : t('cta.text', vars)}
+        text={
+          page.type === 'land'
+            ? t('cta.textLand', vars)
+            : estimate
+              ? t('cta.textEstimate', vars)
+              : t('cta.text', vars)
+        }
         primary={{ label: t('cta.primary'), href: '/property-valuation' }}
         secondary={{ label: t('cta.secondary'), href: '/appointment' }}
       />

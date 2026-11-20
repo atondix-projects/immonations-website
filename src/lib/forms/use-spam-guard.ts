@@ -2,7 +2,6 @@
 
 import { useCallback, useRef } from 'react'
 import { solveChallenge, type Challenge, type Payload } from 'altcha-lib'
-import { deriveKey } from 'altcha-lib/algorithms/web/sha'
 
 /** Mirrors `MIN_FILL_MS` in `spam-guard.ts`, plus a margin for clock and network jitter. */
 const MIN_AGE_MS = 3_500
@@ -24,7 +23,9 @@ function load(): Pending {
   )
   const payload = challenge.then(async (value) => {
     if (!value) return null
-    const solution = await solveChallenge({ challenge: value, deriveKey }).catch(() => null)
+    const solution = await import('./derive-form-key')
+      .then(({ deriveFormKey }) => solveChallenge({ challenge: value, deriveKey: deriveFormKey }))
+      .catch(() => null)
     return solution ? { challenge: value, solution } : null
   })
   return { receivedAt, expiresAt, payload }

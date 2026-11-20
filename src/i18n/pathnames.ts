@@ -179,6 +179,15 @@ export const PATHNAMES = {
     de: '/grundstueck-verkaufen-forchheim',
     en: '/sell-land-forchheim',
   },
+  '/haus-verkaufen-schwabach': { de: '/haus-verkaufen-schwabach', en: '/sell-house-schwabach' },
+  '/wohnung-verkaufen-schwabach': {
+    de: '/wohnung-verkaufen-schwabach',
+    en: '/sell-apartment-schwabach',
+  },
+  '/grundstueck-verkaufen-schwabach': {
+    de: '/grundstueck-verkaufen-schwabach',
+    en: '/sell-land-schwabach',
+  },
   '/immonation-experiences': {
     de: '/immonation-erfahrungen',
     en: '/immonation-reviews-experiences',
