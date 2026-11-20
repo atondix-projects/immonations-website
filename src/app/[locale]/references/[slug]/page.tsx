@@ -268,7 +268,11 @@ export default async function ReferenceDetailPage({
           <div className="mx-auto grid w-full max-w-[1080px] gap-10 px-6 md:grid-cols-[1fr_0.8fr] md:items-center lg:px-10">
             <div>
               <p className="text-brand-700 text-sm font-semibold">{copy.review}</p>
-              <div className="mt-5 flex gap-1" aria-label={`${reference.review.rating} / 5`}>
+              <div
+                className="mt-5 flex gap-1"
+                role="img"
+                aria-label={`${reference.review.rating} / 5`}
+              >
                 {Array.from({ length: reference.review.rating }, (_, star) => (
                   <Star
                     key={star}

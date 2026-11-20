@@ -83,7 +83,7 @@ export async function LegalPage({
               <p>
                 <Link
                   href={relatedLink.href}
-                  className="text-brand-600 text-[16px] font-medium underline-offset-4 hover:underline max-lg:inline-block max-lg:py-2.5"
+                  className="text-brand-700 text-[16px] font-medium underline-offset-4 hover:underline max-lg:inline-block max-lg:py-2.5"
                 >
                   {relatedLink.label}
                 </Link>

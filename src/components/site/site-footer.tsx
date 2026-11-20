@@ -10,9 +10,9 @@ const LINK_CLASSES =
 const COLUMN_TITLE_CLASSES = 'text-brand-500 mb-1 text-xs font-semibold uppercase tracking-[0.14em]'
 /** Zweitrangige Gruppe innerhalb einer Spalte — leiser als die Spaltenüberschrift. */
 const SUBGROUP_TITLE_CLASSES =
-  'mt-4 mb-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-600'
+  'mt-4 mb-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-400'
 const SUBGROUP_LINK_CLASSES =
-  'max-lg:flex max-lg:min-h-11 max-lg:items-center text-sm leading-snug text-neutral-500 transition-colors hover:text-white focus-visible:text-white focus-visible:underline focus-visible:outline-none'
+  'max-lg:flex max-lg:min-h-11 max-lg:items-center text-sm leading-snug text-neutral-400 transition-colors hover:text-white focus-visible:text-white focus-visible:underline focus-visible:outline-none'
 const BADGE_CLASSES = 'border border-white/15 px-3 py-2 text-[13px] leading-none text-neutral-400'
 
 export async function SiteFooter() {
@@ -42,7 +42,7 @@ export async function SiteFooter() {
               height={32}
               className="h-8 w-auto"
             />
-            <p className="max-w-[34ch] text-[15px] leading-relaxed text-neutral-500">
+            <p className="max-w-[34ch] text-[15px] leading-relaxed text-neutral-400">
               {t('claim')}
             </p>
             <address className="flex flex-col gap-1 text-sm leading-relaxed text-neutral-300 not-italic">
@@ -251,36 +251,36 @@ export async function SiteFooter() {
         {/* Legal row */}
         <div className="flex flex-wrap items-center justify-between gap-6 border-t border-white/12 pt-8">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="text-sm text-neutral-600">{t('copyright', { year })}</span>
+            <span className="text-sm text-neutral-400">{t('copyright', { year })}</span>
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2 max-lg:gap-y-0">
             <Link
               href="/imprint"
-              className="text-sm text-neutral-600 transition-colors hover:text-white max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
+              className="text-sm text-neutral-400 transition-colors hover:text-white max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
             >
               {t('imprint')}
             </Link>
             <Link
               href="/privacy"
-              className="text-sm text-neutral-600 transition-colors hover:text-white max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
+              className="text-sm text-neutral-400 transition-colors hover:text-white max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
             >
               {t('privacy')}
             </Link>
             <Link
               href="/terms"
-              className="text-sm text-neutral-600 transition-colors hover:text-white max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
+              className="text-sm text-neutral-400 transition-colors hover:text-white max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
             >
               {t('terms')}
             </Link>
             <Link
               href="/withdrawal"
-              className="text-sm text-neutral-600 transition-colors hover:text-white max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
+              className="text-sm text-neutral-400 transition-colors hover:text-white max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
             >
               {t('withdrawal')}
             </Link>
             <Link
               href="/html-sitemap"
-              className="text-sm text-neutral-600 transition-colors hover:text-white max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
+              className="text-sm text-neutral-400 transition-colors hover:text-white max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
             >
               {t('sitemap')}
             </Link>

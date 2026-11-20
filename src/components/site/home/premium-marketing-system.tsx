@@ -85,13 +85,16 @@ const VISUALIZATION_MEDIA: Record<VisualizationExample['id'], { src: string; pos
   },
 }
 
-/** Das Präsentationsvideo; das Poster ist der erste Frame der Datei. */
+/**
+ * Das Präsentationsvideo; das Poster ist der erste Frame der Datei. Web-Transkodierung
+ * auf 1280×720 (2026-11-20, 25 → 5 MB). Die Tonspur ist reine Instrumentalmusik ohne
+ * Sprache, deshalb gibt es keine Untertitelspur.
+ */
 const PRESENTATION_MEDIA = {
   src: '/immonation-presentation-video.mp4',
   poster: '/videos/immonation-presentation-poster.webp',
-  width: 1920,
-  height: 1080,
-  /** Der Film hat Ton; die WebVTT-Spur steht noch aus. Eintrag hier genügt. */
+  width: 1280,
+  height: 720,
   captions: undefined as readonly VideoCaptionTrack[] | undefined,
 } as const
 
@@ -280,7 +283,7 @@ function VisualizationShowcase({
           preview="loop"
           className="aspect-video w-full"
           overlay={
-            <span className="bg-brand-500 pointer-events-none absolute top-3 left-3 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-white uppercase shadow-sm">
+            <span className="bg-brand-600 pointer-events-none absolute top-3 left-3 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-white uppercase shadow-sm">
               {labels.aiVisualization}
             </span>
           }
@@ -407,7 +410,7 @@ export function PremiumMarketingSystem({
                 onClick={() => openSheet(index)}
                 className="focus-visible:ring-brand-600 flex min-h-[60px] w-full items-center gap-3 px-4 py-2.5 text-left transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-inset active:bg-neutral-100 motion-reduce:transition-none"
               >
-                <span className="w-6 shrink-0 font-mono text-xs text-neutral-400 tabular-nums">
+                <span className="w-6 shrink-0 font-mono text-xs text-neutral-500 tabular-nums">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <Icon

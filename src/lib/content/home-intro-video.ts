@@ -12,13 +12,14 @@
  * mit eingebautem Abspielknopf und Laufzeit — die Kachel legt deshalb keinen eigenen
  * Knopf darüber (`playAppearance="none"` in `corner-dock/tour-video.tsx`).
  *
- * Die deutschen Untertitel sind fest ins Bild gebrannt. Eine WebVTT-Spur für
- * Screenreader und Übersetzung steht noch aus; eine nachgelieferte Datei wird
- * hier unter `captions` eingetragen, eine Codeänderung ist nicht nötig.
+ * Teile der Untertitel sind ins Bild gebrannt. Die vollständige deutsche WebVTT-Spur
+ * (`website-intro.de.vtt`, nach Hörprüfung freigegeben 2026-11-20) liefert
+ * Screenreadern und der Transkript-Ansicht den ganzen Text.
  */
 
 import type { ReactNode } from 'react'
 import type { VideoCaptionTrack } from '@/components/site/video-dialog'
+import { germanCaptionsFor } from './caption-tracks'
 
 export type IntroVideoMedia = {
   src: string
@@ -34,4 +35,5 @@ export const HOME_INTRO_VIDEO: IntroVideoMedia = {
   poster: '/videos/home/website-intro-thumbnail.webp',
   width: 1280,
   height: 720,
+  captions: germanCaptionsFor('/videos/home/website-intro.mp4'),
 }

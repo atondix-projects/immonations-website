@@ -121,7 +121,7 @@ export function SoldVideoTile({
             isPlaying ? 'opacity-100' : 'opacity-0',
           )}
         />
-        <span className="bg-brand-500 absolute top-0 left-0 px-3 py-[6px] font-mono text-[10px] font-semibold tracking-[0.16em] text-white uppercase">
+        <span className="bg-brand-600 absolute top-0 left-0 px-3 py-[6px] font-mono text-[10px] font-semibold tracking-[0.16em] text-white uppercase">
           {soldLabel}
         </span>
       </div>

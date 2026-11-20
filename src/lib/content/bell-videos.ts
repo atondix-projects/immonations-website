@@ -14,6 +14,7 @@
  */
 
 import type { VideoCaptionTrack } from '@/components/site/video-dialog'
+import { germanCaptionsFor } from './caption-tracks'
 
 export type BellVideo = {
   id: string
@@ -23,9 +24,8 @@ export type BellVideo = {
   width: number
   height: number
   /**
-   * Untertitelspuren zur gesprochenen Ansage. Alle sechs Clips führen Ton; die
-   * WebVTT-Dateien stehen noch aus. Ein Eintrag hier genügt — `VideoDialog`
-   * rendert die Spur ohne weitere Codeänderung.
+   * Deutsche Untertitelspur zur gesprochenen Ansage (`bell-0N.de.vtt` neben dem
+   * Clip, nach Hörprüfung freigegeben 2026-11-20). `listBellVideos` setzt sie.
    */
   captions?: readonly VideoCaptionTrack[]
 }
@@ -90,5 +90,5 @@ const BELL_VIDEOS: readonly BellVideo[] = [
 ] as const
 
 export function listBellVideos(): BellVideo[] {
-  return [...BELL_VIDEOS]
+  return BELL_VIDEOS.map((item) => ({ ...item, captions: germanCaptionsFor(item.video) }))
 }

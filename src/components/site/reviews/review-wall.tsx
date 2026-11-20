@@ -35,7 +35,7 @@ const QUOTE_LIMIT = 280
 
 function Stars({ rating }: { rating: 4 | 5 }) {
   return (
-    <div className="text-brand-700 flex gap-0.5" aria-label={`${rating}/5`}>
+    <div className="text-brand-700 flex gap-0.5" role="img" aria-label={`${rating}/5`}>
       {Array.from({ length: 5 }, (_, index) => (
         <Star
           key={index}

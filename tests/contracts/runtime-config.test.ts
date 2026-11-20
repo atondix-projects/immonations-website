@@ -1,0 +1,62 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { GET } from '@/app/api/health/route'
+import { checkProductionConfig } from '@/lib/ops/runtime-config'
+
+const COMPLETE = {
+  NEXT_PUBLIC_SITE_URL: 'https://www.immonationgmbh.de',
+  ONOFFICE_API_TOKEN: 'token',
+  ONOFFICE_API_SECRET: 'secret',
+  ALTCHA_HMAC_SECRET: 'a'.repeat(64),
+  LEAD_SMTP_HOST: 'smtp.example.de',
+  LEAD_SMTP_PORT: '465',
+  LEAD_SMTP_USER: 'info@immonations.de',
+  LEAD_SMTP_PASSWORD: 'pw',
+  OPENROUTER_API_KEY: 'key',
+  TRUST_PROXY: 'true',
+}
+
+const names = (env: Record<string, string | undefined>) =>
+  checkProductionConfig(env).map((issue) => `${issue.severity}:${issue.name}`)
+
+describe('production configuration check', () => {
+  afterEach(() => vi.unstubAllEnvs())
+
+  it('accepts a complete production environment', () => {
+    expect(names(COMPLETE)).toEqual([])
+  })
+
+  it('names every missing secret and rejects a local or slashed site URL', () => {
+    expect(names({})).toEqual(
+      expect.arrayContaining([
+        'error:NEXT_PUBLIC_SITE_URL',
+        'error:ONOFFICE_API_TOKEN',
+        'error:ALTCHA_HMAC_SECRET',
+        'error:LEAD_SMTP_PASSWORD',
+        'error:OPENROUTER_API_KEY',
+        'warning:TRUST_PROXY',
+      ]),
+    )
+    for (const url of ['http://localhost:3000', 'http://immonationgmbh.de', 'https://x.de/', 'x']) {
+      expect(names({ ...COMPLETE, NEXT_PUBLIC_SITE_URL: url })).toEqual([
+        'error:NEXT_PUBLIC_SITE_URL',
+      ])
+    }
+  })
+
+  it('does not require the assistant key when the chat is switched off', () => {
+    expect(names({ ...COMPLETE, OPENROUTER_API_KEY: '', CHAT_ENABLED: 'false' })).toEqual([])
+  })
+
+  it('health answers 200 and reports completeness without naming variables', async () => {
+    for (const [key, value] of Object.entries(COMPLETE)) vi.stubEnv(key, value)
+    const complete = await GET().json()
+    expect(complete).toEqual({ ok: true, configComplete: true })
+
+    vi.stubEnv('ONOFFICE_API_SECRET', '')
+    const response = GET()
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('no-store')
+    const body = await response.json()
+    expect(body).toEqual({ ok: true, configComplete: false })
+  })
+})

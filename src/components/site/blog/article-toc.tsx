@@ -116,7 +116,7 @@ export function ArticleToc({ items, label, ariaLabel, className }: ArticleTocPro
                 )}
               >
                 {numbering[index] !== null ? (
-                  <span className="font-mono text-[11px] tabular-nums opacity-70">
+                  <span className="font-mono text-[11px] tabular-nums">
                     {String(numbering[index]).padStart(2, '0')}
                   </span>
                 ) : null}

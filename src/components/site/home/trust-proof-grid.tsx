@@ -87,7 +87,7 @@ export function TrustProofGrid({ items }: { items: TrustProofItem[] }) {
     // Symbol, große Zahl und Markenkante oben, damit die Leiste als Beleg wirkt.
     // Die Kacheln blenden beim Scrollen gestaffelt ein; die Zahl zählt hoch,
     // sobald ihre Kachel steht.
-    <motion.dl
+    <motion.ul
       variants={gridVariants}
       initial={prefersReducedMotion ? false : 'hidden'}
       whileInView="visible"
@@ -97,7 +97,7 @@ export function TrustProofGrid({ items }: { items: TrustProofItem[] }) {
       {items.map((item, index) => {
         const Icon = PROOF_ICONS[index] ?? Star
         return (
-          <motion.div
+          <motion.li
             key={item.label}
             variants={tileVariants}
             className="border-t-brand-600 relative flex flex-col overflow-visible rounded-sm border border-t-2 border-black/5 bg-white px-4 py-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_16px_-6px_rgba(0,0,0,0.08),0_24px_48px_-16px_rgba(13,103,138,0.18)] transition-shadow duration-300 hover:shadow-[0_1px_2px_rgba(0,0,0,0.05),0_12px_24px_-8px_rgba(0,0,0,0.12),0_32px_64px_-20px_rgba(13,103,138,0.26)] sm:px-6 sm:py-8"
@@ -110,23 +110,23 @@ export function TrustProofGrid({ items }: { items: TrustProofItem[] }) {
 
             <div className="pointer-events-none relative z-10 flex flex-col">
               <Icon className="text-brand-700 size-5" strokeWidth={1.6} aria-hidden="true" />
-              <dd className="mt-5 md:mt-6">
+              <p className="mt-5 md:mt-6">
                 <AnimatedNumber
                   value={item.value}
                   delay={0.2 + index * TILE_STAGGER}
                   className="font-serif text-[2.2rem] leading-none font-medium tracking-[-0.035em] whitespace-nowrap text-neutral-950 sm:text-[2.6rem] md:text-[3.1rem]"
                 />
-              </dd>
-              <dt className="mt-3 max-w-[24ch] text-[13px] leading-snug font-semibold text-neutral-700 md:text-sm">
+              </p>
+              <p className="mt-3 max-w-[24ch] text-[13px] leading-snug font-semibold text-neutral-700 md:text-sm">
                 {item.label}
-              </dt>
+              </p>
               <span className="sr-only">
                 {item.exampleLabel}: {item.examples.map((example) => example.srLabel).join(', ')}
               </span>
             </div>
-          </motion.div>
+          </motion.li>
         )
       })}
-    </motion.dl>
+    </motion.ul>
   )
 }

@@ -355,7 +355,9 @@
   --brand-300: #76bfd8;
   --brand-400: #3aa2c7;
   --brand-500: #1c9cd7;
-  --brand-600: #117fa8;
+  /* 600 und Neutral-500 so dunkel, dass Fließtext auf allen Cremetönen bis neutral-50
+     WCAG-AA (4,5:1) erreicht (axe-Prüfung 2026-11-20; vorher #117fa8 / #817a72). */
+  --brand-600: #10769c;
   --brand-700: #0d678a;
   --brand-800: #0b4f6a;
 
@@ -366,7 +368,7 @@
   --neutral-200: #dfd7cc;
   --neutral-300: #c9bfb2;
   --neutral-400: #aaa094;
-  --neutral-500: #817a72;
+  --neutral-500: #736d66;
   --neutral-600: #655f59;
   --neutral-700: #494540;
   --neutral-900: #262422;

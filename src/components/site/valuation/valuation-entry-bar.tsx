@@ -44,7 +44,7 @@ export function ValuationEntryBar({ className }: { className?: string }) {
         <p className="text-[11px] leading-relaxed text-neutral-400">{homeT('localOnly')}</p>
         <Link
           href="/property-valuation"
-          className="bg-brand-500 hover:bg-brand-400 inline-flex min-h-11 shrink-0 items-center justify-between gap-3 px-5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:translate-y-px"
+          className="bg-brand-600 hover:bg-brand-700 inline-flex min-h-11 shrink-0 items-center justify-between gap-3 px-5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:translate-y-px"
         >
           {homeT('submit')}
           <ArrowRight className="size-4" aria-hidden="true" />

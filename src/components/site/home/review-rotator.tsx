@@ -173,7 +173,7 @@ export function ReviewRotator({ slides, labels, fallback }: ReviewRotatorProps) 
             <ChevronLeft className="size-4" aria-hidden="true" />
           </button>
 
-          <div className="flex items-center justify-center gap-2.5 max-lg:gap-4">
+          <div className="flex items-center justify-center max-lg:gap-1">
             {slides.map((slide, index) => (
               <button
                 key={slide.video.src}
@@ -181,11 +181,16 @@ export function ReviewRotator({ slides, labels, fallback }: ReviewRotatorProps) 
                 aria-label={`${labels.slide} ${index + 1} / ${slides.length}`}
                 aria-current={index === activeIndex ? 'true' : undefined}
                 onClick={() => selectSlide(index)}
-                className={cn(
-                  'focus-visible:ring-brand-700 relative h-2 rounded-full transition-[width,background-color] duration-300 focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:outline-none motion-reduce:transition-none max-lg:before:absolute max-lg:before:top-1/2 max-lg:before:left-1/2 max-lg:before:h-11 max-lg:before:w-6 max-lg:before:-translate-1/2 max-lg:before:content-[""]',
-                  index === activeIndex ? 'bg-brand-700 w-7' : 'w-2 bg-neutral-300',
-                )}
-              />
+                className="focus-visible:ring-brand-700 relative flex h-6 min-w-6 items-center justify-center rounded-full px-2 focus-visible:ring-2 focus-visible:outline-none max-lg:before:absolute max-lg:before:top-1/2 max-lg:before:left-1/2 max-lg:before:h-11 max-lg:before:w-full max-lg:before:-translate-1/2 max-lg:before:content-['']"
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'h-2 rounded-full transition-[width,background-color] duration-300 motion-reduce:transition-none',
+                    index === activeIndex ? 'bg-brand-700 w-7' : 'w-2 bg-neutral-300',
+                  )}
+                />
+              </button>
             ))}
           </div>
 

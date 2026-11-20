@@ -124,6 +124,7 @@ function RegionValueCell({
               ? 'text-[2.6rem] leading-none md:text-[4.25rem]'
               : 'text-[1.85rem] leading-none md:text-[2.35rem]',
           )}
+          role="img"
           aria-label={`${formatNumber(row.min, intlLocale)}–${formatNumber(row.max, intlLocale)} ${unit}`}
         >
           <span aria-hidden="true" className="tracking-wider">

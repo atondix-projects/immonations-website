@@ -22,12 +22,20 @@ export async function deliverLead(
   lead: OnOfficeLeadInput,
   buildMail: () => LeadMail | Promise<LeadMail>,
 ): Promise<Response> {
-  if (!channels.provider) return leadResponse('not_configured')
+  if (!channels.provider) {
+    console.error('Lead rejected: onOffice is not configured', { kind: lead.kind })
+    return leadResponse('not_configured')
+  }
 
   let recordId: string
   try {
     recordId = (await channels.provider.submitLead(lead)).recordId
-  } catch {
+  } catch (error) {
+    // Nur Art und Fehlertext — keine Kontaktdaten ins Log.
+    console.error('Lead failed: onOffice rejected or was unreachable', {
+      kind: lead.kind,
+      error: (error instanceof Error ? error.message : String(error)).slice(0, 200),
+    })
     return leadResponse('provider_error')
   }
 

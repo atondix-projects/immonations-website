@@ -176,7 +176,15 @@ export function ValuationWizard() {
         </span>
       </div>
 
-      <div className="mt-4 flex gap-1" aria-label={t('progressLabel')}>
+      <div
+        className="mt-4 flex gap-1"
+        role="progressbar"
+        aria-label={t('progressLabel')}
+        aria-valuemin={1}
+        aria-valuemax={WIZARD_STEP_IDS.length}
+        aria-valuenow={step + 1}
+        aria-valuetext={t('stepLabel', { current: step + 1, total: WIZARD_STEP_IDS.length })}
+      >
         {WIZARD_STEP_IDS.map((id, index) => (
           <span
             key={id}
