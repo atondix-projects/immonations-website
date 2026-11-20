@@ -146,10 +146,10 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
 
 - [x] Verify the public business data: legal/contact details, the `info@immonations.de` address,
   office hours, directions, phone number, service area (confirmed by owner, 2026-11-17).
-  - [x] **VAT ID** — not put on the website (project owner, 2026-11-20); the imprint stays
-    without it. Caveat recorded for the owner: § 5 Abs. 1 Nr. 6 DDG asks for the USt-IdNr. in
-    the imprint *if one has been issued* — if Immonation holds one, adding it later is a
-    one-line change in `LegalImprint`.
+  - [ ] **VAT ID** — open again (project owner, 2026-11-20). § 5 Abs. 1 Nr. 6 DDG asks for the
+    USt-IdNr. in the imprint if one has been issued. The client supplies the real `DE…` number;
+    then add a "Umsatzsteuer-ID" section to `LegalImprint` (DE + EN). The live site's
+    "218/129/21891" is a tax number, not a VAT ID, and must not be used.
   - [x] **Imprint filled from the live imprint on immonationgmbh.de** (2026-09-23): managing
     director Erman Karabacak, HRB 19278, § 34c permit and supervisory authority IHK für München und
     Oberbayern. The VAT-ID section is removed (owner, 2026-09-23): the live site's
@@ -168,8 +168,8 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   Art. 21 and BayLDA. The internal "vor Launch juristisch geprüft" note and the GA4/Meta-Pixel
   claim are gone. Imprint, terms and withdrawal text re-read the same day: no change needed. Not
   lawyer-reviewed — the owner accepts that. Operational promises the text now makes:
-  - [ ] **Sign the Hetzner AVV** (Hetzner Console/Robot → Auftragsverarbeitung) and confirm the
-    onOffice AVV; the text says both process on our behalf.
+  - [x] **Hetzner and onOffice AVV** — both in place (project owner, 2026-11-20), matching the
+    privacy text that both process on our behalf.
   - [ ] **Rotate the server/proxy access logs at ≤ 14 days** on the production host — the text
     promises it.
   - [ ] **Apply the retention rule in onOffice** (delete enquiries without contract three years
@@ -178,10 +178,10 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   - **Hosting:** Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen. A root/dedicated
     server in the Falkenstein data centre (Saxony, Germany). Checked 2026-10-27: atondix.de
     resolves to 88.99.210.22, which is AS24940 Hetzner, Falkenstein. The server keeps access logs
-    (IP, time, URL, user agent). A Hetzner DPA (AVV) is needed.
+    (IP, time, URL, user agent). Hetzner AVV in place (owner, 2026-11-20).
   - **Forms:** every form (contact, valuation, search request, referrer, handbook, downloads)
     writes to onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen (onoffice.com/impressum).
-    Resend is no longer used. Confirm the onOffice DPA is signed.
+    Resend is no longer used. onOffice AVV in place (owner, 2026-11-20).
   - **Spam protection:** self-hosted proof-of-work (ALTCHA, open source). The browser does a short
     calculation; no third party, no cookies, no tracking. The client IP is kept in memory for
     10 minutes for rate limiting and is not stored.
