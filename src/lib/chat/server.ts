@@ -80,7 +80,7 @@ export async function handleChat(request: Request, deps: Dependencies = {}) {
     return chatFailure('unavailable')
   if (
     !limits.allowVisitor(
-      visitorKey(request, env.CHAT_TRUST_PROXY === 'true'),
+      visitorKey(request, env.TRUST_PROXY === 'true' || env.CHAT_TRUST_PROXY === 'true'),
       positiveInteger(env.CHAT_REQUESTS_PER_MINUTE, 10, 100),
     )
   )

@@ -148,11 +148,22 @@ describe('onOffice lead routes', () => {
     vi.mocked(failing.submitLead).mockRejectedValueOnce(new Error('provider unavailable'))
     expect((await handleContact(request('/api/contact', contact), failing)).status).toBe(502)
 
-    const ip = '203.0.113.25'
+    vi.stubEnv('TRUST_PROXY', 'true')
     const statuses = []
     for (let index = 0; index < 6; index += 1) {
-      statuses.push((await handleContact(request('/api/contact', contact, ip), null)).status)
+      const limited = new Request('https://immonationgmbh.de/api/contact', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          origin: 'https://immonationgmbh.de',
+          host: 'immonationgmbh.de',
+          'x-real-ip': '203.0.113.25',
+        },
+        body: JSON.stringify(contact),
+      })
+      statuses.push((await handleContact(limited, null)).status)
     }
+    vi.unstubAllEnvs()
     expect(statuses.at(-1)).toBe(429)
   })
 })

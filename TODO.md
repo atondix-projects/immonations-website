@@ -1,6 +1,7 @@
 # Outstanding work
 
-Last audited: 2026-11-19 (local implementation and remaining launch dependencies).
+Last audited: 2026-11-20 (spam hardening, privacy policy rewrite, open client decisions taken by
+the project owner's mandate of 2026-11-20: "Kundenentscheidungen selbst treffen").
 
 This is the only active project TODO. Add new work here only after confirming that it is not
 already implemented. Source records under `docs/source-material/` may describe historical gaps or
@@ -107,9 +108,10 @@ Header `X-Robots-Tag: noindex, nofollow`). Gleiches gilt für die `/partner`-Wei
 - [x] **TASK-15** (2026-11-19): Meta-Titel ohne Städteliste, H1/Meta-Beschreibung „… in der
   Metropolregion Nürnberg", Linkleiste auf die lokalen Verkaufsseiten (Haus/Wohnung/Grundstück)
   bzw. auf die Stadt-Hubs (Mehrfamilienhaus).
-- [ ] **TASK-16 JobPosting `baseSalary`** — bleibt weg, bis echte Zahlen vorliegen (entschieden
-  2026-11-19). `datePosted` ist ein fester Wert in `src/lib/content/jobs.ts`: bei jeder echten
-  Neuausschreibung, mindestens jährlich, hochsetzen.
+- [x] **TASK-16 JobPosting `baseSalary`** — endgültig entschieden 2026-11-20 (Projektinhaber):
+  keine Gehaltsangabe, weder im JobPosting noch im sichtbaren Text. Geprüft: `jobs.ts`,
+  `jsonld.ts` und `messages/*.json` nennen kein Gehalt. Pflege bleibt: `datePosted` in
+  `src/lib/content/jobs.ts` bei jeder echten Neuausschreibung, mindestens jährlich, hochsetzen.
 - [ ] **TASK-17** Google-Bewertungen dynamisch: siehe „Live Google reviews via Business Profile
   API" unten (Zugang beantragt).
 - [x] **TASK-18 Schwabach · Haus und Wohnung** sind zweisprachig im Routenkatalog zur
@@ -120,7 +122,11 @@ Header `X-Robots-Tag: noindex, nofollow`). Gleiches gilt für die `/partner`-Wei
   · [VGN](https://www.vgn.de/netz-fahrplaene/aushangfahrplaene/?dm=de%3A09565%3A4410)
 - [ ] **TASK-18 Schwabach · Grundstück** bleibt auf `noindex` und außerhalb der Sitemap, bis eine
   belegte und veröffentlichbare Bodenrichtwert-Spanne mit Stichtag sowie ein lokaler Text
-  vorliegen. Die bisher auf `/bodenrichtwert` gezeigten 300–650 €/m² waren in der
+  vorliegen. Geprüft 2026-11-20: Der Gutachterausschuss Schwabach veröffentlicht die Werte zum
+  01.01.2026 nur als Karte im BayernAtlas (über 120 Zonen), nicht als Liste wie Forchheim;
+  Portalwerte (miete-aktuell.de u. a.) sind keine amtlichen Richtwerte und werden nicht
+  übernommen. Nächster Schritt: Wohnbau-Zonen im BayernAtlas ablesen (Stadtmitte bis Ortsteile),
+  Nutzungsbedingungen beachten, dann Spanne + Text wie bei `land-forchheim` eintragen. Die bisher auf `/bodenrichtwert` gezeigten 300–650 €/m² waren in der
   Kundenvorlage ausdrücklich als Platzhalter markiert und wurden in DE/EN entfernt.
   [Kundenvorlage](docs/source-material/customer-files/documents/bodenrichtwert-d707188c.md)
   · [Gutachterausschuss Schwabach](https://www.schwabach.de/de/bauordnungsamt/dienstleistungen-des-bauordnungsamts/484-gutachterausschuss-stadt-schwabach.html)
@@ -140,7 +146,10 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
 
 - [x] Verify the public business data: legal/contact details, the `info@immonations.de` address,
   office hours, directions, phone number, service area (confirmed by owner, 2026-11-17).
-  - [ ] **VAT ID** — the client will supply it; add it back to the imprint when it arrives.
+  - [x] **VAT ID** — not put on the website (project owner, 2026-11-20); the imprint stays
+    without it. Caveat recorded for the owner: § 5 Abs. 1 Nr. 6 DDG asks for the USt-IdNr. in
+    the imprint *if one has been issued* — if Immonation holds one, adding it later is a
+    one-line change in `LegalImprint`.
   - [x] **Imprint filled from the live imprint on immonationgmbh.de** (2026-09-23): managing
     director Erman Karabacak, HRB 19278, § 34c permit and supervisory authority IHK für München und
     Oberbayern. The VAT-ID section is removed (owner, 2026-09-23): the live site's
@@ -149,11 +158,23 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
     imprint; it is the court for the Fürth district, where Zirndorf lies. The link to the EU
     online-dispute-resolution platform is removed: the platform was shut down on 20 July 2025
     (Regulation (EU) 2024/3228). The VSBG statement stays.
-- [ ] **Legal texts are written by the client, not by us** (owner, 2026-10-27). Imprint, privacy
-  policy, terms and cookie text come from Immonation (or its lawyer); we only paste them into
-  `messages/*.json` (`LegalImprint`, `LegalPrivacy`, …). The `LegalPrivacy` text is unchanged
-  and is now out of date: it still says "E-Mail-Dienstleister" for the forms. Facts to hand over
-  so the client can update it:
+- [x] **Privacy policy rewritten by us** (2026-11-20; the owner reversed the 2026-10-27 rule
+  "legal texts come from the client"). `LegalPrivacy` (DE + EN) now matches the shipped site:
+  Hetzner hosting and access logs, onOffice + lead mail to `info@immonations.de` (no visitor
+  confirmation mail), referral consent, ALTCHA and rate limiting, retention (3 years without
+  contract, § 257 HGB / § 147 AO, 5 years GwG), applications (6 months), no analytics or
+  advertising cookies, localStorage consent key, external embeds, Google reviews (true with and
+  without the live API), AI assistant on consent incl. third-country transfer, rights incl.
+  Art. 21 and BayLDA. The internal "vor Launch juristisch geprüft" note and the GA4/Meta-Pixel
+  claim are gone. Imprint, terms and withdrawal text re-read the same day: no change needed. Not
+  lawyer-reviewed — the owner accepts that. Operational promises the text now makes:
+  - [ ] **Sign the Hetzner AVV** (Hetzner Console/Robot → Auftragsverarbeitung) and confirm the
+    onOffice AVV; the text says both process on our behalf.
+  - [ ] **Rotate the server/proxy access logs at ≤ 14 days** on the production host — the text
+    promises it.
+  - [ ] **Apply the retention rule in onOffice** (delete enquiries without contract three years
+    after the year of last contact; applications after six months).
+  Facts that were handed over for the text (kept for reference):
   - **Hosting:** Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen. A root/dedicated
     server in the Falkenstein data centre (Saxony, Germany). Checked 2026-10-27: atondix.de
     resolves to 88.99.210.22, which is AS24940 Hetzner, Falkenstein. The server keeps access logs
@@ -327,8 +348,9 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   `/api/valuation`, `/api/search-request`, `/api/referrals`, `/api/handbook`, `/api/downloads`;
   tests in `tests/contracts/lead-routes*.test.ts`). Success is shown only after onOffice returns
   a record id. Decided 2026-11-17: `info@immonations.de` receives every lead, and the site
-  promises no response time — every "innerhalb eines Werktags" now reads "zeitnah". Still open:
-  retention policy, and an end-to-end test against the real onOffice account (two marked test leads
+  promises no response time — every "innerhalb eines Werktags" now reads "zeitnah". Retention
+  decided 2026-11-20 and published in `LegalPrivacy` (see the privacy item above; applying it in
+  onOffice is an open sub-item there). Still open: an end-to-end test against the real onOffice account (two marked test leads
   plus an object sample, see `docs/source-material/onoffice-betrieb.md`).
 - [ ] **Activate and verify lead mails.** Every form also goes to `info@immonations.de`
   (`LEAD_MAIL_TO`, decided 2026-11-01). Requires the company mailbox's SMTP settings
@@ -346,9 +368,12 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   `/api/downloads` filed the address (`Kennzeichnung: DOWNLOAD-VORLAGEN`).
 - [x] Build the backend for the handbook request form (2026-10-27). `/api/handbook` files the
   request in onOffice (`Kennzeichnung: HANDBUCH`) before the thank-you page shows.
-- [ ] **Send the handbook automatically by email.** Today someone has to send it by hand. Decide
-  on the sender: an onOffice automatic email/process on new `HANDBUCH` addresses (preferred, no
-  new service), or an SMTP send from the server through the company's existing mailbox. Either
+- [ ] **Send the handbook automatically by email.** Today someone has to send it by hand.
+  **Decided 2026-11-20: an onOffice automatic process on new `HANDBUCH` addresses** — no new
+  service, no visitor-facing mail from the website (so the form cannot be used to mail third
+  parties, and `LegalPrivacy` truthfully says the site sends no confirmation mail). Blocked on
+  onOffice access; the handbook PDF is not in this repository either. If the process is ever
+  built server-side instead, it needs the safeguards below and a privacy-text update. Either
   way the email carries a signed, expiring download link (PDF outside `public/`) and one email
   per address per 24 h, so the form cannot be used to mail-bomb third parties.
 - [x] **Spam protection on every form** (2026-10-27). All six form endpoints go through
@@ -367,27 +392,39 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
 - [ ] **Suchauftrag backend (`/suchauftrag`, added 2026-10-23).** The form posts to
   `/api/search-request`, which validates every field (`src/lib/forms/search-request.ts`) and hands
   the request to onOffice as a plain lead with one note line per criterion (`Kennzeichnung:
-  SUCHAUFTRAG`). Still open: create a real onOffice Suchprofil (search criteria linked to the
-  address record) so onOffice matching works; agree the field mapping (Objektart, Orte/Stadtteile,
-  Budget, Fläche, Zimmer, Nutzung, Finanzierung) with the owner; decide who confirms the profile and
-  in which SLA. Automatic match emails need separate marketing consent (double opt-in) — not built.
+  SUCHAUFTRAG`). **Decided 2026-11-20:** the field mapping is the form as built (Objektart,
+  Orte/Stadtteile, Budget, Fläche, Zimmer, Nutzung, Finanzierung → one note line each); the
+  Immonation team turns each `SUCHAUFTRAG` lead into an onOffice Suchprofil in its normal lead
+  handling, with no promised turnaround (the site says "zeitnah"); no automatic match emails at
+  launch (they would need a double opt-in). Still open, blocked on onOffice access: create the
+  Suchprofil via API instead of by hand once the account's search-criteria fields are known.
   Without `ONOFFICE_*` configured the endpoint answers 503 and the form shows its error state.
 - [x] Referrer flow moved from Resend to onOffice (2026-10-27): `/api/referrals` files a
   `TIPPGEBER` lead; no confirmation email is sent any more, and the success text and FAQ say so.
   Endpoint tests cover validation, origin checks, honeypot, provider failure and success.
-- [ ] **Rate limiting across restarts.** The limiter in `src/lib/forms/request-guard.ts` is
-  in-memory and scoped to one server process. Before launch, verify that the reverse proxy
-  replaces `x-forwarded-for` and that the app origin is inaccessible directly. Use rate
-  limiting at the proxy or shared state if limits must survive restarts or span processes.
+- [ ] **Rate limiting in production.** The limiter in `src/lib/forms/request-guard.ts` is
+  in-memory and scoped to one server process — **accepted 2026-11-20**: the site runs as one
+  container, and a restart costing a bot one fresh ten-minute window is harmless next to ALTCHA.
   - [x] Locally cap the map at 10,000 entries, replace raw IPs with keyed hashes and purge expired
     entries every minute. Counters expire after 10 minutes.
+  - [x] **Spoof-proof visitor key and shared ceiling** (2026-11-20). `x-forwarded-for` is no
+    longer read (its first entry is client-chosen behind an appending proxy, so a bot could get a
+    fresh bucket per request). The per-visitor limit (5 / 10 min) uses `x-real-ip` only when
+    `TRUST_PROXY=true` and the value is a valid IP; `CHAT_TRUST_PROXY=true` counts too. Every
+    scope also has one bucket for all visitors (12 × the per-visitor limit: 60 form submissions,
+    360 challenges per 10 min), which also is the only limit while the proxy is untrusted.
+    Production logs an error if `ALTCHA_HMAC_SECRET` is missing. Tests in `spam-guard.test.ts`.
+  - [ ] **On the production host:** set `ALTCHA_HMAC_SECRET` (`openssl rand -hex 32`); confirm the
+    Cockpit reverse proxy overwrites `X-Real-IP` with the client address and that port 3000 is
+    not reachable from outside; then set `TRUST_PROXY=true` and redeploy.
 - [x] Booking promises removed (2026-10-27, no Calendly). Every "Erstgespräch buchen" / "Book …"
   now reads "anfragen" / "Request …", and `/termin` no longer promises an online slot picker —
   it promises a prompt ("zeitnah") reply with a suggested time.
-- [ ] **Analytics and consent — wanted, later.** A consent notice for external embeds exists
-  (`src/components/site/consent/`), and no analytics or pixel is loaded anywhere (checked
-  2026-11-17). Tracking is wanted (owner, 2026-11-17); the tool is not chosen yet. Then: a
-  measurement plan, consent categories for it, and a test of withdrawal and blocking.
+- [x] **Analytics — decided 2026-11-20: launch without any tracking.** No analytics or pixel is
+  loaded (checked 2026-11-17), and `LegalPrivacy` now says so. Post-launch option, not a blocker:
+  a cookieless, self-hosted counter (e.g. Umami or Plausible CE on the same Hetzner host) — that
+  needs a measurement plan, a privacy-text section and, if it stores anything on the device, a
+  consent category with a withdrawal test.
 
 ### Release engineering
 
@@ -416,6 +453,14 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   The historical keyword map remains a snapshot of the November 12 audit.
 - [ ] Complete performance/Core Web Vitals work, especially the large video/image payloads; define
   CDN/transcoding/poster/lazy-load policies and performance budgets.
+  - [x] **Budgets and media policy decided 2026-11-20.** Field targets (p75, mobile): LCP ≤ 2.5 s,
+    INP ≤ 200 ms, CLS ≤ 0.1; lab gate: PageSpeed mobile ≥ 80 on `/de`, a city page and a city hub
+    (met 2026-11-18/19: 87 / 96 / 100). Media: posters load eagerly only above the fold, every
+    film loads on visibility and never under reduced motion or Save-Data (as on the homepage),
+    new images go through `next/image`; no CDN at launch — the single Hetzner host serves
+    everything. Remaining: check on the production host that `/_next/static` and `/videos` are
+    sent with long-lived `Cache-Control`, re-measure on the production domain after the move, and
+    confirm in Search Console's CWV report after 28 days.
   - [x] **Startseitenfilm erst bei Sichtbarkeit laden** (2026-11-19). Das Poster lädt weiter
     sofort, der Film reagiert nach der bisherigen Startverzögerung auf Sichtbarkeit. Die bisherige
     Startseite forderte den Film auch außerhalb des Viewports an. Im lokalen Chromium-A/B mit den
