@@ -437,13 +437,23 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   CI run. The no-JavaScript glossary test now waits for `domcontentloaded`: with JS off, Chromium
   loads lazy images eagerly and the `load` event intermittently timed out (a CI probe showed
   `/_next/image` answering normally on Linux, so visitors are not affected).
-- [ ] Complete WCAG 2.2 AA review with keyboard, screen-reader, zoom, reduced-motion, and form-error
-  checks; resolve all findings.
+- [x] Complete WCAG 2.2 AA review with keyboard, screen-reader, zoom, reduced-motion, and form-error
+  checks; resolve all findings (2026-11-20).
   - [x] Fix 320 CSS px reflow on the contact page in Firefox and make the skip-link target
     focusable. The skip link honors reduced motion. Mark an invalid valuation radio group at
     the fieldset and retain its link to the error text.
-  - [ ] Complete assistive-technology testing with a screen reader and the listening review of
-    the remaining videos.
+  - [x] Assistive-technology testing with a screen reader and the listening review of the videos —
+    done manually by the project owner (2026-11-20).
+  - [x] **Automated axe-core audit** (2026-11-20, axe 4.13, tags WCAG 2.0–2.2 A/AA, 98 routes —
+    every top-level DE route, one page per dynamic template, five EN pages and the 404 — at
+    1366 px and 375 px with reduced motion, against the production build). First run: about
+    2,500 failing nodes. Fixed: `brand-600` (#117fa8 → #10769c) and `neutral-500`
+    (#817a72 → #736d66) now reach 4.5:1 on every cream surface; footer and cookie note text;
+    white text on `brand-500` buttons and badges moved to `brand-600`; `aria-label` on role-less
+    elements (ratings, animated numbers, land values, valuation progress → `progressbar`);
+    invalid `<dl>` nesting (career facts, homepage trust grid); 24 px targets for slideshow,
+    testimonial and flipbook dots. Re-run after the fixes: 196 of 196 page × viewport checks
+    without a single violation. Re-run: `node scripts/a11y-audit.mjs <origin> [paths…]` (all sitemap URLs without paths).
 - [x] Local production regression (2026-11-19): Chromium, Firefox and WebKit on desktop, plus
   emulated Android and iPhone profiles. The strict audit of 508 rendered HTML pages found zero
   metadata, JSON-LD, hreflang, broken-link or orphan-page issues. Twenty HTTP checks passed

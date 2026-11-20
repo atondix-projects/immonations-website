@@ -170,7 +170,7 @@ export function AiChatDemo({ copy }: { copy: Copy }) {
           aria-hidden="true"
           className="flex items-center gap-3 border-t border-neutral-200 bg-neutral-50 px-4 py-3"
         >
-          <span className="flex-1 truncate text-[15px] text-neutral-400">
+          <span className="flex-1 truncate text-[15px] text-neutral-500">
             {copy.window.placeholder}
           </span>
           <span className="bg-brand-700 flex size-9 shrink-0 items-center justify-center text-white">

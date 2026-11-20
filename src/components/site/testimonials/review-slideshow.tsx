@@ -243,7 +243,7 @@ export function ReviewSlideshow({
             <ChevronLeft className="size-4" aria-hidden="true" />
           </button>
 
-          <div className="flex min-w-[4.5rem] items-center justify-center gap-2 max-lg:gap-4">
+          <div className="flex min-w-[4.5rem] items-center justify-center max-lg:gap-1">
             {reviews.length <= 7 ? (
               reviews.map((item, index) => (
                 <button
@@ -252,11 +252,16 @@ export function ReviewSlideshow({
                   aria-label={`${labels.slide} ${index + 1} / ${reviews.length}`}
                   aria-current={index === activeIndex ? 'true' : undefined}
                   onClick={() => selectSlide(index)}
-                  className={cn(
-                    'focus-visible:ring-brand-700 relative h-2 rounded-full transition-[width,background-color] duration-300 focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:outline-none motion-reduce:transition-none max-lg:before:absolute max-lg:before:top-1/2 max-lg:before:left-1/2 max-lg:before:h-11 max-lg:before:w-6 max-lg:before:-translate-1/2 max-lg:before:content-[""]',
-                    index === activeIndex ? 'bg-brand-500 w-7' : 'w-2 bg-neutral-300',
-                  )}
-                />
+                  className="focus-visible:ring-brand-700 relative flex h-6 min-w-6 items-center justify-center rounded-full px-2 focus-visible:ring-2 focus-visible:outline-none max-lg:before:absolute max-lg:before:top-1/2 max-lg:before:left-1/2 max-lg:before:h-11 max-lg:before:w-full max-lg:before:-translate-1/2 max-lg:before:content-['']"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'h-2 rounded-full transition-[width,background-color] duration-300 motion-reduce:transition-none',
+                      index === activeIndex ? 'bg-brand-500 w-7' : 'w-2 bg-neutral-300',
+                    )}
+                  />
+                </button>
               ))
             ) : (
               <p className="text-muted-foreground text-sm tabular-nums" aria-live="polite">

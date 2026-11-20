@@ -72,7 +72,7 @@ export function ValuationEntryCard({ className, variant = 'light' }: ValuationEn
         href="/property-valuation"
         className={cn(
           'mt-5 inline-flex min-h-12 w-full items-center justify-between gap-3 px-5 text-sm font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:translate-y-px',
-          isGlass ? 'bg-brand-500 hover:bg-brand-400' : 'bg-brand-700 hover:bg-brand-800',
+          isGlass ? 'bg-brand-600 hover:bg-brand-700' : 'bg-brand-700 hover:bg-brand-800',
         )}
       >
         {homeT('submit')}
