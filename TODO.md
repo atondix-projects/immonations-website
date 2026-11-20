@@ -695,7 +695,9 @@ each one has to ship before launch is to be decided before launch (owner).
     logging now match the other forms (`deliverLead`).
   - Still to build: a contact step inside the chat that is a plain form outside the model
     (name, phone/email, consent checkbox, ALTCHA), posting through `readGuardedJson` and
-    `deliverLead` with its own `Kennzeichnung` (e.g. `KI-ASSISTENT`); e2e test.
+    `deliverLead` with its own `Kennzeichnung` (e.g. `KI-ASSISTENT`); e2e test. `LegalPrivacy`
+    (KI section) currently says the assistant "erstellt keine Kontakte in onOffice" — that
+    sentence must change in DE and EN when this ships.
   - Still to decide (owner): whether a short chat summary goes to onOffice with the lead — if
     yes, `LegalPrivacy` (KI section) and `docs/chatbot-operations.md` ("no transcript
     database") must change; who escalates to a human and who owns answer quality.
