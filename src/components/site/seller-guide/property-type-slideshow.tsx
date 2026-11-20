@@ -94,7 +94,8 @@ export function PropertyTypeSlideshow({
             </p>
           </div>
 
-          <div className="mt-6 flex gap-2">
+          {/* Each button is a 24 px target (WCAG 2.5.8); the bar inside stays 8 px tall. */}
+          <div className="mt-5 -ml-2 flex">
             {slides.map((slide, index) => (
               <button
                 key={slide.id}
@@ -102,11 +103,16 @@ export function PropertyTypeSlideshow({
                 aria-label={`${labels.slide} ${index + 1} / ${slides.length}`}
                 aria-current={index === activeIndex ? 'true' : undefined}
                 onClick={() => selectSlide(index)}
-                className={cn(
-                  'focus-visible:ring-brand-700 h-2 rounded-full transition-[width,background-color] focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:outline-none motion-reduce:transition-none',
-                  index === activeIndex ? 'bg-brand-500 w-8' : 'w-2 bg-neutral-300',
-                )}
-              />
+                className="focus-visible:ring-brand-700 flex h-6 min-w-6 items-center justify-center rounded-full px-2 focus-visible:ring-2 focus-visible:outline-none"
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'h-2 rounded-full transition-[width,background-color] motion-reduce:transition-none',
+                    index === activeIndex ? 'bg-brand-500 w-8' : 'w-2 bg-neutral-300',
+                  )}
+                />
+              </button>
             ))}
           </div>
         </div>

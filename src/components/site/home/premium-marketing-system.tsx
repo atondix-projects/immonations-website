@@ -85,13 +85,16 @@ const VISUALIZATION_MEDIA: Record<VisualizationExample['id'], { src: string; pos
   },
 }
 
-/** Das Präsentationsvideo; das Poster ist der erste Frame der Datei. */
+/**
+ * Das Präsentationsvideo; das Poster ist der erste Frame der Datei. Web-Transkodierung
+ * auf 1280×720 (2026-11-20, 25 → 5 MB). Die Tonspur ist reine Instrumentalmusik ohne
+ * Sprache, deshalb gibt es keine Untertitelspur.
+ */
 const PRESENTATION_MEDIA = {
   src: '/immonation-presentation-video.mp4',
   poster: '/videos/immonation-presentation-poster.webp',
-  width: 1920,
-  height: 1080,
-  /** Der Film hat Ton; die WebVTT-Spur steht noch aus. Eintrag hier genügt. */
+  width: 1280,
+  height: 720,
   captions: undefined as readonly VideoCaptionTrack[] | undefined,
 } as const
 

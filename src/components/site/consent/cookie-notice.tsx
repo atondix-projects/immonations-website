@@ -43,7 +43,7 @@ export function CookieNotice() {
           {t('necessary')}
         </button>
       </div>
-      <p className="mt-3 text-[10px] leading-relaxed text-neutral-500">{t('note')}</p>
+      <p className="mt-3 text-[10px] leading-relaxed text-neutral-600">{t('note')}</p>
     </aside>
   )
 }

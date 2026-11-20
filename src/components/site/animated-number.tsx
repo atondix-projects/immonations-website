@@ -91,8 +91,12 @@ export function AnimatedNumber({ value, delay = 0, className, ...props }: Animat
   }
 
   return (
+    // `role="img"`: ein `aria-label` ist auf einem `span` ohne Rolle unzulässig (axe
+    // `aria-prohibited-attr`). Ein zusätzlicher sr-only-Text würde den Wert für Crawler
+    // verdoppeln, deshalb trägt die Zahl als Ganzes ihren Endwert als Namen.
     <span
       className={cn('inline-flex items-baseline tabular-nums', className)}
+      role="img"
       aria-label={value}
       {...props}
     >

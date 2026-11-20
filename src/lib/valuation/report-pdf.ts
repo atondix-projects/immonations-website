@@ -13,7 +13,7 @@ import { HIGHLIGHTS_TITLE, formatEuro, type ValuationReport } from './report'
  * auf ihre Grundform gebracht, statt das PDF scheitern zu lassen.
  */
 
-const BRAND = rgb(0.067, 0.498, 0.659) // #117fa8, brand-600
+const BRAND = rgb(0.067, 0.498, 0.659) // #117fa8 (PDF-Markenblau; die Website-Variable brand-600 ist seit 2026-11-20 dunkler)
 const BRAND_DARK = rgb(0.051, 0.404, 0.541) // #0d678a
 const BRAND_TINT = rgb(0.937, 0.969, 0.984)
 const INK = rgb(0.086, 0.137, 0.165)

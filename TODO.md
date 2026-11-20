@@ -37,11 +37,11 @@ items below remain open.
 ### Kundenbrief „Umsetzung vor dem Livegang" (Stand 17.11.2026, abgeglichen 2026-11-18/19)
 
 19 Aufgaben (P0: 01–08, P1: 09–16, P2: 17–19). Umgesetzt am 2026-11-18/19 auf
-`chore/todo-audit-2026-11-17`: 01, 02 (teilweise), 03, 07, 09–15; 06 vom Projektinhaber abgenommen. Bereits vorhanden:
-04 (keine Preisspanne im Browser, Spanne nur intern in onOffice-Notiz und PDF), 19 (Grundstück
-Forchheim in `ef84aeb` freigegeben — **nur auf diesem Branch**, noch nicht in `main` und nicht auf
-der Demo; die Demo zeigt dort noch `noindex, nofollow` und sendet ohnehin für *jede* Seite den
-Header `X-Robots-Tag: noindex, nofollow`). Gleiches gilt für die `/partner`-Weiterleitungen.
+`chore/todo-audit-2026-11-17` (inzwischen in `main`): 01, 02 (teilweise), 03, 07, 09–15; 06 vom
+Projektinhaber abgenommen. Bereits vorhanden: 04 (keine Preisspanne im Browser, Spanne nur intern
+in onOffice-Notiz und PDF), 19 (Grundstück Forchheim in `ef84aeb` freigegeben; seit PR #27 in
+`main`, ebenso die `/partner`-Weiterleitungen). Die Demo zeigt das erst nach dem nächsten
+Deployment und sendet ohnehin für *jede* Seite den Header `X-Robots-Tag: noindex, nofollow`.
 
 **Rückfragen — entschieden 2026-11-19** (Projektinhaber: „wie empfohlen", Siegeldatei
 `assets/fürth-logo.png`):
@@ -467,6 +467,12 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
     Originaldateien sinkt die Videoübertragung bis zur ersten Sichtbarkeit von 2.532.512 Byte auf 0.
     Der Film startet beim Zurückscrollen. Bei reduzierter Bewegung oder Datensparmodus bleibt das
     Poster allein. Öffentliche CWV-Nachmessung und die übrigen Medienbudgets bleiben offen.
+  - [x] **Media caching and the heaviest file** (2026-11-20). `/videos/*` and `/images/*` now go
+    out with `Cache-Control: public, max-age=86400, stale-while-revalidate=604800` (hashed covers
+    and fonts stay `immutable`), so repeat visits stop re-requesting media. The presentation film
+    behind the Premium-Vermarktung dialog was a 25.4 MB 1080p copy of a 16-second clip; it is now
+    a 1280×720 H.264 transcode of 4.9 MB with no visible difference. Remaining: the
+    production-host and Search Console checks above.
 - [ ] Complete security/privacy review of the API and third parties, then add production logging,
   error tracking, uptime checks, alert ownership, backups/rollback, and incident procedures.
   - [x] Form handlers enforce the 64 KiB body limit while reading the request, with a five-second
@@ -475,8 +481,22 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
     the 15 flagged package names appears in the standalone trace. They are in shadcn CLI/build
     dependencies, unused ALTCHA framework adapters and Next.js CSS build dependencies. Keep
     dependency maintenance and operational security checks open before launch.
+  - [x] **Operations readiness in the repository** (2026-11-20).
+    `docs/operations/release-runbook.md` covers environment variables, the reverse-proxy rules
+    for `TRUST_PROXY`, 14-day log retention, monitoring and alert owners, backup scope (the
+    site is stateless), rollback, the release sequence and the data-breach path (Art. 33).
+    Code: `src/instrumentation.ts` logs every missing production variable at start
+    (`[config] …`, from `src/lib/ops/runtime-config.ts`); `/api/health` answers 200 with
+    `configComplete` for the uptime monitor and the new Docker `HEALTHCHECK`; failed onOffice
+    submissions are now logged (kind and error text, no contact data);
+    `node scripts/smoke-test.mjs <origin>` checks a deployment read-only. Error tracking via a
+    third-party service is deliberately not added (another processor for a low-volume site).
+  - [ ] **On the production host** (runbook §§ 1–4): set the variables, proxy overwrites
+    `X-Real-IP` and blocks port 3000, logs rotate at 14 days, uptime monitor on `/api/health`
+    with a named owner, OpenRouter spending cap.
 - [ ] Configure the production domain/environment, run a deployment smoke test, and obtain explicit
   content, legal, privacy, security, and launch approval before replacing the existing site.
+  Sequence and smoke test: `docs/operations/release-runbook.md` § 7.
 
 ## P1 — content and operational follow-through
 
@@ -512,16 +532,15 @@ person can close. Run `python scripts/content-governance-report.py` for the curr
   bell, presentation, notary) carries an optional `captions` field that is passed at the call
   site — so a supplied WebVTT file renders with no code change. Alt text was already systematic,
   and AI visualizations were already labelled with the label baked into the image.
-  - [ ] **Supply WebVTT caption files** for the videos that carry an audio track (measured
-    with ffprobe). The four testimonial videos already have German caption tracks. The
-    eight German speech clips (six bell clips, Marcus Grun, website intro) have timed
-    machine drafts for listening review in `assets/caption-review-2026-11-19/` (gitignored).
-    `review.json` records flagged wording, speaker changes, potential bell sounds and the
-    visual check of the intro. Compare each draft with the original audio and check cue
-    timing, reading speed and line breaks before publishing any of the tracks.
-    For the presentation and TSV signing clips, verify the soundtrack description before
-    labelling them as music without speech. The Wörnitzstraße tour has English song vocals.
-    Listen to the entire notary clip to confirm whether it has spoken content.
+  - [x] **Supply WebVTT caption files** (2026-11-20). The listening review of the machine
+    drafts in `assets/caption-review-2026-11-19/` was completed by the project owner and the
+    eight German speech tracks are published next to their clips: six bell clips
+    (`public/videos/bell/bell-0N.de.vtt`), Marcus Grun
+    (`public/videos/engagement/tsv-marcus-grun-feedback.de.vtt`) and the website intro
+    (`public/videos/home/website-intro.de.vtt`), wired through `germanCaptionsFor`
+    (`src/lib/content/caption-tracks.ts`) and guarded by `tests/contracts/video-captions.test.ts`.
+    The presentation, TSV signing and notary clips carry no speech, and the Wörnitzstraße tour
+    only a song, so they get no speech captions (confirmed in the same review).
   - [x] **Transcripts for the four testimonial videos.** On expanding the disclosure in
     either site language, `VideoDialog` reads the existing German VTT and presents the
     transcript with `lang="de"`. Approved future tracks can use the same disclosure.

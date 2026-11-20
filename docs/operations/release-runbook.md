@@ -1,0 +1,113 @@
+# Release- und Betriebs-Runbook
+
+Stand 2026-11-20. Gilt für die Produktion auf `www.immonationgmbh.de` (Hetzner, ein
+Container aus dem `Dockerfile`, Deployment über den Site-Service im Cockpit-Kundenpanel).
+Die Demo `immonationgmbh.sites.atondix.de` läuft auf demselben Weg.
+
+Die Website hält **keine eigenen Daten**: Anfragen liegen in onOffice, Mails im Postfach
+`info@immonations.de`. Der Container ist zustandslos. Gesichert werden muss deshalb nur, was
+ihn wiederherstellbar macht (Abschnitt 5).
+
+## 1. Umgebungsvariablen (vor dem ersten Start)
+
+Vorlage: `.env.example`. Fehlt eine Pflichtvariable, schreibt der Server beim Start eine
+Zeile `[config] NAME: …` ins Log, und `/api/health` meldet `configComplete: false`.
+
+| Variable | Pflicht | Wert / Herkunft |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | ja | `https://www.immonationgmbh.de` — ohne Schrägstrich am Ende. Steuert Canonical, Sitemap und OG-Bilder. **Muss schon beim Build gesetzt sein** (`NEXT_PUBLIC_*` wird eingebacken). |
+| `ONOFFICE_API_TOKEN`, `ONOFFICE_API_SECRET` | ja | onOffice → Extras → Einstellungen → API-User. Ohne sie antwortet jedes Formular mit 503. |
+| `ALTCHA_HMAC_SECRET` | ja | `openssl rand -hex 32`, einmal erzeugen und behalten. |
+| `LEAD_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD` (`_FROM`) | ja | SMTP des Postfachs `info@immonations.de`; Port 465 (TLS) oder 587 (STARTTLS). |
+| `LEAD_MAIL_TO` | nein | Standard ist die Impressums-Adresse. |
+| `OPENROUTER_API_KEY` | ja, solange `/ki` online ist | Zusätzlich im OpenRouter-Dashboard ein **Ausgabenlimit** setzen. |
+| `TRUST_PROXY` | ja, nach Prüfung | `true` erst, wenn Abschnitt 2 erfüllt ist. |
+| `GOOGLE_BUSINESS_*` | nein | Erst nach Freigabe der Business-Profile-API; bis dahin kuratierte Bewertungen. |
+
+Secrets nur im Site-Service hinterlegen, nie im Repository oder in Tickets.
+
+## 2. Reverse-Proxy
+
+Der Container lauscht auf Port 3000. Der Proxy davor muss:
+
+1. **`X-Real-IP` überschreiben**, nicht durchreichen. nginx: `proxy_set_header X-Real-IP $remote_addr;`
+   Traefik/Caddy setzen den Header ebenfalls nur, wenn er nicht vom Client übernommen wird — prüfen.
+2. **Port 3000 nicht öffentlich erreichbar** machen (nur im Docker-Netz oder an `127.0.0.1` gebunden).
+3. `Host` bzw. `X-Forwarded-Host` korrekt setzen — die Formulare vergleichen `Origin` mit dem Host.
+4. HTTP → HTTPS und `immonationgmbh.de` → `www.immonationgmbh.de` per 301 umleiten.
+
+Erst wenn 1 und 2 stimmen: `TRUST_PROXY=true`. Dann gilt das Limit von 5 Formularen je
+Besucher und 10 Minuten; vorher teilen sich alle Besucher 60 je Formular und 10 Minuten.
+
+Prüfen von außen: `curl -sI https://www.immonationgmbh.de:3000/` muss scheitern.
+
+## 3. Server-Logs: höchstens 14 Tage
+
+Die Datenschutzerklärung sagt: Server-Protokolle (IP, Zeitpunkt, Seite) werden nach
+14 Tagen gelöscht. Das muss auf dem Host eingestellt sein, für **Proxy und Container**:
+
+- **nginx**: `/etc/logrotate.d/nginx` → `daily`, `rotate 14`, `maxage 14`, `compress`, `missingok`.
+- **Docker** (`json-file`) kennt kein Höchstalter, nur Größe. Entweder in `/etc/docker/daemon.json`
+  auf `journald` umstellen und in `/etc/systemd/journald.conf` `MaxRetentionSec=14day` setzen,
+  oder `json-file` mit `max-size`/`max-file` so klein wählen, dass 14 Tage nie überschritten
+  werden, und das stichprobenartig prüfen.
+
+Die App selbst protokolliert keine Kontaktdaten: Fehlerzeilen nennen nur die Art der
+Anfrage (`kind`) und den Fehlertext von onOffice bzw. SMTP.
+
+## 4. Überwachung und Alarm
+
+| Was | Wie | Wer reagiert |
+|---|---|---|
+| Erreichbarkeit | Uptime-Monitor (z. B. UptimeRobot, Hetzner-Monitoring) auf `https://www.immonationgmbh.de/api/health`, Intervall 5 min, Alarm bei 2 Fehlschlägen | technischer Betreuer (atondix) |
+| Konfiguration | Derselbe Monitor mit Schlüsselwort-Prüfung auf `"configComplete":true` | technischer Betreuer |
+| Container | Docker-`HEALTHCHECK` (im `Dockerfile`) markiert den Container `unhealthy`; der Site-Service bzw. `restart: unless-stopped` startet neu | automatisch |
+| Formularfehler | Log-Zeilen `Lead failed`, `Lead rejected`, `Lead mail failed` — täglich sichten oder per Log-Alarm melden | technischer Betreuer, bei onOffice-Störung Rückmeldung an Immonation |
+| KI-Kosten | Ausgabenlimit und E-Mail-Warnung im OpenRouter-Dashboard | technischer Betreuer |
+
+Eine Fehlertracking-Plattform (Sentry o. ä.) ist bewusst **nicht** eingebaut: Sie wäre ein
+weiterer Auftragsverarbeiter mit eigener AVV und eigenem Absatz in der Datenschutzerklärung.
+Für ein Formular-Backend mit wenigen Anfragen am Tag reichen Log und Uptime-Monitor.
+
+## 5. Sicherung und Wiederherstellung
+
+- **Code**: GitHub `atondix-projects/immonations-website`, Branch `main`. Jeder Release ist ein
+  Merge-Commit; seine SHA notieren (Abschnitt 7).
+- **Medien**: Alles, was ausgeliefert wird, liegt unter `public/` im Repository. Die
+  Originalbibliothek `assets/` ist nicht im Repository — dauerhafte Ablage ist ein offener
+  Punkt in `TODO.md`.
+- **Secrets**: Kopie der Umgebungsvariablen im Passwortmanager des Betreuers, nicht auf dem Server allein.
+- **Anfragen**: liegen in onOffice (dort gesichert) und im Postfach. Die Website hat keine Datenbank.
+
+## 6. Rollback
+
+1. Im Cockpit-Kundenpanel den Site-Service auf die **vorherige Release-SHA** stellen und neu
+   deployen — oder auf GitHub den Merge-Commit per `git revert -m 1 <sha>` zurücknehmen und
+   `main` neu deployen.
+2. `node scripts/smoke-test.mjs https://www.immonationgmbh.de` muss danach grün sein.
+3. Ursache im Repository beheben, nicht auf dem Server.
+
+## 7. Release-Ablauf
+
+1. CI auf `main` grün (Lint, Format, Typen, Contract-Tests, Build, Playwright).
+2. Abschnitte 1–3 auf dem Host erledigt.
+3. Deployment im Cockpit; SHA notieren.
+4. `node scripts/smoke-test.mjs https://www.immonationgmbh.de` — alle Prüfungen grün.
+5. Je Formular eine **markierte Testanfrage** („TEST – bitte löschen“) senden: Kontakt,
+   Erstgespräch, Bewertung, Suchauftrag, Neubau, Handbuch, Downloads, Tippgeber. Eingang in
+   onOffice **und** im Postfach prüfen, danach die Testdatensätze in onOffice löschen.
+6. KI-Assistent auf `/de/ki` mit einer Frage testen.
+7. Search Console und Bing Webmaster: Sitemap einreichen, Domain-Umzug melden.
+8. Weiterleitungen der Altseite stichprobenartig prüfen (`docs/seo/weiterleitungen-altseite.csv`).
+
+## 8. Störung und Datenpanne
+
+- **Formulare liefern Fehler**: Log nach `Lead failed` durchsuchen. onOffice nicht erreichbar →
+  Immonation informieren; Besucher sehen eine Fehlermeldung mit der Bitte, es erneut zu
+  versuchen oder anzurufen. Was als „angekommen“ bestätigt wurde, liegt in onOffice.
+- **Seite nicht erreichbar**: Container-Status und Log prüfen, sonst Rollback (Abschnitt 6).
+- **Verdacht auf Datenpanne** (z. B. offengelegte Secrets, fremder Zugriff): Secrets sofort
+  wechseln (onOffice-API-User, SMTP-Passwort, `ALTCHA_HMAC_SECRET`, OpenRouter-Key), Immonation
+  als Verantwortlichen informieren. Meldung an das BayLDA **binnen 72 Stunden** nach
+  Bekanntwerden (Art. 33 DSGVO) entscheidet Immonation; der Betreuer liefert Zeitpunkt,
+  betroffene Systeme und Maßnahmen.

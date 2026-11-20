@@ -125,23 +125,19 @@ export default async function JobPage({ params }: { params: Params }) {
       <section className="border-border bg-muted/45 border-y py-8">
         <div className={`${CONTAINER} flex flex-wrap items-center justify-between gap-6`}>
           <dl className="flex flex-wrap gap-x-10 gap-y-4 text-[15px]">
-            <div className="flex items-start gap-3">
-              <Briefcase className="text-primary mt-0.5 size-5 shrink-0" aria-hidden="true" />
-              <div>
-                <dt className="text-muted-foreground text-xs font-semibold tracking-[0.12em] uppercase">
-                  {t('detail.employment')}
-                </dt>
-                <dd className="mt-1 font-medium">{copy.employment}</dd>
-              </div>
+            <div>
+              <dt className="text-muted-foreground flex items-center gap-3 text-xs font-semibold tracking-[0.12em] uppercase">
+                <Briefcase className="text-primary size-5 shrink-0" aria-hidden="true" />
+                {t('detail.employment')}
+              </dt>
+              <dd className="mt-1 pl-8 font-medium">{copy.employment}</dd>
             </div>
-            <div className="flex items-start gap-3">
-              <MapPin className="text-primary mt-0.5 size-5 shrink-0" aria-hidden="true" />
-              <div>
-                <dt className="text-muted-foreground text-xs font-semibold tracking-[0.12em] uppercase">
-                  {t('detail.location')}
-                </dt>
-                <dd className="mt-1 font-medium">{t('detail.locationValue')}</dd>
-              </div>
+            <div>
+              <dt className="text-muted-foreground flex items-center gap-3 text-xs font-semibold tracking-[0.12em] uppercase">
+                <MapPin className="text-primary size-5 shrink-0" aria-hidden="true" />
+                {t('detail.location')}
+              </dt>
+              <dd className="mt-1 pl-8 font-medium">{t('detail.locationValue')}</dd>
             </div>
           </dl>
           {open ? (

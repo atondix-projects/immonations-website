@@ -17,6 +17,7 @@
  */
 
 import type { VideoCaptionTrack } from '@/components/site/video-dialog'
+import { germanCaptionsFor } from './caption-tracks'
 
 export const TSV_SOURCE_URL =
   'https://www.la-zirndorf.de/index.php/848-immonation-gmbh-wird-neuer-starker-partner'
@@ -188,15 +189,16 @@ export type TsvVideo = {
    */
   caption: { de: string; en: string }
   /**
-   * Untertitelspuren. Beide Filme laufen mit Ton; die WebVTT-Dateien stehen noch
-   * aus. Ein Eintrag hier genügt, sobald eine Datei vorliegt — siehe
-   * `VideoCaptionTrack` in `components/site/video-dialog`.
+   * Untertitelspuren. Das Feedback-Video von Marcus Grun hat seit 2026-11-20 eine
+   * deutsche Spur; der Sponsoringvertrag-Film enthält keine Sprache, die untertitelt
+   * werden müsste.
    */
   captions?: readonly VideoCaptionTrack[]
 }
 
 export const TSV_FEEDBACK_VIDEO: TsvVideo = {
   src: '/videos/engagement/tsv-marcus-grun-feedback.mp4',
+  captions: germanCaptionsFor('/videos/engagement/tsv-marcus-grun-feedback.mp4'),
   poster: '/images/engagement/tsv-marcus-grun-still.webp',
   width: 1080,
   height: 1920,

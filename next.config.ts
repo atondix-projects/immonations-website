@@ -101,6 +101,14 @@ const nextConfig: NextConfig = {
   experimental: { globalNotFound: true },
   async headers() {
     return [
+      // Unhashed media: cache for a day, then revalidate by ETag in the background. Listed
+      // first so the immutable rules below (hashed or versioned paths) override them.
+      ...['/videos/:path*', '/images/:path*'].map((source) => ({
+        source,
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' },
+        ],
+      })),
       {
         source: '/images/references/:reference/cover-:width-:hash.avif',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],

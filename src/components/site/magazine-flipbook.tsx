@@ -247,7 +247,7 @@ export function MagazineFlipbook({
 
       <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
         <span className="text-muted-foreground text-sm tabular-nums">{progressLabel}</span>
-        <div className="flex flex-wrap justify-center gap-[7px] max-lg:gap-[36px]">
+        <div className="flex flex-wrap justify-center gap-4 max-lg:gap-[36px]">
           {spreads.map((spread, index) => (
             <button
               key={`${spread[0] ?? 'cover'}-${spread[1] ?? 'back'}-${index}`}
