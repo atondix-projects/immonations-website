@@ -15,8 +15,9 @@ publication gates; they are evidence, not parallel backlogs.
   aus onOffice in der Übersicht öffnen und Details, Bilder und Anfrageweg prüfen.
 - [ ] Website-Anfragen demonstrieren. Kontaktformular, Ablage in onOffice und Atondix-Audit-Mail
   wurden mit markierten Testdaten bereits geprüft. Beim Termin das Routing erklären und gemeinsam
-  festlegen, welche weiteren Formulartypen vor dem Release einzeln getestet werden. Staging sendet
-  bei solchen Tests keine Benachrichtigungen an Immonations.
+  festlegen, welche weiteren Formulartypen vor dem Release einzeln getestet werden. Die öffentliche
+  Staging-Seite benachrichtigt Immonations bei regulären Anfragen. Für Tests ohne diese Mail
+  eine isolierte Instanz mit freigegebenen Testempfängern verwenden.
 - [ ] KI-Assistent und Rückruf in DE/EN vorführen. Der Rückruf übermittelt die Formulardaten.
   Festlegen, wer Rückrufe übernimmt und wer die Qualität der KI-Antworten betreut.
 - [ ] Handbuchablauf abnehmen: PDF, Mailtext, zuständiges Immonations-Postfach und
@@ -395,8 +396,9 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   The remaining form-by-form checks are listed above.
 - [ ] **Activate and verify lead mails.** Resend SMTP sends internal reference notifications
   after onOffice accepts the lead. Production recipients are Immonations (`LEAD_MAIL_TO`)
-  and Atondix (`LEAD_AUDIT_MAIL_TO`). On staging both recipient variables must point to
-  approved test or Atondix addresses. The valuation PDF is attached to the onOffice record.
+  and Atondix (`LEAD_AUDIT_MAIL_TO`). Public staging currently uses the same recipient routing.
+  For tests without notification to Immonations, use approved test destinations in an isolated
+  staging instance. The valuation PDF is attached to the onOffice record.
 - [ ] **Live Google reviews via Business Profile API** (found 2026-11-17). API access requested
   2026-11-17 (request 6-1069000042352, Google quotes 7–10 business days); refresh token and OAuth
   client are in `.env.local`. After approval: fetch `GOOGLE_BUSINESS_ACCOUNT_ID`, verify the first
