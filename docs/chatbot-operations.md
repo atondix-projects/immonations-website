@@ -77,7 +77,16 @@ allow visitors to check answers.
 
 Logs contain only event, category and latency. No transcript database, local
 storage history, analytics event, prompt logging or raw diagnostic logging is
-introduced. Proxy infrastructure may have its own access logs; review those
+introduced.
+
+The footer button "Rückruf anfordern" opens a callback form inside the panel
+(`chat-callback-form.tsx`). It is a plain form outside the model: name, phone or
+e-mail, an optional message and consent post to `/api/chat-lead`, which runs the
+same guard (`readGuardedJson`, ALTCHA, honeypot, rate limit) and delivery
+(`deliverLead`: onOffice, then the team mail) as the other forms, marked
+`Kennzeichnung: KI-ASSISTENT`. The conversation is never sent with it (owner
+decision 2026-11-21, "ohne Verlauf"), and the model never sees the contact data.
+The chat stays intact while the form is open. Proxy infrastructure may have its own access logs; review those
 separately. Provider ZDR and data-collection policies are enforced per call.
 
 The desktop assistant is a modeless corner panel so visitors can continue reading
