@@ -230,3 +230,56 @@ for (const reduced of [false, true]) {
     })
   })
 }
+
+test('callback request inside the assistant sends only the form, never the conversation', async ({
+  page,
+}) => {
+  await page.addInitScript(() => localStorage.setItem('immonation.consent.v1', 'necessary'))
+  await page.route('**/api/chat', (route) =>
+    route.fulfill({ json: { ok: true, answer: 'Unser Team ruft gern zurück.', sources: [] } }),
+  )
+  let lead: Record<string, unknown> | null = null
+  await page.route('**/api/chat-lead', async (route) => {
+    lead = route.request().postDataJSON()
+    await route.fulfill({ status: 201, json: { ok: true, receiptId: '4712' } })
+  })
+  await page.goto('/de')
+  await page.getByRole('button', { name: 'Hilfe öffnen' }).hover()
+  await page.getByRole('button', { name: 'Immonation KI-Assistent öffnen' }).click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('textbox').fill('Mein Haus in der Musterstraße 3 – wer ruft mich an?')
+  await dialog.getByRole('button', { name: 'Senden', exact: true }).click()
+  await expect(dialog.getByRole('log')).toContainText('ruft gern zurück')
+
+  const open = dialog.getByRole('button', { name: 'Rückruf anfordern' })
+  await open.click()
+  const form = dialog.getByRole('form', { name: 'Rückruf anfordern' })
+  await expect(form.getByRole('heading', { name: 'Rückruf anfordern' })).toBeFocused()
+  await form.getByLabel('Ihr Name').fill('Anna Bauer')
+  await form.getByLabel('Ich stimme der Verarbeitung').check()
+  // Phone or e-mail is required; the form says so before anything is sent.
+  await form.getByRole('button', { name: 'Rückruf anfordern' }).click()
+  await expect(form.getByRole('alert')).toContainText('Telefonnummer oder eine E-Mail-Adresse')
+  await expect(form.getByLabel('Telefon')).toBeFocused()
+  expect(lead).toBeNull()
+  await form.getByLabel('Telefon').fill('0911 1234567')
+  await form.getByLabel('Worum geht es?').fill('Bitte vormittags.')
+  await form.getByRole('button', { name: 'Rückruf anfordern' }).click()
+  await expect(dialog.getByRole('status')).toContainText('Danke, wir melden uns.')
+  expect(lead).toMatchObject({
+    locale: 'de',
+    name: 'Anna Bauer',
+    phone: '0911 1234567',
+    email: '',
+    message: 'Bitte vormittags.',
+    privacy: true,
+  })
+  expect(lead).not.toHaveProperty('messages')
+  expect(JSON.stringify(lead)).not.toContain('Musterstraße')
+  await page.screenshot({ path: 'output/playwright/chat-callback-sent.png' })
+
+  // The conversation is still there afterwards.
+  await dialog.getByRole('button', { name: 'Zurück zum Assistenten' }).click()
+  await expect(dialog.getByRole('log')).toContainText('ruft gern zurück')
+  await expect(open).toBeFocused()
+})

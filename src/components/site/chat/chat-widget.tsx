@@ -1,11 +1,12 @@
 'use client'
 
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode, type RefObject } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Send, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Phone, Send, X } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link, usePathname } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
 import { ImmonationMark } from '@/components/site/brand/immonation-mark'
+import { ChatCallbackForm } from '@/components/site/chat/chat-callback-form'
 import { useConsentChoice, useIsHydrated } from '@/components/site/consent/use-consent'
 import type { ChatMessage, ChatSource } from '@/lib/chat/types'
 import { cn } from '@/lib/utils'
@@ -43,10 +44,13 @@ export function ChatWidget({
   const start = useRef<HTMLButtonElement>(null)
   const input = useRef<HTMLTextAreaElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
+  const callbackButton = useRef<HTMLButtonElement>(null)
   const pending = useRef<AbortController | null>(null)
   const [open, setOpen] = useState(false)
   const [started, setStarted] = useState(false)
   const [confirmLeave, setConfirmLeave] = useState(false)
+  // The callback form sits on top of the start screen or the chat; both stay as they were.
+  const [callback, setCallback] = useState(false)
   const [messages, setMessages] = useState<DisplayMessage[]>([])
   const [draft, setDraft] = useState('')
   const [busy, setBusy] = useState(false)
@@ -66,6 +70,7 @@ export function ChatWidget({
       open: (view = 'start', question) => {
         setStarted(view === 'chat')
         setConfirmLeave(false)
+        setCallback(false)
         if (view === 'chat' && question?.trim()) ask(question)
         if (window.matchMedia('(min-width: 640px)').matches) {
           dialog.current?.show()
@@ -226,6 +231,7 @@ export function ChatWidget({
           if (event.target !== event.currentTarget) return
           setOpen(false)
           setConfirmLeave(false)
+          setCallback(false)
           onOpenChange?.(false)
           returnFocusRef.current?.focus()
         }}
@@ -266,7 +272,14 @@ export function ChatWidget({
               <X className="size-5" aria-hidden="true" />
             </Button>
           </header>
-          {!started ? (
+          {callback ? (
+            <ChatCallbackForm
+              onBack={() => {
+                setCallback(false)
+                requestAnimationFrame(() => callbackButton.current?.focus())
+              }}
+            />
+          ) : !started ? (
             <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-6">
               <div className="my-auto">
                 <p className="max-w-[16ch] font-serif text-[30px] leading-[1.15] font-medium tracking-[-0.02em] text-balance">
@@ -540,13 +553,19 @@ export function ChatWidget({
             </>
           )}
           <footer className="flex shrink-0 items-center justify-between gap-2 border-t border-neutral-200 px-4 text-xs">
-            <Link
-              href="/contact"
-              className="text-brand-700 inline-flex min-h-11 items-center gap-1.5 hover:underline"
+            <button
+              ref={callbackButton}
+              type="button"
+              onClick={() => {
+                setConfirmLeave(false)
+                setCallback(true)
+              }}
+              disabled={callback}
+              className="text-brand-700 inline-flex min-h-11 items-center gap-1.5 hover:underline disabled:text-neutral-500 disabled:no-underline"
             >
-              {t('contact')}
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </Link>
+              <Phone className="size-3.5" aria-hidden="true" />
+              {t('callbackOpen')}
+            </button>
             <Link
               href="/appointment"
               className="hover:text-brand-700 inline-flex min-h-11 items-center gap-1.5 text-neutral-700 hover:underline"

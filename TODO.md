@@ -693,14 +693,12 @@ each one has to ship before launch is to be decided before launch (owner).
   - Prerequisites decided 2026-11-20: retention (3 years, `LegalPrivacy`), recipient
     (`info@immonations.de` + onOffice) and response wording ("zeitnah"). Failure recovery and
     logging now match the other forms (`deliverLead`).
-  - Still to build: a contact step inside the chat that is a plain form outside the model
-    (name, phone/email, consent checkbox, ALTCHA), posting through `readGuardedJson` and
-    `deliverLead` with its own `Kennzeichnung` (e.g. `KI-ASSISTENT`); e2e test. `LegalPrivacy`
-    (KI section) currently says the assistant "erstellt keine Kontakte in onOffice" — that
-    sentence must change in DE and EN when this ships.
-  - Still to decide (owner): whether a short chat summary goes to onOffice with the lead — if
-    yes, `LegalPrivacy` (KI section) and `docs/chatbot-operations.md` ("no transcript
-    database") must change; who escalates to a human and who owns answer quality.
+  - [x] Contact step inside the chat (2026-11-21): "Rückruf anfordern" in the panel footer opens
+    a plain form outside the model (name, phone or e-mail, optional message, consent, ALTCHA)
+    posting to `/api/chat-lead` (`readGuardedJson` + `deliverLead`, `Kennzeichnung: KI-ASSISTENT`).
+    Decided "ohne Verlauf": no transcript or summary is sent. `LegalPrivacy` (KI section, DE + EN)
+    and `docs/chatbot-operations.md` updated; contract tests and an e2e test cover it.
+  - Still to decide (owner): who escalates to a human and who owns answer quality.
   - Live prerequisites: onOffice credentials, `OPENROUTER_API_KEY` and a spending cap.
 - [ ] **Build the market heatmap, gated on a sample threshold.** Render only districts whose
   sample count clears a stated minimum; grey out the rest and name the threshold on the page,

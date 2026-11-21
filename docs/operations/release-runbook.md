@@ -97,7 +97,8 @@ Für ein Formular-Backend mit wenigen Anfragen am Tag reichen Log und Uptime-Mon
 4. `node scripts/smoke-test.mjs https://www.immonationgmbh.de` — alle Prüfungen grün.
    Gegen die Demo schlägt die Seitenprüfung absichtlich fehl: Sie sendet `X-Robots-Tag: noindex`.
 5. Je Formular eine **markierte Testanfrage** („TEST – bitte löschen“) senden: Kontakt,
-   Erstgespräch, Bewertung, Suchauftrag, Neubau, Handbuch, Downloads, Tippgeber. Eingang in
+   Erstgespräch, Bewertung, Suchauftrag, Neubau, Handbuch, Downloads, Tippgeber, KI-Assistent
+   („Rückruf anfordern“, Kennzeichnung `KI-ASSISTENT`). Eingang in
    onOffice **und** im Postfach prüfen, danach die Testdatensätze in onOffice löschen.
 6. KI-Assistent auf `/de/ki` mit einer Frage testen.
 7. Search Console und Bing Webmaster: Sitemap einreichen, Domain-Umzug melden.

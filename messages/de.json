@@ -1284,7 +1284,7 @@
       {
         "heading": "KI-Assistent (OpenRouter)",
         "paragraphs": [
-          "Der freiwillige Immonation KI-Assistent sendet erst nach Auswahl von „Chat starten“ und Absenden einer Frage die Frage, einen begrenzten Gesprächsverlauf, die Sprache, die aufgerufene Seite und passende Website- bzw. Angebotsauszüge über unseren Server an OpenRouter und den dort eingesetzten KI-Anbieter. Geben Sie keine vertraulichen Informationen, personenbezogenen Kontaktdaten oder Zugangsdaten ein. Der Assistent erstellt keine Kontakte in onOffice und bucht keine Termine.",
+          "Der freiwillige Immonation KI-Assistent sendet erst nach Auswahl von „Chat starten“ und Absenden einer Frage die Frage, einen begrenzten Gesprächsverlauf, die Sprache, die aufgerufene Seite und passende Website- bzw. Angebotsauszüge über unseren Server an OpenRouter und den dort eingesetzten KI-Anbieter. Geben Sie keine vertraulichen Informationen, personenbezogenen Kontaktdaten oder Zugangsdaten ein. Der Assistent bucht keine Termine. Über „Rückruf anfordern“ können Sie im Assistenten ein eigenes Kontaktformular absenden: Name, Telefon oder E-Mail und optional eine kurze Nachricht gehen wie bei unseren anderen Formularen an onOffice und an unser Postfach. Ihr Chatverlauf wird dabei nicht übermittelt, und der KI-Dienst erhält diese Angaben nicht.",
           "Der Gesprächsverlauf wird nur im Arbeitsspeicher des geöffneten Tabs gehalten. Er wird beim Neuladen oder Löschen entfernt; unsere Anwendung speichert keine Gesprächsprotokolle und schreibt keine Nachrichteninhalte in Betriebslogs. Für Missbrauchsschutz werden begrenzte Zähler im Serverspeicher geführt; eine vom vertrauenswürdigen Reverse Proxy übermittelte IP-Adresse kann dafür bis zu einer Minute verwendet werden. Ohne diese Konfiguration gilt ein gemeinsames Limit.",
           "Rechtsgrundlage ist Ihre Einwilligung, die Sie mit „Chat starten“ erteilen und jederzeit widerrufen können, indem Sie den Chat schließen und nicht weiter nutzen (Art. 6 Abs. 1 lit. a DSGVO). OpenRouter, Inc. hat ihren Sitz in den USA, und je nach Modell verarbeitet ein weiterer KI-Anbieter die Anfrage, auch außerhalb der EU; eine Übermittlung in die USA oder andere Drittländer ist deshalb nicht ausgeschlossen (Art. 49 Abs. 1 lit. a DSGVO). Bei jeder Anfrage schließen wir Anbieter aus, die Eingaben speichern (Zero Data Retention), und untersagen die Verwendung für Trainingszwecke. Steht kein solcher Anbieter zur Verfügung, wird die Anfrage nicht ausgeführt."
         ]
@@ -6044,13 +6044,12 @@
     "leaveConfirm": "Chat beenden",
     "leaveCancel": "Weiter chatten",
     "send": "Senden",
-    "contact": "Mit dem Team sprechen",
     "appointment": "Termin vereinbaren",
     "errors": {
       "limited": "Das Anfragelimit wurde erreicht. Bitte versuchen Sie es später oder kontaktieren Sie unser Team.",
       "timeout": "Die Antwort dauert zu lange. Bitte versuchen Sie es erneut oder kontaktieren Sie unser Team.",
       "invalid": "Diese Anfrage kann nicht verarbeitet werden. Bitte verwenden Sie eine kurze Frage ohne vertrauliche Angaben.",
-      "unavailable": "Der Assistent ist momentan nicht verfügbar. Unser Team hilft Ihnen über das Kontaktformular weiter."
+      "unavailable": "Der Assistent ist momentan nicht verfügbar. Über „Rückruf anfordern“ meldet sich unser Team bei Ihnen."
     },
     "propertyGreeting": "Passt diese Immobilie zu Ihnen?",
     "propertyHelp": "Fragen Sie nach den Besonderheiten, den Eckdaten oder einer Besichtigung.",
@@ -6060,7 +6059,29 @@
     "placeholder": "Was möchten Sie wissen?",
     "propertyPlaceholder": "Ihre Frage zu dieser Immobilie …",
     "inputHint": "Enter zum Senden",
-    "answerNote": "KI-Antworten können Fehler enthalten."
+    "answerNote": "KI-Antworten können Fehler enthalten.",
+    "callbackOpen": "Rückruf anfordern",
+    "callback": {
+      "title": "Rückruf anfordern",
+      "text": "Hinterlassen Sie Ihre Nummer oder E-Mail-Adresse. Unser Team meldet sich zeitnah persönlich bei Ihnen.",
+      "name": "Ihr Name",
+      "reach": "So erreichen wir Sie",
+      "reachHint": "Telefon oder E-Mail genügt.",
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "reachError": "Bitte geben Sie eine Telefonnummer oder eine E-Mail-Adresse an.",
+      "message": "Worum geht es? (optional)",
+      "noTranscript": "Ihr Chatverlauf wird nicht mitgeschickt. Unser Team sieht nur, was Sie hier eintragen.",
+      "consent": "Ich stimme der Verarbeitung meiner Angaben gemäß der <link>Datenschutzerklärung</link> zu.",
+      "submit": "Rückruf anfordern",
+      "submitting": "Wird gesendet …",
+      "error": "Das hat leider nicht geklappt. Bitte versuchen Sie es erneut oder rufen Sie uns direkt an.",
+      "limited": "Gerade sind zu viele Anfragen eingegangen. Bitte versuchen Sie es in einigen Minuten erneut oder rufen Sie uns an.",
+      "back": "Zurück",
+      "sentTitle": "Danke, wir melden uns.",
+      "sentText": "Ihre Anfrage ist bei uns angekommen. Wir melden uns zeitnah persönlich bei Ihnen.",
+      "backToChat": "Zurück zum Assistenten"
+    }
   },
   "SiteTour": {
     "eyebrow": "Website-Tour",
