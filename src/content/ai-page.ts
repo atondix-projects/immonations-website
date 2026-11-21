@@ -103,7 +103,7 @@ const COPY: Record<'de' | 'en', AiPageCopy> = {
     },
     handover: {
       title: 'Vom Chat zum persönlichen Gespräch',
-      text: 'Wenn Ihre Frage konkreter wird, übergibt die KI an unser Team – mit Ihrem Einverständnis inklusive Gesprächsverlauf, damit Sie nichts doppelt erklären müssen.',
+      text: 'Wenn Sie einen Rückruf anfordern, erhält unser Team nur Ihre Angaben aus dem Rückrufformular.',
       link: { label: 'Alle häufigen Fragen im FAQ', href: '/faq' },
     },
   },
@@ -160,7 +160,7 @@ const COPY: Record<'de' | 'en', AiPageCopy> = {
     },
     handover: {
       title: 'From chat to a personal conversation',
-      text: 'When your question becomes more specific, the AI hands over to our team – with your consent including the conversation history, so you do not have to explain anything twice.',
+      text: 'When you request a callback, our team receives only the details you provide in the callback form.',
       link: { label: 'All frequently asked questions in the FAQ', href: '/faq' },
     },
   },
