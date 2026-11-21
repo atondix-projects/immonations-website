@@ -36,6 +36,11 @@ export type EstateListing = {
 export type LeadKind =
   'contact' | 'valuation' | 'search-request' | 'referral' | 'handbook' | 'download'
 
+export type OnOfficeLeadAttachment = {
+  readonly filename: string
+  readonly content: Uint8Array
+}
+
 export type OnOfficeLeadInput = {
   kind: LeadKind
   reference?: string
@@ -46,6 +51,7 @@ export type OnOfficeLeadInput = {
   consent: Readonly<Record<string, boolean>>
   /** Seite, Referrer und UTM-Parameter — vom Server geprüft (`parseLeadSource`). */
   source?: LeadSource
+  attachment?: OnOfficeLeadAttachment
 }
 
 export type LeadReceipt = {

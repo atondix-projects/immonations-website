@@ -212,4 +212,94 @@ describe('onOffice provider contract', () => {
       },
     ])
   })
+
+  it('uploads a document in two steps and links it to the created contact', async () => {
+    const success = (records: unknown[]) =>
+      Response.json({
+        status: { errorcode: 0 },
+        response: { results: [{ status: { errorcode: 0 }, data: { records } }] },
+      })
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(success([{ id: 181 }]))
+      .mockResolvedValueOnce(success([{ id: 0, elements: { tmpUploadId: 'temporary-id' } }]))
+      .mockResolvedValueOnce(success([{ id: 0, elements: { fileId: '381' } }]))
+    const provider = new OnOfficeApiProvider(
+      { token: 'token', secret: 'secret', apiUrl: 'https://api.onoffice.de/api/stable/api.php' },
+      fetcher,
+    )
+    const content = new TextEncoder().encode('%PDF-1.7')
+    const filename = 'Bewertungsanfrage-Test.pdf'
+
+    await expect(
+      provider.submitLead({
+        kind: 'valuation',
+        locale: 'de',
+        address: { Name: 'Test' },
+        notes: {},
+        consent: { contact: true },
+        attachment: { filename, content },
+      }),
+    ).resolves.toEqual({ provider: 'onoffice', recordId: '181' })
+    const [create, upload, attach] = fetcher.mock.calls.map(
+      ([, options]) => JSON.parse(String(options?.body)).request.actions[0],
+    )
+    expect(create.resourcetype).toBe('address')
+    expect(upload).toMatchObject({
+      actionid: 'urn:onoffice-de-ns:smart:2.5:smartml:action:do',
+      resourceid: null,
+      resourcetype: 'uploadfile',
+    })
+    expect(upload.parameters).toEqual({ data: Buffer.from(content).toString('base64') })
+    expect(attach).toMatchObject({
+      actionid: upload.actionid,
+      resourceid: null,
+      resourcetype: 'uploadfile',
+    })
+    expect(attach.parameters).toEqual({
+      module: 'address',
+      relatedRecordId: 181,
+      file: filename,
+      tmpUploadId: 'temporary-id',
+    })
+  })
+
+  it('keeps the recorded lead when document upload fails', async () => {
+    const errorLog = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    try {
+      const fetcher = vi
+        .fn<typeof fetch>()
+        .mockResolvedValueOnce(
+          Response.json({
+            response: { results: [{ status: { errorcode: 0 }, data: { records: [{ id: 181 }] } }] },
+          }),
+        )
+        .mockRejectedValueOnce(new Error('upload failed for customer@example.test'))
+      const provider = new OnOfficeApiProvider(
+        { token: 'token', secret: 'secret', apiUrl: 'https://api.onoffice.de/api/stable/api.php' },
+        fetcher,
+      )
+
+      await expect(
+        provider.submitLead({
+          kind: 'valuation',
+          locale: 'de',
+          reference: 'website-reference',
+          address: { Name: 'Test' },
+          notes: {},
+          consent: { contact: true },
+          attachment: { filename: 'Bewertungsanfrage-Test.pdf', content: new Uint8Array([1]) },
+        }),
+      ).resolves.toEqual({ provider: 'onoffice', recordId: '181' })
+      expect(fetcher).toHaveBeenCalledTimes(2)
+      expect(errorLog).toHaveBeenCalledExactlyOnceWith(
+        'Lead attachment failed: onOffice PDF upload',
+        {
+          reference: 'website-reference',
+        },
+      )
+    } finally {
+      errorLog.mockRestore()
+    }
+  })
 })

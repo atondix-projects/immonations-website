@@ -169,8 +169,7 @@ describe('lead SMTP transport', () => {
     )
     const mail = buildLeadNotice({
       reference: '682eb218-0e7c-48b8-8b58-47c4fc845d20',
-      channel: 'immonation',
-      to: 'team@example.test',
+      to: 'audit@example.test',
     })
     await mailer?.send(mail)
     expect(sendMail).toHaveBeenCalledExactlyOnceWith({ ...mail, from })
@@ -202,7 +201,7 @@ describe('lead delivery', () => {
     )
   }
 
-  it('sends two reference-only notices and keeps the inquiry in onOffice', async () => {
+  it('sends the inquiry to Immonations and only billing reference data to Atondix', async () => {
     const target = provider()
     const { mailer, sent } = recordingMailer()
     const response = await handleContact(
@@ -231,12 +230,21 @@ describe('lead delivery', () => {
       notes: { Nachricht: 'Bitte rufen Sie mich zurück.' },
       source: { utmSource: 'google' },
     })
-    expect(sent).toEqual([
-      {
-        to: 'team@example.test',
-        subject: 'Neue Anfrage in onOffice',
-        text: 'Neue Anfrage in onOffice\n\nReferenz: ' + reference + '\n',
-      },
+    expect(sent[0]).toMatchObject({ to: 'team@example.test', subject: 'Neue Anfrage in onOffice' })
+    expect(sent[0]?.text).toEqual(expect.stringContaining('Formular: Kontaktanfrage'))
+    for (const line of [
+      `Referenz: ${reference}`,
+      'Name: Anna Bauer',
+      'E-Mail: anna@example.de',
+      'Telefon: 0911 1234567',
+      'Nachricht: Bitte rufen Sie mich zurück.',
+      'Kontaktaufnahme: Ja',
+      'Seite: /de/immobilienbewertung',
+      'utm_source: google',
+    ]) {
+      expect(sent[0]?.text).toContain(line)
+    }
+    expect(sent.slice(1)).toEqual([
       {
         to: 'audit@example.test',
         subject: 'Neue Website-Anfrage',
@@ -244,6 +252,29 @@ describe('lead delivery', () => {
       },
     ])
     expect(vi.mocked(console.info).mock.calls.flat()).toEqual(events(reference))
+  })
+
+  it('sends only the audit notice when both channels name the same mailbox', async () => {
+    vi.stubEnv('LEAD_MAIL_TO', 'AUDIT@example.test')
+    const target = provider()
+    const { mailer, sent } = recordingMailer()
+    expect(
+      (
+        await deliverLead(
+          { provider: target, mailer },
+          {
+            kind: 'download',
+            locale: 'de',
+            address: { Email: 'customer@example.test' },
+            notes: {},
+            consent: { privacy: true },
+          },
+        )
+      ).status,
+    ).toBe(201)
+    expect(sent).toHaveLength(1)
+    expect(sent[0]).toMatchObject({ to: 'audit@example.test', subject: 'Neue Website-Anfrage' })
+    expect(sent[0]?.text).not.toContain('customer@example.test')
   })
 
   it('records missing SMTP and continues to accept inquiries in onOffice', async () => {
@@ -306,7 +337,7 @@ describe('lead delivery', () => {
     ])
   })
 
-  it('keeps the valuation address and price range out of both notices', async () => {
+  it('adds the PDF to the CRM submission and sends the report details only to Immonations', async () => {
     const target = provider()
     const { mailer, sent } = recordingMailer()
     const response = await handleValuation(
@@ -329,8 +360,19 @@ describe('lead delivery', () => {
         }),
       }),
     )
+    const attachment = vi.mocked(target.submitLead).mock.calls[0]?.[0].attachment
+    expect(attachment?.filename).toMatch(/^Bewertungsanfrage-.*\.pdf$/)
+    expect(
+      Buffer.from(attachment?.content ?? [])
+        .subarray(0, 5)
+        .toString(),
+    ).toBe('%PDF-')
     expect(sent).toHaveLength(2)
-    expect(JSON.stringify(sent)).not.toMatch(/Johannisstraße|Yılmaz|sukru|utm_|EUR|pdf|replyTo/)
+    expect(sent[0]?.text).toContain('Formular: Bewertungsanfrage')
+    expect(sent[0]?.text).toContain('Johannisstraße 12a')
+    expect(sent[0]?.text).toContain('Yılmaz')
+    expect(sent[0]?.text).toContain('Atlas-Spanne (intern)')
+    expect(sent[1]?.text).not.toMatch(/Johannisstraße|Yılmaz|sukru|utm_|EUR|pdf/)
   })
 })
 

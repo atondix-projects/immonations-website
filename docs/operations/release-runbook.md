@@ -4,9 +4,11 @@ Stand 2026-11-20. Gilt für die Produktion auf `www.immonationgmbh.de` (Hetzner,
 Container aus dem `Dockerfile`, Deployment über den Site-Service im Cockpit-Kundenpanel).
 Die Demo `immonationgmbh.sites.atondix.de` läuft auf demselben Weg.
 
-Vollständige Anfragen liegen in onOffice. Der Website-Container ist zustandslos. Die
-Benachrichtigungen enthalten die Website-Referenz, bei atondix zusätzlich den initialen
-Abrechnungsstatus. Das Staging-Protokoll liegt außerhalb des Containers (Abschnitt 3).
+Vollständige Anfragen liegen in onOffice. Die E-Mail an Immonations enthält die
+Website-Referenz und die Formulardaten. Atondix erhält die Referenz und den initialen
+Abrechnungsstatus. Das Bewertungs-PDF liegt unter „Dateien“ im onOffice-Adressdatensatz.
+Bei einem PDF-Fehler bleibt die Anfrage gespeichert. Im Log steht `Lead attachment failed`.
+Das Staging-Protokoll liegt außerhalb des zustandslosen Website-Containers (Abschnitt 3).
 Die öffentliche Staging-Seite benachrichtigt bei regulären Anfragen Immonations und atondix.
 Für Versandtests ohne Immonations-Mail eine isolierte Instanz mit explizit gesetzten,
 freigegebenen Zielen in `LEAD_MAIL_TO` und `LEAD_AUDIT_MAIL_TO` verwenden. Ohne

@@ -1,13 +1,17 @@
 import { isSpamName, isSpamText } from '@/lib/forms/content-filter'
 import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
 import { deliverLead } from '@/lib/leads/deliver'
-import { parseLeadSource } from '@/lib/leads/lead-source'
+import type { LeadMailSection } from '@/lib/leads/lead-mail'
+import { leadSourceLines, parseLeadSource } from '@/lib/leads/lead-source'
 import { createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
 import { createOnOfficeProvider } from '@/lib/onoffice/provider'
-import type { OnOfficeProvider } from '@/lib/onoffice/types'
+import type { OnOfficeLeadAttachment, OnOfficeProvider } from '@/lib/onoffice/types'
 import { estimateValue } from '@/lib/valuation/estimate'
+import { propertyHighlights } from '@/lib/valuation/highlights'
 import { resolveLocation } from '@/lib/valuation/location'
 import { toOnOfficeLead } from '@/lib/valuation/onoffice'
+import { buildValuationReport, reportMailSections } from '@/lib/valuation/report'
+import { renderValuationPdf, valuationPdfFilename } from '@/lib/valuation/report-pdf'
 import { isPropertyTypeId, type Answers } from '@/lib/valuation/types'
 import { hasErrors, validateValuation } from '@/lib/valuation/validation'
 
@@ -38,6 +42,30 @@ export async function handleValuation(
   const estimate = estimateValue(propertyType, location, answers)
   const onlineRange = estimate.kind === 'range' ? `${estimate.low}–${estimate.high} EUR` : undefined
   const mapped = toOnOfficeLead(propertyType, answers, location, onlineRange)
+  let attachment: OnOfficeLeadAttachment | undefined
+  let teamMailDetails: readonly LeadMailSection[] | undefined
+  if (provider) {
+    try {
+      const report = buildValuationReport({
+        propertyType,
+        answers,
+        location,
+        estimate,
+        highlights: propertyHighlights(propertyType, location, answers),
+        locale,
+      })
+      teamMailDetails = reportMailSections(report)
+      attachment = {
+        filename: valuationPdfFilename(report),
+        content: await renderValuationPdf(report, {
+          title: 'Herkunft',
+          rows: leadSourceLines(source),
+        }),
+      }
+    } catch {
+      console.error('Lead attachment failed: valuation PDF generation')
+    }
+  }
 
   return deliverLead(
     { provider, mailer },
@@ -49,7 +77,9 @@ export async function handleValuation(
       notes: mapped.notes,
       consent: mapped.consent,
       source,
+      attachment,
     },
+    teamMailDetails,
   )
 }
 

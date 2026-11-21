@@ -18,8 +18,8 @@ publication gates; they are evidence, not parallel backlogs.
   festlegen, welche weiteren Formulartypen vor dem Release einzeln getestet werden. Die öffentliche
   Staging-Seite benachrichtigt Immonations bei regulären Anfragen. Für Tests ohne diese Mail
   eine isolierte Instanz mit freigegebenen Testempfängern verwenden.
-- [ ] Bei der Bewertung die interne onOffice-Notiz mit Preisspanne zeigen und entscheiden, ob
-  Immonations zum Release zusätzlich ein Bewertungs-PDF in onOffice benötigt.
+- [ ] Bei der Bewertung die interne onOffice-Notiz und das Bewertungs-PDF unter „Dateien“ zeigen.
+  Für die Immonations-Mail anhand einer Testanfrage prüfen, dass die Formulardaten vollständig sind.
 - [ ] KI-Assistent und Rückruf in DE/EN vorführen. Der Rückruf übermittelt die Formulardaten.
   Festlegen, wer Rückrufe übernimmt und wer die Qualität der KI-Antworten betreut.
 - [ ] Handbuchablauf abnehmen: PDF, Mailtext, zuständiges Immonations-Postfach und
@@ -224,8 +224,9 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
     (IP, time, URL, user agent). Hetzner AVV in place (owner, 2026-11-20).
   - **Forms:** every form (contact, valuation, search request, referrer, handbook, downloads)
     writes to onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen (onoffice.com/impressum).
-    Resend relays internal notifications reduced to a website reference and, for Atondix,
-    the initial billing status. The external privacy review is open. onOffice AVV in place
+    Resend relays the inquiry details and website reference to Immonations. The Atondix audit
+    mail carries the website reference and initial billing status. The external privacy review
+    is open. onOffice AVV in place
     (owner, 2026-11-20).
   - **Spam protection:** self-hosted proof-of-work (ALTCHA, open source). The browser does a short
     calculation; no third party, no cookies, no tracking. The client IP is kept in memory for
@@ -396,12 +397,13 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   onOffice is an open sub-item there). Staging contact submissions and the Atondix audit
   notification were verified. The three marked contacts (7807, 7809, 7811) are archived.
   The remaining form-by-form checks are listed above.
-- [ ] **Activate and verify lead mails.** Resend SMTP sends internal reference notifications
-  after onOffice accepts the lead. Production recipients are Immonations (`LEAD_MAIL_TO`)
-  and Atondix (`LEAD_AUDIT_MAIL_TO`). Public staging currently uses the same recipient routing.
+- [ ] **Activate and verify lead mails.** Resend SMTP sends the form details and reference to
+  Immonations (`LEAD_MAIL_TO`) and the reference and billing status to Atondix
+  (`LEAD_AUDIT_MAIL_TO`) after onOffice accepts the lead. Public staging currently uses the
+  same recipient routing.
   For tests without notification to Immonations, use approved test destinations in an isolated
-  staging instance. Valuation details are stored in the onOffice note. Direct attachment of
-  a generated valuation PDF to the onOffice record remains open.
+  staging instance. Valuation details are stored in the onOffice note and the generated PDF
+  is attached to the address under Files.
 - [ ] **Live Google reviews via Business Profile API** (found 2026-11-17). API access requested
   2026-11-17 (request 6-1069000042352, Google quotes 7–10 business days); refresh token and OAuth
   client are in `.env.local`. After approval: fetch `GOOGLE_BUSINESS_ACCOUNT_ID`, verify the first
