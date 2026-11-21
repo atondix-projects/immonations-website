@@ -6049,7 +6049,7 @@
       "limited": "Das Anfragelimit wurde erreicht. Bitte versuchen Sie es später oder kontaktieren Sie unser Team.",
       "timeout": "Die Antwort dauert zu lange. Bitte versuchen Sie es erneut oder kontaktieren Sie unser Team.",
       "invalid": "Diese Anfrage kann nicht verarbeitet werden. Bitte verwenden Sie eine kurze Frage ohne vertrauliche Angaben.",
-      "unavailable": "Der Assistent ist momentan nicht verfügbar. Unser Team hilft Ihnen über das Kontaktformular weiter."
+      "unavailable": "Der Assistent ist momentan nicht verfügbar. Über „Rückruf anfordern“ meldet sich unser Team bei Ihnen."
     },
     "propertyGreeting": "Passt diese Immobilie zu Ihnen?",
     "propertyHelp": "Fragen Sie nach den Besonderheiten, den Eckdaten oder einer Besichtigung.",
@@ -6063,7 +6063,7 @@
     "callbackOpen": "Rückruf anfordern",
     "callback": {
       "title": "Rückruf anfordern",
-      "text": "Hinterlassen Sie Ihre Nummer oder E-Mail-Adresse. Unser Team meldet sich persönlich bei Ihnen, in der Regel am nächsten Werktag.",
+      "text": "Hinterlassen Sie Ihre Nummer oder E-Mail-Adresse. Unser Team meldet sich zeitnah persönlich bei Ihnen.",
       "name": "Ihr Name",
       "reach": "So erreichen wir Sie",
       "reachHint": "Telefon oder E-Mail genügt.",
@@ -6072,14 +6072,14 @@
       "reachError": "Bitte geben Sie eine Telefonnummer oder eine E-Mail-Adresse an.",
       "message": "Worum geht es? (optional)",
       "noTranscript": "Ihr Chatverlauf wird nicht mitgeschickt. Unser Team sieht nur, was Sie hier eintragen.",
-      "consent": "Ich bin einverstanden, dass Immonation meine Angaben zur Bearbeitung meiner Anfrage verarbeitet und mich dazu kontaktiert. Mehr in den <link>Datenschutzhinweisen</link>.",
+      "consent": "Ich stimme der Verarbeitung meiner Angaben gemäß der <link>Datenschutzerklärung</link> zu.",
       "submit": "Rückruf anfordern",
       "submitting": "Wird gesendet …",
       "error": "Das hat leider nicht geklappt. Bitte versuchen Sie es erneut oder rufen Sie uns direkt an.",
       "limited": "Gerade sind zu viele Anfragen eingegangen. Bitte versuchen Sie es in einigen Minuten erneut oder rufen Sie uns an.",
       "back": "Zurück",
       "sentTitle": "Danke, wir melden uns.",
-      "sentText": "Ihre Anfrage ist bei unserem Team angekommen. Wir melden uns in der Regel am nächsten Werktag bei Ihnen.",
+      "sentText": "Ihre Anfrage ist bei uns angekommen. Wir melden uns zeitnah persönlich bei Ihnen.",
       "backToChat": "Zurück zum Assistenten"
     }
   },
