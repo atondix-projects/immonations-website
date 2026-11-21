@@ -1,7 +1,14 @@
 import { randomUUID } from 'node:crypto'
 import { leadResponse } from '@/lib/forms/request-guard'
 import type { OnOfficeLeadInput, OnOfficeProvider } from '@/lib/onoffice/types'
-import { buildLeadNotice, leadAuditMailRecipient, leadMailRecipient } from './lead-mail'
+import {
+  buildLeadNotice,
+  buildTeamLeadMail,
+  leadAuditMailRecipient,
+  leadMailRecipient,
+  type LeadMail,
+  type LeadMailSection,
+} from './lead-mail'
 import type { LeadMailer } from './mailer'
 
 type LeadChannels = {
@@ -21,13 +28,14 @@ async function notify(
   channel: MailChannel,
   to: string | undefined,
   reference: string,
+  buildMail: (to: string) => LeadMail,
 ) {
   if (!mailer || !to) {
     audit(reference, channel, 'disabled')
     return
   }
   try {
-    await mailer.send(buildLeadNotice({ reference, channel, to }))
+    await mailer.send(buildMail(to))
     audit(reference, channel, 'accepted')
   } catch {
     audit(reference, channel, 'failed')
@@ -37,6 +45,7 @@ async function notify(
 export async function deliverLead(
   channels: LeadChannels,
   lead: OnOfficeLeadInput,
+  teamMailDetails?: readonly LeadMailSection[],
 ): Promise<Response> {
   if (!channels.provider) {
     console.error('Lead rejected: onOffice is not configured', { kind: lead.kind })
@@ -53,9 +62,16 @@ export async function deliverLead(
   }
 
   audit(reference, 'received', 'open')
+  const teamTo = leadMailRecipient()
+  const auditTo = leadAuditMailRecipient()
+  const distinctTeamTo = teamTo.toLowerCase() === auditTo?.toLowerCase() ? undefined : teamTo
   await Promise.all([
-    notify(channels.mailer, 'immonation', leadMailRecipient(), reference),
-    notify(channels.mailer, 'atondix', leadAuditMailRecipient(), reference),
+    notify(channels.mailer, 'immonation', distinctTeamTo, reference, (to) =>
+      buildTeamLeadMail(to, reference, lead, teamMailDetails),
+    ),
+    notify(channels.mailer, 'atondix', auditTo, reference, (to) =>
+      buildLeadNotice({ reference, to }),
+    ),
   ])
   return Response.json({ ok: true, receiptId: recordId }, { status: 201 })
 }

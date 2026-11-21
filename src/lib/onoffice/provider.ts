@@ -4,6 +4,7 @@ import type {
   EstateListing,
   EstateStatus,
   LeadReceipt,
+  OnOfficeLeadAttachment,
   OnOfficeLeadInput,
   OnOfficeProvider,
 } from './types'
@@ -11,6 +12,7 @@ import type {
 const READ_ACTION = 'urn:onoffice-de-ns:smart:2.5:smartml:action:read'
 const CREATE_ACTION = 'urn:onoffice-de-ns:smart:2.5:smartml:action:create'
 const GET_ACTION = 'urn:onoffice-de-ns:smart:2.5:smartml:action:get'
+const DO_ACTION = 'urn:onoffice-de-ns:smart:2.5:smartml:action:do'
 const IMMONATION_ADDRESS_NOTES_FIELD = 'ind_1968_Feld_adressen0'
 
 type ProviderConfig = {
@@ -151,7 +153,8 @@ export class OnOfficeApiProvider implements OnOfficeProvider {
     resourceType: string,
     actionId: string,
     parameters: Record<string, unknown>,
-    resourceId = '',
+    resourceId: string | null = '',
+    signal = AbortSignal.timeout(10_000),
   ) {
     const timestamp = Math.floor(Date.now() / 1000)
     const action = {
@@ -175,7 +178,7 @@ export class OnOfficeApiProvider implements OnOfficeProvider {
       headers: { 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify({ token: this.config.token, request: { actions: [action] } }),
       cache: 'no-store',
-      signal: AbortSignal.timeout(10_000),
+      signal,
     })
     if (!response.ok) {
       throw new OnOfficeProviderError('provider_error', `onOffice HTTP ${response.status}`)
@@ -190,6 +193,35 @@ export class OnOfficeApiProvider implements OnOfficeProvider {
       )
     }
     return result
+  }
+
+  private async uploadAddressFile(id: string, attachment: OnOfficeLeadAttachment) {
+    const relatedRecordId = Number(id)
+    if (!/^\d+$/.test(id) || !Number.isSafeInteger(relatedRecordId) || relatedRecordId <= 0) {
+      throw new OnOfficeProviderError('provider_error', 'Invalid address id for file upload')
+    }
+
+    const signal = AbortSignal.timeout(10_000)
+    const uploaded = await this.action(
+      'uploadfile',
+      DO_ACTION,
+      { data: Buffer.from(attachment.content).toString('base64') },
+      null,
+      signal,
+    )
+    const elements = uploaded.data?.records?.[0]?.elements
+    const tmpUploadId = Array.isArray(elements) ? undefined : elements?.tmpUploadId
+    if (typeof tmpUploadId !== 'string' || !tmpUploadId.trim()) {
+      throw new OnOfficeProviderError('provider_error', 'onOffice returned no temporary upload id')
+    }
+
+    await this.action(
+      'uploadfile',
+      DO_ACTION,
+      { module: 'address', relatedRecordId, file: attachment.filename, tmpUploadId },
+      null,
+      signal,
+    )
   }
 
   async listEstates(): Promise<readonly EstateListing[]> {
@@ -293,7 +325,15 @@ export class OnOfficeApiProvider implements OnOfficeProvider {
     if (id === undefined) {
       throw new OnOfficeProviderError('provider_error', 'onOffice returned no address record id')
     }
-    return { provider: 'onoffice', recordId: String(id) }
+    const recordId = String(id)
+    if (input.attachment) {
+      try {
+        await this.uploadAddressFile(recordId, input.attachment)
+      } catch {
+        console.error('Lead attachment failed: onOffice PDF upload', { reference: input.reference })
+      }
+    }
+    return { provider: 'onoffice', recordId }
   }
 }
 
