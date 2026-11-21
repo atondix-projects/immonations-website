@@ -7,9 +7,10 @@ Die Demo `immonationgmbh.sites.atondix.de` läuft auf demselben Weg.
 Vollständige Anfragen liegen in onOffice. Der Website-Container ist zustandslos. Die
 Benachrichtigungen enthalten die Website-Referenz, bei atondix zusätzlich den initialen
 Abrechnungsstatus. Das Staging-Protokoll liegt außerhalb des Containers (Abschnitt 3).
-Auf Staging müssen `LEAD_MAIL_TO` und `LEAD_AUDIT_MAIL_TO` explizit auf freigegebene Test-
-oder Atondix-Postfächer gesetzt sein. Ohne `LEAD_MAIL_TO` fällt der Versand auf die
-Immonations-Adresse aus dem Impressum zurück.
+Die öffentliche Staging-Seite benachrichtigt bei regulären Anfragen Immonations und atondix.
+Für Versandtests ohne Immonations-Mail eine isolierte Instanz mit explizit gesetzten,
+freigegebenen Zielen in `LEAD_MAIL_TO` und `LEAD_AUDIT_MAIL_TO` verwenden. Ohne
+`LEAD_MAIL_TO` verwendet die App die Immonations-Adresse aus dem Impressum.
 
 ## 1. Umgebungsvariablen (vor dem ersten Start)
 
