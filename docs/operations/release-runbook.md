@@ -7,6 +7,9 @@ Die Demo `immonationgmbh.sites.atondix.de` läuft auf demselben Weg.
 Vollständige Anfragen liegen in onOffice. Der Website-Container ist zustandslos. Die
 Benachrichtigungen enthalten die Website-Referenz, bei atondix zusätzlich den initialen
 Abrechnungsstatus. Das Staging-Protokoll liegt außerhalb des Containers (Abschnitt 3).
+Auf Staging müssen `LEAD_MAIL_TO` und `LEAD_AUDIT_MAIL_TO` explizit auf freigegebene Test-
+oder Atondix-Postfächer gesetzt sein. Ohne `LEAD_MAIL_TO` fällt der Versand auf die
+Immonations-Adresse aus dem Impressum zurück.
 
 ## 1. Umgebungsvariablen (vor dem ersten Start)
 
@@ -107,7 +110,8 @@ Für ein Formular-Backend mit wenigen Anfragen am Tag reichen Log und Uptime-Mon
 5. Je Formular eine **markierte Testanfrage** („TEST – bitte löschen“) senden: Kontakt,
    Erstgespräch, Bewertung, Suchauftrag, Neubau, Handbuch, Downloads, Tippgeber, KI-Assistent
    („Rückruf anfordern“, Kennzeichnung `KI-ASSISTENT`). Eingang in
-   onOffice **und** im Postfach prüfen, danach die Testdatensätze in onOffice löschen.
+   onOffice **und** in den freigegebenen Postfächern prüfen, danach die Testdatensätze in
+   onOffice archivieren. Versandtests an das Immonations-Postfach vorab mit dem Team abstimmen.
 6. KI-Assistent auf `/de/ki` mit einer Frage testen.
 7. Search Console und Bing Webmaster: Sitemap einreichen, Domain-Umzug melden.
 8. Weiterleitungen der Altseite stichprobenartig prüfen (`docs/seo/weiterleitungen-altseite.csv`).
