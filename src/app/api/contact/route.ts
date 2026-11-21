@@ -1,8 +1,7 @@
-import { CONTACT_TOPICS, contactTopicNotes, isContactTopic } from '@/lib/forms/contact-topics'
+import { contactTopicNotes, isContactTopic } from '@/lib/forms/contact-topics'
 import { isSpamName, isSpamText } from '@/lib/forms/content-filter'
 import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
 import { deliverLead } from '@/lib/leads/deliver'
-import { buildLeadMail, sectionFromNotes } from '@/lib/leads/lead-mail'
 import { parseLeadSource } from '@/lib/leads/lead-source'
 import { createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
 import { createOnOfficeProvider } from '@/lib/onoffice/provider'
@@ -14,12 +13,6 @@ function text(value: unknown, maxLength: number) {
 
 function validEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
-}
-
-/** Formularbezeichnung in der Lead-Mail: Neubau und Karriere laufen über dieses Formular. */
-const MAIL_LABELS: Partial<Record<keyof typeof CONTACT_TOPICS, string>> = {
-  'new-build': 'Neubau-Anfrage',
-  career: 'Bewerbung / Karriere',
 }
 
 export async function handleContact(
@@ -60,15 +53,6 @@ export async function handleContact(
       consent: { contact: true },
       source,
     },
-    () =>
-      buildLeadMail({
-        kind: 'contact',
-        label: MAIL_LABELS[topic],
-        locale,
-        contact: { name, email, phone },
-        sections: [sectionFromNotes('Anfrage', notes)],
-        source,
-      }),
   )
 }
 

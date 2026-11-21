@@ -271,6 +271,7 @@ export class OnOfficeApiProvider implements OnOfficeProvider {
   async submitLead(input: OnOfficeLeadInput): Promise<LeadReceipt> {
     const note = [
       `Website-Lead: ${input.kind}`,
+      input.reference ? `Website-Referenz: ${input.reference}` : '',
       `Sprache: ${input.locale}`,
       ...Object.entries(input.notes).map(([key, value]) => `${key}: ${value}`),
       input.estate ? `Objektdaten: ${JSON.stringify(input.estate)}` : '',

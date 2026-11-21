@@ -146,6 +146,7 @@ describe('onOffice provider contract', () => {
     await expect(
       provider.submitLead({
         kind: 'contact',
+        reference: '682eb218-0e7c-48b8-8b58-47c4fc845d20',
         locale: 'de',
         address: { Name: 'Testkontakt', Email: 'test@example.invalid', Telefon1: '0911 123456' },
         notes: { Nachricht: 'Markierte Testanfrage' },
@@ -165,6 +166,7 @@ describe('onOffice provider contract', () => {
       HerkunftKontakt: ['webseite_system'],
       ind_1968_Feld_adressen0: [
         'Website-Lead: contact',
+        'Website-Referenz: 682eb218-0e7c-48b8-8b58-47c4fc845d20',
         'Sprache: de',
         'Nachricht: Markierte Testanfrage',
         'Einwilligungen: {"contact":true}',

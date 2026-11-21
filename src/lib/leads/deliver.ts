@@ -1,53 +1,61 @@
+import { randomUUID } from 'node:crypto'
 import { leadResponse } from '@/lib/forms/request-guard'
 import type { OnOfficeLeadInput, OnOfficeProvider } from '@/lib/onoffice/types'
-import type { LeadMail } from './lead-mail'
+import { buildLeadNotice, leadAuditMailRecipient, leadMailRecipient } from './lead-mail'
 import type { LeadMailer } from './mailer'
 
-export type LeadChannels = {
+type LeadChannels = {
   readonly provider: OnOfficeProvider | null
   readonly mailer: LeadMailer | null
 }
 
-/**
- * Gibt eine geprüfte Anfrage an beide Kanäle weiter: onOffice und Lead-Mail.
- *
- * onOffice entscheidet über Erfolg oder Fehler der Antwort, so wie bisher. Die Mail
- * geht danach hinterher; scheitert sie, wird das protokolliert, die Anfrage gilt aber
- * als angekommen — sie liegt ja in onOffice. Die Mail wird erst gebaut, wenn ein
- * Mailer da ist (`buildMail` ist deshalb eine Funktion): Das Bewertungs-PDF entsteht
- * so nur, wenn es auch verschickt wird.
- */
+type MailChannel = 'immonation' | 'atondix'
+type MailResult = 'accepted' | 'failed' | 'disabled'
+
+function audit(reference: string, channel: 'received' | MailChannel, status: 'open' | MailResult) {
+  console.info(JSON.stringify({ event: 'website_lead', reference, channel, status }))
+}
+
+async function notify(
+  mailer: LeadMailer | null,
+  channel: MailChannel,
+  to: string | undefined,
+  reference: string,
+) {
+  if (!mailer || !to) {
+    audit(reference, channel, 'disabled')
+    return
+  }
+  try {
+    await mailer.send(buildLeadNotice({ reference, channel, to }))
+    audit(reference, channel, 'accepted')
+  } catch {
+    audit(reference, channel, 'failed')
+  }
+}
+
 export async function deliverLead(
   channels: LeadChannels,
   lead: OnOfficeLeadInput,
-  buildMail: () => LeadMail | Promise<LeadMail>,
 ): Promise<Response> {
   if (!channels.provider) {
     console.error('Lead rejected: onOffice is not configured', { kind: lead.kind })
     return leadResponse('not_configured')
   }
 
+  const reference = randomUUID()
   let recordId: string
   try {
-    recordId = (await channels.provider.submitLead(lead)).recordId
-  } catch (error) {
-    // Nur Art und Fehlertext — keine Kontaktdaten ins Log.
-    console.error('Lead failed: onOffice rejected or was unreachable', {
-      kind: lead.kind,
-      error: (error instanceof Error ? error.message : String(error)).slice(0, 200),
-    })
+    recordId = (await channels.provider.submitLead({ ...lead, reference })).recordId
+  } catch {
+    console.error('Lead failed: onOffice rejected or was unreachable', { kind: lead.kind })
     return leadResponse('provider_error')
   }
 
-  if (channels.mailer) {
-    try {
-      await channels.mailer.send(await buildMail())
-    } catch {
-      console.error('Lead mail failed; the lead is stored in onOffice', {
-        kind: lead.kind,
-      })
-    }
-  }
-
+  audit(reference, 'received', 'open')
+  await Promise.all([
+    notify(channels.mailer, 'immonation', leadMailRecipient(), reference),
+    notify(channels.mailer, 'atondix', leadAuditMailRecipient(), reference),
+  ])
   return Response.json({ ok: true, receiptId: recordId }, { status: 201 })
 }

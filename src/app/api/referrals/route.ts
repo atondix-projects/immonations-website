@@ -1,7 +1,6 @@
 import { isSpamName, isSpamText } from '@/lib/forms/content-filter'
 import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
 import { deliverLead } from '@/lib/leads/deliver'
-import { buildLeadMail, sectionFromNotes } from '@/lib/leads/lead-mail'
 import { parseLeadSource } from '@/lib/leads/lead-source'
 import { createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
 import { createOnOfficeProvider } from '@/lib/onoffice/provider'
@@ -86,14 +85,6 @@ export async function handleReferral(
       consent: { privacy: true, ownerInformed: true },
       source,
     },
-    () =>
-      buildLeadMail({
-        kind: 'referral',
-        locale,
-        contact: { name, email, phone },
-        sections: [sectionFromNotes('Empfehlung', notes)],
-        source,
-      }),
   )
 }
 

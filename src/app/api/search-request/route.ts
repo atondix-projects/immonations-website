@@ -1,7 +1,6 @@
 import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
 import { parseSearchRequest, searchRequestNotes } from '@/lib/forms/search-request'
 import { deliverLead } from '@/lib/leads/deliver'
-import { buildLeadMail, sectionFromNotes } from '@/lib/leads/lead-mail'
 import { parseLeadSource } from '@/lib/leads/lead-source'
 import { createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
 import { createOnOfficeProvider } from '@/lib/onoffice/provider'
@@ -35,14 +34,6 @@ export async function handleSearchRequest(
       consent: { contact: true },
       source,
     },
-    () =>
-      buildLeadMail({
-        kind: 'search-request',
-        locale: search.locale,
-        contact: { name: search.name, email: search.email, phone: search.phone },
-        sections: [sectionFromNotes('Suchprofil', notes)],
-        source,
-      }),
   )
 }
 
