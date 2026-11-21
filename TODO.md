@@ -18,6 +18,8 @@ publication gates; they are evidence, not parallel backlogs.
   festlegen, welche weiteren Formulartypen vor dem Release einzeln getestet werden. Die öffentliche
   Staging-Seite benachrichtigt Immonations bei regulären Anfragen. Für Tests ohne diese Mail
   eine isolierte Instanz mit freigegebenen Testempfängern verwenden.
+- [ ] Bei der Bewertung die interne onOffice-Notiz mit Preisspanne zeigen und entscheiden, ob
+  Immonations zum Release zusätzlich ein Bewertungs-PDF in onOffice benötigt.
 - [ ] KI-Assistent und Rückruf in DE/EN vorführen. Der Rückruf übermittelt die Formulardaten.
   Festlegen, wer Rückrufe übernimmt und wer die Qualität der KI-Antworten betreut.
 - [ ] Handbuchablauf abnehmen: PDF, Mailtext, zuständiges Immonations-Postfach und
@@ -80,8 +82,8 @@ items below remain open.
 
 19 Aufgaben (P0: 01–08, P1: 09–16, P2: 17–19). Umgesetzt am 2026-11-18/19 auf
 `chore/todo-audit-2026-11-17` (inzwischen in `main`): 01, 02 (teilweise), 03, 07, 09–15; 06 vom
-Projektinhaber abgenommen. Bereits vorhanden: 04 (keine Preisspanne im Browser, Spanne nur intern
-in onOffice-Notiz und PDF), 19 (Grundstück Forchheim in `ef84aeb` freigegeben; seit PR #27 in
+Projektinhaber abgenommen. Bereits vorhanden: 04 (keine Preisspanne im Browser, Spanne intern
+in der onOffice-Notiz), 19 (Grundstück Forchheim in `ef84aeb` freigegeben; seit PR #27 in
 `main`, ebenso die `/partner`-Weiterleitungen). Die Demo zeigt das erst nach dem nächsten
 Deployment und sendet ohnehin für *jede* Seite den Header `X-Robots-Tag: noindex, nofollow`.
 
@@ -398,7 +400,8 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   after onOffice accepts the lead. Production recipients are Immonations (`LEAD_MAIL_TO`)
   and Atondix (`LEAD_AUDIT_MAIL_TO`). Public staging currently uses the same recipient routing.
   For tests without notification to Immonations, use approved test destinations in an isolated
-  staging instance. The valuation PDF is attached to the onOffice record.
+  staging instance. Valuation details are stored in the onOffice note. Direct attachment of
+  a generated valuation PDF to the onOffice record remains open.
 - [ ] **Live Google reviews via Business Profile API** (found 2026-11-17). API access requested
   2026-11-17 (request 6-1069000042352, Google quotes 7–10 business days); refresh token and OAuth
   client are in `.env.local`. After approval: fetch `GOOGLE_BUSINESS_ACCOUNT_ID`, verify the first
