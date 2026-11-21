@@ -11,6 +11,7 @@ const COMPLETE = {
   LEAD_SMTP_PORT: '465',
   LEAD_SMTP_USER: 'info@immonations.de',
   LEAD_SMTP_PASSWORD: 'pw',
+  LEAD_AUDIT_MAIL_TO: 'audit@example.test',
   OPENROUTER_API_KEY: 'key',
   TRUST_PROXY: 'true',
 }
@@ -32,6 +33,7 @@ describe('production configuration check', () => {
         'error:ONOFFICE_API_TOKEN',
         'error:ALTCHA_HMAC_SECRET',
         'error:LEAD_SMTP_PASSWORD',
+        'error:LEAD_AUDIT_MAIL_TO',
         'error:OPENROUTER_API_KEY',
         'warning:TRUST_PROXY',
       ]),

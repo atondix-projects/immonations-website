@@ -1,7 +1,6 @@
 import { isSpamName, isSpamText } from '@/lib/forms/content-filter'
 import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
 import { deliverLead } from '@/lib/leads/deliver'
-import { buildLeadMail, sectionFromNotes } from '@/lib/leads/lead-mail'
 import { parseLeadSource } from '@/lib/leads/lead-source'
 import { createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
 import { createOnOfficeProvider } from '@/lib/onoffice/provider'
@@ -75,15 +74,6 @@ export async function handleChatLead(
       consent: { contact: true },
       source,
     },
-    () =>
-      buildLeadMail({
-        kind: 'contact',
-        label: 'KI-Assistent – Rückrufwunsch',
-        locale,
-        contact: { name, email, phone },
-        sections: [sectionFromNotes('Anfrage', notes)],
-        source,
-      }),
   )
 }
 

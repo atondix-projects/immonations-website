@@ -7,6 +7,47 @@ This is the only active project TODO. Add new work here only after confirming th
 already implemented. Source records under `docs/source-material/` may describe historical gaps or
 publication gates; they are evidence, not parallel backlogs.
 
+## Nächster Abnahmetermin und Release (Stand 2026-11-21)
+
+### Beim Abnahmetermin auf Staging
+
+- [ ] Startseite und zentrale Wege gemeinsam abnehmen (DE/EN, Mobil und Desktop). Ein Live-Angebot
+  aus onOffice in der Übersicht öffnen und Details, Bilder und Anfrageweg prüfen.
+- [ ] Website-Anfragen demonstrieren. Kontaktformular, Ablage in onOffice und Atondix-Audit-Mail
+  wurden mit markierten Testdaten bereits geprüft. Beim Termin das Routing erklären und gemeinsam
+  festlegen, welche weiteren Formulartypen vor dem Release einzeln getestet werden. Staging sendet
+  bei solchen Tests keine Benachrichtigungen an Immonations.
+- [ ] KI-Assistent und Rückruf in DE/EN vorführen. Der Rückruf übermittelt die Formulardaten.
+  Festlegen, wer Rückrufe übernimmt und wer die Qualität der KI-Antworten betreut.
+- [ ] Handbuchablauf abnehmen: PDF, Mailtext, zuständiges Immonations-Postfach und
+  Testempfänger festlegen. Entscheiden, ob automatischer Versand zur ersten Veröffentlichung
+  gehört oder das Team vorübergehend manuell aus onOffice versendet.
+- [ ] Restkorrekturen aus der Abnahme aufnehmen und die abschließende Freigabe für den
+  späteren Release terminieren.
+
+### Zwischen Abnahme und Release
+
+- [ ] Abnahmekorrekturen auf Staging nachprüfen. Jeden relevanten Formularweg einschließlich
+  Bewertung, Suchauftrag, Handbuch, Downloads, Tippgeber und KI-Rückruf mit markierten Daten
+  prüfen. Vor einem Versand an Immonations den Test mit dem Team abstimmen.
+- [ ] Falls für Release vereinbart, den onOffice-Handbuchprozess umsetzen und testen
+  (siehe „Send the handbook automatically by email“). Den gewählten Versandweg im Formular
+  und in den Datenschutzhinweisen abgleichen.
+- [ ] USt-IdNr. beim Kunden bestätigen und gegebenenfalls im Impressum DE/EN ergänzen.
+  Externe Datenschutzprüfung zur Resend-Zustellung, zum Atondix-Referenzprotokoll und seiner
+  Aufbewahrung, zum Kundendatenfluss in onOffice und zum Handbuchversand abschließen.
+- [ ] Produktionsumgebung nach [Runbook](docs/operations/release-runbook.md) einrichten:
+  onOffice, Resend mit Immonations-Zielpostfach und getrennter Atondix-Audit-Adresse, OpenRouter
+  mit Ausgabenlimit, ALTCHA, Reverse-Proxy, Log-Aufbewahrung, Monitoring und Rollback.
+  Abrechnungsprotokoll und zuständige Person für laufende Kontrollen festlegen.
+- [ ] Nach Freigabe die Hauptdomain umschalten und Healthcheck, Angebotsdaten, Formulare, Mail
+  und Chat erneut prüfen. HTTPS, alte Weiterleitungen, Indexierung, Sitemap, Search Console,
+  Bing und die PageSpeed-Nachmessung auf der Produktionsdomain prüfen.
+
+Google-Bewertungen per API und die Schwabacher Grundstücksseite bleiben Folgepunkte. Bis zur
+API-Freigabe bleiben die kuratierten Bewertungen sichtbar. Die Grundstücksseite bleibt bis zu
+belegten Bodenrichtwerten von der Indexierung ausgeschlossen.
+
 Current baseline (2026-09-23): format check, lint, typecheck, all 285 unit/contract tests
 (30 files), the production build (481 static pages) and the full Playwright suite (84 tests) pass,
 locally and in CI (`.github/workflows/ci.yml`). Re-run 2026-10-28 locally: format check, lint,
@@ -74,9 +115,8 @@ Deployment und sendet ohnehin für *jede* Seite den Header `X-Robots-Tag: noinde
   `/de/nische/erbfall`, `/de/nische/erbe` und `/en/selling-situation/inheritance` → 301 auf
   `/de/erbimmobilie-verkaufen` bzw. `/en/sell-inherited-property` (`MOVED_SITUATIONS` +
   `next.config.ts`).
-- [ ] **TASK-04/05 Lead-Mails und PDF** — blockiert durch SMTP- und onOffice-Zugangsdaten.
-  Der SMTP-Transport ist lokal umgesetzt (siehe „Activate and verify lead mails" unten). Danach
-  mit Erman je eine markierte
+- [ ] **TASK-04/05 Lead-Mails und PDF** — onOffice und Resend sind auf Staging eingerichtet.
+  Für die Abnahme und den späteren Release mit Erman je eine markierte
   Testanfrage pro Formulartyp (Kontakt, Erstgespräch, Bewertung inkl. Preisatlas-Einstieg,
   Suchauftrag, Neubau, Handbuch, Downloads, Tippgeber) senden und Eingang in Postfach und
   onOffice prüfen. Lead-Quelle bleibt in der onOffice-Notizzeile (entschieden 2026-11-19).
@@ -181,7 +221,9 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
     (IP, time, URL, user agent). Hetzner AVV in place (owner, 2026-11-20).
   - **Forms:** every form (contact, valuation, search request, referrer, handbook, downloads)
     writes to onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen (onoffice.com/impressum).
-    Resend is no longer used. onOffice AVV in place (owner, 2026-11-20).
+    Resend relays internal notifications reduced to a website reference and, for Atondix,
+    the initial billing status. The external privacy review is open. onOffice AVV in place
+    (owner, 2026-11-20).
   - **Spam protection:** self-hosted proof-of-work (ALTCHA, open source). The browser does a short
     calculation; no third party, no cookies, no tracking. The client IP is kept in memory for
     10 minutes for rate limiting and is not stored.
@@ -335,14 +377,12 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
 
 ### Production data and conversions
 
-- [ ] **OnOffice inventory — code done, credentials missing.** `/angebote` · `/properties`, the
+- [ ] **onOffice inventory — connected on staging.** `/angebote` · `/properties`, the
   detail pages `/objekt/[slug]`, the sitemap and the assistant read published, unsold estates
   live from onOffice (`src/lib/onoffice/provider.ts`), with available/reserved status and
-  empty, error and not-configured states. No sample listings remain in the code. Checked
-  2026-11-17: the demo renders `data-estate-state="not-configured"`, so it shows no objects (and
-  the forms answer 503). Open: set `ONOFFICE_API_TOKEN`, `ONOFFICE_API_SECRET` and
-  `ONOFFICE_API_URL` in the demo/production environment (Cockpit panel), redeploy, then check
-  that objects and images appear.
+  empty, error and not-configured states. No sample listings remain in the code. Open: review
+  listings with the client on staging and verify the same feed on the production domain after
+  configuring the production environment.
 - [ ] **Lead operations for every form.** All six forms now post to server routes that validate,
   check origin, rate-limit and write an onOffice address record (`/api/contact`,
   `/api/valuation`, `/api/search-request`, `/api/referrals`, `/api/handbook`, `/api/downloads`;
@@ -350,13 +390,13 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   a record id. Decided 2026-11-17: `info@immonations.de` receives every lead, and the site
   promises no response time — every "innerhalb eines Werktags" now reads "zeitnah". Retention
   decided 2026-11-20 and published in `LegalPrivacy` (see the privacy item above; applying it in
-  onOffice is an open sub-item there). Still open: an end-to-end test against the real onOffice account (two marked test leads
-  plus an object sample, see `docs/source-material/onoffice-betrieb.md`).
-- [ ] **Activate and verify lead mails.** Every form also goes to `info@immonations.de`
-  (`LEAD_MAIL_TO`, decided 2026-11-01). Requires the company mailbox's SMTP settings
-  (`LEAD_SMTP_*` in `.env.example`) and the real end-to-end checks in TASK-04/05.
-  - [x] Implement the SMTP transport with TLS and verify it locally with a mocked transport
-    (2026-11-19). SMTP sends after onOffice saves the lead and forwards the existing valuation PDF.
+  onOffice is an open sub-item there). Staging contact submissions and the Atondix audit
+  notification were verified. The three marked contacts (7807, 7809, 7811) are archived.
+  The remaining form-by-form checks are listed above.
+- [ ] **Activate and verify lead mails.** Resend SMTP sends internal reference notifications
+  after onOffice accepts the lead. Production recipients are Immonations (`LEAD_MAIL_TO`)
+  and Atondix (`LEAD_AUDIT_MAIL_TO`). On staging both recipient variables must point to
+  approved test or Atondix addresses. The valuation PDF is attached to the onOffice record.
 - [ ] **Live Google reviews via Business Profile API** (found 2026-11-17). API access requested
   2026-11-17 (request 6-1069000042352, Google quotes 7–10 business days); refresh token and OAuth
   client are in `.env.local`. After approval: fetch `GOOGLE_BUSINESS_ACCOUNT_ID`, verify the first
@@ -368,14 +408,14 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   `/api/downloads` filed the address (`Kennzeichnung: DOWNLOAD-VORLAGEN`).
 - [x] Build the backend for the handbook request form (2026-10-27). `/api/handbook` files the
   request in onOffice (`Kennzeichnung: HANDBUCH`) before the thank-you page shows.
-- [ ] **Send the handbook automatically by email.** Today someone has to send it by hand.
-  **Decided 2026-11-20: an onOffice automatic process on new `HANDBUCH` addresses** — no new
-  service, no visitor-facing mail from the website (so the form cannot be used to mail third
-  parties, and `LegalPrivacy` truthfully says the site sends no confirmation mail). Blocked on
-  onOffice access; the handbook PDF is not in this repository either. If the process is ever
-  built server-side instead, it needs the safeguards below and a privacy-text update. Either
-  way the email carries a signed, expiring download link (PDF outside `public/`) and one email
-  per address per 24 h, so the form cannot be used to mail-bomb third parties.
+- [ ] **Send the handbook automatically by email.** The onOffice process editor opens with
+  the current account. There is no dedicated handbook process yet. Obtain the approved PDF
+  and mail text. Configure the email template and the Immonations sender mailbox in onOffice.
+  Verify how to generate the planned signed, expiring download link with the PDF outside
+  `public/`. Validate an explicit handbook-request trigger against new and existing contacts. Enforce
+  one mail per recipient per 24 hours, including repeated submissions, and verify the
+  activity entry at the contact. Test with an approved internal mailbox before enabling
+  automatic customer delivery. Resend remains the transport for internal notifications.
 - [x] **Spam protection on every form** (2026-10-27). All six form endpoints go through
   `readGuardedJson` (`src/lib/forms/request-guard.ts`): same-origin check, 5 submissions per IP
   per 10 minutes, 64 KB body limit, honeypot field, and a self-hosted ALTCHA proof-of-work token
@@ -679,10 +719,10 @@ All four were decided on 2026-09-03. They are now scoped work, not open question
 start before the P0 blockers they depend on are closed. 2026-11-17: deferred for now; whether
 each one has to ship before launch is to be decided before launch (owner).
 
-- [ ] **Build the Immonation Assistant, full version with lead capture.** Status 2026-11-17: the
-  guarded assistant itself is built (`/api/chat`, `src/lib/chat/`, `docs/chatbot-operations.md`)
-  and routes to contact/valuation pages; lead capture inside the chat is not built. Before launch:
-  set `OPENROUTER_API_KEY` on the host and a spending cap in the OpenRouter dashboard.
+- [ ] **Release the Immonation Assistant with callback capture.** The guarded assistant is built
+  (`/api/chat`, `src/lib/chat/`, `docs/chatbot-operations.md`) and available with OpenRouter on
+  staging. Before launch, configure `OPENROUTER_API_KEY` on the production host and confirm the
+  spending cap in the OpenRouter dashboard.
   **Launch gate (2026-09-21):** `/ki` and the
   homepage teaser now describe the assistant as a finished product (no "preview"/"demo" wording), on
   the owner's word that it ships before the site is released. Do not release the site with the
