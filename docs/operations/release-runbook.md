@@ -4,9 +4,12 @@ Stand 2026-11-20. Gilt für die Produktion auf `www.immonationgmbh.de` (Hetzner,
 Container aus dem `Dockerfile`, Deployment über den Site-Service im Cockpit-Kundenpanel).
 Die Demo `immonationgmbh.sites.atondix.de` läuft auf demselben Weg.
 
-Die Website hält **keine eigenen Daten**: Anfragen liegen in onOffice, Mails im Postfach
-`info@immonations.de`. Der Container ist zustandslos. Gesichert werden muss deshalb nur, was
-ihn wiederherstellbar macht (Abschnitt 5).
+Vollständige Anfragen liegen in onOffice. Der Website-Container ist zustandslos. Die
+Benachrichtigungen enthalten die Website-Referenz, bei atondix zusätzlich den initialen
+Abrechnungsstatus. Das Staging-Protokoll liegt außerhalb des Containers (Abschnitt 3).
+Auf Staging müssen `LEAD_MAIL_TO` und `LEAD_AUDIT_MAIL_TO` explizit auf freigegebene Test-
+oder Atondix-Postfächer gesetzt sein. Ohne `LEAD_MAIL_TO` fällt der Versand auf die
+Immonations-Adresse aus dem Impressum zurück.
 
 ## 1. Umgebungsvariablen (vor dem ersten Start)
 
@@ -18,8 +21,9 @@ Zeile `[config] NAME: …` ins Log, und `/api/health` meldet `configComplete: fa
 | `NEXT_PUBLIC_SITE_URL` | ja | `https://www.immonationgmbh.de` — ohne Schrägstrich am Ende. Steuert Canonical, Sitemap und OG-Bilder. **Muss schon beim Build gesetzt sein** (`NEXT_PUBLIC_*` wird eingebacken). |
 | `ONOFFICE_API_TOKEN`, `ONOFFICE_API_SECRET` | ja | onOffice → Extras → Einstellungen → API-User. Ohne sie antwortet jedes Formular mit 503. |
 | `ALTCHA_HMAC_SECRET` | ja | `openssl rand -hex 32`, einmal erzeugen und behalten. |
-| `LEAD_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD` (`_FROM`) | ja | SMTP des Postfachs `info@immonations.de`; Port 465 (TLS) oder 587 (STARTTLS). |
+| `LEAD_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD` (`_FROM`) | ja | Freigegebener SMTP-Absender, auch über atondix möglich. Port 465 (TLS) oder 587 (STARTTLS). |
 | `LEAD_MAIL_TO` | nein | Standard ist die Impressums-Adresse. |
+| `LEAD_AUDIT_MAIL_TO` | ja | Internes atondix-Zielpostfach für Referenz und Abrechnungsstatus. |
 | `OPENROUTER_API_KEY` | ja, solange `/ki` online ist | Zusätzlich im OpenRouter-Dashboard ein **Ausgabenlimit** setzen. |
 | `TRUST_PROXY` | ja, nach Prüfung | `true` erst, wenn Abschnitt 2 erfüllt ist. |
 | `GOOGLE_BUSINESS_*` | nein | Erst nach Freigabe der Business-Profile-API; bis dahin kuratierte Bewertungen. |
@@ -54,8 +58,14 @@ Die Datenschutzerklärung sagt: Server-Protokolle (IP, Zeitpunkt, Seite) werden 
   oder `json-file` mit `max-size`/`max-file` so klein wählen, dass 14 Tage nie überschritten
   werden, und das stichprobenartig prüfen.
 
-Die App selbst protokolliert keine Kontaktdaten: Fehlerzeilen nennen nur die Art der
-Anfrage (`kind`) und den Fehlertext von onOffice bzw. SMTP.
+Fehlerzeilen der Formulare enthalten keine Provider-Antworten. Nach erfolgreicher Anlage
+in onOffice protokolliert die App die zufällige Referenz und den Status je Kanal.
+
+Auf Staging übernimmt der Dienst `immonation-staging-lead-audit` die erlaubten Ereignisse
+aus den Docker-Logs in `/var/lib/immonation-staging-lead-audit/events.sqlite3`. Die Datenbank
+enthält Referenz, Kanal, Status und UTC-Kalendertag. `accepted` bedeutet SMTP-Annahme, `failed`
+einen Versandfehler und `disabled` fehlende Versandkonfiguration. Die Aufbewahrung für die
+Abrechnung wird separat festgelegt.
 
 ## 4. Überwachung und Alarm
 
@@ -64,7 +74,7 @@ Anfrage (`kind`) und den Fehlertext von onOffice bzw. SMTP.
 | Erreichbarkeit | Uptime-Monitor (z. B. UptimeRobot, Hetzner-Monitoring) auf `https://www.immonationgmbh.de/api/health`, Intervall 5 min, Alarm bei 2 Fehlschlägen | technischer Betreuer (atondix) |
 | Konfiguration | Derselbe Monitor mit Schlüsselwort-Prüfung auf `"configComplete":true` | technischer Betreuer |
 | Container | Docker-`HEALTHCHECK` (im `Dockerfile`) markiert den Container `unhealthy`; der Site-Service bzw. `restart: unless-stopped` startet neu | automatisch |
-| Formularfehler | Log-Zeilen `Lead failed`, `Lead rejected`, `Lead mail failed` — täglich sichten oder per Log-Alarm melden | technischer Betreuer, bei onOffice-Störung Rückmeldung an Immonation |
+| Formularfehler | Log-Zeilen `Lead failed`, `Lead rejected` und Ereignisse `website_lead` mit Status `failed` | technischer Betreuer, bei onOffice-Störung Rückmeldung an Immonation |
 | KI-Kosten | Ausgabenlimit und E-Mail-Warnung im OpenRouter-Dashboard | technischer Betreuer |
 
 Eine Fehlertracking-Plattform (Sentry o. ä.) ist bewusst **nicht** eingebaut: Sie wäre ein
@@ -79,7 +89,8 @@ Für ein Formular-Backend mit wenigen Anfragen am Tag reichen Log und Uptime-Mon
   Originalbibliothek `assets/` ist nicht im Repository — dauerhafte Ablage ist ein offener
   Punkt in `TODO.md`.
 - **Secrets**: Kopie der Umgebungsvariablen im Passwortmanager des Betreuers, nicht auf dem Server allein.
-- **Anfragen**: liegen in onOffice (dort gesichert) und im Postfach. Die Website hat keine Datenbank.
+- **Anfragen**: liegen in onOffice und werden dort gesichert. Das Staging-Referenzprotokoll
+  bleibt beim Austausch des Website-Containers auf dem Host erhalten.
 
 ## 6. Rollback
 
@@ -99,7 +110,8 @@ Für ein Formular-Backend mit wenigen Anfragen am Tag reichen Log und Uptime-Mon
 5. Je Formular eine **markierte Testanfrage** („TEST – bitte löschen“) senden: Kontakt,
    Erstgespräch, Bewertung, Suchauftrag, Neubau, Handbuch, Downloads, Tippgeber, KI-Assistent
    („Rückruf anfordern“, Kennzeichnung `KI-ASSISTENT`). Eingang in
-   onOffice **und** im Postfach prüfen, danach die Testdatensätze in onOffice löschen.
+   onOffice **und** in den freigegebenen Postfächern prüfen, danach die Testdatensätze in
+   onOffice archivieren. Versandtests an das Immonations-Postfach vorab mit dem Team abstimmen.
 6. KI-Assistent auf `/de/ki` mit einer Frage testen.
 7. Search Console und Bing Webmaster: Sitemap einreichen, Domain-Umzug melden.
 8. Weiterleitungen der Altseite stichprobenartig prüfen (`docs/seo/weiterleitungen-altseite.csv`).

@@ -1,10 +1,15 @@
 import { PDFDocument, StandardFonts } from 'pdf-lib'
 import { createTransport } from 'nodemailer'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { handleContact } from '@/app/api/contact/route'
 import { handleValuation } from '@/app/api/valuation/route'
 import { deliverLead } from '@/lib/leads/deliver'
-import { buildLeadMail, leadMailRecipient, type LeadMail } from '@/lib/leads/lead-mail'
+import {
+  buildLeadNotice,
+  leadAuditMailRecipient,
+  leadMailRecipient,
+  type LeadMail,
+} from '@/lib/leads/lead-mail'
 import { leadSourceLines, parseLeadSource } from '@/lib/leads/lead-source'
 import { createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
 import type { OnOfficeLeadInput, OnOfficeProvider } from '@/lib/onoffice/types'
@@ -14,11 +19,6 @@ import { propertyHighlights } from '@/lib/valuation/highlights'
 import { buildValuationReport, reportMailSections } from '@/lib/valuation/report'
 import { renderValuationPdf, valuationPdfFilename, winAnsiSafe } from '@/lib/valuation/report-pdf'
 import type { Answers } from '@/lib/valuation/types'
-
-/**
- * Lead-Mail an info@immonations.de (Entscheidung 1.11.2026) und Bewertungs-PDF.
- * Der SMTP-Transport ist für diese Tests gemockt.
- */
 
 vi.mock('@/lib/forms/spam-guard', () => ({ verifySpamToken: vi.fn().mockResolvedValue(true) }))
 vi.mock('nodemailer', () => ({ createTransport: vi.fn() }))
@@ -99,29 +99,19 @@ describe('lead source', () => {
 })
 
 describe('lead mail', () => {
-  it('goes to the Impressum address unless LEAD_MAIL_TO overrides it', () => {
-    const env = (values: Record<string, string>) => values as unknown as NodeJS.ProcessEnv
-    expect(leadMailRecipient(env({}))).toBe('info@immonations.de')
-    expect(leadMailRecipient(env({ LEAD_MAIL_TO: 'team@example.de' }))).toBe('team@example.de')
-    expect(leadMailRecipient(env({ LEAD_MAIL_TO: 'kaputt' }))).toBe('info@immonations.de')
-  })
-
-  it('escapes HTML, keeps headers on one line and replies to the customer', () => {
-    const mail = buildLeadMail({
-      kind: 'contact',
-      locale: 'en',
-      contact: { name: 'Eve\r\nBcc: x@example.com', email: 'eve@example.de' },
-      sections: [{ title: 'Anfrage', rows: [['Nachricht', '<script>alert(1)</script>']] }],
-      source: parseLeadSource(SOURCE),
-      receivedAt: new Date('2026-11-13T09:30:00Z'),
-    })
-    expect(mail.to).toBe('info@immonations.de')
-    expect(mail.replyTo).toBe('eve@example.de')
-    expect(mail.subject).not.toMatch(/[\r\n]/)
-    expect(mail.html).not.toContain('<script>')
-    expect(mail.html).toContain('&lt;script&gt;')
-    expect(mail.text).toContain('Sprache der Website: Englisch')
-    expect(mail.text).toContain('utm_campaign: bewertung herbst')
+  it('validates the two recipient settings independently', () => {
+    expect(leadMailRecipient({ NODE_ENV: 'test' })).toBe('info@immonations.de')
+    expect(leadMailRecipient({ NODE_ENV: 'test', LEAD_MAIL_TO: 'team@example.test' })).toBe(
+      'team@example.test',
+    )
+    expect(leadAuditMailRecipient({ NODE_ENV: 'test' })).toBeUndefined()
+    for (const LEAD_AUDIT_MAIL_TO of [
+      'team@example.test, second@example.test',
+      'Team <team@example.test>',
+      'bad@example',
+    ]) {
+      expect(leadAuditMailRecipient({ NODE_ENV: 'test', LEAD_AUDIT_MAIL_TO })).toBeUndefined()
+    }
   })
 })
 
@@ -158,7 +148,7 @@ describe('lead SMTP transport', () => {
   it.each([
     ['465', true],
     ['587', false],
-  ] as const)('sends the internal message and PDF via TLS on port %s', async (port, secure) => {
+  ] as const)('sends the minimal notice via TLS on port %s', async (port, secure) => {
     const sendMail = vi.fn().mockResolvedValue({})
     transport.mockReturnValue({ sendMail })
     const from = secure ? 'web@example.test' : smtp.LEAD_SMTP_USER
@@ -177,66 +167,42 @@ describe('lead SMTP transport', () => {
         auth: { user: smtp.LEAD_SMTP_USER, pass: smtp.LEAD_SMTP_PASSWORD },
       }),
     )
-    const attachment = {
-      filename: 'bewertung.pdf',
-      contentType: 'application/pdf',
-      content: Uint8Array.from([0, 37, 80, 68, 70, 0]).subarray(1, 5),
-    }
-    const mail = buildLeadMail({
-      kind: 'valuation',
-      locale: 'de',
+    const mail = buildLeadNotice({
+      reference: '682eb218-0e7c-48b8-8b58-47c4fc845d20',
+      channel: 'immonation',
       to: 'team@example.test',
-      contact: { email: 'owner@example.test' },
-      sections: [],
-      attachments: [attachment],
     })
     await mailer?.send(mail)
-    expect(sendMail).toHaveBeenCalledOnce()
-    expect(sendMail).toHaveBeenCalledWith({
-      ...mail,
-      from,
-      attachments: [{ ...attachment, content: Buffer.from('%PDF') }],
-      signal: expect.any(AbortSignal),
-    })
+    expect(sendMail).toHaveBeenCalledExactlyOnceWith({ ...mail, from })
   })
 })
 
 describe('lead delivery', () => {
-  it('lets onOffice decide the status and treats the mail as best effort', async () => {
-    const lead: OnOfficeLeadInput = {
-      kind: 'download',
-      locale: 'de',
-      address: { Email: 'a@b.de' },
-      notes: {},
-      consent: { privacy: true },
-    }
-    const build = vi.fn(() =>
-      buildLeadMail({ kind: 'download', locale: 'de', contact: {}, sections: [] }),
-    )
+  const referencePattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 
-    expect((await deliverLead({ provider: null, mailer: null }, lead, build)).status).toBe(503)
-    expect(build).not.toHaveBeenCalled()
-
-    const failing: LeadMailer = {
-      send: vi.fn().mockRejectedValue(new Error('SMTP rejected a@b.de')),
-    }
-    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined)
-    expect((await deliverLead({ provider: provider(), mailer: failing }, lead, build)).status).toBe(
-      201,
-    )
-    expect(error.mock.calls).toEqual([
-      ['Lead mail failed; the lead is stored in onOffice', { kind: 'download' }],
-    ])
-    error.mockRestore()
-
-    const rejecting = provider()
-    vi.mocked(rejecting.submitLead).mockRejectedValueOnce(new Error('down'))
-    const { mailer, sent } = recordingMailer()
-    expect((await deliverLead({ provider: rejecting, mailer }, lead, build)).status).toBe(502)
-    expect(sent).toHaveLength(0)
+  beforeEach(() => {
+    vi.stubEnv('LEAD_AUDIT_MAIL_TO', 'audit@example.test')
+    vi.stubEnv('LEAD_MAIL_TO', 'team@example.test')
+    vi.spyOn(console, 'info').mockImplementation(() => undefined)
+    vi.spyOn(console, 'error').mockImplementation(() => undefined)
   })
 
-  it('sends the contact form to the team with its source', async () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    vi.restoreAllMocks()
+  })
+
+  function events(reference: string) {
+    return [
+      ['received', 'open'],
+      ['immonation', 'accepted'],
+      ['atondix', 'accepted'],
+    ].map(([channel, status]) =>
+      JSON.stringify({ event: 'website_lead', reference, channel, status }),
+    )
+  }
+
+  it('sends two reference-only notices and keeps the inquiry in onOffice', async () => {
     const target = provider()
     const { mailer, sent } = recordingMailer()
     const response = await handleContact(
@@ -255,14 +221,93 @@ describe('lead delivery', () => {
       mailer,
     )
     expect(response.status).toBe(201)
-    expect(target.submitLead).toHaveBeenCalledWith(
-      expect.objectContaining({ source: expect.objectContaining({ utmSource: 'google' }) }),
-    )
-    expect(sent[0]?.subject).toBe('Website: Kontaktanfrage – Anna Bauer')
-    expect(sent[0]?.text).toContain('Seite: /de/immobilienbewertung')
+    await expect(response.json()).resolves.toEqual({ ok: true, receiptId: '4711' })
+
+    const lead = vi.mocked(target.submitLead).mock.calls[0]?.[0]
+    const reference = lead?.reference ?? ''
+    expect(reference).toMatch(referencePattern)
+    expect(lead).toMatchObject({
+      address: { Name: 'Anna Bauer', Email: 'anna@example.de', Telefon1: '0911 1234567' },
+      notes: { Nachricht: 'Bitte rufen Sie mich zurück.' },
+      source: { utmSource: 'google' },
+    })
+    expect(sent).toEqual([
+      {
+        to: 'team@example.test',
+        subject: 'Neue Anfrage in onOffice',
+        text: 'Neue Anfrage in onOffice\n\nReferenz: ' + reference + '\n',
+      },
+      {
+        to: 'audit@example.test',
+        subject: 'Neue Website-Anfrage',
+        text: 'Neue Website-Anfrage\n\nReferenz: ' + reference + '\nAbrechnungsstatus: offen\n',
+      },
+    ])
+    expect(vi.mocked(console.info).mock.calls.flat()).toEqual(events(reference))
   })
 
-  it('attaches the branded valuation PDF to the valuation mail', async () => {
+  it('records missing SMTP and continues to accept inquiries in onOffice', async () => {
+    const target = provider()
+    const lead: OnOfficeLeadInput = {
+      kind: 'download',
+      locale: 'de',
+      address: { Email: 'customer@example.test' },
+      notes: {},
+      consent: { privacy: true },
+    }
+    expect((await deliverLead({ provider: target, mailer: null }, lead)).status).toBe(201)
+    const reference = vi.mocked(target.submitLead).mock.calls[0]?.[0].reference
+    expect(vi.mocked(console.info).mock.calls.flat()).toEqual(
+      events(reference ?? '').map((entry) => entry.replace('accepted', 'disabled')),
+    )
+  })
+
+  it('still sends to atondix when the team mail fails, and logs only delivery status', async () => {
+    const target = provider()
+    const failing: LeadMailer = {
+      send: vi.fn().mockRejectedValueOnce(new Error('SMTP rejected customer@example.test')),
+    }
+    const lead: OnOfficeLeadInput = {
+      kind: 'download',
+      locale: 'de',
+      address: { Email: 'customer@example.test' },
+      notes: {},
+      consent: { privacy: true },
+    }
+    expect((await deliverLead({ provider: target, mailer: failing }, lead)).status).toBe(201)
+    expect(failing.send).toHaveBeenCalledTimes(2)
+    const reference = vi.mocked(target.submitLead).mock.calls[0]?.[0].reference ?? ''
+    expect(vi.mocked(console.info).mock.calls.flat()).toEqual(
+      expect.arrayContaining(
+        events(reference).map((entry) =>
+          entry.includes('immonation') ? entry.replace('accepted', 'failed') : entry,
+        ),
+      ),
+    )
+    expect(console.error).not.toHaveBeenCalled()
+  })
+
+  it('does not send notices or record received events when onOffice rejects the inquiry', async () => {
+    const target = provider()
+    vi.mocked(target.submitLead).mockRejectedValueOnce(new Error('rejected customer@example.test'))
+    const { mailer, sent } = recordingMailer()
+    const lead: OnOfficeLeadInput = {
+      kind: 'download',
+      locale: 'de',
+      address: { Email: 'customer@example.test' },
+      notes: {},
+      consent: { privacy: true },
+    }
+    expect((await deliverLead({ provider: target, mailer }, lead)).status).toBe(502)
+    expect(sent).toHaveLength(0)
+    expect(console.info).not.toHaveBeenCalled()
+    expect(vi.mocked(console.error).mock.calls).toEqual([
+      ['Lead failed: onOffice rejected or was unreachable', { kind: 'download' }],
+    ])
+  })
+
+  it('keeps the valuation address and price range out of both notices', async () => {
+    const target = provider()
     const { mailer, sent } = recordingMailer()
     const response = await handleValuation(
       request('/api/valuation', {
@@ -272,27 +317,20 @@ describe('lead delivery', () => {
         source: SOURCE,
         website: '',
       }),
-      provider(),
+      target,
       mailer,
     )
     expect(response.status).toBe(201)
-    // Die Spanne bleibt beim Team: Die Antwort an den Browser enthält nur die Quittung.
-    await expect(response.json()).resolves.toEqual({ ok: true, receiptId: '4711' })
-
-    const mail = sent[0]
-    expect(mail?.subject).toBe('Website: Bewertungsanfrage – Şükrü Yılmaz')
-    // Intl setzt ein geschütztes Leerzeichen vor das Eurozeichen.
-    expect(mail?.text).toMatch(/Spanne: [\d.]+\s€ – [\d.]+\s€/)
-    expect(mail?.text).toContain('Adresse: Johannisstraße 12a')
-    expect(mail?.text).toContain('IM FORMULAR GEZEIGTE AUSSAGEN')
-    expect(mail?.text).toContain('Aussage 2: Neuwertiger Zustand')
-    expect(mail?.text).not.toMatch(/Marktsignal|Stufe/)
-    const attachment = mail?.attachments[0]
-    expect(attachment?.contentType).toBe('application/pdf')
-    expect(attachment?.filename).toMatch(/^Bewertungsanfrage-Sukru-Yilmaz-\d{4}-\d{2}-\d{2}\.pdf$/)
-    const pdf = await PDFDocument.load(attachment?.content ?? new Uint8Array())
-    expect(pdf.getPageCount()).toBeGreaterThanOrEqual(1)
-    expect(pdf.getTitle()).toBe('Bewertungsanfrage Şükrü Yılmaz')
+    expect(target.submitLead).toHaveBeenCalledWith(
+      expect.objectContaining({
+        notes: expect.objectContaining({
+          objektadresse: 'Johannisstraße 12a',
+          online_spanne: expect.stringMatching(/EUR/),
+        }),
+      }),
+    )
+    expect(sent).toHaveLength(2)
+    expect(JSON.stringify(sent)).not.toMatch(/Johannisstraße|Yılmaz|sukru|utm_|EUR|pdf|replyTo/)
   })
 })
 

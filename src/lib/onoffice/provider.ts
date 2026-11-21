@@ -11,6 +11,7 @@ import type {
 const READ_ACTION = 'urn:onoffice-de-ns:smart:2.5:smartml:action:read'
 const CREATE_ACTION = 'urn:onoffice-de-ns:smart:2.5:smartml:action:create'
 const GET_ACTION = 'urn:onoffice-de-ns:smart:2.5:smartml:action:get'
+const IMMONATION_ADDRESS_NOTES_FIELD = 'ind_1968_Feld_adressen0'
 
 type ProviderConfig = {
   token: string
@@ -270,6 +271,7 @@ export class OnOfficeApiProvider implements OnOfficeProvider {
   async submitLead(input: OnOfficeLeadInput): Promise<LeadReceipt> {
     const note = [
       `Website-Lead: ${input.kind}`,
+      input.reference ? `Website-Referenz: ${input.reference}` : '',
       `Sprache: ${input.locale}`,
       ...Object.entries(input.notes).map(([key, value]) => `${key}: ${value}`),
       input.estate ? `Objektdaten: ${JSON.stringify(input.estate)}` : '',
@@ -279,8 +281,13 @@ export class OnOfficeApiProvider implements OnOfficeProvider {
     ]
       .filter(Boolean)
       .join('\n')
+    const { Email: email, Telefon1: phone, ...address } = input.address
     const result = await this.action('address', CREATE_ACTION, {
-      data: { ...input.address, Bemerkung: note, HerkunftKontakt: 'Website Immonation' },
+      ...address,
+      email,
+      phone,
+      [IMMONATION_ADDRESS_NOTES_FIELD]: note,
+      HerkunftKontakt: ['webseite_system'],
     })
     const id = result.data?.records?.[0]?.id
     if (id === undefined) {

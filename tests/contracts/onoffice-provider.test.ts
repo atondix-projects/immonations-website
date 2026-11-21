@@ -131,6 +131,50 @@ describe('onOffice provider contract', () => {
     })
   })
 
+  it('creates a CRM address with the documented contact parameters and Immonation fields', async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
+      Response.json({
+        status: { errorcode: 0 },
+        response: { results: [{ status: { errorcode: 0 }, data: { records: [{ id: 181 }] } }] },
+      }),
+    )
+    const provider = new OnOfficeApiProvider(
+      { token: 'token', secret: 'secret', apiUrl: 'https://api.onoffice.de/api/stable/api.php' },
+      fetcher,
+    )
+
+    await expect(
+      provider.submitLead({
+        kind: 'contact',
+        reference: '682eb218-0e7c-48b8-8b58-47c4fc845d20',
+        locale: 'de',
+        address: { Name: 'Testkontakt', Email: 'test@example.invalid', Telefon1: '0911 123456' },
+        notes: { Nachricht: 'Markierte Testanfrage' },
+        consent: { contact: true },
+      }),
+    ).resolves.toEqual({ provider: 'onoffice', recordId: '181' })
+
+    const request = JSON.parse(String(fetcher.mock.calls[0]?.[1]?.body))
+    expect(request.request.actions[0]).toMatchObject({
+      actionid: 'urn:onoffice-de-ns:smart:2.5:smartml:action:create',
+      resourcetype: 'address',
+    })
+    expect(request.request.actions[0].parameters).toEqual({
+      Name: 'Testkontakt',
+      email: 'test@example.invalid',
+      phone: '0911 123456',
+      HerkunftKontakt: ['webseite_system'],
+      ind_1968_Feld_adressen0: [
+        'Website-Lead: contact',
+        'Website-Referenz: 682eb218-0e7c-48b8-8b58-47c4fc845d20',
+        'Sprache: de',
+        'Nachricht: Markierte Testanfrage',
+        'Einwilligungen: {"contact":true}',
+        'Lead-Quelle Seite: unbekannt',
+      ].join('\n'),
+    })
+  })
+
   it('maps images returned as arrays of elements by the live API', async () => {
     const response = (records: unknown[]) =>
       new Response(

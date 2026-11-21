@@ -1,6 +1,5 @@
 import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
 import { deliverLead } from '@/lib/leads/deliver'
-import { buildLeadMail, sectionFromNotes } from '@/lib/leads/lead-mail'
 import { parseLeadSource } from '@/lib/leads/lead-source'
 import { createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
 import { createOnOfficeProvider } from '@/lib/onoffice/provider'
@@ -36,14 +35,6 @@ export async function handleDownloads(
       consent: { privacy: true },
       source,
     },
-    () =>
-      buildLeadMail({
-        kind: 'download',
-        locale,
-        contact: { email },
-        sections: [sectionFromNotes('Anfrage', notes)],
-        source,
-      }),
   )
 }
 

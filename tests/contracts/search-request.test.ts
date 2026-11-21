@@ -51,6 +51,7 @@ describe('search request route', () => {
     await expect(response.json()).resolves.toEqual({ ok: true, receiptId: '4712' })
     expect(target.submitLead).toHaveBeenCalledWith({
       kind: 'search-request',
+      reference: expect.any(String),
       locale: 'en',
       address: { Name: 'Anna Bauer', Email: 'anna@example.de', Telefon1: '0911 1234567' },
       notes: {
