@@ -1,3 +1,4 @@
+import { parseContactIdentity } from '@/lib/forms/contact-identity'
 import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
 import { deliverLead } from '@/lib/leads/deliver'
 import { parseLeadSource } from '@/lib/leads/lead-source'
@@ -17,11 +18,12 @@ export async function handleDownloads(
   const guarded = await readGuardedJson(request, 'downloads')
   if ('error' in guarded) return leadResponse(guarded.error)
   const input = guarded.data
+  const identity = parseContactIdentity(input)
   const locale = input.locale === 'en' ? 'en' : 'de'
   const email =
     typeof input.email === 'string' ? input.email.trim().slice(0, 254).toLowerCase() : ''
 
-  if (!validEmail(email) || input.privacy !== true) return leadResponse('invalid')
+  if (!identity || !validEmail(email) || input.privacy !== true) return leadResponse('invalid')
 
   const source = parseLeadSource(input.source)
   const notes = { Kennzeichnung: 'DOWNLOAD-VORLAGEN' }
@@ -30,7 +32,7 @@ export async function handleDownloads(
     {
       kind: 'download',
       locale,
-      address: { Email: email },
+      address: { ...identity, Email: email },
       notes,
       consent: { privacy: true },
       source,

@@ -147,8 +147,15 @@ describe('onOffice provider contract', () => {
       provider.submitLead({
         kind: 'contact',
         reference: '682eb218-0e7c-48b8-8b58-47c4fc845d20',
+        requestNumber: 'WEB-7K4M9P2Q',
         locale: 'de',
-        address: { Name: 'Testkontakt', Email: 'test@example.invalid', Telefon1: '0911 123456' },
+        address: {
+          Anrede: 'Frau',
+          Vorname: 'Alex',
+          Name: 'Testkontakt',
+          Email: 'test@example.invalid',
+          Telefon1: '0911 123456',
+        },
         notes: { Nachricht: 'Markierte Testanfrage\nZweite Zeile' },
         consent: { contact: true },
       }),
@@ -160,13 +167,15 @@ describe('onOffice provider contract', () => {
       resourcetype: 'address',
     })
     expect(request.request.actions[0].parameters).toEqual({
+      Anrede: 'Frau',
+      Vorname: 'Alex',
       Name: 'Testkontakt',
       email: 'test@example.invalid',
       phone: '0911 123456',
       HerkunftKontakt: ['webseite_system'],
       ind_1968_Feld_adressen0: [
         'Website-Anfrage: Kontaktanfrage',
-        'Website-Referenz: 682eb218-0e7c-48b8-8b58-47c4fc845d20',
+        'Website-Anfragenummer: WEB-7K4M9P2Q',
         'Sprache: Deutsch',
         '',
         'Anfrage',
@@ -180,6 +189,27 @@ describe('onOffice provider contract', () => {
         'Lead-Quelle Seite: unbekannt',
       ].join('\n'),
     })
+  })
+
+  it('rejects incomplete identities before writing to onOffice', async () => {
+    const fetcher = vi.fn<typeof fetch>()
+    const provider = new OnOfficeApiProvider(
+      { token: 'token', secret: 'secret', apiUrl: 'https://api.onoffice.de/api/stable/api.php' },
+      fetcher,
+    )
+
+    for (const field of ['Anrede', 'Vorname', 'Name']) {
+      await expect(
+        provider.submitLead({
+          kind: 'download',
+          locale: 'de',
+          address: { Anrede: 'Herr', Vorname: 'Alex', Name: 'Testkontakt', [field]: ' ' },
+          notes: {},
+          consent: { contact: true },
+        }),
+      ).rejects.toThrow('Incomplete onOffice contact identity')
+    }
+    expect(fetcher).not.toHaveBeenCalled()
   })
 
   it('maps images returned as arrays of elements by the live API', async () => {
@@ -242,7 +272,7 @@ describe('onOffice provider contract', () => {
       provider.submitLead({
         kind: 'valuation',
         locale: 'de',
-        address: { Name: 'Test' },
+        address: { Anrede: 'Herr', Vorname: 'Alex', Name: 'Test' },
         notes: {},
         consent: { contact: true },
         attachment: { filename, content },
@@ -292,7 +322,7 @@ describe('onOffice provider contract', () => {
           kind: 'valuation',
           locale: 'de',
           reference: 'website-reference',
-          address: { Name: 'Test' },
+          address: { Anrede: 'Herr', Vorname: 'Alex', Name: 'Test' },
           notes: {},
           consent: { contact: true },
           attachment: { filename: 'Bewertungsanfrage-Test.pdf', content: new Uint8Array([1]) },

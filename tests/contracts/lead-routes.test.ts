@@ -28,7 +28,9 @@ function provider(): OnOfficeProvider {
 
 const contact = {
   locale: 'de',
-  name: 'Anna Bauer',
+  salutation: 'ms',
+  firstName: 'Anna',
+  lastName: 'Bauer',
   email: 'anna@example.de',
   phone: '0911 1234567',
   topic: 'sell',
@@ -50,6 +52,7 @@ const valuation = {
     condition: 'maintained',
     occasion: 'sale',
     timing: 'within-12-months',
+    salutation: 'ms',
     firstName: 'Anna',
     lastName: 'Bauer',
     email: 'anna@example.de',
@@ -133,6 +136,7 @@ describe('onOffice lead routes', () => {
     expect(JSON.stringify(notes)).not.toMatch(/Preisatlas|Zustand:/)
     for (const answers of [
       { ...valuation.answers, consent: '' },
+      { ...valuation.answers, salutation: 'none' },
       // Stadtteil, der nicht zur gewählten Stadt gehört.
       { ...valuation.answers, atlasCity: 'fuerth' },
     ]) {

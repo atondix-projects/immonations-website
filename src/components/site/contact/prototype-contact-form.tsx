@@ -3,6 +3,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { AlertCircle, Send } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
+import {
+  ContactIdentityFields,
+  contactIdentityFormData,
+} from '@/components/site/contact/contact-identity-fields'
 import { useRouter } from '@/i18n/navigation'
 import { CONTACT_TOPIC_KEYS, isContactTopic, type ContactTopic } from '@/lib/forms/contact-topics'
 import { thankYouHref, thankYouKindForContactTopic } from '@/lib/forms/thank-you-kinds'
@@ -53,7 +57,7 @@ export function PrototypeContactForm() {
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
             locale,
-            name: fields.get('name'),
+            ...contactIdentityFormData(fields),
             email: fields.get('email'),
             phone: fields.get('phone'),
             propertyReference,
@@ -80,15 +84,7 @@ export function PrototypeContactForm() {
       </h2>
       <p className="text-muted-foreground mt-3 text-sm leading-relaxed">{t('text')}</p>
       <div className="mt-7 grid gap-5 sm:grid-cols-2">
-        <label className="flex flex-col gap-2 text-sm font-semibold">
-          {t('name')}
-          <input
-            name="name"
-            required
-            onChange={resetStatus}
-            className="border-input focus:border-brand-700 min-h-12 border bg-white px-4 text-base outline-none"
-          />
-        </label>
+        <ContactIdentityFields className="sm:col-span-2" onChange={resetStatus} />
         <label className="flex flex-col gap-2 text-sm font-semibold">
           {t('email')}
           <input

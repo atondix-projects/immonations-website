@@ -10,7 +10,7 @@ import type { OnOfficeLeadInput } from './types'
 export function formatOnOfficeLeadNote(lead: OnOfficeLeadInput): string {
   const header = [
     `Website-Anfrage: ${leadFormLabel(lead)}`,
-    ...(lead.reference ? [`Website-Referenz: ${lead.reference}`] : []),
+    ...(lead.requestNumber ? [`Website-Anfragenummer: ${lead.requestNumber}`] : []),
     `Sprache: ${lead.locale === 'en' ? 'Englisch' : 'Deutsch'}`,
   ].join('\n')
 

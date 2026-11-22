@@ -52,6 +52,7 @@ export type OnOfficeLeadAttachment = {
 export type OnOfficeLeadInput = {
   kind: LeadKind
   reference?: string
+  requestNumber?: string
   locale: 'de' | 'en'
   address: Readonly<Record<string, string>>
   estate?: Readonly<Record<string, string>>

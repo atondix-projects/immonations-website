@@ -17,6 +17,7 @@ const FORM_LABELS: Record<LeadKind, string> = {
 }
 
 const FIELD_LABELS: Readonly<Record<string, string>> = {
+  Name: 'Nachname',
   Email: 'E-Mail',
   Telefon1: 'Telefon',
   contact: 'Kontaktaufnahme',

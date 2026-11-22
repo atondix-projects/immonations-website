@@ -1,3 +1,5 @@
+import { SALUTATIONS } from '@/lib/forms/contact-identity'
+
 /**
  * Auswahllisten der Bewertungsstrecke.
  *
@@ -7,6 +9,7 @@
  */
 
 export const OPTION_SETS = {
+  salutation: SALUTATIONS,
   condition: ['first-occupancy', 'renovated', 'maintained', 'needs-renovation'],
   occasion: ['sale', 'inheritance', 'separation', 'relocation', 'retirement', 'interest'],
   timing: ['within-3-months', 'within-12-months', 'later', 'undecided'],
