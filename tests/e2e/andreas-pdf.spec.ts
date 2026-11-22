@@ -589,7 +589,9 @@ for (const viewport of VIEWPORTS) {
     const form = page
       .locator('form')
       .filter({ has: page.getByRole('button', { name: /anfrage sicher senden/i }) })
-    await form.getByLabel('Name').fill('PDF Testkontakt')
+    await form.getByLabel('Anrede').selectOption('ms')
+    await form.getByLabel('Vorname', { exact: true }).fill('PDF')
+    await form.getByLabel('Nachname', { exact: true }).fill('Testkontakt')
     await form.getByLabel('E-Mail').fill('pdf-test@example.com')
     await form.getByLabel('Telefon (optional)').fill('0911 1234567')
     await form.getByLabel('Thema').selectOption({ label: 'Immobilie bewerten' })
@@ -629,6 +631,7 @@ test('PDF-T-03 keeps an unconfigured valuation request distinguishable', async (
         condition: 'maintained',
         occasion: 'sale',
         timing: 'within-12-months',
+        salutation: 'ms',
         firstName: 'PDF',
         lastName: 'Test',
         email: 'pdf-test@example.com',

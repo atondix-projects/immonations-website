@@ -1,3 +1,4 @@
+import { parseContactIdentity } from '@/lib/forms/contact-identity'
 import { isSpamName, isSpamText } from '@/lib/forms/content-filter'
 import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
 import { deliverLead } from '@/lib/leads/deliver'
@@ -43,7 +44,7 @@ export async function handleReferral(
   if ('error' in guarded) return leadResponse(guarded.error)
   const input = guarded.data
   const locale = input.locale === 'en' ? 'en' : 'de'
-  const name = text(input.name, 100)
+  const identity = parseContactIdentity(input)
   const email = text(input.email, 254).toLowerCase()
   const phone = text(input.phone, 40)
   const propertyType = text(input.propertyType, 30)
@@ -52,7 +53,7 @@ export async function handleReferral(
   const note = text(input.note, 1000)
 
   if (
-    name.length < 2 ||
+    !identity ||
     !validEmail(email) ||
     phone.length < 5 ||
     location.length < 2 ||
@@ -60,7 +61,6 @@ export async function handleReferral(
     !isKey(TIMELINES, timeline) ||
     input.ownerConsent !== 'yes' ||
     input.privacy !== 'yes' ||
-    isSpamName(name) ||
     isSpamName(location) ||
     isSpamText(note)
   ) {
@@ -80,7 +80,7 @@ export async function handleReferral(
     {
       kind: 'referral',
       locale,
-      address: { Name: name, Email: email, Telefon1: phone },
+      address: { ...identity, Email: email, Telefon1: phone },
       notes,
       consent: { privacy: true, ownerInformed: true },
       source,

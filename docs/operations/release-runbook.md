@@ -7,7 +7,9 @@ Die Demo `immonationgmbh.sites.atondix.de` läuft auf demselben Weg.
 Vollständige Anfragen liegen in onOffice. Die E-Mail an Immonations enthält die
 Formulardaten. atondix erhält die onOffice-Datensatznummer, die kurze Website-Anfragenummer
 und den initialen Abrechnungsstatus. Die Anfragenummer steht auch in der onOffice-Notiz.
-Das Bewertungs-PDF liegt unter „Dateien“ im onOffice-Adressdatensatz.
+Anrede, Vor- und Nachname sind in jedem Formular Pflicht und werden in getrennte
+onOffice-Felder geschrieben. Die PDFs für Bewertung und Suchauftrag liegen unter „Dateien“
+im onOffice-Adressdatensatz. Die Suchkriterien stehen auch in der Notiz.
 Bei einem PDF-Fehler bleibt die Anfrage gespeichert. Im Log steht `Lead attachment failed`.
 Das Staging-Protokoll liegt außerhalb des zustandslosen Website-Containers (Abschnitt 3).
 Die öffentliche Staging-Seite benachrichtigt bei regulären Anfragen Immonations und atondix.

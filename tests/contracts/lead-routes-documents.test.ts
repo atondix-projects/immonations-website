@@ -29,7 +29,9 @@ function provider(): OnOfficeProvider {
 
 const referral = {
   locale: 'de',
-  name: 'Peter Lang',
+  salutation: 'mr',
+  firstName: 'Peter',
+  lastName: 'Lang',
   email: 'peter@example.de',
   phone: '0911 7654321',
   propertyType: 'house',
@@ -43,14 +45,24 @@ const referral = {
 
 const handbook = {
   locale: 'en',
-  name: 'Anna Bauer',
+  salutation: 'ms',
+  firstName: 'Anna',
+  lastName: 'Bauer',
   email: 'anna@example.de',
   situation: 'preparing',
   privacy: true,
   website: '',
 }
 
-const download = { locale: 'de', email: 'anna@example.de', privacy: true, website: '' }
+const download = {
+  locale: 'de',
+  salutation: 'ms',
+  firstName: 'Anna',
+  lastName: 'Bauer',
+  email: 'anna@example.de',
+  privacy: true,
+  website: '',
+}
 
 describe('onOffice document and referral routes', () => {
   it('files a referral as a labelled onOffice lead with German notes', async () => {
@@ -63,7 +75,13 @@ describe('onOffice document and referral routes', () => {
     expect(target.submitLead).toHaveBeenCalledWith(
       expect.objectContaining({
         kind: 'referral',
-        address: { Name: 'Peter Lang', Email: 'peter@example.de', Telefon1: '0911 7654321' },
+        address: {
+          Anrede: 'Herr',
+          Vorname: 'Peter',
+          Name: 'Lang',
+          Email: 'peter@example.de',
+          Telefon1: '0911 7654321',
+        },
         notes: expect.objectContaining({
           Kennzeichnung: 'TIPPGEBER',
           Objektart: 'Haus',
@@ -105,18 +123,31 @@ describe('onOffice document and referral routes', () => {
     const target = provider()
     expect((await handleDownloads(request('/api/downloads', download), target)).status).toBe(201)
     expect(target.submitLead).toHaveBeenCalledWith(
-      expect.objectContaining({ kind: 'download', address: { Email: 'anna@example.de' } }),
+      expect.objectContaining({
+        kind: 'download',
+        address: { Anrede: 'Frau', Vorname: 'Anna', Name: 'Bauer', Email: 'anna@example.de' },
+      }),
     )
-    expect(
-      (await handleDownloads(request('/api/downloads', { ...download, privacy: false }), target))
-        .status,
-    ).toBe(400)
+    for (const invalid of [
+      { salutation: undefined },
+      { salutation: 'none' },
+      { firstName: ' ' },
+      { lastName: ' ' },
+      { privacy: undefined },
+    ]) {
+      const response = await handleDownloads(
+        request('/api/downloads', { ...download, ...invalid }),
+        target,
+      )
+      expect(response.status).toBe(400)
+    }
+    expect(target.submitLead).toHaveBeenCalledTimes(1)
   })
 
   it('rejects link spam in names and free text', async () => {
     const target = provider()
     for (const override of [
-      { name: 'Cheap pills https://spam.example' },
+      { firstName: 'Cheap pills https://spam.example' },
       { note: 'https://a.example https://b.example https://c.example' },
       { note: '[url=https://spam.example]click[/url]' },
     ]) {

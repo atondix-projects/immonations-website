@@ -3,6 +3,10 @@
 import { useState } from 'react'
 import { AlertCircle, LockKeyhole, Send } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
+import {
+  ContactIdentityFields,
+  contactIdentityFormData,
+} from '@/components/site/contact/contact-identity-fields'
 import { Link, useRouter } from '@/i18n/navigation'
 import { thankYouHref } from '@/lib/forms/thank-you-kinds'
 import { useSpamGuard } from '@/lib/forms/use-spam-guard'
@@ -37,7 +41,7 @@ export function HandbookRequestForm() {
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
             locale,
-            name: fields.get('name'),
+            ...contactIdentityFormData(fields),
             email: fields.get('email'),
             situation: fields.get('situation'),
             privacy: fields.get('consent') === 'yes',
@@ -65,17 +69,7 @@ export function HandbookRequestForm() {
       <p className="text-muted-foreground mt-3 text-sm leading-relaxed">{t('text')}</p>
 
       <div className="mt-7 grid grid-cols-1 gap-5">
-        <label className="flex flex-col gap-2 text-sm font-semibold" htmlFor="handbook-name">
-          {t('name')}
-          <input
-            id="handbook-name"
-            name="name"
-            required
-            minLength={2}
-            autoComplete="name"
-            className="border-input focus:border-brand-700 focus:ring-brand-500/20 min-h-12 border bg-white px-4 text-base outline-none focus:ring-[3px]"
-          />
-        </label>
+        <ContactIdentityFields fieldClassName="focus:ring-brand-500/20 focus:ring-[3px]" />
         <label className="flex flex-col gap-2 text-sm font-semibold" htmlFor="handbook-email">
           {t('email')}
           <input

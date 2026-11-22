@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import { PDFDocument } from 'pdf-lib'
 import { handleSearchRequest } from '@/app/api/search-request/route'
 import type { OnOfficeProvider } from '@/lib/onoffice/types'
 
@@ -35,7 +36,9 @@ const search = {
   roomsMin: '4',
   usage: 'owner-occupied',
   financing: 'equity',
-  name: 'Anna Bauer',
+  salutation: 'ms',
+  firstName: 'Anna',
+  lastName: 'Bauer',
   email: 'Anna@Example.de',
   phone: '0911 1234567',
   message: 'Garten wäre schön.',
@@ -44,7 +47,7 @@ const search = {
 }
 
 describe('search request route', () => {
-  it('hands a validated search profile to onOffice with German note lines', async () => {
+  it('hands the complete search criteria to onOffice in German notes and a PDF', async () => {
     const target = provider()
     const response = await handleSearchRequest(request(search), target)
     expect(response.status).toBe(201)
@@ -54,7 +57,13 @@ describe('search request route', () => {
       reference: expect.any(String),
       requestNumber: expect.stringMatching(/^WEB-[0-9A-HJKMNP-TV-Z]{8}$/),
       locale: 'en',
-      address: { Name: 'Anna Bauer', Email: 'anna@example.de', Telefon1: '0911 1234567' },
+      address: {
+        Anrede: 'Frau',
+        Vorname: 'Anna',
+        Name: 'Bauer',
+        Email: 'anna@example.de',
+        Telefon1: '0911 1234567',
+      },
       notes: {
         Kennzeichnung: 'SUCHAUFTRAG',
         Objektart: 'Haus, Wohnung',
@@ -68,7 +77,16 @@ describe('search request route', () => {
         Nachricht: 'Garten wäre schön.',
       },
       consent: { contact: true },
+      attachment: {
+        filename: expect.stringMatching(/^Suchauftrag-\d{4}-\d{2}-\d{2}\.pdf$/),
+        content: expect.any(Uint8Array),
+      },
     })
+    const attachment = vi.mocked(target.submitLead).mock.calls[0]?.[0].attachment
+    const pdf = await PDFDocument.load(attachment!.content)
+    expect(pdf.getTitle()).toBe('Suchauftrag Anna Bauer')
+    expect(pdf.getAuthor()).toBe('Immonation GmbH')
+    expect(pdf.getPageCount()).toBe(1)
   })
 
   it('accepts a profile with districts only and no optional sizes', async () => {
@@ -95,6 +113,7 @@ describe('search request route', () => {
     ['an unknown usage', { usage: 'holiday' }],
     ['an unknown financing state', { financing: 'loan' }],
     ['an invalid email', { email: 'anna' }],
+    ['an invalid salutation', { salutation: 'unknown' }],
     ['missing consent', { privacy: false }],
   ])('rejects %s', async (_label, override) => {
     const target = provider()

@@ -606,6 +606,14 @@
       ]
     }
   },
+  "ContactIdentity": {
+    "salutation": "Anrede",
+    "placeholder": "Bitte auswählen",
+    "firstName": "Vorname",
+    "lastName": "Nachname",
+    "mr": "Herr",
+    "ms": "Frau"
+  },
   "ContactForm": {
     "prototypeLabel": "Kontaktformular",
     "eyebrow": "Direkter Kontakt",
@@ -994,6 +1002,9 @@
       "timing": {
         "label": "Wann möchten Sie verkaufen?"
       },
+      "salutation": {
+        "label": "Anrede"
+      },
       "firstName": {
         "label": "Vorname"
       },
@@ -1018,6 +1029,10 @@
       }
     },
     "options": {
+      "salutation": {
+        "mr": "Herr",
+        "ms": "Frau"
+      },
       "condition": {
         "first-occupancy": "Erstbezug",
         "renovated": "Saniert",
@@ -1238,8 +1253,8 @@
       {
         "heading": "Kontaktaufnahme und Formulare",
         "paragraphs": [
-          "Über die Formulare dieser Website – Kontakt und Erstgespräch, Immobilienbewertung, Suchauftrag, Tippgeber, Verkäufer-Handbuch und Vorlagen-Downloads – übermitteln Sie die Angaben, die Sie eintragen: je nach Formular etwa Name, E-Mail-Adresse, Telefonnummer, Angaben zur Immobilie oder zu Ihrem Suchwunsch und Ihre Nachricht. Wir verarbeiten sie, um Ihre Anfrage zu beantworten und gegebenenfalls einen Maklervertrag anzubahnen oder durchzuführen (Art. 6 Abs. 1 lit. b DSGVO). Pflichtfelder sind gekennzeichnet; ohne sie können wir die Anfrage nicht bearbeiten.",
-          "Unser Server überträgt die Angaben verschlüsselt direkt in unsere Kundenverwaltung bei der onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen, die als Auftragsverarbeiter für uns tätig ist (Art. 28 DSGVO). Zusätzlich geht eine Benachrichtigung mit dem Inhalt der Anfrage über eine verschlüsselte Verbindung an unser Postfach info@immonations.de. Bei einer Bewertungsanfrage speichern wir die Bewertungsübersicht als PDF im zugehörigen onOffice-Datensatz. Eine Bestätigungs-E-Mail an Sie versendet die Website nicht.",
+          "Über die Formulare dieser Website – Kontakt und Erstgespräch, Immobilienbewertung, Suchauftrag, Tippgeber, Verkäufer-Handbuch und Vorlagen-Downloads – übermitteln Sie die Angaben, die Sie eintragen: je nach Formular etwa Anrede, Vor- und Nachname, E-Mail-Adresse, Telefonnummer, Angaben zur Immobilie oder zu Ihrem Suchwunsch und Ihre Nachricht. Wir verarbeiten sie, um Ihre Anfrage zu beantworten und gegebenenfalls einen Maklervertrag anzubahnen oder durchzuführen (Art. 6 Abs. 1 lit. b DSGVO). Pflichtfelder sind gekennzeichnet; ohne sie können wir die Anfrage nicht bearbeiten.",
+          "Unser Server überträgt die Angaben verschlüsselt direkt in unsere Kundenverwaltung bei der onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen, die als Auftragsverarbeiter für uns tätig ist (Art. 28 DSGVO). Zusätzlich geht eine Benachrichtigung mit dem Inhalt der Anfrage über eine verschlüsselte Verbindung an unser Postfach info@immonations.de. Bei einer Bewertungsanfrage oder einem Suchauftrag speichern wir eine Übersicht der Anfrage als PDF im zugehörigen onOffice-Datensatz. Eine Bestätigungs-E-Mail an Sie versendet die Website nicht.",
           "Nennen Sie uns im Tippgeber-Formular Eigentümer einer Immobilie, bestätigen Sie, dass diese mit der Weitergabe einverstanden sind. Wir verwenden diese Angaben nur, um mit den Eigentümern Kontakt aufzunehmen (Art. 6 Abs. 1 lit. f DSGVO).",
           "Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben auf derselben Rechtsgrundlage. Werbung schicken wir Ihnen nur mit Ihrer gesonderten Einwilligung."
         ]
@@ -1862,15 +1877,15 @@
   "DownloadsPage": {
     "metadata": {
       "title": "Kostenlose Dokumente, REVIER Magazin & Handbuch",
-      "description": "Übergabeprotokolle und Mietvorlagen nach E-Mail-Freigabe herunterladen, das REVIER Magazin online lesen und das Immonation Handbuch per Anfrage erhalten."
+      "description": "Übergabeprotokolle und Mietvorlagen nach Eingabe Ihrer Kontaktdaten herunterladen, das REVIER Magazin online lesen und das Immonation Handbuch per Anfrage erhalten."
     },
     "eyebrow": "Ressourcen",
     "title": "Kostenlose Dokumente. Ein Magazin zum Lesen. Ein Handbuch auf Anfrage.",
-    "lede": "Laden Sie Vorlagen für Übergabe und Miete nach kurzer E-Mail-Freigabe herunter. Das REVIER Magazin ist frei lesbar; das Verkaufs-Handbuch senden wir persönlich per E-Mail.",
+    "lede": "Laden Sie Vorlagen für Übergabe und Miete nach Eingabe Ihrer Kontaktdaten herunter. Das REVIER Magazin ist frei lesbar; das Verkaufs-Handbuch senden wir persönlich per E-Mail.",
     "freedocs": {
       "eyebrow": "Kostenlose Dokumente",
       "title": "Vorlagen für Übergabe und Vermietung — direkt zum Download.",
-      "lede": "Geben Sie Ihre E-Mail-Adresse an, dann schalten wir die Downloads sofort frei. Die Dateien werden nicht per E-Mail versendet.",
+      "lede": "Geben Sie Ihre Kontaktdaten an, dann schalten wir die Downloads sofort frei. Die Dateien werden nicht per E-Mail versendet.",
       "fileType": "PDF",
       "disclaimer": "Die Vorlagen dienen der Vorbereitung und ersetzen keine individuelle rechtliche Beratung.",
       "gate": {
@@ -1882,10 +1897,10 @@
         "invalid": "Bitte eine gültige E-Mail-Adresse eingeben.",
         "consentRequired": "Bitte stimmen Sie der Datenschutzerklärung zu.",
         "error": "Die Freischaltung hat gerade nicht geklappt. Bitte versuchen Sie es erneut oder rufen Sie uns an.",
-        "consent": "Ich stimme der Verarbeitung meiner E-Mail-Adresse gemäß der <link>Datenschutzerklärung</link> zu.",
-        "helper": "Wir speichern Ihre Adresse, um bei Fragen zu den Vorlagen erreichbar zu sein. Die Dateien senden wir Ihnen nicht zu.",
+        "consent": "Ich stimme der Verarbeitung meiner Kontaktdaten gemäß der <link>Datenschutzerklärung</link> zu.",
+        "helper": "Wir speichern Ihre Kontaktdaten, um bei Fragen zu den Vorlagen erreichbar zu sein. Die Dateien senden wir Ihnen nicht zu.",
         "unlockedHint": "Downloads freigeschaltet. Sie können die PDFs jetzt speichern.",
-        "lockedCta": "E-Mail eingeben"
+        "lockedCta": "Kontaktdaten eingeben"
       },
       "categories": {
         "handover": "Übergabe",
@@ -4867,7 +4882,7 @@
         },
         {
           "question": "Kann ich Checklisten direkt herunterladen?",
-          "answer": "Ja. Unter Downloads stehen kostenlose Vorlagen (Übergabeprotokolle und Mietformulare) bereit. Nach Eingabe einer gültigen E-Mail-Adresse schalten Sie die PDFs frei und laden sie direkt herunter — ohne Versand an Ihr Postfach."
+          "answer": "Ja. Unter Downloads stehen kostenlose Vorlagen (Übergabeprotokolle und Mietformulare) bereit. Nach Eingabe Ihrer Kontaktdaten können Sie die PDFs direkt herunterladen."
         },
         {
           "question": "Ersetzt ein Ratgeber die persönliche Beratung?",

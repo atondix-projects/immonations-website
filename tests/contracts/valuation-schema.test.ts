@@ -78,6 +78,7 @@ const COMPLETE: Answers = {
   condition: 'maintained',
   occasion: 'sale',
   timing: 'within-12-months',
+  salutation: 'ms',
   firstName: 'Anna',
   lastName: 'Bauer',
   email: 'anna@example.de',
@@ -189,7 +190,7 @@ describe('valuation schema — fields per property type', () => {
     const required = CONTACT_FIELDS.filter((field) => field.status === 'required').map(
       (field) => field.id,
     )
-    expect(required).toEqual(['firstName', 'lastName', 'email', 'phone', 'consent'])
+    expect(required).toEqual(['salutation', 'firstName', 'lastName', 'email', 'phone', 'consent'])
   })
 
   it('keeps the marketing consent optional and separate from the required one', () => {
@@ -272,6 +273,7 @@ describe('valuation validation', () => {
     const minimal: Answers = {
       atlasCity: 'nuernberg',
       district: NUREMBERG_DISTRICT,
+      salutation: 'ms',
       firstName: 'Anna',
       lastName: 'Bauer',
       email: 'anna@example.de',

@@ -606,6 +606,14 @@
       ]
     }
   },
+  "ContactIdentity": {
+    "salutation": "Salutation",
+    "placeholder": "Please select",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "mr": "Mr",
+    "ms": "Ms"
+  },
   "ContactForm": {
     "prototypeLabel": "Contact form",
     "eyebrow": "Direct contact",
@@ -994,6 +1002,9 @@
       "timing": {
         "label": "When would you like to sell?"
       },
+      "salutation": {
+        "label": "Salutation"
+      },
       "firstName": {
         "label": "First name"
       },
@@ -1018,6 +1029,10 @@
       }
     },
     "options": {
+      "salutation": {
+        "mr": "Mr",
+        "ms": "Ms"
+      },
       "condition": {
         "first-occupancy": "First occupancy",
         "renovated": "Refurbished",
@@ -1241,8 +1256,8 @@
       {
         "heading": "Contact and forms",
         "paragraphs": [
-          "Through the forms on this website – contact and first consultation, property valuation, search request, referrals, seller handbook and template downloads – you send us the details you enter: depending on the form, for example your name, email address, phone number, information on the property or your search, and your message. We process them to answer your enquiry and, where applicable, to prepare or perform a brokerage contract (Art. 6(1)(b) GDPR). Required fields are marked; without them we cannot handle the enquiry.",
-          "Our server transfers the details in encrypted form directly to our customer management system at onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen, Germany, which acts as our processor (Art. 28 GDPR). In addition, a notification with the content of the enquiry is sent over an encrypted connection to our mailbox info@immonations.de. For a valuation request, we store the valuation summary as a PDF in the corresponding onOffice record. The website does not send you a confirmation email.",
+          "Through the forms on this website – contact and first consultation, property valuation, search request, referrals, seller handbook and template downloads – you send us the details you enter: depending on the form, for example your salutation, first and last name, email address, phone number, information on the property or your search, and your message. We process them to answer your enquiry and, where applicable, to prepare or perform a brokerage contract (Art. 6(1)(b) GDPR). Required fields are marked; without them we cannot handle the enquiry.",
+          "Our server transfers the details in encrypted form directly to our customer management system at onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen, Germany, which acts as our processor (Art. 28 GDPR). In addition, a notification with the content of the enquiry is sent over an encrypted connection to our mailbox info@immonations.de. For a valuation request or a search request, we store a PDF summary of the enquiry in the corresponding onOffice record. The website does not send you a confirmation email.",
           "If you name property owners in the referral form, you confirm that they agree to their details being passed on. We use these details only to contact the owners (Art. 6(1)(f) GDPR).",
           "If you contact us by email or phone, we process your details on the same legal basis. We only send you advertising with your separate consent."
         ]
@@ -1865,15 +1880,15 @@
   "DownloadsPage": {
     "metadata": {
       "title": "Free documents, REVIER magazine & handbook",
-      "description": "Download handover protocols and tenancy templates after email unlock, read the REVIER magazine online, and request the Immonation handbook by enquiry."
+      "description": "Download handover protocols and tenancy templates after entering your contact details, read the REVIER magazine online, and request the Immonation handbook by enquiry."
     },
     "eyebrow": "Resources",
     "title": "Free documents. A magazine to read. A handbook on request.",
-    "lede": "Unlock handover and tenancy templates with a short email check. The REVIER magazine is free to read; we send the selling handbook personally by email.",
+    "lede": "Unlock handover and tenancy templates by entering your contact details. The REVIER magazine is free to read; we send the selling handbook personally by email.",
     "freedocs": {
       "eyebrow": "Free documents",
       "title": "Templates for handover and tenancy — ready to download.",
-      "lede": "Enter your email address and the downloads unlock straight away. Files are not sent to your inbox.",
+      "lede": "Enter your contact details and the downloads unlock straight away. Files are not sent to your inbox.",
       "fileType": "PDF",
       "disclaimer": "These templates support preparation and do not replace individual legal advice.",
       "gate": {
@@ -1885,10 +1900,10 @@
         "invalid": "Please enter a valid email address.",
         "consentRequired": "Please agree to the privacy policy.",
         "error": "Unlocking did not work just now. Please try again or give us a call.",
-        "consent": "I agree to the processing of my email address in accordance with the <link>privacy policy</link>.",
-        "helper": "We store your address so we can reach you with questions about the templates. We do not email the files to you.",
+        "consent": "I agree to the processing of my contact details in accordance with the <link>privacy policy</link>.",
+        "helper": "We store your contact details so we can reach you with questions about the templates. We do not email the files to you.",
         "unlockedHint": "Downloads unlocked. You can save the PDFs now.",
-        "lockedCta": "Enter email"
+        "lockedCta": "Enter contact details"
       },
       "categories": {
         "handover": "Handover",
@@ -4861,7 +4876,7 @@
         },
         {
           "question": "Can I download checklists directly?",
-          "answer": "Yes. The downloads page offers free templates (handover protocols and tenancy forms). Enter a valid email to unlock the PDFs and download them directly — nothing is sent to your inbox."
+          "answer": "Yes. The downloads page offers free templates (handover protocols and tenancy forms). Enter your contact details to unlock the PDFs and download them directly — nothing is sent to your inbox."
         },
         {
           "question": "Does a guide replace personal advice?",

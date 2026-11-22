@@ -1,4 +1,4 @@
-import { isSpamName } from '@/lib/forms/content-filter'
+import { parseContactIdentity } from '@/lib/forms/contact-identity'
 import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
 import { deliverLead } from '@/lib/leads/deliver'
 import { parseLeadSource } from '@/lib/leads/lead-source'
@@ -29,13 +29,12 @@ export async function handleHandbook(
   if ('error' in guarded) return leadResponse(guarded.error)
   const input = guarded.data
   const locale = input.locale === 'en' ? 'en' : 'de'
-  const name = text(input.name, 120)
+  const identity = parseContactIdentity(input)
   const email = text(input.email, 254).toLowerCase()
   const situation = text(input.situation, 20)
 
   if (
-    name.length < 2 ||
-    isSpamName(name) ||
+    !identity ||
     !validEmail(email) ||
     !Object.hasOwn(SITUATIONS, situation) ||
     input.privacy !== true
@@ -53,7 +52,7 @@ export async function handleHandbook(
     {
       kind: 'handbook',
       locale,
-      address: { Name: name, Email: email },
+      address: { ...identity, Email: email },
       notes,
       consent: { privacy: true },
       source,

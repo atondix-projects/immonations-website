@@ -3,6 +3,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { AlertCircle, ArrowLeft, Check } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
+import {
+  ContactIdentityFields,
+  contactIdentityFormData,
+} from '@/components/site/contact/contact-identity-fields'
 import { Link } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
 import { useSpamGuard } from '@/lib/forms/use-spam-guard'
@@ -50,7 +54,7 @@ export function ChatCallbackForm({ onBack }: { onBack: () => void }) {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
         locale,
-        name: fields.get('name'),
+        ...contactIdentityFormData(fields),
         phone,
         email,
         message: fields.get('message'),
@@ -117,18 +121,7 @@ export function ChatCallbackForm({ onBack }: { onBack: () => void }) {
         <p className="mt-2 text-sm leading-relaxed text-neutral-700">{t('text')}</p>
 
         <div className="mt-5 space-y-4">
-          <label className="block text-sm font-medium" htmlFor="chat-callback-name">
-            {t('name')}
-            <input
-              id="chat-callback-name"
-              name="name"
-              required
-              minLength={2}
-              maxLength={120}
-              autoComplete="name"
-              className={`${FIELD} mt-1.5`}
-            />
-          </label>
+          <ContactIdentityFields fieldClassName={FIELD} />
           <fieldset aria-describedby="chat-callback-reach">
             <legend className="text-sm font-medium">{t('reach')}</legend>
             <p id="chat-callback-reach" className="mt-0.5 text-xs text-neutral-600">

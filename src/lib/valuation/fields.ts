@@ -104,6 +104,7 @@ export const OCCASION_FIELDS: readonly FieldDescriptor[] = [
 // ---------------------------------------------------------------------------
 
 export const CONTACT_FIELDS: readonly FieldDescriptor[] = [
+  { id: 'salutation', kind: 'choice', optionSet: 'salutation', status: 'required', span: 'full' },
   { id: 'firstName', kind: 'text', status: 'required', maxLength: 80, span: 'half' },
   { id: 'lastName', kind: 'text', status: 'required', maxLength: 80, span: 'half' },
   { id: 'email', kind: 'email', status: 'required', maxLength: 160, span: 'half' },

@@ -1,5 +1,6 @@
 import { CONTACT_FIELDS, OCCASION_FIELDS, PROPERTY_FIELDS } from './fields'
 import { OTHER_CITY, isAtlasCity, listDistricts } from './location'
+import { optionsOf } from './options'
 import { fieldsForStep } from './steps'
 import type { Answers, FieldDescriptor, PropertyTypeId } from './types'
 import { textAnswer } from './types'
@@ -46,6 +47,10 @@ function validateField(
   }
 
   const raw = textAnswer(answers, field.id).trim()
+
+  if (field.id === 'salutation') {
+    return optionsOf('salutation').includes(raw) ? null : 'required'
+  }
 
   if (field.kind === 'postcode') {
     return POSTCODE_PATTERN.test(raw) ? null : 'postcode'

@@ -5,10 +5,11 @@
  *
  * Today the request lands in onOffice as a lead with one note line per criterion. A real
  * onOffice Suchprofil (search criteria linked to the address) is an open TODO — see `TODO.md`,
- * "Production data and conversions". Only `searchRequestNotes` has to change for that.
+ * "Production data and conversions".
  */
 
 import { isSpamName, isSpamText } from './content-filter'
+import { parseContactIdentity } from './contact-identity'
 
 export const SEARCH_PROPERTY_TYPES = {
   house: 'Haus',
@@ -65,7 +66,7 @@ export type SearchRequest = {
   roomsMin?: number
   usage: SearchUsage
   financing: SearchFinancing
-  name: string
+  identity: NonNullable<ReturnType<typeof parseContactIdentity>>
   email: string
   phone: string
   message: string
@@ -110,12 +111,12 @@ export function parseSearchRequest(input: Record<string, unknown>): SearchReques
   const roomsMin = wholeNumber(input.roomsMin, SEARCH_LIMITS.rooms)
   const usage = keyOf(input.usage, SEARCH_USAGES)
   const financing = keyOf(input.financing, SEARCH_FINANCING)
-  const name = text(input.name, 120)
+  const identity = parseContactIdentity(input)
   const email = text(input.email, 254).toLowerCase()
   const message = text(input.message, 2000)
 
   if (
-    isSpamName(name) ||
+    !identity ||
     isSpamName(districts) ||
     isSpamText(message) ||
     !propertyTypes?.length ||
@@ -127,7 +128,6 @@ export function parseSearchRequest(input: Record<string, unknown>): SearchReques
     roomsMin === null ||
     !usage ||
     !financing ||
-    name.length < 2 ||
     !validEmail(email) ||
     input.privacy !== true
   ) {
@@ -144,7 +144,7 @@ export function parseSearchRequest(input: Record<string, unknown>): SearchReques
     ...(roomsMin === undefined ? {} : { roomsMin }),
     usage,
     financing,
-    name,
+    identity,
     email,
     phone: text(input.phone, 40),
     message,

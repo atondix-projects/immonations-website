@@ -63,6 +63,7 @@ const ANSWERS: Answers = {
   condition: 'renovated',
   occasion: 'inheritance',
   timing: 'within-3-months',
+  salutation: 'mr',
   firstName: 'Şükrü',
   lastName: 'Yılmaz',
   email: 'sukru@example.de',
@@ -209,7 +210,9 @@ describe('lead delivery', () => {
     const response = await handleContact(
       request('/api/contact', {
         locale: 'de',
-        name: 'Anna Bauer',
+        salutation: 'ms',
+        firstName: 'Anna',
+        lastName: 'Bauer',
         email: 'anna@example.de',
         phone: '0911 1234567',
         topic: 'sell',
@@ -230,7 +233,13 @@ describe('lead delivery', () => {
     expect(reference).toMatch(referencePattern)
     expect(requestNumber).toMatch(/^WEB-[0-9A-HJKMNP-TV-Z]{8}$/)
     expect(lead).toMatchObject({
-      address: { Name: 'Anna Bauer', Email: 'anna@example.de', Telefon1: '0911 1234567' },
+      address: {
+        Anrede: 'Frau',
+        Vorname: 'Anna',
+        Name: 'Bauer',
+        Email: 'anna@example.de',
+        Telefon1: '0911 1234567',
+      },
       notes: { Nachricht: 'Bitte rufen Sie mich zurück.' },
       source: { utmSource: 'google' },
     })
@@ -238,7 +247,9 @@ describe('lead delivery', () => {
     expect(sent[0]?.text).toEqual(expect.stringContaining('Formular: Kontaktanfrage'))
     expect(sent[0]?.text).not.toMatch(/Referenz:|Anfragenummer:|Datensatznummer:/)
     for (const line of [
-      'Name: Anna Bauer',
+      'Anrede: Frau',
+      'Vorname: Anna',
+      'Nachname: Bauer',
       'E-Mail: anna@example.de',
       'Telefon: 0911 1234567',
       'Nachricht: Bitte rufen Sie mich zurück.',

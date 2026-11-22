@@ -4,6 +4,10 @@ import { useState, type ReactNode } from 'react'
 import { AlertCircle, Send } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import {
+  ContactIdentityFields,
+  contactIdentityFormData,
+} from '@/components/site/contact/contact-identity-fields'
+import {
   SEARCH_CITY_KEYS,
   SEARCH_FINANCING_KEYS,
   SEARCH_LIMITS,
@@ -88,7 +92,7 @@ export function SearchRequestForm() {
             roomsMin: fields.get('roomsMin'),
             usage: fields.get('usage'),
             financing: fields.get('financing'),
-            name: fields.get('name'),
+            ...contactIdentityFormData(fields),
             email: fields.get('email'),
             phone: fields.get('phone'),
             message: fields.get('message'),
@@ -230,10 +234,7 @@ export function SearchRequestForm() {
 
       <Step number={5} legend={t('contact.legend')}>
         <div className="grid gap-5 sm:grid-cols-2">
-          <label className="flex flex-col gap-2 text-sm font-semibold">
-            {t('contact.name')}
-            <input name="name" required minLength={2} autoComplete="name" className={INPUT} />
-          </label>
+          <ContactIdentityFields className="sm:col-span-2" fieldClassName={INPUT} />
           <label className="flex flex-col gap-2 text-sm font-semibold">
             {t('contact.email')}
             <input name="email" required type="email" autoComplete="email" className={INPUT} />
