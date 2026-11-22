@@ -12,6 +12,7 @@ export const CLIENT_MESSAGE_PATHS = [
   'VideoDialog',
   'ValuationWizard',
   'ContactIdentity',
+  'FormSections',
   'ContactForm',
   'ApplicationForm',
   'HandbookRequest',

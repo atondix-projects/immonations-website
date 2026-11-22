@@ -607,12 +607,18 @@
     }
   },
   "ContactIdentity": {
+    "legend": "Name",
     "salutation": "Salutation",
-    "placeholder": "Please select",
+    "placeholder": "Select",
     "firstName": "First name",
     "lastName": "Last name",
     "mr": "Mr",
     "ms": "Ms"
+  },
+  "FormSections": {
+    "contact": "Your contact details",
+    "request": "Your enquiry",
+    "property": "About the property"
   },
   "ContactForm": {
     "prototypeLabel": "Contact form",

@@ -607,12 +607,18 @@
     }
   },
   "ContactIdentity": {
+    "legend": "Name",
     "salutation": "Anrede",
-    "placeholder": "Bitte auswählen",
+    "placeholder": "Wählen",
     "firstName": "Vorname",
     "lastName": "Nachname",
     "mr": "Herr",
     "ms": "Frau"
+  },
+  "FormSections": {
+    "contact": "Ihre Kontaktdaten",
+    "request": "Ihr Anliegen",
+    "property": "Zum Objekt"
   },
   "ContactForm": {
     "prototypeLabel": "Kontaktformular",

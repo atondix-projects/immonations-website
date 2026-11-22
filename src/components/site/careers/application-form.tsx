@@ -3,6 +3,8 @@
 import { useState, type ReactNode } from 'react'
 import { AlertCircle, Send } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
+import { ContactIdentityFields } from '@/components/site/contact/contact-identity-fields'
+import { FormSection } from '@/components/site/forms/form-section'
 import { Link, useRouter } from '@/i18n/navigation'
 import {
   ATTACHMENT_LIMITS,
@@ -139,280 +141,272 @@ export function ApplicationForm({
     >
       <p className="text-muted-foreground text-xs">{t('requiredNote')}</p>
 
-      <h3 className="mt-6 font-serif text-xl font-medium">{t('sections.contact')}</h3>
-      <div className="mt-4 grid gap-5 sm:grid-cols-2">
-        <label className={LABEL}>
-          {t('firstName')} *
-          <input
-            name="firstName"
-            required
-            minLength={2}
-            autoComplete="given-name"
-            className={FIELD}
-          />
-        </label>
-        <label className={LABEL}>
-          {t('lastName')} *
-          <input
-            name="lastName"
-            required
-            minLength={2}
-            autoComplete="family-name"
-            className={FIELD}
-          />
-        </label>
-        <label className={LABEL}>
-          {t('email')} *
-          <input name="email" type="email" required autoComplete="email" className={FIELD} />
-        </label>
-        <label className={LABEL}>
-          {t('phone')} *
-          <input
-            name="phone"
-            type="tel"
-            required
-            pattern={PHONE_PATTERN}
-            autoComplete="tel"
-            className={FIELD}
-          />
-        </label>
-        <div className="grid gap-5 sm:col-span-2 sm:grid-cols-[10rem_1fr]">
-          <label className={LABEL}>
-            {t('postalCode')} *
-            <input
-              name="postalCode"
-              required
-              inputMode="numeric"
-              pattern="[A-Za-z0-9 \-]{4,10}"
-              autoComplete="postal-code"
-              className={FIELD}
+      <div className="mt-6 flex flex-col gap-10">
+        <FormSection legend={t('sections.contact')} number={1}>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <ContactIdentityFields
+              className="sm:col-span-2"
+              withSalutation={false}
+              requiredMark
+              nameMinLength={2}
             />
-          </label>
-          <label className={LABEL}>
-            {t('city')} *
-            <input
-              name="city"
-              required
-              minLength={2}
-              autoComplete="address-level2"
-              className={FIELD}
-            />
-          </label>
-        </div>
-      </div>
-
-      <h3 className="mt-10 font-serif text-xl font-medium">{t('sections.questions')}</h3>
-      <div className="mt-4 grid gap-7">
-        <label className={LABEL}>
-          {t('position')} *
-          <select name="position" required defaultValue={defaultPosition} className={FIELD}>
-            {positions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <Fieldset legend={`${t('start.legend')} *`}>
-          <div className="flex flex-wrap gap-x-8">
-            {(['by-arrangement', 'date'] as const).map((mode) => (
-              <label key={mode} className={CHOICE}>
-                <input
-                  type="radio"
-                  name="startMode"
-                  value={mode}
-                  required
-                  checked={startMode === mode}
-                  onChange={() => setStartMode(mode)}
-                  className={CHECK}
-                />
-                {t(`start.${mode}`)}
-              </label>
-            ))}
-          </div>
-          {startMode === 'date' ? (
-            <label className={cn(LABEL, 'mt-2 max-w-xs')}>
-              {t('start.dateField')} *
+            <label className={LABEL}>
+              {t('email')} *
+              <input name="email" type="email" required autoComplete="email" className={FIELD} />
+            </label>
+            <label className={LABEL}>
+              {t('phone')} *
               <input
-                name="startDate"
-                type="date"
+                name="phone"
+                type="tel"
                 required
-                min={isoDay(0)}
-                max={isoDay(MAX_START_DAYS)}
+                pattern={PHONE_PATTERN}
+                autoComplete="tel"
                 className={FIELD}
               />
             </label>
-          ) : null}
-          <label className={cn(LABEL, 'mt-4 max-w-xs')}>
-            {t('start.noticePeriod')} *
-            <select name="noticePeriod" required defaultValue="" className={FIELD}>
-              <option value="" disabled>
-                {t('choose')}
-              </option>
-              {NOTICE_PERIODS.map((key) => (
-                <option key={key} value={key}>
-                  {t(`noticePeriods.${key}`)}
+            <div className="grid gap-5 sm:col-span-2 sm:grid-cols-[10rem_1fr]">
+              <label className={LABEL}>
+                {t('postalCode')} *
+                <input
+                  name="postalCode"
+                  required
+                  inputMode="numeric"
+                  pattern="[A-Za-z0-9 \-]{4,10}"
+                  autoComplete="postal-code"
+                  className={FIELD}
+                />
+              </label>
+              <label className={LABEL}>
+                {t('city')} *
+                <input
+                  name="city"
+                  required
+                  minLength={2}
+                  autoComplete="address-level2"
+                  className={FIELD}
+                />
+              </label>
+            </div>
+          </div>
+        </FormSection>
+        <FormSection legend={t('sections.questions')} number={2}>
+          <div className="grid gap-7">
+            <label className={LABEL}>
+              {t('position')} *
+              <select name="position" required defaultValue={defaultPosition} className={FIELD}>
+                {positions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <Fieldset legend={`${t('start.legend')} *`}>
+              <div className="flex flex-wrap gap-x-8">
+                {(['by-arrangement', 'date'] as const).map((mode) => (
+                  <label key={mode} className={CHOICE}>
+                    <input
+                      type="radio"
+                      name="startMode"
+                      value={mode}
+                      required
+                      checked={startMode === mode}
+                      onChange={() => setStartMode(mode)}
+                      className={CHECK}
+                    />
+                    {t(`start.${mode}`)}
+                  </label>
+                ))}
+              </div>
+              {startMode === 'date' ? (
+                <label className={cn(LABEL, 'mt-2 max-w-xs')}>
+                  {t('start.dateField')} *
+                  <input
+                    name="startDate"
+                    type="date"
+                    required
+                    min={isoDay(0)}
+                    max={isoDay(MAX_START_DAYS)}
+                    className={FIELD}
+                  />
+                </label>
+              ) : null}
+              <label className={cn(LABEL, 'mt-4 max-w-xs')}>
+                {t('start.noticePeriod')} *
+                <select name="noticePeriod" required defaultValue="" className={FIELD}>
+                  <option value="" disabled>
+                    {t('choose')}
+                  </option>
+                  {NOTICE_PERIODS.map((key) => (
+                    <option key={key} value={key}>
+                      {t(`noticePeriods.${key}`)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </Fieldset>
+
+            <Fieldset legend={`${t('workload.legend')} *`}>
+              <div className="grid gap-x-8 sm:grid-cols-2">
+                {WORKLOADS.map((key) => (
+                  <label key={key} className={CHOICE}>
+                    <input
+                      type="radio"
+                      name="workload"
+                      value={key}
+                      required
+                      checked={workload === key}
+                      onChange={() => setWorkload(key)}
+                      className={CHECK}
+                    />
+                    {t(`workload.options.${key}`)}
+                  </label>
+                ))}
+              </div>
+              {workload === 'part-time' ? (
+                <label className={cn(LABEL, 'mt-2 max-w-xs')}>
+                  {t('workload.hours')} *
+                  <input
+                    name="partTimeHours"
+                    type="number"
+                    required
+                    min={PART_TIME_HOURS.min}
+                    max={PART_TIME_HOURS.max}
+                    inputMode="numeric"
+                    className={FIELD}
+                  />
+                </label>
+              ) : null}
+            </Fieldset>
+
+            <label className={cn(LABEL, 'max-w-md')}>
+              {t('experience.legend')} *
+              <select name="experience" required defaultValue="" className={FIELD}>
+                <option value="" disabled>
+                  {t('choose')}
                 </option>
+                {EXPERIENCE_LEVELS.map((key) => (
+                  <option key={key} value={key}>
+                    {t(`experience.options.${key}`)}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <Fieldset legend={t('qualifications.legend')}>
+              {QUALIFICATIONS.map((key) => (
+                <label key={key} className={CHOICE}>
+                  <input
+                    type="checkbox"
+                    name="qualifications"
+                    value={key}
+                    onChange={
+                      key === 'other'
+                        ? (event) => setOtherQualification(event.target.checked)
+                        : undefined
+                    }
+                    className={CHECK}
+                  />
+                  {t(`qualifications.options.${key}`)}
+                </label>
               ))}
-            </select>
-          </label>
-        </Fieldset>
+              {otherQualification ? (
+                <label className={cn(LABEL, 'mt-2')}>
+                  {t('qualifications.other')} *
+                  <input
+                    name="otherQualification"
+                    required
+                    minLength={2}
+                    maxLength={200}
+                    className={FIELD}
+                  />
+                </label>
+              ) : null}
+            </Fieldset>
 
-        <Fieldset legend={`${t('workload.legend')} *`}>
-          <div className="grid gap-x-8 sm:grid-cols-2">
-            {WORKLOADS.map((key) => (
-              <label key={key} className={CHOICE}>
+            <label className={cn(LABEL, 'max-w-xs')}>
+              {t('salary')}
+              <span className="relative">
                 <input
-                  type="radio"
-                  name="workload"
-                  value={key}
-                  required
-                  checked={workload === key}
-                  onChange={() => setWorkload(key)}
-                  className={CHECK}
+                  name="salary"
+                  type="number"
+                  min={1}
+                  step={1}
+                  inputMode="numeric"
+                  className={cn(FIELD, 'pr-10')}
                 />
-                {t(`workload.options.${key}`)}
-              </label>
-            ))}
+                <span
+                  className="text-muted-foreground pointer-events-none absolute inset-y-0 right-4 flex items-center"
+                  aria-hidden="true"
+                >
+                  €
+                </span>
+              </span>
+            </label>
+
+            <label className={LABEL}>
+              {t('motivation.label')} *
+              <textarea
+                name="motivation"
+                required
+                minLength={10}
+                maxLength={MOTIVATION_MAX_LENGTH}
+                rows={5}
+                aria-describedby="application-motivation-count"
+                onChange={(event) => setMotivationLength(event.target.value.length)}
+                className="border-input focus:border-brand-700 resize-y border bg-white p-4 text-base font-normal outline-none"
+              />
+              <span
+                id="application-motivation-count"
+                className="text-muted-foreground self-end text-xs font-normal tabular-nums"
+              >
+                {t('motivation.count', { count: motivationLength, max: MOTIVATION_MAX_LENGTH })}
+              </span>
+            </label>
+
+            <label className={cn(LABEL, 'max-w-md')}>
+              {t('referral.legend')}
+              <select name="referralSource" defaultValue="" className={FIELD}>
+                <option value="">{t('referral.none')}</option>
+                {REFERRAL_SOURCES.map((key) => (
+                  <option key={key} value={key}>
+                    {t(`referral.options.${key}`)}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
-          {workload === 'part-time' ? (
-            <label className={cn(LABEL, 'mt-2 max-w-xs')}>
-              {t('workload.hours')} *
+        </FormSection>
+        <FormSection
+          legend={t('sections.attachments')}
+          number={3}
+          description={t('attachments.hint', limits)}
+        >
+          <div className="grid gap-5">
+            <label className={LABEL}>
+              {t('attachments.cv')} *
               <input
-                name="partTimeHours"
-                type="number"
+                name="cv"
+                type="file"
                 required
-                min={PART_TIME_HOURS.min}
-                max={PART_TIME_HOURS.max}
-                inputMode="numeric"
-                className={FIELD}
+                accept="application/pdf,.pdf"
+                className="file:bg-muted file:text-foreground border-input text-sm font-normal file:mr-4 file:min-h-11 file:border-0 file:px-4 file:font-semibold"
               />
             </label>
-          ) : null}
-        </Fieldset>
-
-        <label className={cn(LABEL, 'max-w-md')}>
-          {t('experience.legend')} *
-          <select name="experience" required defaultValue="" className={FIELD}>
-            <option value="" disabled>
-              {t('choose')}
-            </option>
-            {EXPERIENCE_LEVELS.map((key) => (
-              <option key={key} value={key}>
-                {t(`experience.options.${key}`)}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <Fieldset legend={t('qualifications.legend')}>
-          {QUALIFICATIONS.map((key) => (
-            <label key={key} className={CHOICE}>
+            <label className={LABEL}>
+              {t('attachments.documents')}
               <input
-                type="checkbox"
-                name="qualifications"
-                value={key}
-                onChange={
-                  key === 'other'
-                    ? (event) => setOtherQualification(event.target.checked)
-                    : undefined
-                }
-                className={CHECK}
-              />
-              {t(`qualifications.options.${key}`)}
-            </label>
-          ))}
-          {otherQualification ? (
-            <label className={cn(LABEL, 'mt-2')}>
-              {t('qualifications.other')} *
-              <input
-                name="otherQualification"
-                required
-                minLength={2}
-                maxLength={200}
-                className={FIELD}
+                name="documents"
+                type="file"
+                multiple
+                accept="application/pdf,.pdf"
+                className="file:bg-muted file:text-foreground border-input text-sm font-normal file:mr-4 file:min-h-11 file:border-0 file:px-4 file:font-semibold"
               />
             </label>
-          ) : null}
-        </Fieldset>
-
-        <label className={cn(LABEL, 'max-w-xs')}>
-          {t('salary')}
-          <span className="relative">
-            <input
-              name="salary"
-              type="number"
-              min={1}
-              step={1}
-              inputMode="numeric"
-              className={cn(FIELD, 'pr-10')}
-            />
-            <span
-              className="text-muted-foreground pointer-events-none absolute inset-y-0 right-4 flex items-center"
-              aria-hidden="true"
-            >
-              €
-            </span>
-          </span>
-        </label>
-
-        <label className={LABEL}>
-          {t('motivation.label')} *
-          <textarea
-            name="motivation"
-            required
-            minLength={10}
-            maxLength={MOTIVATION_MAX_LENGTH}
-            rows={5}
-            aria-describedby="application-motivation-count"
-            onChange={(event) => setMotivationLength(event.target.value.length)}
-            className="border-input focus:border-brand-700 resize-y border bg-white p-4 text-base font-normal outline-none"
-          />
-          <span
-            id="application-motivation-count"
-            className="text-muted-foreground self-end text-xs font-normal tabular-nums"
-          >
-            {t('motivation.count', { count: motivationLength, max: MOTIVATION_MAX_LENGTH })}
-          </span>
-        </label>
-
-        <label className={cn(LABEL, 'max-w-md')}>
-          {t('referral.legend')}
-          <select name="referralSource" defaultValue="" className={FIELD}>
-            <option value="">{t('referral.none')}</option>
-            {REFERRAL_SOURCES.map((key) => (
-              <option key={key} value={key}>
-                {t(`referral.options.${key}`)}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-
-      <h3 className="mt-10 font-serif text-xl font-medium">{t('sections.attachments')}</h3>
-      <p className="text-muted-foreground mt-2 text-sm">{t('attachments.hint', limits)}</p>
-      <div className="mt-4 grid gap-5">
-        <label className={LABEL}>
-          {t('attachments.cv')} *
-          <input
-            name="cv"
-            type="file"
-            required
-            accept="application/pdf,.pdf"
-            className="file:bg-muted file:text-foreground border-input text-sm font-normal file:mr-4 file:min-h-11 file:border-0 file:px-4 file:font-semibold"
-          />
-        </label>
-        <label className={LABEL}>
-          {t('attachments.documents')}
-          <input
-            name="documents"
-            type="file"
-            multiple
-            accept="application/pdf,.pdf"
-            className="file:bg-muted file:text-foreground border-input text-sm font-normal file:mr-4 file:min-h-11 file:border-0 file:px-4 file:font-semibold"
-          />
-        </label>
+          </div>
+        </FormSection>
       </div>
 
       <input
@@ -423,7 +417,7 @@ export function ApplicationForm({
         className="hidden"
       />
 
-      <label className="mt-8 flex items-start gap-3 text-sm leading-relaxed">
+      <label className="border-border mt-10 flex items-start gap-3 border-t pt-6 text-sm leading-relaxed">
         <input name="consent" value="yes" type="checkbox" required className={cn(CHECK, 'mt-1')} />
         <span>
           {t.rich('consent', {
