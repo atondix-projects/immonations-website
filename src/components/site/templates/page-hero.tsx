@@ -1,5 +1,6 @@
 import { ImmonationMark } from '@/components/site/brand/immonation-mark'
 import { cn } from '@/lib/utils'
+import { CtaActions, type CtaAction } from './cta-actions'
 
 /**
  * Light page hero for content and marketing sub-pages.
@@ -9,13 +10,20 @@ export function PageHero({
   eyebrow,
   title,
   lede,
+  actions,
   className,
 }: {
   eyebrow?: string
   title: string
   lede?: string
+  /** Primary action of the page (usually the same pair as the closing `CtaBand`). */
+  actions?: { primary: CtaAction; secondary?: CtaAction }
   className?: string
 }) {
+  const actionRow = actions ? (
+    <CtaActions primary={actions.primary} secondary={actions.secondary} primaryFirst />
+  ) : null
+
   return (
     <section
       className={cn(
@@ -41,11 +49,17 @@ export function PageHero({
         >
           {title}
         </h1>
+        {lede ? null : actionRow ? <div className="mt-8">{actionRow}</div> : null}
       </div>
       {lede ? (
-        <p className="text-muted-foreground max-w-[56ch] min-w-0 text-[1.05rem] leading-[1.75] text-pretty xl:pb-2">
-          {lede}
-        </p>
+        // Lede und Aktionen teilen sich die rechte Spalte: mobil folgt der Button direkt
+        // auf die Einleitung, ab xl steht er unten bündig mit der Titelzeile.
+        <div className="flex min-w-0 flex-col gap-8 xl:pb-2">
+          <p className="text-muted-foreground max-w-[56ch] text-[1.05rem] leading-[1.75] text-pretty">
+            {lede}
+          </p>
+          {actionRow}
+        </div>
       ) : null}
     </section>
   )

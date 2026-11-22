@@ -696,12 +696,12 @@ export const FAQ_ENTRIES: FaqEntryDef[] = [
     de: {
       question: 'Wie erfahre ich von neuen Immobilien?',
       answer:
-        'Legen Sie einen kostenlosen Suchauftrag an. Sobald ein passendes Objekt in unsere Datenbank kommt, melden wir uns – oft bevor die Immobilie öffentlich inseriert wird. Viele unserer Objekte werden so verkauft, ohne je online zu erscheinen.',
+        'Legen Sie einen kostenlosen Suchauftrag an. Sobald wir eine passende Immobilie anbieten können, melden wir uns – oft bevor sie öffentlich inseriert wird. Viele unserer Objekte werden so verkauft, ohne je online zu erscheinen.',
     },
     en: {
       question: 'How do I hear about new properties?',
       answer:
-        'Place a free search request. As soon as a matching property enters our database, we contact you — often before it is listed publicly. Many of our properties sell this way without ever appearing online.',
+        'Place a free search request. As soon as a matching property is available, we contact you — often before it is listed publicly. Many of our properties sell this way without ever appearing online.',
     },
   },
   {

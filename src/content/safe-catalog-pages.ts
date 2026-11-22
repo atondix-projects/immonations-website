@@ -574,7 +574,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         {
           question: 'Woran erkenne ich, dass ein Makler wirklich Käufer hat?',
           answer:
-            'Nicht an Behauptungen wie „wir haben tausende Interessenten“, sondern an nachweisbaren, notariell beurkundeten Verkäufen der letzten Monate. Fragen Sie nach belegbaren Referenzen und aktuellen Abschlüssen – nicht nach der Größe einer angeblichen Datenbank.',
+            'Nicht an groß klingenden Zahlen, sondern an nachweisbaren, notariell beurkundeten Verkäufen der letzten Monate. Fragen Sie nach belegbaren Referenzen und aktuellen Abschlüssen – sie zeigen die Erfahrung eines Maklers.',
         },
       ],
       ctaSecondary: {
@@ -660,7 +660,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         {
           question: 'How can I tell whether an agent really has buyers?',
           answer:
-            'Not by claims such as “we have thousands of prospects”, but by verifiable, notarised sales in recent months. Ask for references that can be proven and for recent completions – not for the size of a supposed database.',
+            'Look for verifiable, notarised sales in recent months, not impressive-sounding numbers. Ask for references that can be proven and for recent completions – they show an agent’s experience.',
         },
       ],
       ctaSecondary: {

@@ -7,6 +7,7 @@ import { Link, usePathname } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
 import { ImmonationMark } from '@/components/site/brand/immonation-mark'
 import { ChatCallbackForm } from '@/components/site/chat/chat-callback-form'
+import { ChatSources } from '@/components/site/chat/chat-sources'
 import { useConsentChoice, useIsHydrated } from '@/components/site/consent/use-consent'
 import type { ChatMessage, ChatSource } from '@/lib/chat/types'
 import { cn } from '@/lib/utils'
@@ -396,25 +397,7 @@ export function ChatWidget({
                             {message.content}
                           </p>
                           {message.sources?.length ? (
-                            <div className="mt-3">
-                              <p className="text-sm text-neutral-600">{t('sources')}</p>
-                              <ul className="mt-1 space-y-1">
-                                {message.sources.map((source) => (
-                                  <li key={source.id}>
-                                    <a
-                                      href={source.url}
-                                      className="group text-brand-700 inline-flex items-start gap-2 py-1 text-sm leading-relaxed underline-offset-4 hover:underline"
-                                    >
-                                      <ArrowUpRight
-                                        className="mt-1 size-3.5 shrink-0"
-                                        aria-hidden="true"
-                                      />
-                                      <span>{source.title}</span>
-                                    </a>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
+                            <ChatSources label={t('sources')} sources={message.sources} />
                           ) : null}
                         </div>
                       )}

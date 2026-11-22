@@ -15,6 +15,7 @@ import { SiteFooter } from '@/components/site/site-footer'
 import { CookieNotice } from '@/components/site/consent/cookie-notice'
 import { DesktopCornerDock } from '@/components/site/corner-dock/desktop-corner-dock'
 import { ActionBar } from '@/components/site/mobile-shell/action-bar'
+import { SamePageScroll } from '@/components/site/same-page-scroll'
 import '../globals.css'
 
 const geistMono = Geist_Mono({
@@ -110,6 +111,7 @@ export default async function LocaleLayout({
           </a>
           {/* Fixed UI must not wait for the long page body to finish parsing. */}
           <CookieNotice />
+          <SamePageScroll />
           <SiteHeader navFallback={<MainNavStatic />} />
           <main
             id="main-content"

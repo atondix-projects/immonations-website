@@ -21,7 +21,8 @@ type MailResult = 'accepted' | 'failed' | 'disabled'
 
 const REQUEST_NUMBER_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'
 
-function createRequestNumber(): string {
+/** Short, human-readable request number shared by the team mail and the billing notice. */
+export function createRequestNumber(): string {
   const code = Array.from(randomBytes(8), (byte) => REQUEST_NUMBER_ALPHABET.charAt(byte % 32))
   return `WEB-${code.join('')}`
 }

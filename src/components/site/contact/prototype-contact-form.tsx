@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { AlertCircle, Send } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import {
@@ -13,6 +13,17 @@ import { thankYouHref, thankYouKindForContactTopic } from '@/lib/forms/thank-you
 import { useSpamGuard } from '@/lib/forms/use-spam-guard'
 import { collectLeadSource } from '@/lib/leads/lead-source'
 
+const PROPERTY_REFERENCE = /^[a-zA-Z0-9_-]{1,64}$/
+
+function readPropertyReference(): string | null {
+  const reference = new URLSearchParams(window.location.search).get('property')
+  return reference && PROPERTY_REFERENCE.test(reference) ? reference : null
+}
+
+function subscribeToNothing() {
+  return () => {}
+}
+
 export function PrototypeContactForm() {
   const t = useTranslations('ContactForm')
   const locale = useLocale()
@@ -20,12 +31,17 @@ export function PrototypeContactForm() {
   const spamGuard = useSpamGuard()
   const messageRef = useRef<HTMLTextAreaElement>(null)
   const topicRef = useRef<HTMLSelectElement>(null)
-  const [propertyReference, setPropertyReference] = useState<string | null>(null)
+  // `?property=` is read from the URL after hydration (server snapshot: none), so no
+  // setState inside the effect below.
+  const propertyReference = useSyncExternalStore(
+    subscribeToNothing,
+    readPropertyReference,
+    () => null,
+  )
   useEffect(() => {
     const search = new URLSearchParams(window.location.search)
-    const reference = search.get('property')
-    if (reference && /^[a-zA-Z0-9_-]{1,64}$/.test(reference)) {
-      setPropertyReference(reference)
+    const reference = readPropertyReference()
+    if (reference) {
       if (messageRef.current) messageRef.current.value = t('propertyEnquiry', { reference })
       if (topicRef.current) topicRef.current.value = 'buy' satisfies ContactTopic
       return
@@ -43,7 +59,7 @@ export function PrototypeContactForm() {
   return (
     <form
       id="enquiry"
-      className="border-border bg-neutral-0 border p-6 sm:p-8"
+      className="border-border bg-neutral-0 scroll-mt-28 border p-6 sm:p-8"
       onFocus={spamGuard.prime}
       onSubmit={async (event) => {
         event.preventDefault()

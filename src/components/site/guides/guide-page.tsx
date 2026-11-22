@@ -54,7 +54,15 @@ export async function GuidePage({ id, locale }: { id: GuideId; locale: GuideLoca
         ]}
       />
 
-      <PageHero eyebrow={t('eyebrow')} title={copy.title} lede={copy.lede} />
+      <PageHero
+        eyebrow={t('eyebrow')}
+        title={copy.title}
+        lede={copy.lede}
+        actions={{
+          primary: { label: copy.cta.primaryLabel ?? t('ctaPrimary'), href: '/property-valuation' },
+          secondary: { label: t('ctaSecondary'), href: '/appointment' },
+        }}
+      />
 
       <div className={`${CONTAINER} pb-16 md:pb-24`}>
         <div className="grid gap-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16 xl:gap-24">

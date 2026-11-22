@@ -41,7 +41,15 @@ export function MarketOverviewPage({ locale }: { locale: Locale }) {
 
   return (
     <div className="bg-background">
-      <PageHero eyebrow={copy.hero.eyebrow} title={copy.hero.title} lede={copy.hero.lede} />
+      <PageHero
+        eyebrow={copy.hero.eyebrow}
+        title={copy.hero.title}
+        lede={copy.hero.lede}
+        actions={{
+          primary: { label: copy.cta.valuation, href: '/property-valuation' },
+          secondary: { label: copy.cta.cityLink, href: '/locations' },
+        }}
+      />
 
       <section className="border-border bg-muted/45 border-y py-10 md:py-12">
         <div className={CONTAINER}>
@@ -356,6 +364,10 @@ export function MarketDataPage({ locale }: { locale: Locale }) {
         title={copy.hero.title}
         lede={copy.hero.lede}
         className="pb-14 md:pb-18 lg:pb-20"
+        actions={{
+          primary: { label: copy.cta.primary, href: '/property-valuation' },
+          secondary: { label: copy.cta.secondary, href: '/appointment' },
+        }}
       />
 
       <section className="border-border border-y py-14 md:py-20">

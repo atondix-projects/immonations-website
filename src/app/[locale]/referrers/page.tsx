@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { ArrowDown, ArrowUpRight, Check, MailCheck, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, Check, MailCheck, ShieldCheck } from 'lucide-react'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
@@ -70,18 +70,19 @@ export default async function ReferrersPage({ params }: { params: Promise<{ loca
         ]}
       />
 
-      <PageHero eyebrow={t('eyebrow')} title={t('title')} lede={t('lede')} />
+      <PageHero
+        eyebrow={t('eyebrow')}
+        title={t('title')}
+        lede={t('lede')}
+        actions={{
+          primary: { label: t('heroCta'), href: '#tipp-geben' },
+          secondary: { label: t('cta.secondary'), href: '/contact' },
+        }}
+      />
 
       <section className="border-border bg-muted/45 border-y py-10">
-        <div className="mx-auto grid w-full max-w-[1240px] gap-8 px-6 lg:grid-cols-[1fr_auto] lg:items-center lg:px-10">
+        <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
           <p className="max-w-[74ch] text-[17px] leading-[1.75] text-pretty">{t('answer')}</p>
-          <a
-            href="#tipp-geben"
-            className="bg-primary hover:bg-primary/90 focus-visible:outline-brand-700 inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 active:translate-y-px"
-          >
-            {t('heroCta')}
-            <ArrowDown className="size-4" aria-hidden="true" />
-          </a>
         </div>
       </section>
 

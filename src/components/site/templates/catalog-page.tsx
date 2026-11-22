@@ -39,7 +39,12 @@ export function CatalogPage({
 }) {
   return (
     <div className="bg-background">
-      <PageHero eyebrow={eyebrow} title={title} lede={lede} />
+      <PageHero
+        eyebrow={eyebrow}
+        title={title}
+        lede={lede}
+        actions={{ primary: { label: cta.label, href: cta.href } }}
+      />
       <section className="border-border bg-muted/45 border-y py-10 md:py-12">
         <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
           <p className="max-w-[82ch] text-[17px] leading-[1.75] text-pretty">{answer}</p>

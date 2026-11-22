@@ -85,10 +85,7 @@ export async function PremiumMarketing({
               tabList: t('tabList'),
               included: t('included'),
               result: t('result'),
-              sheet: {
-                included: t('included'),
-                result: t('result'),
-                close: t('sheetClose'),
+              stage: {
                 previous: t('sheetPrevious'),
                 next: t('sheetNext'),
                 progress: t.raw('sheetProgress') as string,

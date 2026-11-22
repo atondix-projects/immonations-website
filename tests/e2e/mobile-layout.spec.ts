@@ -25,10 +25,14 @@ type PageSnapshot = {
 const TOUCH_MIN = 44
 const TOUCH_UNDERSIZED_MIN = 24
 
-const routes = STATIC_ROUTES.map((route) => {
-  const path = localizePath(route.internal, 'de')
-  return { id: route.id, url: path === '/' ? '/de' : `/de${path}` }
-})
+const routes = [
+  ...STATIC_ROUTES.map((route) => {
+    const path = localizePath(route.internal, 'de')
+    return { id: route.id, url: path === '/' ? '/de' : `/de${path}` }
+  }),
+  // One job ad stands in for the dynamic job pages (application form below the ad).
+  { id: 'career-job', url: '/de/karriere/vertriebsassistenz-zirndorf' },
+]
 
 async function snapshotPage(page: Page): Promise<PageSnapshot> {
   return page

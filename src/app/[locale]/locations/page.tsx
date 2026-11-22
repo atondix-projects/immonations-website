@@ -96,7 +96,15 @@ export default async function LocationsPage({ params }: { params: Promise<{ loca
           ),
         ]}
       />
-      <PageHero eyebrow={t('eyebrow')} title={t('title')} lede={t('lede')} />
+      <PageHero
+        eyebrow={t('eyebrow')}
+        title={t('title')}
+        lede={t('lede')}
+        actions={{
+          primary: { label: t('cta.primary'), href: '/property-valuation' },
+          secondary: { label: t('cta.secondary'), href: '/sell' },
+        }}
+      />
 
       <RegionOverview answer={t('answer')} stats={stats} />
 

@@ -91,6 +91,13 @@ for (const locale of ['de', 'en'] as const) {
       await expect(dialog.getByRole('log')).toContainText(
         locale === 'de' ? 'Unser Team hilft' : 'Our team helps',
       )
+      // Sources are numbered chips; a click opens the detail with the actual link.
+      const chip = dialog
+        .getByRole('log')
+        .getByRole('button', { name: locale === 'de' ? 'Kontakt' : 'Contact', exact: true })
+      await expect(chip).toHaveAttribute('aria-expanded', 'false')
+      await chip.click()
+      await expect(chip).toHaveAttribute('aria-expanded', 'true')
       await expect(dialog.getByRole('log').getByRole('link')).toHaveAttribute(
         'href',
         locale === 'de' ? '/de/kontakt' : '/en/contact',

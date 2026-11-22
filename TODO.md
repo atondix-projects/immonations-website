@@ -715,8 +715,22 @@ with `JobPosting` JSON-LD; copy in `CareersPage`, records in `src/lib/content/jo
 - [ ] Bei einer Besetzung den Status der betroffenen Stelle in `jobs.ts` auf `filled` setzen.
 - [x] **No WhatsApp** (owner, 2026-10-27) — not for applications and nowhere else on the site.
   Removed from the CTA lists in `docs/`; the code never had it.
-- Decided 2026-10-22 by the user: no Ansprechpartner block and no upload form — applications
-  go by email (job title in the subject) or phone. „Zertifizierte Wohnflächen" (Bauzeichner)
+- [x] **Bewerbungsformular** (Kundenwunsch 2026-11-22) auf `/karriere` (Initiativbewerbung
+  vorausgewählt) und jeder Stellenanzeige (Stelle vorausgewählt). `POST /api/application`
+  schickt alle Angaben samt PDFs per Mail an `LEAD_MAIL_TO` (sonst info@immonations.de), bewusst
+  nicht nach onOffice; danach der Atondix-Abrechnungshinweis an `LEAD_AUDIT_MAIL_TO` wie bei
+  den anderen Formularen (nur Referenz, Entscheidung 2026-11-22). Weiter auf `/danke/karriere`.
+  Datenschutz-Abschnitt „Bewerbungen" DE/EN angepasst.
+- [ ] **Bestätigungsmail an Bewerber** — vom Kunden gewünscht („Vielen Dank für Ihre
+  Bewerbung. Wir melden uns innerhalb von 5 Werktagen bei Ihnen."), am 2026-11-22 bewusst
+  zurückgestellt; die anderen Formulare verschicken ebenfalls keine. Beim Umsetzen den Satz
+  „Sie erhalten keine automatische Bestätigungs-E-Mail" im Datenschutz-Abschnitt „Bewerbungen"
+  (DE/EN) entfernen.
+- [ ] Vor dem Release: Upload-Limit des Reverse-Proxys auf Staging/Produktion prüfen (mind.
+  16 MB, z. B. nginx `client_max_body_size`) und das Postfach auf Mails bis ca. 21 MB (15 MB Anhänge werden durch die Base64-Kodierung rund ein Drittel größer).
+  Danach eine Testbewerbung mit mehreren PDFs auf Staging an einen freigegebenen Empfänger.
+- Decided 2026-10-22 by the user: no Ansprechpartner block. (The „no upload form" part of
+  that decision was superseded by the client on 2026-11-22, see above.) „Zertifizierte Wohnflächen" (Bauzeichner)
   stays as the client wrote it. The old „Freie Vertriebspartner / 20 %
   Provision" section was replaced by the docx copy, only the `/partnermakler` teaser remains.
 

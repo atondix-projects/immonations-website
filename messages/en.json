@@ -618,7 +618,7 @@
     "prototypeLabel": "Contact form",
     "eyebrow": "Direct contact",
     "title": "What would you like to discuss?",
-    "text": "Your message is transferred securely to the Immonation team in onOffice.",
+    "text": "Your message is sent securely to the Immonation team.",
     "name": "Name",
     "email": "Email",
     "phone": "Phone (optional)",
@@ -635,9 +635,9 @@
     "message": "Your message",
     "privacy": "I consent to the processing of my details for this enquiry in accordance with the privacy policy.",
     "submit": "Send enquiry securely",
-    "submitting": "Transferring enquiry …",
-    "error": "The transfer could not be confirmed. Please try again or contact us by phone.",
-    "privacyNote": "The details are stored in onOffice, our primary contact system, solely to process your enquiry.",
+    "submitting": "Sending enquiry …",
+    "error": "We couldn’t confirm that your enquiry was sent. Please try again or call us.",
+    "privacyNote": "We use your details solely to handle your enquiry.",
     "propertyEnquiry": "I am interested in property {reference} and would like further information and a viewing appointment."
   },
   "SearchRequestPage": {
@@ -909,7 +909,7 @@
     "next": "Continue",
     "toContact": "Continue to assessment",
     "finish": "Request a free assessment",
-    "submitting": "Transferring securely to onOffice …",
+    "submitting": "Sending your request …",
     "optionalBadge": "optional",
     "propertyTypeLabel": "Type of property",
     "stepNames": {
@@ -964,7 +964,7 @@
       "email": "Please enter a valid email address.",
       "futureYear": "That construction year is too far in the future.",
       "summary": "Please check the highlighted fields.",
-      "provider": "The onOffice transfer could not be confirmed. Your details were not marked as successfully submitted. Please try again or call us."
+      "provider": "We couldn’t confirm that your request was sent. Please try again or call us."
     },
     "fields": {
       "postcode": {
@@ -1248,10 +1248,10 @@
         ]
       },
       {
-        "heading": "Hosting and server logs",
+        "heading": "Website operation and access data",
         "paragraphs": [
-          "This website runs on a server of Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany, in a data centre in Germany. Hetzner processes the data solely on our behalf (Art. 28 GDPR).",
-          "With every page request the server processes technically necessary access data: IP address, date and time, the requested address, status code, amount of data transferred, the previously visited page and the browser identifier. Without this data the website cannot be delivered or protected against attacks. The legal basis is our legitimate interest in secure and stable operation (Art. 6(1)(f) GDPR). Logs are deleted after 14 days at the latest unless they are needed longer to investigate a specific security incident."
+          "We use a technical service provider to operate the website. Data is processed exclusively in a data centre in Germany.",
+          "Whenever you visit the website, we process necessary access data: IP address, date and time, requested address, status code, amount of data transferred, previously visited page and browser identifier. We need this information to provide the website and protect it against attacks. The legal basis is our legitimate interest in secure and stable operation (Art. 6(1)(f) GDPR). We delete access data after 14 days at the latest unless it is needed longer to investigate a specific security incident."
         ]
       },
       {
@@ -1266,7 +1266,7 @@
       {
         "heading": "Protection against spam and abuse",
         "paragraphs": [
-          "To keep our forms from being abused automatically, your browser quietly solves a short computational task before sending (ALTCHA, open source and run on our own server). No third party is involved and no cookie is set. We also limit how often a form can be sent within a short time. For this, the IP address may be held in pseudonymised form (as an encrypted check value) in the server's memory. It is discarded after ten minutes at most and never stored permanently. The legal basis is our legitimate interest in abuse-free operation (Art. 6(1)(f) GDPR)."
+          "To protect our forms against automated abuse, we limit how often a form can be submitted within a short period. For this purpose, the IP address may be processed in pseudonymised, encrypted form for up to ten minutes. It is then deleted. We do not use additional cookies for this purpose. The legal basis is our legitimate interest in preventing abuse (Art. 6(1)(f) GDPR)."
         ]
       },
       {
@@ -1279,33 +1279,36 @@
       {
         "heading": "Job applications",
         "paragraphs": [
-          "Applications that you send us by email or otherwise are processed to carry out the application procedure (Art. 6(1)(b) GDPR in conjunction with Section 26 BDSG). If no employment relationship results, we delete your documents six months after the procedure ends, unless you have consented to longer retention."
+          "Through the application form on our careers pages you send us your contact details (first and last name, email address, phone number, postcode and town), details of the position you are applying for, your possible start date and notice period, the working hours you would like, your professional experience and qualifications, and your answer to why you would like to work with us. Your salary expectations and how you heard about us are optional. In addition, you send your CV and, if you wish, further documents as PDF files.",
+          "The details are transmitted in encrypted form and delivered to us as an email with your documents attached at info@immonations.de. We do not store them on the web server. We use technical service providers for delivery who process the data solely on our behalf (Art. 28 GDPR). You will not receive an automatic confirmation email. We treat applications that you send us by email or by other means in the same way.",
+          "We process your data to carry out the application process, that is, to decide whether to enter into an employment relationship (Art. 6(1)(b) GDPR). Required details are marked; without them we cannot process your application.",
+          "If no employment relationship results, we delete your details and documents no later than six months after the process has ended, unless you have agreed to a longer retention period. If an employment relationship results, we transfer the data required for it to your personnel file."
         ]
       },
       {
-        "heading": "Cookies, local storage and consent",
+        "heading": "Cookies, device storage and consent",
         "paragraphs": [
           "We do not use any analytics, statistics or advertising services, and no cookies for such purposes.",
-          "Your choice in the notice on external media is stored in your browser's local storage (localStorage, entry “immonation.consent.v1”) so that the notice does not reappear on every page. For individual convenience features we also store entries in local or session storage – for example so that the website tour is not offered repeatedly, or an unlocked download stays open in the same session. These entries never leave your device. They are strictly necessary for the features you request (Section 25(2) No. 2 TDDDG) and can be deleted at any time in your browser settings."
+          "Your choice in the notice on external media is saved on your device so that the notice does not reappear on every visit. Necessary settings for features you request, such as the website tour or unlocked downloads, also remain on your device. This information is not sent to us and can be deleted at any time in your browser settings (Section 25(2) No. 2 TDDDG)."
         ]
       },
       {
         "heading": "External content",
         "paragraphs": [
-          "On the social media page and the home page we embed posts from our own TikTok, Instagram and YouTube channels. These embeds are loaded only once you explicitly start a video (two-click solution). The preview images are served from our own server; until you click, no connection to the platforms is established. When you start a video, your IP address as well as browser and device information are transmitted to the respective provider, and that provider may store or read information on your device. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), which you give by starting a video or via \"Enable all videos\" and can withdraw at any time with effect for the future by clearing the stored choice in your browser.",
-          "The providers are TikTok Technology Limited (Ireland), Meta Platforms Ireland Limited (Instagram) and Google Ireland Limited (YouTube). Transfers to third countries, in particular the United States and, in TikTok’s case, also China, cannot be ruled out. YouTube videos are embedded via youtube-nocookie.com in privacy-enhanced mode. The providers’ privacy notices apply: TikTok (https://www.tiktok.com/legal/privacy-policy), Instagram (https://privacycenter.instagram.com/policy) and Google (https://policies.google.com/privacy).",
-          "On the financing page we embed modules from our financing partner Dr. Klein Privatkunden AG, Hansestraße 14, 23558 Lübeck, Germany: a mortgage-rate chart, a mortgage calculator, a home-loan calculator and an online banner. The modules are loaded from immonation-gmbh.drklein-plattform.de – only once you release a module individually or have consented to loading external media via “Allow all”. Until then, no connection to Dr. Klein is made. Once loaded, your IP address and browser and device information are transmitted to Dr. Klein, Dr. Klein may store or read information on your device, and any details you enter into a calculator are processed by Dr. Klein within the module. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), which you can withdraw at any time with effect for the future by deleting the stored choice in your browser. Dr. Klein’s privacy policy applies (https://www.drklein.de/datenschutz.html).",
+          "On the social media page and the home page we show posts from our own TikTok, Instagram and YouTube channels. Preview images appear directly on our website. Your IP address and browser and device information are sent to the relevant provider only when you explicitly start a video. The provider may then store or read information on your device. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), which you give by starting a video or selecting “Enable all videos”. You can withdraw it at any time with effect for the future by clearing the stored choice in your browser.",
+          "The providers are TikTok Technology Limited (Ireland), Meta Platforms Ireland Limited (Instagram) and Google Ireland Limited (YouTube). Transfers to third countries, in particular the United States and, in TikTok’s case, also China, cannot be ruled out. YouTube videos use privacy-enhanced mode. The providers’ privacy notices apply: TikTok (https://www.tiktok.com/legal/privacy-policy), Instagram (https://privacycenter.instagram.com/policy) and Google (https://policies.google.com/privacy).",
+          "On the financing page we show modules from our financing partner Dr. Klein Privatkunden AG, Hansestraße 14, 23558 Lübeck, Germany: a mortgage-rate chart, a mortgage calculator, a home-loan calculator and an online banner. The modules load only after you release them individually or consent to loading external media via “Allow all”. No data is sent to Dr. Klein before you consent. After loading, Dr. Klein receives your IP address and browser and device information and may store or read information on your device. Any details you enter into a calculator are processed by Dr. Klein within the module. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), which you can withdraw at any time with effect for the future by deleting the stored choice in your browser. Dr. Klein’s privacy policy applies (https://www.drklein.de/datenschutz.html).",
           "In the footer of every page and on the reviews page we show the review seal of ProvenExpert, a service of Expert Systems AG, Quedlinburger Straße 1, 10589 Berlin, Germany. The seal image loads directly from images.provenexpert.com so that it shows the current review status. In the process, your IP address and browser and device information are transmitted to ProvenExpert. The legal basis is our legitimate interest in an up-to-date, independent presentation of our customer reviews (Art. 6(1)(f) GDPR). ProvenExpert's privacy policy applies (https://www.provenexpert.com/en-us/privacy-policy/).",
           "The 360° tour is likewise loaded only after a click. Links to Google, Trustpilot, Instagram, TikTok and Facebook lead to external providers with their own privacy policies.",
-          "The Google reviews, the overall rating and the number of reviews come from our own business profile on Google. We take them from there or fetch them server-side via the Google Business Profile API and cache them on our server. No data of website visitors is sent to Google in the process. Reviewers' profile pictures may be loaded directly from Google; in that case your IP address is transmitted to Google. Google's privacy policy applies to profile pictures and target links (https://policies.google.com/privacy)."
+          "The Google reviews, overall rating and number of reviews come from our own business profile on Google. We keep this information up to date on our website. No data of website visitors is sent to Google in the process. Reviewers' profile pictures may be loaded directly from Google; in that case your IP address is transmitted to Google. Google's privacy policy applies to profile pictures and target links (https://policies.google.com/privacy)."
         ]
       },
       {
-        "heading": "AI assistant (OpenRouter)",
+        "heading": "AI assistant",
         "paragraphs": [
-          "The optional Immonation AI assistant sends data only after you select Start chat and submit a question. The question, a bounded conversation history, language, page you are viewing and relevant website or listing excerpts are sent through our server to OpenRouter and its selected AI provider. Do not enter confidential information, personal contact details or credentials. The assistant does not book appointments. Through Request a callback you can send a separate contact form inside the assistant: your name, phone or e-mail and an optional short message go to onOffice and our mailbox, as with our other forms. Your chat history is not transmitted, and the AI service does not receive these details.",
-          "Conversation history remains only in the open tab’s memory and is removed on reload or clearing. Our application does not store transcripts or write message content to operational logs. Abuse prevention uses bounded counters in server memory; an IP address supplied by a trusted reverse proxy may be used for up to one minute. Without that configuration, a shared limit applies.",
-          "The legal basis is your consent, which you give by selecting “Start chat” and can withdraw at any time by closing the chat and no longer using it (Art. 6(1)(a) GDPR). OpenRouter, Inc. is based in the USA, and depending on the model a further AI provider processes the request, also outside the EU; a transfer to the USA or other third countries can therefore not be ruled out (Art. 49(1)(a) GDPR). For every request we exclude providers that retain inputs (zero data retention) and prohibit use for training. If no such provider is available, the request is not carried out."
+          "The optional AI assistant processes data only after you select Start chat and submit a question. Your question, a limited conversation history, language, current page and relevant website or property excerpts are sent to an AI service and the selected AI model. Do not enter confidential information, personal contact details or credentials. The assistant does not book appointments. Through Request a callback you can send a separate contact form: your name, phone or email and an optional short message are sent to Immonation for handling and are not shared with the AI service.",
+          "Your conversation history remains available only during the open session and is deleted when you reload the page. We do not store chat transcripts.",
+          "Processing your chat request is based on your consent. You give it by selecting Start chat and can withdraw it at any time by closing the chat and no longer using it (Art. 6(1)(a) GDPR). To provide the AI service, data is sent to a provider in the United States and, depending on the selected model, possibly to further providers outside the EU. A transfer to third countries therefore cannot be ruled out (Art. 49(1)(a) GDPR). Providers may not store inputs or use them for training. If processing without storage or training is unavailable, the request is not carried out."
         ]
       },
       {
@@ -1501,8 +1504,8 @@
           "text": "Every sale follows our 10-step system, so everyone knows what comes next."
         },
         {
-          "label": "Modern tools",
-          "text": "onOffice, video, 360° tours, AI visualisation and our own property AI."
+          "label": "Modern marketing",
+          "text": "Video, 360° tours and AI-supported property visualisations."
         },
         {
           "label": "Onboarding and training",
@@ -1529,11 +1532,8 @@
     "apply": {
       "eyebrow": "Applying",
       "title": "Apply in 5 minutes",
-      "text": "No cover letter needed: email us your CV and name the position in the subject line. We will get back to you personally.",
-      "emailLabel": "Email your CV",
-      "phoneLabel": "Prefer to call",
-      "subject": "Application: {title}",
-      "generalSubject": "Application"
+      "text": "No cover letter needed: fill in the form and attach your CV as a PDF. We will get back to you personally.",
+      "phoneLabel": "Prefer to call"
     },
     "detail": {
       "hub": "Careers",
@@ -1605,7 +1605,7 @@
           "Answer and pre-qualify enquiries from owners and buyers by phone and email",
           "Coordinate appointments for valuations, viewings and the notary",
           "Obtain and check property documents: land register, energy certificate, declaration of division, building plans",
-          "Prepare exposés and maintain listings in onOffice and on the portals",
+          "Prepare exposés and maintain property listings on the portals",
           "Coordinate draft purchase contracts with the notary's office and compile documents for financing",
           "Keep owners and buyers informed, maintain search profiles"
         ],
@@ -1613,11 +1613,11 @@
           "Commercial training, ideally as a real estate specialist or office administrator",
           "Organisational talent and a careful way of working, even when a lot is happening at once",
           "A friendly, confident telephone manner",
-          "Confident with MS Office; onOffice skills are a plus"
+          "Confident with MS Office; experience in real estate sales is an advantage"
         ],
         "offer": [
           "Varied work at the interface between sales, clients and the notary",
-          "Structured onboarding into our processes and onOffice",
+          "Structured onboarding into our processes",
           "A workplace at our office in Zirndorf",
           "The option to move into sales if you wish"
         ],
@@ -1695,7 +1695,7 @@
         "tasks": [
           "Valuing and marketing property, from the property survey to the notary appointment",
           "Advising clients by phone, in the office and at viewings",
-          "Working with onOffice, exposés, portals and social media",
+          "Prepare properties for sale and market them through exposés, portals and social media",
           "The basics of property management through our own portfolio",
           "Support with vocational school and exam preparation"
         ],
@@ -4171,7 +4171,6 @@
     "tabList": "Services in the Immonation sales system",
     "included": "What is included",
     "result": "Your advantage",
-    "sheetClose": "Close",
     "sheetPrevious": "Previous step",
     "sheetNext": "Next step",
     "sheetProgress": "Step {current} of {total}",
@@ -6460,10 +6459,108 @@
     "alt": "Siegel Kleeblatt Förderer",
     "title": "Supporting sport in Fürth · 2026/27 season",
     "text": {
-      "fuerth": "Since the 2026/27 season, we have supported sport in Fürth. We also work with property owners in the city.",
+      "fuerth": "Fürth is not only where we sell property: since the 2026/27 season, we have also been supporting sport here.",
       "about": "Alongside our commitment in Zirndorf, we have been supporting sport in Fürth since the 2026/27 season.",
       "engagement": "We are rooted in the region and support local sport – in Zirndorf just as much as in Fürth."
     },
     "engagementLink": "Our commitment"
+  },
+  "ApplicationForm": {
+    "requiredNote": "Fields marked * are required.",
+    "sections": {
+      "contact": "Your contact details",
+      "questions": "A few questions",
+      "attachments": "Your documents"
+    },
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "phone": "Phone",
+    "postalCode": "Postcode",
+    "city": "Town or city",
+    "choose": "Please choose",
+    "position": "Which position are you applying for?",
+    "initiative": "Speculative application",
+    "start": {
+      "legend": "When could you start?",
+      "by-arrangement": "By arrangement",
+      "date": "From a specific date",
+      "dateField": "Earliest start date",
+      "noticePeriod": "Your notice period"
+    },
+    "noticePeriods": {
+      "none": "None",
+      "one-month": "1 month",
+      "three-months": "3 months",
+      "longer": "Longer"
+    },
+    "workload": {
+      "legend": "How much would you like to work?",
+      "options": {
+        "full-time": "Full-time",
+        "part-time": "Part-time",
+        "mini-job": "Mini-job",
+        "apprenticeship": "Apprenticeship",
+        "working-student": "Working student"
+      },
+      "hours": "Hours per week"
+    },
+    "experience": {
+      "legend": "How much experience do you have in real estate or sales?",
+      "options": {
+        "none": "None",
+        "under-one-year": "Under 1 year",
+        "one-to-three-years": "1–3 years",
+        "three-to-five-years": "3–5 years",
+        "over-five-years": "Over 5 years"
+      }
+    },
+    "qualifications": {
+      "legend": "Which qualifications do you have?",
+      "options": {
+        "commercial-training": "Commercial vocational training",
+        "real-estate-training": "Qualified real estate agent (Immobilienkaufmann/-frau)",
+        "broker-certificate": "Expertise under § 34c GewO or IHK certificate",
+        "degree": "University degree",
+        "driving-licence": "Class B driving licence",
+        "other": "Other"
+      },
+      "other": "Which other qualifications?"
+    },
+    "salary": "What are your salary expectations? (gross per year)",
+    "motivation": {
+      "label": "Why would you like to work at Immonation?",
+      "count": "{count} / {max} characters"
+    },
+    "referral": {
+      "legend": "How did you hear about us?",
+      "none": "No answer",
+      "options": {
+        "website": "Website",
+        "google": "Google",
+        "indeed": "Indeed",
+        "employment-agency": "Federal Employment Agency",
+        "social-media": "Social media",
+        "referral": "Recommendation",
+        "other": "Other"
+      }
+    },
+    "attachments": {
+      "hint": "PDF only. Up to {fileMb} MB per file, up to {count} additional files, {totalMb} MB in total.",
+      "cv": "CV (PDF)",
+      "documents": "Further documents such as references or certificates (PDF, several allowed)"
+    },
+    "consent": "I agree that Immonation GmbH stores my details and documents to process my application. The data will be deleted no later than 6 months after the process has ended (see <link>privacy policy</link>).",
+    "submit": "Send application",
+    "submitting": "Sending …",
+    "error": "Your application could not be sent. Please check your details and try again, or give us a call.",
+    "limited": "Too many attempts in a short time. Please try again in a few minutes.",
+    "fileErrors": {
+      "cvMissing": "Please attach your CV as a PDF.",
+      "notPdf": "Please upload PDF files only.",
+      "tooLarge": "One file is larger than {fileMb} MB. Please reduce its size.",
+      "tooMany": "Please choose no more than {count} additional files.",
+      "totalTooLarge": "All files together are larger than {totalMb} MB. Please reduce their size."
+    }
   }
 }

@@ -121,7 +121,12 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
         ]}
       />
 
-      <PageHero eyebrow={t('eyebrow')} title={t('title')} lede={t('lede')} />
+      <PageHero
+        eyebrow={t('eyebrow')}
+        title={t('title')}
+        lede={t('lede')}
+        actions={{ primary: { label: t('cta.label'), href: '/property-valuation' } }}
+      />
 
       <section className="border-border bg-muted/45 border-y py-10 md:py-12">
         <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-7 lg:px-12">

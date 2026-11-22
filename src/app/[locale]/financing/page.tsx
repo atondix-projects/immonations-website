@@ -113,7 +113,15 @@ export default async function FinancingPage({ params }: { params: Promise<{ loca
       />
 
       {/* Band 1 — Hero */}
-      <PageHero eyebrow={t('hero.eyebrow')} title={t('hero.title')} lede={t('hero.lede')} />
+      <PageHero
+        eyebrow={t('hero.eyebrow')}
+        title={t('hero.title')}
+        lede={t('hero.lede')}
+        actions={{
+          primary: { label: t('cta.primary'), href: '/appointment' },
+          secondary: { label: t('cta.secondary'), href: '/property-valuation' },
+        }}
+      />
 
       <section className="border-border bg-muted/45 border-y py-10 md:py-12">
         <div className={cn(CONTAINER, 'flex flex-col gap-7')}>

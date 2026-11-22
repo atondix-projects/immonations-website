@@ -96,7 +96,15 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         ]}
       />
 
-      <PageHero eyebrow={t('eyebrow')} title={t('title')} lede={t('lede')} />
+      <PageHero
+        eyebrow={t('eyebrow')}
+        title={t('title')}
+        lede={t('lede')}
+        actions={{
+          primary: { label: t('cta.primary'), href: '/property-valuation' },
+          secondary: { label: t('cta.secondary'), href: '/appointment' },
+        }}
+      />
 
       <section id="gruender" className="border-border border-t py-12 md:py-16">
         <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">

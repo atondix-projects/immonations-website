@@ -24,6 +24,7 @@ import { getTranslations } from 'next-intl/server'
 import { connection } from 'next/server'
 import { AskChatForm } from '@/components/site/chat/open-chat-button'
 import { AtlasTeaserPanel } from '@/components/site/price-atlas/atlas-teaser-panel'
+import { FILL_LAST_SM2_THEN_ONE_ROW } from '@/components/site/templates/card-grid'
 import { FaqSection } from '@/components/site/templates/faq-section'
 import { GuideLink } from '@/components/site/guides/guide-link'
 import { VideoDialog, type VideoCaptionTrack } from '@/components/site/video-dialog'
@@ -479,7 +480,7 @@ export async function RegionPreview({ locale }: { locale: Locale }) {
         />
         <ul className="grid gap-px bg-neutral-900/10 sm:grid-cols-2 lg:grid-cols-5">
           {locations.map((location) => (
-            <li key={location.slug} className="bg-background">
+            <li key={location.slug} className={cn('bg-background', FILL_LAST_SM2_THEN_ONE_ROW)}>
               <Link
                 href={{ pathname: '/locations/[slug]', params: { slug: location.slug } }}
                 className="group hover:bg-muted/55 flex h-full min-h-72 flex-col p-7 transition-colors"

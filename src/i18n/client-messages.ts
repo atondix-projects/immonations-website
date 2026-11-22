@@ -13,6 +13,7 @@ export const CLIENT_MESSAGE_PATHS = [
   'ValuationWizard',
   'ContactIdentity',
   'ContactForm',
+  'ApplicationForm',
   'HandbookRequest',
   'PriceAtlasPage',
   'SearchRequestForm',

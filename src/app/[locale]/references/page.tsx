@@ -78,7 +78,15 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
         ]}
       />
 
-      <PageHero eyebrow={t('eyebrow')} title={t('title')} lede={t('lede')} />
+      <PageHero
+        eyebrow={t('eyebrow')}
+        title={t('title')}
+        lede={t('lede')}
+        actions={{
+          primary: { label: t('cta.primary'), href: '/property-valuation' },
+          secondary: { label: t('cta.secondary'), href: '/contact' },
+        }}
+      />
 
       <ReferenceStoryList locale={storyLocale} />
 

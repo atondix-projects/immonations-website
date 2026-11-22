@@ -1,31 +1,18 @@
 'use client'
 
-import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { useRef, useState, type KeyboardEvent } from 'react'
-import {
-  BadgeCheck,
-  Camera,
-  ChevronRight,
-  ClipboardList,
-  FileText,
-  Megaphone,
-  PanelsTopLeft,
-  Route,
-  ScanLine,
-  SearchCheck,
-  WandSparkles,
-  type LucideIcon,
-} from 'lucide-react'
 import { cn } from '@/lib/utils'
-import type { MarketingSheetLabels } from '@/components/site/home/premium-marketing-sheet'
 import { AnimatedNumber } from '@/components/site/animated-number'
-import { TourEmbed, type TourEmbedLabels } from '@/components/site/home/tour-embed'
+import type { TourEmbedLabels } from '@/components/site/home/tour-embed'
+import type { VideoDialogLabels } from '@/components/site/video-dialog'
 import {
-  VideoDialog,
-  type VideoCaptionTrack,
-  type VideoDialogLabels,
-} from '@/components/site/video-dialog'
+  SERVICE_BACKDROPS,
+  SERVICE_ICONS,
+  ServiceMedia,
+  hasServiceMedia,
+} from '@/components/site/home/premium-marketing-media'
+import { PremiumMarketingStage } from '@/components/site/home/premium-marketing-stage'
 
 export type MarketingServiceId =
   | 'system'
@@ -58,90 +45,17 @@ export type VisualizationExample = {
   description: string
 }
 
-type MarketingSystemLabels = {
+export type MarketingSystemLabels = {
   tabList: string
   included: string
   result: string
-  sheet: MarketingSheetLabels
+  stage: { previous: string; next: string; progress: string }
   videoLabel: string
   videoFallback: string
   aiVisualization: string
   visualizationExamplesLabel: string
   tour: TourEmbedLabels
   video: VideoDialogLabels
-}
-
-/** Alle Beispielvideos liegen in 1280 × 720 vor. */
-const VISUALIZATION_VIDEO_SIZE = { width: 1280, height: 720 } as const
-
-const VISUALIZATION_MEDIA: Record<VisualizationExample['id'], { src: string; poster: string }> = {
-  apartment: {
-    src: '/videos/ai-visualizations/apartment-nuremberg.mp4',
-    poster: '/videos/ai-visualizations/apartment-nuremberg-poster.webp',
-  },
-  property: {
-    src: '/videos/ai-visualizations/property-schwabach.mp4',
-    poster: '/videos/ai-visualizations/property-schwabach-poster.webp',
-  },
-}
-
-/**
- * Das Präsentationsvideo; das Poster ist der erste Frame der Datei. Web-Transkodierung
- * auf 1280×720 (2026-11-20, 25 → 5 MB). Die Tonspur ist reine Instrumentalmusik ohne
- * Sprache, deshalb gibt es keine Untertitelspur.
- */
-const PRESENTATION_MEDIA = {
-  src: '/immonation-presentation-video.mp4',
-  poster: '/videos/immonation-presentation-poster.webp',
-  width: 1280,
-  height: 720,
-  captions: undefined as readonly VideoCaptionTrack[] | undefined,
-} as const
-
-const PremiumMarketingSheet = dynamic(() =>
-  import('@/components/site/home/premium-marketing-sheet').then(
-    (module) => module.PremiumMarketingSheet,
-  ),
-)
-const preloadSheet = () => void import('@/components/site/home/premium-marketing-sheet')
-
-/** Erster Satz als einzeilige Vorschau in der mobilen Liste. */
-const teaser = (text: string) => text.split(/(?<=[.!?])\s/)[0] ?? text
-
-const SERVICE_ICONS: Record<MarketingServiceId, LucideIcon> = {
-  system: Route,
-  valuation: SearchCheck,
-  intake: ClipboardList,
-  floorplans: PanelsTopLeft,
-  media: Camera,
-  tour: ScanLine,
-  visualisation: WandSparkles,
-  listing: FileText,
-  visibility: Megaphone,
-  qualification: BadgeCheck,
-}
-
-/**
- * Kachel-Hintergrund je Leistung: ein zum Thema passendes Motiv. Wie in der
- * Prozess-Strecke sind das lizenzfreie Stockfotos (Unsplash) — die vereinbarte
- * Ausnahme von „nur echte Immonation-Bilder"; Quelle, Fotograf und Lizenz stehen in
- * `docs/source-material/stock-images.md`. Bewusst andere Motive als `STEP_IMAGES` in
- * `process-timeline.tsx`, sonst laufen auf der Startseite dieselben Fotos doppelt.
- * Das Bild liegt hinter einem Scrim und traegt keine Information. Sichtbar bleibt nur
- * das Band im oberen Kacheldrittel — die Dateien sind deshalb quadratisch und so
- * beschnitten, dass das Motiv dort sitzt.
- */
-const SERVICE_BACKDROPS: Record<MarketingServiceId, string> = {
-  system: '/images/stock/marketing/system.webp',
-  valuation: '/images/stock/marketing/valuation.webp',
-  intake: '/images/stock/marketing/intake.webp',
-  floorplans: '/images/stock/marketing/floorplans.webp',
-  media: '/images/stock/marketing/media.webp',
-  tour: '/images/stock/marketing/tour.webp',
-  visualisation: '/images/stock/marketing/visualisation.webp',
-  listing: '/images/stock/marketing/listing.webp',
-  visibility: '/images/stock/marketing/visibility.webp',
-  qualification: '/images/stock/marketing/qualification.webp',
 }
 
 function ServiceBlueprint({
@@ -151,7 +65,6 @@ function ServiceBlueprint({
   tourUrl,
   visualizationExamples,
   isActive,
-  compact = false,
 }: {
   service: MarketingService
   index: number
@@ -159,19 +72,12 @@ function ServiceBlueprint({
   tourUrl: string | null
   visualizationExamples: VisualizationExample[]
   isActive: boolean
-  compact?: boolean
 }) {
   const Icon = SERVICE_ICONS[service.id]
   const serviceNumber = String(index + 1).padStart(2, '0')
-  const isTour = service.id === 'tour'
 
   return (
-    <div
-      className={cn(
-        'bg-surface-dark relative flex flex-col overflow-hidden p-7 text-white sm:p-9 lg:p-11',
-        compact ? 'min-h-0' : 'min-h-[420px]',
-      )}
-    >
+    <div className="bg-surface-dark relative flex min-h-[420px] flex-col overflow-hidden p-7 text-white sm:p-9 lg:p-11">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         {/* Nur die offene Kachel traegt ihr Bild. Alle zehn Panels stehen im DOM, die
             inaktiven auf `hidden` — dort greift `loading="lazy"` nicht, weil ein
@@ -194,25 +100,14 @@ function ServiceBlueprint({
         <span className="from-surface-dark/80 absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b to-transparent" />
       </div>
 
-      {service.id === 'visualisation' && isActive ? (
-        <VisualizationShowcase examples={visualizationExamples} labels={labels} />
-      ) : isTour && tourUrl ? (
-        <TourEmbed url={tourUrl} labels={labels.tour} />
-      ) : isTour ? (
-        <div className="relative z-10 overflow-hidden outline -outline-offset-1 outline-white/10">
-          <VideoDialog
-            src={PRESENTATION_MEDIA.src}
-            poster={PRESENTATION_MEDIA.poster}
-            width={PRESENTATION_MEDIA.width}
-            height={PRESENTATION_MEDIA.height}
-            captions={PRESENTATION_MEDIA.captions}
-            title={labels.videoLabel}
-            fallback={labels.videoFallback}
-            labels={labels.video}
-            className="aspect-video w-full"
-            posterSizes="(min-width: 1024px) 48vw, 100vw"
-          />
-        </div>
+      {hasServiceMedia(service.id) && (service.id !== 'visualisation' || isActive) ? (
+        <ServiceMedia
+          service={service}
+          labels={labels}
+          tourUrl={tourUrl}
+          visualizationExamples={visualizationExamples}
+          posterSizes="(min-width: 1024px) 48vw, 100vw"
+        />
       ) : (
         <div className="relative z-10 flex items-start justify-between">
           <div className="border-brand-500/55 bg-brand-500/12 flex size-16 items-center justify-center border">
@@ -250,86 +145,6 @@ function ServiceBlueprint({
   )
 }
 
-function VisualizationShowcase({
-  examples,
-  labels,
-}: {
-  examples: VisualizationExample[]
-  labels: MarketingSystemLabels
-}) {
-  const [activeId, setActiveId] = useState<VisualizationExample['id']>(
-    examples[0]?.id ?? 'apartment',
-  )
-  const activeExample = examples.find((example) => example.id === activeId) ?? examples[0]
-
-  if (!activeExample) return null
-
-  const media = VISUALIZATION_MEDIA[activeExample.id]
-
-  return (
-    <div className="relative z-10">
-      <div className="relative overflow-hidden outline -outline-offset-1 outline-white/10">
-        {/* Die Kachel behält die stumme Endlosschleife; das Overlay legt nur den
-            Ton und die volle Auflösung darauf — Ausschnitt und Farbe bleiben gleich. */}
-        <VideoDialog
-          key={activeExample.id}
-          src={media.src}
-          poster={media.poster}
-          width={VISUALIZATION_VIDEO_SIZE.width}
-          height={VISUALIZATION_VIDEO_SIZE.height}
-          title={`${labels.aiVisualization}: ${activeExample.title}`}
-          fallback={labels.videoFallback}
-          labels={labels.video}
-          preview="loop"
-          className="aspect-video w-full"
-          overlay={
-            <span className="bg-brand-600 pointer-events-none absolute top-3 left-3 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-white uppercase shadow-sm">
-              {labels.aiVisualization}
-            </span>
-          }
-        />
-      </div>
-
-      <div
-        role="group"
-        aria-label={labels.visualizationExamplesLabel}
-        className="mt-2 grid grid-cols-2 gap-2"
-      >
-        {examples.map((example) => {
-          const isSelected = example.id === activeExample.id
-
-          return (
-            <button
-              key={example.id}
-              type="button"
-              aria-pressed={isSelected}
-              onClick={() => setActiveId(example.id)}
-              className={cn(
-                'min-h-11 px-3 py-2 text-left text-xs font-semibold transition-[background-color,color,box-shadow,scale] duration-150 outline-none active:scale-[0.97] motion-reduce:transition-none',
-                'focus-visible:ring-brand-300 focus-visible:ring-2',
-                isSelected
-                  ? 'bg-white text-neutral-950'
-                  : 'bg-white/[0.06] text-neutral-300 outline -outline-offset-1 outline-white/12 hover:bg-white/10 hover:text-white',
-              )}
-            >
-              {example.tab}
-            </button>
-          )
-        })}
-      </div>
-
-      <div className="mt-6">
-        <p className="font-serif text-xl leading-tight font-semibold text-white">
-          {activeExample.title}
-        </p>
-        <p className="mt-2 max-w-[52ch] text-sm leading-relaxed text-pretty text-neutral-400">
-          {activeExample.description}
-        </p>
-      </div>
-    </div>
-  )
-}
-
 export function PremiumMarketingSystem({
   services,
   labels,
@@ -343,22 +158,12 @@ export function PremiumMarketingSystem({
 }) {
   const [activeId, setActiveId] = useState<MarketingServiceId>(services[0]?.id ?? 'system')
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
-  const rowRefs = useRef<Array<HTMLButtonElement | null>>([])
-  const [sheetIndex, setSheetIndex] = useState(0)
-  const [sheetOpen, setSheetOpen] = useState(false)
-  const [sheetLoaded, setSheetLoaded] = useState(false)
   const activeIndex = Math.max(
     0,
     services.findIndex((service) => service.id === activeId),
   )
 
   if (services.length === 0) return null
-
-  function openSheet(index: number) {
-    setSheetIndex(index)
-    setSheetLoaded(true)
-    setSheetOpen(true)
-  }
 
   function activateAndFocus(index: number) {
     const nextService = services[index]
@@ -388,72 +193,16 @@ export function PremiumMarketingSystem({
 
   return (
     <div>
-      {/* Unter lg: Index aller zehn Schritte; Detail oeffnet im Bottom-Sheet. Die
-          Panels darunter bleiben im DOM (SSR/SEO), nur ab lg sichtbar. */}
-      <ol
-        aria-label={labels.tabList}
-        className="divide-y divide-neutral-200 bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.08)] lg:hidden"
-      >
-        {services.map((service, index) => {
-          const Icon = SERVICE_ICONS[service.id]
-
-          return (
-            <li key={service.id}>
-              <button
-                ref={(node) => {
-                  rowRefs.current[index] = node
-                }}
-                type="button"
-                aria-haspopup="dialog"
-                aria-expanded={sheetOpen && sheetIndex === index}
-                onPointerDown={preloadSheet}
-                onClick={() => openSheet(index)}
-                className="focus-visible:ring-brand-600 flex min-h-[60px] w-full items-center gap-3 px-4 py-2.5 text-left transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-inset active:bg-neutral-100 motion-reduce:transition-none"
-              >
-                <span className="w-6 shrink-0 font-mono text-xs text-neutral-500 tabular-nums">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <Icon
-                  className="text-brand-600 size-5 shrink-0"
-                  strokeWidth={1.6}
-                  aria-hidden="true"
-                />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[15px] leading-tight font-semibold text-neutral-950">
-                    {service.tab}
-                  </span>
-                  <span className="mt-0.5 block truncate text-[13px] leading-snug text-neutral-500">
-                    {teaser(service.text)}
-                  </span>
-                </span>
-                <ChevronRight className="size-4 shrink-0 text-neutral-400" aria-hidden="true" />
-              </button>
-            </li>
-          )
-        })}
-      </ol>
-      {sheetLoaded ? (
-        <PremiumMarketingSheet
-          open={sheetOpen}
-          onOpenChange={setSheetOpen}
+      {/* Unter lg: Bildbühne wie die Prozess-Strecke. Die Panels darunter bleiben
+          vollständig im DOM (SSR/SEO), sind aber erst ab lg sichtbar. */}
+      <div className="lg:hidden">
+        <PremiumMarketingStage
           services={services}
-          index={sheetIndex}
-          onIndexChange={setSheetIndex}
-          labels={labels.sheet}
-          getFinalFocus={() => rowRefs.current[sheetIndex] ?? null}
-          renderBlueprint={(service, index) => (
-            <ServiceBlueprint
-              service={service}
-              index={index}
-              labels={labels}
-              tourUrl={tourUrl}
-              visualizationExamples={visualizationExamples}
-              isActive
-              compact
-            />
-          )}
+          labels={labels}
+          tourUrl={tourUrl}
+          visualizationExamples={visualizationExamples}
         />
-      ) : null}
+      </div>
       <div
         role="tablist"
         aria-orientation="horizontal"

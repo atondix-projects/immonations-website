@@ -30,8 +30,21 @@ export function createLeadMailer(env: NodeJS.ProcessEnv = process.env): LeadMail
   })
 
   return {
-    async send(mail) {
-      await transport.sendMail({ ...mail, from })
+    async send({ attachments, replyTo, ...mail }) {
+      await transport.sendMail({
+        ...mail,
+        from,
+        ...(replyTo && SMTP_MAILBOX.test(replyTo) ? { replyTo } : {}),
+        ...(attachments?.length
+          ? {
+              attachments: attachments.map((attachment) => ({
+                filename: attachment.filename,
+                content: Buffer.from(attachment.content),
+                contentType: attachment.contentType,
+              })),
+            }
+          : {}),
+      })
     },
   }
 }

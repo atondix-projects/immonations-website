@@ -123,7 +123,15 @@ export default async function SellerGuidePage({
         ]}
       />
 
-      <PageHero eyebrow={guide.eyebrow} title={guide.title} lede={guide.lede} />
+      <PageHero
+        eyebrow={guide.eyebrow}
+        title={guide.title}
+        lede={guide.lede}
+        actions={{
+          primary: { label: t('cta.primary'), href: '/property-valuation' },
+          secondary: { label: t('cta.secondary'), href: '/contact' },
+        }}
+      />
 
       <section className="border-border bg-muted/45 border-y py-10">
         <div className="mx-auto grid w-full max-w-[1240px] gap-8 px-6 lg:grid-cols-[1fr_auto] lg:items-center lg:px-10">

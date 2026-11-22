@@ -4,6 +4,7 @@ import { verifySpamToken } from './spam-guard'
 
 const MAX_BODY_BYTES = 64 * 1024
 const BODY_READ_TIMEOUT_MS = 5_000
+const UPLOAD_READ_TIMEOUT_MS = 120_000
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000
 const RATE_LIMIT_MAX = 5
 const RATE_LIMIT_MAX_KEYS = 10_000
@@ -71,14 +72,19 @@ export function isRateLimited(request: Request, scope: string, max = RATE_LIMIT_
   return visitorLimited || globalLimited
 }
 
-async function readFormBody(request: Request): Promise<string> {
+/** Reads the raw body up to `maxBytes`; `null` when it is missing, too large or too slow. */
+async function readBody(
+  request: Request,
+  maxBytes: number,
+  timeoutMs: number,
+): Promise<Buffer | null> {
   const declaredLength = request.headers.get('content-length')
   if (
     !request.body ||
     (declaredLength !== null &&
-      (!/^\d+$/.test(declaredLength) || Number(declaredLength) > MAX_BODY_BYTES))
+      (!/^\d+$/.test(declaredLength) || Number(declaredLength) > maxBytes))
   ) {
-    return ''
+    return null
   }
 
   const reader = request.body.getReader()
@@ -89,26 +95,31 @@ async function readFormBody(request: Request): Promise<string> {
   const timeout = setTimeout(() => {
     timedOut = true
     cancel()
-  }, BODY_READ_TIMEOUT_MS)
+  }, timeoutMs)
 
   try {
     while (true) {
       const { value, done } = await reader.read()
       if (done) break
       size += value.byteLength
-      if (size > MAX_BODY_BYTES) {
+      if (size > maxBytes) {
         cancel()
-        return ''
+        return null
       }
       chunks.push(value)
     }
-    return timedOut ? '' : new TextDecoder().decode(Buffer.concat(chunks, size))
+    return timedOut ? null : Buffer.concat(chunks, size)
   } catch {
-    return ''
+    return null
   } finally {
     clearTimeout(timeout)
     reader.releaseLock()
   }
+}
+
+async function readFormBody(request: Request): Promise<string> {
+  const body = await readBody(request, MAX_BODY_BYTES, BODY_READ_TIMEOUT_MS)
+  return body ? new TextDecoder().decode(body) : ''
 }
 
 export async function readGuardedJson(
@@ -129,6 +140,49 @@ export async function readGuardedJson(
   if (typeof record.website === 'string' && record.website.trim()) return { error: 'blocked' }
   if (!(await verifySpamToken(record.altcha))) return { error: 'blocked' }
   return { data: record }
+}
+
+/**
+ * Same checks as `readGuardedJson` for a `multipart/form-data` upload. The body is read into
+ * memory with its own, larger ceiling and a longer timeout for slow mobile uploads; the spam
+ * token arrives as the JSON-encoded form field `altcha`.
+ */
+export async function readGuardedMultipart(
+  request: Request,
+  scope: string,
+  options: { maxBytes: number; timeoutMs?: number },
+): Promise<{ data: FormData } | { error: GuardFailure }> {
+  if (!sameOrigin(request)) return { error: 'blocked' }
+  const contentType = request.headers.get('content-type') ?? ''
+  if (!/^multipart\/form-data;\s*boundary=/i.test(contentType)) return { error: 'invalid' }
+  if (isRateLimited(request, scope)) return { error: 'limited' }
+
+  const body = await readBody(
+    request,
+    options.maxBytes,
+    options.timeoutMs ?? UPLOAD_READ_TIMEOUT_MS,
+  )
+  if (!body) return { error: 'invalid' }
+  let data: FormData
+  try {
+    data = await new Response(new Uint8Array(body), {
+      headers: { 'content-type': contentType },
+    }).formData()
+  } catch {
+    return { error: 'invalid' }
+  }
+
+  const website = data.get('website')
+  if (typeof website === 'string' && website.trim()) return { error: 'blocked' }
+  let altcha: unknown = null
+  try {
+    const raw = data.get('altcha')
+    altcha = typeof raw === 'string' && raw ? (JSON.parse(raw) as unknown) : null
+  } catch {
+    altcha = null
+  }
+  if (!(await verifySpamToken(altcha))) return { error: 'blocked' }
+  return { data }
 }
 
 export function leadResponse(code: GuardFailure | 'not_configured' | 'provider_error') {

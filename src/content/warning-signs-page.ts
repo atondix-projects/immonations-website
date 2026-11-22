@@ -88,8 +88,8 @@ const COPY: Record<'de' | 'en', WarningSignsPageCopy> = {
           risk: 'Sie handeln unter künstlichem Druck und verzichten womöglich auf eine offene, faire Preisfindung.',
         },
         {
-          sign: 'Kartei-Bluff',
-          statement: '„Wir haben tausende vorgemerkte Interessenten in unserer Datenbank.“',
+          sign: 'Interessenten-Bluff',
+          statement: '„Wir haben tausende vorgemerkte Interessenten.“',
           scheme:
             'Eine große Zahl klingt beeindruckend, sagt aber nichts über echte, kaufbereite Käufer für Ihr Objekt aus.',
           risk: 'Sie vertrauen auf eine Behauptung statt auf belegbare, abgeschlossene Verkäufe.',
@@ -257,8 +257,8 @@ const COPY: Record<'de' | 'en', WarningSignsPageCopy> = {
           risk: 'You act under artificial pressure and may give up an open, fair price-finding process.',
         },
         {
-          sign: 'Database bluff',
-          statement: '“We have thousands of registered prospects in our database.”',
+          sign: 'Buyer list bluff',
+          statement: '“We have thousands of registered buyers.”',
           scheme:
             'A large number sounds impressive but says nothing about real buyers who are ready to purchase your property.',
           risk: 'You rely on a claim instead of verifiable, completed sales.',

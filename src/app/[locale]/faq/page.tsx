@@ -84,7 +84,15 @@ export default async function FaqHubPage({ params }: { params: Promise<{ locale:
           faqPage(allItems),
         ]}
       />
-      <PageHero eyebrow={t('eyebrow')} title={t('title')} lede={t('lede')} />
+      <PageHero
+        eyebrow={t('eyebrow')}
+        title={t('title')}
+        lede={t('lede')}
+        actions={{
+          primary: { label: t('cta.primaryLabel'), href: '/property-valuation' },
+          secondary: { label: t('cta.secondaryLabel'), href: '/contact' },
+        }}
+      />
       <FaqCategoryNav items={navItems} ariaLabel={t('categoryNavLabel')} />
 
       <div className="border-border bg-muted/65 border-y">

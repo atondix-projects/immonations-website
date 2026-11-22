@@ -789,7 +789,7 @@ test('PDF-R5-B shows the new-build section on the homepage without naming develo
   await page.goto('/de')
   const section = page.locator('#neubau')
   await expect(section).toContainText('Neubau · Exklusiver Vertriebszugang')
-  await expect(section).toContainText('über 200 Mio. € Neubauvolumen')
+  await expect(section).toContainText('Neubauvolumen jeweils über 200 Mio. €')
   await expect(section.locator('a[href="/de/kontakt?topic=new-build#enquiry"]')).toHaveCount(1)
   await expect(section.locator('a[href="/de/termin"]')).toHaveCount(1)
   await expect(page.locator('header a[href*="neubau"]')).toHaveCount(0)

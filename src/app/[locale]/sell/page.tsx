@@ -70,7 +70,15 @@ export default async function SellerHubPage({ params }: { params: Promise<{ loca
         ])}
       />
 
-      <PageHero eyebrow={t('eyebrow')} title={t('title')} lede={t('lede')} />
+      <PageHero
+        eyebrow={t('eyebrow')}
+        title={t('title')}
+        lede={t('lede')}
+        actions={{
+          primary: { label: t('cta.primary'), href: '/property-valuation' },
+          secondary: { label: t('cta.secondary'), href: '/contact' },
+        }}
+      />
 
       <section className="border-border bg-muted/45 border-y py-10">
         <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">

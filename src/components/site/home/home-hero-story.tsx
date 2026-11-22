@@ -27,15 +27,15 @@ const HOUSE_CLASS = 'mx-auto w-full max-w-[min(72svh,calc((100svh-12rem)*1.09))]
 const STAGE_CLASS =
   'hidden lg:relative lg:order-last lg:mx-auto lg:flex lg:aspect-[4/5] lg:w-full lg:max-w-[max(18rem,calc((100svh-var(--header-height)-8.5rem)*0.8))] lg:items-center lg:justify-center'
 /**
- * The film fills the hero, but never wider than 87.5rem: the portrait source has to cover
- * a landscape box, and every px of width crops more off its top and bottom. 87.5rem stays
- * a little wider than the 1320 px content column; beyond it the sides fade into the
+ * The film fills the hero, but never wider than 100rem: the portrait source has to cover
+ * a landscape box, and every px of width crops more off its top and bottom. 100rem stays
+ * clearly wider than the 1320 px content column; beyond it the sides fade into the
  * section ground.
  */
 const FILM_CLASS =
-  'absolute inset-y-0 left-1/2 w-full max-w-[87.5rem] -translate-x-1/2 min-[90rem]:[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]'
+  'absolute inset-y-0 left-1/2 w-full max-w-[100rem] -translate-x-1/2 min-[102rem]:[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]'
 // Blurred and under a 60–95 % scrim: the 720 px source is all the detail that survives.
-const FILM_SIZES = '(min-width: 87.5rem) 87.5rem, 100vw'
+const FILM_SIZES = '(min-width: 100rem) 100rem, 100vw'
 /**
  * Darkening above the film, where white text sits on it. Below lg 72 % of surface-dark is
  * the floor everywhere (white keeps at least 6:1 even on a pure white frame) and it closes

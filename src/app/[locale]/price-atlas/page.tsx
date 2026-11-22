@@ -90,6 +90,10 @@ export default async function PriceAtlasPage({ params }: { params: Promise<{ loc
           eyebrow={t('hero.eyebrow')}
           title={t('hero.title')}
           lede={t('hero.lede', { districts: coverage.districts, cities: coverage.cities })}
+          actions={{
+            primary: { label: t('cta.label'), href: '/appointment' },
+            secondary: { label: t('cta.secondaryLabel'), href: '/locations' },
+          }}
         />
 
         <section className="border-border bg-muted/45 border-y py-10 md:py-12">
