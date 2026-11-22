@@ -26,18 +26,25 @@ export function leadAuditMailRecipient(env: NodeJS.ProcessEnv = process.env): st
   return configuredMailbox(env.LEAD_AUDIT_MAIL_TO)
 }
 
-export function buildLeadNotice(input: { reference: string; to: string }): LeadMail {
-  const heading = 'Neue Website-Anfrage'
+export function buildLeadNotice(input: {
+  to: string
+  recordId: string
+  requestNumber: string
+}): LeadMail {
   return {
     to: input.to,
-    subject: heading,
-    text: [heading, '', `Referenz: ${input.reference}`, 'Abrechnungsstatus: offen', ''].join('\n'),
+    subject: 'Neue Website-Anfrage',
+    text: [
+      `onOffice-Datensatznummer: ${input.recordId}`,
+      `Website-Anfragenummer: ${input.requestNumber}`,
+      'Abrechnungsstatus: offen',
+      '',
+    ].join('\n'),
   }
 }
 
 export function buildTeamLeadMail(
   to: string,
-  reference: string,
   lead: Pick<
     OnOfficeLeadInput,
     'kind' | 'address' | 'notes' | 'estate' | 'consent' | 'locale' | 'source'
@@ -69,6 +76,6 @@ export function buildTeamLeadMail(
   return {
     to,
     subject,
-    text: [subject, `Formular: ${form}\nReferenz: ${reference}`, ...body].join('\n\n') + '\n',
+    text: [subject, `Formular: ${form}`, ...body].join('\n\n') + '\n',
   }
 }
