@@ -1,5 +1,5 @@
 import { createHmac } from 'node:crypto'
-import { leadSourceLines } from '@/lib/leads/lead-source'
+import { formatOnOfficeLeadNote } from './lead-note'
 import type {
   EstateListing,
   EstateStatus,
@@ -301,24 +301,12 @@ export class OnOfficeApiProvider implements OnOfficeProvider {
   }
 
   async submitLead(input: OnOfficeLeadInput): Promise<LeadReceipt> {
-    const note = [
-      `Website-Lead: ${input.kind}`,
-      input.reference ? `Website-Referenz: ${input.reference}` : '',
-      `Sprache: ${input.locale}`,
-      ...Object.entries(input.notes).map(([key, value]) => `${key}: ${value}`),
-      input.estate ? `Objektdaten: ${JSON.stringify(input.estate)}` : '',
-      `Einwilligungen: ${JSON.stringify(input.consent)}`,
-      // Lead-Quelle (Protokoll 1.11.): Formular steht oben, hier Seite, Referrer, UTM.
-      ...leadSourceLines(input.source).map(([key, value]) => `Lead-Quelle ${key}: ${value}`),
-    ]
-      .filter(Boolean)
-      .join('\n')
     const { Email: email, Telefon1: phone, ...address } = input.address
     const result = await this.action('address', CREATE_ACTION, {
       ...address,
       email,
       phone,
-      [IMMONATION_ADDRESS_NOTES_FIELD]: note,
+      [IMMONATION_ADDRESS_NOTES_FIELD]: formatOnOfficeLeadNote(input),
       HerkunftKontakt: ['webseite_system'],
     })
     const id = result.data?.records?.[0]?.id

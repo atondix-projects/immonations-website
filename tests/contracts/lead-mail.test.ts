@@ -12,6 +12,7 @@ import {
 } from '@/lib/leads/lead-mail'
 import { leadSourceLines, parseLeadSource } from '@/lib/leads/lead-source'
 import { createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
+import { formatOnOfficeLeadNote } from '@/lib/onoffice/lead-note'
 import type { OnOfficeLeadInput, OnOfficeProvider } from '@/lib/onoffice/types'
 import { estimateValue } from '@/lib/valuation/estimate'
 import { resolveLocation } from '@/lib/valuation/location'
@@ -360,13 +361,25 @@ describe('lead delivery', () => {
         }),
       }),
     )
-    const attachment = vi.mocked(target.submitLead).mock.calls[0]?.[0].attachment
+    const submitted = vi.mocked(target.submitLead).mock.calls[0]?.[0]
+    if (!submitted) throw new Error('Expected valuation submission')
+    const attachment = submitted.attachment
     expect(attachment?.filename).toMatch(/^Bewertungsanfrage-.*\.pdf$/)
     expect(
       Buffer.from(attachment?.content ?? [])
         .subarray(0, 5)
         .toString(),
     ).toBe('%PDF-')
+    const note = formatOnOfficeLeadNote(submitted)
+    expect(note).toContain('Website-Anfrage: Bewertungsanfrage')
+    expect(note).toContain('Objektart: Wohnung')
+    expect(note).toContain('Adresse: Johannisstraße 12a')
+    expect(note).toContain('Anlass und Zeitpunkt')
+    expect(note).toContain('Atlas-Spanne (intern)')
+    expect(note).toContain('Bewertung und Kontakt: Ja')
+    expect(note).toContain('Newsletter / Marketing: Nein')
+    expect(note).toContain('Lead-Quelle utm_source: google')
+    expect(note).not.toMatch(/\{"|objektart: wohnung|online_spanne|inheritance/)
     expect(sent).toHaveLength(2)
     expect(sent[0]?.text).toContain('Formular: Bewertungsanfrage')
     expect(sent[0]?.text).toContain('Johannisstraße 12a')
