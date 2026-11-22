@@ -1,3 +1,4 @@
+import type { LeadSection } from '@/lib/leads/lead-presentation'
 import type { LeadSource } from '@/lib/leads/lead-source'
 
 export type EstateStatus = 'available' | 'reserved'
@@ -52,6 +53,7 @@ export type OnOfficeLeadInput = {
   /** Seite, Referrer und UTM-Parameter — vom Server geprüft (`parseLeadSource`). */
   source?: LeadSource
   attachment?: OnOfficeLeadAttachment
+  noteSections?: readonly LeadSection[]
 }
 
 export type LeadReceipt = {

@@ -1,13 +1,9 @@
-import type { LeadKind, OnOfficeLeadInput } from '@/lib/onoffice/types'
+import type { OnOfficeLeadInput } from '@/lib/onoffice/types'
 import { SITE } from '@/lib/seo/site'
+import { leadFieldRows, leadFormLabel, type LeadSection } from './lead-presentation'
 import { leadSourceLines } from './lead-source'
 
-export type LeadMailRow = readonly [label: string, value: string]
-
-export type LeadMailSection = {
-  readonly title: string
-  readonly rows: readonly LeadMailRow[]
-}
+export type { LeadRow as LeadMailRow, LeadSection as LeadMailSection } from './lead-presentation'
 
 export type LeadMail = {
   readonly to: string
@@ -39,32 +35,6 @@ export function buildLeadNotice(input: { reference: string; to: string }): LeadM
   }
 }
 
-const LEAD_KIND_LABELS: Record<LeadKind, string> = {
-  contact: 'Kontaktanfrage',
-  valuation: 'Bewertungsanfrage',
-  'search-request': 'Suchauftrag',
-  referral: 'Tippgeber-Empfehlung',
-  handbook: 'Handbuch-Anfrage',
-  download: 'Download-Vorlagen',
-}
-
-const FIELD_LABELS: Readonly<Record<string, string>> = {
-  Email: 'E-Mail',
-  Telefon1: 'Telefon',
-  contact: 'Kontaktaufnahme',
-  privacy: 'Datenschutzhinweise',
-  ownerInformed: 'Eigentümer informiert',
-  valuationContact: 'Bewertung und Kontakt',
-  marketing: 'Newsletter / Marketing',
-}
-
-function fieldRows(fields: Readonly<Record<string, string | boolean>>): LeadMailRow[] {
-  return Object.entries(fields).flatMap(([key, value]) => {
-    const text = typeof value === 'boolean' ? (value ? 'Ja' : 'Nein') : value.trim()
-    return text ? [[FIELD_LABELS[key] ?? key, text] as const] : []
-  })
-}
-
 export function buildTeamLeadMail(
   to: string,
   reference: string,
@@ -72,17 +42,16 @@ export function buildTeamLeadMail(
     OnOfficeLeadInput,
     'kind' | 'address' | 'notes' | 'estate' | 'consent' | 'locale' | 'source'
   >,
-  details?: readonly LeadMailSection[],
+  details?: readonly LeadSection[],
 ): LeadMail {
-  const form =
-    lead.notes.Kennzeichnung === 'KI-ASSISTENT' ? 'KI-Rückruf' : LEAD_KIND_LABELS[lead.kind]
+  const form = leadFormLabel(lead)
   const subject = 'Neue Anfrage in onOffice'
-  const sections: readonly LeadMailSection[] = [
-    { title: 'Kontakt', rows: fieldRows(lead.address) },
+  const sections: readonly LeadSection[] = [
+    { title: 'Kontakt', rows: leadFieldRows(lead.address) },
     ...(details ?? [
-      { title: 'Anfrage', rows: fieldRows(lead.notes) },
-      { title: 'Immobilie', rows: fieldRows(lead.estate ?? {}) },
-      { title: 'Einwilligungen', rows: fieldRows(lead.consent) },
+      { title: 'Anfrage', rows: leadFieldRows(lead.notes) },
+      { title: 'Immobilie', rows: leadFieldRows(lead.estate ?? {}) },
+      { title: 'Einwilligungen', rows: leadFieldRows(lead.consent) },
     ]),
     {
       title: 'Herkunft',

@@ -78,6 +78,7 @@ export async function handleValuation(
       consent: mapped.consent,
       source,
       attachment,
+      noteSections: teamMailDetails,
     },
     teamMailDetails,
   )
