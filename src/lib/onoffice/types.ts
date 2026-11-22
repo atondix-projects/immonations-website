@@ -1,5 +1,6 @@
 import type { LeadSection } from '@/lib/leads/lead-presentation'
 import type { LeadSource } from '@/lib/leads/lead-source'
+import type { EstateAmenity } from './amenities'
 
 export type EstateStatus = 'available' | 'reserved'
 
@@ -28,6 +29,12 @@ export type EstateListing = {
   hasBalcony?: boolean
   hasLift?: boolean
   heating?: readonly string[]
+  bedrooms?: number
+  usableArea?: number
+  /** Raw onOffice `zustand` key, e.g. `gepflegt` or `modernisiert`. */
+  condition?: string
+  lastModernisationYear?: number
+  amenities?: readonly EstateAmenity[]
   energyConsumption?: number
   energyDemand?: number
   equipmentDescription?: string

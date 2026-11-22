@@ -6,13 +6,14 @@ import { numberAnswer, textAnswer } from './types'
 /**
  * Aussagen zur Immobilie statt Preisanzeige (Entscheidung 1.11.2026). Das Wort
  * „Marktsignal“ ist am 13.11.2026 entfallen, die fünf Balken sind geblieben: Sie
- * füllen sich mit den Angaben, daneben steht eine Pauschalaussage (`PRICE_UPLIFT_PERCENT`).
+ * füllen sich mit den Angaben, daneben steht ein Preisatlas-Vergleich zum Median
+ * der übrigen Stadtteile derselben Stadt und Objektart.
  *
  * Während der Eingabe sieht der Eigentümer kurze, allgemeine Aussagen — nie einen
  * Preis. Jede Aussage beruht auf einem festen Fakt: der
  * Lage des Stadtteils im Preisgefüge seiner Stadt laut Preisatlas, dem angegebenen
- * Zustand oder dem Baujahr. Eine günstigere Lage bekommt eine ehrliche, positive
- * Lesart („Attraktiver Einstieg“).
+ * Zustand oder dem Baujahr. Die Vergleichszahl misst nur die relative Lage zum
+ * Median der anderen Stadtteile — keinen Mehrerlös durch die Vermarktung.
  *
  * Die Funktion liefert Schlüssel, keine Texte; die Sätze stehen in
  * `messages/{de,en}.json` unter `ValuationWizard.highlights`.
@@ -35,18 +36,17 @@ export type HighlightKey = (typeof HIGHLIGHT_KEYS)[number]
 /** Gefüllte Balken von fünf — nie weniger als drei, die Anzeige soll nicht abwerten. */
 export type HighlightLevel = 3 | 4 | 5
 
-/**
- * Pauschaler Mehrerlös in Prozent neben den Balken — die eine Stelle, an der die
- * Zahl steht (Nutzerentscheidung 13.11.2026, Wortlaut aus dem früheren Anreiz).
- */
-export const PRICE_UPLIFT_PERCENT = 5
-
 export type PropertyHighlights = {
   /** Stadtteil und Stadt für die Lage-Aussagen; leer bei „anderer Ort“. */
   readonly district: string
   readonly city: string
   readonly level: HighlightLevel
   readonly keys: readonly HighlightKey[]
+  /** Differenz des Atlas-Medians zum Median der anderen Stadtteile gleicher Objektart. */
+  readonly comparison: {
+    readonly differencePercent: number
+    readonly districtCount: number
+  } | null
 }
 
 /** Ab diesem Baujahr gilt ein Gebäude als jung (Vorlage: 2010). */
@@ -111,6 +111,46 @@ function districtLevels(city: string, category: PriceAtlasCategory | undefined) 
   )
 }
 
+function median(values: readonly number[]): number | null {
+  if (values.length === 0) return null
+  const sorted = [...values].sort((a, b) => a - b)
+  const middle = Math.floor(sorted.length / 2)
+  if (sorted.length % 2 === 1) return sorted[middle] ?? null
+
+  const lower = sorted[middle - 1]
+  const upper = sorted[middle]
+  if (lower === undefined || upper === undefined) return null
+  return (lower + upper) / 2
+}
+
+/**
+ * Vergleicht den Stadtteil-Median mit den übrigen belastbaren Stadtteil-Medianen
+ * derselben Stadt und Objektart. Eine fehlende oder dünne Datenbasis bleibt leer.
+ */
+function districtComparison(
+  city: string,
+  district: string,
+  category: PriceAtlasCategory | undefined,
+) {
+  if (!category) return null
+  const group = GROUPS.find((item) => item.city === city && item.category === category)
+  const entry = group?.entries.find((item) => item.district === district)
+  if (!group || !entry?.reliable) return null
+
+  const comparables = group.entries.filter((item) => item.district !== district && item.reliable)
+  if (comparables.length < MIN_DISTRICTS - 1) return null
+
+  const comparisonMedian = median(comparables.map((item) => item.median))
+  if (comparisonMedian === null || comparisonMedian <= 0) return null
+  const difference = entry.median - comparisonMedian
+  const roundedMagnitude = Math.round((Math.abs(difference) * 1000) / comparisonMedian) / 10
+
+  return {
+    differencePercent: roundedMagnitude === 0 ? 0 : Math.sign(difference) * roundedMagnitude,
+    districtCount: comparables.length,
+  }
+}
+
 function locationKey(
   city: string,
   district: string,
@@ -159,6 +199,7 @@ export function propertyHighlights(
     city: atlas?.cityName ?? '',
     level: levelFor(keys),
     keys,
+    comparison: atlas ? districtComparison(atlas.city, atlas.district, category) : null,
   }
 }
 

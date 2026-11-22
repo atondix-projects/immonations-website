@@ -2,19 +2,14 @@ import { describe, expect, it } from 'vitest'
 import de from '../../messages/de.json'
 import en from '../../messages/en.json'
 import { listPriceAtlasGroups } from '@/lib/content/price-atlas'
-import {
-  HIGHLIGHT_KEYS,
-  PRICE_UPLIFT_PERCENT,
-  isNoteKey,
-  propertyHighlights,
-} from '@/lib/valuation/highlights'
+import { HIGHLIGHT_KEYS, isNoteKey, propertyHighlights } from '@/lib/valuation/highlights'
 import { resolveLocation } from '@/lib/valuation/location'
 import type { Answers } from '@/lib/valuation/types'
 
 /**
  * Aussagen der Bewertungsstrecke (13.11.2026): allgemeine Sätze auf Basis fester
- * Fakten — Preisatlas, Zustand, Baujahr —, fünf Balken und eine Pauschalaussage
- * (+5 %). Kein Preis, kein „Marktsignal“.
+ * Fakten — Preisatlas, Zustand, Baujahr —, fünf Balken und ein Preisatlas-Vergleich.
+ * Kein Preis, kein pauschaler Mehrerlös, kein „Marktsignal“.
  */
 
 const apartmentGroup = listPriceAtlasGroups().find(
@@ -73,6 +68,7 @@ describe('valuation highlights', () => {
       city: '',
       level: 3,
       keys: ['condition-maintained'],
+      comparison: null,
     })
   })
 
@@ -88,12 +84,37 @@ describe('valuation highlights', () => {
     )
   })
 
-  it('shows a flat five percent beside the bars in both locales', () => {
-    expect(PRICE_UPLIFT_PERCENT).toBe(5)
+  it('compares the selected district with the other districts of the same city and type', () => {
+    const entries = apartmentGroup?.entries ?? []
+    const selected = entries.find((entry) => entry.district === TOP)
+    const others = entries.filter((entry) => entry.district !== TOP && entry.reliable)
+    const sortedMedians = others.map((entry) => entry.median).sort((a, b) => a - b)
+    const middle = Math.floor(sortedMedians.length / 2)
+    const selectedMedian = selected?.median
+    const baseline =
+      sortedMedians.length % 2 === 1
+        ? (sortedMedians[middle] ?? 0)
+        : ((sortedMedians[middle - 1] ?? 0) + (sortedMedians[middle] ?? 0)) / 2
+
+    expect(selectedMedian).toBeDefined()
+    expect(others.length).toBeGreaterThanOrEqual(2)
+    expect(highlightsFor(TOP)?.comparison).toEqual({
+      differencePercent: Math.round((((selectedMedian ?? 0) - baseline) / baseline) * 1000) / 10,
+      districtCount: others.length,
+    })
+
     for (const bundle of [de, en]) {
-      expect(bundle.ValuationWizard.highlights.uplift.badge).toContain('{percent}')
-      expect(bundle.ValuationWizard.highlights.uplift.label.trim()).not.toBe('')
+      expect(bundle.ValuationWizard.highlights.comparison.badge).toContain('{percent}')
+      expect(bundle.ValuationWizard.highlights.comparison.label).toContain('{count}')
+      expect(bundle.ValuationWizard.highlights.comparison.label).toContain('{city}')
     }
+  })
+
+  it('rounds an exact negative half step away from zero', () => {
+    const answers: Answers = { atlasCity: 'fuerth', district: 'Sack' }
+    const result = propertyHighlights('apartment', resolveLocation(answers), answers)
+    // 3,150 €/m² against 3,360 €/m² gives an exact difference of -6.25%.
+    expect(result?.comparison?.differencePercent).toBe(-6.3)
   })
 
   it('counts the construction year only once it has four digits', () => {

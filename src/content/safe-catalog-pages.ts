@@ -396,7 +396,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
     },
     {
       title: 'REVIER – the property magazine for greater Nuremberg',
-      lede: 'REVIER tells the story behind a property sale: the starting point, the decision, the path to the notary. No glossy promises, but real, notarised sales from the Nuremberg metropolitan region.',
+      lede: 'REVIER features notarised property sales from the Nuremberg metropolitan region, from the initial situation through to the notary appointment.',
       answer: '',
       description:
         'REVIER shows real, notarised property sales from Nuremberg, Fürth, Erlangen, Zirndorf and Forchheim – and the stories behind them. Flip through it online or request a printed copy.',

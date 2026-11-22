@@ -19,7 +19,7 @@ import { JsonLd } from '@/components/site/json-ld'
 import { breadcrumbList, service } from '@/lib/seo/jsonld'
 import { localizePath } from '@/lib/seo/routes'
 import { SITE } from '@/lib/seo/site'
-import { Hero } from '@/components/site/home/hero'
+import { PageHero } from '@/components/site/templates/page-hero'
 import { ReferenceProofRail } from '@/components/site/references/reference-proof-rail'
 import { OnOfficeImage } from '@/components/site/properties/onoffice-image'
 import { listReferencesForListing } from '@/lib/content/references'
@@ -102,6 +102,7 @@ export default async function BuyPage({ params }: { params: Promise<{ locale: st
   setRequestLocale(locale)
 
   const t = await getTranslations('Home.buy')
+  const tHero = await getTranslations('Home.hero')
   const tNav = await getTranslations('Nav')
   const tListing = await getTranslations('PropertyListing')
   const provider = createOnOfficeProvider()
@@ -147,7 +148,11 @@ export default async function BuyPage({ params }: { params: Promise<{ locale: st
         ]}
       />
 
-      <Hero mode="buyer" />
+      <PageHero
+        eyebrow={tHero('buyer.eyebrow')}
+        title={tHero('buyer.title')}
+        lede={tHero('buyer.subtitle')}
+      />
 
       <section className="bg-surface-dark border-y border-white/10 py-10 text-white">
         <div className={`${CONTAINER} flex flex-wrap items-center justify-between gap-5`}>

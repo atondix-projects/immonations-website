@@ -141,7 +141,7 @@ test('homepage hero keeps the valuation entry in view without horizontal overflo
   }
 })
 
-test('homepage hero film loops silently and can be paused', async ({ page }) => {
+test('homepage hero film loops silently as a blurred backdrop', async ({ page }) => {
   await page.goto('/de')
 
   const film = page.locator('[data-home-hero-story] [data-hero-film]')
@@ -156,12 +156,8 @@ test('homepage hero film loops silently and can be paused', async ({ page }) => 
   await expect(video).toHaveJSProperty('muted', true)
   await expect(video).toHaveJSProperty('loop', true)
   await expect.poll(isPaused).toBe(false)
-
-  // WCAG 2.2.2: a visible control stops the loop, and starts it again.
-  await film.getByRole('button', { name: 'Hintergrundfilm anhalten' }).click()
-  await expect.poll(isPaused).toBe(true)
-  await film.getByRole('button', { name: 'Hintergrundfilm abspielen' }).click()
-  await expect.poll(isPaused).toBe(false)
+  // Pure backdrop: no control of its own.
+  await expect(film.getByRole('button')).toHaveCount(0)
 })
 
 test('homepage hero film stays a still for visitors who save data', async ({ page }) => {

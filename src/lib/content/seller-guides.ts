@@ -75,7 +75,7 @@ const guides: Record<Locale, SellerGuide[]> = {
       description:
         'Eigentumswohnung verkaufen in der Metropolregion Nürnberg: WEG-Unterlagen, Wohnfläche und geprüfte Käufer.',
       eyebrow: 'Wohnungsverkauf',
-      lede: 'Beim Wohnungsverkauf entscheidet nicht nur die Wohnung, sondern die Eigentümergemeinschaft dahinter. Käufer und Banken prüfen Protokolle und Rücklage genauso genau wie das Bad.',
+      lede: 'Beim Verkauf einer Eigentumswohnung prüfen Käufer und Banken auch die Eigentümergemeinschaft. Sie achten auf Protokolle, Rücklagen und den Zustand der Wohnung.',
       answer:
         'Wir bereiten Wohnung und WEG transparent auf, prüfen Flächen und richten die Strategie bewusst auf Eigennutzer oder Kapitalanleger aus – je nachdem, ob die Wohnung frei oder vermietet ist.',
       highlights: [
@@ -119,7 +119,7 @@ const guides: Record<Locale, SellerGuide[]> = {
       description:
         'Grundstück verkaufen in der Metropolregion Nürnberg: Baurecht prüfen, Bodenrichtwert einordnen und passende Käufer ansprechen.',
       eyebrow: 'Grundstücksverkauf',
-      lede: 'Bei Grundstücken verkaufen Sie kein Gebäude, sondern eine Möglichkeit. Was darauf gebaut werden darf, entscheidet über den Preis – und genau das wissen viele Eigentümer nicht genau.',
+      lede: 'Beim Grundstücksverkauf ist das Baurecht entscheidend: Es legt fest, was gebaut werden darf und beeinflusst den Preis.',
       answer:
         'Wir klären Baurecht, Bodenrichtwert, Erschließung und Teilbarkeit und bereiten das tatsächliche Potenzial so auf, dass private Bauherren oder professionelle Käufer belastbar entscheiden können.',
       highlights: [
@@ -162,7 +162,7 @@ const guides: Record<Locale, SellerGuide[]> = {
       description:
         'Mehrfamilienhaus oder Anlageobjekt in der Metropolregion Nürnberg verkaufen: Ertragswert, Faktor und diskrete Vermarktung.',
       eyebrow: 'Investmentverkauf',
-      lede: 'Ein Mehrfamilienhaus wird nicht emotional gekauft, sondern gerechnet. Wer seine Zahlen belastbar aufbereitet, verkauft besser; geschönte Zahlen scheitern in der Due Diligence.',
+      lede: 'Kapitalanleger prüfen bei Mehrfamilienhäusern vor allem Mieteinnahmen, Kosten, Zustand und Instandhaltungsbedarf. Gut belegte Zahlen erleichtern die Prüfung; unklare Annahmen fallen spätestens in der Due Diligence auf.',
       answer:
         'Wir strukturieren Miet-, Ertrags- und Objektdaten, zeigen Potenziale realistisch und sprechen auf Wunsch diskret die passende Investorenzielgruppe an.',
       highlights: [
@@ -208,7 +208,7 @@ const guides: Record<Locale, SellerGuide[]> = {
       description:
         'Sell a house in the Nuremberg metropolitan region with a considered valuation, clear documentation, and professional marketing.',
       eyebrow: 'House sale',
-      lede: 'A house is rarely just a property – it often holds a lifetime of memories. Clear evidence of the plot, building fabric, and energy condition puts you in a stronger negotiating position.',
+      lede: 'Buyers assess the plot, building fabric and energy performance. Clear documents on each help them evaluate the property and support price negotiations.',
       answer:
         'House sales benefit from preparation. We clarify value and documents, assess the energy standard and plot, and present the home realistically to qualified family buyers.',
       highlights: [
@@ -251,7 +251,7 @@ const guides: Record<Locale, SellerGuide[]> = {
       description:
         'Sell a condominium in the Nuremberg metropolitan region with complete association records, confirmed areas, and qualified buyers.',
       eyebrow: 'Apartment sale',
-      lede: 'When selling an apartment, the owners’ association matters as much as the home itself. Buyers and their lenders examine minutes and reserves as closely as the bathroom.',
+      lede: 'Buyers and lenders review the owners’ association as well as the apartment. They look at meeting minutes, reserve funds and the condition of the property.',
       answer:
         'We prepare both the apartment and association records transparently, confirm areas, and tailor the strategy to owner-occupiers or investors depending on whether the apartment is vacant or let.',
       highlights: [
@@ -295,7 +295,7 @@ const guides: Record<Locale, SellerGuide[]> = {
       description:
         'Sell land in the Nuremberg metropolitan region with a clear assessment of planning rights, standard land value, and suitable buyers.',
       eyebrow: 'Land sale',
-      lede: 'With land, you are not selling a building but a possibility. What can be built on it determines the price – and many owners do not know that potential in detail.',
+      lede: 'Planning rights determine what can be built on a plot and influence its value.',
       answer:
         'We clarify planning rights, standard land value, access, and subdivision, then present the substantiated potential so private builders and professional buyers can make informed decisions.',
       highlights: [
@@ -339,7 +339,7 @@ const guides: Record<Locale, SellerGuide[]> = {
       description:
         'Sell an apartment building or investment property in the Nuremberg metropolitan region with clear income data, valuation, and discreet marketing.',
       eyebrow: 'Investment sale',
-      lede: 'An apartment building is purchased on the numbers, not emotion. Owners who prepare them reliably sell better; polished numbers fall apart during due diligence.',
+      lede: 'Investors assess rental income, costs, condition and future maintenance. Clear figures help them evaluate the property; unsupported assumptions are likely to come up during due diligence.',
       answer:
         'We structure tenancy, income, and property data, present potential realistically, and, if desired, approach the right investor group discreetly.',
       highlights: [

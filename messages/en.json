@@ -44,7 +44,7 @@
       "financing": "Financing",
       "financingDesc": "Construction financing with our partner Dr. Klein.",
       "searchRequest": "Search request",
-      "searchRequestDesc": "Hear about matching properties first.",
+      "searchRequestDesc": "Tell us what you are looking for.",
       "trustProof": "Reviews & proof",
       "trustProofDesc": "Google, Trustpilot, and real sale stories.",
       "faqDesc": "Costs, timelines, process — answered briefly.",
@@ -55,17 +55,17 @@
       "contactDesc": "Phone, email, or an initial consultation.",
       "highlightKicker": "For sellers only",
       "highlightTitle": "Virtual viewing",
-      "highlightTagline": "Unique to Immonation.",
-      "highlightBody": "A 360° tour for every sale property. Buyers pre-check digitally before an on-site appointment is made.",
+      "highlightTagline": "View the property online before visiting.",
+      "highlightBody": "A 360° tour can be prepared for every property we sell. Buyers can view the rooms online before an in-person viewing.",
       "highlightCta": "View the tour",
-      "servicesFooter": "Valuation, sales, and buyer paths — clearly guided by a local team.",
+      "servicesFooter": "Property valuation, sales and buying advice from our team in Zirndorf.",
       "servicesFooterCta": "View all services",
       "resourcesKicker": "Direct",
       "resourcesTitle": "Answers & documents",
-      "resourcesTagline": "Get to the right decision faster.",
+      "resourcesTagline": "Answers, checklists and downloads.",
       "resourcesBody": "FAQ, checklists, and contact routes for owners, buyers, candidates, and referrers.",
       "resourcesCta": "Open FAQ",
-      "resourcesFooter": "Guides, downloads, and contact routes for the next concrete question.",
+      "resourcesFooter": "Guides, downloads and contact.",
       "resourcesFooterCta": "View downloads"
     }
   },
@@ -76,7 +76,7 @@
     },
     "eyebrow": "Immonation GmbH",
     "title": "Who is Immonation?",
-    "lede": "Immonation is an owner-managed estate agent based in Zirndorf near Nuremberg. Since 2017 we have supported owners from the first valuation to the notary appointment – with a permanent team, clear processes and marketing that does more than a listing.",
+    "lede": "Immonation is an owner-managed estate agent based in Zirndorf near Nuremberg. Since 2017, we have guided owners from valuation to the notary appointment. Our permanent team handles marketing and coordination.",
     "history": {
       "title": "Our story",
       "rows": [
@@ -116,7 +116,7 @@
       "title": "How we work: proof instead of promises",
       "items": [
         {
-          "term": "Notarised, not claimed",
+          "term": "Documented by a notary",
           "text": "Every completed sale is documented by a notary – three binders from 2025 and 2026 alone."
         },
         {
@@ -203,7 +203,7 @@
       "items": [
         {
           "title": "Local market knowledge",
-          "text": "We value properties in the context of current demand, comparable transactions, and regional micro-locations."
+          "text": "When valuing a property, we consider current demand, comparable sales and the details of its location."
         },
         {
           "title": "Active marketing",
@@ -299,12 +299,12 @@
     "owners": {
       "eyebrow": "For property owners",
       "title": "Anyone visiting you has been vetted first",
-      "lead": "We deliberately work with a small group of selected partner agents. Each one is qualified against our standards before handling appointments. Pricing, documents, marketing, and contract preparation always remain with Immonation.",
+      "lead": "We work with selected partner agents for viewings. Immonation handles pricing, documents, marketing and contract preparation.",
       "items": [
         {
           "tag": "Quality",
           "title": "Qualified in advance",
-          "text": "We do not accept everyone. Every partner agent completes our quality review before handling appointments for clients. That is the difference between a working network and a list of names."
+          "text": "We review each partner agent before they conduct viewings for our clients."
         },
         {
           "tag": "Fit",
@@ -314,7 +314,7 @@
         {
           "tag": "Price",
           "title": "We set the asking price",
-          "text": "We assess every property together and set a market-aligned price based on real transactions. Our aim is not simply to list properties. It is to sell them."
+          "text": "We set the asking price together with you, based on comparable sales in the region."
         },
         {
           "tag": "Standard",
@@ -326,7 +326,7 @@
     "models": {
       "eyebrow": "For estate agents",
       "title": "Two compensation models that make sense",
-      "lead": "Our two clear models reflect the contribution you make. There are no fixed fees, licence charges, or minimum turnover. We earn only when you sell, so we have a direct interest in your success.",
+      "lead": "Choose between two models: bring us a property or conduct viewings. There are no fixed costs or licence fees, and no minimum turnover. We charge only when a sale is completed.",
       "items": [
         {
           "tag": "Model 1",
@@ -383,7 +383,7 @@
     },
     "process": {
       "title": "How the partnership begins",
-      "lead": "We first check whether the partnership is right for both sides. That is fairer than accepting everyone and discovering later that the chemistry or specialisms do not fit.",
+      "lead": "In an initial conversation, we discuss how your experience, area and specialisms fit our partnership.",
       "items": [
         {
           "tag": "Step 1",
@@ -473,7 +473,7 @@
     "office": {
       "eyebrow": "Opening hours & office",
       "title": "Visit us in Zirndorf",
-      "intro": "Our office is at Nürnberger Straße 18 in 90513 Zirndorf — centrally located and only minutes away from anywhere in the metropolitan region. Whether you come from Nuremberg, Fürth, Erlangen, or Forchheim: we are your local estate agent, with short distances and an open door.",
+      "intro": "Our office is at Nürnberger Straße 18 in Zirndorf. Please arrange an appointment if you are selling, valuing or buying a property.",
       "addressLabel": "Address",
       "addressLines": ["Immonation GmbH", "Nürnberger Straße 18", "90513 Zirndorf"],
       "routeCta": "Plan your route",
@@ -614,6 +614,7 @@
     "name": "Name",
     "email": "Email",
     "phone": "Phone (optional)",
+    "phoneRequired": "Phone (required)",
     "topic": "Topic",
     "topics": {
       "sell": "Sell a property",
@@ -1041,9 +1042,9 @@
     },
     "highlights": {
       "title": "What we can already say",
-      "uplift": {
-        "badge": "+{percent} %",
-        "label": "through best-price marketing"
+      "comparison": {
+        "badge": "{percent}%",
+        "label": "compared with the €/m² median of {count} other districts in {city}"
       },
       "points": {
         "location-upper": "Sought-after location: according to our price atlas, {district} is in the top third of {city} by price.",
@@ -1675,7 +1676,7 @@
         "metaDescription": "Apprenticeship as a real estate specialist (Immobilienkaufmann/-frau, m/f/d) at Immonation in Zirndorf: three years of sales, valuation and property management on real cases.",
         "teaser": "Learn sales, valuation and property management over three years, on real cases rather than just theory.",
         "employment": "Dual apprenticeship, 3 years, full-time",
-        "intro": "Apprenticeship as a real estate specialist (Immobilienkaufmann / Immobilienkauffrau, m/f/d): we train the people who will strengthen our team tomorrow. Over three years you learn everything about selling, valuing and managing property, not just in theory but on real cases.",
+        "intro": "Apprenticeship as a real estate specialist (Immobilienkaufmann / Immobilienkauffrau, m/f/d): Over three years, you learn about property sales, valuation and management through coursework and real cases.",
         "tasks": [
           "Valuing and marketing property, from the property survey to the notary appointment",
           "Advising clients by phone, in the office and at viewings",
@@ -1978,7 +1979,7 @@
       "buyer": {
         "eyebrow": "Buying in the region",
         "title": "Buy property in Nuremberg & the region",
-        "subtitle": "Current listings from Zirndorf, Nuremberg, Fürth, and Erlangen — with search requests, financing advice, and personal support until you move in.",
+        "subtitle": "Browse current listings in Zirndorf, Nuremberg, Fürth and Erlangen, or send us a search request.",
         "ctaPrimary": "Find a property",
         "ctaSecondary": "Create a search request"
       },
@@ -1991,11 +1992,7 @@
       "videoLabel": "Personal website tour",
       "videoTitle": "Welcome to Immonation",
       "videoFallback": "Your browser cannot play this introduction video.",
-      "scrollHint": "Scroll",
-      "film": {
-        "pause": "Pause background film",
-        "play": "Play background film"
-      }
+      "scrollHint": "Scroll"
     },
     "intro": {
       "title": "Real-estate advisory with local market knowledge and digital marketing strength.",
@@ -2220,7 +2217,7 @@
           "text": "If you prefer, we market without a public listing — directly through our network of registered buyers."
         },
         {
-          "title": "Notarised, not claimed",
+          "title": "Documented by a notary",
           "text": "Every completion is documented by a notary: verifiable results instead of marketing promises."
         },
         {
@@ -2481,8 +2478,8 @@
     },
     "stories": {
       "eyebrow": "Sales stories",
-      "title": "Four situations. Four tailored strategies.",
-      "text": "A private-sale attempt, an inherited property, a character apartment, and the wish for a fully managed process: strong marketing starts with the owner's real situation."
+      "title": "Four property sales from the region",
+      "text": "The starting points range from a private sale attempt to an inheritance. Read how each sale unfolded."
     },
     "feedback": {
       "eyebrow": "Client stories on video",
@@ -2585,18 +2582,18 @@
     },
     "buy": {
       "metaTitle": "Buying property in Zirndorf, Nuremberg, Fürth & Erlangen",
-      "metaDescription": "Current Immonation properties in Zirndorf, Nuremberg, Fürth, Erlangen, and the metropolitan region — supplied directly by onOffice.",
+      "metaDescription": "Current property listings in Zirndorf, Nuremberg, Fürth, Erlangen and the Nuremberg metropolitan region.",
       "eyebrow": "For buyers",
-      "title": "Looking to buy instead of sell?",
-      "subtitle": "Currently published houses, apartments, and investment properties — synchronised automatically with our primary property system.",
-      "providerNotice": "Live inventory from onOffice; please confirm availability before travelling.",
+      "title": "Properties for sale",
+      "subtitle": "Houses, apartments and investment properties in the Nuremberg region.",
+      "providerNotice": "Please check with us before travelling to make sure the property is still available.",
       "providerNotConfigured": "We are not showing any listings here at the moment.",
       "liveCount": "{count, plural, =0 {no published properties} one {# published property} other {# published properties}}",
       "unavailableTitle": "Current properties are temporarily unavailable",
-      "providerErrorText": "The onOffice connection could not be confirmed. Please try again later or contact us directly.",
-      "providerNotConfiguredText": "A search request connects you early with matching properties, often before they are published.",
-      "emptyTitle": "No property is publicly available right now",
-      "emptyText": "Many properties are matched with registered buyers before publication. You are welcome to create a search request.",
+      "providerErrorText": "We couldn't load the current listings. Please try again later or contact us.",
+      "providerNotConfiguredText": "Use a search request to tell us what you are looking for.",
+      "emptyTitle": "No properties are currently available",
+      "emptyText": "If you have a specific property in mind, you can send us a search request.",
       "priceOnRequest": "Price on request",
       "rooms": "rooms",
       "status": {
@@ -2613,8 +2610,8 @@
       "photoAlt": "Property photo",
       "references": {
         "eyebrow": "Local sales proof",
-        "title": "What has already sold in the region",
-        "text": "Archived reference properties provide context. They are not current listings and their photos are never used as a live listing gallery.",
+        "title": "Properties already sold in the region",
+        "text": "These properties have already been sold and are no longer available.",
         "referenceLabel": "Archived reference"
       },
       "items": [
@@ -2647,9 +2644,9 @@
         }
       ],
       "financing": {
-        "eyebrow": "Financing orientation",
-        "title": "With Dr. Klein as the named financing partner.",
-        "text": "Prospective buyers can request a separate financing orientation."
+        "eyebrow": "Financing advice",
+        "title": "Financing with Dr. Klein",
+        "text": "Our partner Stefan Vogelsang of Dr. Klein advises prospective buyers on property financing."
       }
     },
     "clientSections": {
@@ -2662,11 +2659,11 @@
         "landImageAlt": "Grundstück Obere Pfaffensteig Str."
       },
       "verified": {
-        "eyebrow": "Not a marketing promise",
-        "title": "Notarised, not claimed.",
-        "text": "Every sale we broker leaves behind a notarial copy of the purchase contract. From 2025 and 2026 alone they fill three binders in our office — and every completion adds another page. No stock photo, no polished statistic, but a verifiable reality from the Nuremberg metropolitan region.",
-        "videoTitle": "Three binders, every sale notarised.",
-        "videoNote": "In the video: the evidence — and the most recent copy being filed. Recorded at our Zirndorf office; the names of the contracting parties, purchase prices, and contract details stay unreadable.",
+        "eyebrow": "Documented sales",
+        "title": "Every sale is notarised",
+        "text": "Each sale we broker leaves a notarised copy of the purchase contract. The copies from 2025 and 2026 fill three binders in our office. They document sales from the Nuremberg metropolitan region.",
+        "videoTitle": "Inside our sales records",
+        "videoNote": "The video shows the latest purchase contract copy being filed. The parties’ names, purchase prices and contract details remain unreadable.",
         "videoFallback": "Your browser cannot play this video.",
         "stats": [
           {
@@ -2693,7 +2690,7 @@
             "text": "References show the location, starting situation, and chosen sales route."
           },
           {
-            "title": "Specific, not generic",
+            "title": "Figures in context",
             "text": "Figures, reviews, and outcomes remain connected to their concrete context."
           }
         ]
@@ -2957,7 +2954,7 @@
           "Notary & handover"
         ]
       },
-      "text": "We have access to numerous new-build projects in the region – but deliberately work only with selected, renowned developers with whom we have had consistently positive experiences. For our clients we have negotiated a special service: we hold the sales access to new-build developments in the region – mostly projects with more than 100 units – and handle the sale of the units for you.",
+      "text": "We work with selected developers in the region. Through our partners, we have access to new-build projects. Many comprise more than 100 units, and Immonation handles their sale.",
       "tiles": [
         {
           "title": "Reserved allocation",
@@ -2973,7 +2970,7 @@
         }
       ],
       "more": "Learn more: advice and sale together",
-      "jointText": "Advice and sale happen together: the developer’s contact presents the project’s advantages, while we guide you through the entire process and bring you together with the right developer and project. This combines two strengths – the developer’s experience in construction and tax structuring, and our sales knowledge of which property is best for you. We work with several renowned developers, each with more than €200 million in new-build volume; for reasons of discretion, we discuss the specific projects in a personal conversation.",
+      "jointText": "The developer’s representative presents the project. Immonation advises you, helps you assess the options and guides you through the next steps towards a purchase. We work with several developers, each with more than €200 million in new-build volume. For reasons of discretion, we discuss specific projects in a personal conversation.",
       "closing": "Looking for a new-build property in Zirndorf, Fürth, Nuremberg, Erlangen or Forchheim? Get in touch – together we will check whether we can offer you a suitable property.",
       "primary": "Send a new-build enquiry",
       "secondary": "Request an initial consultation"
@@ -3058,7 +3055,7 @@
           "Evaluate current market data and professional valuation tools",
           "Compare competing listings and the property's realistic market position"
         ],
-        "outcome": "You receive a well-founded basis for an achievable sale price, not a wish price or a price chosen merely to win the instruction."
+        "outcome": "You receive a well-founded assessment of a realistic sale price."
       },
       {
         "id": "strategy",
@@ -3136,7 +3133,7 @@
         "phase": "Phase 04 · Through to the keys",
         "title": "Offer & negotiation",
         "summary": "We check the buyer and financing, assess the overall package, and negotiate in your interest.",
-        "detail": "An offer is not judged only by the number on the page. We review price and conditions, buyer profile, creditworthiness, and financing, then negotiate with the goal of a strong and secure completion.",
+        "detail": "We review the price and conditions, the buyer profile, creditworthiness and financing. We use these details to negotiate towards a secure completion.",
         "activities": [
           "Review the offer's price, conditions, and timing",
           "Assess the buyer profile, creditworthiness, and financing",
@@ -3183,8 +3180,8 @@
     },
     "hero": {
       "eyebrow": "An engineer on staff",
-      "title": "Accurate living areas and floor plans that sell",
-      "lede": "Our living-area calculations and floor plans do not come from an outside contractor — they come from an engineer on our payroll. He surveys on site before marketing begins, so you give away no square metre and your buyer's financing does not stall on missing paperwork."
+      "title": "Measured floor areas and lender-ready plans",
+      "lede": "Our in-house engineer measures the living area on site and prepares the floor plans for marketing. This gives buyers and banks clear, verifiable area figures."
     },
     "answer": "At Immonation a salaried engineer calculates your property's living area and produces the floor plans — in house rather than bought in. He surveys on site, determines the area under the applicable set of rules, and documents it verifiably. The result is dimensioned floor plans that portals and banks accept. The documents are ready before marketing starts, as part of our service and at no extra cost.",
     "problem": {
@@ -3234,11 +3231,11 @@
       ]
     },
     "comparison": {
-      "eyebrow": "The difference in one image",
-      "title": "What the bank accepts — and what it does not",
-      "text": "Both drawings carry the same kind of information: rooms, walls, openings. Only one of them can be checked. The difference is not the care taken in drawing it, but whether every area can be recalculated from the plan itself.",
+      "eyebrow": "Checking floor area",
+      "title": "Floor plans lenders can use",
+      "text": "Both plans show rooms, walls and openings. The fully dimensioned plan lets you check each area.",
       "criteriaLabel": "How to tell them apart",
-      "disclaimer": "Both images are illustrative examples shown to demonstrate the difference. Neither is a client document produced by Immonation.",
+      "disclaimer": "These drawings are examples, not client documents prepared by Immonation.",
       "accepted": {
         "badge": "Usable",
         "title": "To-scale floor plan with full dimensioning",
@@ -3255,7 +3252,7 @@
       "rejected": {
         "badge": "Not usable",
         "title": "Freehand sketch without verifiable dimensions",
-        "text": "The sketch conveys an idea of the layout, nothing more. Without dimensions and scale the living area remains an assertion — for a financing review it is worthless.",
+        "text": "The sketch shows the room layout. Without dimensions and a scale, the living area cannot be checked. It is not sufficient for a financing review.",
         "alt": "Hand-drawn floor plan sketch with furniture and room names, but without dimensions or scale.",
         "criteria": [
           "No dimension chains, no scale",
@@ -3269,7 +3266,7 @@
     "solution": {
       "eyebrow": "Our answer",
       "title": "An engineer of our own — on the payroll, not bought in",
-      "intro": "At Immonation a salaried engineer is part of the team. Not an external contractor you first have to commission, schedule, and pay — but a colleague in the building, available to our clients.",
+      "intro": "An in-house engineer is part of the Immonation team and prepares living-area calculations and floor plans for our clients.",
       "items": [
         {
           "title": "Accurate living-area calculation",
@@ -3694,7 +3691,7 @@
         },
         "plot-schwabach": {
           "title": "Undeveloped plot, Schwabach",
-          "text": "The aerial photograph of the undeveloped plot becomes a possible scheme with house, garage, driveway, and garden. Sellers negotiate on equal terms with developers, who calculate backwards from the resale value anyway.",
+          "text": "The aerial photograph is paired with a possible layout showing a house, garage, driveway and garden. Owners can discuss development options with builders and developers.",
           "beforeAlt": "Aerial photograph of an undeveloped, overgrown plot in Schwabach",
           "afterAlt": "Visualisation of the same plot with a detached house, garage, driveway, and landscaped garden"
         }
@@ -3849,7 +3846,7 @@
     "hero": {
       "eyebrow": "Property market",
       "title": "Standard land values in Nuremberg and the region",
-      "lede": "The standard land value is the average location value of one square metre of building land, determined by the appraisal committee from prices actually paid. It is a good starting point – but not the price your plot will achieve."
+      "lede": "The standard land value is the average location value for one square metre of building land. The appraisal committee calculates it from actual purchase prices. Use it as a reference when valuing an individual plot."
     },
     "answer": "The standard land value is an average location value per square metre of land, derived by the local appraisal committee from actual purchase contracts. It applies to a whole zone — not to your specific plot. Whether your plot sits above or below that level depends on shape, servicing, building rights, contamination risk, and demand.",
     "values": {
@@ -3943,48 +3940,48 @@
     "areaServed": "Nuremberg metropolitan region",
     "metadata": {
       "title": "Property financing in Nuremberg, Fürth, Erlangen & Zirndorf – partner Dr. Klein",
-      "description": "Property financing across the Nuremberg metropolitan region with our long-standing partner Stefan Vogelsang (Dr. Klein): the right financing structure, solutions for difficult cases, prioritised handling and fast feedback."
+      "description": "Property financing in the Nuremberg metropolitan region: Stefan Vogelsang of Dr. Klein compares bank offers and discusses your options."
     },
     "hero": {
       "eyebrow": "Property financing · Nuremberg metropolitan region",
       "title": "Property financing in Nuremberg, Fürth, Erlangen, Zirndorf & Forchheim",
-      "lede": "A property is only as good as the financing behind it. That is why we work closely with Stefan Vogelsang of Dr. Klein: he builds the right financing structure for our buyers, finds a way through difficult cases, and makes himself and his team available to Immonation clients.",
+      "lede": "When buying a property, the financing should fit your budget and the property. Our partner Stefan Vogelsang of Dr. Klein compares offers from different banks and advises you on the next steps.",
       "primary": "Request financing advice",
       "secondary": "View current properties"
     },
-    "answer": "At Immonation your property financing runs through our long-standing partner Stefan Vogelsang of Dr. Klein. He compares conditions across a wide range of banks, builds the financing that fits, and finds a solution even when a case falls outside the standard template — for example with self-employment or an unusual property type. Because the partnership is a fixed one, your case is handled with priority: as soon as your documents are complete you receive an initial assessment quickly. A purely advisory conversation is expressly possible — you are not required to take out your financing through him.",
+    "answer": "Stefan Vogelsang of Dr. Klein compares offers from different banks and discusses which financing may suit your situation. He also reviews applications from self-employed buyers and cases involving less common property types. Once your documents are complete, you receive an initial assessment. The conversation is non-binding; you do not have to arrange your financing through Dr. Klein.",
     "metrics": {
       "eyebrow": "What the partnership delivers",
-      "title": "Three differences you notice in the process",
-      "intro": "A fixed partnership is more than a referral. It changes how quickly your case is handled, how early you get clarity, and how much room remains when your starting position does not match the textbook.",
+      "title": "What the partnership means for buyers",
+      "intro": "Our partnership with Stefan Vogelsang of Dr. Klein supports buyers with property financing.",
       "items": [
         {
           "title": "Prioritised",
-          "text": "Our fixed partnership means your case is handled with priority — you do not end up at the back of an anonymous queue."
+          "text": "Immonation clients receive priority handling through the partnership."
         },
         {
           "title": "Fast",
-          "text": "Feedback on your financing structure as soon as your documents are complete. That shortens the time to a dependable offer."
+          "text": "You receive an initial financing assessment once your documents are complete."
         },
         {
           "title": "Difficult cases too",
-          "text": "Solution-driven rather than one-size-fits-all — not every case is standard, and that is exactly what the partnership is for."
+          "text": "Stefan Vogelsang also reviews applications from self-employed buyers and buyers of specialist property types. The bank decides whether financing is possible after reviewing your documents."
         }
       ]
     },
     "partner": {
       "eyebrow": "Your contact",
       "title": "Stefan Vogelsang – Dr. Klein",
-      "intro": "Stefan Vogelsang builds the right financing for our clients — from the straightforward purchase to the demanding constellation. He is a sportsman and lives by the motto “the best for the client”. That is precisely why we fit together so well: the same attitude, the same clear focus on the outcome for you.",
-      "advice": "Together with his team he is a dependable point of contact for Immonation clients. A purely advisory conversation is expressly possible — you are not required to take out your financing through him. Clarity comes first, not the deal.",
-      "brokers": "Stefan Vogelsang and his team are also available to our partner agents — so their clients benefit from the same fast, prioritised access to financing.",
+      "intro": "Stefan Vogelsang compares offers from different banks and reviews more complex financing situations for our clients. His motto is “The best for the client.”",
+      "advice": "You can speak with him without obligation. You decide whether to arrange your financing through Dr. Klein.",
+      "brokers": "Stefan Vogelsang also advises our partner agents’ clients.",
       "logoAlt": "Dr. Klein logo",
       "card": {
         "title": "What the partnership means for you",
         "items": [
           "Prioritised handling of your case thanks to the fixed partnership.",
           "Fast initial feedback as soon as your documents are complete.",
-          "Solutions even in a difficult starting position — for example self-employment or an unusual property type.",
+          "Review of more complex situations, such as self-employment or specialist property types.",
           "Independent bank comparison via the Dr. Klein platform."
         ],
         "cta": "Arrange an advisory appointment"
@@ -3993,16 +3990,16 @@
     },
     "appraisal": {
       "eyebrow": "Advance bank appraisal",
-      "title": "Every property we market is appraised by the bank beforehand",
-      "lead": "A difference that is worth real money: we have our properties appraised by the bank in advance. That way we know before marketing begins which conditions have to be met for the asking price to be financeable — and how the bank values the property.",
+      "title": "Bank valuation before marketing",
+      "lead": "We ask a bank to value each property before marketing. This shows how the bank assesses the asking price and what a buyer may need for financing.",
       "cards": [
         {
-          "title": "For buyers: certainty before you commit",
+          "title": "For buyers: know the bank valuation before purchase",
           "text": "You know early how the bank values the property and what level of equity — and unsecured share — is realistic. That spares you unpleasant surprises when the financing commitment arrives, and makes your offer more credible to the seller."
         },
         {
-          "title": "For owners: a realistic, financeable asking price",
-          "text": "Because we know how the bank values your property and what the unsecured share looks like, we set the price so that buyers can actually finance it. A price no bank will support only costs you time in the end."
+          "title": "For owners: an asking price buyers can finance",
+          "text": "We consider the bank’s valuation and the unsecured share when setting the asking price. This helps us take buyers’ financing into account."
         }
       ],
       "note": {
@@ -4077,7 +4074,7 @@
         },
         {
           "question": "Can I get financing if I am self-employed or in a difficult position?",
-          "answer": "Often yes. Not every case fits the standard template — that is exactly what the partnership is for. Through the bank comparison and experience with demanding constellations, a solution can frequently be found. A binding answer follows once your documents have been reviewed."
+          "answer": "Stefan Vogelsang compares offers from different banks and reviews your documents. Whether financing is possible depends on your situation and the bank’s decision."
         },
         {
           "question": "What is the mortgage lending value and why is it below the purchase price?",
@@ -4093,7 +4090,7 @@
         },
         {
           "question": "How quickly will I get feedback?",
-          "answer": "As soon as your documents are complete you receive an initial assessment of a possible financing structure at short notice. Thanks to our fixed partnership your case is handled with priority."
+          "answer": "Once your documents are complete, you receive an initial assessment of possible financing options."
         },
         {
           "question": "What does the financing advice cost me?",
@@ -4197,7 +4194,7 @@
         "id": "system",
         "tab": "Sales system",
         "kicker": "10-step system",
-        "title": "Selling means managing the process, not merely listing.",
+        "title": "Active marketing and sales support",
         "text": "Every sale follows a defined path, from the complete property intake to the handover of keys. Responsibilities, approvals, and next steps remain clear throughout.",
         "highlight": "A clear plan for every step.",
         "bullets": [
@@ -4671,7 +4668,7 @@
     "profile": {
       "eyebrow": "Your profile",
       "title": "What fits Immonation",
-      "text": "How you work matters more than the number of entries on your CV. Property experience is useful; reliability and readiness to learn are essential.",
+      "text": "Property experience is helpful. Reliability and readiness to learn matter most.",
       "items": [
         {
           "title": "Sales ability with judgment",
@@ -4820,7 +4817,7 @@
     "decision": {
       "eyebrow": "Orientation",
       "title": "From the first question to a sound decision",
-      "text": "A guide is useful when it does more than inform: it should make the next sensible step clear.",
+      "text": "Our guides explain the process and outline the next steps.",
       "items": [
         {
           "number": "01",
@@ -4934,15 +4931,78 @@
     "year": "Built in",
     "floor": "Floor",
     "groundFloor": "Ground floor",
-    "balconies": "Balconies",
-    "balconyCount": "{count, plural, one {# balcony} other {# balconies}}",
-    "lift": "Lift access",
-    "underfloor": "Underfloor heating",
-    "heatPump": "Heat pump",
-    "central": "Central heating",
-    "gas": "Gas heating",
-    "oil": "Oil heating",
-    "district": "District heating",
+    "bedrooms": "Bedrooms",
+    "usableArea": "Usable area",
+    "conditionLabel": "Condition",
+    "modernised": "Last modernised",
+    "condition": {
+      "abrissobjekt": "For demolition",
+      "baufaellig": "Dilapidated",
+      "entkernt": "Gutted",
+      "projektiert": "Planned",
+      "neuwertig": "As new",
+      "vollstaendig_renoviert": "Fully renovated",
+      "renovierungsbeduerftig": "Needs renovation",
+      "modernisiert": "Modernised",
+      "rohbau": "Shell construction",
+      "erstbezug": "First occupancy",
+      "gepflegt": "Well maintained",
+      "saniert": "Refurbished",
+      "nach_vereinbarung": "By arrangement",
+      "erstbezug_nach_sanierung": "First occupancy after refurbishment"
+    },
+    "amenity": {
+      "garden": "Garden",
+      "terrace": "{count, plural, one {Terrace} other {# terraces}}",
+      "balcony": "{count, plural, one {Balcony} other {# balconies}}",
+      "winterGarden": "Conservatory",
+      "garage": "{count, plural, one {Garage} other {# garages}}",
+      "parkingSpace": "{count, plural, one {Parking space} other {# parking spaces}}",
+      "carport": "{count, plural, one {Carport} other {# carports}}",
+      "undergroundGarage": "{count, plural, one {Underground parking space} other {# underground parking spaces}}",
+      "duplexParking": "{count, plural, one {Stacker parking space} other {# stacker parking spaces}}",
+      "multiStoryGarage": "{count, plural, one {Multi-storey car park space} other {# multi-storey car park spaces}}",
+      "otherParking": "{count, plural, one {Additional parking space} other {# additional parking spaces}}",
+      "electricGarageDoor": "Electric garage door",
+      "basementFull": "Full basement",
+      "basementPartial": "Partial basement",
+      "attic": "Attic",
+      "fittedKitchen": "Fitted kitchen",
+      "openKitchen": "Open-plan kitchen",
+      "pantryKitchen": "Kitchenette",
+      "guestToilet": "{count, plural, one {Guest WC} other {# separate WCs}}",
+      "lift": "Passenger lift",
+      "stepFreeEntrance": "Step-free entrance",
+      "liftToApartment": "Lift access to the flat",
+      "rampAccess": "Ramp access",
+      "barrierFreeShower": "Barrier-free shower",
+      "wideDoorways": "Wide doorways",
+      "wheelchairAccessible": "Wheelchair accessible (DIN 18040-2)",
+      "underfloorHeating": "Underfloor heating",
+      "centralHeating": "Central heating",
+      "oilCentralHeating": "Oil central heating",
+      "gasHeating": "Gas heating",
+      "districtHeating": "District heating",
+      "heatPump": "Heat pump",
+      "airWaterHeatPump": "Air-to-water heat pump",
+      "geothermal": "Geothermal heating",
+      "solar": "Solar energy",
+      "pelletHeating": "Pellet heating",
+      "combinedHeatPower": "Combined heat and power unit",
+      "floorHeating": "Self-contained flat heating",
+      "stoveHeating": "Stove heating",
+      "storageHeating": "Night storage heating",
+      "electricHeating": "Electric heating",
+      "fireplace": "Fireplace",
+      "sauna": "Sauna",
+      "swimmingPool": "Swimming pool",
+      "fibre": "Fibre broadband",
+      "cableInternet": "Cable broadband",
+      "vdsl": "VDSL",
+      "dsl": "DSL",
+      "cableSatTv": "Cable/satellite TV",
+      "bikeRoom": "Bike storage room"
+    },
     "overview": "At a glance",
     "features": "Features & amenities",
     "about": "About this property",
@@ -5311,7 +5371,7 @@
   },
   "PropertyTour": {
     "eyebrow": "Property video",
-    "title": "A full property video, not just a clip",
+    "title": "Watch the full property video",
     "text": "Short clips show fragments. This is the complete edit from one marketing campaign: a walk-through from the front door past the kitchen, living area and staircase out to the terrace — cut in vertical format, where the first few seconds decide whether anyone keeps watching.",
     "badge": "Property video",
     "videoTitle": "Property video",
@@ -5387,7 +5447,7 @@
         },
         "follower": {
           "title": "\"That is what I am looking for\"",
-          "text": "A follower is already searching and the property fits. No detour through portals, just direct contact."
+          "text": "When a follower is looking for a property that fits, they can contact us directly through social media."
         },
         "algorithm": {
           "title": "The algorithm distributes",
@@ -5414,7 +5474,7 @@
   "HandoverPolaroids": {
     "eyebrow": "Handover",
     "title": "Every handover ends with a Polaroid",
-    "text": "When the keys change hands, we take an instant photo and write the town on it by hand. Not a marketing appointment, but the moment a sale is genuinely complete. The pictures hang in our office in Zirndorf — every one of them stands for a family that handed over its property.",
+    "text": "At the key handover, we take an instant photo and write the town on it by hand. It marks the completion of a sale. Each photo in our Zirndorf office marks a family’s property handover.",
     "alt": "Instant photo from the key handover in {town}, with the town name written by hand",
     "location": {
       "eyebrow": "Handed over in {town}",
@@ -5741,7 +5801,7 @@
     "process": {
       "eyebrow": "Process",
       "title": "From the survey appointment to a targeted viewing.",
-      "intro": "The tour is not an afterthought but part of the property survey – agreed with you and visible only after your approval.",
+      "intro": "We create the tour as part of the property survey. We agree it with you and publish it only after you approve it.",
       "steps": [
         {
           "title": "On-site capture",
@@ -6165,7 +6225,7 @@
           "title": "Partner in a regional property developer",
           "paragraphs": [
             "At a young age I was given the chance to buy into a regional property developer. As a partner I was operationally responsible for land and project development: from the first look at a plot through planning, permits and costing to marketing and handover.",
-            "During that time we delivered and completed numerous large projects. I learned how banks calculate, what matters in building design and why a property is more than square metres and location.",
+            "During that time, we completed many large projects. I learned how banks assess property and how planning, condition and location affect a project.",
             "In 2016 I sold my shares to go my own way. Leaving was a step forward, not a break. We are still in close contact and support each other wherever we can, and I am deeply grateful for those years. The knowledge from project development goes into every Immonation valuation today."
           ]
         },
@@ -6175,7 +6235,7 @@
           "title": "Founding Immonation",
           "paragraphs": [
             "In 2017 I founded Immonation GmbH in Zirndorf: young, motivated and without a team. From the outset my aim was to build an agency that works differently. Structured rather than improvised, honest rather than embellished, and genuinely interested in the person who places their property in our hands.",
-            "Step by step, a one-man office has grown into a company with a large team of property experts. We built our workflows consistently as processes, invested in our people and brought in specialists for financing, contracts and sales. Today we broker more than 60 properties a year across the Nuremberg metropolitan region, from Nuremberg, Fürth and Erlangen to Zirndorf, Schwabach and Forchheim, with an average transaction volume of around 30 million euros."
+            "Today, Immonation has property specialists and experts in financing, contracts and sales. We organised our work into clear processes. Each year, we broker more than 60 properties across the Nuremberg metropolitan region, with an average transaction volume of around €30 million."
           ]
         },
         {
@@ -6385,7 +6445,7 @@
     "alt": "Siegel Kleeblatt Förderer",
     "title": "Supporting sport in Fürth · 2026/27 season",
     "text": {
-      "fuerth": "Fürth is not only where we sell property: since the 2026/27 season, we have also been supporting sport here.",
+      "fuerth": "Since the 2026/27 season, we have supported sport in Fürth. We also work with property owners in the city.",
       "about": "Alongside our commitment in Zirndorf, we have been supporting sport in Fürth since the 2026/27 season.",
       "engagement": "We are rooted in the region and support local sport – in Zirndorf just as much as in Fürth."
     },

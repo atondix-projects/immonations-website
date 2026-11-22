@@ -1,4 +1,5 @@
 import { createHmac } from 'node:crypto'
+import { AMENITY_FIELDS, mapEstateAmenities } from './amenities'
 import { formatOnOfficeLeadNote } from './lead-note'
 import type {
   EstateListing,
@@ -71,6 +72,11 @@ function number(value: unknown): number | undefined {
   return Number.isFinite(parsed) ? parsed : undefined
 }
 
+function modernisationYear(value: unknown): number | undefined {
+  const year = Number(text(value))
+  return Number.isInteger(year) && year >= 1800 && year <= 2100 ? year : undefined
+}
+
 function slugPart(value: string) {
   return value
     .normalize('NFKD')
@@ -136,6 +142,11 @@ export function mapOnOfficeEstate(record: RawRecord): EstateListing | null {
     heating: Array.isArray(elements.heizungsart)
       ? elements.heizungsart.filter((value): value is string => typeof value === 'string')
       : [],
+    bedrooms: number(elements.anzahl_schlafzimmer) || undefined,
+    usableArea: number(elements.nutzflaeche) || undefined,
+    condition: text(elements.zustand) || undefined,
+    lastModernisationYear: modernisationYear(elements.jahrLetzteModernisierung),
+    amenities: mapEstateAmenities(elements),
     energyConsumption: number(elements.energieverbrauchskennwert),
     energyDemand: number(elements.endenergiebedarf),
     equipmentDescription: text(elements.ausstatt_beschr) || undefined,
@@ -249,14 +260,15 @@ export class OnOfficeApiProvider implements OnOfficeProvider {
         'grundstuecksflaeche',
         'hausgeld',
         'aussen_courtage',
-        'anzahl_balkone',
-        'balkon',
-        'fahrstuhl',
-        'heizungsart',
         'energieverbrauchskennwert',
         'endenergiebedarf',
         'ausstatt_beschr',
         'lage',
+        'anzahl_schlafzimmer',
+        'nutzflaeche',
+        'zustand',
+        'jahrLetzteModernisierung',
+        ...AMENITY_FIELDS,
       ],
       filter: {
         status: [{ op: '=', val: 1 }],

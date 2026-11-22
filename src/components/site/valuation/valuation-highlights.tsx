@@ -1,18 +1,14 @@
 'use client'
 
 import { ArrowRight, Check } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
-import {
-  PRICE_UPLIFT_PERCENT,
-  isNoteKey,
-  type PropertyHighlights,
-} from '@/lib/valuation/highlights'
+import { isNoteKey, type PropertyHighlights } from '@/lib/valuation/highlights'
 
 /**
  * Kasten der Bewertungsstrecke: fünf Balken, die sich mit den Angaben füllen, oben
- * rechts eine Pauschalaussage (+5 %), darunter kurze Aussagen auf Basis fester
- * Fakten (Preisatlas, Zustand, Baujahr) — nie ein Preis.
+ * rechts ein Vergleich zum Median der übrigen Atlas-Stadtteile, darunter kurze
+ * Aussagen auf Basis fester Fakten (Preisatlas, Zustand, Baujahr) — nie ein Preis.
  *
  * Die Balken sind Schmuck (`aria-hidden`), der Inhalt steht in Text daneben. Bewusst
  * keine Live-Region: Die Liste wächst mit jeder Eingabe, ein Screenreader würde sie
@@ -23,8 +19,14 @@ const BARS = [1, 2, 3, 4, 5] as const
 
 export function ValuationHighlights({ highlights }: { highlights: PropertyHighlights | null }) {
   const t = useTranslations('ValuationWizard.highlights')
+  const locale = useLocale()
   if (!highlights) return null
-  const percent = { percent: PRICE_UPLIFT_PERCENT }
+  const comparisonPercent = highlights.comparison
+    ? new Intl.NumberFormat(locale, {
+        maximumFractionDigits: 1,
+        signDisplay: 'exceptZero',
+      }).format(highlights.comparison.differencePercent)
+    : null
 
   return (
     <section
@@ -35,12 +37,19 @@ export function ValuationHighlights({ highlights }: { highlights: PropertyHighli
         <p className="text-muted-foreground text-[11px] font-semibold tracking-[0.14em] uppercase">
           {t('title')}
         </p>
-        <p className="flex items-center gap-2">
-          <span className="bg-brand-700 px-2 py-0.5 text-sm font-semibold text-white tabular-nums">
-            {t('uplift.badge', percent)}
-          </span>
-          <span className="text-brand-800 text-sm font-semibold">{t('uplift.label')}</span>
-        </p>
+        {highlights.comparison && comparisonPercent !== null && (
+          <p className="flex items-center gap-2">
+            <span className="bg-brand-700 px-2 py-0.5 text-sm font-semibold text-white tabular-nums">
+              {t('comparison.badge', { percent: comparisonPercent })}
+            </span>
+            <span className="text-brand-800 text-sm font-semibold">
+              {t('comparison.label', {
+                count: highlights.comparison.districtCount,
+                city: highlights.city,
+              })}
+            </span>
+          </p>
+        )}
       </div>
       <div className="mt-3 grid grid-cols-5 gap-1.5" aria-hidden="true">
         {BARS.map((bar) => (

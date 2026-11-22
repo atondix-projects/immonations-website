@@ -16,10 +16,12 @@ export function PrototypeContactForm() {
   const spamGuard = useSpamGuard()
   const messageRef = useRef<HTMLTextAreaElement>(null)
   const topicRef = useRef<HTMLSelectElement>(null)
+  const [propertyReference, setPropertyReference] = useState<string | null>(null)
   useEffect(() => {
     const search = new URLSearchParams(window.location.search)
     const reference = search.get('property')
     if (reference && /^[a-zA-Z0-9_-]{1,64}$/.test(reference)) {
+      setPropertyReference(reference)
       if (messageRef.current) messageRef.current.value = t('propertyEnquiry', { reference })
       if (topicRef.current) topicRef.current.value = 'buy' satisfies ContactTopic
       return
@@ -54,6 +56,7 @@ export function PrototypeContactForm() {
             name: fields.get('name'),
             email: fields.get('email'),
             phone: fields.get('phone'),
+            propertyReference,
             topic: fields.get('topic'),
             message: fields.get('message'),
             privacy: fields.get('privacy') === 'yes',
@@ -97,10 +100,11 @@ export function PrototypeContactForm() {
           />
         </label>
         <label className="flex flex-col gap-2 text-sm font-semibold sm:col-span-2">
-          {t('phone')}
+          {propertyReference ? t('phoneRequired') : t('phone')}
           <input
             name="phone"
             type="tel"
+            required={Boolean(propertyReference)}
             onChange={resetStatus}
             className="border-input focus:border-brand-700 min-h-12 border bg-white px-4 text-base outline-none"
           />

@@ -44,7 +44,7 @@
       "financing": "Finanzierung",
       "financingDesc": "Baufinanzierung mit unserem Partner Dr. Klein.",
       "searchRequest": "Suchauftrag",
-      "searchRequestDesc": "Von passenden Objekten zuerst erfahren.",
+      "searchRequestDesc": "Teilen Sie uns mit, wonach Sie suchen.",
       "trustProof": "Bewertungen & Nachweise",
       "trustProofDesc": "Google, Trustpilot und echte Verkaufsgeschichten.",
       "faqDesc": "Kosten, Dauer, Ablauf — kurz beantwortet.",
@@ -55,17 +55,17 @@
       "contactDesc": "Telefon, E-Mail oder Erstgespräch.",
       "highlightKicker": "Nur für Verkäufer",
       "highlightTitle": "Virtuelle Besichtigung",
-      "highlightTagline": "Einzigartig bei Immonation.",
-      "highlightBody": "360°-Rundgang für jedes Verkaufsobjekt. Interessenten prüfen digital vor, bevor ein Termin vor Ort entsteht.",
+      "highlightTagline": "Die Immobilie vorab online besichtigen.",
+      "highlightBody": "Für jedes Verkaufsobjekt ist ein 360°-Rundgang möglich. Kaufinteressenten sehen die Räume vor dem Besichtigungstermin online.",
       "highlightCta": "Rundgang ansehen",
-      "servicesFooter": "Bewertung, Verkauf und Käuferstrecke — klar geführt von einem lokalen Team.",
+      "servicesFooter": "Immobilienbewertung, Verkauf und Kaufberatung durch unser Team in Zirndorf.",
       "servicesFooterCta": "Alle Leistungen ansehen",
       "resourcesKicker": "Direkt",
       "resourcesTitle": "Antworten & Unterlagen",
-      "resourcesTagline": "Schneller zur richtigen Entscheidung.",
+      "resourcesTagline": "Antworten, Checklisten und Downloads.",
       "resourcesBody": "FAQ, Checklisten und Kontaktwege für Eigentümer, Käufer, Bewerber und Tippgeber.",
       "resourcesCta": "FAQ öffnen",
-      "resourcesFooter": "Ratgeber, Downloads und Kontaktwege für die nächste konkrete Frage.",
+      "resourcesFooter": "Ratgeber, Downloads und Kontakt.",
       "resourcesFooterCta": "Downloads ansehen"
     }
   },
@@ -76,7 +76,7 @@
     },
     "eyebrow": "Immonation GmbH",
     "title": "Wer ist Immonation?",
-    "lede": "Immonation ist ein inhabergeführter Immobilienmakler aus Zirndorf bei Nürnberg. Seit 2017 begleiten wir Eigentümer von der ersten Bewertung bis zum Notartermin – mit einem festen Team, klaren Prozessen und Vermarktung, die mehr kann als ein Inserat.",
+    "lede": "Immonation ist ein inhabergeführter Immobilienmakler aus Zirndorf bei Nürnberg. Seit 2017 begleiten wir Eigentümer von der Bewertung bis zum Notartermin. Unser festes Team übernimmt Vermarktung und Abstimmung.",
     "history": {
       "title": "Unsere Geschichte",
       "rows": [
@@ -116,7 +116,7 @@
       "title": "So arbeiten wir: Nachweise statt Versprechen",
       "items": [
         {
-          "term": "Beurkundet, nicht behauptet",
+          "term": "Notariell dokumentiert",
           "text": "Jeder Abschluss ist notariell belegt – drei Ordner allein aus 2025 und 2026."
         },
         {
@@ -203,7 +203,7 @@
       "items": [
         {
           "title": "Lokale Marktkenntnis",
-          "text": "Wir bewerten Immobilien nicht isoliert, sondern im Kontext aktueller Nachfrage, vergleichbarer Transaktionen und regionaler Mikrolagen."
+          "text": "Bei der Immobilienbewertung berücksichtigen wir aktuelle Nachfrage, vergleichbare Verkäufe und die Besonderheiten der jeweiligen Mikrolage."
         },
         {
           "title": "Aktive Vermarktung",
@@ -299,12 +299,12 @@
     "owners": {
       "eyebrow": "Für Eigentümer",
       "title": "Wer bei Ihnen klingelt, ist vorher geprüft",
-      "lead": "Wir arbeiten bewusst nur mit einem kleinen Kreis ausgewählter Partnermakler. Jeder wird vorab nach unseren Qualitätskriterien qualifiziert, damit Sie den bestmöglichen Besichtigungstermin bekommen. Preisfindung, Unterlagen, Marketing und Vertragsvorbereitung bleiben dabei immer bei Immonation.",
+      "lead": "Für Besichtigungen arbeiten wir mit ausgewählten Partnermaklern. Preisfindung, Unterlagen, Marketing und Vertragsvorbereitung übernimmt Immonation.",
       "items": [
         {
           "tag": "Qualität",
           "title": "Vorab qualifiziert",
-          "text": "Wir nehmen nicht jeden. Jeder Partnermakler durchläuft vorab unsere Qualitätsprüfung. Erst danach betreut er Termine für unsere Kunden. Das ist der Unterschied zwischen einem Netzwerk und einer Namensliste."
+          "text": "Jeder Partnermakler durchläuft unsere Qualitätsprüfung, bevor er Besichtigungen für unsere Kunden übernimmt."
         },
         {
           "tag": "Passung",
@@ -314,7 +314,7 @@
         {
           "tag": "Preis",
           "title": "Der Kaufpreis kommt von uns",
-          "text": "Wir bewerten jede Immobilie vorab gemeinsam und legen den Kaufpreis marktgerecht fest, auf Basis echter Abschlüsse. Unser Ziel ist nicht, Immobilien nur zu inserieren, sondern sie zu verkaufen."
+          "text": "Wir legen den Angebotspreis gemeinsam mit Ihnen fest und orientieren uns an vergleichbaren Verkäufen in der Region."
         },
         {
           "tag": "Standard",
@@ -326,7 +326,7 @@
     "models": {
       "eyebrow": "Für Maklerinnen und Makler",
       "title": "Zwei Vergütungsmodelle, die sich rechnen",
-      "lead": "Wir haben zwei klare Modelle geschaffen, die sich am tatsächlichen Beitrag orientieren. Es gibt keine Fixkosten, keine Lizenzgebühr und keinen Mindestumsatz. Wir verdienen erst, wenn Sie verkaufen. Genau deshalb haben wir ein echtes Interesse an Ihrem Erfolg.",
+      "lead": "Sie wählen zwischen zwei Modellen: Sie bringen ein Objekt ein oder führen Besichtigungen durch. Fixkosten, Lizenzgebühr und Mindestumsatz fallen nicht an. Wir rechnen nur im Erfolgsfall ab.",
       "items": [
         {
           "tag": "Modell 1",
@@ -383,7 +383,7 @@
     },
     "process": {
       "title": "So läuft die Zusammenarbeit an",
-      "lead": "Wir prüfen vorab, ob es für beide Seiten passt. Das ist fairer, als jeden aufzunehmen und später festzustellen, dass die Chemie oder die Schwerpunkte nicht stimmen.",
+      "lead": "Im ersten Gespräch klären wir, ob Region, Erfahrung und Schwerpunkte zu unserer Zusammenarbeit passen.",
       "items": [
         {
           "tag": "Schritt 1",
@@ -473,7 +473,7 @@
     "office": {
       "eyebrow": "Öffnungszeiten & Büro",
       "title": "Besuchen Sie uns in Zirndorf",
-      "intro": "Unser Büro liegt in der Nürnberger Straße 18 in 90513 Zirndorf – zentral gelegen und aus der gesamten Metropolregion in wenigen Minuten erreichbar. Ob Sie aus Nürnberg, Fürth, Erlangen oder Forchheim kommen: Wir sind Ihr Immobilienmakler vor Ort, mit kurzen Wegen und einem offenen Büro.",
+      "intro": "Sie finden unser Büro in der Nürnberger Straße 18 in Zirndorf. Vereinbaren Sie einen Termin, wenn Sie eine Immobilie verkaufen, bewerten lassen oder kaufen möchten.",
       "addressLabel": "Adresse",
       "addressLines": ["Immonation GmbH", "Nürnberger Straße 18", "90513 Zirndorf"],
       "routeCta": "Route planen",
@@ -614,6 +614,7 @@
     "name": "Name",
     "email": "E-Mail",
     "phone": "Telefon (optional)",
+    "phoneRequired": "Telefon (Pflichtfeld)",
     "topic": "Thema",
     "topics": {
       "sell": "Immobilie verkaufen",
@@ -1041,9 +1042,9 @@
     },
     "highlights": {
       "title": "Was wir schon sagen können",
-      "uplift": {
-        "badge": "+{percent} %",
-        "label": "durch Bestpreis-Vermarktung"
+      "comparison": {
+        "badge": "{percent} %",
+        "label": "gegenüber dem €/m²-Median von {count} anderen Stadtteilen in {city}"
       },
       "points": {
         "location-upper": "Gefragte Lage: Laut unserem Preisatlas gehört {district} preislich zum oberen Drittel von {city}.",
@@ -1672,7 +1673,7 @@
         "metaDescription": "Ausbildung zum Immobilienkaufmann / zur Immobilienkauffrau (m/w/d) bei Immonation in Zirndorf: drei Jahre Verkauf, Bewertung und Verwaltung an echten Fällen.",
         "teaser": "In drei Jahren Verkauf, Bewertung und Verwaltung lernen, an echten Fällen statt nur in der Theorie.",
         "employment": "Duale Ausbildung, 3 Jahre, Vollzeit",
-        "intro": "Ausbildung zum Immobilienkaufmann / zur Immobilienkauffrau (m/w/d): Wir bilden unsere Verstärkung von morgen selbst aus. In drei Jahren lernen Sie alles rund um Verkauf, Bewertung und Verwaltung von Immobilien, nicht nur in der Theorie, sondern an echten Fällen.",
+        "intro": "Ausbildung zum Immobilienkaufmann / zur Immobilienkauffrau (m/w/d): In drei Jahren lernen Sie Verkauf, Bewertung und Verwaltung kennen – im Unterricht und an echten Fällen.",
         "tasks": [
           "Bewertung und Vermarktung von Immobilien, von der Objektaufnahme bis zum Notartermin",
           "Kundenberatung am Telefon, im Büro und bei Besichtigungen",
@@ -1975,7 +1976,7 @@
       "buyer": {
         "eyebrow": "Kaufen in der Region",
         "title": "Immobilien kaufen in Nürnberg & der Region",
-        "subtitle": "Aktuelle Angebote aus Zirndorf, Nürnberg, Fürth und Erlangen — mit Suchauftrag, Finanzierungsberatung und persönlicher Begleitung bis zum Einzug.",
+        "subtitle": "Sehen Sie aktuelle Angebote in Zirndorf, Nürnberg, Fürth und Erlangen oder senden Sie uns einen Suchauftrag.",
         "ctaPrimary": "Immobilie suchen",
         "ctaSecondary": "Suchauftrag anlegen"
       },
@@ -1988,11 +1989,7 @@
       "videoLabel": "Persönliche Website-Tour",
       "videoTitle": "Willkommen bei Immonation",
       "videoFallback": "Ihr Browser kann dieses Vorstellungsvideo nicht abspielen.",
-      "scrollHint": "Scrollen",
-      "film": {
-        "pause": "Hintergrundfilm anhalten",
-        "play": "Hintergrundfilm abspielen"
-      }
+      "scrollHint": "Scrollen"
     },
     "intro": {
       "title": "Immobilienberatung mit lokaler Marktkenntnis und digitaler Vermarktungsstärke.",
@@ -2226,7 +2223,7 @@
           "text": "Auf Wunsch vermarkten wir ganz ohne öffentliches Inserat – direkt über unser Suchkunden-Netzwerk."
         },
         {
-          "title": "Beurkundet, nicht behauptet",
+          "title": "Notariell dokumentiert",
           "text": "Jeder Abschluss ist notariell belegt: nachprüfbare Ergebnisse statt bloßer Marketing-Versprechen."
         },
         {
@@ -2487,8 +2484,8 @@
     },
     "stories": {
       "eyebrow": "Verkaufsgeschichten",
-      "title": "Vier Situationen. Vier passende Strategien.",
-      "text": "Ein privater Verkaufsversuch, eine geerbte Immobilie, eine charakterstarke Altbauwohnung und der Wunsch nach einem Rundum-sorglos-Prozess: gute Vermarktung beginnt mit der tatsächlichen Situation des Eigentümers."
+      "title": "Vier Immobilienverkäufe aus der Region",
+      "text": "Die Ausgangslagen reichen vom privaten Verkaufsversuch bis zur Erbschaft. Hier lesen Sie, wie der jeweilige Verkauf ablief."
     },
     "feedback": {
       "eyebrow": "Kundenstimmen im Video",
@@ -2591,18 +2588,18 @@
     },
     "buy": {
       "metaTitle": "Immobilien kaufen in Zirndorf, Nürnberg, Fürth & Erlangen",
-      "metaDescription": "Aktuelle Immobilienangebote der Immonation in Zirndorf, Nürnberg, Fürth, Erlangen und der Metropolregion — direkt aus onOffice.",
+      "metaDescription": "Aktuelle Immobilienangebote in Zirndorf, Nürnberg, Fürth, Erlangen und der Metropolregion Nürnberg.",
       "eyebrow": "Für Käufer",
-      "title": "Sie suchen statt verkaufen?",
-      "subtitle": "Aktuell veröffentlichte Häuser, Wohnungen und Anlageobjekte — automatisch mit unserem führenden Immobiliensystem synchronisiert.",
-      "providerNotice": "Live-Bestand aus onOffice; Verfügbarkeit bitte vor einer Anreise bestätigen.",
+      "title": "Immobilien kaufen",
+      "subtitle": "Häuser, Wohnungen und Anlageimmobilien in der Metropolregion Nürnberg.",
+      "providerNotice": "Bitte fragen Sie vor der Anreise bei uns nach, ob das Objekt noch verfügbar ist.",
       "providerNotConfigured": "Aktuell zeigen wir hier keine Angebote.",
       "liveCount": "{count, plural, =0 {keine veröffentlichten Objekte} one {# veröffentlichtes Objekt} other {# veröffentlichte Objekte}}",
       "unavailableTitle": "Aktuelle Angebote sind gerade nicht abrufbar",
-      "providerErrorText": "Die Verbindung zu onOffice konnte nicht bestätigt werden. Bitte versuchen Sie es später erneut oder sprechen Sie uns direkt an.",
-      "providerNotConfiguredText": "Ein Suchauftrag verbindet Sie früh mit passenden Immobilien, oft schon vor der Veröffentlichung.",
-      "emptyTitle": "Derzeit ist kein Objekt öffentlich verfügbar",
-      "emptyText": "Viele Immobilien werden bereits über vorgemerkte Suchkunden vermittelt. Legen Sie gern einen Suchauftrag an.",
+      "providerErrorText": "Die aktuellen Angebote konnten nicht geladen werden. Bitte versuchen Sie es später erneut oder sprechen Sie uns direkt an.",
+      "providerNotConfiguredText": "In einem Suchauftrag können Sie uns Ihre Wünsche mitteilen.",
+      "emptyTitle": "Derzeit sind keine Angebote verfügbar",
+      "emptyText": "Wenn Sie eine bestimmte Immobilie suchen, können Sie uns einen Suchauftrag senden.",
       "priceOnRequest": "Preis auf Anfrage",
       "rooms": "Zimmer",
       "status": {
@@ -2619,8 +2616,8 @@
       "photoAlt": "Objektfoto",
       "references": {
         "eyebrow": "Lokale Verkaufsbelege",
-        "title": "Was in der Region bereits vermittelt wurde",
-        "text": "Archivierte Referenzobjekte helfen bei der Einordnung. Sie sind keine aktuellen Kaufangebote und ihre Fotos werden nicht als Listing-Galerie verwendet.",
+        "title": "Bereits vermittelte Immobilien aus der Region",
+        "text": "Diese Objekte wurden bereits vermittelt und stehen nicht mehr zum Kauf.",
         "referenceLabel": "Archivierte Referenz"
       },
       "items": [
@@ -2653,9 +2650,9 @@
         }
       ],
       "financing": {
-        "eyebrow": "Finanzierung einordnen",
-        "title": "Mit Dr. Klein als benanntem Finanzierungspartner.",
-        "text": "Kaufinteressenten erhalten auf Wunsch eine separate Orientierung zur Finanzierung."
+        "eyebrow": "Finanzierung klären",
+        "title": "Finanzierung mit Dr. Klein",
+        "text": "Unser Partner Stefan Vogelsang von Dr. Klein berät Kaufinteressenten zur Baufinanzierung."
       }
     },
     "clientSections": {
@@ -2668,11 +2665,11 @@
         "landImageAlt": "Grundstück Obere Pfaffensteig Str."
       },
       "verified": {
-        "eyebrow": "Kein Marketing-Versprechen",
-        "title": "Beurkundet, nicht behauptet.",
-        "text": "Jeder Verkauf, den wir vermitteln, hinterlässt eine notarielle Abschrift des Kaufvertrags. Allein aus 2025 und 2026 füllen sie bei uns drei Ordner – und mit jedem neuen Abschluss kommt eine Seite dazu. Kein Stockfoto, keine geschönte Statistik, sondern eine prüfbare Realität aus der Metropolregion Nürnberg.",
-        "videoTitle": "Drei Ordner, jeder Verkauf notariell beurkundet.",
-        "videoNote": "Im Video: der Nachweis – und das Einheften der jüngsten Abschrift. Aufgenommen in unserem Büro in Zirndorf; Namen der Vertragsparteien, Kaufpreise und Vertragsinhalte bleiben dabei unlesbar.",
+        "eyebrow": "Dokumentierte Verkäufe",
+        "title": "Jeder Verkauf notariell beurkundet",
+        "text": "Zu jedem vermittelten Verkauf gibt es eine notarielle Abschrift des Kaufvertrags. Die Abschriften aus 2025 und 2026 füllen bei uns drei Ordner. Sie dokumentieren Verkäufe aus der Metropolregion Nürnberg.",
+        "videoTitle": "Einblicke in unsere Verkaufsunterlagen",
+        "videoNote": "Das Video zeigt, wie die jüngste Kaufvertragsabschrift abgeheftet wird. Namen, Kaufpreise und Vertragsinhalte sind unkenntlich.",
         "videoFallback": "Ihr Browser kann dieses Video nicht abspielen.",
         "stats": [
           {
@@ -2699,7 +2696,7 @@
             "text": "Referenzen zeigen Lage, Ausgangssituation und den gewählten Verkaufsweg."
           },
           {
-            "title": "Nachprüfbar statt pauschal",
+            "title": "Zahlen mit Kontext",
             "text": "Zahlen, Bewertungen und Ergebnisse bleiben ihrem konkreten Kontext zugeordnet."
           }
         ]
@@ -2963,7 +2960,7 @@
           "Notar & Übergabe"
         ]
       },
-      "text": "Wir haben Zugang zu zahlreichen Neubauprojekten in der Region – arbeiten aber bewusst nur mit ausgewählten, renommierten Bauträgern zusammen, mit denen wir durchweg positive Erfahrungen gemacht haben. Für unsere Kunden haben wir einen besonderen Service verhandelt: Wir verfügen über den Vertriebszugang zu Neubauvorhaben in der Region – meist Projekte mit über 100 Einheiten – und wickeln den Verkauf der Einheiten für Sie ab.",
+      "text": "Wir arbeiten mit ausgewählten Bauträgern aus der Region zusammen. Über unsere Partner erhalten wir Zugang zu Neubauprojekten, häufig mit mehr als 100 Einheiten. Immonation übernimmt den Verkauf der Wohnungen und Häuser.",
       "tiles": [
         {
           "title": "Reserviertes Kontingent",
@@ -2979,7 +2976,7 @@
         }
       ],
       "more": "Mehr erfahren: Beratung & Verkauf gemeinsam",
-      "jointText": "Beratung und Verkauf erfolgen gemeinsam: Der Ansprechpartner des Bauträgers stellt die Vorzüge des Projekts vor, während wir Sie durch den gesamten Prozess begleiten und Sie mit dem passenden Bauträger und seinem Projekt zusammenbringen. So verbinden sich zwei Kräfte – die Erfahrung des Bauträgers in Herstellung und steuerlicher Gestaltung und unser Vertriebswissen, welche Immobilie für Sie die beste ist. Wir arbeiten mit mehreren renommierten Bauträgern mit jeweils über 200 Mio. € Neubauvolumen; die konkreten Projekte besprechen wir aus Diskretionsgründen im persönlichen Gespräch.",
+      "jointText": "Der Ansprechpartner des Bauträgers stellt Ihnen das Projekt vor. Immonation begleitet Sie bei Fragen, der Auswahl und den nächsten Schritten bis zum Kauf. Wir arbeiten mit mehreren Bauträgern, deren Neubauvolumen jeweils über 200 Mio. € liegt. Konkrete Projekte besprechen wir aus Diskretionsgründen im persönlichen Gespräch.",
       "closing": "Sie suchen eine Neubau-Immobilie in Zirndorf, Fürth, Nürnberg, Erlangen oder Forchheim? Kontaktieren Sie uns – wir prüfen gemeinsam, ob wir Ihnen ein passendes Objekt anbieten können.",
       "primary": "Neubau-Anfrage stellen",
       "secondary": "Erstgespräch anfragen"
@@ -3064,7 +3061,7 @@
           "Aktuelle Marktdaten und Bewertungswerkzeuge auswerten",
           "Vergleichsangebote und reale Marktposition abgleichen"
         ],
-        "outcome": "Sie erhalten keinen Wunsch- oder Lockpreis, sondern eine fundierte Grundlage für einen erreichbaren Verkaufspreis."
+        "outcome": "Sie erhalten eine fundierte Einschätzung für einen realistischen Verkaufspreis."
       },
       {
         "id": "strategie",
@@ -3142,7 +3139,7 @@
         "phase": "Phase 04 · Bis zum Schlüssel",
         "title": "Angebot & Verhandlung",
         "summary": "Wir prüfen Käufer und Finanzierung, bewerten das Gesamtpaket und verhandeln in Ihrem Interesse.",
-        "detail": "Ein Angebot wird nicht nur nach der Zahl auf dem Papier beurteilt. Wir prüfen Preis und Konditionen, Käuferprofil, Bonität und Finanzierung und führen die Verhandlung mit Blick auf einen guten und zugleich sicheren Abschluss.",
+        "detail": "Wir prüfen Kaufpreis und Konditionen, Käuferprofil, Bonität und Finanzierung. Auf dieser Grundlage führen wir die Verhandlung mit Blick auf einen sicheren Abschluss.",
         "activities": [
           "Preis, Bedingungen und zeitlichen Rahmen des Angebots prüfen",
           "Käuferprofil, Bonität und Finanzierung bewerten",
@@ -3189,8 +3186,8 @@
     },
     "hero": {
       "eyebrow": "Ingenieur im Haus",
-      "title": "Exakte Wohnflächen und Grundrisse, die verkaufen",
-      "lede": "Wohnflächenberechnung und Grundrisse kommen bei uns nicht von einem externen Dienstleister, sondern von einem fest angestellten Ingenieur. Er maßt vor Ort auf, bevor die Vermarktung startet – damit Sie keinen Quadratmeter verschenken und die Finanzierung Ihres Käufers nicht an fehlenden Unterlagen scheitert."
+      "title": "Vermessene Wohnflächen und bankfähige Grundrisse",
+      "lede": "Unser fest angestellter Ingenieur misst die Wohnfläche vor Ort und erstellt die Grundrisse für die Vermarktung. So sind die Flächenangaben nachvollziehbar und die Unterlagen für Käufer und Banken vorbereitet."
     },
     "answer": "Bei Immonation berechnet ein fest angestellter Ingenieur die Wohnfläche Ihrer Immobilie und erstellt die Grundrisse – im Haus statt extern eingekauft. Er maßt vor Ort auf, ermittelt die Fläche nach dem passenden Regelwerk und dokumentiert sie nachvollziehbar. Daraus entstehen bemaßte Grundrisse, die Portale und Banken akzeptieren. Die Unterlagen liegen vor dem Vermarktungsstart bereit – im Rahmen unserer Vermarktung, ohne Zusatzkosten.",
     "problem": {
@@ -3240,11 +3237,11 @@
       ]
     },
     "comparison": {
-      "eyebrow": "Der Unterschied in einem Bild",
-      "title": "Was die Bank akzeptiert – und was nicht",
-      "text": "Beide Darstellungen zeigen dieselbe Art von Information: Räume, Wände, Öffnungen. Prüfen lässt sich nur eine davon. Der Unterschied liegt nicht in der Sorgfalt der Zeichnung, sondern darin, ob jede Fläche aus dem Plan heraus nachgerechnet werden kann.",
+      "eyebrow": "Wohnflächen richtig prüfen",
+      "title": "Welche Grundrisse eine Bank verwenden kann",
+      "text": "Beide Darstellungen zeigen Räume, Wände und Öffnungen. Nur der durchgehend bemaßte Grundriss lässt sich verlässlich nachrechnen.",
       "criteriaLabel": "Woran man das erkennt",
-      "disclaimer": "Beide Abbildungen sind illustrative Beispiele zur Veranschaulichung des Unterschieds. Sie zeigen keine von Immonation erstellten Kundenunterlagen.",
+      "disclaimer": "Die Pläne sind Beispiele und keine Kundenunterlagen von Immonation.",
       "accepted": {
         "badge": "Verwertbar",
         "title": "Maßstäblicher Grundriss mit durchgehender Bemaßung",
@@ -3261,7 +3258,7 @@
       "rejected": {
         "badge": "Nicht verwertbar",
         "title": "Freihandskizze ohne prüfbare Maße",
-        "text": "Die Skizze vermittelt eine Idee vom Schnitt der Wohnung, mehr nicht. Ohne Maße und Maßstab bleibt die Wohnfläche eine Behauptung – für eine Finanzierungsprüfung ist sie wertlos.",
+        "text": "Die Skizze zeigt die Raumaufteilung. Ohne Maße und Maßstab lässt sich die Wohnfläche nicht prüfen; für eine Finanzierungsprüfung reicht sie nicht aus.",
         "alt": "Handgezeichnete Grundrissskizze mit Möblierung und Raumnamen, jedoch ohne Maßangaben und ohne Maßstab.",
         "criteria": [
           "Keine Maßketten, kein Maßstab",
@@ -3275,7 +3272,7 @@
     "solution": {
       "eyebrow": "Unsere Lösung",
       "title": "Ein eigener Ingenieur – fest angestellt, nicht extern eingekauft",
-      "intro": "Bei Immonation gehört ein angestellter Ingenieur zum Team. Kein externer Dienstleister, den man erst beauftragen, terminieren und bezahlen muss – sondern ein Kollege im Haus, der für unsere Kunden zur Verfügung steht.",
+      "intro": "Ein fest angestellter Ingenieur gehört zum Immonation-Team und erstellt Wohnflächenberechnungen und Grundrisse für unsere Kunden.",
       "items": [
         {
           "title": "Exakte Wohnflächenberechnung",
@@ -3700,7 +3697,7 @@
         },
         "plot-schwabach": {
           "title": "Unbebautes Grundstück, Schwabach",
-          "text": "Aus der Luftaufnahme des unbebauten Grundstücks entsteht eine mögliche Bebauung mit Haus, Garage, Zufahrt und Garten. Grundstücksverkäufer verhandeln damit auf Augenhöhe mit Bauträgern, die ohnehin vom Verkaufserlös rückwärts rechnen.",
+          "text": "Die Luftaufnahme wird um ein Beispiel mit Haus, Garage, Zufahrt und Garten ergänzt. So können Eigentümer die mögliche Nutzung des Grundstücks mit Bauinteressenten besprechen.",
           "beforeAlt": "Luftaufnahme eines unbebauten, bewachsenen Grundstücks in Schwabach",
           "afterAlt": "Visualisierung desselben Grundstücks mit Einfamilienhaus, Garage, Zufahrt und angelegtem Garten"
         }
@@ -3855,7 +3852,7 @@
     "hero": {
       "eyebrow": "Immobilienmarkt",
       "title": "Bodenrichtwerte in Nürnberg und der Region",
-      "lede": "Der Bodenrichtwert ist der durchschnittliche Lagewert eines Quadratmeters Bauland, ermittelt vom Gutachterausschuss aus tatsächlich bezahlten Kaufpreisen. Er ist ein guter Ausgangspunkt – aber nicht der Preis, den Ihr Grundstück erzielt."
+      "lede": "Der Bodenrichtwert gibt den durchschnittlichen Lagewert eines Quadratmeters Bauland an. Der Gutachterausschuss ermittelt ihn aus tatsächlich bezahlten Kaufpreisen. Bei der Bewertung Ihres Grundstücks dient er als Orientierung."
     },
     "answer": "Der Bodenrichtwert ist ein durchschnittlicher Lagewert je Quadratmeter Grund, den der Gutachterausschuss aus tatsächlichen Kaufverträgen ableitet. Er gilt für ein ganzes Gebiet – nicht für Ihr konkretes Grundstück. Ob Ihr Grundstück darüber oder darunter liegt, entscheiden Zuschnitt, Erschließung, Baurecht, Altlasten und Nachfrage.",
     "values": {
@@ -3949,48 +3946,48 @@
     "areaServed": "Metropolregion Nürnberg",
     "metadata": {
       "title": "Baufinanzierung Nürnberg, Fürth, Erlangen & Zirndorf – Partner Dr. Klein",
-      "description": "Immobilienfinanzierung in der Metropolregion Nürnberg mit unserem festen Partner Stefan Vogelsang (Dr. Klein): optimale Finanzierung, Lösungen auch für schwierige Fälle, priorisierte Bearbeitung und schnelle Rückmeldung."
+      "description": "Baufinanzierung in der Metropolregion Nürnberg: Stefan Vogelsang von Dr. Klein vergleicht Bankangebote und bespricht Ihre Möglichkeiten."
     },
     "hero": {
       "eyebrow": "Baufinanzierung · Metropolregion Nürnberg",
       "title": "Baufinanzierung in Nürnberg, Fürth, Erlangen, Zirndorf & Forchheim",
-      "lede": "Eine Immobilie ist so gut wie ihre Finanzierung. Deshalb arbeiten wir fest mit Stefan Vogelsang von Dr. Klein zusammen: Er erarbeitet für unsere Käuferinnen und Käufer die optimale Finanzierung, findet auch für schwierige Fälle eine Lösung und stellt sich mit seinem Team für Immonation-Kunden zur Verfügung.",
+      "lede": "Beim Immobilienkauf sollte die Finanzierung zu Ihrem Budget und zum Objekt passen. Unser Partner Stefan Vogelsang von Dr. Klein vergleicht Angebote verschiedener Banken und berät Sie zu den nächsten Schritten.",
       "primary": "Finanzierungsberatung anfragen",
       "secondary": "Aktuelle Objekte ansehen"
     },
-    "answer": "Ihre Baufinanzierung läuft bei Immonation über unseren festen Partner Stefan Vogelsang von Dr. Klein. Er vergleicht die Konditionen einer großen Zahl von Banken, erarbeitet daraus die passende Finanzierung und findet auch dann eine Lösung, wenn der Fall nicht ins Standardraster passt – etwa bei Selbstständigkeit oder besonderer Objektart. Durch die feste Zusammenarbeit wird Ihr Fall priorisiert bearbeitet: Sobald Ihre Unterlagen vollständig sind, erhalten Sie kurzfristig eine erste Einschätzung. Ein reines Beratungsgespräch ist ausdrücklich möglich – Sie müssen Ihre Finanzierung nicht über ihn abschließen.",
+    "answer": "Stefan Vogelsang von Dr. Klein vergleicht Angebote verschiedener Banken und bespricht mit Ihnen, welche Finanzierung zu Ihrer Situation passt. Auch bei Selbstständigkeit und besonderen Objektarten prüft er die Möglichkeiten. Sobald Ihre Unterlagen vollständig vorliegen, erhalten Sie eine erste Einschätzung. Das Gespräch ist unverbindlich; Sie müssen Ihre Finanzierung nicht über Dr. Klein abschließen.",
     "metrics": {
       "eyebrow": "Was die Zusammenarbeit bringt",
-      "title": "Drei Unterschiede, die Sie im Verfahren merken",
-      "intro": "Eine feste Partnerschaft ist mehr als eine Empfehlung. Sie ändert, wie schnell Ihr Fall bearbeitet wird, wie früh Sie Klarheit bekommen und wie viel Spielraum bleibt, wenn die Ausgangslage nicht dem Lehrbuch entspricht.",
+      "title": "Was die Zusammenarbeit für Käufer bedeutet",
+      "intro": "Unsere feste Zusammenarbeit mit Stefan Vogelsang von Dr. Klein unterstützt Kaufinteressenten bei der Finanzierung.",
       "items": [
         {
           "title": "Priorisiert",
-          "text": "Ihr Fall wird durch unsere feste Zusammenarbeit bevorzugt bearbeitet – Sie landen nicht am Ende einer anonymen Warteschlange."
+          "text": "Immonation-Kunden werden durch die feste Zusammenarbeit bevorzugt bearbeitet."
         },
         {
           "title": "Schnell",
-          "text": "Rückmeldung zur Finanzierungskonstellation, sobald Ihre Unterlagen vollständig sind. Das verkürzt die Zeit bis zum belastbaren Angebot."
+          "text": "Sobald Ihre Unterlagen vollständig sind, erhalten Sie eine erste Einschätzung zur Finanzierung."
         },
         {
           "title": "Auch schwierige Fälle",
-          "text": "Lösungsorientiert statt Schema F – nicht jeder Fall ist Standard, und genau dafür ist die Zusammenarbeit da."
+          "text": "Stefan Vogelsang prüft auch Finanzierungen für Selbstständige und besondere Objektarten. Ob eine Finanzierung möglich ist, entscheidet die Bank nach Prüfung der Unterlagen."
         }
       ]
     },
     "partner": {
       "eyebrow": "Ihr Ansprechpartner",
       "title": "Stefan Vogelsang – Dr. Klein",
-      "intro": "Stefan Vogelsang erarbeitet für unsere Kunden die passende Finanzierung – vom klassischen Kauf bis zur anspruchsvollen Konstellation. Er ist Sportsmann und lebt nach dem Motto „Das Beste für den Kunden“. Genau deshalb passen wir so gut zusammen: gleiche Haltung, klarer Fokus auf das Ergebnis für Sie.",
-      "advice": "Mit seinem Team steht er Immonation-Kunden verlässlich zur Seite. Reine Beratungsgespräche sind ausdrücklich möglich – Sie müssen Ihre Finanzierung nicht über ihn abschließen. Es geht zuerst um Klarheit, nicht um den Abschluss.",
-      "brokers": "Auch unseren Partnermaklern steht Stefan Vogelsang mit seinem Team zur Verfügung – so profitieren deren Kunden vom selben schnellen, priorisierten Zugang zur Finanzierung.",
+      "intro": "Stefan Vogelsang vergleicht für unsere Kunden Angebote verschiedener Banken und prüft auch besondere Finanzierungssituationen. Sein Motto lautet: „Das Beste für den Kunden“.",
+      "advice": "Sie können sich unverbindlich beraten lassen. Ob Sie Ihre Finanzierung über Dr. Klein abschließen, entscheiden Sie selbst.",
+      "brokers": "Stefan Vogelsang berät auch die Kunden unserer Partnermakler.",
       "logoAlt": "Logo von Dr. Klein",
       "card": {
         "title": "Was die Zusammenarbeit für Sie bedeutet",
         "items": [
           "Priorisierte Bearbeitung Ihres Falls durch die feste Zusammenarbeit.",
           "Schnelle erste Rückmeldung, sobald Ihre Unterlagen vollständig sind.",
-          "Lösungen auch bei schwieriger Ausgangslage – etwa bei Selbstständigkeit oder besonderer Objektart.",
+          "Prüfung besonderer Situationen, etwa bei Selbstständigkeit oder speziellen Objektarten.",
           "Unabhängiger Bankenvergleich über die Dr.-Klein-Plattform."
         ],
         "cta": "Beratungstermin vereinbaren"
@@ -3999,16 +3996,16 @@
     },
     "appraisal": {
       "eyebrow": "Bank-Vorabbewertung",
-      "title": "Jede unserer Immobilien ist vorab von der Bank bewertet",
-      "lead": "Ein Unterschied, der bares Geld wert ist: Wir lassen unsere Objekte im Vorfeld durch die Bank bewerten. So wissen wir schon vor der Vermarktung, welche Voraussetzungen erfüllt sein müssen, damit der aufgerufene Kaufpreis finanzierbar ist – und wie die Bank die Immobilie einwertet.",
+      "title": "Bankbewertung vor dem Verkaufsstart",
+      "lead": "Wir lassen unsere Immobilien vor der Vermarktung von einer Bank bewerten. So sehen wir, wie die Bank den Kaufpreis einordnet und welche Voraussetzungen für eine Finanzierung gelten.",
       "cards": [
         {
-          "title": "Für Käufer: Sicherheit schon vor dem Kauf",
+          "title": "Für Käufer: Bankwert vor dem Kauf kennen",
           "text": "Sie wissen früh, wie die Bank das Objekt bewertet und welcher Eigenkapital- beziehungsweise Blankoanteil realistisch ist. Das erspart böse Überraschungen bei der Finanzierungszusage – und macht Ihr Angebot gegenüber dem Verkäufer belastbarer."
         },
         {
-          "title": "Für Eigentümer: realistische, finanzierbare Preisfindung",
-          "text": "Weil wir wissen, wie die Bank Ihre Immobilie einwertet und wie der Blankoanteil aussieht, setzen wir den Preis so an, dass Käufer ihn auch finanziert bekommen. Ein Preis, den keine Bank mitgeht, kostet am Ende nur Zeit."
+          "title": "Für Eigentümer: ein finanzierbarer Angebotspreis",
+          "text": "Wir berücksichtigen bei der Preisfindung, wie die Bank die Immobilie bewertet und wie hoch der Blankoanteil ausfällt. So können wir den Angebotspreis mit Blick auf die Finanzierung der Käufer festlegen."
         }
       ],
       "note": {
@@ -4083,7 +4080,7 @@
         },
         {
           "question": "Bekomme ich auch bei Selbstständigkeit oder schwieriger Ausgangslage eine Finanzierung?",
-          "answer": "Oft ja. Nicht jeder Fall passt ins Standardraster – genau dafür ist die Zusammenarbeit da. Über den Bankenvergleich und die Erfahrung mit anspruchsvollen Konstellationen findet sich häufig eine Lösung. Verbindlich lässt sich das nach Prüfung Ihrer Unterlagen sagen."
+          "answer": "Stefan Vogelsang vergleicht Angebote verschiedener Banken und prüft Ihre Unterlagen. Ob eine Finanzierung möglich ist, hängt von Ihrer Situation und der Entscheidung der Bank ab."
         },
         {
           "question": "Was ist der Beleihungswert und warum liegt er unter dem Kaufpreis?",
@@ -4099,7 +4096,7 @@
         },
         {
           "question": "Wie schnell bekomme ich eine Rückmeldung?",
-          "answer": "Sobald Ihre Unterlagen vollständig sind, erhalten Sie kurzfristig eine erste Einschätzung zu einer möglichen Finanzierungskonstellation. Durch unsere feste Zusammenarbeit wird Ihr Fall dabei priorisiert bearbeitet."
+          "answer": "Sobald Ihre Unterlagen vollständig vorliegen, erhalten Sie eine erste Einschätzung zu einer möglichen Finanzierung."
         },
         {
           "question": "Was kostet mich die Finanzierungsberatung?",
@@ -4203,7 +4200,7 @@
         "id": "system",
         "tab": "Verkaufssystem",
         "kicker": "10-Schritte-System",
-        "title": "Verkaufen heißt steuern, nicht nur inserieren.",
+        "title": "Aktive Vermarktung und Verkaufsbegleitung",
         "text": "Jeder Verkauf folgt einem festen Ablauf – von der vollständigen Aufnahme bis zur Schlüsselübergabe. Zuständigkeiten, Freigaben und nächste Schritte bleiben für Sie nachvollziehbar.",
         "highlight": "Ein klarer Plan für jeden Schritt.",
         "bullets": [
@@ -4677,7 +4674,7 @@
     "profile": {
       "eyebrow": "Ihr Profil",
       "title": "Was zu Immonation passt",
-      "text": "Uns ist wichtiger, wie Sie arbeiten, als wie viele Stationen Ihr Lebenslauf hat. Immobilienerfahrung ist hilfreich; Verlässlichkeit und Lernbereitschaft sind unverzichtbar.",
+      "text": "Immobilienerfahrung ist hilfreich. Wichtig sind vor allem Verlässlichkeit und Lernbereitschaft.",
       "items": [
         {
           "title": "Vertriebsstärke mit Haltung",
@@ -4826,7 +4823,7 @@
     "decision": {
       "eyebrow": "Orientierung",
       "title": "Von der ersten Frage zur belastbaren Entscheidung",
-      "text": "Ein Ratgeber ist dann hilfreich, wenn er nicht nur informiert, sondern den nächsten sinnvollen Schritt sichtbar macht.",
+      "text": "Unsere Ratgeber erklären Abläufe und zeigen, welche Schritte als Nächstes anstehen.",
       "items": [
         {
           "number": "01",
@@ -4940,15 +4937,78 @@
     "year": "Baujahr",
     "floor": "Etage",
     "groundFloor": "Erdgeschoss",
-    "balconies": "Balkone",
-    "balconyCount": "{count, plural, one {# Balkon} other {# Balkone}}",
-    "lift": "Aufzug",
-    "underfloor": "Fußbodenheizung",
-    "heatPump": "Wärmepumpe",
-    "central": "Zentralheizung",
-    "gas": "Gasheizung",
-    "oil": "Ölheizung",
-    "district": "Fernwärme",
+    "bedrooms": "Schlafzimmer",
+    "usableArea": "Nutzfläche",
+    "conditionLabel": "Zustand",
+    "modernised": "Zuletzt modernisiert",
+    "condition": {
+      "abrissobjekt": "Abrissobjekt",
+      "baufaellig": "Baufällig",
+      "entkernt": "Entkernt",
+      "projektiert": "Projektiert",
+      "neuwertig": "Neuwertig",
+      "vollstaendig_renoviert": "Vollständig renoviert",
+      "renovierungsbeduerftig": "Renovierungsbedürftig",
+      "modernisiert": "Modernisiert",
+      "rohbau": "Rohbau",
+      "erstbezug": "Erstbezug",
+      "gepflegt": "Gepflegt",
+      "saniert": "Saniert",
+      "nach_vereinbarung": "Nach Vereinbarung",
+      "erstbezug_nach_sanierung": "Erstbezug nach Sanierung"
+    },
+    "amenity": {
+      "garden": "Garten",
+      "terrace": "{count, plural, one {Terrasse} other {# Terrassen}}",
+      "balcony": "{count, plural, one {Balkon} other {# Balkone}}",
+      "winterGarden": "Wintergarten",
+      "garage": "{count, plural, one {Garage} other {# Garagen}}",
+      "parkingSpace": "{count, plural, one {Stellplatz} other {# Stellplätze}}",
+      "carport": "{count, plural, one {Carport} other {# Carports}}",
+      "undergroundGarage": "{count, plural, one {Tiefgaragenstellplatz} other {# Tiefgaragenstellplätze}}",
+      "duplexParking": "{count, plural, one {Duplex-Stellplatz} other {# Duplex-Stellplätze}}",
+      "multiStoryGarage": "{count, plural, one {Parkhausstellplatz} other {# Parkhausstellplätze}}",
+      "otherParking": "{count, plural, one {Weiterer Stellplatz} other {# weitere Stellplätze}}",
+      "electricGarageDoor": "Elektrisches Garagentor",
+      "basementFull": "Voll unterkellert",
+      "basementPartial": "Teilunterkellert",
+      "attic": "Dachboden",
+      "fittedKitchen": "Einbauküche",
+      "openKitchen": "Offene Küche",
+      "pantryKitchen": "Pantryküche",
+      "guestToilet": "{count, plural, one {Gäste-WC} other {# separate WCs}}",
+      "lift": "Personenaufzug",
+      "stepFreeEntrance": "Stufenloser Zugang",
+      "liftToApartment": "Wohnung per Aufzug erreichbar",
+      "rampAccess": "Zugang mit Rampe",
+      "barrierFreeShower": "Barrierefreie Dusche",
+      "wideDoorways": "Breite Türen",
+      "wheelchairAccessible": "Rollstuhlgerecht (DIN 18040-2)",
+      "underfloorHeating": "Fußbodenheizung",
+      "centralHeating": "Zentralheizung",
+      "oilCentralHeating": "Öl-Zentralheizung",
+      "gasHeating": "Gasheizung",
+      "districtHeating": "Fernwärme",
+      "heatPump": "Wärmepumpe",
+      "airWaterHeatPump": "Luft-Wasser-Wärmepumpe",
+      "geothermal": "Erdwärme",
+      "solar": "Solarenergie",
+      "pelletHeating": "Pelletheizung",
+      "combinedHeatPower": "Blockheizkraftwerk",
+      "floorHeating": "Etagenheizung",
+      "stoveHeating": "Ofenheizung",
+      "storageHeating": "Nachtspeicherheizung",
+      "electricHeating": "Elektroheizung",
+      "fireplace": "Kamin",
+      "sauna": "Sauna",
+      "swimmingPool": "Swimmingpool",
+      "fibre": "Glasfaser",
+      "cableInternet": "Internet über Kabel",
+      "vdsl": "VDSL",
+      "dsl": "DSL",
+      "cableSatTv": "Kabel-/Sat-TV",
+      "bikeRoom": "Fahrradraum"
+    },
     "overview": "Auf einen Blick",
     "features": "Ausstattung & Komfort",
     "about": "Über diese Immobilie",
@@ -5317,7 +5377,7 @@
   },
   "PropertyTour": {
     "eyebrow": "Objektvideo",
-    "title": "Ein vollständiges Objektvideo, nicht nur der Ausschnitt",
+    "title": "Das vollständige Objektvideo ansehen",
     "text": "Kurze Clips zeigen Ausschnitte. Hier läuft der komplette Schnitt aus einer Vermarktung: ein Rundgang von der Haustür über Küche, Wohnraum und Treppe bis auf die Terrasse — im Hochformat geschnitten, wo sich in den ersten Sekunden entscheidet, ob jemand weiterschaut.",
     "badge": "Objektvideo",
     "videoTitle": "Objektvideo",
@@ -5393,7 +5453,7 @@
         },
         "follower": {
           "title": "„Das suche ich selbst“",
-          "text": "Ein Follower sucht ohnehin gerade, und das Objekt passt. Kein Umweg über Portale, sondern direkter Kontakt."
+          "text": "Wenn ein Follower gerade nach einer passenden Immobilie sucht, kann er direkt über Social Media Kontakt aufnehmen."
         },
         "algorithm": {
           "title": "Der Algorithmus verteilt",
@@ -5420,7 +5480,7 @@
   "HandoverPolaroids": {
     "eyebrow": "Übergabe",
     "title": "Nach jeder Übergabe entsteht ein Polaroid",
-    "text": "Wenn die Schlüssel den Besitzer wechseln, machen wir ein Sofortbild und schreiben den Ort mit der Hand darauf. Kein Termin für die Vermarktung, sondern der Moment, in dem ein Verkauf wirklich abgeschlossen ist. Die Bilder hängen bei uns im Büro in Zirndorf — jedes einzelne steht für eine Familie, die ihre Immobilie übergeben hat.",
+    "text": "Bei der Schlüsselübergabe machen wir ein Sofortbild und schreiben den Ort von Hand darauf. Das Foto erinnert an einen abgeschlossenen Verkauf. Die Bilder hängen in unserem Büro in Zirndorf. Jedes steht für eine Familie, die ihre Immobilie übergeben hat.",
     "alt": "Sofortbild von der Schlüsselübergabe in {town}, mit handschriftlichem Ortsnamen",
     "location": {
       "eyebrow": "Übergeben in {town}",
@@ -5747,7 +5807,7 @@
     "process": {
       "eyebrow": "Ablauf",
       "title": "Vom Aufnahmetermin zur gezielten Besichtigung.",
-      "intro": "Der Rundgang entsteht nicht nebenbei, sondern als Teil der Objektaufnahme – abgestimmt mit Ihnen und erst nach Ihrer Freigabe sichtbar.",
+      "intro": "Wir erstellen den Rundgang im Rahmen der Objektaufnahme. Vor der Veröffentlichung stimmen wir ihn mit Ihnen ab und holen Ihre Freigabe ein.",
       "steps": [
         {
           "title": "Aufnahme vor Ort",
@@ -6171,7 +6231,7 @@
           "title": "Gesellschafter bei einem regionalen Bauträger",
           "paragraphs": [
             "Schon in jungen Jahren bekam ich die Chance, Anteile an einem regionalen Bauträger zu erwerben. Als Gesellschafter habe ich dort operativ die Grundstücks- und Projektentwicklung verantwortet: vom ersten Blick auf ein Grundstück über Planung, Genehmigung und Kalkulation bis zur Vermarktung und Übergabe.",
-            "In dieser Zeit haben wir zahlreiche Großprojekte realisiert und abgewickelt. Ich habe gelernt, wie Banken rechnen, worauf es in der Bauplanung ankommt und warum eine Immobilie mehr ist als Quadratmeter und Lage.",
+            "In dieser Zeit haben wir zahlreiche Großprojekte realisiert. Ich habe gelernt, wie Banken Immobilien bewerten und welche Rolle Bauplanung, Zustand und Lage spielen.",
             "2016 habe ich meine Anteile verkauft, um meinen eigenen Weg zu gehen. Der Abschied war ein Schritt nach vorn, kein Bruch. Bis heute stehen wir in engem Kontakt und unterstützen uns gegenseitig, wo wir können. Für diese Jahre bin ich unendlich dankbar. Das Wissen aus der Projektentwicklung fließt heute in jede Immobilienbewertung bei Immonation ein."
           ]
         },
@@ -6181,7 +6241,7 @@
           "title": "Die Gründung von Immonation",
           "paragraphs": [
             "2017 habe ich die Immonation GmbH in Zirndorf gegründet: jung, motiviert und ohne Team. Mein Anspruch war von Anfang an, ein Maklerunternehmen aufzubauen, das anders arbeitet. Strukturiert statt improvisiert, ehrlich statt geschönt, und mit echtem Interesse an dem Menschen, der seine Immobilie in unsere Hände gibt.",
-            "Aus einem Ein-Mann-Büro ist Schritt für Schritt ein Unternehmen mit einem großen Team aus Immobilienexperten geworden. Wir haben unsere Abläufe konsequent als Prozesse aufgebaut, in Mitarbeiter investiert und Spezialisten für Finanzierung, Verträge und Vertrieb an Bord geholt. Heute vermitteln wir in der Metropolregion Nürnberg, von Nürnberg, Fürth und Erlangen bis Zirndorf, Schwabach und Forchheim, jedes Jahr über 60 Immobilien mit einem durchschnittlichen Transaktionsvolumen von rund 30 Millionen Euro."
+            "Heute arbeiten bei Immonation Immobilienfachleute sowie Spezialisten für Finanzierung, Verträge und Vertrieb. Unsere Abläufe haben wir in klare Prozesse gefasst. In der Metropolregion Nürnberg vermitteln wir jedes Jahr über 60 Immobilien mit einem durchschnittlichen Transaktionsvolumen von rund 30 Millionen Euro."
           ]
         },
         {
@@ -6391,7 +6451,7 @@
     "alt": "Siegel Kleeblatt Förderer",
     "title": "Sportförderung in Fürth · Saison 2026/27",
     "text": {
-      "fuerth": "Wir sind nicht nur beim Verkauf in Fürth zu Hause: Seit der Saison 2026/27 unterstützen wir hier auch den Sport.",
+      "fuerth": "Seit der Saison 2026/27 unterstützen wir den Sport in Fürth. Im Immobiliengeschäft sind wir hier ebenfalls aktiv.",
       "about": "Neben unserem Engagement in Zirndorf unterstützen wir seit der Saison 2026/27 auch den Sport in Fürth.",
       "engagement": "Wir sind in der Region verwurzelt und unterstützen den Sport vor Ort – in Zirndorf genauso wie in Fürth."
     },
