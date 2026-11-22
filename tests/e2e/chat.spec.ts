@@ -48,23 +48,19 @@ for (const locale of ['de', 'en'] as const) {
           exact: true,
         })
         .click()
-      // Phones have no corner dock: the action bar's help slot opens the assistant overview.
-      const barHelp = page
-        .getByRole('navigation', { name: locale === 'de' ? 'Schnellzugriff' : 'Quick actions' })
-        .getByRole('button', { name: locale === 'de' ? 'Hilfe' : 'Help', exact: true })
+      // Phones: the mobile dock's help button fans out, its Immo-KI bubble opens the chat.
       const openChat = async () => {
         if (mobile) {
-          await barHelp.click()
+          await help.click()
           await page
-            .getByRole('dialog')
-            .getByRole('button', { name: locale === 'de' ? 'Chat starten' : 'Start chat' })
+            .locator('[data-mobile-dock]')
+            .getByRole('button', { name: locale === 'de' ? 'Immo-KI fragen' : 'Ask Immo AI' })
             .click()
         } else {
           await help.hover()
           await launcher.click()
         }
       }
-      if (mobile) await expect(help).toHaveCount(0)
       await openChat()
       const dialog = page.getByRole('dialog', {
         name: locale === 'de' ? 'Immonation KI-Assistent' : 'Immonation AI assistant',
@@ -141,7 +137,7 @@ for (const locale of ['de', 'en'] as const) {
       await expect(startButton).toBeVisible()
       await page.keyboard.press('Escape')
       await expect(dialog).not.toBeVisible()
-      await expect(mobile ? barHelp : help).toBeFocused()
+      await expect(help).toBeFocused()
       await page.reload()
       await openChat()
       await expect(dialog.getByRole('textbox')).toBeVisible()
@@ -206,13 +202,11 @@ for (const reduced of [false, true]) {
     })
     // Served by the second web server, which reads listings from the mocked onOffice API.
     await page.goto('http://localhost:3101/en/property/in-607-1935')
-    // Phone width: the action bar's help slot opens the overview, the chat starts from there.
-    await page
-      .getByRole('navigation', { name: 'Quick actions' })
-      .getByRole('button', { name: 'Help', exact: true })
-      .click()
+    // Phone width: the mobile dock's help button fans out, Immo-KI opens the chat directly.
+    const dock = page.locator('[data-mobile-dock]')
+    await dock.getByRole('button', { name: 'Open help' }).click()
+    await dock.getByRole('button', { name: 'Ask Immo AI' }).click()
     const dialog = page.getByRole('dialog')
-    await dialog.getByRole('button', { name: 'Start chat' }).click()
     await expect(dialog).toContainText('Your questions about this property')
     await expect(dialog).not.toContainText(/public information|Zero Data Retention|OpenRouter/)
     await dialog.getByRole('textbox').fill('What is so special about this property?')

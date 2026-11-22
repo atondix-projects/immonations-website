@@ -18,9 +18,10 @@ test('desktop mega menu supports pointer and keyboard access', async ({ page }) 
 test('mobile menu sheet is complete, scrollable, dismissible and navigates', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/de')
-  const bar = page.getByRole('navigation', { name: 'Schnellzugriff' })
-  await expect(page.getByRole('button', { name: 'Menü öffnen' })).toHaveCount(0)
-  await bar.getByRole('button', { name: 'Menü', exact: true }).click()
+  // The menu lives in the header below lg (the bottom action bar is gone).
+  const menuButton = page.locator('[data-mobile-menu-trigger]')
+  await expect(page.getByRole('navigation', { name: 'Schnellzugriff' })).toHaveCount(0)
+  await menuButton.click()
   const drawer = page.locator('[data-slot="sheet-content"]')
   await expect(drawer).toBeVisible()
   const menuNav = drawer.getByRole('navigation', { name: 'Menü' })
@@ -47,7 +48,7 @@ test('mobile menu sheet is complete, scrollable, dismissible and navigates', asy
   await page.keyboard.press('Escape')
   await expect(drawer).toBeHidden()
 
-  await bar.getByRole('button', { name: 'Menü', exact: true }).click()
+  await menuButton.click()
   await menuNav.getByRole('button', { name: /Ich will verkaufen/ }).click()
   await drawer.getByRole('link', { name: /Was ist meine Immobilie wert/ }).click()
   await expect(page).toHaveURL(/\/de\/bewertung$/)
