@@ -727,7 +727,7 @@ const MARKET_DATA_COPY: Record<Locale, MarketDataCopy> = {
     apartments: {
       title: 'Apartments: the ranges',
       badge: 'Selected data 2023–2026',
-      lede: 'Apartments cover the widest spectrum — from a rented one-room flat to a renovated listed-period apartment. That is exactly why an average price says even less here than it does for a house.',
+      lede: 'Apartment prices vary widely, from rented one-room flats to renovated listed-period homes. A single average is less useful here than it is for houses.',
       note: 'The apartment range is noticeably wider in percentage terms than the house range. In Nuremberg, our closings range from €85,000 to €580,000 — a factor of seven. Condition, floor, layout, and the owners’ association make the difference.',
       countLabel: 'apartments assessed',
     },

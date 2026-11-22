@@ -306,9 +306,9 @@ export default async function PropertyPage({
               {t('purchasePrice')}
             </p>
             <p className="mt-2 text-4xl font-semibold tabular-nums">{price}</p>
-            <p className="text-muted-foreground mt-3 text-sm">
-              {copy(listing.status === 'reserved' ? 'reservedText' : 'availableText')}
-            </p>
+            {listing.status === 'reserved' ? (
+              <p className="text-muted-foreground mt-3 text-sm">{copy('reservedText')}</p>
+            ) : null}
             {listing.monthlyCharges || commission ? (
               <dl className="border-border mt-6 space-y-4 border-t pt-5 text-sm">
                 {listing.monthlyCharges ? (

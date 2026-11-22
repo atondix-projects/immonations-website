@@ -74,11 +74,11 @@ const LOCAL_SALE_COPY: Partial<
   'house-erlangen': {
     de: {
       localText:
-        'Erlangen ist geprägt von Wissenschaft, Technologie und internationalen Arbeitgebern – und von knappem Wohnraum. Häuser erzielen hier im Median mehr als in jeder anderen Stadt unseres Preisatlas. Am gefragtesten sind Burgberg, Röthelheimpark und Sieglitzhof; auch am unteren Ende, in Bruck, Häusling und Hüttendorf, liegen die Preise noch vergleichsweise hoch. Unter unseren Suchkunden sind Familien aus der Forschung, die in Büchenbach, Frauenaurach oder Tennenlohe ein Haus mit Garten suchen, und Familien mit Blick auf den Erlanger Westen. Für sie zählen Pendelwege, Schulen und Objektqualität – genau darauf richten wir Exposé und Käuferansprache aus.',
+        'Erlangen ist geprägt von Wissenschaft, Technologie und internationalen Arbeitgebern – und von knappem Wohnraum. Häuser erzielen hier im Median mehr als in jeder anderen Stadt unseres Preisatlas. Am gefragtesten sind Burgberg, Röthelheimpark und Sieglitzhof; auch am unteren Ende, in Bruck, Häusling und Hüttendorf, liegen die Preise noch vergleichsweise hoch. Unter unseren Suchkunden sind Familien aus der Forschung, die in Büchenbach, Frauenaurach oder Tennenlohe ein Haus mit Garten suchen, und Familien mit Blick auf den Erlanger Westen. Für sie zählen Pendelwege, Schulen und Objektqualität – diese Punkte greifen wir im Exposé auf und berücksichtigen sie bei der Ansprache von Käufern.',
     },
     en: {
       localText:
-        'Erlangen is shaped by science, technology and international employers – and by a shortage of housing. Houses here achieve a higher median than in any other city in our price atlas. Burgberg, Röthelheimpark and Sieglitzhof are the most sought after; even at the lower end, in Bruck, Häusling and Hüttendorf, prices remain comparatively high. Our buyers include families from research looking for a house with a garden in Büchenbach, Frauenaurach or Tennenlohe, and families with an eye on the west of Erlangen. For them commuting routes, schools and build quality matter – and that is exactly what we tailor the exposé and buyer approach to.',
+        'Erlangen is shaped by science, technology and international employers – and by a shortage of housing. Houses here achieve a higher median than in any other city in our price atlas. Burgberg, Röthelheimpark and Sieglitzhof are the most sought after; even at the lower end, in Bruck, Häusling and Hüttendorf, prices remain comparatively high. Our buyers include families from research looking for a house with a garden in Büchenbach, Frauenaurach or Tennenlohe, and families with an eye on the west of Erlangen. For them commuting routes, schools and build quality matter. We highlight these points in the exposé and focus our outreach on buyers for whom they matter.',
     },
   },
   'apartment-erlangen': {
@@ -94,11 +94,11 @@ const LOCAL_SALE_COPY: Partial<
   'land-erlangen': {
     de: {
       localText:
-        'Erlangen hat unter unseren Städten die höchsten Bodenrichtwerte – die Folge knapper Flächen und anhaltender Nachfrage aus Wissenschaft und Technologie. Gerade deshalb lohnt sich eine genaue Prüfung vor dem Verkauf: Bebauungsplan, zulässige Geschossfläche, Erschließung und mögliche Teilung entscheiden, ob ein Grundstück als Einfamilienhausgrundstück oder für mehrere Einheiten gehandelt wird. Wir klären das vorab, bereiten Lageplan, Flurkarte und Auskünfte des Bauamts auf und bieten Ihr Grundstück Bauherren wie Bauträgern an.',
+        'Erlangen hat unter unseren Städten die höchsten Bodenrichtwerte – die Folge knapper Flächen und anhaltender Nachfrage aus Wissenschaft und Technologie. Vor dem Verkauf prüfen wir Bebauungsplan, zulässige Geschossfläche, Erschließung und mögliche Teilung. Diese Punkte entscheiden, ob das Grundstück für ein Einfamilienhaus oder mehrere Einheiten geeignet ist. Wir klären das vorab, bereiten Lageplan, Flurkarte und Auskünfte des Bauamts auf und bieten Ihr Grundstück Bauherren wie Bauträgern an.',
     },
     en: {
       localText:
-        'Erlangen has the highest standard land values of our cities – the result of scarce land and continued demand from science and technology. That is exactly why a careful check before the sale pays off: the development plan, permitted floor area, utilities and possible subdivision decide whether a plot is traded as a site for a single house or for several units. We clarify this in advance, prepare the site plan, cadastral map and building authority information, and offer your plot to self-builders and developers alike.',
+        'Erlangen has the highest standard land values of our cities – the result of scarce land and continued demand from science and technology. Before the sale, we check the development plan, permitted floor area, utilities and possible subdivision. These factors determine whether the plot is suitable for one house or several units. We clarify this in advance, prepare the site plan, cadastral map and building authority information, and offer your plot to self-builders and developers alike.',
     },
   },
   'house-zirndorf': {
