@@ -4,6 +4,7 @@ import type { FormEvent } from 'react'
 import { useState } from 'react'
 import { Check, LoaderCircle, Send } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
+import { ContactIdentityFields } from '@/components/site/contact/contact-identity-fields'
 import { Link } from '@/i18n/navigation'
 import { useSpamGuard } from '@/lib/forms/use-spam-guard'
 import { collectLeadSource } from '@/lib/leads/lead-source'
@@ -85,18 +86,11 @@ export function ReferrerIntake() {
       <p className="text-muted-foreground mt-4 max-w-[65ch] leading-7 text-pretty">{t('text')}</p>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
-        <label className="flex flex-col gap-2 text-sm font-semibold" htmlFor="referrer-name">
-          {t('name')}
-          <input
-            id="referrer-name"
-            name="name"
-            required
-            autoComplete="name"
-            maxLength={100}
-            disabled={isPending}
-            className={fieldClassName}
-          />
-        </label>
+        <ContactIdentityFields
+          className="sm:col-span-2"
+          fieldClassName={fieldClassName}
+          disabled={isPending}
+        />
 
         <label className="flex flex-col gap-2 text-sm font-semibold" htmlFor="referrer-email">
           {t('email')}

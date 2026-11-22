@@ -302,6 +302,9 @@ export class OnOfficeApiProvider implements OnOfficeProvider {
 
   async submitLead(input: OnOfficeLeadInput): Promise<LeadReceipt> {
     const { Email: email, Telefon1: phone, ...address } = input.address
+    if (!address.Anrede?.trim() || !address.Vorname?.trim() || !address.Name?.trim()) {
+      throw new OnOfficeProviderError('provider_error', 'Incomplete onOffice contact identity')
+    }
     const result = await this.action('address', CREATE_ACTION, {
       ...address,
       email,

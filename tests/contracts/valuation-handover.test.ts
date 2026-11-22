@@ -19,6 +19,7 @@ const APARTMENT: Answers = {
   condition: 'maintained',
   occasion: 'inheritance',
   timing: 'within-3-months',
+  salutation: 'ms',
   firstName: 'Anna',
   lastName: 'Bauer',
   email: 'anna.bauer@example.de',
@@ -36,6 +37,7 @@ describe('onOffice handover mapping', () => {
   it('maps contact details onto address master data — without the property location', () => {
     const lead = toOnOfficeLead('apartment', APARTMENT, locationOf(APARTMENT))
     expect(lead.address).toEqual({
+      Anrede: 'Frau',
       Vorname: 'Anna',
       Name: 'Bauer',
       Email: 'anna.bauer@example.de',

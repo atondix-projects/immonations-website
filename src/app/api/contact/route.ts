@@ -1,5 +1,6 @@
 import { contactTopicNotes, isContactTopic } from '@/lib/forms/contact-topics'
-import { isSpamName, isSpamText } from '@/lib/forms/content-filter'
+import { parseContactIdentity } from '@/lib/forms/contact-identity'
+import { isSpamText } from '@/lib/forms/content-filter'
 import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
 import { deliverLead } from '@/lib/leads/deliver'
 import { parseLeadSource } from '@/lib/leads/lead-source'
@@ -24,18 +25,17 @@ export async function handleContact(
   if ('error' in guarded) return leadResponse(guarded.error)
   const input = guarded.data
   const locale = input.locale === 'en' ? 'en' : 'de'
-  const name = text(input.name, 120)
+  const identity = parseContactIdentity(input)
   const email = text(input.email, 254).toLowerCase()
   const phone = text(input.phone, 40)
   const topic = input.topic
   const message = text(input.message, 4000)
   if (
-    name.length < 2 ||
+    !identity ||
     !validEmail(email) ||
     !isContactTopic(topic) ||
     message.length < 5 ||
     input.privacy !== true ||
-    isSpamName(name) ||
     isSpamText(message)
   ) {
     return leadResponse('invalid')
@@ -48,7 +48,7 @@ export async function handleContact(
     {
       kind: 'contact',
       locale,
-      address: { Name: name, Email: email, ...(phone ? { Telefon1: phone } : {}) },
+      address: { ...identity, Email: email, ...(phone ? { Telefon1: phone } : {}) },
       notes,
       consent: { contact: true },
       source,

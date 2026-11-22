@@ -255,7 +255,9 @@ test('callback request inside the assistant sends only the form, never the conve
   await open.click()
   const form = dialog.getByRole('form', { name: 'Rückruf anfordern' })
   await expect(form.getByRole('heading', { name: 'Rückruf anfordern' })).toBeFocused()
-  await form.getByLabel('Ihr Name').fill('Anna Bauer')
+  await form.getByLabel('Anrede').selectOption('ms')
+  await form.getByLabel('Vorname', { exact: true }).fill('Anna')
+  await form.getByLabel('Nachname', { exact: true }).fill('Bauer')
   await form.getByLabel('Ich stimme der Verarbeitung').check()
   // Phone or e-mail is required; the form says so before anything is sent.
   await form.getByRole('button', { name: 'Rückruf anfordern' }).click()
@@ -268,7 +270,9 @@ test('callback request inside the assistant sends only the form, never the conve
   await expect(dialog.getByRole('status')).toContainText('Danke, wir melden uns.')
   expect(lead).toMatchObject({
     locale: 'de',
-    name: 'Anna Bauer',
+    salutation: 'ms',
+    firstName: 'Anna',
+    lastName: 'Bauer',
     phone: '0911 1234567',
     email: '',
     message: 'Bitte vormittags.',

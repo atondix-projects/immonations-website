@@ -1,3 +1,4 @@
+import { onOfficeSalutation } from '@/lib/forms/contact-identity'
 import { CONTACT_FIELDS, OCCASION_FIELDS, PROPERTY_FIELDS } from './fields'
 import type { ResolvedLocation } from './location'
 import { visibleFields } from './steps'
@@ -63,6 +64,7 @@ function put(
  */
 function buildAddress(answers: Answers): Readonly<Record<string, string>> {
   let address: Record<string, string> = {}
+  address = put(address, 'Anrede', onOfficeSalutation(textAnswer(answers, 'salutation').trim()))
   address = put(address, 'Vorname', textAnswer(answers, 'firstName'))
   address = put(address, 'Name', textAnswer(answers, 'lastName'))
   address = put(address, 'Email', textAnswer(answers, 'email'))

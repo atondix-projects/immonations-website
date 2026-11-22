@@ -3,6 +3,10 @@
 import { useEffect, useId, useState, type FormEvent, type ReactNode } from 'react'
 import { Download, LockKeyhole, Mail } from 'lucide-react'
 import { useLocale } from 'next-intl'
+import {
+  ContactIdentityFields,
+  contactIdentityFormData,
+} from '@/components/site/contact/contact-identity-fields'
 import { useSpamGuard } from '@/lib/forms/use-spam-guard'
 import { collectLeadSource } from '@/lib/leads/lead-source'
 import { cn } from '@/lib/utils'
@@ -93,6 +97,7 @@ export function FreedocsDownloadGate({
       setError(copy.consentRequired)
       return
     }
+    if (!event.currentTarget.reportValidity()) return
     setError(null)
     setSubmitting(true)
     const fields = new FormData(event.currentTarget)
@@ -102,6 +107,7 @@ export function FreedocsDownloadGate({
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
         locale,
+        ...contactIdentityFormData(fields),
         email: value,
         privacy: true,
         website: fields.get('website'),
@@ -135,6 +141,8 @@ export function FreedocsDownloadGate({
             {copy.eyebrow}
           </p>
         </div>
+
+        {unlocked ? null : <ContactIdentityFields className="mt-6" />}
 
         <label className="mt-6 flex flex-col gap-2 text-sm font-semibold" htmlFor={emailId}>
           {copy.emailLabel}

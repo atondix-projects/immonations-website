@@ -26,7 +26,9 @@ function provider(): OnOfficeProvider {
 
 const lead = {
   locale: 'de',
-  name: 'Anna Bauer',
+  salutation: 'ms',
+  firstName: 'Anna',
+  lastName: 'Bauer',
   phone: '0911 1234567',
   email: '',
   message: 'Bitte morgen Vormittag anrufen.',
@@ -50,7 +52,7 @@ describe('chat lead route', () => {
     const submitted = vi.mocked(target.submitLead).mock.calls[0]?.[0]
     expect(submitted).toMatchObject({
       kind: 'contact',
-      address: { Name: 'Anna Bauer', Telefon1: '0911 1234567' },
+      address: { Anrede: 'Frau', Vorname: 'Anna', Name: 'Bauer', Telefon1: '0911 1234567' },
       notes: {
         Kennzeichnung: 'KI-ASSISTENT',
         Thema: 'Rückrufwunsch aus dem KI-Assistenten',
@@ -69,7 +71,12 @@ describe('chat lead route', () => {
     )
     expect(response.status).toBe(201)
     const submitted = vi.mocked(target.submitLead).mock.calls[0]?.[0]
-    expect(submitted?.address).toEqual({ Name: 'Anna Bauer', Email: 'anna@example.de' })
+    expect(submitted?.address).toEqual({
+      Anrede: 'Frau',
+      Vorname: 'Anna',
+      Name: 'Bauer',
+      Email: 'anna@example.de',
+    })
     expect(submitted?.notes).not.toHaveProperty('Nachricht')
   })
 
@@ -77,7 +84,7 @@ describe('chat lead route', () => {
     ['no way to reach the person', { phone: '', email: '' }],
     ['an invalid phone number', { phone: '12' }],
     ['an invalid e-mail', { phone: '', email: 'anna@' }],
-    ['a missing name', { name: 'A' }],
+    ['a missing name', { lastName: '' }],
     ['no consent', { privacy: false }],
   ])('rejects %s', async (_, change) => {
     const target = provider()
