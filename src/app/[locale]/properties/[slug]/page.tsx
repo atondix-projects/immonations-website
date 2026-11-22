@@ -26,7 +26,7 @@ import type { LucideIcon } from 'lucide-react'
 import { RelatedReferenceBlock } from '@/components/site/references/related-reference-block'
 import { routing } from '@/i18n/routing'
 import { listReferencesForListing } from '@/lib/content/references'
-import { createOnOfficeProvider } from '@/lib/onoffice/provider'
+import { loadEstateListings } from '@/lib/onoffice/listings'
 import { estateDisplayTitle, estateTypeKey } from '@/lib/onoffice/presentation'
 import { breadcrumbList } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
@@ -36,9 +36,9 @@ import { SITE } from '@/lib/seo/site'
 export const dynamic = 'force-dynamic'
 
 const getListing = cache(async (slug: string) => {
-  const provider = createOnOfficeProvider()
-  if (!provider) return null
-  const listings = await provider.listEstates().catch(() => [])
+  const { status, listings } = await loadEstateListings()
+  // An onOffice outage must not turn a live listing into a 404 (search engines would drop it).
+  if (status === 'error') throw new Error('onOffice listings unavailable')
   return listings.find((listing) => listing.slug === slug) ?? null
 })
 

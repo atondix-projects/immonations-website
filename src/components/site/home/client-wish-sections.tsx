@@ -33,7 +33,7 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { toFaqSectionItems, selectFaqsForPage } from '@/lib/content/faqs'
 import { listLocations } from '@/lib/content/locations'
-import { createOnOfficeProvider } from '@/lib/onoffice/provider'
+import { loadEstateListings } from '@/lib/onoffice/listings'
 import { listBellVideos } from '@/lib/content/bell-videos'
 import { listSellerGuides } from '@/lib/content/seller-guides'
 import { cn } from '@/lib/utils'
@@ -517,8 +517,8 @@ export async function CurrentProperties({
 }) {
   await connection()
   const t = await getTranslations('Home.clientSections.properties')
-  const provider = createOnOfficeProvider()
-  const listings = provider ? (await provider.listEstates().catch(() => [])).slice(0, 3) : []
+  const { status, listings: allListings } = await loadEstateListings()
+  const listings = allListings.slice(0, 3)
   const priceFormatter = new Intl.NumberFormat(locale === 'de' ? 'de-DE' : 'en-US', {
     style: 'currency',
     currency: 'EUR',
@@ -546,10 +546,15 @@ export async function CurrentProperties({
           </Link>
         </div>
         {listings.length === 0 ? (
-          <div data-home-estate-state="empty" className="border-border bg-background border p-7">
-            <p className="font-serif text-2xl font-medium">{t('emptyTitle')}</p>
+          <div
+            data-home-estate-state={status === 'live' ? 'empty' : status}
+            className="border-border bg-background border p-7"
+          >
+            <p className="font-serif text-2xl font-medium">
+              {status === 'live' ? t('emptyTitle') : t('unavailableTitle')}
+            </p>
             <p className="text-muted-foreground mt-2 max-w-[62ch] text-sm leading-relaxed">
-              {t('emptyText')}
+              {status === 'live' ? t('emptyText') : t('unavailableText')}
             </p>
           </div>
         ) : (

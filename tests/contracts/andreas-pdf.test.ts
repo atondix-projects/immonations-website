@@ -380,10 +380,15 @@ describe('Andreas PDF contracts', () => {
       'utf8',
     )
 
-    expect(buyPage).toContain('createOnOfficeProvider')
+    const listingLoader = readFileSync(join(ROOT, 'src', 'lib', 'onoffice', 'listings.ts'), 'utf8')
+
+    expect(listingLoader).toContain('createOnOfficeProvider')
+    expect(buyPage).toContain('loadEstateListings')
     expect(buyPage).toContain('data-estate-state')
-    expect(homeProperties).toContain('createOnOfficeProvider')
+    expect(homeProperties).toContain('loadEstateListings')
     expect(homeProperties).toContain('data-home-estate-state')
+    // A failed onOffice call must never read as "no listings" on the homepage.
+    expect(homeProperties).not.toMatch(/listEstates\(\)\.catch\(\(\) => \[\]\)/)
     expect(routeCatalog).not.toContain('zirndorf-weiherhof-maisonette')
     expect(existsSync(join(ROOT, 'src', 'lib', 'content', 'property-listings.ts'))).toBe(false)
   })

@@ -2799,6 +2799,8 @@
         "rooms": "rooms",
         "emptyTitle": "No public property right now",
         "emptyText": "Many properties are placed before publication. A search request connects you early with matching properties.",
+        "unavailableTitle": "Listings currently unavailable",
+        "unavailableText": "We could not load the current properties just now. See the property overview for all listings, or leave a search request.",
         "areaOnRequest": "Area on request",
         "roomsOnRequest": "Rooms on request",
         "priceOnRequest": "Price on request",

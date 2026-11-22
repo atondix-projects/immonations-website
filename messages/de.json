@@ -2805,6 +2805,8 @@
         "rooms": "Zimmer",
         "emptyTitle": "Derzeit kein öffentliches Objekt",
         "emptyText": "Viele Objekte vergeben wir bereits vor der Veröffentlichung. Ein Suchauftrag verbindet Sie früh mit passenden Immobilien.",
+        "unavailableTitle": "Angebote gerade nicht abrufbar",
+        "unavailableText": "Die aktuellen Objekte konnten gerade nicht geladen werden. In der Objektübersicht finden Sie alle Angebote – oder Sie hinterlegen einen Suchauftrag.",
         "areaOnRequest": "Fläche auf Anfrage",
         "roomsOnRequest": "Zimmer auf Anfrage",
         "priceOnRequest": "Preis auf Anfrage",
