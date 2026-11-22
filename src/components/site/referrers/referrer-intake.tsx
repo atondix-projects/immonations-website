@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { Check, LoaderCircle, Send } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { ContactIdentityFields } from '@/components/site/contact/contact-identity-fields'
+import { FormSection } from '@/components/site/forms/form-section'
 import { Link } from '@/i18n/navigation'
 import { useSpamGuard } from '@/lib/forms/use-spam-guard'
 import { collectLeadSource } from '@/lib/leads/lead-source'
@@ -21,6 +22,7 @@ const fieldClassName =
 
 export function ReferrerIntake() {
   const t = useTranslations('ReferrersPage.form')
+  const tSections = useTranslations('FormSections')
   const locale = useLocale()
   const spamGuard = useSpamGuard()
   const [submissionState, setSubmissionState] = useState<SubmissionState>('idle')
@@ -85,117 +87,126 @@ export function ReferrerIntake() {
       </h2>
       <p className="text-muted-foreground mt-4 max-w-[65ch] leading-7 text-pretty">{t('text')}</p>
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-2">
-        <ContactIdentityFields
-          className="sm:col-span-2"
-          fieldClassName={fieldClassName}
-          disabled={isPending}
-        />
+      <div className="mt-8 flex flex-col gap-8">
+        <FormSection legend={tSections('contact')} number={1}>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <ContactIdentityFields className="sm:col-span-2" disabled={isPending} />
 
-        <label className="flex flex-col gap-2 text-sm font-semibold" htmlFor="referrer-email">
-          {t('email')}
-          <input
-            id="referrer-email"
-            name="email"
-            required
-            type="email"
-            autoComplete="email"
-            maxLength={254}
-            disabled={isPending}
-            className={fieldClassName}
-          />
-        </label>
+            <label className="flex flex-col gap-2 text-sm font-semibold" htmlFor="referrer-email">
+              {t('email')}
+              <input
+                id="referrer-email"
+                name="email"
+                required
+                type="email"
+                autoComplete="email"
+                maxLength={254}
+                disabled={isPending}
+                className={fieldClassName}
+              />
+            </label>
 
-        <label className="flex flex-col gap-2 text-sm font-semibold" htmlFor="referrer-phone">
-          {t('phone')}
-          <input
-            id="referrer-phone"
-            name="phone"
-            required
-            type="tel"
-            autoComplete="tel"
-            maxLength={40}
-            disabled={isPending}
-            className={fieldClassName}
-          />
-        </label>
+            <label className="flex flex-col gap-2 text-sm font-semibold" htmlFor="referrer-phone">
+              {t('phone')}
+              <input
+                id="referrer-phone"
+                name="phone"
+                required
+                type="tel"
+                autoComplete="tel"
+                maxLength={40}
+                disabled={isPending}
+                className={fieldClassName}
+              />
+            </label>
+          </div>
+        </FormSection>
+        <FormSection legend={tSections('property')} number={2}>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <label
+              className="flex flex-col gap-2 text-sm font-semibold"
+              htmlFor="referrer-property-type"
+            >
+              {t('propertyType')}
+              <select
+                id="referrer-property-type"
+                name="propertyType"
+                required
+                defaultValue=""
+                disabled={isPending}
+                className={fieldClassName}
+              >
+                <option value="" disabled>
+                  {t('propertyTypePlaceholder')}
+                </option>
+                <option value="house">{t('propertyTypes.house')}</option>
+                <option value="apartment">{t('propertyTypes.apartment')}</option>
+                <option value="apartment-building">{t('propertyTypes.apartmentBuilding')}</option>
+                <option value="land">{t('propertyTypes.land')}</option>
+                <option value="other">{t('propertyTypes.other')}</option>
+              </select>
+            </label>
 
-        <label
-          className="flex flex-col gap-2 text-sm font-semibold"
-          htmlFor="referrer-property-type"
-        >
-          {t('propertyType')}
-          <select
-            id="referrer-property-type"
-            name="propertyType"
-            required
-            defaultValue=""
-            disabled={isPending}
-            className={fieldClassName}
-          >
-            <option value="" disabled>
-              {t('propertyTypePlaceholder')}
-            </option>
-            <option value="house">{t('propertyTypes.house')}</option>
-            <option value="apartment">{t('propertyTypes.apartment')}</option>
-            <option value="apartment-building">{t('propertyTypes.apartmentBuilding')}</option>
-            <option value="land">{t('propertyTypes.land')}</option>
-            <option value="other">{t('propertyTypes.other')}</option>
-          </select>
-        </label>
+            <label
+              className="flex flex-col gap-2 text-sm font-semibold"
+              htmlFor="referrer-location"
+            >
+              {t('location')}
+              <input
+                id="referrer-location"
+                name="location"
+                required
+                maxLength={120}
+                placeholder={t('locationPlaceholder')}
+                disabled={isPending}
+                className={fieldClassName}
+              />
+            </label>
 
-        <label className="flex flex-col gap-2 text-sm font-semibold" htmlFor="referrer-location">
-          {t('location')}
-          <input
-            id="referrer-location"
-            name="location"
-            required
-            maxLength={120}
-            placeholder={t('locationPlaceholder')}
-            disabled={isPending}
-            className={fieldClassName}
-          />
-        </label>
+            <label
+              className="flex flex-col gap-2 text-sm font-semibold"
+              htmlFor="referrer-timeline"
+            >
+              {t('timeline')}
+              <select
+                id="referrer-timeline"
+                name="timeline"
+                required
+                defaultValue=""
+                disabled={isPending}
+                className={fieldClassName}
+              >
+                <option value="" disabled>
+                  {t('timelinePlaceholder')}
+                </option>
+                <option value="now">{t('timelines.now')}</option>
+                <option value="three-months">{t('timelines.threeMonths')}</option>
+                <option value="six-months">{t('timelines.sixMonths')}</option>
+                <option value="later">{t('timelines.later')}</option>
+                <option value="unknown">{t('timelines.unknown')}</option>
+              </select>
+            </label>
 
-        <label className="flex flex-col gap-2 text-sm font-semibold" htmlFor="referrer-timeline">
-          {t('timeline')}
-          <select
-            id="referrer-timeline"
-            name="timeline"
-            required
-            defaultValue=""
-            disabled={isPending}
-            className={fieldClassName}
-          >
-            <option value="" disabled>
-              {t('timelinePlaceholder')}
-            </option>
-            <option value="now">{t('timelines.now')}</option>
-            <option value="three-months">{t('timelines.threeMonths')}</option>
-            <option value="six-months">{t('timelines.sixMonths')}</option>
-            <option value="later">{t('timelines.later')}</option>
-            <option value="unknown">{t('timelines.unknown')}</option>
-          </select>
-        </label>
-
-        <label
-          className="flex flex-col gap-2 text-sm font-semibold sm:col-span-2"
-          htmlFor="referrer-note"
-        >
-          {t('note')}
-          <textarea
-            id="referrer-note"
-            name="note"
-            rows={4}
-            maxLength={1000}
-            placeholder={t('notePlaceholder')}
-            disabled={isPending}
-            className={`${fieldClassName} min-h-32 resize-y py-3`}
-          />
-          <span className="text-muted-foreground text-xs leading-relaxed font-normal">
-            {t('noOwnerData')}
-          </span>
-        </label>
+            <label
+              className="flex flex-col gap-2 text-sm font-semibold sm:col-span-2"
+              htmlFor="referrer-note"
+            >
+              {t('note')}
+              <textarea
+                id="referrer-note"
+                name="note"
+                rows={4}
+                maxLength={1000}
+                placeholder={t('notePlaceholder')}
+                disabled={isPending}
+                className={`${fieldClassName} min-h-32 resize-y py-3`}
+              />
+              <span className="text-muted-foreground text-xs leading-relaxed font-normal">
+                {t('noOwnerData')}
+              </span>
+            </label>
+          </div>
+        </FormSection>
       </div>
 
       <div className="sr-only" aria-hidden="true">

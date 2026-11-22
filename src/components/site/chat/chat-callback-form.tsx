@@ -121,7 +121,7 @@ export function ChatCallbackForm({ onBack }: { onBack: () => void }) {
         <p className="mt-2 text-sm leading-relaxed text-neutral-700">{t('text')}</p>
 
         <div className="mt-5 space-y-4">
-          <ContactIdentityFields fieldClassName={FIELD} />
+          <ContactIdentityFields />
           <fieldset aria-describedby="chat-callback-reach">
             <legend className="text-sm font-medium">{t('reach')}</legend>
             <p id="chat-callback-reach" className="mt-0.5 text-xs text-neutral-600">

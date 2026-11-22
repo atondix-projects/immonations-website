@@ -112,7 +112,15 @@ export default async function LocationPage({
         ]}
       />
 
-      <PageHero eyebrow={t('eyebrow')} title={location.title} lede={location.lede} />
+      <PageHero
+        eyebrow={t('eyebrow')}
+        title={location.title}
+        lede={location.lede}
+        actions={{
+          primary: { label: t('cta.primary'), href: '/property-valuation' },
+          secondary: { label: t('cta.secondary'), href: '/contact' },
+        }}
+      />
 
       <section className="border-border bg-muted/45 border-y py-10">
         <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">

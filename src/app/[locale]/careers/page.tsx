@@ -18,9 +18,11 @@ import {
   ApplyPanel,
   CommonBenefits,
   JobTiles,
+  positionOptions,
   type ApplyLabels,
   type CommonItem,
 } from '@/components/site/careers/career-blocks'
+import { ApplicationForm } from '@/components/site/careers/application-form'
 
 export const dynamic = 'force-static'
 
@@ -58,6 +60,11 @@ export default async function CareersPage({ params }: { params: Promise<{ locale
   const nav = await getTranslations('Nav')
   const commonItems = t.raw('common.items') as CommonItem[]
   const applyLabels = t.raw('apply') as ApplyLabels
+  const form = await getTranslations('ApplicationForm')
+  const positions = positionOptions(
+    (id) => (t.raw(`jobs.${id}`) as JobCopy).title,
+    form('initiative'),
+  )
   const jobs = JOBS.map((record) => {
     const copy = t.raw(`jobs.${record.id}`) as JobCopy
     return { record, locale, title: copy.title, area: copy.area, teaser: copy.teaser }
@@ -71,7 +78,12 @@ export default async function CareersPage({ params }: { params: Promise<{ locale
           { name: t('eyebrow'), url: `${SITE.url}/${locale}${localizePath('/careers', locale)}` },
         ])}
       />
-      <PageHero eyebrow={t('eyebrow')} title={t('title')} lede={t('lede')} />
+      <PageHero
+        eyebrow={t('eyebrow')}
+        title={t('title')}
+        lede={t('lede')}
+        actions={{ primary: { label: t('cta.primaryLabel'), href: '/contact' } }}
+      />
 
       <section className="border-border bg-muted/45 border-y py-10">
         <div className={CONTAINER}>
@@ -97,7 +109,9 @@ export default async function CareersPage({ params }: { params: Promise<{ locale
         />
       </div>
 
-      <ApplyPanel labels={applyLabels} subject={t('apply.generalSubject')} />
+      <ApplyPanel labels={applyLabels}>
+        <ApplicationForm positions={positions} defaultPosition="initiative" />
+      </ApplyPanel>
 
       <section className="py-16 md:py-20">
         <div className={CONTAINER}>

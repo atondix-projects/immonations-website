@@ -5,10 +5,19 @@ import { leadSourceLines } from './lead-source'
 
 export type { LeadRow as LeadMailRow, LeadSection as LeadMailSection } from './lead-presentation'
 
+export type LeadMailAttachment = {
+  readonly filename: string
+  readonly content: Uint8Array
+  readonly contentType: 'application/pdf'
+}
+
 export type LeadMail = {
   readonly to: string
   readonly subject: string
   readonly text: string
+  /** Antwortadresse, z. B. die geprüfte E-Mail-Adresse eines Bewerbers. */
+  readonly replyTo?: string
+  readonly attachments?: readonly LeadMailAttachment[]
 }
 
 export const SMTP_MAILBOX = /^[^\s<>@,;:"\\()[\]]+@[^\s<>@,;:"\\()[\]]+\.[^\s<>@,;:"\\()[\]]+$/
@@ -26,16 +35,22 @@ export function leadAuditMailRecipient(env: NodeJS.ProcessEnv = process.env): st
   return configuredMailbox(env.LEAD_AUDIT_MAIL_TO)
 }
 
+/**
+ * Billing notice to Atondix: references only, never the visitor data. `recordId` is `null`
+ * for requests that deliberately do not go to onOffice (applications).
+ */
 export function buildLeadNotice(input: {
   to: string
-  recordId: string
+  recordId: string | null
   requestNumber: string
 }): LeadMail {
   return {
     to: input.to,
     subject: 'Neue Website-Anfrage',
     text: [
-      `onOffice-Datensatznummer: ${input.recordId}`,
+      input.recordId
+        ? `onOffice-Datensatznummer: ${input.recordId}`
+        : 'onOffice-Datensatznummer: keine (Bewerbung, nicht in onOffice)',
       `Website-Anfragenummer: ${input.requestNumber}`,
       'Abrechnungsstatus: offen',
       '',

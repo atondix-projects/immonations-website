@@ -23,7 +23,6 @@ import type { NavigationHref } from '@/content/navigation'
 import { Link, usePathname } from '@/i18n/navigation'
 import { routing, type Locale } from '@/i18n/routing'
 import { SITE } from '@/lib/seo/site'
-import { useDragDismiss } from '@/lib/use-drag-dismiss'
 import { useSwipe } from '@/lib/use-swipe'
 import { cn } from '@/lib/utils'
 import { FeaturedLink, MENU_FOCUS as FOCUS, MenuSection } from './mobile-menu-sections'
@@ -57,7 +56,8 @@ const groupLinks = (group: MobileNavigationGroup) => [
 ]
 
 /**
- * Bottom sheet with a two-level, app-style navigation stack. Level 1 lists the four groups with
+ * Drawer from the right (opened by the header's menu button) with a two-level, app-style
+ * navigation stack. Level 1 lists the four groups with
  * a one-line preview; level 2 opens one group as a featured card plus short labelled sections
  * (see `src/content/mobile-navigation.ts`), so no group reads as one long undifferentiated list.
  */
@@ -104,13 +104,6 @@ export function MobileMenuSheet({
   }, [activeId])
 
   const swipe = useSwipe({ onPrev: back, onNext: () => undefined })
-  const drag = useDragDismiss({ sheetSelector: '[data-slot="sheet-content"]', onDismiss: close })
-  const resetDrag = drag.reset
-
-  // Reopened mid-close, the sheet node is reused: clear the offset a dismissing drag left on it.
-  useEffect(() => {
-    if (open) resetDrag()
-  }, [open, resetDrag])
 
   return (
     <Sheet
@@ -134,22 +127,18 @@ export function MobileMenuSheet({
     >
       <SheetContent
         data-mobile-menu
-        side="bottom"
+        side="right"
         showCloseButton={false}
-        className="max-h-[85dvh] gap-0 rounded-t-3xl border-t p-0 duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-[side=bottom]:data-ending-style:translate-y-full data-[side=bottom]:data-starting-style:translate-y-full motion-reduce:data-[side=bottom]:data-ending-style:translate-y-0 motion-reduce:data-[side=bottom]:data-starting-style:translate-y-0"
+        className="gap-0 p-0 duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-[side=right]:w-[min(26rem,100%)] data-[side=right]:data-ending-style:translate-x-full data-[side=right]:data-starting-style:translate-x-full motion-reduce:data-[side=right]:data-ending-style:translate-x-0 motion-reduce:data-[side=right]:data-starting-style:translate-x-0"
       >
-        {/* Grab zone: handle and title row pull the sheet down to close it. */}
+        {/* Title row at the header's height, so the close button sits where the menu button was. */}
         <div
-          data-menu-grab
-          {...drag.handlers}
           className={cn(
             'shrink-0 border-b transition-colors duration-200',
             scrolled ? 'border-border/70' : 'border-transparent',
-            drag.className,
           )}
         >
-          <div aria-hidden className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-neutral-300" />
-          <div className="relative flex h-14 items-center pr-2 pl-5">
+          <div className="relative flex h-[68px] items-center pr-2 pl-5">
             {active ? (
               <button
                 ref={backRef}
@@ -190,10 +179,7 @@ export function MobileMenuSheet({
             </button>
           </div>
         </div>
-        <nav
-          aria-label={t('menu')}
-          className="relative min-h-[min(31rem,64dvh)] flex-1 overflow-hidden"
-        >
+        <nav aria-label={t('menu')} className="relative flex-1 overflow-hidden">
           {/* Level 1 */}
           <div
             ref={listRef}

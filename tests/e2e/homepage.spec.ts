@@ -141,7 +141,7 @@ test('homepage hero keeps the valuation entry in view without horizontal overflo
   }
 })
 
-test('homepage hero film loops silently and can be paused', async ({ page }) => {
+test('homepage hero film loops silently as a blurred backdrop', async ({ page }) => {
   await page.goto('/de')
 
   const film = page.locator('[data-home-hero-story] [data-hero-film]')
@@ -156,12 +156,8 @@ test('homepage hero film loops silently and can be paused', async ({ page }) => 
   await expect(video).toHaveJSProperty('muted', true)
   await expect(video).toHaveJSProperty('loop', true)
   await expect.poll(isPaused).toBe(false)
-
-  // WCAG 2.2.2: a visible control stops the loop, and starts it again.
-  await film.getByRole('button', { name: 'Hintergrundfilm anhalten' }).click()
-  await expect.poll(isPaused).toBe(true)
-  await film.getByRole('button', { name: 'Hintergrundfilm abspielen' }).click()
-  await expect.poll(isPaused).toBe(false)
+  // Pure backdrop: no control of its own.
+  await expect(film.getByRole('button')).toHaveCount(0)
 })
 
 test('homepage hero film stays a still for visitors who save data', async ({ page }) => {
@@ -239,7 +235,7 @@ test('corner dock is one help button that reveals the assistant and back-to-top'
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
 })
 
-test.describe('action bar on touch screens', () => {
+test.describe('mobile dock on touch screens', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } })
 
   test('help opens the assistant overview with the tour; the corner dock is desktop only', async ({
@@ -248,9 +244,11 @@ test.describe('action bar on touch screens', () => {
     await page.goto('/de')
     await page.getByRole('button', { name: 'Nur notwendige' }).click()
     await expect(page.locator('[data-corner-dock]')).toHaveCount(0)
-    const bar = page.getByRole('navigation', { name: 'Schnellzugriff' })
+    const dock = page.locator('[data-mobile-dock]')
 
-    await bar.getByRole('button', { name: 'Hilfe', exact: true }).tap()
+    // Help fans out; the tour bubble opens the assistant overview with the video.
+    await dock.getByRole('button', { name: 'Hilfe öffnen' }).tap()
+    await dock.getByRole('button', { name: 'Website-Tour ansehen' }).tap()
     const chat = page.getByRole('dialog', { name: 'Immonation KI-Assistent' })
     await expect(chat).toBeVisible()
     // The overview carries the website tour; the conversation starts from there.

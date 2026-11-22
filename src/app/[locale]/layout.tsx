@@ -14,7 +14,8 @@ import { MainNavStatic } from '@/components/site/main-nav-static'
 import { SiteFooter } from '@/components/site/site-footer'
 import { CookieNotice } from '@/components/site/consent/cookie-notice'
 import { DesktopCornerDock } from '@/components/site/corner-dock/desktop-corner-dock'
-import { ActionBar } from '@/components/site/mobile-shell/action-bar'
+import { MobileDockGate } from '@/components/site/mobile-shell/mobile-dock-gate'
+import { SamePageScroll } from '@/components/site/same-page-scroll'
 import '../globals.css'
 
 const geistMono = Geist_Mono({
@@ -110,6 +111,7 @@ export default async function LocaleLayout({
           </a>
           {/* Fixed UI must not wait for the long page body to finish parsing. */}
           <CookieNotice />
+          <SamePageScroll />
           <SiteHeader navFallback={<MainNavStatic />} />
           <main
             id="main-content"
@@ -119,12 +121,7 @@ export default async function LocaleLayout({
             {children}
           </main>
           <SiteFooter />
-          {/* Keeps the footer's last line clear of the fixed action bar (below lg only). */}
-          <div
-            aria-hidden
-            className="bg-surface-dark h-action-bar pb-safe-bottom box-content lg:hidden"
-          />
-          <ActionBar />
+          <MobileDockGate />
           <DesktopCornerDock />
         </NextIntlClientProvider>
       </body>

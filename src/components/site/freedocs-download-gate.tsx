@@ -177,7 +177,7 @@ export function FreedocsDownloadGate({
 
         {unlocked ? null : (
           <label
-            className="text-muted-foreground mt-5 flex items-start gap-3 text-xs leading-relaxed"
+            className="text-muted-foreground border-border mt-6 flex items-start gap-3 border-t pt-5 text-xs leading-relaxed"
             htmlFor={consentId}
           >
             <input

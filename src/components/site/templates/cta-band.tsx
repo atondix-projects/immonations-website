@@ -1,13 +1,10 @@
-import type { ComponentProps } from 'react'
-import { Link } from '@/i18n/navigation'
-
-type LinkHref = ComponentProps<typeof Link>['href']
+import { CtaActions, type CtaAction } from './cta-actions'
 
 export type CtaBandProps = {
   title: string
   text?: string
-  primary: { label: string; href: LinkHref }
-  secondary?: { label: string; href: LinkHref }
+  primary: CtaAction
+  secondary?: CtaAction
 }
 
 /** Closing conversion band on the normal page ground, separate from the dark footer. */
@@ -23,22 +20,7 @@ export function CtaBand({ title, text, primary, secondary }: CtaBandProps) {
             <p className="text-muted-foreground max-w-[56ch] text-[17px] leading-[1.7]">{text}</p>
           ) : null}
         </div>
-        <div className="flex flex-wrap gap-4">
-          {secondary ? (
-            <Link
-              href={secondary.href}
-              className="border-brand-700 text-brand-800 hover:bg-brand-100 inline-flex min-h-12 items-center justify-center border px-7 py-3 text-sm font-semibold transition-colors active:translate-y-px"
-            >
-              {secondary.label}
-            </Link>
-          ) : null}
-          <Link
-            href={primary.href}
-            className="bg-brand-600 hover:bg-brand-700 inline-flex min-h-12 items-center justify-center px-7 py-3 text-sm font-semibold text-white transition-colors active:translate-y-px"
-          >
-            {primary.label}
-          </Link>
-        </div>
+        <CtaActions primary={primary} secondary={secondary} />
       </div>
     </section>
   )

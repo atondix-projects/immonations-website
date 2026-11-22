@@ -1,12 +1,13 @@
 'use client'
 
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { AlertCircle, Send } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import {
   ContactIdentityFields,
   contactIdentityFormData,
 } from '@/components/site/contact/contact-identity-fields'
+import { FormSection } from '@/components/site/forms/form-section'
 import {
   SEARCH_CITY_KEYS,
   SEARCH_FINANCING_KEYS,
@@ -25,28 +26,6 @@ const INPUT =
   'border-input focus:border-brand-700 min-h-12 w-full border bg-white px-4 text-base outline-none'
 const CHIP =
   'border-input has-[:checked]:border-brand-700 has-[:checked]:bg-brand-50 has-[:focus-visible]:outline-brand-700 flex min-h-12 cursor-pointer items-center gap-3 border bg-white px-4 text-sm font-medium has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2'
-
-function Step({
-  number,
-  legend,
-  children,
-}: {
-  number: number
-  legend: string
-  children: ReactNode
-}) {
-  return (
-    <fieldset className="border-border border-t pt-7">
-      <legend className="flex items-center gap-3 font-serif text-xl font-medium">
-        <span className="bg-brand-700 inline-flex size-7 items-center justify-center font-sans text-xs font-semibold text-white">
-          {number}
-        </span>
-        {legend}
-      </legend>
-      <div className="mt-5">{children}</div>
-    </fieldset>
-  )
-}
 
 export function SearchRequestForm() {
   const t = useTranslations('SearchRequestForm')
@@ -119,7 +98,7 @@ export function SearchRequestForm() {
         <p className="text-muted-foreground mt-3 text-sm leading-relaxed">{t('text')}</p>
       </div>
 
-      <Step number={1} legend={t('propertyType.legend')}>
+      <FormSection number={1} legend={t('propertyType.legend')}>
         <div className="grid gap-3 sm:grid-cols-2">
           {SEARCH_PROPERTY_TYPE_KEYS.map((key) => (
             <label key={key} className={CHIP}>
@@ -133,9 +112,9 @@ export function SearchRequestForm() {
             </label>
           ))}
         </div>
-      </Step>
+      </FormSection>
 
-      <Step number={2} legend={t('location.legend')}>
+      <FormSection number={2} legend={t('location.legend')}>
         <div className="grid gap-3 sm:grid-cols-3">
           {SEARCH_CITY_KEYS.map((key) => (
             <label key={key} className={CHIP}>
@@ -158,9 +137,9 @@ export function SearchRequestForm() {
             className={INPUT}
           />
         </label>
-      </Step>
+      </FormSection>
 
-      <Step number={3} legend={t('size.legend')}>
+      <FormSection number={3} legend={t('size.legend')}>
         <div className="grid gap-5 sm:grid-cols-3">
           <label className="flex flex-col gap-2 text-sm font-semibold">
             {t('size.budget')}
@@ -202,9 +181,9 @@ export function SearchRequestForm() {
           </label>
         </div>
         <p className="text-muted-foreground mt-3 text-xs leading-relaxed">{t('size.hint')}</p>
-      </Step>
+      </FormSection>
 
-      <Step number={4} legend={t('usage.legend')}>
+      <FormSection number={4} legend={t('usage.legend')}>
         <div className="grid gap-3 sm:grid-cols-3">
           {SEARCH_USAGE_KEYS.map((key, index) => (
             <label key={key} className={CHIP}>
@@ -230,16 +209,16 @@ export function SearchRequestForm() {
             ))}
           </select>
         </label>
-      </Step>
+      </FormSection>
 
-      <Step number={5} legend={t('contact.legend')}>
+      <FormSection number={5} legend={t('contact.legend')}>
         <div className="grid gap-5 sm:grid-cols-2">
-          <ContactIdentityFields className="sm:col-span-2" fieldClassName={INPUT} />
+          <ContactIdentityFields className="sm:col-span-2" />
           <label className="flex flex-col gap-2 text-sm font-semibold">
             {t('contact.email')}
             <input name="email" required type="email" autoComplete="email" className={INPUT} />
           </label>
-          <label className="flex flex-col gap-2 text-sm font-semibold sm:col-span-2">
+          <label className="flex flex-col gap-2 text-sm font-semibold">
             {t('contact.phone')}
             <input name="phone" type="tel" autoComplete="tel" className={INPUT} />
           </label>
@@ -254,7 +233,7 @@ export function SearchRequestForm() {
             />
           </label>
         </div>
-      </Step>
+      </FormSection>
 
       <input
         name="website"

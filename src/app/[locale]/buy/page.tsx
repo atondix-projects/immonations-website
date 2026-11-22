@@ -19,11 +19,11 @@ import { JsonLd } from '@/components/site/json-ld'
 import { breadcrumbList, service } from '@/lib/seo/jsonld'
 import { localizePath } from '@/lib/seo/routes'
 import { SITE } from '@/lib/seo/site'
-import { Hero } from '@/components/site/home/hero'
+import { PageHero } from '@/components/site/templates/page-hero'
 import { ReferenceProofRail } from '@/components/site/references/reference-proof-rail'
 import { OnOfficeImage } from '@/components/site/properties/onoffice-image'
 import { listReferencesForListing } from '@/lib/content/references'
-import { createOnOfficeProvider } from '@/lib/onoffice/provider'
+import { loadEstateListings } from '@/lib/onoffice/listings'
 import type { EstateListing } from '@/lib/onoffice/types'
 import { estateDisplayTitle, estateTypeKey } from '@/lib/onoffice/presentation'
 
@@ -102,16 +102,12 @@ export default async function BuyPage({ params }: { params: Promise<{ locale: st
   setRequestLocale(locale)
 
   const t = await getTranslations('Home.buy')
+  const tHero = await getTranslations('Home.hero')
   const tNav = await getTranslations('Nav')
   const tListing = await getTranslations('PropertyListing')
-  const provider = createOnOfficeProvider()
-  let providerFailed = false
-  const listings = provider
-    ? await provider.listEstates().catch(() => {
-        providerFailed = true
-        return []
-      })
-    : []
+  const { status: listingStatus, listings } = await loadEstateListings()
+  const providerFailed = listingStatus === 'error'
+  const providerConfigured = listingStatus !== 'not-configured'
   const priceLabel = tListing('purchasePrice')
   const buyPath = localizePath('/buy', locale)
   const pageUrl = `${SITE.url}/${locale}${buyPath}`
@@ -147,13 +143,17 @@ export default async function BuyPage({ params }: { params: Promise<{ locale: st
         ]}
       />
 
-      <Hero mode="buyer" />
+      <PageHero
+        eyebrow={tHero('buyer.eyebrow')}
+        title={tHero('buyer.title')}
+        lede={tHero('buyer.subtitle')}
+      />
 
       <section className="bg-surface-dark border-y border-white/10 py-10 text-white">
         <div className={`${CONTAINER} flex flex-wrap items-center justify-between gap-5`}>
           <div className="flex items-center gap-3 text-sm text-neutral-200">
             <Info className="text-brand-300 size-4" aria-hidden="true" />
-            {provider ? t('providerNotice') : t('providerNotConfigured')}
+            {providerConfigured ? t('providerNotice') : t('providerNotConfigured')}
           </div>
           <span className="font-mono text-xs text-neutral-400">
             {t('liveCount', { count: listings.length })}
@@ -180,7 +180,7 @@ export default async function BuyPage({ params }: { params: Promise<{ locale: st
             </Link>
           </div>
 
-          {providerFailed || !provider ? (
+          {providerFailed || !providerConfigured ? (
             <div
               data-estate-state={providerFailed ? 'error' : 'not-configured'}
               className="border-border bg-muted/45 border p-7 md:p-10"

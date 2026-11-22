@@ -69,7 +69,7 @@ export function HandbookRequestForm() {
       <p className="text-muted-foreground mt-3 text-sm leading-relaxed">{t('text')}</p>
 
       <div className="mt-7 grid grid-cols-1 gap-5">
-        <ContactIdentityFields fieldClassName="focus:ring-brand-500/20 focus:ring-[3px]" />
+        <ContactIdentityFields />
         <label className="flex flex-col gap-2 text-sm font-semibold" htmlFor="handbook-email">
           {t('email')}
           <input
@@ -111,7 +111,7 @@ export function HandbookRequestForm() {
       />
 
       <label
-        className="text-muted-foreground mt-6 flex items-start gap-3 text-xs leading-relaxed"
+        className="text-muted-foreground border-border mt-6 flex items-start gap-3 border-t pt-5 text-xs leading-relaxed"
         htmlFor="handbook-consent"
       >
         <input

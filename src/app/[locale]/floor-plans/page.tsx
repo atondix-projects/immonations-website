@@ -5,6 +5,7 @@ import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { JsonLd } from '@/components/site/json-ld'
+import { FILL_LAST_SM2_THEN_ONE_ROW } from '@/components/site/templates/card-grid'
 import { CtaBand } from '@/components/site/templates/cta-band'
 import { FaqSection, type FaqItem } from '@/components/site/templates/faq-section'
 import { PageHero } from '@/components/site/templates/page-hero'
@@ -192,7 +193,15 @@ export default async function FloorPlansPage({ params }: { params: Promise<{ loc
         ]}
       />
 
-      <PageHero eyebrow={t('hero.eyebrow')} title={t('hero.title')} lede={t('hero.lede')} />
+      <PageHero
+        eyebrow={t('hero.eyebrow')}
+        title={t('hero.title')}
+        lede={t('hero.lede')}
+        actions={{
+          primary: { label: t('cta.primary'), href: '/property-valuation' },
+          secondary: { label: t('cta.secondary'), href: '/contact' },
+        }}
+      />
 
       <section className="border-border bg-muted/45 border-y py-10 md:py-12">
         <div className={CONTAINER}>
@@ -402,7 +411,13 @@ export default async function FloorPlansPage({ params }: { params: Promise<{ loc
 
           <ol className="mt-12 grid gap-px bg-neutral-950/10 sm:grid-cols-2 lg:grid-cols-5">
             {processSteps.map((step) => (
-              <li key={step.num} className="bg-background flex flex-col p-6 lg:min-h-[260px]">
+              <li
+                key={step.num}
+                className={cn(
+                  'bg-background flex flex-col p-6 lg:min-h-[260px]',
+                  FILL_LAST_SM2_THEN_ONE_ROW,
+                )}
+              >
                 <span className="border-brand-600 text-brand-700 flex size-9 items-center justify-center border font-mono text-sm tabular-nums">
                   {step.num}
                 </span>

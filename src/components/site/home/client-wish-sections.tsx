@@ -24,6 +24,7 @@ import { getTranslations } from 'next-intl/server'
 import { connection } from 'next/server'
 import { AskChatForm } from '@/components/site/chat/open-chat-button'
 import { AtlasTeaserPanel } from '@/components/site/price-atlas/atlas-teaser-panel'
+import { FILL_LAST_SM2_THEN_ONE_ROW } from '@/components/site/templates/card-grid'
 import { FaqSection } from '@/components/site/templates/faq-section'
 import { GuideLink } from '@/components/site/guides/guide-link'
 import { VideoDialog, type VideoCaptionTrack } from '@/components/site/video-dialog'
@@ -32,7 +33,7 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { toFaqSectionItems, selectFaqsForPage } from '@/lib/content/faqs'
 import { listLocations } from '@/lib/content/locations'
-import { createOnOfficeProvider } from '@/lib/onoffice/provider'
+import { loadEstateListings } from '@/lib/onoffice/listings'
 import { listBellVideos } from '@/lib/content/bell-videos'
 import { listSellerGuides } from '@/lib/content/seller-guides'
 import { cn } from '@/lib/utils'
@@ -479,7 +480,7 @@ export async function RegionPreview({ locale }: { locale: Locale }) {
         />
         <ul className="grid gap-px bg-neutral-900/10 sm:grid-cols-2 lg:grid-cols-5">
           {locations.map((location) => (
-            <li key={location.slug} className="bg-background">
+            <li key={location.slug} className={cn('bg-background', FILL_LAST_SM2_THEN_ONE_ROW)}>
               <Link
                 href={{ pathname: '/locations/[slug]', params: { slug: location.slug } }}
                 className="group hover:bg-muted/55 flex h-full min-h-72 flex-col p-7 transition-colors"
@@ -516,8 +517,8 @@ export async function CurrentProperties({
 }) {
   await connection()
   const t = await getTranslations('Home.clientSections.properties')
-  const provider = createOnOfficeProvider()
-  const listings = provider ? (await provider.listEstates().catch(() => [])).slice(0, 3) : []
+  const { status, listings: allListings } = await loadEstateListings()
+  const listings = allListings.slice(0, 3)
   const priceFormatter = new Intl.NumberFormat(locale === 'de' ? 'de-DE' : 'en-US', {
     style: 'currency',
     currency: 'EUR',
@@ -545,10 +546,15 @@ export async function CurrentProperties({
           </Link>
         </div>
         {listings.length === 0 ? (
-          <div data-home-estate-state="empty" className="border-border bg-background border p-7">
-            <p className="font-serif text-2xl font-medium">{t('emptyTitle')}</p>
+          <div
+            data-home-estate-state={status === 'live' ? 'empty' : status}
+            className="border-border bg-background border p-7"
+          >
+            <p className="font-serif text-2xl font-medium">
+              {status === 'live' ? t('emptyTitle') : t('unavailableTitle')}
+            </p>
             <p className="text-muted-foreground mt-2 max-w-[62ch] text-sm leading-relaxed">
-              {t('emptyText')}
+              {status === 'live' ? t('emptyText') : t('unavailableText')}
             </p>
           </div>
         ) : (

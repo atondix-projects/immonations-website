@@ -1,25 +1,14 @@
 'use client'
 
-import {
-  lazy,
-  Suspense,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type RefObject,
-} from 'react'
+import { lazy, Suspense, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import { motion, useMotionValue } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { ImmonationMark } from '@/components/site/brand/immonation-mark'
 import { ValuationEntryBar } from '@/components/site/valuation/valuation-entry-bar'
 import { useMediaQuery } from '@/lib/use-media-query'
-import { DESKTOP_QUERY, HERO_PIN_QUERY } from '@/lib/viewport'
-import { backdropStyle, useHeroBackdrop, type HeroBackdrop } from './hero-backdrop'
+import { DESKTOP_QUERY } from '@/lib/viewport'
 import { HeroFilm } from './hero-film'
 import { HeroHouse } from './hero-house'
-import { DockedHouse } from './hero-house-dock'
 import { HeroScrollHint } from './hero-scroll-hint'
 import { HeroSealStrip } from './hero-seal-strip'
 import type { HeroPhase } from './hero-phase'
@@ -33,61 +22,34 @@ const HeroScrollHouse = lazy(() =>
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 // Capped by the height left under the header, so short screens keep air above and below.
 const HOUSE_CLASS = 'mx-auto w-full max-w-[min(72svh,calc((100svh-12rem)*1.09))]'
-// From lg: a 4:5 panel as wide as the column, capped so its height fits under the header
-// with room for the scroll cue (0.8 = width per height). Below lg: the whole hero.
+// From lg: a 4:5 box for the house, as wide as the column, capped so its height fits under
+// the header with room for the scroll cue (0.8 = width per height). Below lg: no house.
 const STAGE_CLASS =
-  'max-lg:absolute max-lg:inset-0 lg:relative lg:order-last lg:mx-auto lg:flex lg:aspect-[4/5] lg:w-full lg:max-w-[max(18rem,calc((100svh-var(--header-height)-8.5rem)*0.8))] lg:items-center lg:justify-center'
-// Below lg the poster spans the viewport but lies under a 72–95 % scrim: two thirds of the
-// viewport width is all the detail that survives, and it keeps the phone download small.
-const FILM_SIZES = '(min-width: 64rem) 34rem, 66vw'
+  'hidden lg:relative lg:order-last lg:mx-auto lg:flex lg:aspect-[4/5] lg:w-full lg:max-w-[max(18rem,calc((100svh-var(--header-height)-8.5rem)*0.8))] lg:items-center lg:justify-center'
 /**
- * Pause control, kept clear of whatever covers the hero's lower right (consent notice,
- * corner dock, mobile tab bar): below lg at the right end of the eyebrow row, which leaves
- * room for it (`max-lg:pr-14`); from lg in the panel's lower left, beside the house.
+ * The film fills the hero, but never wider than 100rem: the portrait source has to cover
+ * a landscape box, and every px of width crops more off its top and bottom. 100rem stays
+ * clearly wider than the 1320 px content column; beyond it the sides fade into the
+ * section ground.
  */
-const FILM_CONTROL_CLASS =
-  'top-[calc(var(--header-height)+2.5rem)] right-3 lg:top-auto lg:right-auto lg:bottom-3 lg:left-3'
+const FILM_CLASS =
+  'absolute inset-y-0 left-1/2 w-full max-w-[100rem] -translate-x-1/2 min-[102rem]:[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]'
+// Blurred and under a 60–95 % scrim: the 720 px source is all the detail that survives.
+const FILM_SIZES = '(min-width: 100rem) 100rem, 100vw'
 /**
- * Darkening above the film below lg, where white text sits on it: 72 % of surface-dark is
+ * Darkening above the film, where white text sits on it. Below lg 72 % of surface-dark is
  * the floor everywhere (white keeps at least 6:1 even on a pure white frame) and it closes
- * towards the foot, where the seals stand. From lg the house story's veil takes over.
+ * towards the foot, where the seals stand. From lg it is darkest behind the text column
+ * and opens towards the house.
  */
 const FILM_SCRIM_CLASS =
-  'max-lg:from-surface-dark/72 max-lg:to-surface-dark/95 max-lg:bg-gradient-to-b max-lg:from-45%'
+  'from-surface-dark/72 to-surface-dark/95 bg-gradient-to-b from-45% lg:from-surface-dark/82 lg:to-surface-dark/62 lg:bg-gradient-to-r lg:from-35%'
 
-/**
- * A house at a fixed point of the story: the finished one, or the logo before the build —
- * docked in the corner when the story pins, so the scroll layer takes over without a jump.
- */
-function StaticHouse({
-  built,
-  docked,
-  stageRef,
-  heroRef,
-  backdrop,
-}: {
-  built: boolean
-  docked: boolean
-  stageRef: RefObject<HTMLElement | null>
-  heroRef: RefObject<HTMLElement | null>
-  backdrop: HeroBackdrop
-}) {
-  const house = useMotionValue(built ? 1 : 0)
-  const dock = useMotionValue(docked ? 0 : 1)
-  useEffect(() => house.set(built ? 1 : 0), [built, house])
-  useEffect(() => dock.set(docked ? 0 : 1), [docked, dock])
-  return (
-    <DockedHouse
-      dock={dock}
-      house={house}
-      stageRef={stageRef}
-      heroRef={heroRef}
-      backdrop={backdrop}
-      className={HOUSE_CLASS}
-    >
-      <HeroHouse progress={house} idPrefix="home-hero" className="w-full" />
-    </DockedHouse>
-  )
+/** A house at a fixed point of the build: the finished one, or the logo frame. */
+function StaticHouse({ built }: { built: boolean }) {
+  const progress = useMotionValue(built ? 1 : 0)
+  useEffect(() => progress.set(built ? 1 : 0), [built, progress])
+  return <HeroHouse progress={progress} idPrefix="home-hero" className={HOUSE_CLASS} />
 }
 
 function subscribeToReducedMotion(onChange: () => void) {
@@ -102,12 +64,11 @@ function getReducedMotionPreference() {
 
 /**
  * Homepage hero: headline, one line of context and the valuation entry on the left, the
- * house on the right. Pinned, the mark waits small in the film panel's corner, the scroll
- * brings it to the centre and builds the house from it; the intro video lives in the
+ * house on the right. Pinned, the scroll builds the house; the intro video lives in the
  * site-tour button in the corner instead of competing with the form here.
  *
- * The silent property film is the ground the story plays on: from `lg` a 4:5 panel behind
- * the house, below `lg` the whole hero behind the text (no house there).
+ * The silent property film, softly blurred and darkened, is the ground the whole hero
+ * plays on (no house below `lg`).
  */
 export function HomeHeroStory() {
   const t = useTranslations('Home.hero')
@@ -121,12 +82,8 @@ export function HomeHeroStory() {
     () => false,
   )
   const [phase, setPhase] = useState<HeroPhase>('logo')
-  // The film's picture layer: the house story moves, blurs and darkens it from lg.
-  const backdrop = useHeroBackdrop()
-  const filmLayerStyle = backdropStyle(backdrop)
 
   const isDesktop = useMediaQuery(DESKTOP_QUERY)
-  const pinned = useMediaQuery(HERO_PIN_QUERY) === true
   // Below lg (or with reduced motion) the house is simply finished: no scroll subscription.
   const scrollDriven = isDesktop === true && !reduceMotion
   // Server and phones render the finished house; only the lazy desktop layer starts unbuilt.
@@ -139,7 +96,7 @@ export function HomeHeroStory() {
     <section
       ref={sectionRef}
       aria-labelledby={titleId}
-      className="bg-surface-dark hero-pin:h-[220svh] relative -mt-[var(--header-height)]"
+      className="bg-surface-dark hero-pin:h-[180svh] relative -mt-[var(--header-height)]"
       data-home-hero-story
       data-hero-phase={builtHouse ? 'house' : phase}
     >
@@ -147,6 +104,14 @@ export function HomeHeroStory() {
         ref={pinRef}
         className="hero-pin:sticky hero-pin:top-0 hero-pin:h-svh relative overflow-hidden"
       >
+        {/* The film sits outside the rise-in so the poster paints with the first frame
+            instead of waiting for hydration. */}
+        <HeroFilm
+          reduceMotion={reduceMotion}
+          sizes={FILM_SIZES}
+          className={FILM_CLASS}
+          scrimClassName={FILM_SCRIM_CLASS}
+        />
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="from-brand-800/40 absolute inset-0 bg-gradient-to-tr via-transparent to-transparent opacity-70" />
           {/* Kopf-Scrim: sichert Kontrast für den transparenten Header. */}
@@ -154,70 +119,34 @@ export function HomeHeroStory() {
         </div>
 
         <div className="relative mx-auto grid h-full w-full max-w-[1320px] content-center items-center gap-x-16 gap-y-12 px-6 pt-[calc(var(--header-height)+2.75rem)] pb-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:px-10 lg:pb-12">
-          {/* Stage. Below lg it is the whole hero, film only; from lg the 4:5 film panel the
-              house builds in front of. The film sits outside the rise-in so the poster
-              paints with the first frame instead of waiting for hydration. First in the
-              DOM, so the pause control is reached before the form; `lg:order-last` puts
-              the panel in the right-hand column. */}
+          {/* The house, from lg; `lg:order-last` puts it in the right-hand column. */}
           <div ref={stageRef} className={STAGE_CLASS}>
-            <HeroFilm
-              reduceMotion={reduceMotion}
-              labels={{ pause: t('film.pause'), play: t('film.play') }}
-              sizes={FILM_SIZES}
-              className="absolute inset-0"
-              scrimClassName={FILM_SCRIM_CLASS}
-              controlClassName={FILM_CONTROL_CLASS}
-              layerStyle={filmLayerStyle}
-              veil={backdrop.veil}
-            />
-            {/* Kopf-Scrim wie oben, hier über dem Film: Kontrast für den transparenten Header. */}
-            <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/50 to-transparent lg:hidden"
-              aria-hidden="true"
-            />
             {isDesktop === false ? null : (
               <motion.div
                 className="relative hidden w-full lg:block"
                 {...getRise(reduceMotion, STAGE_DELAYS.eyebrow)}
               >
                 {scrollDriven ? (
-                  <Suspense
-                    fallback={
-                      <StaticHouse
-                        built={false}
-                        docked={pinned}
-                        stageRef={stageRef}
-                        heroRef={pinRef}
-                        backdrop={backdrop}
-                      />
-                    }
-                  >
+                  <Suspense fallback={<StaticHouse built={false} />}>
                     <HeroScrollHouse
                       sectionRef={sectionRef}
                       pinRef={pinRef}
                       stageRef={stageRef}
-                      backdrop={backdrop}
                       onPhase={onPhase}
                       className={HOUSE_CLASS}
                     />
                   </Suspense>
                 ) : (
-                  <StaticHouse
-                    built={builtHouse}
-                    docked={false}
-                    stageRef={stageRef}
-                    heroRef={pinRef}
-                    backdrop={backdrop}
-                  />
+                  <StaticHouse built={builtHouse} />
                 )}
               </motion.div>
             )}
           </div>
 
-          {/* Above the film, which fills the hero behind this column below lg. */}
+          {/* Above the film, which fills the hero behind this column. */}
           <div className="relative z-10 flex min-w-0 flex-col gap-10">
             <div className="flex flex-col gap-5">
-              <div className="flex items-center gap-2.5 max-lg:pr-14">
+              <div className="flex items-center gap-2.5">
                 {/* Gleiches CI-Element wie vor den Sektions-Eyebrows — ein Marker sitewide. */}
                 <motion.span
                   className="block"
@@ -251,8 +180,8 @@ export function HomeHeroStory() {
               className="max-w-[600px]"
               {...getRise(reduceMotion, STAGE_DELAYS.ctas, true)}
             >
-              {/* Below lg the film runs behind the bar: near-opaque there, so its small
-                  print keeps AA contrast whatever frame is showing. */}
+              {/* Below lg the scrim is lighter behind the bar: near-opaque there, so its
+                  small print keeps AA contrast whatever frame is showing. */}
               <ValuationEntryBar className="max-lg:bg-surface-dark/90" />
             </motion.div>
             <motion.div className="max-w-[600px]" {...getRise(reduceMotion, STAGE_DELAYS.rating)}>

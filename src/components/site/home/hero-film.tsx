@@ -1,9 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { Pause, Play } from 'lucide-react'
-import { motion, type MotionStyle, type MotionValue } from 'motion/react'
-import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { cn } from '@/lib/utils'
 
 const POSTER_SRC = '/videos/home/hero-film-poster.webp'
@@ -44,47 +42,36 @@ function prefersLessData() {
 
 /**
  * Autoplay can be refused (Low Power Mode, browser policy). That is not an error state:
- * the poster stays, and the play control starts the film from a user gesture instead.
+ * the poster simply stays.
  */
 function play(video: HTMLVideoElement) {
   video.play().catch(() => undefined)
 }
 
-type FilmLabels = { pause: string; play: string }
-
 /**
  * The moving picture. Mounted only while the film may run, so its fade-in starts fresh with
- * every video element; playback state is reported up, where the pause control reads it.
+ * every video element.
  */
-function FilmVideo({
-  videoRef,
-  pausedByVisitorRef,
-  revealed,
-  onReveal,
-  onPlayingChange,
-}: {
-  videoRef: RefObject<HTMLVideoElement | null>
-  pausedByVisitorRef: RefObject<boolean>
-  revealed: boolean
-  onReveal: (revealed: boolean) => void
-  onPlayingChange: (playing: boolean) => void
-}) {
+function FilmVideo() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [revealed, setRevealed] = useState(false)
+
   // Start loading and playing on screen. Without preload, a film that mounts after the
-  // visitor scrolls away stays on the poster. Pause playback off screen and respect manual pauses.
+  // visitor scrolls away stays on the poster. Off screen the film pauses.
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry) return
-        if (!entry.isIntersecting) video.pause()
-        else if (!pausedByVisitorRef.current) play(video)
+        if (entry.isIntersecting) play(video)
+        else video.pause()
       },
       { threshold: VISIBLE_THRESHOLD },
     )
     observer.observe(video)
     return () => observer.disconnect()
-  }, [videoRef, pausedByVisitorRef])
+  }, [])
 
   // Fade in once playback has started and a frame has actually been presented: the poster
   // hands over to moving picture without a flash of empty video, a refused autoplay never
@@ -93,7 +80,7 @@ function FilmVideo({
     const video = videoRef.current
     if (!video) return
     let frameRequest: number | null = null
-    const reveal = () => onReveal(true)
+    const reveal = () => setRevealed(true)
     const onFirstPlaying = () => {
       if (typeof video.requestVideoFrameCallback === 'function') {
         frameRequest = video.requestVideoFrameCallback(reveal)
@@ -105,10 +92,8 @@ function FilmVideo({
     return () => {
       video.removeEventListener('playing', onFirstPlaying)
       if (frameRequest !== null) video.cancelVideoFrameCallback(frameRequest)
-      onReveal(false)
-      onPlayingChange(false)
     }
-  }, [videoRef, onReveal, onPlayingChange])
+  }, [])
 
   return (
     <video
@@ -126,8 +111,6 @@ function FilmVideo({
       preload="none"
       disablePictureInPicture
       disableRemotePlayback
-      onPlaying={() => onPlayingChange(true)}
-      onPause={() => onPlayingChange(false)}
     >
       {FILM_SOURCES.map(({ src, type }) => (
         <source key={type} src={src} type={type} />
@@ -137,44 +120,29 @@ function FilmVideo({
 }
 
 /**
- * Silent background film of the homepage hero. The poster is server-rendered and is the
- * only thing that loads with the page; the video is mounted a moment after the window
- * `load` event and fades in over the poster once it plays. With reduced motion or
- * Save-Data the still is all there is. The visible control pauses the loop (WCAG 2.2.2).
+ * Silent, softly blurred background film of the homepage hero. The poster is
+ * server-rendered and is the only thing that loads with the page; the video is mounted a
+ * moment after the window `load` event and fades in over the poster once it plays. With
+ * reduced motion or Save-Data the still is all there is.
  *
- * Poster, film, scrim and veil form one layer that the caller may move, scale and blur
- * (`layerStyle`); the pause control stays outside it, sharp and where it was.
+ * The picture layer reaches a few px past the container on every side, so the blur's soft
+ * edge never shows; the container clips it.
  *
  * `data-hero-film` reports the outcome: `pending` until the start delay has passed, then
  * `film` or `still`.
  */
 export function HeroFilm({
   reduceMotion,
-  labels,
   sizes,
   className,
   scrimClassName,
-  controlClassName,
-  layerStyle,
-  veil,
 }: {
   reduceMotion: boolean
-  labels: FilmLabels
   sizes: string
   className?: string
   /** Darkening above poster and film; the caller knows what has to stay readable on top. */
   scrimClassName?: string
-  /** Where the pause control sits: a corner the surrounding layout keeps free. */
-  controlClassName?: string
-  /** Transform and filter of the picture layer. */
-  layerStyle?: MotionStyle
-  /** Opacity of a dark veil over the picture from lg, driven by the caller. */
-  veil?: MotionValue<number>
 }) {
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const pausedByVisitorRef = useRef(false)
-  const [playing, setPlaying] = useState(false)
-  const [revealed, setRevealed] = useState(false)
   const pageLoaded = useSyncExternalStore(subscribeToPageLoad, isPageLoaded, () => false)
   const lessData = useSyncExternalStore(subscribeToNothing, prefersLessData, () => false)
   const [armed, setArmed] = useState(false)
@@ -188,60 +156,17 @@ export function HeroFilm({
     return () => window.clearTimeout(timer)
   }, [pageLoaded])
 
-  const togglePlayback = () => {
-    const video = videoRef.current
-    if (!video) return
-    pausedByVisitorRef.current = !video.paused
-    if (video.paused) play(video)
-    else video.pause()
-  }
-
-  const controlLabel = playing ? labels.pause : labels.play
-
   return (
-    <div className={className} data-hero-film={armed ? outcome : 'pending'}>
-      <motion.div className="absolute inset-0 overflow-hidden" style={layerStyle}>
+    <div
+      className={cn('overflow-hidden', className)}
+      data-hero-film={armed ? outcome : 'pending'}
+      aria-hidden="true"
+    >
+      <div className="absolute -inset-4 blur-[3px]">
         <Image src={POSTER_SRC} alt="" fill preload sizes={sizes} className={FOCUS_CLASS} />
-        {showFilm ? (
-          <FilmVideo
-            videoRef={videoRef}
-            pausedByVisitorRef={pausedByVisitorRef}
-            revealed={revealed}
-            onReveal={setRevealed}
-            onPlayingChange={setPlaying}
-          />
-        ) : null}
-        <div
-          className={cn('pointer-events-none absolute inset-0', scrimClassName)}
-          aria-hidden="true"
-        />
-        {veil ? (
-          <motion.div
-            className="bg-surface-dark pointer-events-none absolute inset-0 hidden lg:block"
-            style={{ opacity: veil }}
-            aria-hidden="true"
-          />
-        ) : null}
-      </motion.div>
-      {showFilm ? (
-        <button
-          type="button"
-          onClick={togglePlayback}
-          aria-label={controlLabel}
-          title={controlLabel}
-          className={cn(
-            'absolute z-20 grid size-11 place-items-center border border-white/30 bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white',
-            controlClassName,
-          )}
-          data-hero-film-toggle
-        >
-          {playing ? (
-            <Pause className="size-4" aria-hidden="true" />
-          ) : (
-            <Play className="size-4" aria-hidden="true" />
-          )}
-        </button>
-      ) : null}
+        {showFilm ? <FilmVideo /> : null}
+      </div>
+      <div className={cn('pointer-events-none absolute inset-0', scrimClassName)} />
     </div>
   )
 }

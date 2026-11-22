@@ -1,9 +1,13 @@
-import { ArrowUpRight, Check, Mail, Phone } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { ArrowUpRight, Check, Phone } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { CatalogLocale } from '@/lib/routing/route-catalog'
-import type { JobRecord } from '@/lib/content/jobs'
+import type { JobId, JobRecord } from '@/lib/content/jobs'
+import { applicationPositions, INITIATIVE_POSITION } from '@/lib/careers/application-options'
+import type { PositionOption } from './application-form'
 import { SITE } from '@/lib/seo/site'
 import { CONTAINER, SectionHeader } from '@/components/site/home/section-shell'
+import { FILL_LAST_MD2_XL3, FILL_LAST_SM2_LG3 } from '@/components/site/templates/card-grid'
 import { cn } from '@/lib/utils'
 
 /** `employmentOnly`: gilt nur für Festanstellungen und entfällt bei der Ausbildung. */
@@ -25,7 +29,10 @@ export function CommonBenefits({
         <SectionHeader eyebrow={eyebrow} title={title} />
         <ul className="grid gap-px bg-neutral-900/10 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
-            <li key={item.label} className="bg-background flex gap-3 p-6 md:p-7">
+            <li
+              key={item.label}
+              className={cn('bg-background flex gap-3 p-6 md:p-7', FILL_LAST_SM2_LG3)}
+            >
               <span className="bg-brand-100 text-primary mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full">
                 <Check className="size-4" strokeWidth={2} aria-hidden="true" />
               </span>
@@ -64,7 +71,7 @@ export function JobTiles({
       {jobs.map(({ record, locale, title, area, teaser }) => {
         const filled = record.status === 'filled'
         return (
-          <li key={record.id} className="bg-background flex">
+          <li key={record.id} className={cn('bg-background flex', FILL_LAST_MD2_XL3)}>
             <Link
               href={{ pathname: '/careers/[slug]', params: { slug: record.slugs[locale] } }}
               className={cn(
@@ -100,43 +107,48 @@ export type ApplyLabels = {
   eyebrow: string
   title: string
   text: string
-  emailLabel: string
   phoneLabel: string
 }
 
-/** Bewerbungsweg: Lebenslauf per E-Mail (Betreff mit Stellentitel) oder Anruf. */
-export function ApplyPanel({ labels, subject }: { labels: ApplyLabels; subject: string }) {
-  const mailto = `mailto:${SITE.contact.email}?subject=${encodeURIComponent(subject)}`
-
+/**
+ * Bewerbungsweg: Bewerbungsformular (als `children`) mit Telefon als Alternative. Der Anker
+ * `#bewerbung` ist das Sprungziel der „Jetzt bewerben"-Links.
+ */
+export function ApplyPanel({ labels, children }: { labels: ApplyLabels; children: ReactNode }) {
   return (
     <section id="bewerbung" className="bg-surface-dark scroll-mt-24 py-16 text-white md:py-20">
-      <div className={CONTAINER}>
-        <p className="text-brand-300 text-[12px] font-semibold tracking-[0.16em] uppercase">
-          {labels.eyebrow}
-        </p>
-        <h2 className="mt-3 font-serif text-[2.2rem] leading-[1.05] font-medium tracking-[-0.025em] text-balance md:text-[3rem]">
-          {labels.title}
-        </h2>
-        <p className="mt-4 max-w-[58ch] leading-[1.7] text-pretty text-neutral-300">
-          {labels.text}
-        </p>
-        <div className="mt-8 flex flex-wrap gap-4">
-          <a
-            href={mailto}
-            className="bg-brand-600 hover:bg-brand-700 inline-flex min-h-12 items-center gap-2 px-7 py-3 text-sm font-semibold text-white transition-colors active:translate-y-px"
-          >
-            <Mail className="size-4" aria-hidden="true" />
-            {labels.emailLabel}
-          </a>
+      <div className={cn(CONTAINER, 'grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]')}>
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <p className="text-brand-300 text-[12px] font-semibold tracking-[0.16em] uppercase">
+            {labels.eyebrow}
+          </p>
+          <h2 className="mt-3 font-serif text-[2.2rem] leading-[1.05] font-medium tracking-[-0.025em] text-balance md:text-[3rem]">
+            {labels.title}
+          </h2>
+          <p className="mt-4 max-w-[48ch] leading-[1.7] text-pretty text-neutral-300">
+            {labels.text}
+          </p>
           <a
             href={`tel:${SITE.contact.phone.replace(/\s+/g, '')}`}
-            className="inline-flex min-h-12 items-center gap-2 border border-white/30 px-7 py-3 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+            className="mt-8 inline-flex min-h-12 items-center gap-2 border border-white/30 px-7 py-3 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
           >
             <Phone className="size-4" aria-hidden="true" />
             {labels.phoneLabel}: {SITE.contact.phoneDisplay}
           </a>
         </div>
+        <div className="min-w-0">{children}</div>
       </div>
     </section>
   )
+}
+
+/** Stellenauswahl des Bewerbungsformulars: offene Stellen in Seitenreihenfolge, dann „Initiativ". */
+export function positionOptions(
+  jobTitle: (id: JobId) => string,
+  initiativeLabel: string,
+): PositionOption[] {
+  return applicationPositions().map((value) => ({
+    value,
+    label: value === INITIATIVE_POSITION ? initiativeLabel : jobTitle(value),
+  }))
 }

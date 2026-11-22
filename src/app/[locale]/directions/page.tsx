@@ -167,7 +167,12 @@ export default async function DirectionsPage({ params }: { params: Promise<{ loc
           faqPage([...copy.faq]),
         ]}
       />
-      <PageHero eyebrow={copy.eyebrow} title={copy.title} lede={copy.lede} />
+      <PageHero
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        lede={copy.lede}
+        actions={{ primary: { label: copy.cta, href: '/contact' } }}
+      />
       <section className="border-border bg-muted border-y py-14 md:py-20">
         <div className="mx-auto w-full max-w-[1080px] px-6 lg:px-10">
           <p className="max-w-[72ch] text-lg leading-[1.75] text-pretty">{copy.intro}</p>

@@ -18,6 +18,8 @@ import { LocalSaleLinks, LocalSaleTypeLinks } from './local-sale-links'
 import { getRouteById } from '@/lib/routing/route-catalog'
 import { breadcrumbList, faqPage, service } from '@/lib/seo/jsonld'
 import { SITE } from '@/lib/seo/site'
+import { cn } from '@/lib/utils'
+import { cardGridColumns, cardGridSpan } from '../templates/card-grid'
 
 const CONTAINER = 'mx-auto w-full max-w-[1320px] px-5 sm:px-7 lg:px-12'
 const H2 =
@@ -68,6 +70,7 @@ export async function LocalSalePage({
   const t = await getTranslations('LocalSalePage')
   const tLand = await getTranslations('LandValuePage')
   const data = buildLocalSaleData(page, locale, tLand.raw('values.rows') as LandValueRow[])
+  const shownBuyerProfiles = data.buyerProfiles.slice(0, 3)
   const n = (value: number | null) => (value === null ? '' : formatNumber(value, locale))
 
   const typeKey = `types.${page.type}` as const
@@ -161,7 +164,15 @@ export async function LocalSalePage({
         ]}
       />
 
-      <PageHero eyebrow={t('eyebrow', vars)} title={title} lede={answer} />
+      <PageHero
+        eyebrow={t('eyebrow', vars)}
+        title={title}
+        lede={answer}
+        actions={{
+          primary: { label: t('cta.primary'), href: '/property-valuation' },
+          secondary: { label: t('cta.secondary'), href: '/appointment' },
+        }}
+      />
 
       <div className={`${CONTAINER} flex flex-col gap-16 pb-16 md:gap-20 md:pb-24`}>
         <section id="preise" className="flex max-w-[82ch] scroll-mt-28 flex-col gap-5">
@@ -243,9 +254,20 @@ export async function LocalSalePage({
                 {t('buyers.intro', { ...vars, count: data.buyerProfiles.length })}
               </p>
             </div>
-            <ul className="grid grid-cols-1 gap-px bg-neutral-900/10 md:grid-cols-3">
-              {data.buyerProfiles.slice(0, 3).map((profile) => (
-                <li key={profile.id} className="bg-muted/40 flex flex-col gap-2 p-6">
+            <ul
+              className={cn(
+                'grid grid-cols-1 gap-px bg-neutral-900/10',
+                cardGridColumns(shownBuyerProfiles.length),
+              )}
+            >
+              {shownBuyerProfiles.map((profile, index) => (
+                <li
+                  key={profile.id}
+                  className={cn(
+                    'bg-muted/40 flex flex-col gap-2 p-6',
+                    cardGridSpan(index, shownBuyerProfiles.length),
+                  )}
+                >
                   <p className="font-serif text-lg leading-snug font-semibold">
                     {profile.headline[locale]}
                   </p>

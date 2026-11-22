@@ -21,6 +21,7 @@ import {
   type PropertyTypeId,
 } from '@/lib/valuation/types'
 import { hasErrors, validateStep, type FieldErrors } from '@/lib/valuation/validation'
+import { ValuationContactStep } from './valuation-contact-step'
 import { ValuationField } from './valuation-field'
 import { ValuationHighlights } from './valuation-highlights'
 import { ValuationLocationStep } from './valuation-location-step'
@@ -241,7 +242,7 @@ export function ValuationWizard() {
                 <p className="text-muted-foreground mt-1 mb-5 text-sm leading-relaxed">
                   {t('request.text')}
                 </p>
-                <FieldGrid
+                <ValuationContactStep
                   fields={stepFields}
                   answers={answers}
                   errors={errors}

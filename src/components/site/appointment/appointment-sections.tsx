@@ -3,6 +3,8 @@ import { Clock } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { AppointmentPageCopy } from '@/content/appointment-page'
 import { FOUNDER } from '@/lib/content/founder'
+import { cn } from '@/lib/utils'
+import { cardGridColumns, cardGridSpan } from '../templates/card-grid'
 import { CONTAINER, SECTION_LINK } from '../home/section-shell'
 
 /**
@@ -19,9 +21,15 @@ export function AppointmentFormats({ copy }: { copy: AppointmentPageCopy['format
     <section className="py-16 md:py-20">
       <div className={CONTAINER}>
         <h2 className={H2}>{copy.title}</h2>
-        <ul className="mt-8 grid gap-px bg-neutral-900/10 sm:grid-cols-3">
-          {copy.rows.map((row) => (
-            <li key={row.format} className="bg-background flex flex-col p-6 md:p-8">
+        <ul className={cn('mt-8 grid gap-px bg-neutral-900/10', cardGridColumns(copy.rows.length))}>
+          {copy.rows.map((row, index) => (
+            <li
+              key={row.format}
+              className={cn(
+                'bg-background flex flex-col p-6 md:p-8',
+                cardGridSpan(index, copy.rows.length),
+              )}
+            >
               <article className="flex h-full flex-col">
                 <p className="text-brand-700 flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] uppercase">
                   <Clock aria-hidden="true" className="size-3.5" />

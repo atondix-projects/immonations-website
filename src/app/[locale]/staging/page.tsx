@@ -140,7 +140,15 @@ export default async function StagingPage({ params }: { params: Promise<{ locale
         ]}
       />
 
-      <PageHero eyebrow={t('hero.eyebrow')} title={t('hero.title')} lede={t('hero.lede')} />
+      <PageHero
+        eyebrow={t('hero.eyebrow')}
+        title={t('hero.title')}
+        lede={t('hero.lede')}
+        actions={{
+          primary: { label: t('cta.primary'), href: '/property-valuation' },
+          secondary: { label: t('cta.secondary'), href: '/appointment' },
+        }}
+      />
 
       <section className="border-border bg-muted/45 border-y py-10 md:py-12">
         <div className={CONTAINER}>

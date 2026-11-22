@@ -23,9 +23,11 @@ import {
   ApplyPanel,
   CommonBenefits,
   JobTiles,
+  positionOptions,
   type ApplyLabels,
   type CommonItem,
 } from '@/components/site/careers/career-blocks'
+import { ApplicationForm } from '@/components/site/careers/application-form'
 
 export const dynamic = 'force-static'
 export const dynamicParams = false
@@ -74,6 +76,11 @@ export default async function JobPage({ params }: { params: Params }) {
   const nav = await getTranslations('Nav')
   const copy = t.raw(`jobs.${record.id}`) as JobCopy
   const open = isJobOpen(record)
+  const form = await getTranslations('ApplicationForm')
+  const positions = positionOptions(
+    (id) => (t.raw(`jobs.${id}`) as JobCopy).title,
+    form('initiative'),
+  )
   const url = `${SITE.url}/${locale}${jobPath(locale, slug)}`
   const sectionLabels = {
     tasks: record.kind === 'apprenticeship' ? t('detail.learn') : t('detail.tasks'),
@@ -197,10 +204,13 @@ export default async function JobPage({ params }: { params: Params }) {
       </section>
 
       {open ? (
-        <ApplyPanel
-          labels={t.raw('apply') as ApplyLabels}
-          subject={t('apply.subject', { title: copy.title })}
-        />
+        <ApplyPanel labels={t.raw('apply') as ApplyLabels}>
+          <ApplicationForm
+            positions={positions}
+            defaultPosition={record.id}
+            defaultWorkload={record.kind === 'apprenticeship' ? 'apprenticeship' : undefined}
+          />
+        </ApplyPanel>
       ) : null}
 
       <div className="border-border border-b">

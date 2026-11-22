@@ -3,7 +3,7 @@ import { STATIC_ROUTES } from '@/lib/routing/route-catalog'
 import { localizePath } from '@/lib/seo/routes'
 
 /**
- * Layout guard for the mobile shell (below lg) and the desktop layout (lg and up).
+ * Layout guard for the mobile shell (below lg: header menu button, corner dock) and the desktop layout (lg and up).
  * Collects every violation per page and fails once with a readable summary.
  * Run against the already running dev server: E2E_EXTERNAL_SERVER=1 playwright test ...
  */
@@ -25,10 +25,14 @@ type PageSnapshot = {
 const TOUCH_MIN = 44
 const TOUCH_UNDERSIZED_MIN = 24
 
-const routes = STATIC_ROUTES.map((route) => {
-  const path = localizePath(route.internal, 'de')
-  return { id: route.id, url: path === '/' ? '/de' : `/de${path}` }
-})
+const routes = [
+  ...STATIC_ROUTES.map((route) => {
+    const path = localizePath(route.internal, 'de')
+    return { id: route.id, url: path === '/' ? '/de' : `/de${path}` }
+  }),
+  // One job ad stands in for the dynamic job pages (application form below the ad).
+  { id: 'career-job', url: '/de/karriere/vertriebsassistenz-zirndorf' },
+]
 
 async function snapshotPage(page: Page): Promise<PageSnapshot> {
   return page
@@ -106,14 +110,14 @@ async function snapshotPage(page: Page): Promise<PageSnapshot> {
             }
           })
 
-        const bar = document.querySelector('[data-action-bar]')
+        const bar = document.querySelector('[data-mobile-menu-trigger]')
         const barVisible = bar ? isVisible(bar) : false
 
         // Last visible leaf-ish element inside <main> or <footer>, skipping the bar itself.
         const scope = Array.from(document.querySelectorAll('main, footer'))
         const candidates = (scope.length ? scope : [document.body])
           .flatMap((root) => Array.from(root.querySelectorAll('*')))
-          .filter((el) => !el.closest('[data-action-bar]') && isVisible(el))
+          .filter((el) => !el.closest('[data-mobile-menu-trigger]') && isVisible(el))
         const last = candidates.at(-1) ?? null
 
         return {
@@ -142,18 +146,19 @@ async function snapshotPage(page: Page): Promise<PageSnapshot> {
         window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }),
       )
       const after = await page.evaluate(() => {
-        const bar = document.querySelector('[data-action-bar]')
+        const bar = document.querySelector('[data-mobile-dock]')
         const barRect = bar ? bar.getBoundingClientRect() : null
         const barVisible =
           barRect !== null &&
           barRect.width > 0 &&
           barRect.height > 0 &&
-          getComputedStyle(bar as Element).display !== 'none'
+          getComputedStyle(bar as Element).display !== 'none' &&
+          bar?.getAttribute('aria-hidden') !== 'true'
         const scope = Array.from(document.querySelectorAll('main, footer'))
         const candidates = (scope.length ? scope : [document.body])
           .flatMap((root) => Array.from(root.querySelectorAll('*')))
           .filter((el) => {
-            if (el.closest('[data-action-bar]')) return false
+            if (el.closest('[data-mobile-dock]')) return false
             const r = el.getBoundingClientRect()
             return r.width > 0 && r.height > 0 && getComputedStyle(el).display !== 'none'
           })
@@ -234,18 +239,18 @@ function collectViolations(
   if (isMobile) violations.push(...touchViolations(snapshot.targets))
 
   if (snapshot.bar.exists !== true) {
-    violations.push({ check: 'action-bar', detail: 'no [data-action-bar] element in DOM' })
+    violations.push({ check: 'menu-trigger', detail: 'no [data-mobile-menu-trigger] in DOM' })
   } else if (expectBarVisible && !snapshot.bar.visible) {
-    violations.push({ check: 'action-bar', detail: 'expected visible on mobile, hidden' })
+    violations.push({ check: 'menu-trigger', detail: 'expected visible on mobile, hidden' })
   } else if (!expectBarVisible && snapshot.bar.visible) {
-    violations.push({ check: 'action-bar', detail: 'expected hidden on desktop, visible' })
+    violations.push({ check: 'menu-trigger', detail: 'expected hidden on desktop, visible' })
   }
 
   const last = snapshot.lastElement
   if (expectBarVisible && last && last.barRect && overlaps(last.rect, last.barRect)) {
     violations.push({
-      check: 'last-element-covered-by-bar',
-      detail: `"${last.label}" overlaps the action bar after scrolling to the bottom`,
+      check: 'last-element-covered-by-dock',
+      detail: `"${last.label}" overlaps the mobile dock after scrolling to the bottom`,
     })
   }
   return violations

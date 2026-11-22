@@ -28,11 +28,14 @@ export async function handleContact(
   const identity = parseContactIdentity(input)
   const email = text(input.email, 254).toLowerCase()
   const phone = text(input.phone, 40)
+  const propertyReference = text(input.propertyReference, 65)
   const topic = input.topic
   const message = text(input.message, 4000)
   if (
     !identity ||
     !validEmail(email) ||
+    (propertyReference.length > 0 &&
+      (!/^[a-zA-Z0-9_-]{1,64}$/.test(propertyReference) || !phone)) ||
     !isContactTopic(topic) ||
     message.length < 5 ||
     input.privacy !== true ||

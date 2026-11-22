@@ -11,7 +11,16 @@ const PHONE_HREF = `tel:${SITE.contact.phone.replace(/\s/g, '')}`
 const ADDRESS = `${SITE.address.streetAddress} · ${SITE.address.postalCode} ${SITE.address.addressLocality}`
 
 /** Call link with the Impressum number — the plain text form for the row below `lg`. */
-export function HeaderPhoneLink({ light, className }: { light: boolean; className?: string }) {
+export function HeaderPhoneLink({
+  light,
+  iconOnly = false,
+  className,
+}: {
+  light: boolean
+  /** Phone header: the icon alone, the number stays in the accessible name. */
+  iconOnly?: boolean
+  className?: string
+}) {
   const tSite = useTranslations('Site')
 
   return (
@@ -27,12 +36,15 @@ export function HeaderPhoneLink({ light, className }: { light: boolean; classNam
       <Phone
         aria-hidden="true"
         className={cn(
-          'size-3.5 shrink-0 max-[359px]:size-5',
+          'shrink-0',
+          iconOnly ? 'size-5' : 'size-3.5 max-[359px]:size-5',
           light ? 'text-white/80' : 'text-brand-700',
         )}
       />
       {/* Under 360px the logo leaves no room for the number: the icon alone stays tappable. */}
-      <span className="max-[359px]:sr-only">{SITE.contact.phoneDisplay}</span>
+      <span className={iconOnly ? 'sr-only' : 'max-[359px]:sr-only'}>
+        {SITE.contact.phoneDisplay}
+      </span>
     </a>
   )
 }

@@ -1,6 +1,8 @@
 import { getTranslations } from 'next-intl/server'
 import { CONTAINER, SECTION_LINK, SectionHeader } from '@/components/site/home/section-shell'
+import { FILL_LAST_MD2 } from '@/components/site/templates/card-grid'
 import { Link } from '@/i18n/navigation'
+import { cn } from '@/lib/utils'
 
 type AdviceItem = { title: string; text: string }
 
@@ -18,7 +20,10 @@ export async function FounderAdvice() {
         </p>
         <ol className="bg-border grid gap-px border md:grid-cols-2">
           {items.map((item, index) => (
-            <li key={item.title} className="bg-background flex gap-5 p-6 md:p-7">
+            <li
+              key={item.title}
+              className={cn('bg-background flex gap-5 p-6 md:p-7', FILL_LAST_MD2)}
+            >
               <span className="text-brand-700 pt-1 font-mono text-xs tabular-nums">
                 {String(index + 1).padStart(2, '0')}
               </span>

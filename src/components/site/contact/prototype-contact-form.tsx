@@ -1,29 +1,51 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { AlertCircle, Send } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import {
   ContactIdentityFields,
   contactIdentityFormData,
 } from '@/components/site/contact/contact-identity-fields'
+import { FormSection } from '@/components/site/forms/form-section'
 import { useRouter } from '@/i18n/navigation'
 import { CONTACT_TOPIC_KEYS, isContactTopic, type ContactTopic } from '@/lib/forms/contact-topics'
 import { thankYouHref, thankYouKindForContactTopic } from '@/lib/forms/thank-you-kinds'
 import { useSpamGuard } from '@/lib/forms/use-spam-guard'
 import { collectLeadSource } from '@/lib/leads/lead-source'
 
+const FIELD =
+  'border-input focus:border-brand-700 min-h-12 w-full border bg-white px-4 text-base font-normal outline-none'
+const PROPERTY_REFERENCE = /^[a-zA-Z0-9_-]{1,64}$/
+
+function readPropertyReference(): string | null {
+  const reference = new URLSearchParams(window.location.search).get('property')
+  return reference && PROPERTY_REFERENCE.test(reference) ? reference : null
+}
+
+function subscribeToNothing() {
+  return () => {}
+}
+
 export function PrototypeContactForm() {
   const t = useTranslations('ContactForm')
+  const tSections = useTranslations('FormSections')
   const locale = useLocale()
   const router = useRouter()
   const spamGuard = useSpamGuard()
   const messageRef = useRef<HTMLTextAreaElement>(null)
   const topicRef = useRef<HTMLSelectElement>(null)
+  // `?property=` is read from the URL after hydration (server snapshot: none), so no
+  // setState inside the effect below.
+  const propertyReference = useSyncExternalStore(
+    subscribeToNothing,
+    readPropertyReference,
+    () => null,
+  )
   useEffect(() => {
     const search = new URLSearchParams(window.location.search)
-    const reference = search.get('property')
-    if (reference && /^[a-zA-Z0-9_-]{1,64}$/.test(reference)) {
+    const reference = readPropertyReference()
+    if (reference) {
       if (messageRef.current) messageRef.current.value = t('propertyEnquiry', { reference })
       if (topicRef.current) topicRef.current.value = 'buy' satisfies ContactTopic
       return
@@ -41,7 +63,7 @@ export function PrototypeContactForm() {
   return (
     <form
       id="enquiry"
-      className="border-border bg-neutral-0 border p-6 sm:p-8"
+      className="border-border bg-neutral-0 scroll-mt-28 border p-6 sm:p-8"
       onFocus={spamGuard.prime}
       onSubmit={async (event) => {
         event.preventDefault()
@@ -58,6 +80,7 @@ export function PrototypeContactForm() {
             ...contactIdentityFormData(fields),
             email: fields.get('email'),
             phone: fields.get('phone'),
+            propertyReference,
             topic: fields.get('topic'),
             message: fields.get('message'),
             privacy: fields.get('privacy') === 'yes',
@@ -80,54 +103,60 @@ export function PrototypeContactForm() {
         {t('title')}
       </h2>
       <p className="text-muted-foreground mt-3 text-sm leading-relaxed">{t('text')}</p>
-      <div className="mt-7 grid gap-5 sm:grid-cols-2">
-        <ContactIdentityFields className="sm:col-span-2" onChange={resetStatus} />
-        <label className="flex flex-col gap-2 text-sm font-semibold">
-          {t('email')}
-          <input
-            name="email"
-            required
-            type="email"
-            onChange={resetStatus}
-            className="border-input focus:border-brand-700 min-h-12 border bg-white px-4 text-base outline-none"
-          />
-        </label>
-        <label className="flex flex-col gap-2 text-sm font-semibold sm:col-span-2">
-          {t('phone')}
-          <input
-            name="phone"
-            type="tel"
-            onChange={resetStatus}
-            className="border-input focus:border-brand-700 min-h-12 border bg-white px-4 text-base outline-none"
-          />
-        </label>
-        <label className="flex flex-col gap-2 text-sm font-semibold sm:col-span-2">
-          {t('topic')}
-          <select
-            ref={topicRef}
-            name="topic"
-            onChange={resetStatus}
-            className="border-input focus:border-brand-700 min-h-12 border bg-white px-4 text-base outline-none"
-          >
-            {CONTACT_TOPIC_KEYS.map((topic) => (
-              <option key={topic} value={topic}>
-                {t(`topics.${topic}`)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex flex-col gap-2 text-sm font-semibold sm:col-span-2">
-          {t('message')}
-          <textarea
-            ref={messageRef}
-            name="message"
-            required
-            minLength={5}
-            rows={5}
-            onChange={resetStatus}
-            className="border-input focus:border-brand-700 resize-y border bg-white p-4 text-base outline-none"
-          />
-        </label>
+      <div className="mt-7 flex flex-col gap-8">
+        <FormSection legend={tSections('contact')} number={1}>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <ContactIdentityFields className="sm:col-span-2" onChange={resetStatus} />
+            <label className="flex flex-col gap-2 text-sm font-semibold">
+              {t('email')}
+              <input
+                name="email"
+                required
+                type="email"
+                autoComplete="email"
+                onChange={resetStatus}
+                className={FIELD}
+              />
+            </label>
+            <label className="flex flex-col gap-2 text-sm font-semibold">
+              {propertyReference ? t('phoneRequired') : t('phone')}
+              <input
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                required={Boolean(propertyReference)}
+                onChange={resetStatus}
+                className={FIELD}
+              />
+            </label>
+          </div>
+        </FormSection>
+        <FormSection legend={tSections('request')} number={2}>
+          <div className="grid gap-5">
+            <label className="flex flex-col gap-2 text-sm font-semibold">
+              {t('topic')}
+              <select ref={topicRef} name="topic" onChange={resetStatus} className={FIELD}>
+                {CONTACT_TOPIC_KEYS.map((topic) => (
+                  <option key={topic} value={topic}>
+                    {t(`topics.${topic}`)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="flex flex-col gap-2 text-sm font-semibold">
+              {t('message')}
+              <textarea
+                ref={messageRef}
+                name="message"
+                required
+                minLength={5}
+                rows={5}
+                onChange={resetStatus}
+                className="border-input focus:border-brand-700 resize-y border bg-white p-4 text-base outline-none"
+              />
+            </label>
+          </div>
+        </FormSection>
       </div>
       <input
         name="website"
@@ -136,7 +165,7 @@ export function PrototypeContactForm() {
         aria-hidden="true"
         className="hidden"
       />
-      <label className="mt-5 flex items-start gap-3 text-sm leading-relaxed">
+      <label className="border-border mt-8 flex items-start gap-3 border-t pt-6 text-sm leading-relaxed">
         <input
           name="privacy"
           value="yes"

@@ -9,9 +9,44 @@ import { SITE } from '@/lib/seo/site'
 import { cn } from '@/lib/utils'
 import { JsonLd } from './json-ld'
 import { cardGridColumns, cardGridSpan } from './templates/card-grid'
+import type { CtaAction } from './templates/cta-actions'
 import { CtaBand } from './templates/cta-band'
 import { FaqSection } from './templates/faq-section'
 import { PageHero } from './templates/page-hero'
+
+type HrefObject = { pathname?: string; hash?: string }
+
+/** The pathname a CTA href points to, for object (`{ pathname, hash }`) and string hrefs. */
+function hrefPathname(href: CtaAction['href']): string | undefined {
+  if (typeof href === 'string') return href.split('#')[0]
+  return (href as HrefObject).pathname
+}
+
+/**
+ * Hero actions mirror the closing band, with one exception: when a CTA targets this very
+ * page (the appointment page's „Erstgespräch anfragen" → `/appointment#kontakt`), it becomes
+ * the hero's primary as an in-page jump — sending visitors off the page that holds the
+ * form would be the wrong first step.
+ */
+function heroActions(
+  internal: string,
+  primary: CtaAction,
+  secondary?: CtaAction,
+): { primary: CtaAction; secondary?: CtaAction } {
+  const toAnchor = (action: CtaAction): CtaAction | null => {
+    if (hrefPathname(action.href) !== internal) return null
+    const hash =
+      typeof action.href === 'string' ? action.href.split('#')[1] : (action.href as HrefObject).hash
+    return hash ? { label: action.label, href: `#${hash}` } : null
+  }
+  const onPageSecondary = secondary ? toAnchor(secondary) : null
+  if (onPageSecondary) {
+    return hrefPathname(primary.href) === internal
+      ? { primary: onPageSecondary }
+      : { primary: onPageSecondary, secondary: primary }
+  }
+  return { primary: toAnchor(primary) ?? primary, secondary }
+}
 
 export function PrototypePageShell({
   locale,
@@ -28,6 +63,8 @@ export function PrototypePageShell({
 }) {
   const pageUrl = `${SITE.url}/${locale}${routeRecord.paths[locale]}`
   const homeLabel = locale === 'de' ? 'Start' : 'Home'
+  const closingPrimary: CtaAction = { label: content.ctaLabel, href: content.ctaHref }
+  const hero = heroActions(routeRecord.internal, closingPrimary, content.ctaSecondary)
 
   return (
     <>
@@ -48,7 +85,12 @@ export function PrototypePageShell({
         ]}
       />
       <div className="bg-background">
-        <PageHero eyebrow={content.eyebrow} title={content.title} lede={content.lede} />
+        <PageHero
+          eyebrow={content.eyebrow}
+          title={content.title}
+          lede={content.lede}
+          actions={hero}
+        />
         {/* Leere Antwort: die Einleitung steht bereits als Lede unter der H1. */}
         {content.answer ? (
           <section className="border-border bg-muted/45 border-y py-10 md:py-12">
@@ -111,7 +153,7 @@ export function PrototypePageShell({
         <CtaBand
           title={content.ctaTitle}
           text={content.ctaText}
-          primary={{ label: content.ctaLabel, href: content.ctaHref }}
+          primary={closingPrimary}
           secondary={content.ctaSecondary}
         />
       </div>

@@ -10,20 +10,23 @@ import { Link } from '@/i18n/navigation'
 import {
   ArrowLeft,
   ArrowUpRight,
+  BadgeCheck,
   Bath,
   BedDouble,
+  BedSingle,
   CalendarDays,
   Check,
   Layers,
   MapPin,
   Phone,
   Ruler,
+  Wrench,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { RelatedReferenceBlock } from '@/components/site/references/related-reference-block'
 import { routing } from '@/i18n/routing'
 import { listReferencesForListing } from '@/lib/content/references'
-import { createOnOfficeProvider } from '@/lib/onoffice/provider'
+import { loadEstateListings } from '@/lib/onoffice/listings'
 import { estateDisplayTitle, estateTypeKey } from '@/lib/onoffice/presentation'
 import { breadcrumbList } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
@@ -33,9 +36,9 @@ import { SITE } from '@/lib/seo/site'
 export const dynamic = 'force-dynamic'
 
 const getListing = cache(async (slug: string) => {
-  const provider = createOnOfficeProvider()
-  if (!provider) return null
-  const listings = await provider.listEstates().catch(() => [])
+  const { status, listings } = await loadEstateListings()
+  // An onOffice outage must not turn a live listing into a 404 (search engines would drop it).
+  if (status === 'error') throw new Error('onOffice listings unavailable')
   return listings.find((listing) => listing.slug === slug) ?? null
 })
 
@@ -113,23 +116,29 @@ export default async function PropertyPage({
       value: listing.floor === 0 ? t('groundFloor') : number.format(listing.floor),
       icon: Layers,
     })
-  const heatingLabels: Record<string, string> = {
-    fussboden: t('underfloor'),
-    waermepumpe: t('heatPump'),
-    zentral: t('central'),
-    gas: t('gas'),
-    oel: t('oil'),
-    fern: t('district'),
-  }
-  const features = [
-    listing.hasLift ? t('lift') : null,
-    listing.hasBalcony
-      ? listing.balconyCount
-        ? t('balconyCount', { count: listing.balconyCount })
-        : t('balconies')
-      : null,
-    ...(listing.heating ?? []).map((key) => heatingLabels[key]).filter(Boolean),
-  ].filter((value): value is string => Boolean(value))
+  if (listing.bedrooms)
+    facts.push({ label: t('bedrooms'), value: number.format(listing.bedrooms), icon: BedSingle })
+  if (listing.usableArea)
+    facts.push({
+      label: t('usableArea'),
+      value: `${number.format(listing.usableArea)} m²`,
+      icon: Ruler,
+    })
+  if (listing.condition && t.has(`condition.${listing.condition}`))
+    facts.push({
+      label: t('conditionLabel'),
+      value: t(`condition.${listing.condition}`),
+      icon: BadgeCheck,
+    })
+  if (listing.lastModernisationYear)
+    facts.push({
+      label: t('modernised'),
+      value: String(listing.lastModernisationYear),
+      icon: Wrench,
+    })
+  const features = (listing.amenities ?? []).map(({ key, count }) =>
+    t(`amenity.${key}`, { count: count ?? 1 }),
+  )
   const descriptions = [
     { id: 'about', title: t('about'), text: listing.description },
     { id: 'equipment', title: t('equipment'), text: listing.equipmentDescription },

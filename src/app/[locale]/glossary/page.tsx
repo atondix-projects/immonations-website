@@ -95,7 +95,12 @@ export default async function GlossaryPage({ params }: { params: Promise<{ local
           }),
         ]}
       />
-      <PageHero eyebrow={copy.eyebrow} title={copy.title} lede={copy.lede} />
+      <PageHero
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        lede={copy.lede}
+        actions={{ primary: { label: copy.ctaLabel, href: '/property-valuation' } }}
+      />
       <GlossaryFilter
         entries={entries}
         allLabel={copy.all}
