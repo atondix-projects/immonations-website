@@ -52,6 +52,7 @@ describe('search request route', () => {
     expect(target.submitLead).toHaveBeenCalledWith({
       kind: 'search-request',
       reference: expect.any(String),
+      requestNumber: expect.stringMatching(/^WEB-[0-9A-HJKMNP-TV-Z]{8}$/),
       locale: 'en',
       address: { Name: 'Anna Bauer', Email: 'anna@example.de', Telefon1: '0911 1234567' },
       notes: {

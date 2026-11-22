@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto'
+import { randomBytes, randomUUID } from 'node:crypto'
 import { leadResponse } from '@/lib/forms/request-guard'
 import type { OnOfficeLeadInput, OnOfficeProvider } from '@/lib/onoffice/types'
 import {
@@ -18,6 +18,13 @@ type LeadChannels = {
 
 type MailChannel = 'immonation' | 'atondix'
 type MailResult = 'accepted' | 'failed' | 'disabled'
+
+const REQUEST_NUMBER_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'
+
+function createRequestNumber(): string {
+  const code = Array.from(randomBytes(8), (byte) => REQUEST_NUMBER_ALPHABET.charAt(byte % 32))
+  return `WEB-${code.join('')}`
+}
 
 function audit(reference: string, channel: 'received' | MailChannel, status: 'open' | MailResult) {
   console.info(JSON.stringify({ event: 'website_lead', reference, channel, status }))
@@ -53,9 +60,10 @@ export async function deliverLead(
   }
 
   const reference = randomUUID()
+  const requestNumber = createRequestNumber()
   let recordId: string
   try {
-    recordId = (await channels.provider.submitLead({ ...lead, reference })).recordId
+    recordId = (await channels.provider.submitLead({ ...lead, reference, requestNumber })).recordId
   } catch {
     console.error('Lead failed: onOffice rejected or was unreachable', { kind: lead.kind })
     return leadResponse('provider_error')
@@ -67,10 +75,10 @@ export async function deliverLead(
   const distinctTeamTo = teamTo.toLowerCase() === auditTo?.toLowerCase() ? undefined : teamTo
   await Promise.all([
     notify(channels.mailer, 'immonation', distinctTeamTo, reference, (to) =>
-      buildTeamLeadMail(to, reference, lead, teamMailDetails),
+      buildTeamLeadMail(to, lead, teamMailDetails),
     ),
     notify(channels.mailer, 'atondix', auditTo, reference, (to) =>
-      buildLeadNotice({ reference, to }),
+      buildLeadNotice({ to, recordId, requestNumber }),
     ),
   ])
   return Response.json({ ok: true, receiptId: recordId }, { status: 201 })

@@ -169,7 +169,8 @@ describe('lead SMTP transport', () => {
       }),
     )
     const mail = buildLeadNotice({
-      reference: '682eb218-0e7c-48b8-8b58-47c4fc845d20',
+      recordId: '4711',
+      requestNumber: 'WEB-7K4M9P2Q',
       to: 'audit@example.test',
     })
     await mailer?.send(mail)
@@ -225,7 +226,9 @@ describe('lead delivery', () => {
 
     const lead = vi.mocked(target.submitLead).mock.calls[0]?.[0]
     const reference = lead?.reference ?? ''
+    const requestNumber = lead?.requestNumber ?? ''
     expect(reference).toMatch(referencePattern)
+    expect(requestNumber).toMatch(/^WEB-[0-9A-HJKMNP-TV-Z]{8}$/)
     expect(lead).toMatchObject({
       address: { Name: 'Anna Bauer', Email: 'anna@example.de', Telefon1: '0911 1234567' },
       notes: { Nachricht: 'Bitte rufen Sie mich zurück.' },
@@ -233,8 +236,8 @@ describe('lead delivery', () => {
     })
     expect(sent[0]).toMatchObject({ to: 'team@example.test', subject: 'Neue Anfrage in onOffice' })
     expect(sent[0]?.text).toEqual(expect.stringContaining('Formular: Kontaktanfrage'))
+    expect(sent[0]?.text).not.toMatch(/Referenz:|Anfragenummer:|Datensatznummer:/)
     for (const line of [
-      `Referenz: ${reference}`,
       'Name: Anna Bauer',
       'E-Mail: anna@example.de',
       'Telefon: 0911 1234567',
@@ -249,7 +252,7 @@ describe('lead delivery', () => {
       {
         to: 'audit@example.test',
         subject: 'Neue Website-Anfrage',
-        text: 'Neue Website-Anfrage\n\nReferenz: ' + reference + '\nAbrechnungsstatus: offen\n',
+        text: `onOffice-Datensatznummer: 4711\nWebsite-Anfragenummer: ${requestNumber}\nAbrechnungsstatus: offen\n`,
       },
     ])
     expect(vi.mocked(console.info).mock.calls.flat()).toEqual(events(reference))

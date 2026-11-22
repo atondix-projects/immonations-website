@@ -5,8 +5,9 @@ Container aus dem `Dockerfile`, Deployment über den Site-Service im Cockpit-Kun
 Die Demo `immonationgmbh.sites.atondix.de` läuft auf demselben Weg.
 
 Vollständige Anfragen liegen in onOffice. Die E-Mail an Immonations enthält die
-Website-Referenz und die Formulardaten. Atondix erhält die Referenz und den initialen
-Abrechnungsstatus. Das Bewertungs-PDF liegt unter „Dateien“ im onOffice-Adressdatensatz.
+Formulardaten. atondix erhält die onOffice-Datensatznummer, die kurze Website-Anfragenummer
+und den initialen Abrechnungsstatus. Die Anfragenummer steht auch in der onOffice-Notiz.
+Das Bewertungs-PDF liegt unter „Dateien“ im onOffice-Adressdatensatz.
 Bei einem PDF-Fehler bleibt die Anfrage gespeichert. Im Log steht `Lead attachment failed`.
 Das Staging-Protokoll liegt außerhalb des zustandslosen Website-Containers (Abschnitt 3).
 Die öffentliche Staging-Seite benachrichtigt bei regulären Anfragen Immonations und atondix.
@@ -26,7 +27,7 @@ Zeile `[config] NAME: …` ins Log, und `/api/health` meldet `configComplete: fa
 | `ALTCHA_HMAC_SECRET` | ja | `openssl rand -hex 32`, einmal erzeugen und behalten. |
 | `LEAD_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD` (`_FROM`) | ja | Freigegebener SMTP-Absender, auch über atondix möglich. Port 465 (TLS) oder 587 (STARTTLS). |
 | `LEAD_MAIL_TO` | nein | Standard ist die Impressums-Adresse. |
-| `LEAD_AUDIT_MAIL_TO` | ja | Internes atondix-Zielpostfach für Referenz und Abrechnungsstatus. |
+| `LEAD_AUDIT_MAIL_TO` | ja | Internes atondix-Zielpostfach für Datensatznummer, Anfragenummer und Abrechnungsstatus. |
 | `OPENROUTER_API_KEY` | ja, solange `/ki` online ist | Zusätzlich im OpenRouter-Dashboard ein **Ausgabenlimit** setzen. |
 | `TRUST_PROXY` | ja, nach Prüfung | `true` erst, wenn Abschnitt 2 erfüllt ist. |
 | `GOOGLE_BUSINESS_*` | nein | Erst nach Freigabe der Business-Profile-API; bis dahin kuratierte Bewertungen. |

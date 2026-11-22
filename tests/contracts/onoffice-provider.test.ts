@@ -147,6 +147,7 @@ describe('onOffice provider contract', () => {
       provider.submitLead({
         kind: 'contact',
         reference: '682eb218-0e7c-48b8-8b58-47c4fc845d20',
+        requestNumber: 'WEB-7K4M9P2Q',
         locale: 'de',
         address: { Name: 'Testkontakt', Email: 'test@example.invalid', Telefon1: '0911 123456' },
         notes: { Nachricht: 'Markierte Testanfrage\nZweite Zeile' },
@@ -166,7 +167,7 @@ describe('onOffice provider contract', () => {
       HerkunftKontakt: ['webseite_system'],
       ind_1968_Feld_adressen0: [
         'Website-Anfrage: Kontaktanfrage',
-        'Website-Referenz: 682eb218-0e7c-48b8-8b58-47c4fc845d20',
+        'Website-Anfragenummer: WEB-7K4M9P2Q',
         'Sprache: Deutsch',
         '',
         'Anfrage',
