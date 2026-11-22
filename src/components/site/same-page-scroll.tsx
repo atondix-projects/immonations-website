@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 /**
  * A link to the page you are already on does nothing in the App Router: no segment
  * changes, so Next.js never scrolls. Users expect the logo, nav item, footer link or
- * action-bar tab for the current page to take them back to the top.
+ * menu entry for the current page to take them back to the top.
  *
  * One window-level capture listener covers every such link site-wide. It runs before
  * React's root listener, so `preventDefault()` here makes `next/link` skip its own

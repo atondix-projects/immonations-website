@@ -6173,11 +6173,7 @@
     "watch": "Website-Tour ansehen"
   },
   "MobileShell": {
-    "label": "Schnellzugriff",
-    "home": "Start",
-    "valuation": "Bewertung",
     "call": "Anrufen",
-    "help": "Hilfe",
     "menu": "Menü",
     "close": "Menü schließen",
     "callLabel": "Anrufen: {phone}",
@@ -6186,7 +6182,9 @@
     "quickContact": "Kontakt",
     "quickAppointment": "Termin anfragen",
     "language": "Sprache",
-    "currentPage": "Aktuelle Seite"
+    "currentPage": "Aktuelle Seite",
+    "openMenu": "Menü öffnen",
+    "bookCall": "Erstgespräch buchen"
   },
   "CornerDock": {
     "open": "Hilfe öffnen",

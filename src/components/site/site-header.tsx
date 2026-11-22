@@ -8,6 +8,7 @@ import { Link, usePathname } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 import { HeaderCallButton, HeaderPhoneLink, HeaderUtilityBar } from './header-utility-bar'
 import { MainNavIsland } from './main-nav-island'
+import { MobileMenuButton } from './mobile-shell/mobile-menu-button'
 
 const SCROLL_THRESHOLD = 24
 const HEADER_PROBE_Y = 34
@@ -115,11 +116,9 @@ export function SiteHeader({ navFallback }: { navFallback: ReactNode }) {
           <MainNavIsland light={darkTone} compact={compact} fallback={navFallback} />
         </div>
         <div className="relative z-10 flex items-center justify-self-end xl:gap-2.5">
-          {/* Below lg the phone is a plain link; min-h-11 keeps the 44px touch target. */}
-          <HeaderPhoneLink
-            light={darkTone}
-            className="min-h-11 text-sm max-[359px]:min-w-11 max-[359px]:justify-center lg:hidden"
-          />
+          {/* Below lg: call icon plus the menu button, both 44px touch targets. */}
+          <HeaderPhoneLink light={darkTone} iconOnly className="size-11 justify-center lg:hidden" />
+          <MobileMenuButton light={darkTone} className="-mr-2 lg:hidden" />
           <HeaderCallButton light={darkTone} compact={compact} className="hidden xl:inline-flex" />
           <Link
             href="/property-valuation"

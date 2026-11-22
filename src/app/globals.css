@@ -197,7 +197,6 @@
 }
 
 @theme inline {
-  --spacing-action-bar: var(--action-bar-height);
   --spacing-safe-bottom: var(--safe-bottom);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -377,7 +376,6 @@
   --success: #2e8b57;
   /* Abwägungen/Risiken (z. B. Vorteil-/Risiko-Vergleiche) — dunkles Bernstein, ≥ 4.5:1 auf neutral-0 */
   --warning: #a8620f;
-  --action-bar-height: 4rem; /* Future mobile bottom action bar (below lg) */
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --header-height: 68px; /* Compact fixed-header height; main padding and hero offset reference this */
   --header-utility-height: 2.25rem; /* lg+: slim utility row (address, mail, phone, language) above the main row */
@@ -491,23 +489,6 @@
   :focus-visible {
     outline: 2px solid var(--brand-600);
     outline-offset: 3px;
-  }
-}
-
-@layer utilities {
-  /*
-   * Mobile action bar clearance. Last-resort utilities (CLAUDE.md section 5): Tailwind
-   * variants cannot express "apply only below lg" together with a calc() over two
-   * tokens, and the safe-area inset must be summed with the bar height in one place.
-   * `pb-action-bar` reserves room in flow; `bottom-action-bar` lifts fixed elements.
-   */
-  @media (width < 64rem) {
-    .pb-action-bar {
-      padding-bottom: calc(var(--action-bar-height) + var(--safe-bottom));
-    }
-    .bottom-action-bar {
-      bottom: calc(var(--action-bar-height) + var(--safe-bottom));
-    }
   }
 }
 

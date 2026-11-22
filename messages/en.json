@@ -6167,11 +6167,7 @@
     "watch": "Watch the website tour"
   },
   "MobileShell": {
-    "label": "Quick actions",
-    "home": "Home",
-    "valuation": "Valuation",
     "call": "Call",
-    "help": "Help",
     "menu": "Menu",
     "close": "Close menu",
     "callLabel": "Call: {phone}",
@@ -6180,7 +6176,9 @@
     "quickContact": "Contact",
     "quickAppointment": "Request a call",
     "language": "Language",
-    "currentPage": "Current page"
+    "currentPage": "Current page",
+    "openMenu": "Open menu",
+    "bookCall": "Book a consultation"
   },
   "CornerDock": {
     "open": "Open help",
