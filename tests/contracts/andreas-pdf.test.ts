@@ -385,7 +385,7 @@ describe('Andreas PDF contracts', () => {
     expect(listingLoader).toContain('createOnOfficeProvider')
     expect(buyPage).toContain('loadEstateListings')
     expect(buyPage).toContain('data-estate-state')
-    expect(homeProperties).toContain('loadEstateListings')
+    expect(homeProperties).toContain('loadStaticEstateListings')
     expect(homeProperties).toContain('data-home-estate-state')
     // A failed onOffice call must never read as "no listings" on the homepage.
     expect(homeProperties).not.toMatch(/listEstates\(\)\.catch\(\(\) => \[\]\)/)

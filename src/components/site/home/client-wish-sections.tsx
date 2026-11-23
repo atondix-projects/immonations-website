@@ -32,7 +32,7 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { toFaqSectionItems, selectFaqsForPage } from '@/lib/content/faqs'
 import { listLocations } from '@/lib/content/locations'
-import { loadEstateListings } from '@/lib/onoffice/listings'
+import { loadStaticEstateListings } from '@/lib/onoffice/listings'
 import { listBellVideos } from '@/lib/content/bell-videos'
 import { listSellerGuides } from '@/lib/content/seller-guides'
 import { cn } from '@/lib/utils'
@@ -515,7 +515,7 @@ export async function CurrentProperties({
   compact?: boolean
 }) {
   const t = await getTranslations('Home.clientSections.properties')
-  const { status, listings: allListings } = await loadEstateListings()
+  const { status, listings: allListings } = await loadStaticEstateListings()
   const listings = allListings.slice(0, 3)
   const priceFormatter = new Intl.NumberFormat(locale === 'de' ? 'de-DE' : 'en-US', {
     style: 'currency',

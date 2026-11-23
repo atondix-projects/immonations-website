@@ -52,6 +52,23 @@ describe('estate listing store', () => {
     expect((await load()).status).toBe('error')
   })
 
+  it('lets framework control-flow errors through instead of counting them as an outage', async () => {
+    const bailOut = Object.assign(new Error('Dynamic server usage'), {
+      digest: 'DYNAMIC_SERVER_USAGE',
+    })
+    const onError = vi.fn()
+    const load = createEstateListingStore({
+      getProvider: () => ({ listEstates: () => Promise.reject(bailOut) }),
+      sleep: async () => {},
+      onError,
+      rethrow: (error) => {
+        if ((error as { digest?: string }).digest === 'DYNAMIC_SERVER_USAGE') throw error
+      },
+    })
+    await expect(load()).rejects.toBe(bailOut)
+    expect(onError).not.toHaveBeenCalled()
+  })
+
   it('reuses a fresh list and shares one request between concurrent callers', async () => {
     const { load, spy, advance } = setup(async () => [HOUSE])
     await Promise.all([load(), load(), load()])
