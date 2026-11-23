@@ -21,7 +21,6 @@ import {
   Users,
 } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
-import { connection } from 'next/server'
 import { AskChatForm } from '@/components/site/chat/open-chat-button'
 import { AtlasTeaserPanel } from '@/components/site/price-atlas/atlas-teaser-panel'
 import { FILL_LAST_SM2_THEN_ONE_ROW } from '@/components/site/templates/card-grid'
@@ -515,7 +514,6 @@ export async function CurrentProperties({
   locale: Locale
   compact?: boolean
 }) {
-  await connection()
   const t = await getTranslations('Home.clientSections.properties')
   const { status, listings: allListings } = await loadEstateListings()
   const listings = allListings.slice(0, 3)

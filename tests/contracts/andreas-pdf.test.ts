@@ -389,6 +389,11 @@ describe('Andreas PDF contracts', () => {
     expect(homeProperties).toContain('data-home-estate-state')
     // A failed onOffice call must never read as "no listings" on the homepage.
     expect(homeProperties).not.toMatch(/listEstates\(\)\.catch\(\(\) => \[\]\)/)
+    // The build has no onOffice credentials: a force-static homepage would bake
+    // "not configured" into the HTML for good. It must regenerate at runtime (ISR).
+    const homePage = readFileSync(join(ROOT, 'src', 'app', '[locale]', 'page.tsx'), 'utf8')
+    expect(homePage).not.toContain("dynamic = 'force-static'")
+    expect(homePage).toMatch(/export const revalidate = \d+/)
     expect(routeCatalog).not.toContain('zirndorf-weiherhof-maisonette')
     expect(existsSync(join(ROOT, 'src', 'lib', 'content', 'property-listings.ts'))).toBe(false)
   })
