@@ -63,7 +63,8 @@ test('locale switching follows the translated route identity', async ({ page }) 
 test('representative dynamic pages expose canonical and hreflang metadata', async ({ page }) => {
   // Die frühere Situationsseite `/de/nische/umzug` leitet seit „Meine Situation" 04 per 301
   // auf ihre eigene Seite weiter; geprüft wird das Ziel nach der Weiterleitung.
-  await page.goto('/de/nische/umzug')
+  const movedPage = await page.goto('/de/nische/umzug')
+  expect(movedPage?.headers().link ?? '').not.toContain('hreflang=')
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
     /\/de\/immobilie-verkaufen-umzug$/,

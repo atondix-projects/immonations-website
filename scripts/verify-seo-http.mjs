@@ -126,12 +126,23 @@ try {
   ]) {
     // Node's fetch discards a custom Host header; node:http sends the host under test.
     const response = await new Promise((resolve, reject) => {
-      get(`${origin}/de`, { headers: { Host: host }, timeout: 30000 }, (response) => {
-        response.resume()
-        resolve(response)
-      }).on('error', reject)
+      get(
+        `${origin}/de?source=seo-check`,
+        { headers: { Host: host }, timeout: 30000 },
+        (response) => {
+          response.resume()
+          resolve(response)
+        },
+      ).on('error', reject)
     })
     const robots = response.headers['x-robots-tag'] ?? null
+    if (host === 'immonationgmbh.de') {
+      assert.equal(response.statusCode, 301, host)
+      assert.equal(response.headers.location, 'https://www.immonationgmbh.de/de?source=seo-check')
+    } else {
+      assert.equal(response.statusCode, 200, host)
+      assert.doesNotMatch(response.headers.link ?? '', /hreflang=/i, host)
+    }
     assert.equal(robots, host.endsWith('.sites.atondix.de') ? 'noindex, nofollow' : null, host)
     checks.push({ host, xRobotsTag: robots, status: response.statusCode })
   }

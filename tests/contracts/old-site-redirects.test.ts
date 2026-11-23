@@ -22,7 +22,11 @@ const OLD_SITE_ROWS = readMapping().filter(
 
 describe('old-site redirects contract', async () => {
   const redirects = (await nextConfig.redirects?.()) ?? []
-  const oldSiteRedirects = redirects.filter((entry) => !/^\/(de|en)\//.test(entry.source))
+  const oldSiteRedirects = redirects.filter(
+    (entry) =>
+      !entry.has?.some((condition) => condition.type === 'host') &&
+      !/^\/(de|en)\//.test(entry.source),
+  )
   const indexableIds = new Set(listIndexableRoutes().map((route) => route.id))
 
   it('redirects every agreed old address with a single 301 to its listed target', () => {
