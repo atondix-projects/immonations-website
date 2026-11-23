@@ -76,15 +76,12 @@ try {
           '/en/sell-house-schwabach',
           '/de/wohnung-verkaufen-schwabach',
           '/en/sell-apartment-schwabach',
-        ]) {
-          assert(paths.has(path), `Missing sitemap page: ${path}`)
-        }
-        for (const path of [
-          '/de/grundstueck-verkaufen-schwabach',
-          '/en/sell-land-schwabach',
           '/de/referenzen/zirndorf-marienbader',
           '/en/references/zirndorf-marienbader',
         ]) {
+          assert(paths.has(path), `Missing sitemap page: ${path}`)
+        }
+        for (const path of ['/de/grundstueck-verkaufen-schwabach', '/en/sell-land-schwabach']) {
           assert(!paths.has(path), `Unexpected sitemap page: ${path}`)
         }
       }
