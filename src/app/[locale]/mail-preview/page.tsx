@@ -25,8 +25,8 @@ async function guard(params: Params) {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   const requestHeaders = await headers()
-  const host = requestHeaders.get('x-forwarded-host') ?? requestHeaders.get('host')
-  if (!isMailPreviewEnabled(host)) notFound()
+  // Bewusst nur `host`: `x-forwarded-host` kann jeder Client mitschicken.
+  if (!isMailPreviewEnabled(requestHeaders.get('host'))) notFound()
   return locale
 }
 
@@ -142,7 +142,7 @@ export default async function MailPreviewPage({
               title={t('frameTitle')}
               srcDoc={mail.html}
               sandbox=""
-              className="block h-[1180px] w-full border-0"
+              className="block h-[1560px] w-full border-0 sm:h-[1180px]"
             />
             <details className="border-t border-neutral-200 px-5 py-4">
               <summary className="cursor-pointer text-sm font-semibold">{t('plainText')}</summary>
