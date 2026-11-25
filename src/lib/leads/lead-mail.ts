@@ -15,6 +15,8 @@ export type LeadMail = {
   readonly to: string
   readonly subject: string
   readonly text: string
+  /** Optionale HTML-Fassung; `text` bleibt immer vollständig. */
+  readonly html?: string
   /** Antwortadresse, z. B. die geprüfte E-Mail-Adresse eines Bewerbers. */
   readonly replyTo?: string
   readonly attachments?: readonly LeadMailAttachment[]

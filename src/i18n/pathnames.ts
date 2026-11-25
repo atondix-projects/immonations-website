@@ -60,6 +60,7 @@ export const PATHNAMES = {
   '/social': { de: '/social', en: '/social' },
   '/html-sitemap': { de: '/sitemap', en: '/sitemap' },
   '/seo': { de: '/seo', en: '/seo' },
+  '/mail-preview': { de: '/mail-vorschau', en: '/mail-preview' },
   '/properties/[slug]': { de: '/objekt/[slug]', en: '/property/[slug]' },
   // Ratgeber-Seiten (Kundenvorlage September 2026) — bewusst ohne Menüeintrag.
   '/speculation-tax': { de: '/spekulationssteuer-immobilie', en: '/speculation-tax-property' },
