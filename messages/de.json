@@ -6574,5 +6574,206 @@
       "tooMany": "Bitte wählen Sie höchstens {count} weitere Dateien aus.",
       "totalTooLarge": "Alle Dateien zusammen sind größer als {totalMb} MB. Bitte verkleinern Sie sie."
     }
+  },
+
+  "ConfirmationMail": {
+    "greeting": "Guten Tag {name},",
+    "greetingFallback": "Guten Tag,",
+    "facts": {
+      "topic": "Anliegen",
+      "position": "Stelle",
+      "reference": "Anfragenummer",
+      "received": "Eingegangen am"
+    },
+    "receivedSuffix": " Uhr",
+    "stepsHeading": "So geht es weiter",
+    "contactPrompt": "Sie möchten vorher mit uns sprechen? Rufen Sie uns an oder antworten Sie direkt auf diese E-Mail.",
+    "why": "Sie erhalten diese E-Mail, weil auf {host} eine Anfrage mit dieser Adresse abgeschickt wurde. Waren Sie das nicht, können Sie die Nachricht ignorieren. Wir verwenden die Adresse nur zur Bearbeitung dieser Anfrage.",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "initiativePosition": "Initiativbewerbung",
+    "kinds": {
+      "contact": {
+        "subject": "Ihre Nachricht an Immonation ist eingegangen",
+        "preheader": "Wir melden uns zeitnah persönlich bei Ihnen.",
+        "eyebrow": "Nachricht eingegangen",
+        "title": "Vielen Dank für Ihre Nachricht.",
+        "text": "Ihre Anfrage ist bei uns angekommen. Eine Ansprechpartnerin oder ein Ansprechpartner aus unserem Team meldet sich zeitnah persönlich bei Ihnen.",
+        "topic": "Kontaktanfrage",
+        "steps": [
+          {
+            "title": "Wir lesen Ihre Nachricht",
+            "text": "und geben sie an die passende Person im Team."
+          },
+          {
+            "title": "Wir melden uns persönlich",
+            "text": "per Telefon oder E-Mail, je nachdem, was Sie angegeben haben."
+          },
+          {
+            "title": "Wir klären den nächsten Schritt",
+            "text": "gemeinsam mit Ihnen und ohne Verpflichtung."
+          }
+        ]
+      },
+      "new-build": {
+        "subject": "Ihre Neubau-Anfrage ist eingegangen",
+        "preheader": "Wir melden uns mit Informationen zu Projekt, Ausstattung und Zeitplan.",
+        "eyebrow": "Neubau-Anfrage eingegangen",
+        "title": "Vielen Dank für Ihre Neubau-Anfrage.",
+        "text": "Wir prüfen Ihr Anliegen und melden uns persönlich bei Ihnen mit den passenden Informationen zu Projekt, Ausstattung und Zeitplan.",
+        "topic": "Neubau",
+        "steps": [
+          {
+            "title": "Wir prüfen Ihr Anliegen",
+            "text": "und stellen die passenden Projektunterlagen zusammen."
+          },
+          {
+            "title": "Wir melden uns persönlich",
+            "text": "mit Informationen zu Ausstattung, Preisen und Zeitplan."
+          },
+          {
+            "title": "Auf Wunsch zeigen wir Ihnen das Projekt",
+            "text": "vor Ort oder im Gespräch."
+          }
+        ]
+      },
+      "valuation": {
+        "subject": "Ihre Bewertungsanfrage ist eingegangen",
+        "preheader": "Wir prüfen Ihre Angaben und melden uns persönlich.",
+        "eyebrow": "Bewertungsanfrage eingegangen",
+        "title": "Vielen Dank für Ihre Angaben.",
+        "text": "Wir prüfen Ihre Angaben zur Immobilie und melden uns persönlich bei Ihnen. Wenn Sie vorab etwas besprechen möchten, antworten Sie einfach auf diese E-Mail.",
+        "topic": "Immobilienbewertung",
+        "steps": [
+          { "title": "Wir prüfen Ihre Angaben", "text": "zur Immobilie und zum Standort." },
+          {
+            "title": "Wir melden uns persönlich",
+            "text": "um offene Punkte zu klären und auf Wunsch einen Termin vor Ort abzustimmen."
+          },
+          {
+            "title": "Sie erhalten unsere Einschätzung",
+            "text": "nachvollziehbar erklärt und unverbindlich."
+          }
+        ]
+      },
+      "search-request": {
+        "subject": "Ihr Suchauftrag ist bei uns",
+        "preheader": "Wir melden uns, sobald ein passendes Objekt hereinkommt.",
+        "eyebrow": "Suchauftrag eingegangen",
+        "title": "Ihr Suchprofil ist bei uns.",
+        "text": "Wir gleichen Ihre Wünsche mit neuen Objekten ab und melden uns, sobald etwas Passendes hereinkommt, oft bevor es öffentlich inseriert wird.",
+        "topic": "Suchauftrag",
+        "steps": [
+          {
+            "title": "Ihr Suchprofil ist hinterlegt",
+            "text": "und wird von unserem Team betreut."
+          },
+          {
+            "title": "Wir gleichen neue Objekte ab",
+            "text": "auch solche, die noch nicht öffentlich sind."
+          },
+          {
+            "title": "Wir melden uns bei einem Treffer",
+            "text": "persönlich und mit den Unterlagen."
+          }
+        ],
+        "note": "Hat sich Ihre Suche geändert? Antworten Sie einfach auf diese E-Mail, dann passen wir Ihr Profil an."
+      },
+      "referral": {
+        "subject": "Ihr Tipp ist bei Immonation eingegangen",
+        "preheader": "Wir prüfen den Hinweis und melden uns bei Ihnen.",
+        "eyebrow": "Tipp eingegangen",
+        "title": "Vielen Dank für Ihren Hinweis.",
+        "text": "Ihr Tipp ist bei uns angekommen. Wir prüfen die Voraussetzungen und melden uns persönlich bei Ihnen.",
+        "topic": "Tippgeber-Hinweis",
+        "steps": [
+          { "title": "Wir prüfen den Hinweis", "text": "und ob der Kontakt bereits bekannt ist." },
+          {
+            "title": "Wir melden uns bei Ihnen",
+            "text": "und klären Einverständnis, Zuordnung und Bedingungen."
+          },
+          {
+            "title": "Eine Vergütung wird verbindlich",
+            "text": "erst nach Prüfung und erfolgreichem Abschluss."
+          }
+        ],
+        "note": "Die Eingangsbestätigung allein begründet noch keinen Vergütungsanspruch."
+      },
+      "callback": {
+        "subject": "Ihr Rückrufwunsch ist eingegangen",
+        "preheader": "Wir rufen Sie zeitnah zurück.",
+        "eyebrow": "Rückrufwunsch eingegangen",
+        "title": "Wir rufen Sie zurück.",
+        "text": "Ihr Rückrufwunsch aus unserem Immobilien-Assistenten ist bei uns angekommen. Eine Ansprechpartnerin oder ein Ansprechpartner aus unserem Team ruft Sie zeitnah unter der angegebenen Nummer an.",
+        "topic": "Rückruf",
+        "steps": [
+          {
+            "title": "Wir sehen uns Ihr Anliegen an",
+            "text": "damit wir beim Anruf direkt helfen können."
+          },
+          { "title": "Wir rufen Sie an", "text": "unter der Nummer, die Sie angegeben haben." }
+        ]
+      },
+      "handbook": {
+        "subject": "Ihr Verkaufshandbuch ist vorgemerkt",
+        "preheader": "Wir senden Ihnen das Handbuch per E-Mail zu.",
+        "eyebrow": "Handbuch angefordert",
+        "title": "Vielen Dank für Ihr Interesse.",
+        "text": "Ihre Anforderung des Immonation-Verkaufshandbuchs ist bei uns vorgemerkt. Wir senden es Ihnen per E-Mail zu.",
+        "topic": "Verkaufshandbuch",
+        "steps": [
+          { "title": "Ihre Anforderung ist vorgemerkt", "text": "bei unserem Team in Zirndorf." },
+          { "title": "Sie erhalten das Handbuch", "text": "per E-Mail an diese Adresse." },
+          { "title": "Fragen zum Verkauf?", "text": "Antworten Sie einfach auf diese E-Mail." }
+        ]
+      },
+      "application": {
+        "subject": "Ihre Bewerbung bei Immonation ist eingegangen",
+        "preheader": "Wir sehen uns Ihre Unterlagen sorgfältig an.",
+        "eyebrow": "Bewerbung eingegangen",
+        "title": "Danke für Ihr Interesse an Immonation.",
+        "text": "Ihre Bewerbung und Ihre Unterlagen sind bei uns angekommen. Wir sehen sie uns sorgfältig an und melden uns persönlich bei Ihnen.",
+        "topic": "Bewerbung",
+        "steps": [
+          { "title": "Wir sichten Ihre Unterlagen", "text": "sorgfältig und vertraulich." },
+          {
+            "title": "Wir melden uns persönlich",
+            "text": "mit einer Rückmeldung oder einem Terminvorschlag."
+          },
+          {
+            "title": "Wir lernen uns kennen",
+            "text": "im Gespräch, gern auch in unserem Büro in Zirndorf."
+          }
+        ],
+        "note": "Ihre Unterlagen verwenden wir nur für diese Bewerbung. Kommt kein Arbeitsverhältnis zustande, löschen wir sie spätestens sechs Monate nach Abschluss des Verfahrens."
+      }
+    }
+  },
+  "MailPreview": {
+    "metadata": {
+      "title": "Vorschau der Bestätigungsmails",
+      "description": "Interne Vorschau der automatischen Eingangsbestätigungen."
+    },
+    "eyebrow": "Interne Vorschau",
+    "title": "Bestätigungsmails",
+    "intro": "So sehen die automatischen Eingangsbestätigungen aus, die Besucher nach dem Absenden eines Formulars erhalten. Alle Angaben in der Vorschau sind Beispieldaten.",
+    "formsLabel": "Formular",
+    "languageLabel": "Sprache der Mail",
+    "languages": { "de": "Deutsch", "en": "Englisch" },
+    "kinds": {
+      "contact": "Kontakt / Erstgespräch",
+      "new-build": "Neubau",
+      "valuation": "Bewertung",
+      "search-request": "Suchauftrag",
+      "referral": "Tippgeber",
+      "callback": "Rückruf (KI-Assistent)",
+      "handbook": "Verkaufshandbuch",
+      "application": "Bewerbung"
+    },
+    "subject": "Betreff",
+    "from": "Absender",
+    "preheader": "Vorschauzeile",
+    "frameTitle": "Vorschau der E-Mail",
+    "plainText": "Textfassung für Mailprogramme ohne HTML"
   }
 }

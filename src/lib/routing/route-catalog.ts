@@ -74,6 +74,8 @@ export const STATIC_ROUTES: StaticRouteDefinition[] = [
   route('social', '/social', 4, 'published', 0.4, 'monthly'),
   route('html-sitemap', '/html-sitemap', 4, 'published', 0.3, 'monthly'),
   route('seo', '/seo', 4, 'noindex', 0, 'yearly'),
+  // Interne Abnahmeseite, nur auf der Demo erreichbar (siehe isMailPreviewEnabled).
+  route('mail-preview', '/mail-preview', 4, 'reserved', 0, 'yearly'),
   route('guide:speculation-tax', '/speculation-tax', 1, 'published', 0.7, 'monthly'),
   route('guide:sell-without-agent', '/sell-without-agent', 1, 'published', 0.7, 'monthly'),
   route(

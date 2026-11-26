@@ -6568,5 +6568,197 @@
       "tooMany": "Please choose no more than {count} additional files.",
       "totalTooLarge": "All files together are larger than {totalMb} MB. Please reduce their size."
     }
+  },
+
+  "ConfirmationMail": {
+    "greeting": "Dear {name},",
+    "greetingFallback": "Hello,",
+    "facts": {
+      "topic": "Subject",
+      "position": "Position",
+      "reference": "Reference number",
+      "received": "Received"
+    },
+    "receivedSuffix": "",
+    "stepsHeading": "What happens next",
+    "contactPrompt": "Would you like to talk to us first? Give us a call or simply reply to this email.",
+    "why": "You are receiving this email because an enquiry with this address was submitted on {host}. If this was not you, you can ignore this message. We use the address only to handle this enquiry.",
+    "imprint": "Legal notice",
+    "privacy": "Privacy",
+    "initiativePosition": "Unsolicited application",
+    "kinds": {
+      "contact": {
+        "subject": "We have received your message",
+        "preheader": "We will get back to you personally soon.",
+        "eyebrow": "Message received",
+        "title": "Thank you for your message.",
+        "text": "Your enquiry has reached us. A member of our team will get back to you personally soon.",
+        "topic": "Contact enquiry",
+        "steps": [
+          {
+            "title": "We read your message",
+            "text": "and pass it to the right person on our team."
+          },
+          {
+            "title": "We get back to you personally",
+            "text": "by phone or email, depending on what you gave us."
+          },
+          { "title": "We agree the next step", "text": "together with you, with no obligation." }
+        ]
+      },
+      "new-build": {
+        "subject": "We have received your new-build enquiry",
+        "preheader": "We will be in touch with details on project, fit-out and schedule.",
+        "eyebrow": "New-build enquiry received",
+        "title": "Thank you for your new-build enquiry.",
+        "text": "We are reviewing your request and will get back to you personally with the relevant details on project, fit-out and schedule.",
+        "topic": "New build",
+        "steps": [
+          {
+            "title": "We review your request",
+            "text": "and put together the right project documents."
+          },
+          {
+            "title": "We get back to you personally",
+            "text": "with details on fit-out, prices and schedule."
+          },
+          {
+            "title": "If you like, we show you the project",
+            "text": "on site or in a conversation."
+          }
+        ]
+      },
+      "valuation": {
+        "subject": "We have received your valuation request",
+        "preheader": "We are reviewing your details and will get back to you personally.",
+        "eyebrow": "Valuation request received",
+        "title": "Thank you for your details.",
+        "text": "We are reviewing the details of your property and will get back to you personally. If you would like to discuss anything beforehand, simply reply to this email.",
+        "topic": "Property valuation",
+        "steps": [
+          { "title": "We review your details", "text": "on the property and its location." },
+          {
+            "title": "We get back to you personally",
+            "text": "to clarify open points and, if you wish, arrange a visit."
+          },
+          {
+            "title": "You receive our assessment",
+            "text": "clearly explained and without obligation."
+          }
+        ]
+      },
+      "search-request": {
+        "subject": "Your search request is with us",
+        "preheader": "We will be in touch as soon as a matching property comes in.",
+        "eyebrow": "Search request received",
+        "title": "Your search profile is with us.",
+        "text": "We match your wishes against new properties and get in touch as soon as something suitable comes in, often before it is publicly listed.",
+        "topic": "Search request",
+        "steps": [
+          { "title": "Your search profile is saved", "text": "and looked after by our team." },
+          { "title": "We match new properties", "text": "including ones that are not public yet." },
+          {
+            "title": "We contact you when there is a match",
+            "text": "personally and with the documents."
+          }
+        ],
+        "note": "Has your search changed? Simply reply to this email and we will update your profile."
+      },
+      "referral": {
+        "subject": "Your referral has reached Immonation",
+        "preheader": "We will review the referral and get back to you.",
+        "eyebrow": "Referral received",
+        "title": "Thank you for your referral.",
+        "text": "Your referral has reached us. We will check the requirements and get back to you personally.",
+        "topic": "Referral",
+        "steps": [
+          {
+            "title": "We review the referral",
+            "text": "and check whether the contact is already known."
+          },
+          { "title": "We get back to you", "text": "to clarify consent, attribution and terms." },
+          {
+            "title": "A reward becomes binding",
+            "text": "only after review and a successful sale."
+          }
+        ],
+        "note": "This confirmation of receipt does not in itself create a claim to a reward."
+      },
+      "callback": {
+        "subject": "We have received your callback request",
+        "preheader": "We will call you back soon.",
+        "eyebrow": "Callback request received",
+        "title": "We will call you back.",
+        "text": "Your callback request from our property assistant has reached us. A member of our team will call you soon on the number you gave.",
+        "topic": "Callback",
+        "steps": [
+          {
+            "title": "We look at your request",
+            "text": "so we can help straight away on the call."
+          },
+          { "title": "We call you", "text": "on the number you gave us." }
+        ]
+      },
+      "handbook": {
+        "subject": "Your seller handbook is on its way",
+        "preheader": "We will send you the handbook by email.",
+        "eyebrow": "Handbook requested",
+        "title": "Thank you for your interest.",
+        "text": "Your request for the Immonation seller handbook has been noted. We will send it to you by email.",
+        "topic": "Seller handbook",
+        "steps": [
+          { "title": "Your request is noted", "text": "with our team in Zirndorf." },
+          { "title": "You receive the handbook", "text": "by email at this address." },
+          { "title": "Questions about selling?", "text": "Simply reply to this email." }
+        ]
+      },
+      "application": {
+        "subject": "Your application to Immonation has been received",
+        "preheader": "We will review your documents carefully.",
+        "eyebrow": "Application received",
+        "title": "Thank you for your interest in Immonation.",
+        "text": "Your application and documents have reached us. We will review them carefully and get back to you personally.",
+        "topic": "Application",
+        "steps": [
+          { "title": "We review your documents", "text": "carefully and confidentially." },
+          {
+            "title": "We get back to you personally",
+            "text": "with feedback or a suggested date."
+          },
+          {
+            "title": "We get to know each other",
+            "text": "in a conversation, ideally at our office in Zirndorf."
+          }
+        ],
+        "note": "We use your documents only for this application. If no employment relationship results, we delete them no later than six months after the process has ended."
+      }
+    }
+  },
+  "MailPreview": {
+    "metadata": {
+      "title": "Confirmation email preview",
+      "description": "Internal preview of the automatic confirmations of receipt."
+    },
+    "eyebrow": "Internal preview",
+    "title": "Confirmation emails",
+    "intro": "This is how the automatic confirmations of receipt look that visitors get after submitting a form. Everything shown in the preview is sample data.",
+    "formsLabel": "Form",
+    "languageLabel": "Email language",
+    "languages": { "de": "German", "en": "English" },
+    "kinds": {
+      "contact": "Contact / first meeting",
+      "new-build": "New build",
+      "valuation": "Valuation",
+      "search-request": "Search request",
+      "referral": "Referral",
+      "callback": "Callback (AI assistant)",
+      "handbook": "Seller handbook",
+      "application": "Application"
+    },
+    "subject": "Subject",
+    "from": "From",
+    "preheader": "Preview line",
+    "frameTitle": "Email preview",
+    "plainText": "Plain-text version for mail apps without HTML"
   }
 }
