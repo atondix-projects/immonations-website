@@ -64,8 +64,7 @@ const MOVED_PAGES = [
  * Adressen der bisherigen Website (Baukasten, nur Deutsch), eindeutig zugeordnet laut
  * `docs/seo/weiterleitungen-altseite.csv` — Quelle: deren Sitemap plus Internet Archive.
  * Unternehmen und regionaler Preisvergleich sind nach Inhaltsabgleich zugeordnet.
- * Mietverwaltung entfällt laut Nutzerentscheidung (410-Handler); Neubauprojekt
- * Brunn und Partner bleiben offene Archiv-Zuordnungen.
+ * Mietverwaltung entfällt laut Nutzerentscheidung (410-Handler).
  * Ohne eigenen Eintrag würde next-intl `/faq` nur mit 307 auf `/de/faq` schicken.
  * Varianten mit Schrägstrich (`/kontakt/`) kürzt Next vorab per 308, dann greift der 301.
  */
@@ -129,10 +128,18 @@ const nextConfig: NextConfig = {
     ]
   },
   async redirects() {
-    return [...MOVED_PAGES, ...OLD_SITE_PAGES].map((entry) => ({
-      ...entry,
-      statusCode: 301 as const,
-    }))
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'immonationgmbh\\.de' }],
+        destination: 'https://www.immonationgmbh.de/:path*',
+        statusCode: 301,
+      },
+      ...[...MOVED_PAGES, ...OLD_SITE_PAGES].map((entry) => ({
+        ...entry,
+        statusCode: 301 as const,
+      })),
+    ]
   },
   images: {
     remotePatterns: [

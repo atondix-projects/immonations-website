@@ -5,6 +5,8 @@ export const routing = defineRouting({
   locales: ['de', 'en'] as const,
   defaultLocale: 'de',
   localePrefix: 'always',
+  // The page metadata and sitemap already publish the canonical language variants.
+  alternateLinks: false,
   pathnames: PATHNAMES,
 })
 
