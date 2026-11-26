@@ -77,15 +77,16 @@ function factRows(facts: MailLayoutInput['facts']): string {
     .join('')
 }
 
+/** Circle and text share the same bottom padding, so `middle` centres the circle on the whole step. */
 function stepRows(steps: MailLayoutInput['steps']): string {
   return steps
     .map(
       (step, index) => `
           <tr>
-            <td width="40" valign="top" style="padding:0 0 14px;">
+            <td width="40" valign="middle" style="padding:0 0 14px;vertical-align:middle;">
               <div style="width:26px;height:26px;line-height:26px;border:1px solid ${MAIL_COLORS.brand};border-radius:13px;text-align:center;font:600 13px/26px ${SANS};color:${MAIL_COLORS.brandText};">${index + 1}</div>
             </td>
-            <td valign="top" style="padding:2px 0 14px;font:400 15px/1.55 ${SANS};color:${MAIL_COLORS.body};">
+            <td valign="middle" style="padding:0 0 14px;vertical-align:middle;font:400 15px/1.55 ${SANS};color:${MAIL_COLORS.body};">
               <strong style="display:block;font-weight:600;color:${MAIL_COLORS.ink};">${e(step.title)}</strong>${e(step.text)}
             </td>
           </tr>`,
