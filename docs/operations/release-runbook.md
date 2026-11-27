@@ -27,7 +27,7 @@ Zeile `[config] NAME: …` ins Log, und `/api/health` meldet `configComplete: fa
 | `NEXT_PUBLIC_SITE_URL` | ja | `https://www.immonationgmbh.de` — ohne Schrägstrich am Ende. Steuert Canonical, Sitemap und OG-Bilder. **Muss schon beim Build gesetzt sein** (`NEXT_PUBLIC_*` wird eingebacken). |
 | `ONOFFICE_API_TOKEN`, `ONOFFICE_API_SECRET` | ja | onOffice → Extras → Einstellungen → API-User. Ohne sie antwortet jedes Formular mit 503. |
 | `ALTCHA_HMAC_SECRET` | ja | `openssl rand -hex 32`, einmal erzeugen und behalten. |
-| `LEAD_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD` (`_FROM`) | ja | Postfach `anfrage@immonations.de` bei Host Europe (Abschnitt 1a). Port 465 (TLS) oder 587 (STARTTLS). |
+| `LEAD_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD` (`_FROM`) | ja | Postfach `anfrage@immonations.de` bei Host Europe (Abschnitt 1a). Port 587 (STARTTLS); 465 ist am Hetzner-Server ausgehend gesperrt. |
 | `LEAD_MAIL_TO` | nein | Standard ist die Impressums-Adresse. |
 | `LEAD_AUDIT_MAIL_TO` | ja | Internes atondix-Zielpostfach für Datensatznummer, Anfragenummer und Abrechnungsstatus. |
 | `LEAD_CONFIRMATION_FROM` | ja | Absender der Eingangsbestätigung an Besucher, z. B. `Immonation <anfrage@immonations.de>`. Gleiches Postfach wie `LEAD_SMTP_FROM` (Abschnitt 1a). Leer = keine Bestätigung. |
@@ -55,7 +55,7 @@ Stand der Einrichtung (2026-11-27, im KIS erledigt):
 
 - Postfach angelegt: Konto `wp13618943-anfrage`, Adresse `anfrage@immonations.de`, Viren- und
   Spamschutz an. Eingehende Mails an anfrage@ werden an info@immonations.de weitergeleitet.
-- Postausgang: `wp13618943.mailout.server-he.de`, Port 465 (SSL/TLS), geprüft mit gültigem
+- Postausgang: `wp13618943.mailout.server-he.de`, Port 587 (STARTTLS), vom Server aus geprüft (Login `235`, Zertifikat gültig für `*.mailout.server-he.de`). Port 465 und 25 sperrt Hetzner ausgehend. Früher lokal geprüft mit gültigem
   Zertifikat (Gegenstelle `wp630.webpack.hosteurope.de`).
 - DKIM ist aktiv und veröffentlicht (`he244126._domainkey.immonations.de`).
 - SPF unverändert (`v=spf1 a mx include:spf.server-he.de -all`).
@@ -69,7 +69,7 @@ Noch offen:
    | Variable | Wert |
    |---|---|
    | `LEAD_SMTP_HOST` | `wp13618943.mailout.server-he.de` |
-   | `LEAD_SMTP_PORT` | `465` |
+   | `LEAD_SMTP_PORT` | `587` |
    | `LEAD_SMTP_USER` | `wp13618943-anfrage` (Kontoname, nicht die Adresse) |
    | `LEAD_SMTP_PASSWORD` | Passwort des Kontos |
    | `LEAD_SMTP_FROM` | `anfrage@immonations.de` |

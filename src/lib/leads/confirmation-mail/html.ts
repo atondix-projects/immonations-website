@@ -130,7 +130,7 @@ export function renderMailHtml(input: MailLayoutInput): string {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${c.page};">
   <tr>
     <td align="center" style="padding:28px 12px;">
-      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+      <table role="presentation" align="center" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;margin:0 auto;">
         <tr>
           <td style="background:${c.card};border-top:4px solid ${c.brand};">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
