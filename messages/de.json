@@ -6998,7 +6998,34 @@
       "video": "Video verfügbar",
       "virtualTour": "Virtueller Rundgang"
     },
+    "map": {
+      "label": "Karte der Immobilien",
+      "canvasLabel": "Karte – mit den Pfeiltasten verschieben, mit Plus und Minus zoomen",
+      "zoomIn": "Hineinzoomen",
+      "zoomOut": "Herauszoomen",
+      "attribution": "Kartennachweis ein- oder ausblenden",
+      "gestureHint": "Mit zwei Fingern verschieben Sie die Karte",
+      "approximate": "Ungefähre Lage (ca. 1 km)",
+      "approximateWithMissing": "Ungefähre Lage (ca. 1 km) · {count, plural, one {# Immobilie} other {# Immobilien}} ohne Kartenposition, siehe Liste",
+      "clusterLabel": "{count} Immobilien rund um {place}",
+      "pinLabel": "Immobilie bei {place}: {price}",
+      "popupCount": "{count, plural, one {# Immobilie} other {# Immobilien}} in dieser Gegend",
+      "close": "Schließen",
+      "onRequest": "Auf Anfrage",
+      "perMonth": "{price}/Mon.",
+      "price": {
+        "thousands": "{value} T€",
+        "millions": "{value} Mio. €"
+      },
+      "failed": "Die Karte kann in diesem Browser nicht angezeigt werden.",
+      "showList": "Zur Listenansicht"
+    },
     "ui": {
+      "view": {
+        "label": "Ansicht",
+        "list": "Liste",
+        "map": "Karte"
+      },
       "searchLabel": "Suche",
       "searchPlaceholder": "Ort, PLZ oder Stichwort",
       "place": "Ort",

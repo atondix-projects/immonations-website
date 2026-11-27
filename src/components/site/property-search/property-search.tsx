@@ -3,7 +3,15 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
-import { ArrowUpRight, RotateCcw, Search, SlidersHorizontal } from 'lucide-react'
+import dynamic from 'next/dynamic'
+import {
+  ArrowUpRight,
+  LayoutGrid,
+  Map as MapIcon,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+} from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { Sheet, SheetTrigger } from '@/components/ui/sheet'
 import { cn } from '@/lib/utils'
@@ -24,6 +32,13 @@ import { FilterPanel } from './filter-panel'
 import { labelOf, type OptionLabels } from './option-labels'
 
 const MULTIPLE = '__multiple'
+
+// MapLibre needs `window` and WebGL, and weighs ~320 kB gzip (plus its ~160 kB worker):
+// load it only for the map view.
+const PropertyMap = dynamic(() => import('./property-map').then((module) => module.PropertyMap), {
+  ssr: false,
+  loading: () => <div className="border-border h-full min-h-80 border bg-neutral-100" />,
+})
 
 /**
  * Filter state that lives in the address bar: every change is written back with
@@ -77,6 +92,7 @@ export function PropertySearch({
   items,
   places,
   cards,
+  mapCards,
   initialFilter,
   labels,
   locale,
@@ -85,6 +101,8 @@ export function PropertySearch({
   places: readonly SearchPlace[]
   /** Server-rendered listing cards, keyed by listing id. */
   cards: Readonly<Record<string, ReactNode>>
+  /** The same listings as compact cards, for the list beside the map and its popups. */
+  mapCards: Readonly<Record<string, ReactNode>>
   initialFilter: EstateFilter
   labels: OptionLabels
   locale: string
@@ -93,6 +111,7 @@ export function PropertySearch({
   const id = useId()
   const [filter, setFilter] = useUrlFilter(initialFilter)
   const resultsRef = useRef<HTMLParagraphElement>(null)
+  const [hovered, setHovered] = useState<string>()
   /** For controls that remove themselves (chips, reset): keep keyboard focus on the page. */
   const changeAndRefocus = useCallback(
     (next: EstateFilter) => {
@@ -107,7 +126,7 @@ export function PropertySearch({
   const facets = useMemo(() => buildFacets(items, filter, places), [items, filter, places])
   const chips = useFilterChips(filter, labels, places, locale)
   const activeCount = countActiveFilters(filter)
-  const cleared = { ...EMPTY_FILTER, sort: filter.sort }
+  const cleared = { ...EMPTY_FILTER, sort: filter.sort, view: filter.view }
   // Inside the open sheet focus must stay put; on the page the reset button disappears.
   const resetInPanel = () => setFilter(cleared)
   const reset = () => changeAndRefocus(cleared)
@@ -312,6 +331,27 @@ export function PropertySearch({
             {t('results', { count: results.length })}
           </p>
           <div className="flex flex-wrap items-center gap-4">
+            <div role="group" aria-label={t('view.label')} className="border-border flex border">
+              {(['list', 'map'] as const).map((view) => {
+                const Icon = view === 'map' ? MapIcon : LayoutGrid
+                const active = filter.view === view
+                return (
+                  <button
+                    key={view}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setFilter({ ...filter, view })}
+                    className={cn(
+                      'focus-visible:outline-primary inline-flex min-h-10 items-center gap-2 px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2',
+                      active ? 'bg-foreground text-white' : 'hover:bg-muted bg-white',
+                    )}
+                  >
+                    <Icon className="size-4" aria-hidden="true" />
+                    {t(`view.${view}`)}
+                  </button>
+                )
+              })}
+            </div>
             {activeCount ? (
               <button
                 type="button"
@@ -341,7 +381,42 @@ export function PropertySearch({
         <ActiveFilterChips chips={chips} onChange={changeAndRefocus} />
       </div>
 
-      {results.length ? (
+      {results.length && filter.view === 'map' ? (
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
+          <ul
+            data-estate-results
+            // Below `lg` the list follows the map, so every listing — also one without a
+            // map position — stays reachable without the map.
+            className="flex flex-col gap-3 lg:max-h-[calc(100dvh-9rem)] lg:overflow-y-auto lg:pr-1"
+          >
+            {results.map((item) => (
+              <li
+                key={item.id}
+                className="min-w-0"
+                onPointerEnter={() => setHovered(item.id)}
+                onPointerLeave={() => setHovered(undefined)}
+                onFocus={() => setHovered(item.id)}
+                onBlur={() => setHovered(undefined)}
+              >
+                {mapCards[item.id]}
+              </li>
+            ))}
+          </ul>
+          <div className="order-first h-[70dvh] lg:sticky lg:top-28 lg:order-none lg:h-[calc(100dvh-9rem)]">
+            <PropertyMap
+              items={results}
+              places={places}
+              cards={mapCards}
+              locale={locale}
+              // A hovered card that a filter change removed fires no `pointerleave`.
+              highlightId={
+                hovered && results.some((item) => item.id === hovered) ? hovered : undefined
+              }
+              onShowList={() => setFilter({ ...filter, view: 'list' })}
+            />
+          </div>
+        </div>
+      ) : results.length ? (
         <ul data-estate-results className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {results.map((item) => (
             <li key={item.id} className="min-w-0">

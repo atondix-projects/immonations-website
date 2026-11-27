@@ -6983,7 +6983,34 @@
       "video": "Video available",
       "virtualTour": "Virtual tour"
     },
+    "map": {
+      "label": "Map of properties",
+      "canvasLabel": "Map – pan with the arrow keys, zoom with plus and minus",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "attribution": "Show or hide map credits",
+      "gestureHint": "Use two fingers to move the map",
+      "approximate": "Approximate location (about 1 km)",
+      "approximateWithMissing": "Approximate location (about 1 km) · {count, plural, one {# property} other {# properties}} without a map position, see list",
+      "clusterLabel": "{count} properties around {place}",
+      "pinLabel": "Property near {place}: {price}",
+      "popupCount": "{count, plural, one {# property} other {# properties}} in this area",
+      "close": "Close",
+      "onRequest": "On request",
+      "perMonth": "{price}/mo",
+      "price": {
+        "thousands": "€{value}k",
+        "millions": "€{value}m"
+      },
+      "failed": "The map cannot be shown in this browser.",
+      "showList": "Go to list view"
+    },
     "ui": {
+      "view": {
+        "label": "View",
+        "list": "List",
+        "map": "Map"
+      },
       "searchLabel": "Search",
       "searchPlaceholder": "Town, postcode or keyword",
       "place": "Town",

@@ -1,3 +1,6 @@
 # Keep formatter output stable across Windows, macOS, and Linux.
 * text=auto eol=lf
 *.mp4 filter=lfs diff=lfs merge=lfs -text
+# Map assets are served byte for byte (worker compared in tests, glyphs/sprites binary).
+public/maps/** -text
+*.pmtiles filter=lfs diff=lfs merge=lfs -text

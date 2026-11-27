@@ -102,7 +102,7 @@ const nextConfig: NextConfig = {
     return [
       // Unhashed media: cache for a day, then revalidate by ETag in the background. Listed
       // first so the immutable rules below (hashed or versioned paths) override them.
-      ...['/videos/:path*', '/images/:path*'].map((source) => ({
+      ...['/videos/:path*', '/images/:path*', '/maps/:path*'].map((source) => ({
         source,
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' },
@@ -112,6 +112,11 @@ const nextConfig: NextConfig = {
         source: '/images/references/:reference/cover-:width-:hash.avif',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
+      // Region tiles and MapLibre worker carry their date / version in the file name.
+      ...['/maps/franken-:date.pmtiles', '/maps/maplibre-gl-worker-:version.mjs'].map((source) => ({
+        source,
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      })),
       {
         source: '/fonts/source-serif-4/v1/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],

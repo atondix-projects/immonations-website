@@ -38,6 +38,8 @@ export type EstateFilter = {
   readonly commissionFree: boolean
   readonly hideReserved: boolean
   readonly sort: SortKey
+  /** How results are shown. Like `sort`, not a filter: reset keeps it, the badge ignores it. */
+  readonly view: 'list' | 'map'
 }
 
 /** Filter dimensions — facets count each one with every *other* dimension applied. */
@@ -78,6 +80,7 @@ export const EMPTY_FILTER: EstateFilter = {
   commissionFree: false,
   hideReserved: false,
   sort: 'newest',
+  view: 'list',
 }
 
 const MAX_QUERY_LENGTH = 80
@@ -148,6 +151,7 @@ export function parseEstateFilter(source: ParamSource): EstateFilter {
     commissionFree: read(source, 'commissionFree') === '1',
     hideReserved: read(source, 'hideReserved') === '1',
     sort: sort && oneOf(SORT_KEYS)(sort) ? sort : 'newest',
+    view: read(source, 'view') === 'map' ? 'map' : 'list',
   }
 }
 
@@ -174,6 +178,7 @@ export function serializeEstateFilter(filter: EstateFilter): URLSearchParams {
   if (filter.commissionFree) set('commissionFree', 1)
   if (filter.hideReserved) set('hideReserved', 1)
   if (filter.sort !== 'newest') set('sort', filter.sort)
+  if (filter.view === 'map') set('view', 'map')
   return params
 }
 

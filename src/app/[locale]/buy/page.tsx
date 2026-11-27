@@ -13,6 +13,7 @@ import { SITE } from '@/lib/seo/site'
 import { PageHero } from '@/components/site/templates/page-hero'
 import { ReferenceProofRail } from '@/components/site/references/reference-proof-rail'
 import { PropertyCard } from '@/components/site/properties/property-card'
+import { PropertyMapCard } from '@/components/site/properties/property-map-card'
 import { PropertySearch } from '@/components/site/property-search/property-search'
 import { resolveOptionLabels } from '@/components/site/property-search/resolve-option-labels'
 import { listReferencesForListing } from '@/lib/content/references'
@@ -180,6 +181,12 @@ export default async function BuyPage({
                       locale={locale}
                       priority={index === 0}
                     />,
+                  ]),
+                )}
+                mapCards={Object.fromEntries(
+                  listings.map((listing) => [
+                    listing.id,
+                    <PropertyMapCard key={listing.id} listing={listing} locale={locale} />,
                   ]),
                 )}
               />
