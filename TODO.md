@@ -740,9 +740,15 @@ with `JobPosting` JSON-LD; copy in `CareersPage`, records in `src/lib/content/jo
   bekommt weiterhin nur die Anfrage. Datenschutz DE/EN angepasst. Code in
   `src/lib/leads/confirmation-mail/`, Tests in `tests/contracts/confirmation-send.test.ts`.
   Offen nur noch die Einrichtung (siehe „Zwischen Abnahme und Release“).
-- [ ] Vor dem Release: Upload-Limit des Reverse-Proxys auf Staging/Produktion prüfen (mind.
-  16 MB, z. B. nginx `client_max_body_size`) und das Postfach auf Mails bis ca. 21 MB (15 MB Anhänge werden durch die Base64-Kodierung rund ein Drittel größer).
-  Danach eine Testbewerbung mit mehreren PDFs auf Staging an einen freigegebenen Empfänger.
+- [x] Größenlimits für Bewerbungen geprüft (2026-11-27). 15 MB Anhänge ergeben kodiert ca.
+  21 MB. Das passt auf dem ganzen Weg: Host Europe erlaubt 50 MB je Mail beim Senden über
+  `anfrage@` und beim Empfang in info@ ([FAQ](https://www.hosteurope.de/faq/e-mail/hinweise-zu-fehlern/groesse-emailkonten-und-emails)),
+  und die Weiterleitung an Gmail nimmt bis 50 MB an. Der Proxy der Demo lässt 16 MB durch: Ein
+  16-MB-POST auf `/api/application` endet mit 403 aus der Origin-Prüfung der App, nicht mit 413.
+  Das Limit von 15 MB bleibt.
+- [ ] Bei der Einrichtung der Produktion denselben 16-MB-Test gegen den Produktionsproxy
+  wiederholen. Danach eine Testbewerbung mit mehreren PDFs an einen freigegebenen Empfänger
+  schicken.
 - Decided 2026-10-22 by the user: no Ansprechpartner block. (The „no upload form" part of
   that decision was superseded by the client on 2026-11-22, see above.) „Zertifizierte Wohnflächen" (Bauzeichner)
   stays as the client wrote it. The old „Freie Vertriebspartner / 20 %
