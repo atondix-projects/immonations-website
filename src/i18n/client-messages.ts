@@ -24,6 +24,8 @@ export const CLIENT_MESSAGE_PATHS = [
   'KleeblattSeal.alt',
   'Footer.backToTop',
   'PropertyDetailPage.gallery',
+  'PropertySearch.ui',
+  'PropertySearch.map',
   'DownloadsPage.handbook.cover',
   'ReferrersPage.form',
 ] as const

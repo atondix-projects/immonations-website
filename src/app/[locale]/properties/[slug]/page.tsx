@@ -27,6 +27,7 @@ import { RelatedReferenceBlock } from '@/components/site/references/related-refe
 import { routing } from '@/i18n/routing'
 import { listReferencesForListing } from '@/lib/content/references'
 import { loadEstateListings } from '@/lib/onoffice/listings'
+import { askingPrice, priceLabelKey } from '@/lib/property-search/model'
 import { estateDisplayTitle, estateTypeKey } from '@/lib/onoffice/presentation'
 import { breadcrumbList } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
@@ -84,7 +85,13 @@ export default async function PropertyPage({
     currency: 'EUR',
     maximumFractionDigits: 0,
   })
-  const price = listing.price ? euro.format(listing.price) : copy('priceOnRequest')
+  const rental = listing.marketingType !== undefined && listing.marketingType !== 'kauf'
+  const askedPrice = askingPrice(listing)
+  const price = askedPrice
+    ? rental
+      ? copy('perMonth', { price: euro.format(askedPrice) })
+      : euro.format(askedPrice)
+    : copy('priceOnRequest')
   const url = `${SITE.url}/${locale}${localizePath(`/properties/${slug}`, locale)}`
   const enquiry = {
     pathname: '/contact' as const,
@@ -174,8 +181,23 @@ export default async function PropertyPage({
             url,
             image: listing.images,
             description: locale === 'de' ? listing.description : copy('summary', { title }),
-            ...(listing.price
-              ? { offers: { '@type': 'Offer', price: listing.price, priceCurrency: 'EUR', url } }
+            ...(askedPrice
+              ? {
+                  offers: rental
+                    ? {
+                        // A monthly rent, not a one-off price for the property.
+                        '@type': 'Offer',
+                        businessFunction: 'http://purl.org/goodrelations/v1#LeaseOut',
+                        priceSpecification: {
+                          '@type': 'UnitPriceSpecification',
+                          price: askedPrice,
+                          priceCurrency: 'EUR',
+                          unitCode: 'MON',
+                        },
+                        url,
+                      }
+                    : { '@type': 'Offer', price: askedPrice, priceCurrency: 'EUR', url },
+                }
               : {}),
           },
         ]}
@@ -312,7 +334,7 @@ export default async function PropertyPage({
         <aside className="order-first min-w-0 lg:sticky lg:top-28 lg:order-last lg:self-start">
           <div className="border-border border bg-white p-6 sm:p-8 lg:p-6">
             <p className="text-muted-foreground text-xs font-semibold tracking-[0.16em] uppercase">
-              {t('purchasePrice')}
+              {rental ? copy(priceLabelKey(listing)) : t('purchasePrice')}
             </p>
             <p className="mt-2 text-4xl font-semibold tabular-nums">{price}</p>
             <p className="text-muted-foreground mt-3 text-sm">

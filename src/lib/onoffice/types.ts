@@ -4,6 +4,9 @@ import type { EstateAmenity } from './amenities'
 
 export type EstateStatus = 'available' | 'reserved'
 
+/** Media an exposé can offer beyond photos — derived from onOffice picture/link categories. */
+export type EstateMedia = 'floorPlan' | 'video' | 'virtualTour'
+
 export type EstateListing = {
   id: string
   externalId: string
@@ -11,7 +14,25 @@ export type EstateListing = {
   title: string
   location: string
   postalCode: string
+  /** Raw onOffice `objektart` (falls back to `objekttyp`), e.g. `haus`. */
   propertyType: string
+  /** Raw onOffice `objekttyp`, e.g. `doppelhaushaelfte`. */
+  propertySubtype?: string
+  /** Raw onOffice `vermarktungsart`: `kauf`, `miete`, `pacht`, `erbpacht`. */
+  marketingType?: string
+  /** Raw onOffice `nutzungsart`: `wohnen`, `gewerbe`, … */
+  usageType?: string
+  coldRent?: number
+  warmRent?: number
+  energyClass?: string
+  parkingSpaces?: number
+  commissionFree?: boolean
+  /**
+   * Coordinates rounded to two decimals (≈ 1 km). onOffice stores the building position;
+   * the exact value never leaves the provider, so the site cannot reveal an address.
+   */
+  approximateGeo?: { readonly lat: number; readonly lng: number }
+  media?: readonly EstateMedia[]
   livingArea?: number
   rooms?: number
   price?: number

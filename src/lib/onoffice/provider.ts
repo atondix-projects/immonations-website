@@ -3,6 +3,7 @@ import { AMENITY_FIELDS, mapEstateAmenities } from './amenities'
 import { formatOnOfficeLeadNote } from './lead-note'
 import type {
   EstateListing,
+  EstateMedia,
   EstateStatus,
   LeadReceipt,
   OnOfficeLeadAttachment,
@@ -15,6 +16,16 @@ const CREATE_ACTION = 'urn:onoffice-de-ns:smart:2.5:smartml:action:create'
 const GET_ACTION = 'urn:onoffice-de-ns:smart:2.5:smartml:action:get'
 const DO_ACTION = 'urn:onoffice-de-ns:smart:2.5:smartml:action:do'
 const IMMONATION_ADDRESS_NOTES_FIELD = 'ind_1968_Feld_adressen0'
+/** onOffice caps a read at 500 records; pages of 100 keep each response small. */
+const ESTATE_PAGE_SIZE = 100
+const ESTATE_MAX_RECORDS = 1_000
+const PHOTO_CATEGORIES = ['Titelbild', 'Foto', 'Foto_gross'] as const
+const MEDIA_CATEGORIES: Readonly<Record<string, EstateMedia>> = {
+  Grundriss: 'floorPlan',
+  'Film-Link': 'video',
+  'Ogulo-Link': 'virtualTour',
+  'Objekt-Link': 'virtualTour',
+}
 
 type ProviderConfig = {
   token: string
@@ -77,6 +88,20 @@ function modernisationYear(value: unknown): number | undefined {
   return Number.isInteger(year) && year >= 1800 && year <= 2100 ? year : undefined
 }
 
+function flagValue(value: unknown): boolean {
+  return ['1', 'true', 'ja', 'yes'].includes(text(value).toLowerCase())
+}
+
+/** Two decimals ≈ 1 km: enough for a radius search, never an address. */
+function approximateGeo(lat: unknown, lng: unknown): EstateListing['approximateGeo'] {
+  const latitude = number(lat)
+  const longitude = number(lng)
+  if (latitude === undefined || longitude === undefined) return undefined
+  if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180) return undefined
+  if (latitude === 0 && longitude === 0) return undefined
+  return { lat: Math.round(latitude * 100) / 100, lng: Math.round(longitude * 100) / 100 }
+}
+
 function slugPart(value: string) {
   return value
     .normalize('NFKD')
@@ -123,12 +148,22 @@ export function mapOnOfficeEstate(record: RawRecord): EstateListing | null {
     location,
     postalCode: text(elements.plz),
     propertyType: text(elements.objektart) || text(elements.objekttyp) || 'Immobilie',
+    propertySubtype: text(elements.objekttyp) || undefined,
+    marketingType: text(elements.vermarktungsart).toLowerCase() || undefined,
+    usageType: text(elements.nutzungsart).toLowerCase() || undefined,
+    coldRent: number(elements.kaltmiete) || undefined,
+    warmRent: number(elements.warmmiete) || undefined,
+    energyClass: text(elements.energyClass).toUpperCase() || undefined,
+    parkingSpaces: number(elements.anzahl_stellplaetze) || undefined,
+    commissionFree: flagValue(elements.provisionsfrei) || undefined,
+    approximateGeo: approximateGeo(elements.breitengrad, elements.laengengrad),
     livingArea: number(elements.wohnflaeche),
     rooms: number(elements.anzahl_zimmer),
     price: number(elements.kaufpreis),
     status,
     description: text(elements.objektbeschreibung),
     images: [],
+    media: [],
     updatedAt: text(elements.geaendert_am) || undefined,
     constructionYear: number(elements.baujahr),
     bathrooms: number(elements.anzahl_badezimmer),
@@ -153,6 +188,49 @@ export function mapOnOfficeEstate(record: RawRecord): EstateListing | null {
     locationDescription: text(elements.lage) || undefined,
   }
 }
+
+const ESTATE_FIELDS = [
+  'Id',
+  'objektnr_extern',
+  'objekttitel',
+  'ort',
+  'plz',
+  'objektart',
+  'objekttyp',
+  'vermarktungsart',
+  'nutzungsart',
+  'wohnflaeche',
+  'anzahl_zimmer',
+  'kaufpreis',
+  'kaltmiete',
+  'warmmiete',
+  'objektbeschreibung',
+  'status',
+  'reserviert',
+  'verkauft',
+  'veroeffentlichen',
+  'geaendert_am',
+  'baujahr',
+  'anzahl_badezimmer',
+  'etage',
+  'grundstuecksflaeche',
+  'hausgeld',
+  'aussen_courtage',
+  'provisionsfrei',
+  'energieverbrauchskennwert',
+  'endenergiebedarf',
+  'energyClass',
+  'ausstatt_beschr',
+  'lage',
+  'anzahl_schlafzimmer',
+  'nutzflaeche',
+  'zustand',
+  'jahrLetzteModernisierung',
+  'anzahl_stellplaetze',
+  'breitengrad',
+  'laengengrad',
+  ...AMENITY_FIELDS,
+]
 
 export class OnOfficeApiProvider implements OnOfficeProvider {
   constructor(
@@ -235,81 +313,99 @@ export class OnOfficeApiProvider implements OnOfficeProvider {
     )
   }
 
-  async listEstates(): Promise<readonly EstateListing[]> {
-    const result = await this.action('estate', READ_ACTION, {
-      data: [
-        'Id',
-        'objektnr_extern',
-        'objekttitel',
-        'ort',
-        'plz',
-        'objektart',
-        'objekttyp',
-        'wohnflaeche',
-        'anzahl_zimmer',
-        'kaufpreis',
-        'objektbeschreibung',
-        'status',
-        'reserviert',
-        'verkauft',
-        'veroeffentlichen',
-        'geaendert_am',
-        'baujahr',
-        'anzahl_badezimmer',
-        'etage',
-        'grundstuecksflaeche',
-        'hausgeld',
-        'aussen_courtage',
-        'energieverbrauchskennwert',
-        'endenergiebedarf',
-        'ausstatt_beschr',
-        'lage',
-        'anzahl_schlafzimmer',
-        'nutzflaeche',
-        'zustand',
-        'jahrLetzteModernisierung',
-        ...AMENITY_FIELDS,
-      ],
+  private async readEstatePage(offset: number) {
+    return this.action('estate', READ_ACTION, {
+      data: ESTATE_FIELDS,
       filter: {
         status: [{ op: '=', val: 1 }],
         veroeffentlichen: [{ op: '=', val: 1 }],
         verkauft: [{ op: '=', val: 0 }],
       },
-      listlimit: 24,
-      listoffset: 0,
+      listlimit: ESTATE_PAGE_SIZE,
+      listoffset: offset,
       sortby: { geaendert_am: 'DESC' },
     })
+  }
 
-    const estates = (result.data?.records ?? [])
+  /** Every published record, page by page — a fixed limit used to hide listings silently. */
+  private async readAllEstateRecords(): Promise<RawRecord[]> {
+    // Keyed by id: a record edited between two page reads moves to the front of the
+    // `geaendert_am` sort and would otherwise appear on two pages.
+    const records = new Map<string, RawRecord>()
+    for (let offset = 0; offset < ESTATE_MAX_RECORDS; offset += ESTATE_PAGE_SIZE) {
+      const page = (await this.readEstatePage(offset)).data?.records ?? []
+      for (const record of page) {
+        const id = String(record.id ?? '')
+        if (!records.has(id) || !id) records.set(id || `#${records.size}`, record)
+      }
+      if (page.length < ESTATE_PAGE_SIZE) return [...records.values()]
+    }
+    console.error(`onOffice: listing read stopped at the ${ESTATE_MAX_RECORDS}-record cap`)
+    return [...records.values()]
+  }
+
+  async listEstates(): Promise<readonly EstateListing[]> {
+    const estates = (await this.readAllEstateRecords())
       .map(mapOnOfficeEstate)
       .filter((estate): estate is EstateListing => estate !== null)
 
     if (estates.length === 0) return estates
 
-    try {
-      const imageResult = await this.action('estatepictures', GET_ACTION, {
-        estateids: estates.map((estate) => Number(estate.id)),
-        categories: ['Titelbild', 'Foto', 'Foto_gross'],
-        size: 'original',
-        publicationSetting: 'Homepage',
-      })
-      const imagesByEstate = new Map<string, string[]>()
-      for (const record of imageResult.data?.records ?? []) {
-        const images = Array.isArray(record.elements) ? record.elements : [record.elements ?? {}]
-        for (const elements of images) {
-          const estateId = text(elements.estateid)
-          const url = text(elements.url)
-          if (!estateId || !/^https:\/\//.test(url)) continue
-          imagesByEstate.set(estateId, [...(imagesByEstate.get(estateId) ?? []), url])
-        }
-      }
-      return estates.map((estate) => ({
-        ...estate,
-        images: imagesByEstate.get(estate.id) ?? [],
-      }))
-    } catch {
-      return estates
+    const ids = estates.map((estate) => Number(estate.id))
+    // Two calls on purpose: an element without `type` can then only be a photo, so a floor
+    // plan or tour link never lands in the gallery, whatever shape the response takes.
+    const photos = await this.readPictures(ids, PHOTO_CATEGORIES).catch((error: unknown) => {
+      console.error('onOffice: listing photos unavailable, serving listings without images', error)
+      return undefined
+    })
+    if (!photos) return estates
+    const media = await this.readPictures(ids, Object.keys(MEDIA_CATEGORIES)).catch(
+      (error: unknown) => {
+        console.error('onOffice: listing media unavailable, media filter left empty', error)
+        return []
+      },
+    )
+
+    const imagesByEstate = new Map<string, string[]>()
+    for (const { estateId, url } of photos) {
+      imagesByEstate.set(estateId, [...(imagesByEstate.get(estateId) ?? []), url])
     }
+    const mediaByEstate = new Map<string, Set<EstateMedia>>()
+    for (const { estateId, type } of media) {
+      const kind = MEDIA_CATEGORIES[type]
+      if (kind) mediaByEstate.set(estateId, (mediaByEstate.get(estateId) ?? new Set()).add(kind))
+    }
+    return estates.map((estate) => ({
+      ...estate,
+      images: imagesByEstate.get(estate.id) ?? [],
+      media: [...(mediaByEstate.get(estate.id) ?? [])],
+    }))
+  }
+
+  /** Published (`Homepage`) files of the given categories, with an https URL. */
+  private async readPictures(
+    estateIds: readonly number[],
+    categories: readonly string[],
+  ): Promise<{ estateId: string; url: string; type: string }[]> {
+    const result = await this.action('estatepictures', GET_ACTION, {
+      estateids: estateIds,
+      categories,
+      size: 'original',
+      publicationSetting: 'Homepage',
+    })
+    const files: { estateId: string; url: string; type: string }[] = []
+    for (const record of result.data?.records ?? []) {
+      const elements = Array.isArray(record.elements) ? record.elements : [record.elements ?? {}]
+      for (const element of elements) {
+        const estateId = text(element.estateid)
+        const url = text(element.url)
+        const type = text(element.type)
+        if (!estateId || !/^https:\/\//.test(url)) continue
+        if (type && !categories.includes(type)) continue
+        files.push({ estateId, url, type })
+      }
+    }
+    return files
   }
 
   async submitLead(input: OnOfficeLeadInput): Promise<LeadReceipt> {

@@ -2,16 +2,7 @@ import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import {
-  AlertCircle,
-  ArrowUpRight,
-  BedDouble,
-  HomeIcon,
-  Info,
-  MapPin,
-  Ruler,
-  Search,
-} from 'lucide-react'
+import { AlertCircle, ArrowUpRight, Info, Search } from 'lucide-react'
 import { routing } from '@/i18n/routing'
 import { Link } from '@/i18n/navigation'
 import { buildMetadata } from '@/lib/seo/metadata'
@@ -21,11 +12,14 @@ import { localizePath } from '@/lib/seo/routes'
 import { SITE } from '@/lib/seo/site'
 import { PageHero } from '@/components/site/templates/page-hero'
 import { ReferenceProofRail } from '@/components/site/references/reference-proof-rail'
-import { OnOfficeImage } from '@/components/site/properties/onoffice-image'
+import { PropertyCard } from '@/components/site/properties/property-card'
+import { PropertyMapCard } from '@/components/site/properties/property-map-card'
+import { PropertySearch } from '@/components/site/property-search/property-search'
+import { resolveOptionLabels } from '@/components/site/property-search/resolve-option-labels'
 import { listReferencesForListing } from '@/lib/content/references'
 import { loadEstateListings } from '@/lib/onoffice/listings'
-import type { EstateListing } from '@/lib/onoffice/types'
-import { estateDisplayTitle, estateTypeKey } from '@/lib/onoffice/presentation'
+import { parseEstateFilter } from '@/lib/property-search/filter'
+import { buildPlaces, toSearchableEstate } from '@/lib/property-search/model'
 
 export const dynamic = 'force-dynamic'
 
@@ -37,48 +31,6 @@ const CONTAINER = 'mx-auto w-full max-w-[1240px] px-6 lg:px-10'
 const EYEBROW = 'text-primary text-[13px] font-semibold uppercase tracking-[0.22em]'
 const SECTION_TITLE =
   'max-sm:hyphens-headline font-serif text-4xl font-semibold tracking-[-0.025em] leading-[1.05] text-balance md:text-[58px]'
-
-function ListingFacts({
-  listing,
-  roomsLabel,
-  typeLabel,
-  locale,
-}: {
-  listing: EstateListing
-  roomsLabel: string
-  typeLabel: string
-  locale: string
-}) {
-  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
-  return (
-    <div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] md:text-sm">
-      {listing.livingArea ? (
-        <span className="inline-flex items-center gap-1.5">
-          <Ruler className="text-primary size-4" aria-hidden="true" />
-          {number.format(listing.livingArea)} m²
-        </span>
-      ) : null}
-      {listing.rooms ? (
-        <span className="inline-flex items-center gap-1.5">
-          <BedDouble className="text-primary size-4" aria-hidden="true" />
-          {number.format(listing.rooms)} {roomsLabel}
-        </span>
-      ) : null}
-      <span className="inline-flex items-center gap-1.5">
-        <HomeIcon className="text-primary size-4" aria-hidden="true" />
-        {typeLabel}
-      </span>
-    </div>
-  )
-}
-
-function ListingBadge({ label }: { label: string }) {
-  return (
-    <span className="bg-primary absolute top-0 left-0 px-4 py-2 text-xs font-semibold tracking-[0.2em] text-white uppercase">
-      {label}
-    </span>
-  )
-}
 
 export async function generateMetadata({
   params,
@@ -96,7 +48,13 @@ export async function generateMetadata({
   })
 }
 
-export default async function BuyPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function BuyPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
@@ -108,7 +66,10 @@ export default async function BuyPage({ params }: { params: Promise<{ locale: st
   const { status: listingStatus, listings } = await loadEstateListings()
   const providerFailed = listingStatus === 'error'
   const providerConfigured = listingStatus !== 'not-configured'
-  const priceLabel = tListing('purchasePrice')
+  const initialFilter = parseEstateFilter(await searchParams)
+  const searchItems = listings.map(toSearchableEstate)
+  const searchPlaces = buildPlaces(listings)
+  const optionLabels = await resolveOptionLabels(locale, searchItems, initialFilter)
   const buyPath = localizePath('/buy', locale)
   const pageUrl = `${SITE.url}/${locale}${buyPath}`
   const listingReferences = [
@@ -204,80 +165,31 @@ export default async function BuyPage({ params }: { params: Promise<{ locale: st
               </p>
             </div>
           ) : (
-            <div data-estate-state="live" className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-              {listings.map((listing, index) => {
-                const title = estateDisplayTitle(listing, locale, tListing)
-                const typeLabel = tListing(`types.${estateTypeKey(listing.propertyType)}`)
-                return (
-                  <article
-                    key={listing.id}
-                    className="group border-border hover:border-foreground flex min-w-0 flex-col overflow-hidden border bg-white transition-colors"
-                  >
-                    <Link
-                      href={{ pathname: '/properties/[slug]', params: { slug: listing.slug } }}
-                      aria-label={title}
-                      className="focus-visible:ring-primary relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-neutral-200 focus-visible:ring-2 focus-visible:ring-inset"
-                    >
-                      {listing.images[0] ? (
-                        <OnOfficeImage
-                          src={listing.images[0]}
-                          alt={title}
-                          sizes="(min-width: 1280px) 380px, (min-width: 768px) 50vw, 100vw"
-                          priority={index === 0}
-                        />
-                      ) : (
-                        <HomeIcon className="size-12 text-neutral-400" aria-hidden="true" />
-                      )}
-                      <ListingBadge label={t(`status.${listing.status}`)} />
-                    </Link>
-                    <div className="flex flex-1 flex-col p-6">
-                      <span className="text-muted-foreground inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] uppercase">
-                        <MapPin className="text-primary size-4 shrink-0" aria-hidden="true" />
-                        {listing.location}
-                      </span>
-                      <h3 className="mt-3 font-serif text-2xl leading-snug font-semibold text-pretty wrap-break-word">
-                        <Link
-                          href={{ pathname: '/properties/[slug]', params: { slug: listing.slug } }}
-                          className="hover:text-primary focus-visible:outline-primary transition-colors"
-                        >
-                          {title}
-                        </Link>
-                      </h3>
-                      <div className="mt-4 mb-6">
-                        <ListingFacts
-                          listing={listing}
-                          roomsLabel={tListing('rooms')}
-                          typeLabel={typeLabel}
-                          locale={locale}
-                        />
-                      </div>
-                      <div className="border-border mt-auto flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-t pt-5">
-                        <div>
-                          <span className="text-muted-foreground text-xs font-semibold tracking-[0.16em] uppercase">
-                            {priceLabel}
-                          </span>
-                          <p className="mt-1 text-2xl font-semibold tabular-nums">
-                            {listing.price
-                              ? new Intl.NumberFormat(locale === 'de' ? 'de-DE' : 'en-US', {
-                                  style: 'currency',
-                                  currency: 'EUR',
-                                  maximumFractionDigits: 0,
-                                }).format(listing.price)
-                              : t('priceOnRequest')}
-                          </p>
-                        </div>
-                        <Link
-                          href={{ pathname: '/properties/[slug]', params: { slug: listing.slug } }}
-                          className="text-primary inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
-                        >
-                          {t('exposeLink')}
-                          <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
-                        </Link>
-                      </div>
-                    </div>
-                  </article>
-                )
-              })}
+            <div data-estate-state="live">
+              <PropertySearch
+                items={searchItems}
+                places={searchPlaces}
+                initialFilter={initialFilter}
+                labels={optionLabels}
+                locale={locale}
+                cards={Object.fromEntries(
+                  listings.map((listing, index) => [
+                    listing.id,
+                    <PropertyCard
+                      key={listing.id}
+                      listing={listing}
+                      locale={locale}
+                      priority={index === 0}
+                    />,
+                  ]),
+                )}
+                mapCards={Object.fromEntries(
+                  listings.map((listing) => [
+                    listing.id,
+                    <PropertyMapCard key={listing.id} listing={listing} locale={locale} />,
+                  ]),
+                )}
+              />
             </div>
           )}
         </div>
