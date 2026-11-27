@@ -1131,7 +1131,7 @@
       },
       "eyebrow": "Handbuch angefordert",
       "title": "Vielen Dank für Ihr Interesse.",
-      "text": "Ihre Anforderung ist bei uns vorgemerkt. Wir melden uns per E-Mail bei Ihnen. Bis dahin finden Sie die wichtigsten Schritte rund um den Verkauf auf unserer Verkaufsseite.",
+      "text": "Das Handbuch ist auf dem Weg in Ihr Postfach. Sie finden es als PDF im Anhang unserer Bestätigung. Die wichtigsten Schritte rund um den Verkauf stehen auch auf unserer Verkaufsseite.",
       "primary": "Immobilie verkaufen",
       "secondary": "Zurück zu den Downloads"
     },
@@ -1895,7 +1895,7 @@
     },
     "eyebrow": "Ressourcen",
     "title": "Kostenlose Dokumente. Ein Magazin zum Lesen. Ein Handbuch auf Anfrage.",
-    "lede": "Laden Sie Vorlagen für Übergabe und Miete nach Eingabe Ihrer Kontaktdaten herunter. Das REVIER Magazin ist frei lesbar; das Verkaufs-Handbuch senden wir persönlich per E-Mail.",
+    "lede": "Laden Sie Vorlagen für Übergabe und Miete nach Eingabe Ihrer Kontaktdaten herunter. Das REVIER Magazin ist frei lesbar; das Verkaufs-Handbuch senden wir Ihnen per E-Mail.",
     "freedocs": {
       "eyebrow": "Kostenlose Dokumente",
       "title": "Vorlagen für Übergabe und Vermietung — direkt zum Download.",
@@ -1952,7 +1952,7 @@
       "eyebrow": "Immonation Handbuch",
       "title": "Der klare Leitfaden für einen gut vorbereiteten Immobilienverkauf.",
       "text": "Das Handbuch führt Sie durch die entscheidenden Schritte vor dem Verkauf: welche Unterlagen Sie brauchen und welche Fragen Sie vorab klären sollten. So starten Sie gut vorbereitet in Ihren Verkauf.",
-      "accessTitle": "Kommt persönlich per E-Mail",
+      "accessTitle": "Kommt per E-Mail zu Ihnen",
       "accessText": "Name, E-Mail-Adresse und Ihre Situation – mehr brauchen wir nicht. Wir schicken Ihnen das Handbuch dann direkt in Ihr Postfach.",
       "cover": {
         "label": "Buchcover: Immonation Handbuch – So verkaufen wir Ihre Immobilie mit System",
@@ -6721,15 +6721,18 @@
         ]
       },
       "handbook": {
-        "subject": "Ihr Verkaufshandbuch ist vorgemerkt",
-        "preheader": "Wir senden Ihnen das Handbuch per E-Mail zu.",
+        "subject": "Ihr Verkaufshandbuch von Immonation",
+        "preheader": "Das Handbuch finden Sie im Anhang dieser E-Mail.",
         "eyebrow": "Handbuch angefordert",
         "title": "Vielen Dank für Ihr Interesse.",
-        "text": "Ihre Anforderung des Immonation-Verkaufshandbuchs ist bei uns vorgemerkt. Wir senden es Ihnen per E-Mail zu.",
+        "text": "Vielen Dank für Ihre Anforderung. Das Immonation-Verkaufshandbuch finden Sie als PDF im Anhang dieser E-Mail.",
         "topic": "Verkaufshandbuch",
         "steps": [
-          { "title": "Ihre Anforderung ist vorgemerkt", "text": "bei unserem Team in Zirndorf." },
-          { "title": "Sie erhalten das Handbuch", "text": "per E-Mail an diese Adresse." },
+          { "title": "Öffnen Sie das Handbuch", "text": "im Anhang dieser E-Mail (PDF)." },
+          {
+            "title": "Bereiten Sie Ihren Verkauf vor",
+            "text": "mit den Unterlagen und Fragen aus dem Handbuch."
+          },
           { "title": "Fragen zum Verkauf?", "text": "Antworten Sie einfach auf diese E-Mail." }
         ]
       },

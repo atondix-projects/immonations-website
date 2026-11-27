@@ -22,8 +22,9 @@ publication gates; they are evidence, not parallel backlogs.
   Für die Immonations-Mail anhand einer Testanfrage prüfen, dass die Formulardaten vollständig sind.
 - [ ] KI-Assistent und Rückruf in DE/EN vorführen. Der Rückruf übermittelt die Formulardaten.
   Festlegen, wer Rückrufe übernimmt und wer die Qualität der KI-Antworten betreut.
-- [ ] Handbuch-PDF vom Kunden anfordern. Es wird an die Eingangsbestätigung angehängt
-  (Host-Europe-Postfach, nicht onOffice). Bis dahin verschickt das Team das Handbuch manuell.
+- [x] Handbuch-PDF vom Kunden erhalten (2026-11-27). Liegt als
+  `content/handbook/immonation-handbuch-verkauf.pdf` (Quelle `assets/`) und hängt an der
+  Eingangsbestätigung (Host-Europe-Postfach, nicht onOffice).
 - [ ] Restkorrekturen aus der Abnahme aufnehmen und die abschließende Freigabe für den
   späteren Release terminieren.
 
@@ -32,8 +33,8 @@ publication gates; they are evidence, not parallel backlogs.
 - [ ] Abnahmekorrekturen auf Staging nachprüfen. Jeden relevanten Formularweg einschließlich
   Bewertung, Suchauftrag, Handbuch, Downloads, Tippgeber und KI-Rückruf mit markierten Daten
   prüfen. Vor einem Versand an Immonations den Test mit dem Team abstimmen.
-- [ ] Nach Eingang der Handbuch-PDF den Anhang an die Handbuch-Bestätigung bauen und testen
-  (siehe „Send the handbook automatically by email“).
+- [ ] Handbuch-Anhang auf Staging prüfen: nach dem Redeploy eine Handbuch-Anfrage senden und
+  PDF-Anhang (7,4 MB) im Postfach kontrollieren. Gebaut und per Test abgesichert (2026-11-27).
 - [x] **Mailversand über Host Europe — KIS eingerichtet** (2026-11-27): Postfach
   `anfrage@immonations.de` (Konto `wp13618943-anfrage`) mit Weiterleitung an info@, DKIM aktiv,
   DMARC `p=none` angelegt (Runbook § 1a).
@@ -432,12 +433,13 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   `/api/downloads` filed the address (`Kennzeichnung: DOWNLOAD-VORLAGEN`).
 - [x] Build the backend for the handbook request form (2026-10-27). `/api/handbook` files the
   request in onOffice (`Kennzeichnung: HANDBUCH`) before the thank-you page shows.
-- [ ] **Send the handbook automatically by email** — re-planned 2026-11-26 (project owner:
+- [x] **Send the handbook automatically by email** (built 2026-11-27) — re-planned 2026-11-26 (project owner:
   all mail goes through the mail service, onOffice only receives the data). The handbook
   request already gets the confirmation mail ("Ihr Verkaufshandbuch ist vorgemerkt … Wir
-  senden es Ihnen per E-Mail zu"). Open: the client supplies the approved handbook PDF; then
-  attach it to the handbook confirmation (`LeadMail.attachments`, file kept outside
-  `public/`) and change the copy to "im Anhang". Until then the team sends it by hand.
+  senden es Ihnen per E-Mail zu"). Done: `sendConfirmation` attaches
+  `content/handbook/immonation-handbuch-verkauf.pdf` (outside `public/`, traced into the
+  standalone build via `outputFileTracingIncludes`); the copy now says "im Anhang". If the file
+  cannot be read, no confirmation goes out (`failed`) rather than one promising a missing PDF.
 - [x] **Spam protection on every form** (2026-10-27). All six form endpoints go through
   `readGuardedJson` (`src/lib/forms/request-guard.ts`): same-origin check, 5 submissions per IP
   per 10 minutes, 64 KB body limit, honeypot field, and a self-hosted ALTCHA proof-of-work token

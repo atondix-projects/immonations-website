@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import de from '../../messages/de.json'
@@ -14,6 +14,7 @@ import {
   resetConfirmationThrottle,
   sendConfirmation,
 } from '@/lib/leads/confirmation-mail/send'
+import { HANDBOOK_FILENAME, HANDBOOK_PATH } from '@/lib/leads/confirmation-mail/handbook'
 import type { LeadMail } from '@/lib/leads/lead-mail'
 import { createConfirmationMailer, type LeadMailer } from '@/lib/leads/mailer'
 import type { OnOfficeProvider } from '@/lib/onoffice/types'
@@ -147,6 +148,40 @@ describe('sendConfirmation', () => {
     }
     expect(reserveConfirmation('a@example.de', start + 1000)).toBe(false)
     expect(reserveConfirmation('a@example.de', start + CONFIRMATION_WINDOW_MS)).toBe(true)
+  })
+})
+
+describe('handbook confirmation', () => {
+  const handbook = { kind: 'handbook', locale: 'de', requestNumber: 'WEB-7K2QMX9D' } as const
+
+  it('attaches the seller handbook PDF and says so', async () => {
+    const target = mailer()
+    expect(await sendConfirmation(target, { ...handbook, to: 'a@example.de' })).toBe('accepted')
+    const [mail] = sent(target)
+    expect(mail?.attachments).toHaveLength(1)
+    const [pdf] = mail?.attachments ?? []
+    expect(pdf?.filename).toBe(HANDBOOK_FILENAME)
+    expect(pdf?.contentType).toBe('application/pdf')
+    expect(
+      Buffer.from(pdf?.content ?? [])
+        .subarray(0, 5)
+        .toString(),
+    ).toBe('%PDF-')
+    expect(mail?.text).toContain('im Anhang')
+    expect(en.ConfirmationMail.kinds.handbook.text).toContain('attached')
+  })
+
+  it('keeps every other confirmation free of attachments', async () => {
+    const target = mailer()
+    await sendConfirmation(target, { ...handbook, kind: 'contact', to: 'b@example.de' })
+    expect(sent(target)[0]?.attachments).toBeUndefined()
+  })
+
+  it('ships the file outside public/ and traces it into the standalone build', () => {
+    expect(existsSync(join(process.cwd(), HANDBOOK_PATH))).toBe(true)
+    expect(HANDBOOK_PATH.startsWith('public')).toBe(false)
+    const config = readFileSync(join(process.cwd(), 'next.config.ts'), 'utf8')
+    expect(config).toMatch(/'\/api\/handbook': \['\.\/content\/handbook\/\*\*\/\*'\]/)
   })
 })
 

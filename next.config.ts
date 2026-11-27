@@ -95,6 +95,8 @@ const OLD_SITE_PAGES = [
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  // Das Verkaufshandbuch hängt an der Handbuch-Bestätigung und liegt bewusst nicht in public/.
+  outputFileTracingIncludes: { '/api/handbook': ['./content/handbook/**/*'] },
   // The root layout lives under `[locale]`, so unmatched URLs need `app/global-not-found.tsx`;
   // without it they get Next.js's unbranded English default.
   experimental: { globalNotFound: true },

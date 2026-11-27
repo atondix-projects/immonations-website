@@ -1131,7 +1131,7 @@
       },
       "eyebrow": "Handbook requested",
       "title": "Thank you for your interest.",
-      "text": "Your request has been noted. We will get in touch by email. In the meantime, our selling page walks you through the key steps of a sale.",
+      "text": "The handbook is on its way to your inbox, attached as a PDF (in German) to our confirmation email. Our selling page also walks you through the key steps of a sale.",
       "primary": "Sell your property",
       "secondary": "Back to downloads"
     },
@@ -1898,7 +1898,7 @@
     },
     "eyebrow": "Resources",
     "title": "Free documents. A magazine to read. A handbook on request.",
-    "lede": "Unlock handover and tenancy templates by entering your contact details. The REVIER magazine is free to read; we send the selling handbook personally by email.",
+    "lede": "Unlock handover and tenancy templates by entering your contact details. The REVIER magazine is free to read; we send you the selling handbook by email.",
     "freedocs": {
       "eyebrow": "Free documents",
       "title": "Templates for handover and tenancy — ready to download.",
@@ -1955,7 +1955,7 @@
       "eyebrow": "Immonation handbook",
       "title": "A clear guide to a well-prepared property sale.",
       "text": "The handbook walks you through the key steps before a sale: which documents you need and which questions to settle in advance. That way, you start your sale well prepared.",
-      "accessTitle": "Sent to you personally by email",
+      "accessTitle": "Sent to you by email",
       "accessText": "Your name, email address and situation are all we need. We then send the handbook straight to your inbox.",
       "cover": {
         "label": "Book cover: Immonation handbook – how we sell your property, step by step",
@@ -6706,15 +6706,15 @@
         ]
       },
       "handbook": {
-        "subject": "Your seller handbook is on its way",
-        "preheader": "We will send you the handbook by email.",
+        "subject": "Your Immonation seller handbook",
+        "preheader": "The handbook is attached to this email.",
         "eyebrow": "Handbook requested",
         "title": "Thank you for your interest.",
-        "text": "Your request for the Immonation seller handbook has been noted. We will send it to you by email.",
+        "text": "Thank you for your request. The Immonation seller handbook is attached to this email as a PDF (in German).",
         "topic": "Seller handbook",
         "steps": [
-          { "title": "Your request is noted", "text": "with our team in Zirndorf." },
-          { "title": "You receive the handbook", "text": "by email at this address." },
+          { "title": "Open the handbook", "text": "attached to this email (PDF, in German)." },
+          { "title": "Prepare your sale", "text": "with the documents and questions it covers." },
           { "title": "Questions about selling?", "text": "Simply reply to this email." }
         ]
       },

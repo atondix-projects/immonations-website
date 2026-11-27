@@ -4,6 +4,7 @@ import type { LeadMailer } from '../mailer'
 import { SITE } from '@/lib/seo/site'
 import { buildConfirmationMail } from './build'
 import type { ConfirmationKind, ConfirmationLocale } from './copy'
+import { handbookAttachment } from './handbook'
 import type { MailAssets } from './html'
 
 /** Raster-Logos: Gmail und Outlook zeigen kein SVG. Erzeugt von `pnpm brand:assets`. */
@@ -104,6 +105,8 @@ export async function sendConfirmation(
       replyTo: leadMailRecipient(),
       assets: mailAssets(),
     })
+    // Der Text der Handbuch-Bestätigung sagt „im Anhang“: ohne lesbare Datei kein Versand.
+    const attachments = request.kind === 'handbook' ? [await handbookAttachment()] : []
     // Der Vorschautext steckt schon im HTML; nodemailer bekommt nur die Mailfelder.
     await mailer.send({
       to: mail.to,
@@ -111,6 +114,7 @@ export async function sendConfirmation(
       text: mail.text,
       html: mail.html,
       ...(mail.replyTo ? { replyTo: mail.replyTo } : {}),
+      ...(attachments.length ? { attachments } : {}),
     })
     return 'accepted'
   } catch {
