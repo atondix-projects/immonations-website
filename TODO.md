@@ -33,8 +33,8 @@ publication gates; they are evidence, not parallel backlogs.
 - [ ] Abnahmekorrekturen auf Staging nachprüfen. Jeden relevanten Formularweg einschließlich
   Bewertung, Suchauftrag, Handbuch, Downloads, Tippgeber und KI-Rückruf mit markierten Daten
   prüfen. Vor einem Versand an Immonations den Test mit dem Team abstimmen.
-- [ ] Handbuch-Anhang auf Staging prüfen: nach dem Redeploy eine Handbuch-Anfrage senden und
-  PDF-Anhang (7,4 MB) im Postfach kontrollieren. Gebaut und per Test abgesichert (2026-11-27).
+- [x] Handbuch-Anhang auf Staging geprüft (2026-11-27): Handbuch-Anfrage WEB-70SZSPE0 kam mit
+  `Immonation-Handbuch-Verkauf.pdf` (7,4 MB) im Postfach an, Text „im Anhang“.
 - [x] **Mailversand über Host Europe — KIS eingerichtet** (2026-11-27): Postfach
   `anfrage@immonations.de` (Konto `wp13618943-anfrage`) mit Weiterleitung an info@, DKIM aktiv,
   DMARC `p=none` angelegt (Runbook § 1a).
