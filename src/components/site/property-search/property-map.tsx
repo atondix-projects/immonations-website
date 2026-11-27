@@ -21,6 +21,7 @@ import {
   MAP_REGION,
   boundsOf,
   clusterScreenPoints,
+  isAbortError,
   pointsForMap,
   shortPrice,
   type MapCluster,
@@ -139,6 +140,8 @@ export function PropertyMap({
     // Not `compact`: that folds the OSM credit away on the first drag, at every width.
     instance.addControl(new AttributionControl(), 'bottom-right')
     instance.on('error', (event) => {
+      // A cancelled request is not a broken map.
+      if (isAbortError(event.error)) return
       console.error('Property map error', event.error)
       // Before the first paint (worker, tiles file or style broken) the map stays blank.
       const sourceId = (event as { sourceId?: string }).sourceId

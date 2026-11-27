@@ -102,3 +102,12 @@ export function shortPrice(
     scale: millions ? 'millions' : 'thousands',
   }
 }
+
+/** True for the rejection a cancelled request produces (fetch, AbortSignal, MapLibre). */
+export function isAbortError(reason: unknown): boolean {
+  return (
+    typeof reason === 'object' &&
+    reason !== null &&
+    (reason as { name?: unknown }).name === 'AbortError'
+  )
+}

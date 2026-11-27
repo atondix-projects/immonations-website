@@ -7,7 +7,7 @@ import {
 } from 'maplibre-gl'
 import { Protocol } from 'pmtiles'
 import { layers, namedFlavor } from '@protomaps/basemaps'
-import { MAP_ASSETS } from '@/lib/property-search/map'
+import { MAP_ASSETS, isAbortError } from '@/lib/property-search/map'
 
 /**
  * Browser-only helpers for `property-map.tsx`. Imported only by that lazily loaded
@@ -22,7 +22,18 @@ export function prepareRuntime() {
   // `scripts/copy-map-worker.mjs` (run by `pnpm build`) puts this exact version there.
   setWorkerUrl(`${window.location.origin}/maps/maplibre-gl-worker-${getVersion()}.mjs`)
   addProtocol('pmtiles', new Protocol().tile)
+  window.addEventListener('unhandledrejection', ignoreCancelledTileRequest)
   runtimeReady = true
+}
+
+/**
+ * MapLibre cancels tile requests it no longer needs (the first fit, zooming, leaving the map),
+ * and a cancelled `pmtiles://` request leaves one rejected promise nobody handles. That is
+ * expected behaviour, not a failure, so it is kept out of the console. Every other rejection
+ * still surfaces.
+ */
+function ignoreCancelledTileRequest(event: PromiseRejectionEvent) {
+  if (isAbortError(event.reason)) event.preventDefault()
 }
 
 export const PMTILES_SOURCE = 'protomaps'

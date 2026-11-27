@@ -12,6 +12,7 @@ import {
   MAP_ASSETS,
   boundsOf,
   clusterScreenPoints,
+  isAbortError,
   pointsForMap,
   shortPrice,
   type ScreenPoint,
@@ -132,5 +133,22 @@ describe('property map — self-hosted assets', () => {
     expect(stacks.size).toBeGreaterThan(0)
     for (const stack of stacks)
       expect(existsSync(file(`/maps/fonts/${stack}/0-255.pbf`))).toBe(true)
+  })
+})
+
+describe('isAbortError', () => {
+  it('recognises cancelled requests', () => {
+    expect(isAbortError(new DOMException('signal is aborted without reason', 'AbortError'))).toBe(
+      true,
+    )
+    expect(isAbortError(Object.assign(new Error('aborted'), { name: 'AbortError' }))).toBe(true)
+  })
+
+  it('leaves real failures alone', () => {
+    expect(isAbortError(new Error('Bad response code: 500'))).toBe(false)
+    expect(isAbortError(new TypeError('Failed to fetch'))).toBe(false)
+    expect(isAbortError('AbortError')).toBe(false)
+    expect(isAbortError(null)).toBe(false)
+    expect(isAbortError(undefined)).toBe(false)
   })
 })
