@@ -15,6 +15,8 @@
  *   src/app/icon.svg                          browser-tab icon
  *   src/app/favicon.ico                       48/32/16 px ICO for legacy clients
  *   src/app/apple-icon.png                    180 px iOS home-screen icon
+ *   public/brand/mail/immonation-logo.png     2x raster logo for HTML email (Gmail/Outlook show no SVG)
+ *   public/brand/mail/immonation-mark.png     2x raster mark for HTML email
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -87,6 +89,22 @@ ${renderPaths(mark)}
 `
 }
 
+/**
+ * Paths scaled uniformly into a fixed pixel frame on a transparent ground, centred. Email
+ * clients need exact <img> sizes; padding instead of stretching keeps the mark undistorted.
+ */
+function fittedSvg({ box, body, width, height }) {
+  const scale = Math.min(width / box.w, height / box.h)
+  const tx = (width - box.w * scale) / 2 - box.x * scale
+  const ty = (height - box.h * scale) / 2 - box.y * scale
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">
+  <g transform="translate(${tx.toFixed(3)} ${ty.toFixed(3)}) scale(${scale.toFixed(6)})">
+${body}
+  </g>
+</svg>
+`
+}
+
 /** Wraps PNG frames in an ICO container (PNG-in-ICO, universally read since Vista). */
 function buildIco(frames) {
   const header = Buffer.alloc(6)
@@ -112,7 +130,7 @@ function buildIco(frames) {
   return Buffer.concat([header, ...entries, ...frames.map((f) => f.png)])
 }
 
-async function rasterize(svg, size) {
+async function rasterize(svg, size, height = size) {
   // next/og bundles satori + resvg; it rasterizes an inlined SVG data URI faithfully.
   const { ImageResponse } = await import('next/og.js')
   const response = new ImageResponse(
@@ -124,13 +142,13 @@ async function rasterize(svg, size) {
           type: 'img',
           props: {
             width: size,
-            height: size,
+            height,
             src: `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`,
           },
         },
       },
     },
-    { width: size, height: size },
+    { width: size, height },
   )
   return Buffer.from(await response.arrayBuffer())
 }
@@ -192,6 +210,23 @@ async function main() {
   // from the edges here than it does in the tab icon. It must be raster: iOS
   // Safari ignores an SVG apple-touch-icon.
   write('src/app/apple-icon.png', await rasterize(squareIcon({ mark, size: 180, fill: 0.6 }), 180))
+
+  // HTML email: twice the displayed size (178×34 logo, 20×22 mark) for sharp retina rendering.
+  mkdirSync(join(root, 'public', 'brand', 'mail'), { recursive: true })
+  const logoBody = `${renderPaths(mark)}
+${renderPaths(text, TEXT_DARK)}`
+  write(
+    'public/brand/mail/immonation-logo.png',
+    await rasterize(fittedSvg({ box: LOGO_BOX, body: logoBody, width: 356, height: 68 }), 356, 68),
+  )
+  write(
+    'public/brand/mail/immonation-mark.png',
+    await rasterize(
+      fittedSvg({ box: MARK_BOX, body: renderPaths(mark), width: 40, height: 44 }),
+      40,
+      44,
+    ),
+  )
 }
 
 await main()

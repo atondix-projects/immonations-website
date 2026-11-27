@@ -1221,6 +1221,12 @@
         "paragraphs": ["Registergericht: Amtsgericht Fürth", "Handelsregisternummer: HRB 19278"]
       },
       {
+        "heading": "Umsatzsteuer-ID",
+        "paragraphs": [
+          "Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: DE341271393"
+        ]
+      },
+      {
         "heading": "Aufsichtsbehörde",
         "paragraphs": [
           "Erlaubnis nach § 34c GewO, erteilt durch die IHK für München und Oberbayern, Max-Joseph-Straße 2, 80333 München, die zugleich zuständige Aufsichtsbehörde ist."
@@ -1233,7 +1239,7 @@
         ]
       }
     ],
-    "note": "Stand: September 2026."
+    "note": "Stand: November 2026."
   },
   "LegalPrivacy": {
     "metadata": {
@@ -1261,7 +1267,7 @@
         "heading": "Kontaktaufnahme und Formulare",
         "paragraphs": [
           "Über die Formulare dieser Website – Kontakt und Erstgespräch, Immobilienbewertung, Suchauftrag, Tippgeber, Verkäufer-Handbuch und Vorlagen-Downloads – übermitteln Sie die Angaben, die Sie eintragen: je nach Formular etwa Anrede, Vor- und Nachname, E-Mail-Adresse, Telefonnummer, Angaben zur Immobilie oder zu Ihrem Suchwunsch und Ihre Nachricht. Wir verarbeiten sie, um Ihre Anfrage zu beantworten und gegebenenfalls einen Maklervertrag anzubahnen oder durchzuführen (Art. 6 Abs. 1 lit. b DSGVO). Pflichtfelder sind gekennzeichnet; ohne sie können wir die Anfrage nicht bearbeiten.",
-          "Unser Server überträgt die Angaben verschlüsselt direkt in unsere Kundenverwaltung bei der onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen, die als Auftragsverarbeiter für uns tätig ist (Art. 28 DSGVO). Zusätzlich geht eine Benachrichtigung mit dem Inhalt der Anfrage über eine verschlüsselte Verbindung an unser Postfach info@immonations.de. Bei einer Bewertungsanfrage oder einem Suchauftrag speichern wir eine Übersicht der Anfrage als PDF im zugehörigen onOffice-Datensatz. Eine Bestätigungs-E-Mail an Sie versendet die Website nicht.",
+          "Unser Server überträgt die Angaben verschlüsselt direkt in unsere Kundenverwaltung bei der onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen, die als Auftragsverarbeiter für uns tätig ist (Art. 28 DSGVO). Zusätzlich geht eine Benachrichtigung mit dem Inhalt der Anfrage über eine verschlüsselte Verbindung an unser Postfach info@immonations.de. Bei einer Bewertungsanfrage oder einem Suchauftrag speichern wir eine Übersicht der Anfrage als PDF im zugehörigen onOffice-Datensatz. Nach dem Absenden schicken wir Ihnen an die angegebene E-Mail-Adresse eine automatische Eingangsbestätigung mit der Anfragenummer (nicht bei Vorlagen-Downloads und nicht bei einem Rückrufwunsch ohne E-Mail-Adresse). Sie enthält außer Ihrem Namen keine Ihrer Formularangaben. Wir versenden sie über den Mailserver unseres E-Mail-Anbieters, der auch unser Postfach betreibt und als Auftragsverarbeiter für uns tätig ist (Art. 28 DSGVO). An dieselbe Adresse senden wir höchstens drei Bestätigungen innerhalb von 24 Stunden.",
           "Nennen Sie uns im Tippgeber-Formular Eigentümer einer Immobilie, bestätigen Sie, dass diese mit der Weitergabe einverstanden sind. Wir verwenden diese Angaben nur, um mit den Eigentümern Kontakt aufzunehmen (Art. 6 Abs. 1 lit. f DSGVO).",
           "Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben auf derselben Rechtsgrundlage. Werbung schicken wir Ihnen nur mit Ihrer gesonderten Einwilligung."
         ]
@@ -1283,7 +1289,7 @@
         "heading": "Bewerbungen",
         "paragraphs": [
           "Über das Bewerbungsformular auf unseren Karriereseiten übermitteln Sie uns Ihre Kontaktdaten (Vor- und Nachname, E-Mail-Adresse, Telefonnummer, Postleitzahl und Wohnort), Angaben zur gewünschten Stelle, zum möglichen Eintrittstermin und zur Kündigungsfrist, zum gewünschten Arbeitsumfang, zu Ihrer Berufserfahrung und Ihren Qualifikationen sowie Ihre Antwort auf die Frage, warum Sie bei uns arbeiten möchten. Freiwillig sind Ihre Gehaltsvorstellung und die Angabe, wie Sie auf uns aufmerksam geworden sind. Dazu kommen Ihr Lebenslauf und gegebenenfalls weitere Unterlagen als PDF.",
-          "Die Angaben werden verschlüsselt übertragen und uns als E-Mail mit Ihren Unterlagen im Anhang an info@immonations.de zugestellt. Auf dem Webserver speichern wir sie nicht. Für die Zustellung setzen wir technische Dienstleister ein, die die Daten ausschließlich in unserem Auftrag verarbeiten (Art. 28 DSGVO). Sie erhalten keine automatische Bestätigungs-E-Mail. Bewerbungen, die Sie uns per E-Mail oder auf anderem Weg senden, behandeln wir ebenso.",
+          "Die Angaben werden verschlüsselt übertragen und uns als E-Mail mit Ihren Unterlagen im Anhang an info@immonations.de zugestellt. Auf dem Webserver speichern wir sie nicht. Für die Zustellung setzen wir technische Dienstleister ein, die die Daten ausschließlich in unserem Auftrag verarbeiten (Art. 28 DSGVO). Nach dem Absenden erhalten Sie an Ihre E-Mail-Adresse eine automatische Eingangsbestätigung mit der Anfragenummer und der gewählten Stelle, ohne Ihre Unterlagen. Bewerbungen, die Sie uns per E-Mail oder auf anderem Weg senden, behandeln wir ebenso.",
           "Wir verarbeiten Ihre Daten zur Durchführung des Bewerbungsverfahrens, also um über die Begründung eines Beschäftigungsverhältnisses zu entscheiden (Art. 6 Abs. 1 lit. b DSGVO). Pflichtangaben sind gekennzeichnet; ohne sie können wir Ihre Bewerbung nicht bearbeiten.",
           "Kommt kein Arbeitsverhältnis zustande, löschen wir Ihre Angaben und Unterlagen spätestens sechs Monate nach Abschluss des Verfahrens, sofern Sie nicht in eine längere Aufbewahrung eingewilligt haben. Kommt ein Arbeitsverhältnis zustande, übernehmen wir die dafür erforderlichen Daten in Ihre Personalakte."
         ]
@@ -1793,7 +1799,7 @@
         },
         {
           "title": "Sie erhalten eine Bestätigung",
-          "text": "Den Eingang sehen Sie direkt nach dem Absenden auf der Seite bestätigt. Ob und wann eine Vergütung entsteht, wird erst nach Prüfung und erfolgreichem Abschluss verbindlich."
+          "text": "Den Eingang bestätigen wir direkt nach dem Absenden auf der Seite und per E-Mail. Ob und wann eine Vergütung entsteht, wird erst nach Prüfung und erfolgreichem Abschluss verbindlich."
         }
       ]
     },

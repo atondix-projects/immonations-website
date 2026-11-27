@@ -9,12 +9,19 @@ import {
   type LeadMail,
   type LeadMailSection,
 } from './lead-mail'
+import type { ConfirmationKind } from './confirmation-mail/copy'
+import { sendConfirmation, type ConfirmationResult } from './confirmation-mail/send'
 import type { LeadMailer } from './mailer'
 
 type LeadChannels = {
   readonly provider: OnOfficeProvider | null
   readonly mailer: LeadMailer | null
+  /** Absender für Eingangsbestätigungen an Besucher (`createConfirmationMailer`). */
+  readonly confirmationMailer?: LeadMailer | null
 }
+
+/** Welche Eingangsbestätigung der Besucher bekommt; ohne Angabe bekommt er keine. */
+export type LeadConfirmation = { readonly kind: ConfirmationKind }
 
 type MailChannel = 'immonation' | 'atondix'
 type MailResult = 'accepted' | 'failed' | 'disabled'
@@ -27,7 +34,11 @@ export function createRequestNumber(): string {
   return `WEB-${code.join('')}`
 }
 
-function audit(reference: string, channel: 'received' | MailChannel, status: 'open' | MailResult) {
+function audit(
+  reference: string,
+  channel: 'received' | MailChannel | 'visitor',
+  status: 'open' | MailResult | ConfirmationResult,
+) {
   console.info(JSON.stringify({ event: 'website_lead', reference, channel, status }))
 }
 
@@ -54,6 +65,7 @@ export async function deliverLead(
   channels: LeadChannels,
   lead: OnOfficeLeadInput,
   teamMailDetails?: readonly LeadMailSection[],
+  confirmation?: LeadConfirmation,
 ): Promise<Response> {
   if (!channels.provider) {
     console.error('Lead rejected: onOffice is not configured', { kind: lead.kind })
@@ -81,6 +93,15 @@ export async function deliverLead(
     notify(channels.mailer, 'atondix', auditTo, reference, (to) =>
       buildLeadNotice({ to, recordId, requestNumber }),
     ),
+    confirmation
+      ? sendConfirmation(channels.confirmationMailer, {
+          kind: confirmation.kind,
+          locale: lead.locale,
+          to: lead.address.Email,
+          name: [lead.address.Vorname, lead.address.Name].filter(Boolean).join(' '),
+          requestNumber,
+        }).then((status) => audit(reference, 'visitor', status))
+      : undefined,
   ])
   return Response.json({ ok: true, receiptId: recordId }, { status: 201 })
 }

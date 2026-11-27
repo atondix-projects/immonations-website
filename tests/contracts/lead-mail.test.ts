@@ -266,7 +266,11 @@ describe('lead delivery', () => {
         text: `onOffice-Datensatznummer: 4711\nWebsite-Anfragenummer: ${requestNumber}\nAbrechnungsstatus: offen\n`,
       },
     ])
-    expect(vi.mocked(console.info).mock.calls.flat()).toEqual(events(reference))
+    // Die Route meldet auch die Eingangsbestätigung; im Test ist kein Absender gesetzt.
+    expect(vi.mocked(console.info).mock.calls.flat()).toEqual([
+      ...events(reference),
+      JSON.stringify({ event: 'website_lead', reference, channel: 'visitor', status: 'disabled' }),
+    ])
   })
 
   it('sends only the audit notice when both channels name the same mailbox', async () => {

@@ -2,7 +2,7 @@ import { parseContactIdentity } from '@/lib/forms/contact-identity'
 import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
 import { deliverLead } from '@/lib/leads/deliver'
 import { parseLeadSource } from '@/lib/leads/lead-source'
-import { createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
+import { createConfirmationMailer, createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
 import { createOnOfficeProvider } from '@/lib/onoffice/provider'
 import type { OnOfficeProvider } from '@/lib/onoffice/types'
 
@@ -24,6 +24,7 @@ export async function handleHandbook(
   request: Request,
   provider: OnOfficeProvider | null,
   mailer: LeadMailer | null = null,
+  confirmationMailer: LeadMailer | null = null,
 ) {
   const guarded = await readGuardedJson(request, 'handbook')
   if ('error' in guarded) return leadResponse(guarded.error)
@@ -48,7 +49,7 @@ export async function handleHandbook(
     Situation: SITUATIONS[situation as keyof typeof SITUATIONS],
   }
   return deliverLead(
-    { provider, mailer },
+    { provider, mailer, confirmationMailer },
     {
       kind: 'handbook',
       locale,
@@ -57,9 +58,16 @@ export async function handleHandbook(
       consent: { privacy: true },
       source,
     },
+    undefined,
+    { kind: 'handbook' },
   )
 }
 
 export async function POST(request: Request) {
-  return handleHandbook(request, createOnOfficeProvider(), createLeadMailer())
+  return handleHandbook(
+    request,
+    createOnOfficeProvider(),
+    createLeadMailer(),
+    createConfirmationMailer(),
+  )
 }

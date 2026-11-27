@@ -4,7 +4,7 @@ import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
 import { deliverLead } from '@/lib/leads/deliver'
 import type { LeadMailSection } from '@/lib/leads/lead-mail'
 import { leadSourceLines, parseLeadSource } from '@/lib/leads/lead-source'
-import { createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
+import { createConfirmationMailer, createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
 import { createOnOfficeProvider } from '@/lib/onoffice/provider'
 import type { OnOfficeLeadAttachment, OnOfficeProvider } from '@/lib/onoffice/types'
 import { estimateValue } from '@/lib/valuation/estimate'
@@ -20,6 +20,7 @@ export async function handleValuation(
   request: Request,
   provider: OnOfficeProvider | null,
   mailer: LeadMailer | null = null,
+  confirmationMailer: LeadMailer | null = null,
 ) {
   const guarded = await readGuardedJson(request, 'valuation')
   if ('error' in guarded) return leadResponse(guarded.error)
@@ -74,7 +75,7 @@ export async function handleValuation(
   }
 
   return deliverLead(
-    { provider, mailer },
+    { provider, mailer, confirmationMailer },
     {
       kind: 'valuation',
       locale,
@@ -87,9 +88,15 @@ export async function handleValuation(
       noteSections: teamMailDetails,
     },
     teamMailDetails,
+    { kind: 'valuation' },
   )
 }
 
 export async function POST(request: Request) {
-  return handleValuation(request, createOnOfficeProvider(), createLeadMailer())
+  return handleValuation(
+    request,
+    createOnOfficeProvider(),
+    createLeadMailer(),
+    createConfirmationMailer(),
+  )
 }

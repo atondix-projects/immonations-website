@@ -3,7 +3,7 @@ import { isSpamText } from '@/lib/forms/content-filter'
 import { leadResponse, readGuardedJson } from '@/lib/forms/request-guard'
 import { deliverLead } from '@/lib/leads/deliver'
 import { parseLeadSource } from '@/lib/leads/lead-source'
-import { createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
+import { createConfirmationMailer, createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
 import { createOnOfficeProvider } from '@/lib/onoffice/provider'
 import type { OnOfficeProvider } from '@/lib/onoffice/types'
 
@@ -34,6 +34,7 @@ export async function handleChatLead(
   request: Request,
   provider: OnOfficeProvider | null,
   mailer: LeadMailer | null = null,
+  confirmationMailer: LeadMailer | null = null,
 ) {
   const guarded = await readGuardedJson(request, 'chat-lead')
   if ('error' in guarded) return leadResponse(guarded.error)
@@ -61,7 +62,7 @@ export async function handleChatLead(
     ...(message ? { Nachricht: message } : {}),
   }
   return deliverLead(
-    { provider, mailer },
+    { provider, mailer, confirmationMailer },
     {
       kind: 'contact',
       locale,
@@ -74,9 +75,16 @@ export async function handleChatLead(
       consent: { contact: true },
       source,
     },
+    undefined,
+    { kind: 'callback' },
   )
 }
 
 export async function POST(request: Request) {
-  return handleChatLead(request, createOnOfficeProvider(), createLeadMailer())
+  return handleChatLead(
+    request,
+    createOnOfficeProvider(),
+    createLeadMailer(),
+    createConfirmationMailer(),
+  )
 }

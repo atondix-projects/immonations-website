@@ -5,6 +5,8 @@ export const SITE = {
   url: 'https://www.immonationgmbh.de',
   name: 'Immonation',
   legalName: 'Immonation GmbH',
+  /** USt-IdNr. (vom Projektinhaber geliefert 2026-11-26, Prüfziffer gültig). */
+  vatId: 'DE341271393',
   googleMapsUrl: 'https://www.google.com/maps?cid=3199252424447906498',
   defaultLocale: routing.defaultLocale,
   locales: routing.locales,

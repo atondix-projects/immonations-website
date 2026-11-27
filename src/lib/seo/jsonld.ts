@@ -18,6 +18,7 @@ export function organization(input: { locale: string; url: string; name: string 
     '@id': organizationId,
     name: input.name,
     legalName: SITE.legalName,
+    vatID: SITE.vatId,
     url: input.url,
     logo: logoUrl,
     address: { '@type': 'PostalAddress', ...SITE.address },

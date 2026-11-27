@@ -1,5 +1,6 @@
 import { buildConfirmationMail, type ConfirmationMail } from './build'
 import type { ConfirmationKind, ConfirmationLocale } from './copy'
+import { MAIL_ASSET_PATHS } from './send'
 
 type Env = Readonly<Record<string, string | undefined>>
 
@@ -33,6 +34,7 @@ export function sampleConfirmationMail(
     receivedAt: new Date('2026-11-25T13:32:00Z'),
     position: kind === 'application' ? 'real-estate-agent' : undefined,
     replyTo: 'info@immonations.de',
-    assets: { logo: '/brand/immonation-logo.svg', mark: '/brand/immonation-mark.svg' },
+    // Dieselben Rasterbilder wie im echten Versand, nur relativ zur Vorschauseite.
+    assets: { logo: MAIL_ASSET_PATHS.logo, mark: MAIL_ASSET_PATHS.mark },
   })
 }

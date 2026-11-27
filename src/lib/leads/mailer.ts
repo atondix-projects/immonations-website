@@ -5,13 +5,14 @@ export interface LeadMailer {
   send(mail: LeadMail): Promise<void>
 }
 
-export function createLeadMailer(env: NodeJS.ProcessEnv = process.env): LeadMailer | null {
+type Env = NodeJS.ProcessEnv
+
+function smtpMailer(env: Env, from: string | undefined): LeadMailer | null {
   const host = env.LEAD_SMTP_HOST?.trim()
   const port = Number(env.LEAD_SMTP_PORT)
   const user = env.LEAD_SMTP_USER?.trim()
   const pass = env.LEAD_SMTP_PASSWORD
-  const from = env.LEAD_SMTP_FROM?.trim() || user
-  if (!host || !user || !pass || !from || !SMTP_MAILBOX.test(from)) return null
+  if (!host || !user || !pass || !from) return null
   if (!Number.isInteger(port) || port < 1 || port > 65535) return null
 
   const secure = port === 465
@@ -47,4 +48,29 @@ export function createLeadMailer(env: NodeJS.ProcessEnv = process.env): LeadMail
       })
     },
   }
+}
+
+/** Interne Benachrichtigungen an das Team und an Atondix. */
+export function createLeadMailer(env: Env = process.env): LeadMailer | null {
+  const from = env.LEAD_SMTP_FROM?.trim() || env.LEAD_SMTP_USER?.trim()
+  if (!from || !SMTP_MAILBOX.test(from)) return null
+  return smtpMailer(env, from)
+}
+
+/** `Immonation <anfrage@immonations.de>` oder nur die Adresse. */
+const DISPLAY_MAILBOX = /^([^<>"\r\n]{1,60}) <([^<>\s]+)>$/
+
+/**
+ * Eingangsbestätigungen an Besucher. Bewusst ein eigener Absender (`LEAD_CONFIRMATION_FROM`)
+ * auf der Kundendomain, die beim Versanddienst per SPF/DKIM verifiziert ist. Ohne diesen
+ * Absender bleibt der Versand aus — so geht vor der DNS-Freigabe keine Mail mit fremder
+ * Absenderdomain an Kunden.
+ */
+export function createConfirmationMailer(env: Env = process.env): LeadMailer | null {
+  const raw = env.LEAD_CONFIRMATION_FROM?.trim()
+  if (!raw) return null
+  const display = DISPLAY_MAILBOX.exec(raw)
+  const address = display ? display[2] : raw
+  if (!address || !SMTP_MAILBOX.test(address)) return null
+  return smtpMailer(env, display ? `"${display[1]!.trim()}" <${address}>` : address)
 }
