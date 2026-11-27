@@ -110,7 +110,7 @@ export async function FounderNetworkAndEngagement() {
               <a
                 href={FOUNDER.linkedinUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="text-brand-200 hover:text-brand-100 mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold transition-colors"
               >
                 {network('linkedinLink')}

@@ -121,7 +121,7 @@ export const CLAIM_REGISTRY: Record<ClaimId, Provenance> = {
     owner: 'content',
     state: 'verified',
     source: 'Gutachterausschüsse der jeweiligen Städte / BORIS Bayern',
-    sourceUrl: 'https://www.boris.bayern.de/',
+    sourceUrl: 'https://www.boris-bayern.de/',
     checkedAt: '2026-09-03',
     expiresAt: '2027-03-31',
   },

@@ -37,8 +37,7 @@ export function WithdrawalForm({ copy, pdfHref }: { copy: WithdrawalFormCopy; pd
         </div>
         <a
           href={pdfHref}
-          target="_blank"
-          rel="noopener noreferrer"
+          download
           className="bg-brand-600 hover:bg-brand-700 inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-sm px-4 py-2.5 text-sm font-medium text-white transition-colors active:translate-y-px"
         >
           <Download className="size-4" aria-hidden />

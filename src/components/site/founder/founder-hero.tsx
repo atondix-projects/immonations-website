@@ -48,7 +48,7 @@ export async function FounderHero() {
               <a
                 href={FOUNDER.linkedinUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="border-brand-700 text-brand-800 hover:bg-brand-100 inline-flex min-h-12 items-center justify-center gap-2 border px-7 py-3 text-sm font-semibold transition-colors"
               >
                 {t('linkedin')}

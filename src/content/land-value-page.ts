@@ -15,7 +15,7 @@ import type { NavigationHref } from './navigation'
 type PageLink = { label: string; href: NavigationHref }
 type AuthorityRow = { area: string; authority: string }
 
-export const BORIS_BAYERN_URL = 'https://www.boris.bayern.de'
+export const BORIS_BAYERN_URL = 'https://www.boris-bayern.de'
 
 export type LandValuePageCopy = {
   metaTitle: string

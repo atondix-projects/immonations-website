@@ -30,6 +30,7 @@ import type { VideoDialogLabels } from '@/components/site/video-dialog'
 import { article, breadcrumbList, faqPage } from '@/lib/seo/jsonld'
 import { localizePath } from '@/lib/seo/routes'
 import { SITE } from '@/lib/seo/site'
+import { externalLinkProps } from '@/lib/links'
 import { listAllReferences } from '@/lib/content/references'
 
 export const dynamic = 'force-static'
@@ -123,6 +124,7 @@ function createMdxComponents({
     a: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
       <a
         className="text-brand-700 decoration-brand-300 hover:decoration-brand-600 underline underline-offset-4 transition-colors"
+        {...externalLinkProps(props.href)}
         {...props}
       />
     ),

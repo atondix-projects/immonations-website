@@ -118,7 +118,7 @@ function AwardCard({
       <a
         href={media.href}
         target="_blank"
-        rel="noreferrer"
+        rel="noopener noreferrer"
         className={cn(
           shell,
           'group focus-visible:ring-primary transition-transform duration-200 hover:-translate-y-0.5 hover:border-neutral-300 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none',

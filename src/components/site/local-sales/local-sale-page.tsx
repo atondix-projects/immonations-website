@@ -18,6 +18,7 @@ import { LocalSaleLinks, LocalSaleTypeLinks } from './local-sale-links'
 import { getRouteById } from '@/lib/routing/route-catalog'
 import { breadcrumbList, faqPage, service } from '@/lib/seo/jsonld'
 import { SITE } from '@/lib/seo/site'
+import { externalLinkProps } from '@/lib/links'
 import { cn } from '@/lib/utils'
 import { cardGridColumns, cardGridSpan } from '../templates/card-grid'
 
@@ -207,7 +208,11 @@ export async function LocalSalePage({
                     timeZone: 'UTC',
                   }).format(new Date(estimate.asOf)),
                   link: (chunks) => (
-                    <a href={estimate.sourceUrl} className="underline underline-offset-2">
+                    <a
+                      href={estimate.sourceUrl}
+                      {...externalLinkProps(estimate.sourceUrl)}
+                      className="underline underline-offset-2"
+                    >
                       {chunks}
                     </a>
                   ),
