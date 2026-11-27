@@ -21,7 +21,6 @@ import {
   Users,
 } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
-import { connection } from 'next/server'
 import { AskChatForm } from '@/components/site/chat/open-chat-button'
 import { AtlasTeaserPanel } from '@/components/site/price-atlas/atlas-teaser-panel'
 import { FILL_LAST_SM2_THEN_ONE_ROW } from '@/components/site/templates/card-grid'
@@ -33,7 +32,7 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { toFaqSectionItems, selectFaqsForPage } from '@/lib/content/faqs'
 import { listLocations } from '@/lib/content/locations'
-import { loadEstateListings } from '@/lib/onoffice/listings'
+import { loadStaticEstateListings } from '@/lib/onoffice/listings'
 import { listBellVideos } from '@/lib/content/bell-videos'
 import { listSellerGuides } from '@/lib/content/seller-guides'
 import { cn } from '@/lib/utils'
@@ -515,9 +514,8 @@ export async function CurrentProperties({
   locale: Locale
   compact?: boolean
 }) {
-  await connection()
   const t = await getTranslations('Home.clientSections.properties')
-  const { status, listings: allListings } = await loadEstateListings()
+  const { status, listings: allListings } = await loadStaticEstateListings()
   const listings = allListings.slice(0, 3)
   const priceFormatter = new Intl.NumberFormat(locale === 'de' ? 'de-DE' : 'en-US', {
     style: 'currency',

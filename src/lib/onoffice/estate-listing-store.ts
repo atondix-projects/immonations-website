@@ -22,6 +22,12 @@ export type EstateListingStoreOptions = {
   readonly now?: () => number
   readonly sleep?: (ms: number) => Promise<void>
   readonly onError?: (error: unknown, context: { readonly attempt: number }) => void
+  /**
+   * Throws errors that are not onOffice failures but framework control flow (Next.js uses
+   * thrown errors for dynamic-rendering bail-outs, redirects and not-found). Those must
+   * reach the framework instead of being counted as an outage.
+   */
+  readonly rethrow?: (error: unknown) => void
 }
 
 const MINUTE = 60_000
@@ -41,6 +47,7 @@ export function createEstateListingStore({
   now = Date.now,
   sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   onError = () => {},
+  rethrow = () => {},
 }: EstateListingStoreOptions) {
   let lastGood: Snapshot | null = null
   let inFlight: Promise<EstateListingsResult> | null = null
@@ -51,6 +58,7 @@ export function createEstateListingStore({
     try {
       return await provider.listEstates()
     } catch (error) {
+      rethrow(error)
       onError(error, { attempt: 1 })
       await sleep(retryDelayMs)
       return provider.listEstates()
@@ -65,6 +73,7 @@ export function createEstateListingStore({
       lastGood = { listings, fetchedAt: now() }
       return { status: 'live', listings, stale: false }
     } catch (error) {
+      rethrow(error)
       onError(error, { attempt: 2 })
       if (lastGood && now() - lastGood.fetchedAt <= keepLastGoodForMs) {
         return { status: 'live', listings: lastGood.listings, stale: true }

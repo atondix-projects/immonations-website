@@ -56,7 +56,10 @@ const HOME_REFERENCE_IDS = [
   'fuerth-versorgungszentrum',
 ] as const satisfies readonly ReferenceId[]
 
-export const dynamic = 'force-static'
+// ISR, not force-static: the build has no onOffice credentials (they exist only at runtime),
+// so a build-time render can never show live listings. Regenerating every five minutes keeps
+// the page static for visitors while the property teaser reads onOffice on the server.
+export const revalidate = 300
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
