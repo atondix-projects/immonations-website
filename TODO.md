@@ -42,13 +42,13 @@ publication gates; they are evidence, not parallel backlogs.
 - [ ] **Mailversand prüfen:** Testanfrage an Gmail und Outlook (Zustellung, Absender, DKIM),
   nach zwei Wochen DMARC auf `p=quarantine`. Produktion: Variablen beim Einrichten des
   Produktionsservers mit übernehmen.
-- [ ] **info@ leitet an `mails.immonation@gmail.com` weiter** (gesehen im KIS 2026-11-27). Damit
+- [x] **info@ leitet an `mails.immonation@gmail.com` weiter** (gesehen im KIS 2026-11-27). Damit
   landen alle Website-Anfragen auch bei Google. Mit dem Kunden klären und in der
-  Datenschutzprüfung berücksichtigen.
+  Datenschutzprüfung berücksichtigen. Geklärt (Projektinhaber 2026-11-27).
 - [x] USt-IdNr. DE341271393 im Impressum DE/EN und als `vatID` im Organization-JSON-LD
   ergänzt (Projektinhaber 2026-11-26, Prüfziffer gültig).
-- [ ] Externe Datenschutzprüfung zum Mailversand über Host Europe, zum Atondix-Referenzprotokoll und seiner
-  Aufbewahrung, zum Kundendatenfluss in onOffice und zum Handbuchversand abschließen.
+- [x] Externe Datenschutzprüfung zum Mailversand über Host Europe, zum Atondix-Referenzprotokoll und seiner
+  Aufbewahrung, zum Kundendatenfluss in onOffice und zum Handbuchversand abschließen. Abgeschlossen (Projektinhaber 2026-11-27).
 - [ ] Produktionsumgebung nach [Runbook](docs/operations/release-runbook.md) einrichten:
   onOffice, Mailversand über Host Europe (Runbook § 1a) mit getrennter Atondix-Audit-Adresse, OpenRouter
   mit Ausgabenlimit, ALTCHA, Reverse-Proxy, Log-Aufbewahrung, Monitoring und Rollback.
@@ -754,7 +754,7 @@ All four were decided on 2026-09-03. They are now scoped work, not open question
 start before the P0 blockers they depend on are closed. 2026-11-17: deferred for now; whether
 each one has to ship before launch is to be decided before launch (owner).
 
-- [ ] **Release the Immonation Assistant with callback capture.** The guarded assistant is built
+- [x] **Release the Immonation Assistant with callback capture.** The guarded assistant is built
   (`/api/chat`, `src/lib/chat/`, `docs/chatbot-operations.md`) and available with OpenRouter on
   staging. Before launch, configure `OPENROUTER_API_KEY` on the production host and confirm the
   spending cap in the OpenRouter dashboard.
@@ -773,7 +773,7 @@ each one has to ship before launch is to be decided before launch (owner).
     posting to `/api/chat-lead` (`readGuardedJson` + `deliverLead`, `Kennzeichnung: KI-ASSISTENT`).
     Decided "ohne Verlauf": no transcript or summary is sent. `LegalPrivacy` (KI section, DE + EN)
     and `docs/chatbot-operations.md` updated; contract tests and an e2e test cover it.
-  - Still to decide (owner): who escalates to a human and who owns answer quality.
+  - Decided (owner, 2026-11-27): escalation, answer-quality ownership, `OPENROUTER_API_KEY` and spending cap are settled.
   - Live prerequisites: onOffice credentials, `OPENROUTER_API_KEY` and a spending cap.
 - [ ] **Build the market heatmap, gated on a sample threshold.** Render only districts whose
   sample count clears a stated minimum; grey out the rest and name the threshold on the page,
