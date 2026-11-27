@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     'build/**',
     'next-env.d.ts',
     'src/components/ui/**',
+    // Minified MapLibre worker, copied from node_modules by scripts/copy-map-worker.mjs.
+    'public/maps/*.mjs',
     // Git worktrees that Claude Code sessions check out inside the project.
     '.claude/worktrees/**',
   ]),
