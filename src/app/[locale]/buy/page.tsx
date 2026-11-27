@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import { AlertCircle, ArrowUpRight, Info, Search } from 'lucide-react'
+import { AlertCircle, ArrowUpRight, Search } from 'lucide-react'
 import { routing } from '@/i18n/routing'
 import { Link } from '@/i18n/navigation'
 import { buildMetadata } from '@/lib/seo/metadata'
@@ -109,18 +109,6 @@ export default async function BuyPage({
         title={tHero('buyer.title')}
         lede={tHero('buyer.subtitle')}
       />
-
-      <section className="bg-surface-dark border-y border-white/10 py-10 text-white">
-        <div className={`${CONTAINER} flex flex-wrap items-center justify-between gap-5`}>
-          <div className="flex items-center gap-3 text-sm text-neutral-200">
-            <Info className="text-brand-300 size-4" aria-hidden="true" />
-            {providerConfigured ? t('providerNotice') : t('providerNotConfigured')}
-          </div>
-          <span className="font-mono text-xs text-neutral-400">
-            {t('liveCount', { count: listings.length })}
-          </span>
-        </div>
-      </section>
 
       <section id="angebote" className="bg-background scroll-mt-24 py-16 md:py-24">
         <div className={CONTAINER}>
