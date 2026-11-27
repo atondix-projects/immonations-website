@@ -68,35 +68,36 @@ describe('onOffice provider contract', () => {
   })
 
   it('reads only provider records confirmed by onOffice', async () => {
-    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
-      new Response(
-        JSON.stringify({
-          status: { errorcode: 0 },
-          response: {
-            results: [
-              {
-                status: { errorcode: 0 },
-                data: {
-                  records: [
-                    {
-                      id: 7,
-                      elements: {
-                        objektnr_extern: 'WEB-7',
-                        objekttitel: 'Wohnung mit Balkon',
-                        ort: 'Fürth',
-                        status: '1',
-                        veroeffentlichen: '1',
-                        verkauft: '0',
+    const fetcher = vi.fn<typeof fetch>().mockImplementation(
+      async () =>
+        new Response(
+          JSON.stringify({
+            status: { errorcode: 0 },
+            response: {
+              results: [
+                {
+                  status: { errorcode: 0 },
+                  data: {
+                    records: [
+                      {
+                        id: 7,
+                        elements: {
+                          objektnr_extern: 'WEB-7',
+                          objekttitel: 'Wohnung mit Balkon',
+                          ort: 'Fürth',
+                          status: '1',
+                          veroeffentlichen: '1',
+                          verkauft: '0',
+                        },
                       },
-                    },
-                  ],
+                    ],
+                  },
                 },
-              },
-            ],
-          },
-        }),
-        { status: 200, headers: { 'content-type': 'application/json' } },
-      ),
+              ],
+            },
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } },
+        ),
     )
     const provider = new OnOfficeApiProvider(
       { token: 'token', secret: 'secret', apiUrl: 'https://api.onoffice.de/api/stable/api.php' },
@@ -106,7 +107,8 @@ describe('onOffice provider contract', () => {
     await expect(provider.listEstates()).resolves.toMatchObject([
       { id: '7', externalId: 'WEB-7', status: 'available' },
     ])
-    expect(fetcher).toHaveBeenCalledTimes(2)
+    // Estates, then photos, then media: two separate picture calls.
+    expect(fetcher).toHaveBeenCalledTimes(3)
     const estateRequest = JSON.parse(String(fetcher.mock.calls[0]?.[1]?.body)) as {
       request: { actions: Array<{ parameters: { data: string[]; filter: unknown } }> }
     }
@@ -128,6 +130,89 @@ describe('onOffice provider contract', () => {
         categories: ['Titelbild', 'Foto', 'Foto_gross'],
         publicationSetting: 'Homepage',
       },
+    })
+    const mediaRequest = JSON.parse(String(fetcher.mock.calls[2]?.[1]?.body)) as {
+      request: { actions: Array<{ parameters: Record<string, unknown> }> }
+    }
+    expect(mediaRequest.request.actions[0]?.parameters.categories).toEqual([
+      'Grundriss',
+      'Film-Link',
+      'Ogulo-Link',
+      'Objekt-Link',
+    ])
+  })
+
+  it('reads every published record page by page instead of a fixed limit', async () => {
+    const record = (id: number) => ({
+      id,
+      elements: { objekttitel: `Objekt ${id}`, status: '1', veroeffentlichen: '1', verkauft: '0' },
+    })
+    const reply = (records: unknown[]) =>
+      Response.json({
+        status: { errorcode: 0 },
+        response: { results: [{ status: { errorcode: 0 }, data: { records } }] },
+      })
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(reply(Array.from({ length: 100 }, (_, i) => record(i + 1))))
+      // Record 100 was edited between the two reads and shows up again: kept once.
+      .mockResolvedValueOnce(reply([record(100), record(101), record(102)]))
+      .mockResolvedValueOnce(
+        reply([
+          { id: 1, elements: [{ estateid: '1', type: 'Titelbild', url: 'https://img/1.jpg' }] },
+        ]),
+      )
+      .mockResolvedValueOnce(
+        reply([
+          // No `type`: the media call cannot tell what it is, so it is ignored, never a photo.
+          { id: 2, elements: [{ estateid: '1', url: 'https://img/untyped.jpg' }] },
+          { id: 3, elements: [{ estateid: '1', type: 'Grundriss', url: 'https://img/plan.jpg' }] },
+          { id: 4, elements: [{ estateid: '2', type: 'Film-Link', url: 'https://video/2' }] },
+        ]),
+      )
+    const provider = new OnOfficeApiProvider(
+      { token: 'token', secret: 'secret', apiUrl: 'https://api.onoffice.de/api/stable/api.php' },
+      fetcher,
+    )
+
+    const estates = await provider.listEstates()
+    expect(estates).toHaveLength(102)
+    const offsets = fetcher.mock.calls
+      .slice(0, 2)
+      .map((call) => JSON.parse(String(call[1]?.body)).request.actions[0].parameters.listoffset)
+    expect(offsets).toEqual([0, 100])
+    // Floor plans and video links mark media; they never end up in the photo gallery.
+    expect(estates[0]).toMatchObject({ images: ['https://img/1.jpg'], media: ['floorPlan'] })
+    expect(estates[1]).toMatchObject({ images: [], media: ['video'] })
+  })
+
+  it('rounds coordinates to about a kilometre and maps rent and marketing fields', () => {
+    expect(
+      mapOnOfficeEstate({
+        id: 5,
+        elements: {
+          status: '1',
+          veroeffentlichen: '1',
+          verkauft: '0',
+          objektart: 'wohnung',
+          objekttyp: 'penthouse',
+          vermarktungsart: 'miete',
+          nutzungsart: 'wohnen',
+          kaltmiete: '1250.00',
+          energyClass: 'b',
+          provisionsfrei: '1',
+          breitengrad: '49.459513',
+          laengengrad: '11.042084',
+        },
+      }),
+    ).toMatchObject({
+      propertySubtype: 'penthouse',
+      marketingType: 'miete',
+      usageType: 'wohnen',
+      coldRent: 1250,
+      energyClass: 'B',
+      commissionFree: true,
+      approximateGeo: { lat: 49.46, lng: 11.04 },
     })
   })
 
@@ -210,6 +295,49 @@ describe('onOffice provider contract', () => {
       ).rejects.toThrow('Incomplete onOffice contact identity')
     }
     expect(fetcher).not.toHaveBeenCalled()
+  })
+
+  it('serves listings without images when the photo call fails, and logs it', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        Response.json({
+          status: { errorcode: 0 },
+          response: {
+            results: [
+              {
+                status: { errorcode: 0 },
+                data: {
+                  records: [
+                    {
+                      id: 7,
+                      elements: {
+                        objekttitel: 'Wohnung',
+                        status: '1',
+                        veroeffentlichen: '1',
+                        verkauft: '0',
+                      },
+                    },
+                  ],
+                },
+              },
+            ],
+          },
+        }),
+      )
+      .mockRejectedValueOnce(new Error('network down'))
+    const provider = new OnOfficeApiProvider(
+      { token: 'token', secret: 'secret', apiUrl: 'https://api.onoffice.de/api/stable/api.php' },
+      fetcher,
+    )
+
+    await expect(provider.listEstates()).resolves.toMatchObject([{ id: '7', images: [] }])
+    expect(error).toHaveBeenCalledWith(
+      expect.stringContaining('listing photos unavailable'),
+      expect.anything(),
+    )
+    error.mockRestore()
   })
 
   it('maps images returned as arrays of elements by the live API', async () => {
