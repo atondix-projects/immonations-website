@@ -39,9 +39,12 @@ publication gates; they are evidence, not parallel backlogs.
   DMARC `p=none` angelegt (Runbook § 1a).
 - [x] **Mail-Variablen gesetzt:** `LEAD_SMTP_*` und `LEAD_CONFIRMATION_FROM` laut Runbook § 1a
   (Projektinhaber 2026-11-27).
-- [ ] **Mailversand prüfen:** Testanfrage an Gmail und Outlook (Zustellung, Absender, DKIM),
-  nach zwei Wochen DMARC auf `p=quarantine`. Produktion: Variablen beim Einrichten des
-  Produktionsservers mit übernehmen.
+- [x] **Mailversand auf Staging geprüft** (2026-11-27): Kontaktanfragen an Gmail und Outlook,
+  Bestätigung, Team-Mail und Atondix-Hinweis kommen im Posteingang an (Logo, Absender
+  anfrage@, Antwort an info@). Port 587 (STARTTLS), weil Hetzner 465 sperrt.
+- [ ] Produktion: Mail-Variablen inkl. `LEAD_SMTP_PORT=587` beim Einrichten des
+  Produktionsservers übernehmen. DMARC auf `p=quarantine` nur mit Berichtsadresse sinnvoll
+  (bewusst ohne `rua`, siehe Runbook § 1a).
 - [x] **info@ leitet an `mails.immonation@gmail.com` weiter** (gesehen im KIS 2026-11-27). Damit
   landen alle Website-Anfragen auch bei Google. Mit dem Kunden klären und in der
   Datenschutzprüfung berücksichtigen. Geklärt (Projektinhaber 2026-11-27).
