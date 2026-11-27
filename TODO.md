@@ -13,7 +13,7 @@ publication gates; they are evidence, not parallel backlogs.
 
 - [ ] Startseite und zentrale Wege gemeinsam abnehmen (DE/EN, Mobil und Desktop). Ein Live-Angebot
   aus onOffice in der Übersicht öffnen und Details, Bilder und Anfrageweg prüfen.
-- [ ] Website-Anfragen demonstrieren. Kontaktformular, Ablage in onOffice und Atondix-Audit-Mail
+- [x] Website-Anfragen demonstrieren (Testanfragen abgeschlossen, Projektinhaber 2026-11-26). Kontaktformular, Ablage in onOffice und Atondix-Audit-Mail
   wurden mit markierten Testdaten bereits geprüft. Beim Termin das Routing erklären und gemeinsam
   festlegen, welche weiteren Formulartypen vor dem Release einzeln getestet werden. Die öffentliche
   Staging-Seite benachrichtigt Immonations bei regulären Anfragen. Für Tests ohne diese Mail
@@ -22,9 +22,8 @@ publication gates; they are evidence, not parallel backlogs.
   Für die Immonations-Mail anhand einer Testanfrage prüfen, dass die Formulardaten vollständig sind.
 - [ ] KI-Assistent und Rückruf in DE/EN vorführen. Der Rückruf übermittelt die Formulardaten.
   Festlegen, wer Rückrufe übernimmt und wer die Qualität der KI-Antworten betreut.
-- [ ] Handbuchablauf abnehmen: PDF, Mailtext, zuständiges Immonations-Postfach und
-  Testempfänger festlegen. Entscheiden, ob automatischer Versand zur ersten Veröffentlichung
-  gehört oder das Team vorübergehend manuell aus onOffice versendet.
+- [ ] Handbuch-PDF vom Kunden anfordern. Es wird an die Eingangsbestätigung angehängt
+  (Host-Europe-Postfach, nicht onOffice). Bis dahin verschickt das Team das Handbuch manuell.
 - [ ] Restkorrekturen aus der Abnahme aufnehmen und die abschließende Freigabe für den
   späteren Release terminieren.
 
@@ -33,14 +32,23 @@ publication gates; they are evidence, not parallel backlogs.
 - [ ] Abnahmekorrekturen auf Staging nachprüfen. Jeden relevanten Formularweg einschließlich
   Bewertung, Suchauftrag, Handbuch, Downloads, Tippgeber und KI-Rückruf mit markierten Daten
   prüfen. Vor einem Versand an Immonations den Test mit dem Team abstimmen.
-- [ ] Falls für Release vereinbart, den onOffice-Handbuchprozess umsetzen und testen
-  (siehe „Send the handbook automatically by email“). Den gewählten Versandweg im Formular
-  und in den Datenschutzhinweisen abgleichen.
-- [ ] USt-IdNr. beim Kunden bestätigen und gegebenenfalls im Impressum DE/EN ergänzen.
-  Externe Datenschutzprüfung zur Resend-Zustellung, zum Atondix-Referenzprotokoll und seiner
+- [ ] Nach Eingang der Handbuch-PDF den Anhang an die Handbuch-Bestätigung bauen und testen
+  (siehe „Send the handbook automatically by email“).
+- [x] **Mailversand über Host Europe — KIS eingerichtet** (2026-11-27): Postfach
+  `anfrage@immonations.de` (Konto `wp13618943-anfrage`) mit Weiterleitung an info@, DKIM aktiv,
+  DMARC `p=none` angelegt (Runbook § 1a).
+- [ ] **Mail-Variablen setzen und testen:** `LEAD_SMTP_*` und `LEAD_CONFIRMATION_FROM` laut
+  Runbook § 1a auf Staging und Produktion setzen, Testanfrage an Gmail und Outlook prüfen, nach
+  zwei Wochen DMARC auf `p=quarantine`.
+- [ ] **info@ leitet an `mails.immonation@gmail.com` weiter** (gesehen im KIS 2026-11-27). Damit
+  landen alle Website-Anfragen auch bei Google. Mit dem Kunden klären und in der
+  Datenschutzprüfung berücksichtigen.
+- [x] USt-IdNr. DE341271393 im Impressum DE/EN und als `vatID` im Organization-JSON-LD
+  ergänzt (Projektinhaber 2026-11-26, Prüfziffer gültig).
+- [ ] Externe Datenschutzprüfung zum Mailversand über Host Europe, zum Atondix-Referenzprotokoll und seiner
   Aufbewahrung, zum Kundendatenfluss in onOffice und zum Handbuchversand abschließen.
 - [ ] Produktionsumgebung nach [Runbook](docs/operations/release-runbook.md) einrichten:
-  onOffice, Resend mit Immonations-Zielpostfach und getrennter Atondix-Audit-Adresse, OpenRouter
+  onOffice, Mailversand über Host Europe (Runbook § 1a) mit getrennter Atondix-Audit-Adresse, OpenRouter
   mit Ausgabenlimit, ALTCHA, Reverse-Proxy, Log-Aufbewahrung, Monitoring und Rollback.
   Abrechnungsprotokoll und zuständige Person für laufende Kontrollen festlegen.
 - [ ] Nach Freigabe die Hauptdomain umschalten und Healthcheck, Angebotsdaten, Formulare, Mail
@@ -118,7 +126,7 @@ Deployment und sendet ohnehin für *jede* Seite den Header `X-Robots-Tag: noinde
   `/de/nische/erbfall`, `/de/nische/erbe` und `/en/selling-situation/inheritance` → 301 auf
   `/de/erbimmobilie-verkaufen` bzw. `/en/sell-inherited-property` (`MOVED_SITUATIONS` +
   `next.config.ts`).
-- [ ] **TASK-04/05 Lead-Mails und PDF** — onOffice und Resend sind auf Staging eingerichtet.
+- [x] **TASK-04/05 Lead-Mails und PDF** (Testanfragen abgeschlossen, Projektinhaber 2026-11-26) — onOffice und Resend sind auf Staging eingerichtet.
   Für die Abnahme und den späteren Release mit Erman je eine markierte
   Testanfrage pro Formulartyp (Kontakt, Erstgespräch, Bewertung inkl. Preisatlas-Einstieg,
   Suchauftrag, Neubau, Handbuch, Downloads, Tippgeber) senden und Eingang in Postfach und
@@ -189,7 +197,9 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
 
 - [x] Verify the public business data: legal/contact details, the `info@immonations.de` address,
   office hours, directions, phone number, service area (confirmed by owner, 2026-11-17).
-  - [ ] **VAT ID** — open again (project owner, 2026-11-20). § 5 Abs. 1 Nr. 6 DDG asks for the
+  - [x] **VAT ID** — DE341271393 supplied by the project owner 2026-11-26; in `LegalImprint`
+    (DE + EN, "Umsatzsteuer-ID" after the register entry), `SITE.vatId` and Organization `vatID`.
+    Previously open (project owner, 2026-11-20). § 5 Abs. 1 Nr. 6 DDG asks for the
     USt-IdNr. in the imprint if one has been issued. The client supplies the real `DE…` number;
     then add a "Umsatzsteuer-ID" section to `LegalImprint` (DE + EN). The live site's
     "218/129/21891" is a tax number, not a VAT ID, and must not be used.
@@ -224,7 +234,8 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
     (IP, time, URL, user agent). Hetzner AVV in place (owner, 2026-11-20).
   - **Forms:** every form (contact, valuation, search request, referrer, handbook, downloads)
     writes to onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen (onoffice.com/impressum).
-    Resend relays the inquiry details and website reference to Immonations. The Atondix audit
+    From 2026-11-27 the mails go out via the immonations.de mailbox at Host Europe GmbH
+    (AVV with Host Europe to be confirmed by the client). The Atondix audit
     mail carries the website reference and initial billing status. The external privacy review
     is open. onOffice AVV in place
     (owner, 2026-11-20).
@@ -397,7 +408,8 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   onOffice is an open sub-item there). Staging contact submissions and the Atondix audit
   notification were verified. The three marked contacts (7807, 7809, 7811) are archived.
   The remaining form-by-form checks are listed above.
-- [ ] **Activate and verify lead mails.** Resend SMTP sends the form details and reference to
+- [ ] **Activate and verify lead mails.** SMTP (from 2026-11-27: the anfrage@immonations.de
+  mailbox at Host Europe instead of Resend) sends the form details and reference to
   Immonations (`LEAD_MAIL_TO`) and the reference and billing status to Atondix
   (`LEAD_AUDIT_MAIL_TO`) after onOffice accepts the lead. Public staging currently uses the
   same recipient routing.
@@ -415,14 +427,12 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   `/api/downloads` filed the address (`Kennzeichnung: DOWNLOAD-VORLAGEN`).
 - [x] Build the backend for the handbook request form (2026-10-27). `/api/handbook` files the
   request in onOffice (`Kennzeichnung: HANDBUCH`) before the thank-you page shows.
-- [ ] **Send the handbook automatically by email.** The onOffice process editor opens with
-  the current account. There is no dedicated handbook process yet. Obtain the approved PDF
-  and mail text. Configure the email template and the Immonations sender mailbox in onOffice.
-  Verify how to generate the planned signed, expiring download link with the PDF outside
-  `public/`. Validate an explicit handbook-request trigger against new and existing contacts. Enforce
-  one mail per recipient per 24 hours, including repeated submissions, and verify the
-  activity entry at the contact. Test with an approved internal mailbox before enabling
-  automatic customer delivery. Resend remains the transport for internal notifications.
+- [ ] **Send the handbook automatically by email** — re-planned 2026-11-26 (project owner:
+  all mail goes through the mail service, onOffice only receives the data). The handbook
+  request already gets the confirmation mail ("Ihr Verkaufshandbuch ist vorgemerkt … Wir
+  senden es Ihnen per E-Mail zu"). Open: the client supplies the approved handbook PDF; then
+  attach it to the handbook confirmation (`LeadMail.attachments`, file kept outside
+  `public/`) and change the copy to "im Anhang". Until then the team sends it by hand.
 - [x] **Spam protection on every form** (2026-10-27). All six form endpoints go through
   `readGuardedJson` (`src/lib/forms/request-guard.ts`): same-origin check, 5 submissions per IP
   per 10 minutes, 64 KB body limit, honeypot field, and a self-hosted ALTCHA proof-of-work token
@@ -721,11 +731,13 @@ with `JobPosting` JSON-LD; copy in `CareersPage`, records in `src/lib/content/jo
   nicht nach onOffice; danach der Atondix-Abrechnungshinweis an `LEAD_AUDIT_MAIL_TO` wie bei
   den anderen Formularen (nur Referenz, Entscheidung 2026-11-22). Weiter auf `/danke/karriere`.
   Datenschutz-Abschnitt „Bewerbungen" DE/EN angepasst.
-- [ ] **Bestätigungsmail an Bewerber** — vom Kunden gewünscht („Vielen Dank für Ihre
-  Bewerbung. Wir melden uns innerhalb von 5 Werktagen bei Ihnen."), am 2026-11-22 bewusst
-  zurückgestellt; die anderen Formulare verschicken ebenfalls keine. Beim Umsetzen den Satz
-  „Sie erhalten keine automatische Bestätigungs-E-Mail" im Datenschutz-Abschnitt „Bewerbungen"
-  (DE/EN) entfernen.
+- [x] **Eingangsbestätigung an Besucher und Bewerber** (Kundenwunsch, umgesetzt 2026-11-26):
+  Nach angenommener Anfrage geht über das Postfach von immonations.de eine Bestätigung mit Anfragenummer an die
+  angegebene Adresse (Kontakt, Neubau, Bewertung, Suchauftrag, Tippgeber, Handbuch, KI-Rückruf
+  mit E-Mail, Bewerbung; nicht bei Downloads), höchstens drei pro Adresse und Tag. onOffice
+  bekommt weiterhin nur die Anfrage. Datenschutz DE/EN angepasst. Code in
+  `src/lib/leads/confirmation-mail/`, Tests in `tests/contracts/confirmation-send.test.ts`.
+  Offen nur noch die Einrichtung (siehe „Zwischen Abnahme und Release“).
 - [ ] Vor dem Release: Upload-Limit des Reverse-Proxys auf Staging/Produktion prüfen (mind.
   16 MB, z. B. nginx `client_max_body_size`) und das Postfach auf Mails bis ca. 21 MB (15 MB Anhänge werden durch die Base64-Kodierung rund ein Drittel größer).
   Danach eine Testbewerbung mit mehreren PDFs auf Staging an einen freigegebenen Empfänger.

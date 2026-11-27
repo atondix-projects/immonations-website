@@ -1224,6 +1224,12 @@
         ]
       },
       {
+        "heading": "VAT ID",
+        "paragraphs": [
+          "VAT identification number pursuant to Section 27a of the German VAT Act (UStG): DE341271393"
+        ]
+      },
+      {
         "heading": "Supervisory authority",
         "paragraphs": [
           "Licence pursuant to § 34c GewO, issued by the IHK für München und Oberbayern (Munich and Upper Bavaria Chamber of Commerce and Industry), Max-Joseph-Straße 2, 80333 München, which is also the competent supervisory authority."
@@ -1236,7 +1242,7 @@
         ]
       }
     ],
-    "note": "As of September 2026. The German version is authoritative."
+    "note": "As of November 2026. The German version is authoritative."
   },
   "LegalPrivacy": {
     "metadata": {
@@ -1264,7 +1270,7 @@
         "heading": "Contact and forms",
         "paragraphs": [
           "Through the forms on this website – contact and first consultation, property valuation, search request, referrals, seller handbook and template downloads – you send us the details you enter: depending on the form, for example your salutation, first and last name, email address, phone number, information on the property or your search, and your message. We process them to answer your enquiry and, where applicable, to prepare or perform a brokerage contract (Art. 6(1)(b) GDPR). Required fields are marked; without them we cannot handle the enquiry.",
-          "Our server transfers the details in encrypted form directly to our customer management system at onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen, Germany, which acts as our processor (Art. 28 GDPR). In addition, a notification with the content of the enquiry is sent over an encrypted connection to our mailbox info@immonations.de. For a valuation request or a search request, we store a PDF summary of the enquiry in the corresponding onOffice record. The website does not send you a confirmation email.",
+          "Our server transfers the details in encrypted form directly to our customer management system at onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen, Germany, which acts as our processor (Art. 28 GDPR). In addition, a notification with the content of the enquiry is sent over an encrypted connection to our mailbox info@immonations.de. For a valuation request or a search request, we store a PDF summary of the enquiry in the corresponding onOffice record. After you submit a form, we send an automatic confirmation of receipt with the request number to the email address you entered (not for template downloads and not for a callback request without an email address). Apart from your name, it contains none of the details from the form. We send it through the mail server of our email provider, which also runs our mailbox and acts as our processor (Art. 28 GDPR). We send no more than three confirmations to the same address within 24 hours.",
           "If you name property owners in the referral form, you confirm that they agree to their details being passed on. We use these details only to contact the owners (Art. 6(1)(f) GDPR).",
           "If you contact us by email or phone, we process your details on the same legal basis. We only send you advertising with your separate consent."
         ]
@@ -1286,7 +1292,7 @@
         "heading": "Job applications",
         "paragraphs": [
           "Through the application form on our careers pages you send us your contact details (first and last name, email address, phone number, postcode and town), details of the position you are applying for, your possible start date and notice period, the working hours you would like, your professional experience and qualifications, and your answer to why you would like to work with us. Your salary expectations and how you heard about us are optional. In addition, you send your CV and, if you wish, further documents as PDF files.",
-          "The details are transmitted in encrypted form and delivered to us as an email with your documents attached at info@immonations.de. We do not store them on the web server. We use technical service providers for delivery who process the data solely on our behalf (Art. 28 GDPR). You will not receive an automatic confirmation email. We treat applications that you send us by email or by other means in the same way.",
+          "The details are transmitted in encrypted form and delivered to us as an email with your documents attached at info@immonations.de. We do not store them on the web server. We use technical service providers for delivery who process the data solely on our behalf (Art. 28 GDPR). After you submit the form, you receive an automatic confirmation of receipt at your email address with the request number and the position you chose, without your documents. We treat applications that you send us by email or by other means in the same way.",
           "We process your data to carry out the application process, that is, to decide whether to enter into an employment relationship (Art. 6(1)(b) GDPR). Required details are marked; without them we cannot process your application.",
           "If no employment relationship results, we delete your details and documents no later than six months after the process has ended, unless you have agreed to a longer retention period. If an employment relationship results, we transfer the data required for it to your personnel file."
         ]
@@ -1796,7 +1802,7 @@
         },
         {
           "title": "You receive confirmation",
-          "text": "You see the receipt confirmed on the page right after sending. Whether and when a fee becomes payable is only confirmed after review and a successful closing."
+          "text": "We confirm receipt on the page right after sending and by email. Whether and when a fee becomes payable is only confirmed after review and a successful closing."
         }
       ]
     },

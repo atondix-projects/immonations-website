@@ -4,7 +4,7 @@ import { deliverLead } from '@/lib/leads/deliver'
 import { renderLeadPdf } from '@/lib/leads/lead-pdf'
 import { leadFieldRows } from '@/lib/leads/lead-presentation'
 import { leadSourceLines, parseLeadSource } from '@/lib/leads/lead-source'
-import { createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
+import { createConfirmationMailer, createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
 import { createOnOfficeProvider } from '@/lib/onoffice/provider'
 import type { OnOfficeLeadAttachment, OnOfficeProvider } from '@/lib/onoffice/types'
 
@@ -14,6 +14,7 @@ export async function handleSearchRequest(
   request: Request,
   provider: OnOfficeProvider | null,
   mailer: LeadMailer | null = null,
+  confirmationMailer: LeadMailer | null = null,
 ) {
   const guarded = await readGuardedJson(request, 'search-request')
   if ('error' in guarded) return leadResponse(guarded.error)
@@ -59,7 +60,7 @@ export async function handleSearchRequest(
     }
   }
   return deliverLead(
-    { provider, mailer },
+    { provider, mailer, confirmationMailer },
     {
       kind: 'search-request',
       locale: search.locale,
@@ -69,9 +70,16 @@ export async function handleSearchRequest(
       source,
       attachment,
     },
+    undefined,
+    { kind: 'search-request' },
   )
 }
 
 export async function POST(request: Request) {
-  return handleSearchRequest(request, createOnOfficeProvider(), createLeadMailer())
+  return handleSearchRequest(
+    request,
+    createOnOfficeProvider(),
+    createLeadMailer(),
+    createConfirmationMailer(),
+  )
 }

@@ -27,14 +27,63 @@ Zeile `[config] NAME: …` ins Log, und `/api/health` meldet `configComplete: fa
 | `NEXT_PUBLIC_SITE_URL` | ja | `https://www.immonationgmbh.de` — ohne Schrägstrich am Ende. Steuert Canonical, Sitemap und OG-Bilder. **Muss schon beim Build gesetzt sein** (`NEXT_PUBLIC_*` wird eingebacken). |
 | `ONOFFICE_API_TOKEN`, `ONOFFICE_API_SECRET` | ja | onOffice → Extras → Einstellungen → API-User. Ohne sie antwortet jedes Formular mit 503. |
 | `ALTCHA_HMAC_SECRET` | ja | `openssl rand -hex 32`, einmal erzeugen und behalten. |
-| `LEAD_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD` (`_FROM`) | ja | Freigegebener SMTP-Absender, auch über atondix möglich. Port 465 (TLS) oder 587 (STARTTLS). |
+| `LEAD_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD` (`_FROM`) | ja | Postfach `anfrage@immonations.de` bei Host Europe (Abschnitt 1a). Port 465 (TLS) oder 587 (STARTTLS). |
 | `LEAD_MAIL_TO` | nein | Standard ist die Impressums-Adresse. |
 | `LEAD_AUDIT_MAIL_TO` | ja | Internes atondix-Zielpostfach für Datensatznummer, Anfragenummer und Abrechnungsstatus. |
+| `LEAD_CONFIRMATION_FROM` | ja | Absender der Eingangsbestätigung an Besucher, z. B. `Immonation <anfrage@immonations.de>`. Gleiches Postfach wie `LEAD_SMTP_FROM` (Abschnitt 1a). Leer = keine Bestätigung. |
 | `OPENROUTER_API_KEY` | ja, solange `/ki` online ist | Zusätzlich im OpenRouter-Dashboard ein **Ausgabenlimit** setzen. |
 | `TRUST_PROXY` | ja, nach Prüfung | `true` erst, wenn Abschnitt 2 erfüllt ist. |
 | `GOOGLE_BUSINESS_*` | nein | Erst nach Freigabe der Business-Profile-API; bis dahin kuratierte Bewertungen. |
 
 Secrets nur im Site-Service hinterlegen, nie im Repository oder in Tickets.
+
+## 1a. E-Mail-Versand über das Postfach von immonations.de (Host Europe)
+
+Entscheidung 2026-11-27 (Projektinhaber): Alle Mails der Website gehen über den bestehenden
+Mailserver von immonations.de bei Host Europe (WebPack, MX `mx0.immonations.de` =
+`mx0.webpack.hosteurope.de`). Es gibt keinen zusätzlichen Versanddienst und keine
+Übermittlung in die USA. onOffice erhält nur die Anfrage. Über diesen Zugang laufen:
+
+- die Team-Mail an info@ (`LEAD_MAIL_TO`),
+- der Abrechnungshinweis an atondix (`LEAD_AUDIT_MAIL_TO`),
+- die Eingangsbestätigung an den Besucher (`LEAD_CONFIRMATION_FROM`). Sie geht raus bei
+  Kontakt, Neubau, Bewertung, Suchauftrag, Tippgeber, Handbuch, KI-Rückruf mit E-Mail und
+  Bewerbung, nicht bei Vorlagen-Downloads. Je Empfängeradresse höchstens drei in 24 Stunden.
+  Antworten gehen an info@.
+
+Stand der Einrichtung (2026-11-27, im KIS erledigt):
+
+- Postfach angelegt: Konto `wp13618943-anfrage`, Adresse `anfrage@immonations.de`, Viren- und
+  Spamschutz an. Eingehende Mails an anfrage@ werden an info@immonations.de weitergeleitet.
+- Postausgang: `wp13618943.mailout.server-he.de`, Port 465 (SSL/TLS), geprüft mit gültigem
+  Zertifikat (Gegenstelle `wp630.webpack.hosteurope.de`).
+- DKIM ist aktiv und veröffentlicht (`he244126._domainkey.immonations.de`).
+- SPF unverändert (`v=spf1 a mx include:spf.server-he.de -all`).
+- DMARC angelegt: `_dmarc.immonations.de` TXT `v=DMARC1; p=none` (bewusst ohne `rua` — keine Berichte an info@).
+- DNS-Verwaltung: KIS → Domainservices → „DNS bearbeiten“ (Nameserver ns25/ns26.domaincontrol.com).
+
+Noch offen:
+
+1. Auf Staging und Produktion setzen (Passwort hat nur der Projektinhaber):
+
+   | Variable | Wert |
+   |---|---|
+   | `LEAD_SMTP_HOST` | `wp13618943.mailout.server-he.de` |
+   | `LEAD_SMTP_PORT` | `465` |
+   | `LEAD_SMTP_USER` | `wp13618943-anfrage` (Kontoname, nicht die Adresse) |
+   | `LEAD_SMTP_PASSWORD` | Passwort des Kontos |
+   | `LEAD_SMTP_FROM` | `anfrage@immonations.de` |
+   | `LEAD_CONFIRMATION_FROM` | `Immonation <anfrage@immonations.de>` |
+
+2. Testen: markierte Anfrage an ein eigenes Gmail- und ein Outlook-Postfach. Prüfen: Eingang im
+   Posteingang (nicht Spam), `spf=pass`, `dkim=pass` und `dmarc=pass` im Header, Logo sichtbar,
+   Antwort geht an info@. Im Log stehen `"channel":"visitor","status":"accepted"` und dieselben
+   Werte für `immonation` und `atondix`.
+3. Nach zwei Wochen ohne Zustellprobleme DMARC auf `p=quarantine` anheben.
+4. Bei Engpässen im Versandlimit des Pakets auf einen EU-Versanddienst mit AVV wechseln (nur die
+   `LEAD_SMTP_*`-Werte ändern).
+
+Vorschau aller Vorlagen: `/de/mail-vorschau` (nur Demo und lokal).
 
 ## 2. Reverse-Proxy
 
@@ -69,7 +118,8 @@ in onOffice protokolliert die App die zufällige Referenz und den Status je Kana
 
 Auf Staging übernimmt der Dienst `immonation-staging-lead-audit` die erlaubten Ereignisse
 aus den Docker-Logs in `/var/lib/immonation-staging-lead-audit/events.sqlite3`. Die Datenbank
-enthält Referenz, Kanal, Status und UTC-Kalendertag. `accepted` bedeutet SMTP-Annahme, `failed`
+enthält Referenz, Kanal, Status und UTC-Kalendertag. Der Kanal `visitor` (Eingangsbestätigung,
+zusätzlich `throttled` und `no-address`) wird nicht abgerechnet und nicht übernommen. `accepted` bedeutet SMTP-Annahme, `failed`
 einen Versandfehler und `disabled` fehlende Versandkonfiguration. Die Aufbewahrung für die
 Abrechnung wird separat festgelegt.
 

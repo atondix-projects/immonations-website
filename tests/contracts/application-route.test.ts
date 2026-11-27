@@ -15,6 +15,7 @@ import { safePdfFilename } from '@/lib/careers/application-validation'
 import { JOBS } from '@/lib/content/jobs'
 import type { LeadMail } from '@/lib/leads/lead-mail'
 import type { LeadMailer } from '@/lib/leads/mailer'
+import { resetConfirmationThrottle } from '@/lib/leads/confirmation-mail/send'
 
 vi.mock('@/lib/forms/spam-guard', () => ({ verifySpamToken: vi.fn().mockResolvedValue(true) }))
 
@@ -206,6 +207,24 @@ describe('application route', () => {
     } finally {
       vi.unstubAllEnvs()
     }
+  })
+
+  it('confirms receipt to the applicant only after the team mail went out', async () => {
+    resetConfirmationThrottle()
+    const visitor = mailer()
+    const response = await handleApplication(request(validFields()), mailer(), visitor)
+    expect(response.status).toBe(201)
+    const mail = visitor.send.mock.calls[0]?.[0] as LeadMail
+    expect(mail.to).toBe('anna@example.de')
+    expect(mail.replyTo).toBe('info@immonations.de')
+    expect(mail.subject).toBe(de.ConfirmationMail.kinds.application.subject)
+    expect(mail.text).toContain(de.CareersPage.jobs['sales-assistant'].title)
+    expect(mail.attachments).toBeUndefined()
+
+    const failing = mailer(vi.fn().mockRejectedValue(new Error('smtp down')))
+    const skipped = mailer()
+    expect((await handleApplication(request(validFields()), failing, skipped)).status).toBe(502)
+    expect(skipped.send).not.toHaveBeenCalled()
   })
 
   it('never reports success unless the mail was accepted', async () => {

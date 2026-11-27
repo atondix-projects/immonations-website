@@ -49,6 +49,11 @@ export function checkProductionConfig(env: Env): readonly ConfigIssue[] {
   const smtp = ['LEAD_SMTP_HOST', 'LEAD_SMTP_PORT', 'LEAD_SMTP_USER', 'LEAD_SMTP_PASSWORD']
   for (const name of smtp) missing(name, 'error', 'leads reach onOffice only, no mail to the team')
   missing('LEAD_AUDIT_MAIL_TO', 'error', 'atondix receives no reference notification')
+  missing(
+    'LEAD_CONFIRMATION_FROM',
+    'error',
+    'visitors get no confirmation mail although the privacy policy announces one',
+  )
 
   if (env.CHAT_ENABLED !== 'false') {
     missing('OPENROUTER_API_KEY', 'error', '/ki promises a working assistant')

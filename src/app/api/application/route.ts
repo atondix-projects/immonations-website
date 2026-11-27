@@ -5,11 +5,12 @@ import { leadResponse, readGuardedMultipart } from '@/lib/forms/request-guard'
 import { buildLeadNotice, leadAuditMailRecipient, leadMailRecipient } from '@/lib/leads/lead-mail'
 import { createRequestNumber } from '@/lib/leads/deliver'
 import { parseLeadSource } from '@/lib/leads/lead-source'
-import { createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
+import { sendConfirmation } from '@/lib/leads/confirmation-mail/send'
+import { createConfirmationMailer, createLeadMailer, type LeadMailer } from '@/lib/leads/mailer'
 
-type Channel = 'immonation' | 'atondix'
+type Channel = 'immonation' | 'atondix' | 'visitor'
 
-function audit(reference: string, channel: Channel, status: 'accepted' | 'failed' | 'disabled') {
+function audit(reference: string, channel: Channel, status: string) {
   console.info(JSON.stringify({ event: 'website_application', reference, channel, status }))
 }
 
@@ -47,7 +48,11 @@ function sourceField(value: FormDataEntryValue | null): unknown {
  * ist, meldet die Route Erfolg erst, wenn der SMTP-Server sie angenommen hat. Danach folgt
  * der Atondix-Abrechnungshinweis (`LEAD_AUDIT_MAIL_TO`).
  */
-export async function handleApplication(request: Request, mailer: LeadMailer | null) {
+export async function handleApplication(
+  request: Request,
+  mailer: LeadMailer | null,
+  confirmationMailer: LeadMailer | null = null,
+) {
   const guarded = await readGuardedMultipart(request, 'application', {
     maxBytes: APPLICATION_MAX_BODY_BYTES,
   })
@@ -72,10 +77,20 @@ export async function handleApplication(request: Request, mailer: LeadMailer | n
     return leadResponse('provider_error')
   }
   audit(reference, 'immonation', 'accepted')
-  await notifyAudit(mailer, teamTo, reference)
+  await Promise.all([
+    notifyAudit(mailer, teamTo, reference),
+    sendConfirmation(confirmationMailer, {
+      kind: 'application',
+      locale: application.locale,
+      to: application.email,
+      name: `${application.firstName} ${application.lastName}`,
+      requestNumber: reference,
+      position: application.position,
+    }).then((status) => audit(reference, 'visitor', status)),
+  ])
   return Response.json({ ok: true }, { status: 201 })
 }
 
 export async function POST(request: Request) {
-  return handleApplication(request, createLeadMailer())
+  return handleApplication(request, createLeadMailer(), createConfirmationMailer())
 }
