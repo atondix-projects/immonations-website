@@ -37,9 +37,11 @@ publication gates; they are evidence, not parallel backlogs.
 - [x] **Mailversand über Host Europe — KIS eingerichtet** (2026-11-27): Postfach
   `anfrage@immonations.de` (Konto `wp13618943-anfrage`) mit Weiterleitung an info@, DKIM aktiv,
   DMARC `p=none` angelegt (Runbook § 1a).
-- [ ] **Mail-Variablen setzen und testen:** `LEAD_SMTP_*` und `LEAD_CONFIRMATION_FROM` laut
-  Runbook § 1a auf Staging und Produktion setzen, Testanfrage an Gmail und Outlook prüfen, nach
-  zwei Wochen DMARC auf `p=quarantine`.
+- [x] **Mail-Variablen gesetzt:** `LEAD_SMTP_*` und `LEAD_CONFIRMATION_FROM` laut Runbook § 1a
+  (Projektinhaber 2026-11-27).
+- [ ] **Mailversand prüfen:** Testanfrage an Gmail und Outlook (Zustellung, Absender, DKIM),
+  nach zwei Wochen DMARC auf `p=quarantine`. Produktion: Variablen beim Einrichten des
+  Produktionsservers mit übernehmen.
 - [ ] **info@ leitet an `mails.immonation@gmail.com` weiter** (gesehen im KIS 2026-11-27). Damit
   landen alle Website-Anfragen auch bei Google. Mit dem Kunden klären und in der
   Datenschutzprüfung berücksichtigen.
