@@ -172,10 +172,10 @@ describe('property search — matching', () => {
 describe('property search — facets', () => {
   it('shows every value some listing has and hides values none has', () => {
     const facets = buildFacets(ITEMS, EMPTY_FILTER, PLACES)
-    // Every listing is a residential purchase: the option still shows, so the panel keeps
-    // its shape. No listing has media, so that section stays hidden.
-    expect(facets.marketing).toEqual([{ key: 'kauf', count: 3 }])
-    expect(facets.usage).toEqual([{ key: 'wohnen', count: 3 }])
+    // Every listing is a residential purchase: a lone option is no choice, so marketing and
+    // usage are hidden. No listing has media, so that section stays hidden too.
+    expect(facets.marketing).toEqual([])
+    expect(facets.usage).toEqual([])
     expect(facets.media).toEqual([])
     expect(facets.type.map((option) => option.key)).toEqual(['haus', 'wohnung', 'grundstueck'])
     expect(facets.features.map((option) => option.key)).toEqual([
@@ -188,6 +188,11 @@ describe('property search — facets', () => {
     expect(facets.price).toEqual({ min: 329_000, max: 619_000 })
     expect(facets.hideReserved).toBe(2)
     expect(facets.commissionFree).toBeUndefined()
+  })
+
+  it('keeps a lone option visible once it is selected, so it can be cleared', () => {
+    const facets = buildFacets(ITEMS, filter({ usage: ['wohnen'] }), PLACES)
+    expect(facets.usage).toEqual([{ key: 'wohnen', count: 3 }])
   })
 
   it('hides "hide reserved" until a listing is reserved', () => {

@@ -22,9 +22,9 @@ export type RangeBounds = { readonly min: number; readonly max: number }
 
 /**
  * What the UI may offer right now. An empty list or `undefined` means "hide this control":
- * no listing carries that value at all. Options every listing shares stay visible so the
- * panel keeps a familiar shape; options the *other* filters rule out come back with
- * `count: 0` and are rendered disabled, never removed.
+ * no listing carries that value at all, or a single-value dimension (type, marketing, …)
+ * has only one value and so offers no choice. Options the *other* filters rule out come
+ * back with `count: 0` and are rendered disabled, never removed.
  */
 export type SearchFacets = {
   readonly total: number
@@ -67,7 +67,11 @@ function countWhere(
   ).length
 }
 
-/** Single-value dimensions (type, condition, …): an option shows when some listing has it. */
+/**
+ * Single-value dimensions (type, condition, …): an option shows when some listing has it.
+ * A lone option is no choice, so the dimension is hidden — unless the visitor already
+ * selected something (e.g. from the URL), which must stay visible so it can be cleared.
+ */
 function singleValueFacet(
   context: Context,
   dimension: Dimension,
@@ -85,6 +89,7 @@ function singleValueFacet(
     : [...new Set([...totals.keys(), ...selected])].sort(
         (a, b) => (totals.get(b) ?? 0) - (totals.get(a) ?? 0) || a.localeCompare(b),
       )
+  if (keys.length < 2 && selected.length === 0) return []
   return keys.map((key) => ({
     key,
     count: countWhere(context, dimension, (item) => valueOf(item) === key),
@@ -214,8 +219,9 @@ export function buildFacets(
       (item, key) => (item.media as readonly string[]).includes(key),
       filter.media,
     ),
+    // A single threshold next to "any" is no real choice either.
     bathrooms:
-      bathroomThresholds.length || filter.bathroomsMin
+      bathroomThresholds.length > 1 || filter.bathroomsMin
         ? bathroomThresholds.map((min) => ({
             key: String(min),
             count: countWhere(context, 'bathrooms', (item) => (item.bathrooms ?? 0) >= min),
