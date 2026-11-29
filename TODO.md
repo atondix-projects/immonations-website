@@ -35,11 +35,15 @@ Server geprüft 2026-11-29 (AtondixSSH, nur lesend):
 
 - [ ] **`X-Real-IP` im Cockpit-Generator setzen** (`apps/deploy-agent/src/ingress-config.ts`:
   `header_up X-Real-IP {remote_host}`), danach `TRUST_PROXY=true`. Bis dahin gilt das gemeinsame
-  Limit (akzeptierter Rückfall). Betrifft alle Kundenseiten; Entscheidung Projektinhaber.
-- [ ] **14-Tage-Frist für Server-Logs am gemeinsamen Caddy:** `infra_caddy_1` schreibt
-  Fehlerzeilen mit `remote_ip` per json-file (20 MB × 3) zurück bis 2026-09-27. Vorschlag: globales
-  `log` mit Datei-Ausgabe und `roll_keep_for` in `/home/immo/immonations/infra/Caddyfile.prod`,
-  Reload ohne Ausfall, alte json-Logs einmalig leeren. Betrifft alle Seiten am Server; Freigabe offen.
+  Limit (akzeptierter Rückfall). Freigegeben 2026-11-29, aber **nicht vom Server aus umsetzbar**:
+  Der laufende `customer-panel-deploy-agent` stammt nicht aus `/home/cockpit/Dickpit` (Node 22.23.5
+  im Container, Dockerfile im Checkout pinnt 22.23.4, Build-Label `/workspace/cockpit`; der
+  Checkout hat 17 nicht committete Dateien). Änderung im Dickpit-Quellrepo machen und über den
+  üblichen Cockpit-Weg ausrollen; danach `sites.caddy` neu erzeugen lassen, Header prüfen,
+  `TRUST_PROXY=true` setzen.
+- [x] **14-Tage-Frist für Server-Logs am gemeinsamen Caddy** (2026-11-29): Datei-Log mit
+  Größenrotation, 13 Tage Sicherungen, täglicher Timer `caddy-log-retention`, alte json-Logs
+  geleert. Details Runbook § 3. Erfüllt zugleich „Rotate the server/proxy access logs" unten.
 - [ ] Nach der DNS-Umstellung `NEXT_PUBLIC_SITE_URL=https://www.immonationgmbh.de` setzen (Runbook § 7).
 
 ### Beim Abnahmetermin auf Staging
@@ -261,7 +265,7 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   lawyer-reviewed — the owner accepts that. Operational promises the text now makes:
   - [x] **Hetzner and onOffice AVV** — both in place (project owner, 2026-11-20), matching the
     privacy text that both process on our behalf.
-  - [ ] **Rotate the server/proxy access logs at ≤ 14 days** on the production host — the text
+  - [x] **Rotate the server/proxy access logs at ≤ 14 days** (2026-11-29, runbook § 3) on the production host — the text
     promises it.
   - [ ] **Apply the retention rule in onOffice** (delete enquiries without contract three years
     after the year of last contact; applications after six months).

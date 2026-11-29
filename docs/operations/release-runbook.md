@@ -122,6 +122,22 @@ Die Datenschutzerklärung sagt: Server-Protokolle (IP, Zeitpunkt, Seite) werden 
   oder `json-file` mit `max-size`/`max-file` so klein wählen, dass 14 Tage nie überschritten
   werden, und das stichprobenartig prüfen.
 
+**Eingerichtet 2026-11-29** (Hetzner-Host, gemeinsamer Rand-Proxy `infra_caddy_1`, Caddy 2.9.1; ein
+nginx davor gibt es nicht):
+
+- `/home/immo/immonations/infra/Caddyfile.prod` (kein Git-Repo; Sicherung
+  `Caddyfile.prod.bak-20261129-logs`): globales `log default` schreibt nach
+  `/data/logs/caddy.log` (Volume `infra_caddy_data`), rollt ab 1 MiB (~täglich), Sicherungen
+  13 Tage, höchstens 10 Dateien. Caddy-Zugriffslogs sind nicht aktiviert; es fallen nur
+  Fehlerzeilen mit `remote_ip` an. Datei **immer in place** schreiben (`cat neu > Caddyfile.prod`),
+  sonst sieht der Container über den Einzeldatei-Bind-Mount die alte Fassung.
+- Caddy 2.9 ignoriert unbekannte Optionen ohne Fehler (`roll_interval` wird stillschweigend
+  verworfen; prüfen mit `caddy adapt … | grep writer`). Deshalb erzwingt
+  `caddy-log-retention.timer` (täglich 03:30, Skript `/usr/local/sbin/caddy-log-retention`) die
+  Grenze auch für die aktive Datei und das Docker-json-Log des Containers.
+- Alte json-Logs bis 2026-09-27 am selben Tag geleert (Freigabe Projektinhaber).
+- Website-Container: json-file 20 MB × 3; die App schreibt keine Besucher-IPs ins Log (geprüft).
+
 Fehlerzeilen der Formulare enthalten keine Provider-Antworten. Nach erfolgreicher Anlage
 in onOffice protokolliert die App die zufällige Referenz und den Status je Kanal.
 
