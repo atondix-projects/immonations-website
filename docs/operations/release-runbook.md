@@ -111,6 +111,23 @@ Prüfen von außen (nicht vom Server selbst): `curl -sI --max-time 5 http://<Ser
 mit Zeitüberschreitung oder „Connection refused“ scheitern. Über `https://…:3000` scheitert der
 Aufruf immer (kein TLS auf dem Port) und beweist deshalb nichts.
 
+### Komprimierung am Rand-Proxy
+
+Text-Antworten (HTML, JS, CSS, JSON) komprimiert der gemeinsame Caddy mit `encode zstd gzip`;
+den Seitenblock erzeugt der Cockpit-deploy-agent (`apps/deploy-agent/src/ingress-config.ts`).
+Die App setzt dafür `compress: false` in `next.config.ts`, denn Caddy überspringt Antworten,
+die schon kodiert sind. Reihenfolge beim Einführen:
+
+1. Generator-Änderung in Dickpit mergen und ausrollen.
+2. Prüfen: `curl -s -o /dev/null -w '%{size_download}
+' -H 'Accept-Encoding: gzip' <URL>/de` und
+   `curl -sI -H 'Accept-Encoding: zstd' <URL>/de | grep -i content-encoding` → `zstd`.
+3. Erst dann den App-Branch mit `compress: false` mergen und neu deployen; danach Schritt 2
+   wiederholen. Ohne Schritt 1 gingen Seiten unkomprimiert raus.
+
+Safari bekommt gzip (kein zstd). Brotli bräuchte ein eigenes Caddy-Image (`xcaddy` +
+`caddy-brotli`) und einen Neustart aller Kundenseiten — bewusst zurückgestellt.
+
 ## 3. Server-Logs: höchstens 14 Tage
 
 Die Datenschutzerklärung sagt: Server-Protokolle (IP, Zeitpunkt, Seite) werden nach
