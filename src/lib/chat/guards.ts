@@ -78,12 +78,17 @@ export async function readChatBody(request: Request): Promise<unknown> {
   }
 }
 
-export function sameSiteOrigin(request: Request, siteUrl: string) {
-  try {
-    return request.headers.get('origin') === new URL(siteUrl).origin
-  } catch {
-    return false
-  }
+/** True when the request's `Origin` equals the origin of one of the given site URLs. */
+export function sameSiteOrigin(request: Request, ...siteUrls: readonly (string | undefined)[]) {
+  const origin = request.headers.get('origin')
+  if (!origin) return false
+  return siteUrls.some((siteUrl) => {
+    try {
+      return Boolean(siteUrl) && origin === new URL(siteUrl as string).origin
+    } catch {
+      return false
+    }
+  })
 }
 
 export function visitorKey(request: Request, trustProxy: boolean) {

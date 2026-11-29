@@ -22,7 +22,25 @@ Vorab geprüft 2026-11-29:
   Altseiten-Sitemap landen auf Staging am erwarteten Ziel (301, 410 bzw. 308→301 bei Schrägstrich).
 - DNS heute: `immonationgmbh.de` A 88.198.22.168; `www` A 88.198.22.168 + 136.243.5.208 **und AAAA
   2a01:4f8:130:3181::2** (alter Host); Nameserver `ns1–3.resellerinterface.de`. Beim Umschalten
-  auch den AAAA-Eintrag ersetzen oder löschen, sonst landen IPv6-Besucher auf der Altseite.
+  auch den AAAA-Eintrag auf `2a01:4f8:10a:3b1b::2` (neuer Server) ändern, sonst landen IPv6-Besucher auf der Altseite.
+
+Server geprüft 2026-11-29 (AtondixSSH, nur lesend):
+- Alle Pflichtvariablen gesetzt, `LEAD_SMTP_PORT=587`, `LEAD_AUDIT_MAIL_TO` eigene Atondix-Adresse,
+  `/api/health` meldet `configComplete=true`.
+- Port 3000 nur an `127.0.0.1` gebunden, von außen nicht erreichbar.
+- Container-Log der App enthält keine Besucher-IPs. Der 16-MB-Test gilt weiter: gleicher Caddy-Rand
+  und gleicher Generator wie Staging; nach dem Umzug einmal auf `www` wiederholen.
+- Chat akzeptiert jetzt Staging- und Hauptdomain gleichzeitig (vorher wäre er auf `www` mit 403
+  blockiert worden, solange `NEXT_PUBLIC_SITE_URL` die Demo nennt).
+
+- [ ] **`X-Real-IP` im Cockpit-Generator setzen** (`apps/deploy-agent/src/ingress-config.ts`:
+  `header_up X-Real-IP {remote_host}`), danach `TRUST_PROXY=true`. Bis dahin gilt das gemeinsame
+  Limit (akzeptierter Rückfall). Betrifft alle Kundenseiten; Entscheidung Projektinhaber.
+- [ ] **14-Tage-Frist für Server-Logs am gemeinsamen Caddy:** `infra_caddy_1` schreibt
+  Fehlerzeilen mit `remote_ip` per json-file (20 MB × 3) zurück bis 2026-09-27. Vorschlag: globales
+  `log` mit Datei-Ausgabe und `roll_keep_for` in `/home/immo/immonations/infra/Caddyfile.prod`,
+  Reload ohne Ausfall, alte json-Logs einmalig leeren. Betrifft alle Seiten am Server; Freigabe offen.
+- [ ] Nach der DNS-Umstellung `NEXT_PUBLIC_SITE_URL=https://www.immonationgmbh.de` setzen (Runbook § 7).
 
 ### Beim Abnahmetermin auf Staging
 

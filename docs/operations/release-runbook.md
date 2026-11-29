@@ -24,7 +24,7 @@ Zeile `[config] NAME: …` ins Log, und `/api/health` meldet `configComplete: fa
 
 | Variable | Pflicht | Wert / Herkunft |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | ja | `https://www.immonationgmbh.de` — ohne Schrägstrich am Ende. Steuert Canonical, Sitemap und OG-Bilder. **Muss schon beim Build gesetzt sein** (`NEXT_PUBLIC_*` wird eingebacken). |
+| `NEXT_PUBLIC_SITE_URL` | ja | Adresse, unter der der Container gerade erreichbar ist, ohne Schrägstrich am Ende. Nur zur Laufzeit gelesen: Herkunft der Logos in Bestätigungsmails und eine der zwei zulässigen Chat-Origins (die andere ist immer `https://www.immonationgmbh.de`). Canonical, Sitemap und OG-Bilder kommen fest aus `SITE.url` (`src/lib/seo/site.ts`); kein Rebuild nötig. Auf Staging `https://immonationgmbh.sites.atondix.de`, nach dem Domainwechsel `https://www.immonationgmbh.de` (Abschnitt 7). |
 | `ONOFFICE_API_TOKEN`, `ONOFFICE_API_SECRET` | ja | onOffice → Extras → Einstellungen → API-User. Ohne sie antwortet jedes Formular mit 503. |
 | `ALTCHA_HMAC_SECRET` | ja | `openssl rand -hex 32`, einmal erzeugen und behalten. |
 | `LEAD_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD` (`_FROM`) | ja | Postfach `anfrage@immonations.de` bei Host Europe (Abschnitt 1a). Port 587 (STARTTLS); 465 ist am Hetzner-Server ausgehend gesperrt. |
@@ -95,6 +95,15 @@ Der Container lauscht auf Port 3000. Der Proxy davor muss:
 3. `Host` bzw. `X-Forwarded-Host` korrekt setzen — die Formulare vergleichen `Origin` mit dem Host.
 4. HTTP → HTTPS und `immonationgmbh.de` → `www.immonationgmbh.de` per 301 umleiten.
 
+Stand 2026-11-29 (Server geprüft): Port 3000 hängt nur an `127.0.0.1:32794` und ist von außen nicht
+erreichbar (Punkt 2 erfüllt). Punkt 1 ist **nicht** erfüllt: Der von der Cockpit-Deploy-Agent
+(`apps/deploy-agent/src/ingress-config.ts`) erzeugte Caddy-Block in
+`/var/lib/atondix-sites/caddy/sites.caddy` setzt kein `header_up X-Real-IP {remote_host}`; Caddy
+reicht einen vom Client gesendeten `X-Real-IP` dann unverändert durch. `sites.caddy` nicht von Hand
+ändern (wird bei jedem Deployment neu geschrieben), sondern den Generator anpassen. Punkte 3 und 4
+übernimmt Caddy (Host-Durchreichung, automatisches HTTPS); die Umleitung apex → `www` macht die
+App (`next.config.ts`). Beides erst nach der DNS-Umstellung prüfbar.
+
 Erst wenn 1 und 2 stimmen: `TRUST_PROXY=true`. Dann gilt das Limit von 5 Formularen je
 Besucher und 10 Minuten; vorher teilen sich alle Besucher 60 je Formular und 10 Minuten.
 
@@ -160,7 +169,9 @@ Für ein Formular-Backend mit wenigen Anfragen am Tag reichen Log und Uptime-Mon
 
 1. CI auf `main` grün (Lint, Format, Typen, Contract-Tests, Build, Playwright).
 2. Abschnitte 1–3 auf dem Host erledigt.
-3. Deployment im Cockpit; SHA notieren.
+3. Deployment im Cockpit; SHA notieren. Nach der DNS-Umstellung (A **und** AAAA auf den neuen
+   Server: 88.99.210.22 / 2a01:4f8:10a:3b1b::2) und sobald das Zertifikat für `www` ausgestellt ist:
+   `NEXT_PUBLIC_SITE_URL=https://www.immonationgmbh.de` setzen und neu starten (Abschnitt 1).
 4. `node scripts/smoke-test.mjs https://www.immonationgmbh.de` — alle Prüfungen grün.
    Gegen die Demo schlägt die Seitenprüfung absichtlich fehl: Sie sendet `X-Robots-Tag: noindex`.
 5. Je Formular eine **markierte Testanfrage** („TEST – bitte löschen“) senden: Kontakt,
