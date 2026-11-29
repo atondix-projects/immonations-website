@@ -16,58 +16,10 @@
     "references": "Referenzen",
     "guide": "Ratgeber & News",
     "buy": "Kaufen",
-    "resources": "Ressourcen",
     "faq": "FAQ",
     "downloads": "Downloads",
     "careers": "Karriere",
-    "referrers": "Tippgeber",
-    "mega": {
-      "forSellers": "Für Verkäufer",
-      "forBuyers": "Für Käufer",
-      "ownerPath": "Eigentümer",
-      "buyerPath": "Käufer",
-      "proofPath": "Vertrauen & Ablauf",
-      "knowledgePath": "Wissen & Unterlagen",
-      "companyPath": "Unternehmen & Kontakt",
-      "valuation": "Immobilienbewertung",
-      "valuationDesc": "Kostenlos, unverbindlich, mit schriftlichem Ergebnis.",
-      "selling": "Immobilienverkauf",
-      "sellingDesc": "Aktiv gesteuerter Verkauf bis zum Notartermin.",
-      "virtualTour": "Virtuelle Besichtigung",
-      "virtualTourDesc": "360°-Rundgang: digital besichtigen, ernsthaft kaufen.",
-      "floorPlans": "Grundriss & Wohnfläche",
-      "floorPlansDesc": "Bankfähige Pläne und Aufmaß vom eigenen Ingenieur.",
-      "references": "Referenzobjekte",
-      "referencesDesc": "29 ausgewählte Immobilien aus unserer Region.",
-      "buying": "Immobilie kaufen",
-      "buyingDesc": "Aktuelle Angebote aus der Region.",
-      "financing": "Finanzierung",
-      "financingDesc": "Baufinanzierung mit unserem Partner Dr. Klein.",
-      "searchRequest": "Suchauftrag",
-      "searchRequestDesc": "Teilen Sie uns mit, wonach Sie suchen.",
-      "trustProof": "Bewertungen & Nachweise",
-      "trustProofDesc": "Google, Trustpilot und echte Verkaufsgeschichten.",
-      "faqDesc": "Kosten, Dauer, Ablauf — kurz beantwortet.",
-      "guideDesc": "Immobilienwissen und Marktupdates.",
-      "downloadsDesc": "Checklisten und Unterlagen für Eigentümer.",
-      "careersDesc": "Festanstellung oder freie Vertriebspartnerschaft.",
-      "referrersDesc": "Empfehlen und profitieren.",
-      "contactDesc": "Telefon, E-Mail oder Erstgespräch.",
-      "highlightKicker": "Nur für Verkäufer",
-      "highlightTitle": "Virtuelle Besichtigung",
-      "highlightTagline": "Die Immobilie vorab online besichtigen.",
-      "highlightBody": "Für jedes Verkaufsobjekt ist ein 360°-Rundgang möglich. Kaufinteressenten sehen die Räume vor dem Besichtigungstermin online.",
-      "highlightCta": "Rundgang ansehen",
-      "servicesFooter": "Immobilienbewertung, Verkauf und Kaufberatung durch unser Team in Zirndorf.",
-      "servicesFooterCta": "Alle Leistungen ansehen",
-      "resourcesKicker": "Direkt",
-      "resourcesTitle": "Antworten & Unterlagen",
-      "resourcesTagline": "Antworten, Checklisten und Downloads.",
-      "resourcesBody": "FAQ, Checklisten und Kontaktwege für Eigentümer, Käufer, Bewerber und Tippgeber.",
-      "resourcesCta": "FAQ öffnen",
-      "resourcesFooter": "Ratgeber, Downloads und Kontakt.",
-      "resourcesFooterCta": "Downloads ansehen"
-    }
+    "referrers": "Tippgeber"
   },
   "AboutPage": {
     "metadata": {
@@ -621,7 +573,6 @@
     "property": "Zum Objekt"
   },
   "ContactForm": {
-    "prototypeLabel": "Kontaktformular",
     "eyebrow": "Direkter Kontakt",
     "title": "Worum geht es bei Ihrer Immobilie?",
     "text": "Ihre Nachricht wird sicher an unser Immonation-Team gesendet.",
@@ -1983,8 +1934,6 @@
   "Audience": {
     "sellerCta": "Kostenlose Bewertung starten",
     "sellerCtaShort": "Bewertung starten",
-    "buyerCta": "Immobilie suchen",
-    "iAmA": "Ich bin",
     "seller": "Verkäufer",
     "buyer": "Käufer"
   },
@@ -2281,18 +2230,13 @@
       ]
     },
     "valuation": {
-      "formTitle": "Bewertung starten",
-      "prototypeLabel": "Direkte Online-Bewertung",
       "entryTitle": "In vier Schritten zur kostenlosen Bewertung",
       "localOnly": "Kostenlos und unverbindlich. Pflicht sind nur Lage, Objektart und Ihre Kontaktdaten — alles andere dürfen Sie leer lassen.",
-      "plzLabel": "Postleitzahl des Objekts",
-      "plzPlaceholder": "z. B. 90513",
       "typeLabel": "Objektart",
       "types": ["Haus", "Wohnung", "Mehrfamilienhaus", "Grundstück"],
       "submit": "Kostenlose Bewertung starten",
       "success": "Die vollständige Anfrage wurde bestätigt.",
-      "privacyNote": "Übertragung erst nach Einwilligung. Rückruf statt Formular?",
-      "callbackLink": "Rückruf vereinbaren"
+      "privacyNote": "Übertragung erst nach Einwilligung. Rückruf statt Formular?"
     },
     "servicesOverview": {
       "eyebrow": "Leistungen",
@@ -2374,8 +2318,6 @@
           "label": "Immobilienverkäufe pro Jahr"
         }
       ],
-      "demoLabel": "Immobilienpräsentation · Vom Grundstück zur fertigen Immobilie",
-      "demoNote": "Das Video zeigt, wie aus einem Grundstück Schritt für Schritt ein vollständiges Immobilienprojekt entsteht.",
       "videoFallback": "Ihr Browser kann dieses Immobilienvideo nicht abspielen.",
       "cta": "Verkauf mit 360°-Rundgang starten"
     },
@@ -2384,15 +2326,11 @@
       "title": "Ausgewählte Stimmen zu echten Verkäufen",
       "lead": "Immonation ist auf 10 Bewertungsportalen mit einem eigenen Profil vertreten — zusammen über 300 Bewertungen. Die Diashow zeigt persönliche Video-Stimmen aus nachprüfbaren Verkäufen.",
       "ratingSuffix": "von 5",
-      "referenceLink": "Zur Verkaufsreferenz",
-      "reviewSource": "Google · {rating} von 5 Sternen",
       "carouselLabel": "Ausgewählte Video-Kundenstimmen",
       "previousReview": "Vorherige Kundenstimme",
       "nextReview": "Nächste Kundenstimme",
       "reviewSlide": "Kundenstimme",
       "videoLabel": "Persönliches Video-Interview",
-      "expandReview": "Google-Bewertung vergrößern",
-      "closeReview": "Google-Bewertung schließen",
       "selectionNote": "Jede Ansicht verbindet das persönliche Video-Interview mit der passenden Verkaufsgeschichte — inklusive Story-Bild, Kontext und Ergebnis.",
       "guideLink": "So erkennen Sie echte von gefälschten Bewertungen",
       "headline": {
@@ -2560,9 +2498,7 @@
       "title": "Verkauft, bevor das Inserat online geht",
       "text": "Kurze Objektvideos auf TikTok, Instagram und YouTube, plus ein Netzwerk, das weiß, wer sucht. Viele Objekte verkaufen wir so ganz ohne öffentliches Inserat.",
       "cta": "Videos & Erfolge ansehen",
-      "viewsLabel": "Aufrufe",
       "watchOn": "Auf {platform} ansehen",
-      "metricsNote": "Aufrufe laut Plattform, teils gerundet, Stand {date}.",
       "clipNote": "Unsere drei meistgesehenen Objektvideos, direkt hier abspielbar. Aufrufe laut Plattform, teils gerundet, Stand {date}."
     },
     "companyGroup": {
@@ -2634,9 +2570,7 @@
       "searchPlaceholder": "Ort, Postleitzahl oder Objekt-ID",
       "filters": "Filter",
       "search": "Suchen",
-      "ctaAll": "Alle Angebote",
       "ctaSearch": "Suchauftrag anlegen",
-      "newBadge": "Neu",
       "exposeLink": "Objektdetails",
       "photoAlt": "Objektfoto",
       "references": {
@@ -3935,8 +3869,6 @@
       "eyebrow": "Passend dazu",
       "title": "Wie das mit Verkauf und Bewertung zusammenhängt",
       "text": "Bodenrichtwert, Objektart und Wertermittlung greifen ineinander. Diese Seiten führen die nächsten Schritte weiter.",
-      "sellHouse": "Haus verkaufen",
-      "sellLand": "Grundstück verkaufen",
       "valuation": "Immobilienbewertung",
       "faq": "FAQ"
     },
@@ -4163,7 +4095,6 @@
       "expand": "Magazin vergrößern",
       "collapse": "Magazin verkleinern",
       "firstPage": "Titel",
-      "lastPage": "Rückseite",
       "pageProgress": "Seite {page} von {total}",
       "spreadProgress": "Seiten {from}-{to} von {total}",
       "pageAlt": "{title}, Seite {page}"
@@ -4195,9 +4126,6 @@
     "videoLabel": "Beispiel einer digitalen Immobilienpräsentation von Immonation",
     "videoFallback": "Ihr Browser kann das Präsentationsvideo nicht abspielen.",
     "tourTitle": "360°-Rundgang ansehen: Einfamilienhaus in Hagenbüchach",
-    "tourPageEyebrow": "Interaktives Beispiel",
-    "tourPageTitle": "Gehen Sie selbst durch die Immobilie.",
-    "tourPageText": "Dieser veröffentlichte Ogulo-Rundgang zeigt, wie Interessenten Räume, Blickachsen und Wege eigenständig erkunden. Er ist kein lineares Video: Sie bestimmen Perspektive und Tempo.",
     "tourConsentNote": "Erst mit Ihrem Klick wird der Rundgang von {provider} geladen. Dabei werden Daten an den Anbieter übertragen.",
     "tourOpenLabel": "Rundgang bei {provider} öffnen",
     "tourOpenOverlayLabel": "360°-Rundgang öffnen",
@@ -4665,106 +4593,6 @@
       "secondary": "Persönlich sprechen"
     }
   },
-  "RecruitingPage": {
-    "metadata": {
-      "title": "Immobilienmakler werden",
-      "description": "Als Immobilienmakler oder freier Vertriebspartner mit Immonation in der Metropolregion Nürnberg arbeiten: Aufgaben, Zusammenarbeit und Bewerbung."
-    },
-    "eyebrow": "Makler-Karriere",
-    "title": "Immobilien vermitteln — mit Struktur im Rücken.",
-    "lede": "Sie bringen Vertriebsstärke, regionale Nähe und Verantwortung für Kunden mit. Immonation stellt Marke, Administration, Unterlagen und eine professionelle Vermarktungsstruktur bereit.",
-    "answer": "Die Makler-Zusammenarbeit richtet sich an Menschen, die Eigentümer gewinnen, Immobilien verstehen und Verkaufsprozesse persönlich führen wollen. Rahmen, Aufgaben und Vergütung klären wir transparent im Kennenlerngespräch.",
-    "heroCta": "Kennenlerngespräch anfragen",
-    "benefits": {
-      "eyebrow": "Zusammenarbeit",
-      "title": "Fokus auf Beratung und Vertrieb",
-      "items": [
-        {
-          "title": "Klare Rolle",
-          "text": "Sie konzentrieren sich auf Akquise, Eigentümerberatung und den persönlichen Verkaufsprozess."
-        },
-        {
-          "title": "Geordnete Unterlagen",
-          "text": "Administration, Markenmaterial und Vermarktungsunterlagen werden strukturiert im Team vorbereitet."
-        },
-        {
-          "title": "Gemeinsame Vermarktung",
-          "text": "Foto, Video, 360°-Präsentation und Distribution greifen als ein abgestimmter Prozess ineinander."
-        },
-        {
-          "title": "Regionale Nähe",
-          "text": "Sie arbeiten in der Metropolregion mit einem erreichbaren Team und kurzen Abstimmungswegen."
-        }
-      ]
-    },
-    "profile": {
-      "eyebrow": "Ihr Profil",
-      "title": "Was zu Immonation passt",
-      "text": "Immobilienerfahrung ist hilfreich. Wichtig sind vor allem Verlässlichkeit und Lernbereitschaft.",
-      "items": [
-        {
-          "title": "Vertriebsstärke mit Haltung",
-          "text": "Sie können Gespräche führen, zuhören und Entscheidungen ohne unnötigen Druck vorbereiten."
-        },
-        {
-          "title": "Eigenverantwortliche Organisation",
-          "text": "Sie halten Zusagen, dokumentieren sauber und führen mehrere Verkaufsprozesse nachvollziehbar."
-        },
-        {
-          "title": "Regionale Verankerung",
-          "text": "Sie kennen Menschen, Wege und Immobilien in der Region oder bauen dieses Netzwerk aktiv auf."
-        },
-        {
-          "title": "Digitale Offenheit",
-          "text": "Sie nutzen Medien und Prozesse als Werkzeug für bessere Beratung, nicht als Ersatz für persönlichen Kontakt."
-        }
-      ]
-    },
-    "steps": {
-      "title": "So lernen wir uns kennen",
-      "items": [
-        {
-          "title": "Kurz vorstellen",
-          "text": "Senden Sie uns Ihren Hintergrund, Ihre Region und Ihre Vorstellung von der Zusammenarbeit."
-        },
-        {
-          "title": "Erwartungen abgleichen",
-          "text": "Wir sprechen über Rolle, Arbeitsweise, Unterstützung, Vergütungsmodell und realistische nächste Schritte."
-        },
-        {
-          "title": "Zusammenarbeit entscheiden",
-          "text": "Wenn Haltung und Erwartungen passen, vereinbaren wir den konkreten Start und die notwendigen Grundlagen."
-        }
-      ]
-    },
-    "faq": {
-      "title": "Häufige Fragen zur Makler-Zusammenarbeit",
-      "items": [
-        {
-          "question": "Brauche ich bereits Maklererfahrung?",
-          "answer": "Immobilien- oder Vertriebserfahrung ist hilfreich. Entscheidend sind Beratungskompetenz, Verlässlichkeit und die Bereitschaft, sich gründlich in Objekt und Prozess einzuarbeiten."
-        },
-        {
-          "question": "Ist die Zusammenarbeit angestellt oder selbstständig?",
-          "answer": "Diese Seite beschreibt vor allem die freie Vertriebspartnerschaft. Andere Karrierewege werden auf der allgemeinen Karriereseite eingeordnet."
-        },
-        {
-          "question": "Wie ist die Vergütung geregelt?",
-          "answer": "Das konkrete Modell hängt von Rolle und Zusammenarbeit ab und wird vor einer Entscheidung transparent im persönlichen Gespräch geklärt."
-        },
-        {
-          "question": "Welche Region betreue ich?",
-          "answer": "Der Schwerpunkt liegt in Zirndorf, Nürnberg, Fürth, Erlangen und der Metropolregion. Ein sinnvolles Gebiet wird gemeinsam abgestimmt."
-        }
-      ]
-    },
-    "cta": {
-      "title": "Passt Ihre Arbeitsweise zu unserer?",
-      "text": "Schreiben Sie uns kurz, wo Sie stehen und wie Sie Immobilienvertrieb verstehen. Wir melden uns für ein offenes Kennenlerngespräch.",
-      "primary": "Kontakt aufnehmen",
-      "secondary": "Alle Karrierewege"
-    }
-  },
   "KnowledgeHub": {
     "metadata": {
       "title": "Immobilien-Ratgeber & Wissen",
@@ -4919,36 +4747,6 @@
       "newer": "Neuerer Beitrag"
     }
   },
-  "ReferenceDetailPage": {
-    "eyebrow": "Verkaufsreferenz",
-    "back": "Zurück zu den Referenzen",
-    "metrics": {
-      "requests": "Anfragen",
-      "viewings": "Besichtigungen",
-      "weeks": "Wochen Vermarktung"
-    },
-    "caseEyebrow": "Ausgangslage · Strategie · Ergebnis",
-    "caseTitle": "Ein Verkauf, nachvollziehbar erzählt.",
-    "challenge": "Herausforderung",
-    "approach": "Unser Ansatz",
-    "result": "Ergebnis",
-    "review": {
-      "eyebrow": "Kundenstimme zur Referenz",
-      "title": "Was der Eigentümer über die Zusammenarbeit sagt",
-      "source": "{rating} von 5 Sternen bei Google",
-      "screenshotLabel": "Originalbewertung",
-      "screenshotNote": "Diese Google-Bewertung gehört zu genau dieser Verkaufsreferenz.",
-      "guideLink": "So erkennen Sie echte von gefälschten Bewertungen"
-    },
-    "prototypeNote": "Die Kennzahlen stammen aus den bereitgestellten und freigegebenen Referenzunterlagen.",
-    "allReferences": "Alle Referenzen ansehen",
-    "cta": {
-      "title": "Was könnte Ihre Immobilie erreichen?",
-      "text": "Eine gute Verkaufsstrategie beginnt mit einer realistischen Einordnung von Objekt, Lage und Zielgruppe.",
-      "primary": "Kostenlose Bewertung starten",
-      "secondary": "Verkaufsprozess ansehen"
-    }
-  },
   "PropertyDetailPage": {
     "relatedEyebrow": "Ähnlich verkauft",
     "relatedTitle": "Ähnlich verkauft / lokale Referenz",
@@ -5049,7 +4847,6 @@
     "viewingTitle": "Lernen Sie Ihr neues Zuhause kennen.",
     "viewingText": "Erzählen Sie uns von Ihrer Suche. Wir bestätigen die Verfügbarkeit, beantworten Ihre Fragen und vereinbaren einen passenden Besichtigungstermin.",
     "requestViewing": "Besichtigung anfragen",
-    "askQuestion": "Fragen zur Immobilie",
     "call": "Unser Team anrufen",
     "contactName": "Ihr Immonation-Team",
     "contactLocation": "Lokale Immobilienkompetenz · Zirndorf",
@@ -6142,11 +5939,9 @@
     "propertyGreeting": "Passt diese Immobilie zu Ihnen?",
     "propertyHelp": "Fragen Sie nach den Besonderheiten, den Eckdaten oder einer Besichtigung.",
     "propertyContext": "Ihre Fragen zu dieser Immobilie",
-    "pageContext": "Verkaufen, bewerten oder ein Zuhause finden",
     "thinkingSlow": "Einen Moment noch, ich bin dran …",
     "placeholder": "Was möchten Sie wissen?",
     "propertyPlaceholder": "Ihre Frage zu dieser Immobilie …",
-    "inputHint": "Enter zum Senden",
     "answerNote": "KI-Antworten können Fehler enthalten.",
     "callbackOpen": "Rückruf anfordern",
     "callback": {

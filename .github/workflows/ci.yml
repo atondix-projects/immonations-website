@@ -29,7 +29,8 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          # Same major as the production image (Dockerfile: node:22-alpine).
+          node-version: 22
 
       # No lockfile is committed (pnpm-lock.yaml is gitignored on purpose), so the
       # install resolves afresh and cannot be frozen or cached by lockfile hash.

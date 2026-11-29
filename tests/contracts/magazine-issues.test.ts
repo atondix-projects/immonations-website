@@ -44,7 +44,7 @@ describe('REVIER issues', () => {
     expect(first?.pages).toHaveLength(12)
   })
 
-  it('ships every page on the shared 2800 × 3928 canvas', () => {
+  it('ships every page on the shared 1600 × 2245 canvas', () => {
     for (const issue of MAGAZINE_ISSUES) {
       for (const page of issue.pages) {
         const file = readFileSync(path.join(process.cwd(), 'public', page.src))
