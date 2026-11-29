@@ -149,6 +149,8 @@ const nextConfig: NextConfig = {
     ]
   },
   images: {
+    // 50 only for the hero poster, which sits under a 3 px blur; everything else stays at 75.
+    qualities: [50, 75],
     remotePatterns: [
       {
         protocol: 'https',
