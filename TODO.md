@@ -1,36 +1,50 @@
 # Outstanding work
 
-Last audited: 2026-11-20 (spam hardening, privacy policy rewrite, open client decisions taken by
+Last audited: 2026-11-29 (release approved; before that 2026-11-20: spam hardening, privacy policy rewrite, open client decisions taken by
 the project owner's mandate of 2026-11-20: "Kundenentscheidungen selbst treffen").
 
 This is the only active project TODO. Add new work here only after confirming that it is not
 already implemented. Source records under `docs/source-material/` may describe historical gaps or
 publication gates; they are evidence, not parallel backlogs.
 
-## Nächster Abnahmetermin und Release (Stand 2026-11-21)
+## Release (Stand 2026-11-29)
+
+**Website abgenommen, Release freigegeben** (Projektinhaber 2026-11-29). Offen sind nur noch
+Einrichtung des Produktionsbetriebs und der Domainwechsel.
+
+Vorab geprüft 2026-11-29:
+- CI auf `main` (`a2064d2`) grün.
+- `node scripts/smoke-test.mjs` gegen Staging: Health (`configComplete=true`), Sprachweiche,
+  Sitemap (314 URLs), ALTCHA, Origin-Prüfung, llms.txt ok. Die Seitenprüfungen scheitern nur am
+  hostgebundenen `X-Robots-Tag` der Demo (`next.config.ts`); auf `www.immonationgmbh.de` entfällt er.
+- Canonical auf Staging zeigt bereits `https://www.immonationgmbh.de/…` (`NEXT_PUBLIC_SITE_URL` korrekt eingebacken).
+- Alle 33 Zeilen in `docs/seo/weiterleitungen-altseite.csv` und alle 16 URLs der aktuellen
+  Altseiten-Sitemap landen auf Staging am erwarteten Ziel (301, 410 bzw. 308→301 bei Schrägstrich).
+- DNS heute: `immonationgmbh.de` A 88.198.22.168; `www` A 88.198.22.168 + 136.243.5.208 **und AAAA
+  2a01:4f8:130:3181::2** (alter Host); Nameserver `ns1–3.resellerinterface.de`. Beim Umschalten
+  auch den AAAA-Eintrag ersetzen oder löschen, sonst landen IPv6-Besucher auf der Altseite.
 
 ### Beim Abnahmetermin auf Staging
 
-- [ ] Startseite und zentrale Wege gemeinsam abnehmen (DE/EN, Mobil und Desktop). Ein Live-Angebot
+- [x] Startseite und zentrale Wege gemeinsam abnehmen (DE/EN, Mobil und Desktop). Ein Live-Angebot
   aus onOffice in der Übersicht öffnen und Details, Bilder und Anfrageweg prüfen.
 - [x] Website-Anfragen demonstrieren (Testanfragen abgeschlossen, Projektinhaber 2026-11-26). Kontaktformular, Ablage in onOffice und Atondix-Audit-Mail
   wurden mit markierten Testdaten bereits geprüft. Beim Termin das Routing erklären und gemeinsam
   festlegen, welche weiteren Formulartypen vor dem Release einzeln getestet werden. Die öffentliche
   Staging-Seite benachrichtigt Immonations bei regulären Anfragen. Für Tests ohne diese Mail
   eine isolierte Instanz mit freigegebenen Testempfängern verwenden.
-- [ ] Bei der Bewertung die interne onOffice-Notiz und das Bewertungs-PDF unter „Dateien“ zeigen.
+- [x] Bei der Bewertung die interne onOffice-Notiz und das Bewertungs-PDF unter „Dateien“ zeigen.
   Für die Immonations-Mail anhand einer Testanfrage prüfen, dass die Formulardaten vollständig sind.
-- [ ] KI-Assistent und Rückruf in DE/EN vorführen. Der Rückruf übermittelt die Formulardaten.
-  Festlegen, wer Rückrufe übernimmt und wer die Qualität der KI-Antworten betreut.
+- [x] KI-Assistent und Rückruf in DE/EN vorführen (mit der Abnahme 2026-11-29).
+- [ ] Festlegen, wer Rückrufe übernimmt und wer die Qualität der KI-Antworten betreut.
 - [x] Handbuch-PDF vom Kunden erhalten (2026-11-27). Liegt als
   `content/handbook/immonation-handbuch-verkauf.pdf` (Quelle `assets/`) und hängt an der
   Eingangsbestätigung (Host-Europe-Postfach, nicht onOffice).
-- [ ] Restkorrekturen aus der Abnahme aufnehmen und die abschließende Freigabe für den
-  späteren Release terminieren.
+- [x] Abschließende Freigabe erteilt (2026-11-29).
 
 ### Zwischen Abnahme und Release
 
-- [ ] Abnahmekorrekturen auf Staging nachprüfen. Jeden relevanten Formularweg einschließlich
+- [x] Abnahmekorrekturen auf Staging nachprüfen (mit der Abnahme 2026-11-29). Jeden relevanten Formularweg einschließlich
   Bewertung, Suchauftrag, Handbuch, Downloads, Tippgeber und KI-Rückruf mit markierten Daten
   prüfen. Vor einem Versand an Immonations den Test mit dem Team abstimmen.
 - [x] Handbuch-Anhang auf Staging geprüft (2026-11-27): Handbuch-Anfrage WEB-70SZSPE0 kam mit
