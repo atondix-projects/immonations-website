@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { onOfficeImageLoader } from '@/lib/onoffice/image-loader'
 
 export function OnOfficeImage({
   src,
@@ -15,8 +16,7 @@ export function OnOfficeImage({
 }) {
   return (
     <Image
-      loader={({ src: source }) => source}
-      unoptimized
+      loader={onOfficeImageLoader}
       src={src}
       alt={alt}
       fill
