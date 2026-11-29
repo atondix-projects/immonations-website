@@ -95,6 +95,10 @@ const OLD_SITE_PAGES = [
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  // The shared Caddy edge compresses (encode zstd gzip). Next's own gzip would win, because
+  // Caddy skips responses that are already encoded. Merge only after the edge encodes —
+  // otherwise text responses go out uncompressed (runbook § 2).
+  compress: false,
   // Das Verkaufshandbuch hängt an der Handbuch-Bestätigung und liegt bewusst nicht in public/.
   outputFileTracingIncludes: { '/api/handbook': ['./content/handbook/**/*'] },
   // The root layout lives under `[locale]`, so unmatched URLs need `app/global-not-found.tsx`;
