@@ -3,8 +3,9 @@
  * als aktuelle Ausgabe oben, alle zusammen bilden „Das REVIER-Archiv“. Eine neue
  * Ausgabe kommt vorn in die Liste.
  *
- * Seiten liegen als WebP auf einer gemeinsamen Fläche von 2800 × 3928 px, damit das
- * Blätterbuch ein Seitenverhältnis behält. REVIER 02 kommt aus `assets/REVIER_02_Web.pdf`
+ * Seiten liegen als WebP auf einer gemeinsamen Fläche von 1600 × 2245 px, damit das
+ * Blätterbuch ein Seitenverhältnis behält (2026-11-29 von 2800 × 3928 verkleinert; das
+ * Blätterbuch zeigt höchstens 460 px Breite). REVIER 02 kommt aus `assets/REVIER_02_Web.pdf`
  * (A4, oben und unten je ~17 px beschnitten, siehe public-derivative-map.csv).
  *
  * Das Quartal steht nicht im Heft selbst; es kommt vom Kunden (13.11.2026:
@@ -29,7 +30,7 @@ function pagesOf(folder: string, count: number): readonly MagazinePage[] {
   }))
 }
 
-export const MAGAZINE_PAGE_SIZE = { width: 2800, height: 3928 } as const
+export const MAGAZINE_PAGE_SIZE = { width: 1600, height: 2245 } as const
 
 export const MAGAZINE_ISSUES: readonly [MagazineIssue, ...MagazineIssue[]] = [
   {
