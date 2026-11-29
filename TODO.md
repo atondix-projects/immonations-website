@@ -44,6 +44,11 @@ Server geprüft 2026-11-29 (AtondixSSH, nur lesend):
 - [x] **14-Tage-Frist für Server-Logs am gemeinsamen Caddy** (2026-11-29): Datei-Log mit
   Größenrotation, 13 Tage Sicherungen, täglicher Timer `caddy-log-retention`, alte json-Logs
   geleert. Details Runbook § 3. Erfüllt zugleich „Rotate the server/proxy access logs" unten.
+- [x] OpenRouter-Ausgabenlimit gesetzt; `ar@atondix.de` als getrenntes Audit-Postfach bestätigt
+  (Projektinhaber 2026-11-29).
+- [ ] Uptime-Monitor im Cockpit-Monitoring auf `https://www.immonationgmbh.de/api/health`
+  (Schlüsselwort `"configComplete":true`, 5 min, Alarm nach 2 Fehlschlägen) — richtet der
+  Projektinhaber ein (2026-11-29). Bis zur DNS-Umstellung zeigt `www` noch auf die Altseite.
 - [ ] Nach der DNS-Umstellung `NEXT_PUBLIC_SITE_URL=https://www.immonationgmbh.de` setzen (Runbook § 7).
 
 ### Beim Abnahmetermin auf Staging

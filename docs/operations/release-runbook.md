@@ -152,7 +152,7 @@ Abrechnung wird separat festgelegt.
 
 | Was | Wie | Wer reagiert |
 |---|---|---|
-| Erreichbarkeit | Uptime-Monitor (z. B. UptimeRobot, Hetzner-Monitoring) auf `https://www.immonationgmbh.de/api/health`, Intervall 5 min, Alarm bei 2 Fehlschlägen | technischer Betreuer (atondix) |
+| Erreichbarkeit | Uptime-Monitor im Cockpit-Monitoring auf `https://www.immonationgmbh.de/api/health`, Intervall 5 min, Alarm bei 2 Fehlschlägen | technischer Betreuer (atondix) |
 | Konfiguration | Derselbe Monitor mit Schlüsselwort-Prüfung auf `"configComplete":true` | technischer Betreuer |
 | Container | Docker-`HEALTHCHECK` (im `Dockerfile`) markiert den Container `unhealthy`; der Site-Service bzw. `restart: unless-stopped` startet neu | automatisch |
 | Formularfehler | Log-Zeilen `Lead failed`, `Lead rejected` und Ereignisse `website_lead` mit Status `failed` | technischer Betreuer, bei onOffice-Störung Rückmeldung an Immonation |
