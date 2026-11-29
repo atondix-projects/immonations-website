@@ -64,7 +64,7 @@ const PROPERTY_TYPE_ALT_KEYS: Partial<Record<string, 'landImageAlt'>> = {
  * Der Nachweis-Clip zur Sektion „Beurkundet, nicht behauptet“: die Ordner mit den
  * notariellen Abschriften im Zirndorfer Büro und das Einheften der jüngsten Seite.
  * Quelle ist das HEVC-Original aus `assets/notar verkaufsabschriften`, ausgeliefert
- * wird eine H.264-Fassung — HEVC spielt weder Firefox noch Chrome unter Linux ab.
+ * wird eine H.264-Fassung in 1280 × 720 — HEVC spielt weder Firefox noch Chrome unter Linux ab.
  *
  * Das Poster ist der Frame bei 3,6 s: der einzige Moment, in dem alle drei
  * Ordnerrücken zugleich lesbar sind, und damit der Beleg für die Kennzahl „3“.
@@ -73,8 +73,8 @@ const PROPERTY_TYPE_ALT_KEYS: Partial<Record<string, 'landImageAlt'>> = {
 const NOTARIAL_RECORDS_MEDIA = {
   src: '/videos/notary/notarial-records.mp4',
   poster: '/images/notary/notarial-records-poster.webp',
-  width: 1920,
-  height: 1080,
+  width: 1280,
+  height: 720,
   /** Der Clip hat Ton; die WebVTT-Spur steht noch aus. Eintrag hier genügt. */
   captions: undefined as readonly VideoCaptionTrack[] | undefined,
 } as const
