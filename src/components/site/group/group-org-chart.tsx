@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { useState } from 'react'
 import type { GroupCompany, GroupCompanyId } from '@/content/group-page'
 import { COMPANY_LOGOS } from '../home/company-logos'

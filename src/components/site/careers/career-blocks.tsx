@@ -1,3 +1,5 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import type { ReactNode } from 'react'
 import { ArrowUpRight, Check, Phone } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
@@ -5,7 +7,7 @@ import type { CatalogLocale } from '@/lib/routing/route-catalog'
 import type { JobId, JobRecord } from '@/lib/content/jobs'
 import { applicationPositions, INITIATIVE_POSITION } from '@/lib/careers/application-options'
 import type { PositionOption } from './application-form'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { CONTAINER, SectionHeader } from '@/components/site/home/section-shell'
 import { FILL_LAST_MD2_XL3, FILL_LAST_SM2_LG3 } from '@/components/site/templates/card-grid'
 import { cn } from '@/lib/utils'
@@ -114,7 +116,15 @@ export type ApplyLabels = {
  * Bewerbungsweg: Bewerbungsformular (als `children`) mit Telefon als Alternative. Der Anker
  * `#bewerbung` ist das Sprungziel der „Jetzt bewerben"-Links.
  */
-export function ApplyPanel({ labels, children }: { labels: ApplyLabels; children: ReactNode }) {
+export async function ApplyPanel({
+  labels,
+  children,
+}: {
+  labels: ApplyLabels
+  children: ReactNode
+}) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   return (
     <section id="bewerbung" className="bg-surface-dark scroll-mt-24 py-16 text-white md:py-20">
       <div className={cn(CONTAINER, 'grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]')}>
@@ -128,13 +138,13 @@ export function ApplyPanel({ labels, children }: { labels: ApplyLabels; children
           <p className="mt-4 max-w-[48ch] leading-[1.7] text-pretty text-neutral-300">
             {labels.text}
           </p>
-          <a
+          <ManagedAnchor
             href={`tel:${SITE.contact.phone.replace(/\s+/g, '')}`}
             className="mt-8 inline-flex min-h-12 items-center gap-2 border border-white/30 px-7 py-3 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
           >
             <Phone className="size-4" aria-hidden="true" />
             {labels.phoneLabel}: {SITE.contact.phoneDisplay}
-          </a>
+          </ManagedAnchor>
         </div>
         <div className="min-w-0">{children}</div>
       </div>

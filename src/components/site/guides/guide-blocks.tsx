@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
-import type { GuideBlock, GuideLocale } from '@/content/guides'
+import type { GuideBlock, GuideLocale } from '@/lib/content/cockpit/guides'
 import { cn } from '@/lib/utils'
 import { getPriceAtlasGroup } from '@/lib/content/price-atlas'
 import { RecordList } from '@/components/site/content/record-list'

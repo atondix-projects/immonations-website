@@ -1,3 +1,4 @@
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import { ArrowDown } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
@@ -97,13 +98,13 @@ export async function SocialTopPosts({ locale }: { locale: Locale }) {
           </p>
           {/* Auf die Kanalliste weiter unten, nicht auf eine einzelne Plattform —
               die Auswahl des Kanals gehört dem Besucher. */}
-          <a
+          <ManagedAnchor
             href="#folgen"
             className="text-brand-700 tap-area hover:text-brand-800 inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold transition-colors"
           >
             {t('allChannels')}
             <ArrowDown className="size-4" aria-hidden="true" />
-          </a>
+          </ManagedAnchor>
         </div>
       </div>
     </section>

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { handleChatLead } from '@/app/api/chat-lead/route'
+import { handleChatLead } from '@/app/api/chat-lead/handler'
 import type { OnOfficeProvider } from '@/lib/onoffice/types'
 
 vi.mock('@/lib/forms/spam-guard', () => ({ verifySpamToken: vi.fn().mockResolvedValue(true) }))

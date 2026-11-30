@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { useId, useState, type KeyboardEvent } from 'react'
 import { motion, useReducedMotion, type Transition } from 'motion/react'
 import { cn } from '@/lib/utils'

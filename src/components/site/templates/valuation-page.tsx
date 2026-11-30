@@ -1,5 +1,5 @@
 import { Suspense, type ComponentProps, type ReactNode } from 'react'
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { AnimatedNumber } from '@/components/site/animated-number'

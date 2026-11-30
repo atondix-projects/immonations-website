@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { useTranslations } from 'next-intl'
 import { ArrowLeft, ArrowRight, Images, Maximize2, X } from 'lucide-react'
 import {

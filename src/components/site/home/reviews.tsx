@@ -1,4 +1,5 @@
-import Image from 'next/image'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
+import Image from '@/components/site/managed-image'
 import { GuideLink } from '@/components/site/guides/guide-link'
 import { ArrowUpRight, BadgeCheck } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
@@ -121,7 +122,7 @@ export async function Reviews({ compact = false }: { compact?: boolean }) {
               />
               <p className="text-muted-foreground mt-4 text-sm">{headline.count}</p>
             </div>
-            <a
+            <ManagedAnchor
               href={GOOGLE_PROFILE}
               target="_blank"
               rel="noopener noreferrer"
@@ -140,7 +141,7 @@ export async function Reviews({ compact = false }: { compact?: boolean }) {
                 aria-hidden="true"
                 className="bg-brand-700 absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 transition-transform duration-500 ease-out group-hover/link:scale-x-100 motion-reduce:transition-none"
               />
-            </a>
+            </ManagedAnchor>
           </ScoreboardTile>
 
           <ScoreboardTile className="grid">
@@ -172,7 +173,7 @@ export async function Reviews({ compact = false }: { compact?: boolean }) {
           </ScoreboardTile>
 
           <ScoreboardTile className="bg-background hover:bg-brand-50 flex flex-col justify-between gap-6 p-6 transition-colors duration-300 sm:p-8 lg:max-w-[19.5rem]">
-            <a
+            <ManagedAnchor
               href={MAKLER_SIEGER_PROFILE}
               target="_blank"
               rel="noopener noreferrer"
@@ -207,7 +208,7 @@ export async function Reviews({ compact = false }: { compact?: boolean }) {
                   />
                 </span>
               </span>
-            </a>
+            </ManagedAnchor>
             <p className="text-muted-foreground text-xs leading-relaxed text-pretty">
               {t('sealNote')}
             </p>

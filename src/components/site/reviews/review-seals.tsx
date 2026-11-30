@@ -1,4 +1,5 @@
-import Image from 'next/image'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
+import Image from '@/components/site/managed-image'
 import { ArrowUpRight } from 'lucide-react'
 import {
   MAKLER_SIEGEL_HOME,
@@ -39,7 +40,7 @@ export function ReviewSeals({
         </p>
 
         <div className="border-border mt-12 grid gap-px overflow-hidden border bg-neutral-300 lg:grid-cols-[1.15fr_0.9fr_1fr]">
-          <a
+          <ManagedAnchor
             href={MAKLER_SIEGER_PROFILE}
             target="_blank"
             rel="noopener noreferrer"
@@ -63,9 +64,9 @@ export function ReviewSeals({
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </span>
             </div>
-          </a>
+          </ManagedAnchor>
 
-          <a
+          <ManagedAnchor
             href={MAKLER_SIEGEL_HOME}
             target="_blank"
             rel="noopener noreferrer"
@@ -88,9 +89,9 @@ export function ReviewSeals({
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </span>
             </div>
-          </a>
+          </ManagedAnchor>
 
-          <a
+          <ManagedAnchor
             href={PROVENEXPERT_SEAL.href}
             target="_blank"
             rel="noopener noreferrer"
@@ -115,7 +116,7 @@ export function ReviewSeals({
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </span>
             </div>
-          </a>
+          </ManagedAnchor>
         </div>
 
         <p className="text-muted-foreground mt-5 max-w-[72ch] text-xs leading-relaxed text-pretty">

@@ -1,5 +1,6 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { ArrowUpRight } from 'lucide-react'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -13,7 +14,7 @@ import { PageHero } from '@/components/site/templates/page-hero'
 import { CtaBand } from '@/components/site/templates/cta-band'
 import { FaqSection, type FaqItem } from '@/components/site/templates/faq-section'
 import { AboutHistory, AboutPlace, AboutProof } from '@/components/site/about/about-story-sections'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { localizePath } from '@/lib/seo/routes'
 import { Link } from '@/i18n/navigation'
 import { TrademarkCertificate } from '@/components/site/trademark-certificate'
@@ -21,7 +22,7 @@ import { Awards } from '@/components/site/home/awards'
 import { KleeblattSealBox } from '@/components/site/kleeblatt/kleeblatt-seal-box'
 import { FOUNDER } from '@/lib/content/founder'
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 type ValueItem = {
   title: string
@@ -57,6 +58,8 @@ export async function generateMetadata({
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
@@ -91,7 +94,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             { name: nav('home'), url: `${SITE.url}/${locale}` },
             { name: nav('about'), url: `${SITE.url}/${locale}${path}` },
           ]),
-          organization({ locale, url: SITE.url, name: SITE.legalName }),
+          organization({ site: SITE, locale, url: SITE.url, name: SITE.legalName }),
           faqPage(faqItems),
         ]}
       />

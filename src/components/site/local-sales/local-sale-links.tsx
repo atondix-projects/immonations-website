@@ -11,7 +11,7 @@ import {
 } from '@/content/local-sales'
 import { Link } from '@/i18n/navigation'
 import type { StaticPathname } from '@/i18n/pathnames'
-import { listLocations } from '@/lib/content/locations'
+import { listLocations } from '@/lib/content/cockpit/locations'
 import { PUBLISHED_LOCAL_SALES } from '@/lib/routing/route-catalog'
 import { cn } from '@/lib/utils'
 
@@ -101,7 +101,7 @@ export async function LocalSaleTypeLinks({
  * Stadt-Hubs (`/standorte/<stadt>`) als Linkleiste — für Leitfäden ohne eigene lokale
  * Verkaufsseiten, etwa Mehrfamilienhaus (Kundenbrief 17.11.2026, TASK-16).
  */
-export function LocationHubLinks({
+export async function LocationHubLinks({
   locale,
   label,
   className,
@@ -114,7 +114,7 @@ export function LocationHubLinks({
     <LinkList
       label={label}
       className={className}
-      links={listLocations(locale).map((location) => ({
+      links={(await listLocations(locale)).map((location) => ({
         key: location.slug,
         href: { pathname: '/locations/[slug]', params: { slug: location.slug } },
         text: LOCAL_SALE_CITY_NAMES[location.slug as LocalSaleCity]?.[locale] ?? location.name,

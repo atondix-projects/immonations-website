@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { useRef, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
 import { MAGAZINE_ISSUES, type MagazineIssue } from '@/lib/content/magazine'

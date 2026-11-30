@@ -1,3 +1,4 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -9,7 +10,7 @@ import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
 import { JsonLd } from '@/components/site/json-ld'
 import { breadcrumbList } from '@/lib/seo/jsonld'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { JOBS, type JobCopy } from '@/lib/content/jobs'
 import { PageHero } from '@/components/site/templates/page-hero'
 import { CtaBand } from '@/components/site/templates/cta-band'
@@ -24,7 +25,7 @@ import {
 } from '@/components/site/careers/career-blocks'
 import { ApplicationForm } from '@/components/site/careers/application-form'
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -52,6 +53,8 @@ export async function generateMetadata({
 }
 
 export default async function CareersPage({ params }: { params: Promise<{ locale: string }> }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)

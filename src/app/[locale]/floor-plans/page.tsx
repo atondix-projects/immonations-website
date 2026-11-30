@@ -1,5 +1,6 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { ArrowUpRight, Check, Ruler, X } from 'lucide-react'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -19,7 +20,7 @@ import {
 } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { cn } from '@/lib/utils'
 
 type TitledItem = { title: string; text: string }
@@ -31,7 +32,7 @@ const PLAN_MEDIA = {
   rejected: '/images/engineering/floor-plan-not-bank-ready.jpg',
 } as const
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -149,6 +150,8 @@ function PlanCard({
 }
 
 export default async function FloorPlansPage({ params }: { params: Promise<{ locale: string }> }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)

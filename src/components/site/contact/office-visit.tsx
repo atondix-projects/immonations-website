@@ -1,11 +1,11 @@
+import { getManagedOfficeRows } from '@/lib/content/cockpit/office-hours'
+import { getManagedTree } from '@/lib/content/cockpit/server'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import { Clock, MapPin, Navigation, Phone } from 'lucide-react'
-import { getTranslations } from 'next-intl/server'
-import { SITE } from '@/lib/seo/site'
+import { getLocale, getTranslations } from 'next-intl/server'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 
 type OfficeHourRow = { days: string; time: string; closed?: boolean }
-
-const DESTINATION = `${SITE.address.streetAddress}, ${SITE.address.postalCode} ${SITE.address.addressLocality}`
-const MAPS_DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(DESTINATION)}`
 
 const EYEBROW = 'text-brand-700 text-[11px] font-semibold tracking-[0.22em] uppercase md:text-xs'
 const PANEL_LABEL = 'text-[11px] font-semibold tracking-[0.18em] text-neutral-600 uppercase'
@@ -15,8 +15,12 @@ const PANEL_LABEL = 'text-[11px] font-semibold tracking-[0.18em] text-neutral-60
  * purpose — hours are a primary AEO fact and must sit in the DOM as plain text.
  */
 export async function OfficeVisit() {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+  const DESTINATION = `${SITE.address.streetAddress}, ${SITE.address.postalCode} ${SITE.address.addressLocality}`
+  const MAPS_DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(DESTINATION)}`
+
   const t = await getTranslations('ContactPage.office')
-  const rows = t.raw('hours') as OfficeHourRow[]
+  const rows = await getManagedOfficeRows(await getLocale(), t.raw('hours') as OfficeHourRow[])
   const addressLines = t.raw('addressLines') as string[]
 
   return (
@@ -44,7 +48,7 @@ export async function OfficeVisit() {
               </span>
             ))}
           </address>
-          <a
+          <ManagedAnchor
             href={MAPS_DIRECTIONS}
             target="_blank"
             rel="noopener noreferrer"
@@ -52,7 +56,7 @@ export async function OfficeVisit() {
           >
             <Navigation className="size-4" strokeWidth={1.75} aria-hidden="true" />
             {t('routeCta')}
-          </a>
+          </ManagedAnchor>
         </div>
 
         <div className="border-border bg-neutral-0 border p-7 md:p-8">
@@ -94,14 +98,14 @@ export async function OfficeVisit() {
               {t('appointmentText')}
             </p>
           </div>
-          <a
+          <ManagedAnchor
             href={`tel:${SITE.contact.phone.replaceAll(' ', '')}`}
             aria-label={`${t('appointmentCtaLabel')}: ${SITE.contact.phoneDisplay}`}
             className="bg-brand-600 hover:bg-brand-700 inline-flex min-h-12 w-fit items-center gap-2 px-6 py-3 text-sm font-semibold text-white transition-colors active:translate-y-px"
           >
             <Phone className="size-4" strokeWidth={1.75} aria-hidden="true" />
             {SITE.contact.phoneDisplay}
-          </a>
+          </ManagedAnchor>
         </div>
       </div>
     </div>

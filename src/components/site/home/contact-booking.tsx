@@ -1,11 +1,15 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import { getTranslations } from 'next-intl/server'
 import { CalendarCheck, Mail, MapPin, Phone } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { cn } from '@/lib/utils'
 import { CONTAINER, EYEBROW, SECTION_TITLE } from './section-shell'
 
 export async function ContactBooking({ embedded = false }: { embedded?: boolean }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const t = await getTranslations('Home.contactBooking')
   const phoneHref = `tel:${SITE.contact.phone.replace(/\s/g, '')}`
 
@@ -44,12 +48,12 @@ export async function ContactBooking({ embedded = false }: { embedded?: boolean 
               <div className="flex flex-col">
                 <span className="text-[13px] text-neutral-600">{row.label}</span>
                 {row.href ? (
-                  <a
+                  <ManagedAnchor
                     href={row.href}
                     className="hover:text-primary text-[17px] font-semibold transition-colors"
                   >
                     {row.value}
-                  </a>
+                  </ManagedAnchor>
                 ) : (
                   <span className="text-[17px] font-semibold">{row.value}</span>
                 )}

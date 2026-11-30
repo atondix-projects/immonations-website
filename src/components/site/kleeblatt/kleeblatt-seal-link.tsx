@@ -1,4 +1,5 @@
-import Image from 'next/image'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
+import Image from '@/components/site/managed-image'
 import { KLEEBLATT_SEAL } from '@/lib/content/kleeblatt-seal'
 import { cn } from '@/lib/utils'
 
@@ -21,7 +22,7 @@ export function KleeblattSealLink({
   tabIndex?: number
 }) {
   return (
-    <a
+    <ManagedAnchor
       href={KLEEBLATT_SEAL.url}
       target="_blank"
       rel="noopener noreferrer"
@@ -42,6 +43,6 @@ export function KleeblattSealLink({
         draggable={false}
         className={cn('h-14 w-auto select-none', imageClassName)}
       />
-    </a>
+    </ManagedAnchor>
   )
 }

@@ -1,3 +1,4 @@
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import { ArrowUpRight } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
@@ -33,7 +34,7 @@ export async function SocialChannelRow({ locale }: { locale: Locale }) {
         <ul className="border-border mt-12 grid gap-px border bg-neutral-900/10 sm:grid-cols-2 lg:grid-cols-4">
           {channels.map((channel) => (
             <li key={channel.platform} className="bg-background">
-              <a
+              <ManagedAnchor
                 href={channel.url}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -52,7 +53,7 @@ export async function SocialChannelRow({ locale }: { locale: Locale }) {
                 <span className="text-muted-foreground mt-4 text-[15px] leading-[1.7]">
                   {channel.purpose}
                 </span>
-              </a>
+              </ManagedAnchor>
             </li>
           ))}
         </ul>

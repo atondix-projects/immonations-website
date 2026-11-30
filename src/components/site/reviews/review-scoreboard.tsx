@@ -1,4 +1,5 @@
-import Image from 'next/image'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
+import Image from '@/components/site/managed-image'
 import { ArrowUpRight } from 'lucide-react'
 import { AnimatedNumber } from '@/components/site/animated-number'
 import {
@@ -61,7 +62,7 @@ export function ReviewScoreboard({
           <RatingStars rating={ratingValue} label={`${headline.rating} ${ratingSuffix}`} />
           <p className="text-muted-foreground mt-4 text-sm">{headline.count}</p>
         </div>
-        <a
+        <ManagedAnchor
           href={GOOGLE_PROFILE}
           target="_blank"
           rel="noopener noreferrer"
@@ -77,7 +78,7 @@ export function ReviewScoreboard({
             aria-hidden="true"
             className="bg-brand-700 absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 transition-transform duration-500 ease-out group-hover/link:scale-x-100 motion-reduce:transition-none"
           />
-        </a>
+        </ManagedAnchor>
       </ScoreboardTile>
 
       <ScoreboardTile className="grid">
@@ -119,7 +120,7 @@ export function ReviewScoreboard({
         <div className="relative flex flex-col gap-5">
           <p className="text-sm leading-relaxed text-pretty text-white/75">{claimText}</p>
           {seal ? (
-            <a
+            <ManagedAnchor
               href={MAKLER_SIEGER_PROFILE}
               target="_blank"
               rel="noopener noreferrer"
@@ -149,7 +150,7 @@ export function ReviewScoreboard({
                   />
                 </span>
               </span>
-            </a>
+            </ManagedAnchor>
           ) : null}
         </div>
       </ScoreboardTile>

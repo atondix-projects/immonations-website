@@ -1,3 +1,7 @@
+import { COPY } from '@/content/managed-inline/tsv'
+import { getManagedTree } from '@/lib/content/cockpit/server'
+import { ManagedPlainImage } from '@/components/site/managed-plain-image'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import { ArrowUpRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { videoObjectFor } from '@/lib/content/video-metadata'
@@ -30,62 +34,9 @@ import {
  * Video. Beide doppelt zu zeigen, hätte die Seite nur verwässert.
  */
 
-const COPY = {
-  de: {
-    eyebrow: 'Leichtathletik TSV Zirndorf',
-    title: 'Wir stehen hinter dem TSV Zirndorf',
-    lede: 'Seit Dezember 2025 gehört die Immonation GmbH zu den Partnern der Leichtathletikabteilung des TSV Zirndorf. Geschäftsführer Erman Karabacak ist persönlich Athletensponsor von Eni Kuske und Amelie Giese — und weil Spitzenleistung einen starken Unterbau braucht, fließt zusätzlich eine Zuwendung in die Nachwuchsarbeit. Bekannt gegeben hat die Partnerschaft der Verein selbst.',
-    factsLabel: 'Die Partnerschaft auf einen Blick',
-    facts: [
-      { term: 'Seit', detail: 'Dezember 2025, bekannt gegeben vom Verein am 14. Dezember' },
-      { term: 'Partner', detail: 'Leichtathletikabteilung des TSV Zirndorf' },
-      // `detail` wird aus TSV_ATHLETES erzeugt — siehe `athleteDetail` unten.
-      { term: 'Athletensponsoring', detail: '' },
-      { term: 'Wofür', detail: 'Training, Wettkampfreisen, Equipment und die Nachwuchsarbeit' },
-    ],
-    quoteLabel: 'Warum wir das machen',
-    quoteFootnote:
-      'Zur Höhe der Unterstützung haben beide Seiten Stillschweigen vereinbart — deshalb steht hier keine Summe.',
-    videoLabel: 'Der Sponsoringfilm',
-    videoLede:
-      'Eni Kuske, Amelie Giese und die Unterzeichnung der Vereinbarung mit dem TSV Zirndorf — 37 Sekunden, von Immonation produziert.',
-    imagesLabel: 'Die Athletinnen und ihre Bilanz',
-    imagesNote:
-      'Die Autogrammkarten hat Immonation für den Verein produziert; sie tragen die Marke sichtbar. Die Erfolgskarten geben den Stand von Juli 2026 wieder. Für alle Aufnahmen liegen Veröffentlichungsfreigaben vor.',
-    sourceLabel: 'Bekanntgabe des TSV Zirndorf im Original lesen',
-    articleLabel: 'Ausführlicher Beitrag im Magazin',
-  },
-  en: {
-    eyebrow: 'TSV Zirndorf athletics',
-    title: 'We back TSV Zirndorf',
-    lede: 'Since December 2025 Immonation GmbH has been one of the partners of the athletics division at TSV Zirndorf. Managing Director Erman Karabacak personally sponsors Eni Kuske and Amelie Giese — and because top performance needs a strong base beneath it, a further contribution goes to the youth programme. The partnership was announced by the club itself.',
-    factsLabel: 'The partnership at a glance',
-    facts: [
-      { term: 'Since', detail: 'December 2025, announced by the club on 14 December' },
-      { term: 'Partner', detail: 'Athletics division of TSV Zirndorf' },
-      { term: 'Athlete sponsorship', detail: '' },
-      {
-        term: 'What it funds',
-        detail: 'Training, travel to competitions, equipment, and the youth programme',
-      },
-    ],
-    quoteLabel: 'Why we do it',
-    quoteFootnote:
-      'Both sides agreed to keep the size of the support confidential, so no figure appears here.',
-    videoLabel: 'The sponsorship film',
-    videoLede:
-      'Eni Kuske, Amelie Giese, and the signing of the agreement with TSV Zirndorf — 37 seconds, produced by Immonation.',
-    imagesLabel: 'The athletes and their record',
-    imagesNote:
-      'The autograph cards were produced by Immonation for the club and carry the brand visibly. The results cards show the standings as of July 2026. Publication releases are in place for all of this footage.',
-    sourceLabel: 'Read the original announcement by TSV Zirndorf',
-    articleLabel: 'Full account in the magazine',
-  },
-} as const
-
 /** `children`: Ergänzung am Ende des TSV-Blocks, z. B. der Kasten zur Sportförderung in Fürth. */
 export async function TsvZirndorf({ locale, children }: { locale: Locale; children?: ReactNode }) {
-  const copy = COPY[locale]
+  const copy = await getManagedTree('inline_tsv', locale, COPY[locale])
   const tVideo = await getTranslations('VideoDialog')
   const t = await getTranslations('BlogPost')
 
@@ -162,7 +113,7 @@ export async function TsvZirndorf({ locale, children }: { locale: Locale; childr
             </p>
 
             <div className="mt-auto flex flex-col gap-4 pt-8">
-              <a
+              <ManagedAnchor
                 href={TSV_SOURCE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -170,7 +121,7 @@ export async function TsvZirndorf({ locale, children }: { locale: Locale; childr
               >
                 {copy.sourceLabel}
                 <ArrowUpRight className="size-4" aria-hidden="true" />
-              </a>
+              </ManagedAnchor>
               <Link
                 href={{ pathname: '/blog/[slug]', params: { slug: TSV_ARTICLE_SLUG[locale] } }}
                 className="text-brand-700 tap-area inline-flex items-center gap-2 text-sm font-semibold"
@@ -222,10 +173,10 @@ export async function TsvZirndorf({ locale, children }: { locale: Locale; childr
           {TSV_PUBLISHABLE_IMAGES.map((image) => (
             <li key={image.src}>
               <figure>
-                {/* Plain <img>: statisches Kartenmaterial ohne LCP-Rolle, und der
+                {/* Plain <ManagedPlainImage>: statisches Kartenmaterial ohne LCP-Rolle, und der
                     Datensatz trägt die echten Maße für die CLS-Reserve. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                {}
+                <ManagedPlainImage
                   src={image.src}
                   alt={image.alt[locale]}
                   width={image.width}

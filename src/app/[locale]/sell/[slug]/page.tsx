@@ -1,3 +1,4 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import type { Metadata } from 'next'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { hasLocale } from 'next-intl'
@@ -23,17 +24,17 @@ import {
   getSellerGuideAlternates,
   getSellerGuideFaqPageKey,
   listAllSellerGuides,
-} from '@/lib/content/seller-guides'
-import { listReferencesForSellerGuide } from '@/lib/content/references'
+} from '@/lib/content/cockpit/seller-guides'
+import { listReferencesForSellerGuide } from '@/lib/content/cockpit/references'
 import { listSellerGuideShowcaseSlides } from '@/lib/content/seller-guide-showcases'
 import { storyForSellerGuide } from '@/lib/content/testimonials'
-import { selectFaqsForPage, toFaqSectionItems } from '@/lib/content/faqs'
+import { selectFaqsForPage, toFaqSectionItems } from '@/lib/content/cockpit/faqs'
 import { breadcrumbList, faqPage, service } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 export function generateStaticParams() {
   return listAllSellerGuides().map(({ locale, slug }) => ({ locale, slug }))
@@ -53,7 +54,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
-  const guide = getSellerGuide(locale, slug)
+  const guide = await getSellerGuide(locale, slug)
   if (!guide) notFound()
 
   const alternates = getSellerGuideAlternates(guide)
@@ -81,11 +82,13 @@ export default async function SellerGuidePage({
 }: {
   params: Promise<{ locale: string; slug: string }>
 }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale, slug } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
 
-  const guide = getSellerGuide(locale, slug)
+  const guide = await getSellerGuide(locale, slug)
   if (!guide) notFound()
 
   const nav = await getTranslations('Nav')
@@ -93,11 +96,13 @@ export default async function SellerGuidePage({
   const faqT = await getTranslations('FaqPage')
   const detailPath = localizePath('/sell/[slug]', locale).replace('[slug]', slug)
   const url = `${SITE.url}/${locale}${detailPath}`
-  const faqItems = toFaqSectionItems(selectFaqsForPage(locale, getSellerGuideFaqPageKey(guide)))
+  const faqItems = toFaqSectionItems(
+    await selectFaqsForPage(locale, getSellerGuideFaqPageKey(guide)),
+  )
   // Passende Verkaufsgeschichte zur Objektart; für Mehrfamilienhaus
   // liegt keine vor, dort bleibt die Sektion aus.
   const storyId = storyForSellerGuide(guide.translationKey)
-  const references = listReferencesForSellerGuide(guide.translationKey)
+  const references = await listReferencesForSellerGuide(guide.translationKey)
   const showcaseSlides = listSellerGuideShowcaseSlides(guide.translationKey, locale)
   const isLandGuide = guide.translationKey === 'sell-land'
   const localSaleType = LOCAL_SALE_TYPE_FOR_GUIDE[guide.translationKey]

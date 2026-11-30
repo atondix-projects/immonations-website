@@ -1,3 +1,4 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -12,14 +13,14 @@ import {
   type ValuationStep,
 } from '@/components/site/templates/valuation-page'
 import { routing } from '@/i18n/routing'
-import { selectFaqsForPage, toFaqSectionItems } from '@/lib/content/faqs'
-import { listReferencesByPropertyType } from '@/lib/content/references'
+import { selectFaqsForPage, toFaqSectionItems } from '@/lib/content/cockpit/faqs'
+import { listReferencesByPropertyType } from '@/lib/content/cockpit/references'
 import { breadcrumbList, faqPage, service } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -51,6 +52,8 @@ export default async function PropertyValuationPage({
 }: {
   params: Promise<{ locale: string }>
 }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
@@ -62,7 +65,7 @@ export default async function PropertyValuationPage({
   const stepsRaw = t.raw('steps.items') as Array<{ title: string; text: string }>
   const steps: ValuationStep[] = stepsRaw.map(({ title, text }) => ({ title, text }))
   const stats = t.raw('stats') as ValuationStat[]
-  const faqItems = toFaqSectionItems(selectFaqsForPage(locale, 'property-valuation'))
+  const faqItems = toFaqSectionItems(await selectFaqsForPage(locale, 'property-valuation'))
   const publicPath = localizePath('/property-valuation', locale)
   const url = `${SITE.url}/${locale}${publicPath}`
   const referencesT = await getTranslations('ReferencesPage')
@@ -107,8 +110,8 @@ export default async function PropertyValuationPage({
       />
       <ReferenceProofRail
         references={[
-          ...listReferencesByPropertyType('house'),
-          ...listReferencesByPropertyType('apartment'),
+          ...(await listReferencesByPropertyType('house')),
+          ...(await listReferencesByPropertyType('apartment')),
         ]}
         locale={locale}
         eyebrow={referencesT('gallery.eyebrow')}

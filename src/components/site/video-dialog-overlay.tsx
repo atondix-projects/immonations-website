@@ -1,4 +1,5 @@
 'use client'
+import { ManagedVideo, ManagedSource } from '@/components/site/managed-video'
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { X } from 'lucide-react'
@@ -209,7 +210,7 @@ export function VideoDialogOverlay({
             }
             className="group/player relative flex max-h-full max-w-full flex-col items-center justify-center"
           >
-            <video
+            <ManagedVideo
               className="block h-auto max-h-[82dvh] w-auto max-w-full bg-black object-contain group-has-[details[open]]/player:max-h-[62dvh]"
               controls
               autoPlay
@@ -220,7 +221,7 @@ export function VideoDialogOverlay({
               height={height}
               aria-label={title}
             >
-              <source src={src} type="video/mp4" />
+              <ManagedSource src={src} type="video/mp4" />
               {captions?.map((track) => (
                 <track
                   key={`${track.srcLang}-${track.src}`}
@@ -232,7 +233,7 @@ export function VideoDialogOverlay({
                 />
               ))}
               {fallback}
-            </video>
+            </ManagedVideo>
 
             {transcriptTrack || (transcript && labels.transcript) ? (
               <VideoTranscript

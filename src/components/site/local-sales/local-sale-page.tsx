@@ -1,4 +1,6 @@
-import Image from 'next/image'
+import { getManagedTree } from '@/lib/content/cockpit/server'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
+import Image from '@/components/site/managed-image'
 import { ArrowRight } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import { JsonLd } from '@/components/site/json-ld'
@@ -12,12 +14,12 @@ import {
   type LandValueRow,
   type LocalSaleData,
 } from '@/lib/content/local-sales'
-import { referenceImage } from '@/lib/content/references'
+import { referenceImage } from '@/lib/content/cockpit/references'
 import { DistrictPriceList } from './district-price-list'
 import { LocalSaleLinks, LocalSaleTypeLinks } from './local-sale-links'
 import { getRouteById } from '@/lib/routing/route-catalog'
 import { breadcrumbList, faqPage, service } from '@/lib/seo/jsonld'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { externalLinkProps } from '@/lib/links'
 import { cn } from '@/lib/utils'
 import { cardGridColumns, cardGridSpan } from '../templates/card-grid'
@@ -68,6 +70,8 @@ export async function LocalSalePage({
   page: LocalSalePageRecord
   locale: LocalSaleLocale
 }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const t = await getTranslations('LocalSalePage')
   const tLand = await getTranslations('LandValuePage')
   const data = buildLocalSaleData(page, locale, tLand.raw('values.rows') as LandValueRow[])
@@ -208,13 +212,13 @@ export async function LocalSalePage({
                     timeZone: 'UTC',
                   }).format(new Date(estimate.asOf)),
                   link: (chunks) => (
-                    <a
+                    <ManagedAnchor
                       href={estimate.sourceUrl}
                       {...externalLinkProps(estimate.sourceUrl)}
                       className="underline underline-offset-2"
                     >
                       {chunks}
-                    </a>
+                    </ManagedAnchor>
                   ),
                 })}
               </p>

@@ -20,7 +20,7 @@ export function createPrototypePage(
     const { locale } = await params
     if (!hasLocale(routing.locales, locale)) notFound()
     setRequestLocale(locale)
-    const { content, routeRecord } = getCatalogPageData(id, locale)
+    const { content, routeRecord } = await getCatalogPageData(id, locale)
 
     return (
       <PrototypePageShell

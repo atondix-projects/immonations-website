@@ -1,3 +1,6 @@
+import { getManagedOpeningHours } from '@/lib/content/cockpit/office-hours'
+import { getManagedTree } from '@/lib/content/cockpit/server'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import type { Metadata } from 'next'
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
 import { hasLocale } from 'next-intl'
@@ -14,14 +17,14 @@ import { TestimonialSpotlight } from '@/components/site/testimonial-spotlight'
 import { ReferenceProofRail } from '@/components/site/references/reference-proof-rail'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
-import { selectFaqsForPage, toFaqSectionItems } from '@/lib/content/faqs'
-import { listReferencesByCity } from '@/lib/content/references'
-import { breadcrumbList, faqPage, localBusiness, OFFICE_OPENING_HOURS } from '@/lib/seo/jsonld'
+import { selectFaqsForPage, toFaqSectionItems } from '@/lib/content/cockpit/faqs'
+import { listReferencesByCity } from '@/lib/content/cockpit/references'
+import { breadcrumbList, faqPage, localBusiness } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 type ContactStep = {
   title: string
@@ -55,6 +58,8 @@ export async function generateMetadata({
 }
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
@@ -62,7 +67,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const t = await getTranslations('ContactPage')
   const nav = await getTranslations('Nav')
   const steps = t.raw('steps.items') as ContactStep[]
-  const faqItems = toFaqSectionItems(selectFaqsForPage(locale, 'contact'))
+  const faqItems = toFaqSectionItems(await selectFaqsForPage(locale, 'contact'))
   const pageUrl = `${SITE.url}/${locale}${localizePath('/contact', locale)}`
   const referencesT = await getTranslations('ReferencesPage')
 
@@ -96,12 +101,13 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             { name: nav('contact'), url: pageUrl },
           ]),
           localBusiness({
+            site: SITE,
             locale,
             name: SITE.legalName,
             address: SITE.address,
             telephone: SITE.contact.phone,
             email: SITE.contact.email,
-            openingHours: OFFICE_OPENING_HOURS,
+            openingHours: await getManagedOpeningHours(),
           }),
           faqPage(faqItems),
         ]}
@@ -138,12 +144,12 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               return (
                 <li key={channel.key} className={index > 0 ? 'md:pl-8 lg:pl-10' : ''}>
                   {channel.href ? (
-                    <a
+                    <ManagedAnchor
                       href={channel.href}
                       className="hover:bg-muted/50 flex h-full items-start gap-4 py-7 transition-colors md:py-9 md:pr-8"
                     >
                       {body}
-                    </a>
+                    </ManagedAnchor>
                   ) : (
                     <div className="flex h-full items-start gap-4 py-7 md:py-9 md:pr-8">{body}</div>
                   )}
@@ -211,7 +217,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       <TestimonialSpotlight id="viktor-emter" className="bg-background" />
 
       <ReferenceProofRail
-        references={listReferencesByCity('zirndorf')}
+        references={await listReferencesByCity('zirndorf')}
         locale={locale}
         eyebrow={referencesT('gallery.eyebrow')}
         title={referencesT('proof.title')}

@@ -1,3 +1,4 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import type { Metadata } from 'next'
 import { Check } from 'lucide-react'
 import { hasLocale } from 'next-intl'
@@ -14,17 +15,17 @@ import { TestimonialSpotlight } from '@/components/site/testimonial-spotlight'
 import { LocalSaleLinks } from '@/components/site/local-sales/local-sale-links'
 import { ReferenceContextSection } from '@/components/site/references/reference-context-section'
 import { routing } from '@/i18n/routing'
-import { getLocation, listAllLocations } from '@/lib/content/locations'
-import { listLocalizedReferences, listReferencesByCity } from '@/lib/content/references'
+import { getLocation, listAllLocations } from '@/lib/content/cockpit/locations'
+import { listLocalizedReferences, listReferencesByCity } from '@/lib/content/cockpit/references'
 import { listSoldVideosByLocation } from '@/lib/content/sold-videos'
 import { listHandoverPolaroidsByLocation } from '@/lib/content/handover-polaroids'
 import { storyForLocation } from '@/lib/content/testimonials'
 import { breadcrumbList, faqPage, itemList, service } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 export function generateStaticParams() {
   return listAllLocations().map(({ locale, slug }) => ({ locale, slug }))
@@ -37,7 +38,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
-  const location = getLocation(locale, slug)
+  const location = await getLocation(locale, slug)
   if (!location) notFound()
 
   return buildMetadata({
@@ -57,10 +58,12 @@ export default async function LocationPage({
 }: {
   params: Promise<{ locale: string; slug: string }>
 }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale, slug } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
-  const location = getLocation(locale, slug)
+  const location = await getLocation(locale, slug)
   if (!location) notFound()
 
   const nav = await getTranslations('Nav')
@@ -69,8 +72,8 @@ export default async function LocationPage({
   const soldVideos = listSoldVideosByLocation(slug)
   const handoverT = await getTranslations('HandoverPolaroids')
   const handoverPolaroids = listHandoverPolaroidsByLocation(slug)
-  const referenceRecords = listReferencesByCity(slug)
-  const referenceItems = listLocalizedReferences(locale).filter((item) =>
+  const referenceRecords = await listReferencesByCity(slug)
+  const referenceItems = (await listLocalizedReferences(locale)).filter((item) =>
     referenceRecords.some((record) => record.id === item.id),
   )
   // Verkaufsgeschichte aus genau dieser Stadt; zu Fürth liegt bisher keine

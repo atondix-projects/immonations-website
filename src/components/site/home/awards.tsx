@@ -1,4 +1,5 @@
-import Image from 'next/image'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
+import Image from '@/components/site/managed-image'
 import { ArrowUpRight } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import { cn } from '@/lib/utils'
@@ -115,7 +116,7 @@ function AwardCard({
 
   if (media.href) {
     return (
-      <a
+      <ManagedAnchor
         href={media.href}
         target="_blank"
         rel="noopener noreferrer"
@@ -125,7 +126,7 @@ function AwardCard({
         )}
       >
         {content}
-      </a>
+      </ManagedAnchor>
     )
   }
 

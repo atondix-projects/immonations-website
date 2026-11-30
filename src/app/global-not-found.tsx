@@ -1,3 +1,4 @@
+import { ManagedPlainImage } from '@/components/site/managed-plain-image'
 import type { Metadata } from 'next'
 import { ArrowRight } from 'lucide-react'
 // Plain next/link on purpose: this page renders outside next-intl, so the typed
@@ -40,8 +41,8 @@ export default function GlobalNotFound() {
         <main className="flex flex-1 items-center py-16 sm:py-24">
           <div className="mx-auto w-full max-w-[880px] px-5 sm:px-7">
             <Link href="/de" className="inline-block">
-              {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, no layout shift */}
-              <img
+              {}
+              <ManagedPlainImage
                 src="/brand/immonation-logo.svg"
                 alt="Immonation GmbH"
                 width={180}

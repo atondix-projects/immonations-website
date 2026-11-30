@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
-import { getAppointmentPageCopy } from '@/content/appointment-page'
+import { getAppointmentPageCopy } from '@/lib/content/cockpit/copy'
 import { routing } from '@/i18n/routing'
 import { getCatalogPageData } from '@/lib/content/catalog-page-route'
 import {
@@ -19,8 +19,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
-  const { routeRecord } = getCatalogPageData('appointment', locale)
-  const copy = getAppointmentPageCopy(locale)
+  const { routeRecord } = await getCatalogPageData('appointment', locale)
+  const copy = await getAppointmentPageCopy(locale)
 
   return buildMetadata({
     locale,

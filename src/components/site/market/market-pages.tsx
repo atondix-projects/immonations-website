@@ -13,7 +13,7 @@ import {
   getMarketOverviewCopy,
   MARKET_CITIES,
   type MarketCard,
-} from '@/lib/content/market-insights'
+} from '@/lib/content/cockpit/market-insights'
 import { DataProvenance } from '../data-provenance'
 import { CtaBand } from '../templates/cta-band'
 import { FaqSection } from '../templates/faq-section'
@@ -35,8 +35,8 @@ const PRIMARY_BUTTON =
 const SECONDARY_BUTTON =
   'border-border hover:border-brand-600 bg-background inline-flex min-h-12 items-center gap-2 border px-6 py-3 text-sm font-semibold transition-[border-color,transform] active:translate-y-px'
 
-export function MarketOverviewPage({ locale }: { locale: Locale }) {
-  const copy = getMarketOverviewCopy(locale)
+export async function MarketOverviewPage({ locale }: { locale: Locale }) {
+  const copy = await getMarketOverviewCopy(locale)
   const labels = copy.labels
 
   return (
@@ -311,8 +311,8 @@ function SectionHeading({
   )
 }
 
-function MarketGlance({ locale }: { locale: Locale }) {
-  const { charts } = getMarketDataCopy(locale)
+async function MarketGlance({ locale }: { locale: Locale }) {
+  const { charts } = await getMarketDataCopy(locale)
   const glance = getMarketDataGlance()
   const items = [
     { label: charts.glanceCities, value: String(glance.cityCount) },
@@ -350,8 +350,8 @@ function MarketGlance({ locale }: { locale: Locale }) {
   )
 }
 
-export function MarketDataPage({ locale }: { locale: Locale }) {
-  const copy = getMarketDataCopy(locale)
+export async function MarketDataPage({ locale }: { locale: Locale }) {
+  const copy = await getMarketDataCopy(locale)
   const comparison = getHousingComparison()
   const { labels, charts } = copy
   const pairedFactors = copy.factors.cards.slice(0, 2)

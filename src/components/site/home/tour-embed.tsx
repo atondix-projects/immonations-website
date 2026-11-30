@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useState } from 'react'
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { ScanLine } from 'lucide-react'
 import { useExternalMediaConsent } from '@/components/site/consent/use-consent'
 import { TourOverlay, type TourOverlayLabels } from '@/components/site/home/tour-overlay'

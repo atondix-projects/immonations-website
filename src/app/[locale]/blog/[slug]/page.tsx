@@ -1,3 +1,7 @@
+import { getManagedTree, getManagedState } from '@/lib/content/cockpit/server'
+import { ManagedPlainImage } from '@/components/site/managed-plain-image'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
+import { prepareArticleHtml } from '@/lib/content/cockpit/article-html'
 import type { Metadata } from 'next'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { hasLocale } from 'next-intl'
@@ -12,7 +16,6 @@ import {
   getPost,
   getPostAuthor,
   getPostAlternates,
-  listAllPosts,
   readingTimeMinutes,
   type PostSummary,
 } from '@/lib/content/blog'
@@ -29,16 +32,11 @@ import { ReferenceProofRail } from '@/components/site/references/reference-proof
 import type { VideoDialogLabels } from '@/components/site/video-dialog'
 import { article, breadcrumbList, faqPage } from '@/lib/seo/jsonld'
 import { localizePath } from '@/lib/seo/routes'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { externalLinkProps } from '@/lib/links'
-import { listAllReferences } from '@/lib/content/references'
+import { listAllReferences } from '@/lib/content/cockpit/references'
 
-export const dynamic = 'force-static'
-
-export async function generateStaticParams() {
-  const all = await listAllPosts()
-  return all.map((post) => ({ locale: post.locale, slug: post.slug }))
-}
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({
   params,
@@ -122,7 +120,7 @@ function createMdxComponents({
       />
     ),
     a: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
-      <a
+      <ManagedAnchor
         className="text-brand-700 decoration-brand-300 hover:decoration-brand-600 underline underline-offset-4 transition-colors"
         {...externalLinkProps(props.href)}
         {...props}
@@ -140,14 +138,13 @@ function createMdxComponents({
     hr: (props: React.HTMLAttributes<HTMLHRElement>) => (
       <hr className="border-border my-12" {...props} />
     ),
-    /* Article images stay plain <img>: markdown syntax carries only src/alt, so
+    /* Article images stay plain <ManagedPlainImage>: markdown syntax carries only src/alt, so
        next/image has no dimensions to work with. Intrinsic width/height come from
        the image registry instead (`imageDimensions`), which keeps the browser from
        reflowing the article once a lazy image decodes. The paragraph that follows
        an image carries the caption as normal emphasised prose. */
     img: ({ src, alt, ...rest }: React.ImgHTMLAttributes<HTMLImageElement>) => (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
+      <ManagedPlainImage
         {...rest}
         {...imageDimensions(typeof src === 'string' ? src : undefined)}
         src={typeof src === 'string' ? src : undefined}
@@ -186,6 +183,8 @@ export default async function BlogPostPage({
 }: {
   params: Promise<{ locale: string; slug: string }>
 }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale, slug } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
@@ -203,7 +202,11 @@ export default async function BlogPostPage({
     videoFallback: t('videoFallback'),
   })
 
-  const toc = extractToc(post.body)
+  const articleHtml =
+    post.bodyFormat === 'html'
+      ? prepareArticleHtml(post.body, (await getManagedState()).snapshot, locale)
+      : null
+  const toc = articleHtml?.toc ?? extractToc(post.body)
   const minutes = readingTimeMinutes(post.body)
   const { newer, older } = await getAdjacentPosts(locale, slug)
 
@@ -312,16 +315,23 @@ export default async function BlogPostPage({
             id="article-content"
             className="max-w-[70ch] min-w-0 lg:col-start-2 lg:row-start-1"
           >
-            <MDXRemote
-              source={post.body}
-              components={mdxComponents}
-              options={{
-                mdxOptions: {
-                  remarkPlugins: [remarkGfm],
-                  rehypePlugins: [rehypeHeadingIds],
-                },
-              }}
-            />
+            {articleHtml ? (
+              <div
+                className="[&_a]:underline [&_a]:underline-offset-4 [&_blockquote]:my-8 [&_blockquote]:border-l-2 [&_blockquote]:pl-6 [&_h2]:mt-14 [&_h2]:mb-4 [&_h2]:scroll-mt-24 [&_h2]:font-serif [&_h2]:text-3xl [&_h3]:mt-10 [&_h3]:mb-3 [&_h3]:scroll-mt-24 [&_h3]:font-serif [&_h3]:text-2xl [&_img]:my-8 [&_img]:h-auto [&_img]:w-full [&_li]:mb-2 [&_ol]:ml-5 [&_ol]:list-decimal [&_p]:mb-5 [&_p]:text-[17px] [&_p]:leading-[1.75] [&_table]:w-full [&_td]:border [&_td]:p-3 [&_th]:border [&_th]:p-3 [&_ul]:ml-5 [&_ul]:list-disc [&_video]:my-8 [&_video]:w-full"
+                dangerouslySetInnerHTML={{ __html: articleHtml.html }}
+              />
+            ) : (
+              <MDXRemote
+                source={post.body}
+                components={mdxComponents}
+                options={{
+                  mdxOptions: {
+                    remarkPlugins: [remarkGfm],
+                    rehypePlugins: [rehypeHeadingIds],
+                  },
+                }}
+              />
+            )}
             {/* Schlussmarke: das CI-Element als typografisches Endezeichen des
                 Artikels — dekorativ, daher ohne Label. */}
             <div className="border-border mt-14 flex justify-center border-t pt-8">
@@ -342,7 +352,7 @@ export default async function BlogPostPage({
           would duplicate them. The frontmatter still drives faqPage() JSON-LD. */}
 
       <ReferenceProofRail
-        references={listAllReferences().slice(0, 3)}
+        references={(await listAllReferences()).slice(0, 3)}
         locale={locale}
         eyebrow={referencesT('gallery.eyebrow')}
         title={referencesT('proof.title')}

@@ -1,3 +1,4 @@
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import { ExternalLink } from 'lucide-react'
 
 export type AuthorityEntry = { area: string; authority: string }
@@ -43,7 +44,7 @@ export function AuthorityList({
               <div className="flex flex-col gap-1.5 md:items-end">
                 <dt className={LABEL}>{columns.online}</dt>
                 <dd>
-                  <a
+                  <ManagedAnchor
                     href={onlineHref}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -51,7 +52,7 @@ export function AuthorityList({
                   >
                     {onlineLabel}
                     <ExternalLink className="size-3.5" aria-hidden="true" />
-                  </a>
+                  </ManagedAnchor>
                 </dd>
               </div>
             </dl>

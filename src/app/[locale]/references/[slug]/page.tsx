@@ -1,5 +1,7 @@
+import { COPY } from '@/content/managed-inline/reference_labels'
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { ArrowLeft, ArrowRight, MapPin, Star } from 'lucide-react'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
@@ -15,79 +17,14 @@ import {
   getReference,
   listAllReferences,
   PUBLISH_REFERENCE_METRICS,
-} from '@/lib/content/references'
+} from '@/lib/content/cockpit/references'
 import { storyForReference } from '@/lib/content/testimonials'
 import { getRouteById, isRouteNoindex } from '@/lib/routing/route-catalog'
 import { breadcrumbList, creativeWork } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 
-const COPY = {
-  de: {
-    eyebrow: 'Verkaufsreferenz',
-    startingPoint: 'Ausgangslage',
-    challenge: 'Herausforderung',
-    approach: 'Unser Vorgehen',
-    result: 'Ergebnis',
-    requests: 'Anfragen',
-    viewings: 'Besichtigungen',
-    viewing: 'Besichtigung',
-    duration: 'Vermarktungsdauer',
-    week: 'Woche',
-    weeks: 'Wochen',
-    saleResult: 'Verkaufsergebnis',
-    review: 'Freigegebene Kundenstimme',
-    source: 'Quellennachweis',
-    sourceText:
-      'Die abgebildete Originalbewertung wurde mit den freigegebenen Referenzunterlagen bereitgestellt.',
-    back: 'Alle Referenzen',
-    previous: 'Vorherige Referenz',
-    next: 'Nächste Referenz',
-    ctaTitle: 'Welche Geschichte soll Ihre Immobilie erzählen?',
-    ctaText:
-      'Wir entwickeln eine belastbare Preis- und Vermarktungsstrategie für Ihre Ausgangslage.',
-    cta: 'Kostenlose Bewertung starten',
-    home: 'Start',
-    overview: 'Referenzen',
-    relatedEyebrow: 'Ähnliche Referenzen',
-    relatedTitle: 'Weitere Belege aus derselben Region',
-    relatedText:
-      'Diese Referenzfälle sind archivierte Verkaufsbeispiele und keine aktuellen Angebote.',
-    referenceLabel: 'Archivierte Referenz',
-  },
-  en: {
-    eyebrow: 'Sales reference',
-    startingPoint: 'The starting point',
-    challenge: 'The challenge',
-    approach: 'Our approach',
-    result: 'Outcome',
-    requests: 'Enquiries',
-    viewings: 'Viewings',
-    viewing: 'Viewing',
-    duration: 'Marketing period',
-    week: 'week',
-    weeks: 'weeks',
-    saleResult: 'Sale result',
-    review: 'Approved client feedback',
-    source: 'Source evidence',
-    sourceText: 'The original review shown here was supplied with the approved reference material.',
-    back: 'All references',
-    previous: 'Previous reference',
-    next: 'Next reference',
-    ctaTitle: 'What story should your property tell?',
-    ctaText: 'We develop a robust pricing and marketing strategy for your situation.',
-    cta: 'Start a free valuation',
-    home: 'Home',
-    overview: 'References',
-    relatedEyebrow: 'Related references',
-    relatedTitle: 'More proof from the same region',
-    relatedText:
-      'These reference cases are archived sales examples, not current properties for sale.',
-    referenceLabel: 'Archived reference',
-  },
-} as const
-
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 /** Exactly one — „1" takes the singular, „1.5" and „4.5" stay plural. */
 function isOne(value: string | undefined) {
@@ -95,21 +32,15 @@ function isOne(value: string | undefined) {
 }
 
 /** Marketing period in weeks, with a German decimal comma and „1 Woche" in the singular. */
-function formatWeeks(duration: string | undefined, locale: keyof typeof COPY) {
+async function formatWeeks(duration: string | undefined, locale: keyof typeof COPY) {
   if (!duration) return undefined
-  const copy = COPY[locale]
+  const copy = await getManagedTree('inline_reference_labels', locale, COPY[locale])
   const value = locale === 'de' ? duration.replace('.', ',') : duration
   return `${value} ${isOne(duration) ? copy.week : copy.weeks}`
 }
 
-export function generateStaticParams() {
-  return routing.locales.flatMap((locale) =>
-    listAllReferences().map((reference) => ({ locale, slug: reference.slug })),
-  )
-}
-
-function pageRecord(slug: string) {
-  const reference = getReference(slug)
+async function pageRecord(slug: string) {
+  const reference = await getReference(slug)
   const route = reference ? getRouteById(`reference:${reference.id}`) : undefined
   if (!reference || !route) notFound()
   return { reference, route }
@@ -120,10 +51,12 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string; slug: string }>
 }): Promise<Metadata> {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale, slug } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
-  const { reference, route } = pageRecord(slug)
-  const sharesTitle = listAllReferences().some(
+  const { reference, route } = await pageRecord(slug)
+  const sharesTitle = (await listAllReferences()).some(
     (other) => other.id !== reference.id && other.title[locale] === reference.title[locale],
   )
   return buildMetadata({
@@ -145,13 +78,15 @@ export default async function ReferenceDetailPage({
 }: {
   params: Promise<{ locale: string; slug: string }>
 }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale, slug } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
-  const copy = COPY[locale]
-  const { reference, route } = pageRecord(slug)
+  const copy = await getManagedTree('inline_reference_labels', locale, COPY[locale])
+  const { reference, route } = await pageRecord(slug)
   const story = storyForReference(reference.id)
-  const references = listAllReferences()
+  const references = await listAllReferences()
   const index = references.findIndex((candidate) => candidate.id === reference.id)
   const previous = index > 0 ? references[index - 1] : undefined
   const next = index < references.length - 1 ? references[index + 1] : undefined
@@ -217,7 +152,7 @@ export default async function ReferenceDetailPage({
                   reference.metrics.viewings,
                   isOne(reference.metrics.viewings) ? copy.viewing : copy.viewings,
                 ],
-                [formatWeeks(reference.metrics.duration, locale), copy.duration],
+                [await formatWeeks(reference.metrics.duration, locale), copy.duration],
                 [reference.metrics.resultValue?.[locale], copy.saleResult],
               ].map(([value, label]) => (
                 <div key={label} className="bg-surface-dark px-4 py-5">

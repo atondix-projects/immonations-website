@@ -1,4 +1,5 @@
 'use client'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 
 import { useEffect, useRef, useState } from 'react'
 import type { TocItem } from '@/lib/content/toc'
@@ -104,7 +105,7 @@ export function ArticleToc({ items, label, ariaLabel, className }: ArticleTocPro
                   isActive ? 'opacity-100' : 'opacity-0',
                 )}
               />
-              <a
+              <ManagedAnchor
                 href={`#${item.id}`}
                 aria-current={isActive ? 'location' : undefined}
                 className={cn(
@@ -121,7 +122,7 @@ export function ArticleToc({ items, label, ariaLabel, className }: ArticleTocPro
                   </span>
                 ) : null}
                 <span className="text-[13.5px] text-pretty">{item.title}</span>
-              </a>
+              </ManagedAnchor>
             </li>
           )
         })}

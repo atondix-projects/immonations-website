@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import type { ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'

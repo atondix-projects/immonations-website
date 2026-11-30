@@ -1,3 +1,4 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -13,13 +14,13 @@ import {
   listFaqsByCategory,
   toFaqSectionItems,
   type FaqCategoryId,
-} from '@/lib/content/faqs'
+} from '@/lib/content/cockpit/faqs'
 import { breadcrumbList, faqPage } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -47,13 +48,15 @@ export async function generateMetadata({
 }
 
 export default async function FaqHubPage({ params }: { params: Promise<{ locale: string }> }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
 
   const t = await getTranslations('FaqPage')
   const nav = await getTranslations('Nav')
-  const groups = listFaqsByCategory(locale)
+  const groups = await listFaqsByCategory(locale)
   const allItems = groups.flatMap((group) => toFaqSectionItems(group.items))
   const publicPath = localizePath('/faq', locale)
   const pageUrl = `${SITE.url}/${locale}${publicPath}`

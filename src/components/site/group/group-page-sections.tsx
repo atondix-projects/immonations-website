@@ -1,5 +1,6 @@
 import type { Locale } from '@/i18n/routing'
-import { getGroupPageCopy, type GroupPageCopy } from '@/content/group-page'
+import type { GroupPageCopy } from '@/content/group-page'
+import { getGroupPageCopy } from '@/lib/content/cockpit/copy'
 import { CONTAINER } from '../home/section-shell'
 import { MagazineLinks } from '../magazine/magazine-page-sections'
 import { GroupOrgChart } from './group-org-chart'
@@ -78,8 +79,8 @@ function GroupForOwners({ copy }: { copy: GroupPageCopy['owners'] }) {
 
 // Reihenfolge laut Vorlage: Aufbau (Organigramm + Gesellschaftskarten), Nutzen für Eigentümer,
 // interne Links. FAQ und Abschluss-CTA kommen aus der Prototyp-Shell.
-export function GroupContent({ locale }: { locale: Locale }) {
-  const page = getGroupPageCopy(locale)
+export async function GroupContent({ locale }: { locale: Locale }) {
+  const page = await getGroupPageCopy(locale)
 
   return (
     <>

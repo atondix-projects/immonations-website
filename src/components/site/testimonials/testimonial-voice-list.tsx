@@ -1,4 +1,5 @@
 'use client'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { useState, type ComponentProps } from 'react'
@@ -204,17 +205,17 @@ function SourceLink({ href, label }: { href: string; label: string }) {
     'text-brand-700 hover:text-brand-800 inline-flex items-center gap-1 font-semibold transition-colors max-lg:min-h-11'
   if (href.startsWith('#')) {
     return (
-      <a href={href} className={className}>
+      <ManagedAnchor href={href} className={className}>
         {label}
         <ArrowRight className="size-3.5" aria-hidden="true" />
-      </a>
+      </ManagedAnchor>
     )
   }
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+    <ManagedAnchor href={href} target="_blank" rel="noopener noreferrer" className={className}>
       {label}
       <ArrowUpRight className="size-3.5" aria-hidden="true" />
-    </a>
+    </ManagedAnchor>
   )
 }
 

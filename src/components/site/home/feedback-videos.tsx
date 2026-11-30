@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { Play } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import { VideoDialog } from '@/components/site/video-dialog'

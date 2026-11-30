@@ -1,14 +1,17 @@
 'use client'
+import { useManagedTree } from '@/components/site/managed-content-provider'
+
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { cn } from '@/lib/utils'
 import { LocaleSwitcher } from './locale-switcher'
 
-const PHONE_HREF = `tel:${SITE.contact.phone.replace(/\s/g, '')}`
-const ADDRESS = `${SITE.address.streetAddress} · ${SITE.address.postalCode} ${SITE.address.addressLocality}`
+const PHONE_HREF = `tel:${SITE_FALLBACK.contact.phone.replace(/\s/g, '')}`
+const ADDRESS = `${SITE_FALLBACK.address.streetAddress} · ${SITE_FALLBACK.address.postalCode} ${SITE_FALLBACK.address.addressLocality}`
 
 /** Call link with the Impressum number — the plain text form for the row below `lg`. */
 export function HeaderPhoneLink({
@@ -21,10 +24,12 @@ export function HeaderPhoneLink({
   iconOnly?: boolean
   className?: string
 }) {
+  const SITE = useManagedTree('site', 'de', SITE_FALLBACK)
+
   const tSite = useTranslations('Site')
 
   return (
-    <a
+    <ManagedAnchor
       href={PHONE_HREF}
       aria-label={tSite('callLabel', { phone: SITE.contact.phoneDisplay })}
       className={cn(
@@ -45,7 +50,7 @@ export function HeaderPhoneLink({
       <span className={iconOnly ? 'sr-only' : 'max-[359px]:sr-only'}>
         {SITE.contact.phoneDisplay}
       </span>
-    </a>
+    </ManagedAnchor>
   )
 }
 
@@ -66,11 +71,13 @@ export function HeaderCallButton({
   compact: boolean
   className?: string
 }) {
+  const SITE = useManagedTree('site', 'de', SITE_FALLBACK)
+
   const tSite = useTranslations('Site')
   const label = tSite('callLabel', { phone: SITE.contact.phoneDisplay })
 
   return (
-    <a
+    <ManagedAnchor
       href={PHONE_HREF}
       aria-label={label}
       title={label}
@@ -89,7 +96,7 @@ export function HeaderCallButton({
         className={cn('size-4 shrink-0', light ? 'text-white/85' : 'text-brand-700')}
       />
       <span className="xl:max-[1399px]:sr-only">{SITE.contact.phoneDisplay}</span>
-    </a>
+    </ManagedAnchor>
   )
 }
 
@@ -103,6 +110,8 @@ const UTILITY_LINK =
  * stays up here. Below `lg` the main row carries it as a plain link.
  */
 export function HeaderUtilityBar({ light, compact }: { light: boolean; compact: boolean }) {
+  const SITE = useManagedTree('site', 'de', SITE_FALLBACK)
+
   const tSite = useTranslations('Site')
   const muted = light
     ? 'text-white/70 hover:text-white'
@@ -127,14 +136,14 @@ export function HeaderUtilityBar({ light, compact }: { light: boolean; compact: 
             <MapPin aria-hidden="true" className="size-3.5 shrink-0" />
             <span>{ADDRESS}</span>
           </Link>
-          <a
+          <ManagedAnchor
             href={`mailto:${SITE.contact.email}`}
             aria-label={tSite('mailLabel', { email: SITE.contact.email })}
             className={cn(UTILITY_LINK, muted)}
           >
             <Mail aria-hidden="true" className="size-3.5 shrink-0" />
             <span>{SITE.contact.email}</span>
-          </a>
+          </ManagedAnchor>
         </div>
         <div className="flex items-center gap-4">
           <HeaderPhoneLink light={light} className="text-[0.8125rem] xl:hidden" />

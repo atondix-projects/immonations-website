@@ -1,3 +1,5 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import type { Metadata } from 'next'
 import { ArrowLeft, Briefcase, MapPin } from 'lucide-react'
 import { hasLocale } from 'next-intl'
@@ -15,7 +17,7 @@ import {
 import { breadcrumbList, jobPosting } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { JsonLd } from '@/components/site/json-ld'
 import { PageHero } from '@/components/site/templates/page-hero'
 import { CONTAINER, SectionHeader } from '@/components/site/home/section-shell'
@@ -29,7 +31,7 @@ import {
 } from '@/components/site/careers/career-blocks'
 import { ApplicationForm } from '@/components/site/careers/application-form'
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 export const dynamicParams = false
 
 type Params = Promise<{ locale: string; slug: string }>
@@ -66,6 +68,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 export default async function JobPage({ params }: { params: Params }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale, slug } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
@@ -148,12 +152,12 @@ export default async function JobPage({ params }: { params: Params }) {
             </div>
           </dl>
           {open ? (
-            <a
+            <ManagedAnchor
               href="#bewerbung"
               className="bg-primary hover:bg-primary/90 inline-flex min-h-11 items-center justify-center px-6 py-3 text-sm font-semibold text-white transition-colors active:translate-y-px"
             >
               {t('apply.title')}
-            </a>
+            </ManagedAnchor>
           ) : null}
         </div>
       </section>

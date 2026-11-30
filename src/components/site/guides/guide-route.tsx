@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import { getGuide, type GuideId } from '@/content/guides'
+import { getGuide, type GuideId } from '@/lib/content/cockpit/guides'
 import { routing } from '@/i18n/routing'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
@@ -18,7 +18,7 @@ export function createGuideMetadata(id: GuideId) {
   return async function generateMetadata({ params }: GuideRouteProps): Promise<Metadata> {
     const { locale } = await params
     if (!hasLocale(routing.locales, locale)) notFound()
-    const guide = getGuide(id)
+    const guide = await getGuide(id)
     const copy = guide.copy[locale]
 
     return buildMetadata({

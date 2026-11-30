@@ -1,4 +1,5 @@
 'use client'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 
 import { useCallback, useEffect, useState } from 'react'
 import { ArrowUpRight, Calculator } from 'lucide-react'
@@ -154,7 +155,7 @@ export function DrKleinToolEmbed({
         <p className="max-w-[40ch] font-serif text-2xl leading-snug font-medium text-balance">
           {labels.failedTitle}
         </p>
-        <a
+        <ManagedAnchor
           href={url}
           target="_blank"
           rel="noopener noreferrer"
@@ -162,7 +163,7 @@ export function DrKleinToolEmbed({
         >
           {labels.failedLink}
           <ArrowUpRight className="size-4" aria-hidden="true" />
-        </a>
+        </ManagedAnchor>
       </div>
     )
   }

@@ -1,3 +1,4 @@
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import { ArrowUpRight, Star } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
@@ -73,7 +74,7 @@ export function TourVoices({
             <p className="text-muted-foreground max-w-[64ch] text-[16px] leading-[1.75] text-pretty">
               {labels.intro}
             </p>
-            <a
+            <ManagedAnchor
               href={googleUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -82,7 +83,7 @@ export function TourVoices({
               <Stars count={5} label="" />
               {labels.rating}
               <ArrowUpRight className="size-4" aria-hidden="true" />
-            </a>
+            </ManagedAnchor>
           </div>
         </div>
 

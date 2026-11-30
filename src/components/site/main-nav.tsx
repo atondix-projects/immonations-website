@@ -1,4 +1,5 @@
 'use client'
+import { useManagedTree } from '@/components/site/managed-content-provider'
 
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
@@ -133,7 +134,7 @@ export function MainNav({
   compact?: boolean
 }) {
   const locale = useLocale() as Locale
-  const groups = getNavigation(locale)
+  const groups = useManagedTree('navigation', locale, getNavigation(locale))
   const tSite = useTranslations('Site')
   const navItemSurface = light
     ? 'text-white hover:bg-white/10 focus:bg-white/10'

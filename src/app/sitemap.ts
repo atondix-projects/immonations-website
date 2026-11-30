@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { listAllPosts, type PostSummary } from '@/lib/content/blog'
+import { listAllPublishedPosts as listAllPosts, type PostSummary } from '@/lib/content/blog'
 import { routing } from '@/i18n/routing'
 import { listIndexableRoutes } from '@/lib/routing/route-catalog'
 import { localizePath } from '@/lib/seo/routes'

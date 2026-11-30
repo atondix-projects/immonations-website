@@ -1,3 +1,5 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import type { Metadata } from 'next'
 import { cache } from 'react'
 import { hasLocale } from 'next-intl'
@@ -25,14 +27,14 @@ import {
 import type { LucideIcon } from 'lucide-react'
 import { RelatedReferenceBlock } from '@/components/site/references/related-reference-block'
 import { routing } from '@/i18n/routing'
-import { listReferencesForListing } from '@/lib/content/references'
+import { listReferencesForListing } from '@/lib/content/cockpit/references'
 import { loadEstateListings } from '@/lib/onoffice/listings'
 import { askingPrice, priceLabelKey } from '@/lib/property-search/model'
 import { estateDisplayTitle, estateTypeKey } from '@/lib/onoffice/presentation'
 import { breadcrumbList } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 
 export const dynamic = 'force-dynamic'
 
@@ -69,6 +71,8 @@ export default async function PropertyPage({
 }: {
   params: Promise<{ locale: string; slug: string }>
 }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale, slug } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
@@ -151,7 +155,7 @@ export default async function PropertyPage({
     { id: 'equipment', title: t('equipment'), text: listing.equipmentDescription },
     { id: 'location', title: t('location'), text: listing.locationDescription },
   ].filter((section) => Boolean(section.text))
-  const relatedReferences = listReferencesForListing({
+  const relatedReferences = await listReferencesForListing({
     location: listing.location,
     type: listing.propertyType,
   })
@@ -366,23 +370,23 @@ export default async function PropertyPage({
               {t('requestViewing')}
               <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
             </Link>
-            <a
+            <ManagedAnchor
               href={`tel:${SITE.contact.phone.replaceAll(' ', '')}`}
               className="border-border hover:border-primary mt-3 flex min-h-12 items-center justify-center gap-2 border px-4 text-sm font-semibold"
             >
               <Phone className="size-4" aria-hidden="true" />
               {t('call')}
-            </a>
+            </ManagedAnchor>
             <div className="border-border mt-7 border-t pt-6">
               <p className="font-serif text-xl font-semibold">{t('contactName')}</p>
               <p className="text-muted-foreground mt-1 text-sm">{t('contactLocation')}</p>
               <p className="mt-4 text-sm font-semibold">{SITE.contact.phoneDisplay}</p>
-              <a
+              <ManagedAnchor
                 href={`mailto:${SITE.contact.email}`}
                 className="text-primary mt-1 inline-block text-sm hover:underline"
               >
                 {SITE.contact.email}
-              </a>
+              </ManagedAnchor>
             </div>
           </div>
         </aside>

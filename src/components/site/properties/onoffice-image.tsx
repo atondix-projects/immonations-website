@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { onOfficeImageLoader } from '@/lib/onoffice/image-loader'
 
 export function OnOfficeImage({

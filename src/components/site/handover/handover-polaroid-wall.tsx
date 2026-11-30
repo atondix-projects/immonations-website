@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { getTranslations } from 'next-intl/server'
 import { cn } from '@/lib/utils'
 import { CONTAINER, EYEBROW, SECTION_TITLE } from '@/components/site/home/section-shell'

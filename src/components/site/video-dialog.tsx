@@ -1,8 +1,9 @@
 'use client'
+import { ManagedVideo, ManagedSource } from '@/components/site/managed-video'
 
 import { useCallback, useState, useSyncExternalStore, type ReactNode } from 'react'
 import dynamic from 'next/dynamic'
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { Play } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -25,7 +26,7 @@ function subscribeToReducedMotion(onChange: () => void) {
  * ausschließlich über ein `<iframe>` ab und taugt damit nicht für die lokalen
  * MP4s dieses Projekts — der Browser-eigene Datei-Viewer im iframe lässt sich
  * weder gestalten noch mit einem Poster versehen. Bewegungsmuster, Aufbau und
- * Bedienlogik bleiben identisch, die Wiedergabe läuft über ein echtes `<video>`.
+ * Bedienlogik bleiben identisch, die Wiedergabe läuft über ein echtes `<ManagedVideo>`.
  *
  * Zwei Zusagen prägen die Umsetzung:
  *
@@ -156,7 +157,7 @@ export function VideoDialog({
         )}
       >
         {previewMode === 'loop' ? (
-          <video
+          <ManagedVideo
             className={cn('pointer-events-none size-full object-cover', posterClassName)}
             autoPlay
             muted
@@ -167,8 +168,8 @@ export function VideoDialog({
             aria-hidden="true"
             tabIndex={-1}
           >
-            <source src={src} type="video/mp4" />
-          </video>
+            <ManagedSource src={src} type="video/mp4" />
+          </ManagedVideo>
         ) : (
           <Image
             src={poster}

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
-import { getAiPageCopy } from '@/content/ai-page'
+import { getAiPageCopy } from '@/lib/content/cockpit/copy'
 import { routing } from '@/i18n/routing'
 import { getCatalogPageData } from '@/lib/content/catalog-page-route'
 import {
@@ -19,14 +19,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
-  const { content, routeRecord } = getCatalogPageData('ai', locale)
+  const { content, routeRecord } = await getCatalogPageData('ai', locale)
 
   return buildMetadata({
     locale,
     path: routeRecord.internal,
     localizedPaths: routeRecord.paths,
     // Kundentitel nennt die Marke selbst und wird daher ohne Layout-Suffix gerendert.
-    title: getAiPageCopy(locale).metaTitle,
+    title: (await getAiPageCopy(locale)).metaTitle,
     description: content.description,
     noindex: isRouteNoindex(routeRecord),
   })

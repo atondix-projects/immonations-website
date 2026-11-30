@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
-import { getGuide, type GuideId } from '@/content/guides'
+import { getGuide, type GuideId } from '@/lib/content/cockpit/guides'
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 
@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils'
 export async function GuideLink({ id, className }: { id: GuideId; className?: string }) {
   const locale = (await getLocale()) === 'en' ? 'en' : 'de'
   const t = await getTranslations('Home.guides')
-  const guide = getGuide(id)
+  const guide = await getGuide(id)
 
   return (
     <Link

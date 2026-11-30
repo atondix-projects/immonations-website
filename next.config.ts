@@ -100,7 +100,10 @@ const nextConfig: NextConfig = {
   // otherwise text responses go out uncompressed (runbook § 2).
   compress: false,
   // Das Verkaufshandbuch hängt an der Handbuch-Bestätigung und liegt bewusst nicht in public/.
-  outputFileTracingIncludes: { '/api/handbook': ['./content/handbook/**/*'] },
+  outputFileTracingIncludes: {
+    '/*': ['./content/blog/**/*'],
+    '/api/handbook': ['./content/handbook/**/*'],
+  },
   // The root layout lives under `[locale]`, so unmatched URLs need `app/global-not-found.tsx`;
   // without it they get Next.js's unbranded English default.
   experimental: { globalNotFound: true },
@@ -156,6 +159,7 @@ const nextConfig: NextConfig = {
     // 50 only for the hero poster, which sits under a 3 px blur; everything else stays at 75.
     qualities: [50, 75],
     remotePatterns: [
+      { protocol: 'https', hostname: 'cockpit.atondix.de', pathname: '/api/content-assets/**' },
       {
         protocol: 'https',
         hostname: 'images.unsplash.com',

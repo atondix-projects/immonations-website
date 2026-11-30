@@ -1,8 +1,8 @@
 import type { Locale } from '@/i18n/routing'
-import { listLocalizedReferences, type ReferenceRecord } from '@/lib/content/references'
+import { listLocalizedReferences, type ReferenceRecord } from '@/lib/content/cockpit/references'
 import { ReferenceGallery } from './reference-gallery'
 
-export function ReferenceContextSection({
+export async function ReferenceContextSection({
   references,
   locale,
   eyebrow,
@@ -28,7 +28,7 @@ export function ReferenceContextSection({
   typeFilterLabel?: string
 }) {
   const selected = new Set(references.map((reference) => reference.id))
-  const items = listLocalizedReferences(locale).filter((item) => selected.has(item.id))
+  const items = (await listLocalizedReferences(locale)).filter((item) => selected.has(item.id))
   if (items.length === 0) return null
   return (
     <section className="border-border border-y py-16 md:py-24">

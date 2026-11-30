@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { useReducedMotion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { KleeblattSealLink } from '@/components/site/kleeblatt/kleeblatt-seal-link'

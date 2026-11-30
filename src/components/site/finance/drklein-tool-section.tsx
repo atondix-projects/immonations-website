@@ -1,3 +1,4 @@
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { drKleinEmbedUrl, getDrKleinTool, type DrKleinToolId } from '@/lib/content/drklein-tools'
 import { DrKleinToolEmbed } from '@/components/site/finance/drklein-tool-embed'
@@ -80,14 +81,14 @@ export async function DrKleinToolSection({
           <figcaption className="text-muted-foreground mt-5 text-[13px]">
             {t('sourceLabel')}{' '}
             <cite className="not-italic">
-              <a
+              <ManagedAnchor
                 href={tool.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-foreground tap-area inline-block underline underline-offset-4"
               >
                 {tool.sourceUrl.replace('https://www.', '')}
-              </a>
+              </ManagedAnchor>
             </cite>
           </figcaption>
         </figure>

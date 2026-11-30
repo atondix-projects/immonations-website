@@ -1,6 +1,7 @@
 'use client'
+import { ManagedVideo, ManagedSource } from '@/components/site/managed-video'
 
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { cn } from '@/lib/utils'
 import { prefersLessData } from '@/lib/media/prefers-less-data'
@@ -90,7 +91,7 @@ function FilmVideo() {
   }, [])
 
   return (
-    <video
+    <ManagedVideo
       ref={videoRef}
       className={cn(
         'absolute inset-0 size-full transition-opacity duration-700 ease-out',
@@ -107,9 +108,9 @@ function FilmVideo() {
       disableRemotePlayback
     >
       {FILM_SOURCES.map(({ src, type }) => (
-        <source key={type} src={src} type={type} />
+        <ManagedSource key={type} src={src} type={type} />
       ))}
-    </video>
+    </ManagedVideo>
   )
 }
 

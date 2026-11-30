@@ -1,3 +1,4 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -7,7 +8,7 @@ import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
 import { JsonLd } from '@/components/site/json-ld'
 import { breadcrumbList, itemList } from '@/lib/seo/jsonld'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { FREE_DOCS, type FreeDocId } from '@/lib/content/freedocs'
 import { PageHero } from '@/components/site/templates/page-hero'
 import { FreedocsSection } from '@/components/site/freedocs-section'
@@ -15,7 +16,7 @@ import { MagazineSection } from '@/components/site/magazine-section'
 import { HandbookRequestForm } from '@/components/site/handbook-request-form'
 import { HandbookBookMockup } from '@/components/site/handbook-book-mockup'
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -39,6 +40,8 @@ export async function generateMetadata({
 }
 
 export default async function DownloadsPage({ params }: { params: Promise<{ locale: string }> }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
