@@ -1,3 +1,4 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import type { ReactNode } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
@@ -5,7 +6,7 @@ import type { Locale } from '@/i18n/routing'
 import type { CatalogPageContent } from '@/content/catalog-pages'
 import type { RouteRecord } from '@/lib/routing/route-catalog'
 import { breadcrumbList, faqPage, service } from '@/lib/seo/jsonld'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { cn } from '@/lib/utils'
 import { JsonLd } from './json-ld'
 import { cardGridColumns, cardGridSpan } from './templates/card-grid'
@@ -48,7 +49,7 @@ function heroActions(
   return { primary: toAnchor(primary) ?? primary, secondary }
 }
 
-export function PrototypePageShell({
+export async function PrototypePageShell({
   locale,
   content,
   routeRecord,
@@ -61,6 +62,8 @@ export function PrototypePageShell({
   children?: ReactNode
   showSections?: boolean
 }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const pageUrl = `${SITE.url}/${locale}${routeRecord.paths[locale]}`
   const homeLabel = locale === 'de' ? 'Start' : 'Home'
   const closingPrimary: CtaAction = { label: content.ctaLabel, href: content.ctaHref }

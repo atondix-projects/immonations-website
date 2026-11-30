@@ -13,7 +13,7 @@ import {
 } from '@/lib/forms/thank-you-kinds'
 import { buildMetadata } from '@/lib/seo/metadata'
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 export const dynamicParams = false
 
 type Params = Promise<{ locale: string; kind: string }>

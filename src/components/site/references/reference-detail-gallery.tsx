@@ -1,6 +1,7 @@
-import Image from 'next/image'
+import { ManagedSource } from '@/components/site/managed-video'
+import Image from '@/components/site/managed-image'
 import type { Locale } from '@/i18n/routing'
-import type { ReferenceRecord } from '@/lib/content/references'
+import type { ReferenceRecord } from '@/lib/content/cockpit/references'
 import {
   getReferenceCoverVariants,
   REFERENCE_COVER_SIZES,
@@ -35,7 +36,7 @@ export function ReferenceDetailGallery({
         <figure className="relative aspect-[16/10] overflow-hidden bg-neutral-900 lg:aspect-auto lg:min-h-[560px]">
           <picture>
             {coverVariants && (
-              <source
+              <ManagedSource
                 type="image/avif"
                 srcSet={coverVariants.srcSet}
                 sizes={REFERENCE_COVER_SIZES}

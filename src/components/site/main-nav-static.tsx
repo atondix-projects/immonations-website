@@ -1,3 +1,4 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { getNavigation } from '@/content/navigation'
 import { Link } from '@/i18n/navigation'
@@ -11,7 +12,7 @@ import type { Locale } from '@/i18n/routing'
  */
 export async function MainNavStatic() {
   const locale = (await getLocale()) as Locale
-  const groups = getNavigation(locale)
+  const groups = await getManagedTree('navigation', locale, getNavigation(locale))
   const tSite = await getTranslations('Site')
 
   return (

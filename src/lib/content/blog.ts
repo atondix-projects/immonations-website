@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto'
+import { getManagedState, getPublishedManagedSnapshot } from './cockpit/server'
+import { managedPosts, postSummary } from './cockpit/blog'
 import { routing } from '@/i18n/routing'
 import { SITE } from '@/lib/seo/site'
 import { promises as fs } from 'node:fs'
@@ -31,6 +34,9 @@ export type PostSummary = PostFrontmatter & {
 
 export type PostFull = PostSummary & {
   body: string
+  bodyFormat?: 'html'
+  legacyBodyHash?: string
+  legacySlug?: string
 }
 
 /** Existing editorial bylines identify a team; unknown bylines remain named people. */
@@ -48,7 +54,15 @@ export function getPostAuthor(post: Pick<PostFrontmatter, 'author' | 'authorType
 
 const CONTENT_ROOT = path.join(process.cwd(), 'content', 'blog')
 
-async function readPostsForLocale(locale: LocaleKey): Promise<PostSummary[]> {
+async function readPostsForLocale(
+  locale: LocaleKey,
+  publishedOnly = false,
+): Promise<PostSummary[]> {
+  const managed = managedPosts(
+    publishedOnly ? await getPublishedManagedSnapshot() : (await getManagedState()).snapshot,
+    locale,
+  )
+  if (managed) return managed.map(postSummary)
   const dir = path.join(CONTENT_ROOT, locale)
   let entries: string[]
   try {
@@ -83,8 +97,34 @@ export async function listAllPosts(): Promise<PostSummary[]> {
   )
   return lists.flat()
 }
+export async function listAllPublishedPosts(): Promise<PostSummary[]> {
+  return (
+    await Promise.all(routing.locales.map((locale) => readPostsForLocale(locale, true)))
+  ).flat()
+}
 
 export async function getPost(locale: LocaleKey, slug: string): Promise<PostFull | null> {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null
+  const managed = managedPosts((await getManagedState()).snapshot, locale)
+  if (managed) {
+    const post = managed.find((post) => post.slug === slug)
+    if (!post) return null
+    if (
+      post.legacySlug &&
+      /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.legacySlug) &&
+      post.legacyBodyHash === createHash('sha256').update(post.body).digest('hex')
+    ) {
+      try {
+        const { content } = matter(
+          await fs.readFile(path.join(CONTENT_ROOT, locale, `${post.legacySlug}.mdx`), 'utf8'),
+        )
+        return { ...post, body: content, bodyFormat: undefined }
+      } catch {
+        /* A removed repository article uses its safe managed HTML. */
+      }
+    }
+    return post
+  }
   const file = path.join(CONTENT_ROOT, locale, `${slug}.mdx`)
   try {
     const raw = await fs.readFile(file, 'utf8')

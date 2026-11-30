@@ -1,3 +1,4 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -6,14 +7,14 @@ import { MarketOverviewPage } from '@/components/site/market/market-pages'
 import { ReferenceProofRail } from '@/components/site/references/reference-proof-rail'
 import { JsonLd } from '@/components/site/json-ld'
 import { routing, type Locale } from '@/i18n/routing'
-import { getMarketOverviewCopy } from '@/lib/content/market-insights'
-import { listReferencesForSellerGuide } from '@/lib/content/references'
+import { getMarketOverviewCopy } from '@/lib/content/cockpit/market-insights'
+import { listReferencesForSellerGuide } from '@/lib/content/cockpit/references'
 import { breadcrumbList, faqPage, service } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -26,7 +27,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
-  const copy = getMarketOverviewCopy(locale)
+  const copy = await getMarketOverviewCopy(locale)
 
   return buildMetadata({
     locale,
@@ -38,11 +39,13 @@ export async function generateMetadata({
 }
 
 export default async function MarketPage({ params }: { params: Promise<{ locale: string }> }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
 
-  const copy = getMarketOverviewCopy(locale)
+  const copy = await getMarketOverviewCopy(locale)
   const pageUrl = `${SITE.url}/${locale}${localizePath('/market', locale)}`
   const nav = await getTranslations('Nav')
   const referencesT = await getTranslations('ReferencesPage')
@@ -67,7 +70,7 @@ export default async function MarketPage({ params }: { params: Promise<{ locale:
       />
       <MarketOverviewPage locale={locale as Locale} />
       <ReferenceProofRail
-        references={listReferencesForSellerGuide('sell-apartment-building')}
+        references={await listReferencesForSellerGuide('sell-apartment-building')}
         locale={locale as Locale}
         eyebrow={referencesT('gallery.eyebrow')}
         title={referencesT('proof.title')}

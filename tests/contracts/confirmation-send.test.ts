@@ -3,8 +3,8 @@ import { join } from 'node:path'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import de from '../../messages/de.json'
 import en from '../../messages/en.json'
-import { handleChatLead } from '@/app/api/chat-lead/route'
-import { handleContact } from '@/app/api/contact/route'
+import { handleChatLead } from '@/app/api/chat-lead/handler'
+import { handleContact } from '@/app/api/contact/handler'
 import {
   CONFIRMATION_PER_RECIPIENT,
   CONFIRMATION_WINDOW_MS,

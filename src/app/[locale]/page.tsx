@@ -1,11 +1,13 @@
+import { getManagedOpeningHours } from '@/lib/content/cockpit/office-hours'
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { buildMetadata, withBrand } from '@/lib/seo/metadata'
-import { faqPage, localBusiness, OFFICE_OPENING_HOURS } from '@/lib/seo/jsonld'
+import { faqPage, localBusiness } from '@/lib/seo/jsonld'
 import { JsonLd } from '@/components/site/json-ld'
 import { HOME_INTRO_VIDEO } from '@/lib/content/home-intro-video'
 import { videoObjectFor } from '@/lib/content/video-metadata'
@@ -32,8 +34,8 @@ import { WarningSigns } from '@/components/site/home/warning-signs'
 import { ReferenceGallery } from '@/components/site/references/reference-gallery'
 import { HandoverPolaroidWall } from '@/components/site/handover/handover-polaroid-wall'
 import { listHandoverPolaroids } from '@/lib/content/handover-polaroids'
-import type { ReferenceId } from '@/lib/content/references'
-import { listLocalizedReferences } from '@/lib/content/references'
+import type { ReferenceId } from '@/lib/content/cockpit/references'
+import { listLocalizedReferences } from '@/lib/content/cockpit/references'
 import { MagazineSection } from '@/components/site/magazine-section'
 import {
   CollaborationPaths,
@@ -48,7 +50,7 @@ import {
   RegionPreview,
   VerifiedResults,
 } from '@/components/site/home/client-wish-sections'
-import { selectFaqsForPage, toFaqSectionItems } from '@/lib/content/faqs'
+import { selectFaqsForPage, toFaqSectionItems } from '@/lib/content/cockpit/faqs'
 
 const HOME_REFERENCE_IDS = [
   'deining-neubauwohnung',
@@ -86,6 +88,8 @@ export async function generateMetadata({
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
@@ -94,7 +98,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const referencesT = await getTranslations('ReferencesPage')
   const handoverT = await getTranslations('HandoverPolaroids')
   const processSteps = t.raw('process.steps') as SalesProcessStep[]
-  const referenceItems = listLocalizedReferences(locale)
+  const referenceItems = await listLocalizedReferences(locale)
   const references = HOME_REFERENCE_IDS.flatMap((id) => {
     const reference = referenceItems.find((item) => item.id === id)
     return reference ? [reference] : []
@@ -106,7 +110,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     thumbnail: HOME_INTRO_VIDEO.poster,
   })
   const homeFaqItems = toFaqSectionItems(
-    selectFaqsForPage(locale, 'sell', {
+    await selectFaqsForPage(locale, 'sell', {
       forceIds: ['valuation-cost-free', 'broker-cost-nuremberg', 'sale-duration', 'discreet-sale'],
       limit: 4,
     }),
@@ -117,11 +121,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <JsonLd
         data={[
           localBusiness({
+            site: SITE,
             locale,
             name: SITE.legalName,
             address: { ...SITE.address },
             email: SITE.contact.email,
-            openingHours: OFFICE_OPENING_HOURS,
+            openingHours: await getManagedOpeningHours(),
           }),
           faqPage(homeFaqItems),
           ...(introVideoLd ? [introVideoLd] : []),

@@ -1,6 +1,7 @@
 'use client'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useSwipe } from '@/lib/use-swipe'
@@ -192,19 +193,19 @@ export function ReviewSlideshow({
                 ) : null}
                 <p>
                   {item.authorUrl ? (
-                    <a
+                    <ManagedAnchor
                       href={item.authorUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:text-foreground underline-offset-4 hover:underline max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
                     >
                       {item.author}
-                    </a>
+                    </ManagedAnchor>
                   ) : (
                     item.author
                   )}{' '}
                   ·{' '}
-                  <a
+                  <ManagedAnchor
                     href={item.sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -212,7 +213,7 @@ export function ReviewSlideshow({
                   >
                     {item.source}
                     <span className="sr-only">. {labels.openSource}</span>
-                  </a>{' '}
+                  </ManagedAnchor>{' '}
                   · {item.date}
                 </p>
               </div>

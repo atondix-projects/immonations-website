@@ -1,3 +1,4 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import type { Metadata } from 'next'
 import { ArrowUpRight } from 'lucide-react'
 import { hasLocale } from 'next-intl'
@@ -10,13 +11,13 @@ import { FaqSection } from '@/components/site/templates/faq-section'
 import { PageHero } from '@/components/site/templates/page-hero'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
-import { selectFaqsForPage, toFaqSectionItems } from '@/lib/content/faqs'
+import { selectFaqsForPage, toFaqSectionItems } from '@/lib/content/cockpit/faqs'
 import { breadcrumbList, faqPage } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 type SearchStep = {
   title: string
@@ -54,6 +55,8 @@ export default async function SearchRequestPage({
 }: {
   params: Promise<{ locale: string }>
 }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
@@ -61,7 +64,7 @@ export default async function SearchRequestPage({
   const t = await getTranslations('SearchRequestPage')
   const nav = await getTranslations('Nav')
   const steps = t.raw('steps.items') as SearchStep[]
-  const faqItems = toFaqSectionItems(selectFaqsForPage(locale, 'buy'))
+  const faqItems = toFaqSectionItems(await selectFaqsForPage(locale, 'buy'))
   const buyUrl = `${SITE.url}/${locale}${localizePath('/buy', locale)}`
   const pageUrl = `${SITE.url}/${locale}${localizePath('/search-request', locale)}`
 

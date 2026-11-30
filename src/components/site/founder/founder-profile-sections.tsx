@@ -1,3 +1,4 @@
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import { ArrowUpRight } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import { CONTAINER, SECTION_LINK, SectionHeader } from '@/components/site/home/section-shell'
@@ -107,7 +108,7 @@ export async function FounderNetworkAndEngagement() {
               <p className="max-w-[56ch] text-sm leading-7 text-neutral-300">
                 {network('linkedinText')}
               </p>
-              <a
+              <ManagedAnchor
                 href={FOUNDER.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -115,7 +116,7 @@ export async function FounderNetworkAndEngagement() {
               >
                 {network('linkedinLink')}
                 <ArrowUpRight className="size-4" aria-hidden="true" />
-              </a>
+              </ManagedAnchor>
             </div>
           ) : null}
         </div>

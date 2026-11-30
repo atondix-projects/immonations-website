@@ -1,3 +1,4 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
@@ -16,7 +17,7 @@ import { findEntriesByDistrictSlug } from '@/lib/content/price-atlas'
 import { DISTRICTS, getRouteById, isRouteNoindex } from '@/lib/routing/route-catalog'
 import { breadcrumbList, faqPage, service } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 
 function hasDistrict(city: CitySlug, slug: string) {
   return (DISTRICTS[city] as readonly string[]).includes(slug)
@@ -184,6 +185,8 @@ export default async function DistrictPage({
 }: {
   params: Promise<{ locale: string; city: string; slug: string }>
 }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale, city, slug } = await params
   if (!hasLocale(routing.locales, locale) || !isCity(city) || !hasDistrict(city, slug)) notFound()
   setRequestLocale(locale)

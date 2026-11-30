@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import { TourEmbed } from '@/components/site/home/tour-embed'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
-import { getReference, PUBLISH_REFERENCE_METRICS } from '@/lib/content/references'
+import { getReference, PUBLISH_REFERENCE_METRICS } from '@/lib/content/cockpit/references'
 import { VIRTUAL_TOUR } from '@/lib/content/virtual-tour'
 
 /**
@@ -23,7 +23,7 @@ export async function TourExample({ locale }: { locale: Locale }) {
   // Die Rundgang-Labels teilt sich die Seite mit der Startseite (PremiumMarketing).
   const tour = await getTranslations({ locale, namespace: 'PremiumMarketing' })
 
-  const reference = getReference(VIRTUAL_TOUR.referenceId)
+  const reference = await getReference(VIRTUAL_TOUR.referenceId)
   const metrics =
     PUBLISH_REFERENCE_METRICS &&
     reference?.publication.metricsApproved &&

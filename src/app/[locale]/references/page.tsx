@@ -1,5 +1,7 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { ArrowRight, View } from 'lucide-react'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -8,8 +10,8 @@ import { routing } from '@/i18n/routing'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
 import { breadcrumbList, itemList } from '@/lib/seo/jsonld'
-import { SITE } from '@/lib/seo/site'
-import { listLocalizedReferences, listAllReferences } from '@/lib/content/references'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
+import { listLocalizedReferences, listAllReferences } from '@/lib/content/cockpit/references'
 import { JsonLd } from '@/components/site/json-ld'
 import { PageHero } from '@/components/site/templates/page-hero'
 import { CtaBand } from '@/components/site/templates/cta-band'
@@ -22,7 +24,7 @@ import { listBellVideos } from '@/lib/content/bell-videos'
 import { FeedbackVideos } from '@/components/site/home/feedback-videos'
 import { FeedbackReviews } from '@/components/site/home/feedback-reviews'
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -47,6 +49,8 @@ export async function generateMetadata({
 }
 
 export default async function ReferencesPage({ params }: { params: Promise<{ locale: string }> }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
@@ -54,8 +58,8 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
   const t = await getTranslations('ReferencesPage')
   const nav = await getTranslations('Nav')
   const soldT = await getTranslations('SoldVideos')
-  const records = listAllReferences()
-  const items = listLocalizedReferences(locale)
+  const records = await listAllReferences()
+  const items = await listLocalizedReferences(locale)
   const pagePath = localizePath('/references', locale)
   const storyLocale = locale as 'de' | 'en'
 
@@ -154,13 +158,13 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
             <p className="text-muted-foreground mt-5 text-[16px] leading-[1.65]">
               {t('tour.text')}
             </p>
-            <a
+            <ManagedAnchor
               href={`/${locale}#virtuelle-besichtigung`}
               className="text-primary focus-visible:ring-primary hover:text-brand-800 mt-8 inline-flex w-fit items-center gap-2 font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:outline-none"
             >
               {t('tour.link')}
               <ArrowRight aria-hidden="true" className="size-4" />
-            </a>
+            </ManagedAnchor>
           </div>
         </div>
       </section>

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { PDFDocument } from 'pdf-lib'
-import { handleSearchRequest } from '@/app/api/search-request/route'
+import { handleSearchRequest } from '@/app/api/search-request/handler'
 import type { OnOfficeProvider } from '@/lib/onoffice/types'
 
 // The proof-of-work check has its own suite (`spam-guard.test.ts`).

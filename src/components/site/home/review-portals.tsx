@@ -1,4 +1,5 @@
-import Image from 'next/image'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
+import Image from '@/components/site/managed-image'
 import { ArrowUpRight } from 'lucide-react'
 import { AnimatedNumber } from '@/components/site/animated-number'
 import {
@@ -55,7 +56,7 @@ export function PortalTile({
     : portal.basis.replace(/\.$/, '')
 
   return (
-    <a
+    <ManagedAnchor
       href={media.href}
       target="_blank"
       rel="noopener noreferrer"
@@ -135,7 +136,7 @@ export function PortalTile({
           </span>
         ) : null}
       </div>
-    </a>
+    </ManagedAnchor>
   )
 }
 

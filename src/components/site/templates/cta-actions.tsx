@@ -1,3 +1,4 @@
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import type { ComponentProps } from 'react'
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
@@ -6,7 +7,7 @@ type LinkHref = ComponentProps<typeof Link>['href']
 
 /**
  * A CTA target: a localized route, or an in-page anchor (`#kontakt`). Anchors render as a
- * plain `<a>` — a link to the current route would only scroll to the top
+ * plain `<ManagedAnchor>` — a link to the current route would only scroll to the top
  * (see `same-page-scroll.tsx`), so a CTA that leads to a form on the same page uses its id.
  */
 export type CtaHref = LinkHref | `#${string}`
@@ -21,9 +22,9 @@ const SECONDARY = 'border-brand-700 text-brand-800 hover:bg-brand-100 border'
 function CtaLink({ action, className }: { action: CtaAction; className: string }) {
   if (typeof action.href === 'string' && action.href.startsWith('#')) {
     return (
-      <a href={action.href} className={className}>
+      <ManagedAnchor href={action.href} className={className}>
         {action.label}
-      </a>
+      </ManagedAnchor>
     )
   }
   return (

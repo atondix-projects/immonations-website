@@ -3,12 +3,12 @@ import { getTranslations } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
 import { listBellVideos } from '@/lib/content/bell-videos'
 import { listSoldVideos } from '@/lib/content/sold-videos'
-import { listLocalizedReferences } from '@/lib/content/references'
-import { getAiPageCopy } from '@/content/ai-page'
-import { getAppointmentPageCopy } from '@/content/appointment-page'
-import { getWarningSignsPageCopy } from '@/content/warning-signs-page'
-import { getMagazinePageCopy } from '@/content/magazine-page'
-import { getAwardsPageCopy } from '@/content/awards-page'
+import { listLocalizedReferences } from '@/lib/content/cockpit/references'
+import { getAiPageCopy } from '@/lib/content/cockpit/copy'
+import { getAppointmentPageCopy } from '@/lib/content/cockpit/copy'
+import { getWarningSignsPageCopy } from '@/lib/content/cockpit/copy'
+import { getMagazinePageCopy } from '@/lib/content/cockpit/copy'
+import { getAwardsPageCopy } from '@/lib/content/cockpit/copy'
 import {
   AppointmentContactPerson,
   AppointmentConversation,
@@ -44,7 +44,7 @@ import {
 } from './magazine/magazine-page-sections'
 
 export async function AiContent({ locale }: { locale: Locale }) {
-  const page = getAiPageCopy(locale)
+  const page = await getAiPageCopy(locale)
 
   // Kundenvorlage Seite 10: Chat sichtbar oben, darunter Beispiel-Dialog, Kann/Kann nicht,
   // Datenschutz und Übergabe ans Team. FAQ und Abschluss-CTA kommen aus der Shell.
@@ -58,8 +58,8 @@ export async function AiContent({ locale }: { locale: Locale }) {
   )
 }
 
-export function WarningSignsContent({ locale }: { locale: Locale }) {
-  const page = getWarningSignsPageCopy(locale)
+export async function WarningSignsContent({ locale }: { locale: Locale }) {
+  const page = await getWarningSignsPageCopy(locale)
 
   // Kundenvorlage Seite 11: Masche in vier Schritten → neun Warnsätze → vier Folgeschäden →
   // Vergleich seriös/unseriös → Zahlen. FAQ (14) und Abschluss-CTA kommen aus der Shell.
@@ -88,7 +88,7 @@ export async function AppointmentContent({ locale }: { locale: Locale }) {
         text: 'Our team coordinates the actual appointment with you personally.',
       }
 
-  const page = getAppointmentPageCopy(locale)
+  const page = await getAppointmentPageCopy(locale)
 
   // Reihenfolge nach Kundenvorlage: Formate → Ablauf/Vorbereitung →
   // Ansprechpartner → Kontakt. FAQ und Abschluss-CTA kommen aus der Shell.
@@ -117,8 +117,8 @@ export async function AppointmentContent({ locale }: { locale: Locale }) {
   )
 }
 
-export function MagazineContent({ locale }: { locale: Locale }) {
-  const page = getMagazinePageCopy(locale)
+export async function MagazineContent({ locale }: { locale: Locale }) {
+  const page = await getMagazinePageCopy(locale)
 
   // Kundenvorlage Seite 14: Einleitung als Lede unter der H1, darunter das Blätterbuch,
   // dann Inhaltsverzeichnis/Geschichten (sobald Ausgabe 02 vorliegt), „Warum ein Magazin?",
@@ -135,7 +135,7 @@ export function MagazineContent({ locale }: { locale: Locale }) {
 
 export async function SoldContent({ locale }: { locale: Locale }) {
   const soldT = await getTranslations('SoldVideos')
-  const items = listLocalizedReferences(locale)
+  const items = await listLocalizedReferences(locale)
   const isGerman = locale === 'de'
 
   return (
@@ -201,7 +201,7 @@ export async function AwardsContent({ locale }: { locale: Locale }) {
           'Studied at Nuremberg Institute of Technology Georg Simon Ohm, graduating in 2024 with a Bachelor of Arts.',
       }
 
-  const page = getAwardsPageCopy(locale)
+  const page = await getAwardsPageCopy(locale)
 
   // Kundenvorlage Seite 16: Einleitung als Lede unter der H1, dann Überblickstabelle,
   // „Warum Auszeichnungen zählen", Nachweise als Zeitleiste, die bestehende Ingenieur-

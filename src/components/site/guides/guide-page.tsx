@@ -1,14 +1,16 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import { ArrowRight } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import { JsonLd } from '@/components/site/json-ld'
 import { CtaBand } from '@/components/site/templates/cta-band'
 import { FaqSection } from '@/components/site/templates/faq-section'
 import { PageHero } from '@/components/site/templates/page-hero'
-import { getGuide, type GuideId, type GuideLocale } from '@/content/guides'
+import { getGuide, type GuideId, type GuideLocale } from '@/lib/content/cockpit/guides'
 import { Link } from '@/i18n/navigation'
 import { article, breadcrumbList, faqPage } from '@/lib/seo/jsonld'
 import { localizePath } from '@/lib/seo/routes'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { GuideBlockView } from './guide-blocks'
 
 const CONTAINER = 'mx-auto w-full max-w-[1320px] px-5 sm:px-7 lg:px-12'
@@ -27,7 +29,9 @@ function formatDate(iso: string, locale: GuideLocale) {
  * FAQ, Querverweise und Abschluss-CTA. JSON-LD: BreadcrumbList, Article, FAQPage.
  */
 export async function GuidePage({ id, locale }: { id: GuideId; locale: GuideLocale }) {
-  const guide = getGuide(id)
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
+  const guide = await getGuide(id)
   const copy = guide.copy[locale]
   const t = await getTranslations('GuidePage')
   const pageUrl = `${SITE.url}/${locale}${localizePath(guide.internal, locale)}`
@@ -73,12 +77,12 @@ export async function GuidePage({ id, locale }: { id: GuideId; locale: GuideLoca
             <ol className="border-border mt-4 flex flex-col border-l">
               {copy.sections.map((section) => (
                 <li key={section.id}>
-                  <a
+                  <ManagedAnchor
                     href={`#${section.id}`}
                     className="hover:text-brand-700 hover:border-brand-700 -ml-px block border-l border-transparent py-1.5 pl-4 text-sm leading-snug text-neutral-600 transition-colors max-lg:py-3.5"
                   >
                     {section.heading}
-                  </a>
+                  </ManagedAnchor>
                 </li>
               ))}
             </ol>

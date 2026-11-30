@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
 import { GroupContent } from '@/components/site/group/group-page-sections'
-import { getGroupPageCopy } from '@/content/group-page'
+import { getGroupPageCopy } from '@/lib/content/cockpit/copy'
 import { routing } from '@/i18n/routing'
 import { getCatalogPageData } from '@/lib/content/catalog-page-route'
 import {
@@ -19,14 +19,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
-  const { content, routeRecord } = getCatalogPageData('group', locale)
+  const { content, routeRecord } = await getCatalogPageData('group', locale)
 
   return buildMetadata({
     locale,
     path: routeRecord.internal,
     localizedPaths: routeRecord.paths,
     // Kundentitel wörtlich — er nennt die Marke bereits, daher kein Marken-Suffix.
-    title: getGroupPageCopy(locale).metaTitle,
+    title: (await getGroupPageCopy(locale)).metaTitle,
     absoluteTitle: true,
     description: content.description,
     noindex: isRouteNoindex(routeRecord),

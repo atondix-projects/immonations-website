@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import de from '../../messages/de.json'
 import en from '../../messages/en.json'
-import { handleApplication } from '@/app/api/application/route'
+import { handleApplication } from '@/app/api/application/handler'
 import {
   ATTACHMENT_LIMITS,
   applicationPositions,

@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { videoObjectFor } from '@/lib/content/video-metadata'
 import { JsonLd } from '@/components/site/json-ld'
 import { getLocale, getTranslations } from 'next-intl/server'

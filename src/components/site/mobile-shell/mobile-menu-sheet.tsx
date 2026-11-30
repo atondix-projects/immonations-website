@@ -1,4 +1,6 @@
 'use client'
+import { useManagedTree } from '@/components/site/managed-content-provider'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 
 import {
   Building2,
@@ -22,7 +24,7 @@ import { getMobileNavigation, type MobileNavigationGroup } from '@/content/mobil
 import type { NavigationHref } from '@/content/navigation'
 import { Link, usePathname } from '@/i18n/navigation'
 import { routing, type Locale } from '@/i18n/routing'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { useSwipe } from '@/lib/use-swipe'
 import { cn } from '@/lib/utils'
 import { FeaturedLink, MENU_FOCUS as FOCUS, MenuSection } from './mobile-menu-sections'
@@ -72,7 +74,7 @@ export function MobileMenuSheet({
   const t = useTranslations('MobileShell')
   const pathname = usePathname()
   const params = useParams() as Record<string, unknown>
-  const groups = getMobileNavigation(locale)
+  const groups = useManagedTree('mobile_navigation', locale, getMobileNavigation(locale))
   const [activeId, setActiveId] = useState<string | null>(null)
   // A hairline under the title row once the visible level has scrolled beneath it.
   const [scrolled, setScrolled] = useState(false)
@@ -291,6 +293,8 @@ export function MobileMenuSheet({
 }
 
 function QuickActions({ onNavigate }: { onNavigate: () => void }) {
+  const SITE = useManagedTree('site', 'de', SITE_FALLBACK)
+
   const t = useTranslations('MobileShell')
   const tile =
     'border-border/70 bg-card active:bg-muted flex min-h-16 flex-col items-center justify-center gap-1 rounded-2xl border px-1 text-[13px] font-medium transition-colors'
@@ -304,14 +308,14 @@ function QuickActions({ onNavigate }: { onNavigate: () => void }) {
         <CalendarCheck className="text-brand-700 size-5" aria-hidden />
         {t('quickAppointment')}
       </Link>
-      <a
+      <ManagedAnchor
         href={`tel:${SITE.contact.phone.replace(/\s/g, '')}`}
         aria-label={t('callLabel', { phone: SITE.contact.phoneDisplay })}
         className={cn(tile, FOCUS)}
       >
         <Phone className="text-brand-700 size-5" aria-hidden />
         {t('call')}
-      </a>
+      </ManagedAnchor>
     </div>
   )
 }

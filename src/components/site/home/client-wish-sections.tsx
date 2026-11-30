@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import type { ReactNode } from 'react'
 import {
   ArrowUpRight,
@@ -30,11 +30,11 @@ import { VideoDialog, type VideoCaptionTrack } from '@/components/site/video-dia
 import { OnOfficeImage } from '@/components/site/properties/onoffice-image'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
-import { toFaqSectionItems, selectFaqsForPage } from '@/lib/content/faqs'
-import { listLocations } from '@/lib/content/locations'
+import { toFaqSectionItems, selectFaqsForPage } from '@/lib/content/cockpit/faqs'
+import { listLocations } from '@/lib/content/cockpit/locations'
 import { loadStaticEstateListings } from '@/lib/onoffice/listings'
 import { listBellVideos } from '@/lib/content/bell-videos'
-import { listSellerGuides } from '@/lib/content/seller-guides'
+import { listSellerGuides } from '@/lib/content/cockpit/seller-guides'
 import { cn } from '@/lib/utils'
 import { CONTAINER, EYEBROW, SECTION_LINK, SECTION_TITLE, SectionHeader } from './section-shell'
 
@@ -87,7 +87,7 @@ export async function PropertyTypePaths({
   compact?: boolean
 }) {
   const t = await getTranslations('Home.clientSections.propertyTypes')
-  const guides = listSellerGuides(locale)
+  const guides = await listSellerGuides(locale)
 
   return (
     <section
@@ -467,7 +467,7 @@ export async function OwnerKnowledge({ children }: { children?: ReactNode } = {}
 
 export async function RegionPreview({ locale }: { locale: Locale }) {
   const t = await getTranslations('Home.clientSections.regions')
-  const locations = listLocations(locale)
+  const locations = await listLocations(locale)
 
   return (
     <section id="regionen" className="bg-background scroll-mt-24 py-16 md:py-24">
@@ -783,7 +783,7 @@ export async function CollaborationPaths({ compact = false }: { compact?: boolea
 export async function HomeFaq({ locale }: { locale: Locale }) {
   const t = await getTranslations('Home.clientSections.faq')
   const items = toFaqSectionItems(
-    selectFaqsForPage(locale, 'sell', {
+    await selectFaqsForPage(locale, 'sell', {
       forceIds: ['valuation-cost-free', 'broker-cost-nuremberg', 'sale-duration', 'discreet-sale'],
       limit: 4,
     }),

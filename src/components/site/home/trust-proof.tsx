@@ -9,7 +9,7 @@ import {
   referenceImage,
   type ReferenceId,
   type ReferenceItem,
-} from '@/lib/content/references'
+} from '@/lib/content/cockpit/references'
 import { testimonialImage, testimonialReview, type TestimonialId } from '@/lib/content/testimonials'
 import { TrustProofGrid, type TrustProofExample } from './trust-proof-grid'
 import { CONTAINER } from './section-shell'
@@ -103,32 +103,38 @@ export async function TrustProof() {
       ]
     })
 
-  const reviewExamples = (badge: string) =>
-    REVIEW_SOURCES.flatMap<TrustProofExample>((source) => {
-      const review =
-        source.kind === 'reference'
-          ? getReferenceDetail(source.id)?.review
-          : testimonialReview(source.id)
-      if (!review) return []
+  const reviewExamples = async (badge: string): Promise<TrustProofExample[]> =>
+    (
+      await Promise.all(
+        REVIEW_SOURCES.map(async (source): Promise<TrustProofExample[]> => {
+          const review =
+            source.kind === 'reference'
+              ? (await getReferenceDetail(source.id))?.review
+              : testimonialReview(source.id)
+          if (!review) return []
 
-      return [
-        {
-          kind: 'review',
-          id: `review-${source.id}`,
-          image: review.screenshot.src,
-          // Ohne Hover erscheint nur eine 64-px-Kachel. Dort steht das Objekt
-          // bzw. die Person zur Bewertung — der Screenshot selbst wäre in
-          // dieser Größe ein grauer Streifen.
-          thumb:
-            source.kind === 'reference' ? referenceImage(source.id) : testimonialImage(source.id),
-          badge,
-          srLabel: review.reviewer,
-          reviewer: review.reviewer,
-          width: review.screenshot.width,
-          height: review.screenshot.height,
-        },
-      ]
-    })
+          return [
+            {
+              kind: 'review',
+              id: `review-${source.id}`,
+              image: review.screenshot.src,
+              // Ohne Hover erscheint nur eine 64-px-Kachel. Dort steht das Objekt
+              // bzw. die Person zur Bewertung — der Screenshot selbst wäre in
+              // dieser Größe ein grauer Streifen.
+              thumb:
+                source.kind === 'reference'
+                  ? referenceImage(source.id)
+                  : testimonialImage(source.id),
+              badge,
+              srLabel: review.reviewer,
+              reviewer: review.reviewer,
+              width: review.screenshot.width,
+              height: review.screenshot.height,
+            },
+          ]
+        }),
+      )
+    ).flat()
 
   const personExamples = (badge: string) =>
     PERSON_IDS.flatMap<TrustProofExample>((id) => {
@@ -149,7 +155,7 @@ export async function TrustProof() {
     })
 
   const examplesByIndex = [
-    reviewExamples(t('proof.trailBadges.reviews')),
+    await reviewExamples(t('proof.trailBadges.reviews')),
     propertyExamples(SALES_IDS, t('proof.trailBadges.sales')),
     propertyExamples(VOLUME_IDS, t('proof.trailBadges.volume')),
     personExamples(t('proof.trailBadges.search')),

@@ -8,7 +8,7 @@ import {
   formatThousandsRange,
   getApartmentSummary,
   type HousingComparison,
-} from '@/lib/content/market-insights'
+} from '@/lib/content/cockpit/market-insights'
 import { cn } from '@/lib/utils'
 
 /*

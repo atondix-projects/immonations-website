@@ -16,6 +16,7 @@ export default defineConfig({
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
   test: {
+    setupFiles: ['tests/contracts/setup.ts'],
     include: ['tests/contracts/**/*.test.ts'],
     exclude:
       process.env.SKIP_ASSET_SUITES === '1'

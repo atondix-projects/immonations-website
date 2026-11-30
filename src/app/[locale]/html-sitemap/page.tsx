@@ -1,3 +1,4 @@
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import { hasLocale } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
@@ -46,12 +47,12 @@ export default async function HtmlSitemapPage({ params }: { params: Promise<{ lo
             <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
               {routes.map((routeRecord) => (
                 <li key={routeRecord.id}>
-                  <a
+                  <ManagedAnchor
                     className="text-brand-700 hover:text-brand-800 text-sm font-medium underline-offset-4 hover:underline max-lg:inline-block max-lg:min-w-11 max-lg:py-3"
                     href={`/${locale}${routeRecord.paths[locale as Locale]}`.replace(/\/$/, '')}
                   >
                     {routeRecord.paths[locale as Locale] || '/'}
-                  </a>
+                  </ManagedAnchor>
                 </li>
               ))}
             </ul>

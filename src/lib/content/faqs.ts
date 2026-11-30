@@ -179,15 +179,18 @@ function localizeEntry(entry: FaqEntryDef, locale: Locale): FaqItem {
   }
 }
 
-function listAllFaqs(locale: Locale): FaqItem[] {
-  return FAQ_ENTRIES.map((entry) => localizeEntry(entry, locale))
+function listAllFaqs(locale: Locale, entries: FaqEntryDef[] = FAQ_ENTRIES): FaqItem[] {
+  return entries.map((entry) => localizeEntry(entry, locale))
 }
 
-export function listFaqsByCategory(locale: Locale): Array<{
+export function listFaqsByCategory(
+  locale: Locale,
+  entries: FaqEntryDef[] = FAQ_ENTRIES,
+): Array<{
   category: FaqCategoryId
   items: FaqItem[]
 }> {
-  const all = listAllFaqs(locale)
+  const all = listAllFaqs(locale, entries)
   return FAQ_CATEGORY_ORDER.map((category) => ({
     category,
     items: all.filter((item) => item.category === category).sort((a, b) => a.priority - b.priority),
@@ -202,6 +205,7 @@ export function selectFaqsForPage(
   locale: Locale,
   pageKey: PageFaqKey,
   overrides?: Partial<PageFaqProfile>,
+  entries: FaqEntryDef[] = FAQ_ENTRIES,
 ): FaqItem[] {
   const profile = { ...PAGE_FAQ_PROFILES[pageKey], ...overrides }
   const limit = profile.limit ?? 5
@@ -210,7 +214,7 @@ export function selectFaqsForPage(
   const forcedIds = profile.forceIds ?? []
   const forcedSet = new Set(forcedIds)
 
-  const all = listAllFaqs(locale)
+  const all = listAllFaqs(locale, entries)
   const byId = new Map(all.map((item) => [item.id, item]))
 
   const forced: FaqItem[] = []

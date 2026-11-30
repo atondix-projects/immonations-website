@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
-import { getWarningSignsPageCopy } from '@/content/warning-signs-page'
+import { getWarningSignsPageCopy } from '@/lib/content/cockpit/copy'
 import { routing } from '@/i18n/routing'
 import { getCatalogPageData } from '@/lib/content/catalog-page-route'
 import {
@@ -19,14 +19,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
-  const { content, routeRecord } = getCatalogPageData('warning-signs', locale)
+  const { content, routeRecord } = await getCatalogPageData('warning-signs', locale)
 
   return buildMetadata({
     locale,
     path: routeRecord.internal,
     localizedPaths: routeRecord.paths,
     // Kundentitel wörtlich inkl. „| Immonation" — kein zweites Marken-Suffix.
-    title: getWarningSignsPageCopy(locale).metaTitle,
+    title: (await getWarningSignsPageCopy(locale)).metaTitle,
     absoluteTitle: true,
     description: content.description,
     noindex: isRouteNoindex(routeRecord),

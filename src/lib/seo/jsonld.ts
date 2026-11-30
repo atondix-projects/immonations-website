@@ -11,27 +11,34 @@ function absoluteUrl(url: string | undefined): string | undefined {
   return url ? new URL(url, `${SITE.url}/`).href : undefined
 }
 
-export function organization(input: { locale: string; url: string; name: string }): Thing {
+export function organization(input: {
+  locale: string
+  url: string
+  name: string
+  site?: typeof SITE
+}): Thing {
+  const managedSite = input.site ?? SITE
+
   return {
     ...ctx,
     '@type': 'Organization',
     '@id': organizationId,
     name: input.name,
-    legalName: SITE.legalName,
-    vatID: SITE.vatId,
+    legalName: managedSite.legalName,
+    vatID: managedSite.vatId,
     url: input.url,
     logo: logoUrl,
-    address: { '@type': 'PostalAddress', ...SITE.address },
-    telephone: SITE.contact.phone,
-    email: SITE.contact.email,
-    sameAs: [...Object.values(SITE.socials), SITE.googleMapsUrl],
+    address: { '@type': 'PostalAddress', ...managedSite.address },
+    telephone: managedSite.contact.phone,
+    email: managedSite.contact.email,
+    sameAs: [...Object.values(managedSite.socials), managedSite.googleMapsUrl],
     contactPoint: [
       {
         '@type': 'ContactPoint',
         contactType: 'customer support',
-        email: SITE.contact.email,
-        telephone: SITE.contact.phone,
-        availableLanguage: [...SITE.locales],
+        email: managedSite.contact.email,
+        telephone: managedSite.contact.phone,
+        availableLanguage: [...managedSite.locales],
       },
     ],
   }
@@ -334,6 +341,7 @@ export type OpeningHours = {
 }
 
 export function localBusiness(input: {
+  site?: typeof SITE
   locale: string
   name: string
   address: {
@@ -347,26 +355,28 @@ export function localBusiness(input: {
   email?: string
   openingHours?: OpeningHours[]
 }): Thing {
+  const managedSite = input.site ?? SITE
+
   return {
     ...ctx,
     '@type': 'RealEstateAgent',
     '@id': organizationId,
     name: input.name,
-    legalName: SITE.legalName,
+    legalName: managedSite.legalName,
     logo: logoUrl,
     address: { '@type': 'PostalAddress', ...input.address },
     geo: input.geo ? { '@type': 'GeoCoordinates', ...input.geo } : undefined,
-    telephone: input.telephone ?? SITE.contact.phone,
-    email: input.email ?? SITE.contact.email,
-    hasMap: SITE.googleMapsUrl,
-    sameAs: [...Object.values(SITE.socials), SITE.googleMapsUrl],
+    telephone: input.telephone ?? managedSite.contact.phone,
+    email: input.email ?? managedSite.contact.email,
+    hasMap: managedSite.googleMapsUrl,
+    sameAs: [...Object.values(managedSite.socials), managedSite.googleMapsUrl],
     openingHoursSpecification: input.openingHours?.map((slot) => ({
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: slot.dayOfWeek,
       opens: slot.opens,
       closes: slot.closes,
     })),
-    url: SITE.url,
+    url: managedSite.url,
   }
 }
 

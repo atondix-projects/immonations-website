@@ -1,6 +1,7 @@
 'use client'
+import { ManagedVideo } from '@/components/site/managed-video'
 
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import type { SoldVideo } from '@/lib/content/sold-videos'
@@ -100,7 +101,7 @@ export function SoldVideoTile({
           loading="lazy"
           className="scale-[1.06] object-cover backface-hidden"
         />
-        <video
+        <ManagedVideo
           ref={videoRef}
           src={item.video}
           width={item.width}

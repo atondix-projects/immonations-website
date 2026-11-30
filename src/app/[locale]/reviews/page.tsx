@@ -1,3 +1,4 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import type { Metadata } from 'next'
 import { GuideLink } from '@/components/site/guides/guide-link'
 import { hasLocale } from 'next-intl'
@@ -24,11 +25,11 @@ import {
   listTestimonialReviews,
 } from '@/lib/content/google-reviews'
 import { listReviewPortalUrls } from '@/lib/content/review-portals'
-import { listReferencesByPropertyType } from '@/lib/content/references'
+import { listReferencesByPropertyType } from '@/lib/content/cockpit/references'
 import { breadcrumbList, faqPage, realEstateAgent } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 
 type Headline = { platform: string; rating: string; count: string; link: string }
 type Stat = { value: string; label: string }
@@ -63,6 +64,8 @@ export async function generateMetadata({
 }
 
 export default async function ReviewsPage({ params }: { params: Promise<{ locale: string }> }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
@@ -231,7 +234,7 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
       />
 
       <ReferenceProofRail
-        references={listReferencesByPropertyType('apartment')}
+        references={await listReferencesByPropertyType('apartment')}
         locale={language}
         eyebrow={referencesT('gallery.eyebrow')}
         title={referencesT('proof.title')}

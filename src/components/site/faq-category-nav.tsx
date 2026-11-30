@@ -1,3 +1,4 @@
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 
@@ -23,7 +24,7 @@ export function FaqCategoryNav({
     >
       <div className="mx-auto flex w-full max-w-[1320px] gap-2 overflow-x-auto px-5 py-3 sm:px-7 lg:px-12">
         {items.map((item) => (
-          <a
+          <ManagedAnchor
             key={item.id}
             href={`#${item.id}`}
             className={cn(
@@ -32,7 +33,7 @@ export function FaqCategoryNav({
             )}
           >
             {item.label}
-          </a>
+          </ManagedAnchor>
         ))}
       </div>
     </nav>

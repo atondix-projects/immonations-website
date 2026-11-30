@@ -1,5 +1,5 @@
 import type { Locale } from '@/i18n/routing'
-import type { ReferenceRecord } from '@/lib/content/references'
+import type { ReferenceRecord } from '@/lib/content/cockpit/references'
 import { ReferenceProofRail } from './reference-proof-rail'
 
 export function RelatedReferenceBlock({

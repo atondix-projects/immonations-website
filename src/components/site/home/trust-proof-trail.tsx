@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { Star } from 'lucide-react'
 import ImageTrail, { ImageTrailItem } from '@/components/fancy/image/image-trail'
 import { cn } from '@/lib/utils'

@@ -1,4 +1,5 @@
-import Image from 'next/image'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
+import Image from '@/components/site/managed-image'
 import { ArrowUpRight } from 'lucide-react'
 import type { AwardId, AwardRecord, AwardsPageCopy } from '@/content/awards-page'
 import { CONTAINER } from '../home/section-shell'
@@ -149,7 +150,7 @@ export function AwardsProofTimeline({
                   </h3>
                   <p className="text-muted-foreground mt-1.5 text-sm">{award.issuer}</p>
                   {award.proofHref ? (
-                    <a
+                    <ManagedAnchor
                       href={award.proofHref}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -158,7 +159,7 @@ export function AwardsProofTimeline({
                       {copy.linkLabel}
                       <span className="sr-only">: {award.award}</span>
                       <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </a>
+                    </ManagedAnchor>
                   ) : null}
                 </div>
               </div>

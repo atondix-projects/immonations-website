@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
-import { HOME_GUIDES } from '@/content/guides'
+import { HOME_GUIDES } from '@/lib/content/cockpit/guides'
 import { Link } from '@/i18n/navigation'
 
 /**

@@ -5,7 +5,7 @@ import {
   HOUSING_MARKET,
   NUREMBERG_DISTRICT_TRANSACTIONS,
   type HousingSeries,
-} from '@/lib/content/market-insights'
+} from '@/lib/content/cockpit/market-insights'
 import { cn } from '@/lib/utils'
 
 /**

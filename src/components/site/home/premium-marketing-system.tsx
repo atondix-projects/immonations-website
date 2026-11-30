@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { cn } from '@/lib/utils'
 import { AnimatedNumber } from '@/components/site/animated-number'

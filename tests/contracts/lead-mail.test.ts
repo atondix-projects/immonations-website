@@ -1,8 +1,8 @@
 import { PDFDocument, StandardFonts } from 'pdf-lib'
 import { createTransport } from 'nodemailer'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { handleContact } from '@/app/api/contact/route'
-import { handleValuation } from '@/app/api/valuation/route'
+import { handleContact } from '@/app/api/contact/handler'
+import { handleValuation } from '@/app/api/valuation/handler'
 import { deliverLead } from '@/lib/leads/deliver'
 import {
   buildLeadNotice,

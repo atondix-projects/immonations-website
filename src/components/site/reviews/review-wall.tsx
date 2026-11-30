@@ -1,6 +1,7 @@
 'use client'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { useMemo, useState } from 'react'
 import { Star } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -133,7 +134,7 @@ export function ReviewWall({ reviews, locale, filters, labels }: ReviewWallProps
             >
               <div className="flex items-start justify-between gap-3">
                 <Stars rating={item.rating} />
-                <a
+                <ManagedAnchor
                   href={item.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -141,7 +142,7 @@ export function ReviewWall({ reviews, locale, filters, labels }: ReviewWallProps
                 >
                   {item.sourceLabel}
                   <span className="sr-only">. {labels.openSource}</span>
-                </a>
+                </ManagedAnchor>
               </div>
               <div className="mt-4">
                 <QuoteBody
@@ -164,14 +165,14 @@ export function ReviewWall({ reviews, locale, filters, labels }: ReviewWallProps
                 ) : null}
                 <p>
                   {item.authorUrl ? (
-                    <a
+                    <ManagedAnchor
                       href={item.authorUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:text-foreground font-medium underline-offset-4 hover:underline"
                     >
                       {item.author}
-                    </a>
+                    </ManagedAnchor>
                   ) : (
                     <span className="text-foreground font-medium">{item.author}</span>
                   )}

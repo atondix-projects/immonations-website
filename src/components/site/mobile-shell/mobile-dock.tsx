@@ -1,4 +1,7 @@
 'use client'
+import { useManagedTree } from '@/components/site/managed-content-provider'
+
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 
 import dynamic from 'next/dynamic'
 import {
@@ -15,7 +18,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { OPEN_CHAT_EVENT, type OpenChatDetail } from '@/components/site/chat/open-chat-button'
 import { useConsentChoice, useIsHydrated } from '@/components/site/consent/use-consent'
 import { Link, usePathname } from '@/i18n/navigation'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { useKeyboardOpen } from '@/lib/use-keyboard-open'
 import { cn } from '@/lib/utils'
 import type { ChatView } from '@/components/site/chat/chat-widget'
@@ -24,8 +27,6 @@ import { useDockScroll } from './use-dock-scroll'
 
 const ChatHost = dynamic(() => import('./chat-host').then((module) => module.ChatHost))
 const preloadChat = () => void import('./chat-host')
-
-const PHONE_HREF = `tel:${SITE.contact.phone.replace(/\s/g, '')}`
 
 /** Pages that already are the booking (or an equivalent form): the pill would only repeat them. */
 const PILL_SUPPRESSED = new Set(['/appointment', '/contact', '/property-valuation'])
@@ -61,6 +62,9 @@ const BUBBLE = cn(
  * tour video with it) downloads on the first tap, never with the page.
  */
 export function MobileDock() {
+  const SITE = useManagedTree('site', 'de', SITE_FALLBACK)
+  const PHONE_HREF = `tel:${SITE.contact.phone.replace(/\s/g, '')}`
+
   const t = useTranslations('MobileShell')
   const dockT = useTranslations('CornerDock')
   const chatT = useTranslations('Chat')
@@ -207,7 +211,7 @@ export function MobileDock() {
                 <ArrowUp className="size-5" aria-hidden />
               </button>
             ) : null}
-            <a
+            <ManagedAnchor
               href={PHONE_HREF}
               aria-label={t('callLabel', { phone: SITE.contact.phoneDisplay })}
               onClick={() => setMenuOpen(false)}
@@ -219,7 +223,7 @@ export function MobileDock() {
             >
               <Phone className="text-brand-700 size-5" aria-hidden />
               {t('call')}
-            </a>
+            </ManagedAnchor>
             <button
               type="button"
               aria-haspopup="dialog"

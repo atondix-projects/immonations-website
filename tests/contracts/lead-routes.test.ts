@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { handleContact } from '@/app/api/contact/route'
-import { handleValuation } from '@/app/api/valuation/route'
+import { handleContact } from '@/app/api/contact/handler'
+import { handleValuation } from '@/app/api/valuation/handler'
 import type { OnOfficeProvider } from '@/lib/onoffice/types'
 
 // The proof-of-work check has its own suite (`spam-guard.test.ts`).

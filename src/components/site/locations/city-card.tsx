@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { LocationHubCity } from '@/lib/content/location-hub'

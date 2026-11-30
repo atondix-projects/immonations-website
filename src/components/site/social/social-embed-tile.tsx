@@ -1,6 +1,7 @@
 'use client'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { ArrowUpRight, Play } from 'lucide-react'
 import { useState } from 'react'
 import { ImmonationMark } from '@/components/site/brand/immonation-mark'
@@ -164,7 +165,7 @@ export function SocialEmbedTile({
 
   if (!playable) {
     return (
-      <a
+      <ManagedAnchor
         href={href}
         target="_blank"
         rel="noopener noreferrer"
@@ -173,7 +174,7 @@ export function SocialEmbedTile({
       >
         {backdrop}
         {overlay}
-      </a>
+      </ManagedAnchor>
     )
   }
 

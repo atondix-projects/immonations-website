@@ -1,6 +1,6 @@
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { Link } from '@/i18n/navigation'
-import type { ReferenceItem } from '@/lib/content/references'
+import type { ReferenceItem } from '@/lib/content/cockpit/references'
 
 /** Verkaufsreferenzen außerhalb der fünf Regionsseiten, je mit Link zur Fallstudie. */
 export function RegionTowns({ references }: { references: ReferenceItem[] }) {

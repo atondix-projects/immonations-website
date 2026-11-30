@@ -1,3 +1,5 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import type { Metadata } from 'next'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { hasLocale } from 'next-intl'
@@ -34,10 +36,10 @@ import {
 import type { TestimonialStory } from '@/lib/content/testimonials'
 import { PUBLIC_TESTIMONIALS } from '@/lib/content/public-testimonials'
 import { breadcrumbList, faqPage } from '@/lib/seo/jsonld'
-import { listReferencesByPropertyType } from '@/lib/content/references'
+import { listReferencesByPropertyType } from '@/lib/content/cockpit/references'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { cn } from '@/lib/utils'
 
 /** Anker der Videosektion — Video-Interviews in den Karten verweisen darauf. */
@@ -82,6 +84,8 @@ export default async function TestimonialsPage({
 }: {
   params: Promise<{ locale: string }>
 }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
@@ -259,7 +263,7 @@ export default async function TestimonialsPage({
             />
           </div>
 
-          <a
+          <ManagedAnchor
             href={GOOGLE_PROFILE}
             target="_blank"
             rel="noopener noreferrer"
@@ -267,7 +271,7 @@ export default async function TestimonialsPage({
           >
             {t('allLink')}
             <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
+          </ManagedAnchor>
           <p className="text-muted-foreground mx-auto mt-5 max-w-[48ch] text-xs leading-relaxed text-pretty">
             {t(live ? 'attribution.live' : 'attribution.curated')}
           </p>
@@ -284,7 +288,7 @@ export default async function TestimonialsPage({
           </div>
           {/* Im Bestand gibt es keine Place-ID für den direkten Link zum
               Bewertungsformular; bis sie vorliegt, öffnet der Button das Google-Profil. */}
-          <a
+          <ManagedAnchor
             href={GOOGLE_PROFILE}
             target="_blank"
             rel="noopener noreferrer"
@@ -292,12 +296,12 @@ export default async function TestimonialsPage({
           >
             {t('feedback.button')}
             <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
+          </ManagedAnchor>
         </div>
       </section>
 
       <ReferenceProofRail
-        references={listReferencesByPropertyType('house')}
+        references={await listReferencesByPropertyType('house')}
         locale={language}
         eyebrow={referencesT('gallery.eyebrow')}
         title={referencesT('proof.title')}

@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import type { NavigationHref } from '@/content/navigation'
-import { listLocations } from '@/lib/content/locations'
+import { listLocations } from '@/lib/content/cockpit/locations'
 import { cn } from '@/lib/utils'
 
 /**
@@ -166,7 +166,7 @@ export async function AboutProof() {
 export async function AboutPlace({ locale }: { locale: 'de' | 'en' }) {
   const t = await getTranslations('AboutPage')
   const cities = t.raw('area.cities') as AreaCity[]
-  const citySlugs = new Set(listLocations(locale).map((location) => location.slug))
+  const citySlugs = new Set((await listLocations(locale)).map((location) => location.slug))
 
   return (
     <section id="region" className="border-border border-t py-16 md:py-20">

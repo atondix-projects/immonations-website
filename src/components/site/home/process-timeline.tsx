@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { useEffect, useRef, useState, type ComponentProps, type KeyboardEvent } from 'react'
 import {
   ArrowLeft,

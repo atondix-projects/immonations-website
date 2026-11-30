@@ -1,7 +1,7 @@
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { MapPin } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
-import type { ReferenceItem } from '@/lib/content/references'
+import type { ReferenceItem } from '@/lib/content/cockpit/references'
 
 export function ReferenceCard({
   item,

@@ -10,12 +10,20 @@ import { routing, type Locale } from '@/i18n/routing'
 import { getRouteById, isRouteNoindex } from '@/lib/routing/route-catalog'
 import { breadcrumbList, faqPage, service } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
+import { getManagedTree } from './cockpit/server'
 import { SITE } from '@/lib/seo/site'
 
-export function getCatalogPageData(id: CatalogPageId, locale: Locale) {
+export async function getCatalogPageData(id: CatalogPageId, locale: Locale) {
   const routeRecord = getRouteById(id)
   if (!routeRecord || routeRecord.status === 'reserved') notFound()
-  return { content: getCatalogPage(id, locale), routeRecord }
+  return {
+    content: await getManagedTree(
+      `catalog_${id.replaceAll('-', '_')}`,
+      locale,
+      getCatalogPage(id, locale),
+    ),
+    routeRecord,
+  }
 }
 
 export function createCatalogMetadata(id: CatalogPageId) {
@@ -26,7 +34,7 @@ export function createCatalogMetadata(id: CatalogPageId) {
   }): Promise<Metadata> {
     const { locale } = await params
     if (!hasLocale(routing.locales, locale)) notFound()
-    const { content, routeRecord } = getCatalogPageData(id, locale)
+    const { content, routeRecord } = await getCatalogPageData(id, locale)
 
     return buildMetadata({
       locale,
@@ -49,7 +57,7 @@ export function createCatalogPage(id: CatalogPageId, renderExtra?: (locale: Loca
     const { locale } = await params
     if (!hasLocale(routing.locales, locale)) notFound()
     setRequestLocale(locale)
-    const { content, routeRecord } = getCatalogPageData(id, locale)
+    const { content, routeRecord } = await getCatalogPageData(id, locale)
     const pageUrl = `${SITE.url}/${locale}${routeRecord.paths[locale]}`
 
     return (

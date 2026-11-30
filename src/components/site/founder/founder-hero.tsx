@@ -1,4 +1,5 @@
-import Image from 'next/image'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
+import Image from '@/components/site/managed-image'
 import { ArrowUpRight } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import { ImmonationMark } from '@/components/site/brand/immonation-mark'
@@ -45,7 +46,7 @@ export async function FounderHero() {
               {t('primary')}
             </Link>
             {FOUNDER.linkedinUrl ? (
-              <a
+              <ManagedAnchor
                 href={FOUNDER.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -53,7 +54,7 @@ export async function FounderHero() {
               >
                 {t('linkedin')}
                 <ArrowUpRight className="size-4" aria-hidden="true" />
-              </a>
+              </ManagedAnchor>
             ) : null}
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
@@ -5,14 +6,14 @@ import { notFound } from 'next/navigation'
 import { JsonLd } from '@/components/site/json-ld'
 import { CatalogPage } from '@/components/site/templates/catalog-page'
 import { routing } from '@/i18n/routing'
-import { getSituationGuide, listAllSituationGuides } from '@/lib/content/situations'
+import { getSituationGuide, listAllSituationGuides } from '@/lib/content/cockpit/situations'
 import { GuideLink } from '@/components/site/guides/guide-link'
-import { GUIDES } from '@/content/guides'
+import { GUIDES } from '@/lib/content/cockpit/guides'
 import { getCanonicalTarget, getRouteById } from '@/lib/routing/route-catalog'
 import { localizePath } from '@/lib/seo/routes'
 import { breadcrumbList, faqPage, service } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 
 export function generateStaticParams() {
   return listAllSituationGuides().map((guide) => ({ locale: guide.locale, slug: guide.slug }))
@@ -25,7 +26,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
-  const guide = getSituationGuide(locale, slug)
+  const guide = await getSituationGuide(locale, slug)
   if (!guide) notFound()
   const routeRecord = getRouteById(`situation:${guide.translationKey}`)
   if (!routeRecord) notFound()
@@ -47,10 +48,12 @@ export default async function SituationPage({
 }: {
   params: Promise<{ locale: string; slug: string }>
 }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale, slug } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
-  const guide = getSituationGuide(locale, slug)
+  const guide = await getSituationGuide(locale, slug)
   if (!guide) notFound()
   const routeRecord = getRouteById(`situation:${guide.translationKey}`)
   if (!routeRecord) notFound()

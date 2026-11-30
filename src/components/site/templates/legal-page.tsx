@@ -1,10 +1,11 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { JsonLd } from '@/components/site/json-ld'
 import { WithdrawalForm } from '@/components/site/withdrawal-form'
 import { breadcrumbList } from '@/lib/seo/jsonld'
 import { localizePath } from '@/lib/seo/routes'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { TextPage, type TextSection } from './text-page'
 
 type LegalNamespace = 'LegalImprint' | 'LegalPrivacy' | 'LegalTerms' | 'LegalWithdrawal'
@@ -42,6 +43,8 @@ export async function LegalPage({
   namespace: LegalNamespace
   internalPath: '/imprint' | '/privacy' | '/terms' | '/withdrawal'
 }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const t = await getTranslations(namespace)
   const nav = await getTranslations('Nav')
   const sections = t.raw('sections') as TextSection[]

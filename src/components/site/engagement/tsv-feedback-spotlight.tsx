@@ -1,3 +1,5 @@
+import { COPY } from '@/content/managed-inline/tsv_feedback'
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import { Clock3, Volume2 } from 'lucide-react'
 import { videoObjectFor } from '@/lib/content/video-metadata'
 import { JsonLd } from '@/components/site/json-ld'
@@ -22,27 +24,8 @@ import { TSV_FEEDBACK_VIDEO, TSV_QUOTES } from '@/lib/content/tsv-zirndorf'
  * Film — es steht deshalb nur einmal auf der Seite, hier beim Sprecher.
  */
 
-const COPY = {
-  de: {
-    eyebrow: 'Der Partner im O-Ton',
-    title: 'Hören Sie es von Marcus Grun',
-    lede: 'Der Abteilungsleiter der Leichtathletik beim TSV Zirndorf hat sich vor die Kamera gestellt und erzählt in gut einer Minute, wie sich die Zusammenarbeit mit Immonation anfühlt.',
-    duration: '1:21 Minuten',
-    sound: 'Mit Ton, auf Deutsch',
-    note: 'Aufgenommen im Immonation-Büro in Zirndorf.',
-  },
-  en: {
-    eyebrow: 'Our partner, in his own words',
-    title: 'Hear it from Marcus Grun',
-    lede: 'The head of the athletics division at TSV Zirndorf stepped in front of the camera and spends just over a minute describing what working with Immonation feels like.',
-    duration: '1:21 minutes',
-    sound: 'With sound, in German',
-    note: 'Recorded at the Immonation office in Zirndorf.',
-  },
-} as const
-
 export async function TsvFeedbackSpotlight({ locale }: { locale: Locale }) {
-  const copy = COPY[locale]
+  const copy = await getManagedTree('inline_tsv_feedback', locale, COPY[locale])
   const tVideo = await getTranslations('VideoDialog')
   const t = await getTranslations('BlogPost')
 

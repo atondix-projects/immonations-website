@@ -1,3 +1,4 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import type { Metadata } from 'next'
 import { ArrowUpRight, Building2, House, Landmark, MapPinned } from 'lucide-react'
 import { hasLocale } from 'next-intl'
@@ -10,16 +11,16 @@ import { ProcessTimeline, type SalesProcessStep } from '@/components/site/home/p
 import { ReferenceContextSection } from '@/components/site/references/reference-context-section'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
-import { listSellerGuides } from '@/lib/content/seller-guides'
-import { listReferencesForSellerGuide } from '@/lib/content/references'
+import { listSellerGuides } from '@/lib/content/cockpit/seller-guides'
+import { listReferencesForSellerGuide } from '@/lib/content/cockpit/references'
 import { breadcrumbList } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 
 const GUIDE_ICONS = [House, Building2, MapPinned, Landmark] as const
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -43,6 +44,8 @@ export async function generateMetadata({
 }
 
 export default async function SellerHubPage({ params }: { params: Promise<{ locale: string }> }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
@@ -51,13 +54,13 @@ export default async function SellerHubPage({ params }: { params: Promise<{ loca
   const nav = await getTranslations('Nav')
   const processT = await getTranslations('SalesProcess')
   const processUiT = await getTranslations('Home.process')
-  const guides = listSellerGuides(locale)
+  const guides = await listSellerGuides(locale)
   const processSteps = processT.raw('steps') as SalesProcessStep[]
   const sellerProof = [
-    listReferencesForSellerGuide('sell-house')[0],
-    listReferencesForSellerGuide('sell-apartment')[0],
-    listReferencesForSellerGuide('sell-apartment-building')[0],
-    listReferencesForSellerGuide('sell-land')[0],
+    (await listReferencesForSellerGuide('sell-house'))[0],
+    (await listReferencesForSellerGuide('sell-apartment'))[0],
+    (await listReferencesForSellerGuide('sell-apartment-building'))[0],
+    (await listReferencesForSellerGuide('sell-land'))[0],
   ].filter((reference): reference is NonNullable<typeof reference> => Boolean(reference))
   const pageUrl = `${SITE.url}/${locale}${localizePath('/sell', locale)}`
 

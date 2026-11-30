@@ -1,3 +1,4 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -13,7 +14,7 @@ import {
 } from '@/lib/leads/confirmation-mail/copy'
 import { isMailPreviewEnabled, sampleConfirmationMail } from '@/lib/leads/confirmation-mail/preview'
 import { buildMetadata } from '@/lib/seo/metadata'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { cn } from '@/lib/utils'
 
 export const dynamic = 'force-dynamic'
@@ -54,6 +55,8 @@ export default async function MailPreviewPage({
   params: Params
   searchParams: SearchParams
 }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const locale = await guard(params)
   setRequestLocale(locale)
   const t = await getTranslations('MailPreview')

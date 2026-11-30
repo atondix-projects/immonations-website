@@ -1,4 +1,5 @@
 'use client'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 
 import { useId, useState } from 'react'
 import {
@@ -76,7 +77,7 @@ export function ChatSources({ label, sources }: { label: string; sources: ChatSo
       </div>
       <div id={detailId} aria-live="polite">
         {selected ? (
-          <a
+          <ManagedAnchor
             href={selected.url}
             className="group animate-chat-message text-brand-700 border-brand-700 mt-2 flex items-start gap-2 border-l-2 bg-neutral-50 py-2 pr-2 pl-3 text-sm leading-snug motion-reduce:animate-none"
           >
@@ -84,7 +85,7 @@ export function ChatSources({ label, sources }: { label: string; sources: ChatSo
               {selected.title}
             </span>
             <ArrowUpRight className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-          </a>
+          </ManagedAnchor>
         ) : null}
       </div>
     </div>

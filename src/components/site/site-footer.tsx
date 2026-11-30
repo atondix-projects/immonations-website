@@ -1,9 +1,11 @@
-import Image from 'next/image'
+import { getManagedTree } from '@/lib/content/cockpit/server'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
+import Image from '@/components/site/managed-image'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { ImmonationMark } from '@/components/site/brand/immonation-mark'
 import { PROVENEXPERT_SEAL } from '@/lib/content/review-portals'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 
 const LINK_CLASSES =
   'max-lg:flex max-lg:min-h-11 max-lg:items-center text-[15px] leading-snug text-neutral-400 transition-colors hover:text-white focus-visible:text-white focus-visible:underline focus-visible:outline-none'
@@ -16,6 +18,8 @@ const SUBGROUP_LINK_CLASSES =
 const BADGE_CLASSES = 'border border-white/15 px-3 py-2 text-[13px] leading-none text-neutral-400'
 
 export async function SiteFooter() {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const t = await getTranslations('Footer')
   const tSite = await getTranslations('Site')
   const tOffice = await getTranslations('ContactPage.office')
@@ -51,26 +55,26 @@ export async function SiteFooter() {
               <span>
                 {SITE.address.postalCode} {SITE.address.addressLocality}
               </span>
-              <a
+              <ManagedAnchor
                 href={`tel:${SITE.contact.phone.replace(/\s/g, '')}`}
                 className="hover:text-white focus-visible:underline max-lg:flex max-lg:min-h-11 max-lg:items-center"
               >
                 {SITE.contact.phoneDisplay}
-              </a>
-              <a
+              </ManagedAnchor>
+              <ManagedAnchor
                 href={`mailto:${SITE.contact.email}`}
                 className="hover:text-white focus-visible:underline max-lg:flex max-lg:min-h-11 max-lg:items-center"
               >
                 {SITE.contact.email}
-              </a>
-              <a
+              </ManagedAnchor>
+              <ManagedAnchor
                 href={SITE.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-1 underline underline-offset-4 hover:text-white max-lg:flex max-lg:min-h-11 max-lg:items-center"
               >
                 {tOffice('routeCta')}
-              </a>
+              </ManagedAnchor>
             </address>
             <div className="flex flex-col items-start gap-2.5">
               <span className={BADGE_CLASSES}>{t('badges.immowelt')}</span>
@@ -99,7 +103,7 @@ export async function SiteFooter() {
                 className="h-16 w-auto object-contain"
               />
               {/* Live von ProvenExpert, damit das Siegel neue Bewertungen selbst nachzieht. */}
-              <a
+              <ManagedAnchor
                 href={PROVENEXPERT_SEAL.href}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -113,7 +117,7 @@ export async function SiteFooter() {
                   unoptimized
                   className="h-28 w-auto"
                 />
-              </a>
+              </ManagedAnchor>
             </div>
           </div>
 

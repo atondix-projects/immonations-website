@@ -1,3 +1,4 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -9,14 +10,14 @@ import { buildMetadata } from '@/lib/seo/metadata'
 import { JsonLd } from '@/components/site/json-ld'
 import { breadcrumbList, service } from '@/lib/seo/jsonld'
 import { localizePath } from '@/lib/seo/routes'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { PageHero } from '@/components/site/templates/page-hero'
 import { ReferenceProofRail } from '@/components/site/references/reference-proof-rail'
 import { PropertyCard } from '@/components/site/properties/property-card'
 import { PropertyMapCard } from '@/components/site/properties/property-map-card'
 import { PropertySearch } from '@/components/site/property-search/property-search'
 import { resolveOptionLabels } from '@/components/site/property-search/resolve-option-labels'
-import { listReferencesForListing } from '@/lib/content/references'
+import { listReferencesForListing } from '@/lib/content/cockpit/references'
 import { loadEstateListings } from '@/lib/onoffice/listings'
 import { parseEstateFilter } from '@/lib/property-search/filter'
 import { buildPlaces, toSearchableEstate } from '@/lib/property-search/model'
@@ -55,6 +56,8 @@ export default async function BuyPage({
   params: Promise<{ locale: string }>
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
@@ -74,10 +77,14 @@ export default async function BuyPage({
   const pageUrl = `${SITE.url}/${locale}${buyPath}`
   const listingReferences = [
     ...new Map(
-      listings
-        .flatMap((listing) =>
-          listReferencesForListing({ location: listing.location, type: listing.propertyType }),
+      (
+        await Promise.all(
+          listings.map((listing) =>
+            listReferencesForListing({ location: listing.location, type: listing.propertyType }),
+          ),
         )
+      )
+        .flat()
         .map((reference) => [reference.id, reference]),
     ).values(),
   ]

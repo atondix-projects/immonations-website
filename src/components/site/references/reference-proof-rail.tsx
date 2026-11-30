@@ -1,5 +1,5 @@
 import type { Locale } from '@/i18n/routing'
-import { localizeReference, type ReferenceRecord } from '@/lib/content/references'
+import { localizeReference, type ReferenceRecord } from '@/lib/content/cockpit/references'
 import { ReferenceCard } from './reference-card'
 
 export function ReferenceProofRail({

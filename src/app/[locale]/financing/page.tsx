@@ -1,5 +1,7 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Image from '@/components/site/managed-image'
 import { ArrowUpRight, Calculator, Check, Info } from 'lucide-react'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -21,7 +23,7 @@ import {
 import { breadcrumbList, faqPage, service as serviceJsonLd } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { cn } from '@/lib/utils'
 
 type TitledItem = { title: string; text: string }
@@ -37,7 +39,7 @@ const RELATED_LINKS = [
   { key: 'floorPlans', href: '/floor-plans' },
 ] as const
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -77,6 +79,8 @@ const SECTION_TITLE =
 const CONTAINER = 'mx-auto w-full max-w-[1320px] px-5 sm:px-7 lg:px-12'
 
 export default async function FinancingPage({ params }: { params: Promise<{ locale: string }> }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
@@ -222,7 +226,7 @@ export default async function FinancingPage({ params }: { params: Promise<{ loca
               </Link>
 
               {/* Offizielles Partnermakler-Siegel aus dem Dr. Klein Partnerportal. */}
-              <a
+              <ManagedAnchor
                 href={DRKLEIN_PARTNER_LOGO.href}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -235,7 +239,7 @@ export default async function FinancingPage({ params }: { params: Promise<{ loca
                   height={DRKLEIN_PARTNER_LOGO.height}
                   className="h-12 w-auto"
                 />
-              </a>
+              </ManagedAnchor>
             </aside>
           </div>
         </div>

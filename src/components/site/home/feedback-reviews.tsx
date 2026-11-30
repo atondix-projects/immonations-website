@@ -1,3 +1,4 @@
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import { ArrowUpRight } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import {
@@ -79,7 +80,7 @@ export async function FeedbackReviews({
           <p className="text-muted-foreground max-w-[70ch] text-xs leading-relaxed text-pretty">
             {testimonialsT(live ? 'attribution.live' : 'attribution.curated')}
           </p>
-          <a
+          <ManagedAnchor
             href={GOOGLE_PROFILE}
             target="_blank"
             rel="noopener noreferrer"
@@ -87,7 +88,7 @@ export async function FeedbackReviews({
           >
             {testimonialsT('allLink')}
             <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
+          </ManagedAnchor>
         </div>
       </div>
     </section>

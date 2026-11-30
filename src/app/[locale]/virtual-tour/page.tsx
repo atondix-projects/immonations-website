@@ -1,3 +1,5 @@
+import { getManagedTree } from '@/lib/content/cockpit/server'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import type { Metadata } from 'next'
 import { Activity, ArrowUpRight, Eye, Globe, ScanLine, ShieldCheck, Users } from 'lucide-react'
 import { hasLocale } from 'next-intl'
@@ -22,14 +24,14 @@ import { VIRTUAL_TOUR_REVIEW_IDS } from '@/lib/content/virtual-tour'
 import { breadcrumbList, faqPage, service as serviceJsonLd } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
-import { SITE } from '@/lib/seo/site'
+import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { cn } from '@/lib/utils'
 
 type TitledItem = { title: string; text: string }
 
 const BENEFIT_ICONS = [Users, Eye, Globe, Activity] as const
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -65,6 +67,8 @@ const SECONDARY_LINK =
   'border-border inline-flex min-h-11 items-center gap-2 border px-5 py-2.5 text-sm font-semibold transition-colors hover:border-neutral-900 active:translate-y-px'
 
 export default async function VirtualTourPage({ params }: { params: Promise<{ locale: string }> }) {
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
+
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
@@ -128,13 +132,13 @@ export default async function VirtualTourPage({ params }: { params: Promise<{ lo
               {t('answerCta.primary')}
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
-            <a
+            <ManagedAnchor
               href="#tour-beispiel"
               className="border-brand-700 text-brand-800 hover:bg-brand-100 inline-flex min-h-12 items-center justify-center gap-2 border px-6 py-3 text-sm font-semibold transition-colors active:translate-y-px"
             >
               <ScanLine className="size-4" aria-hidden="true" />
               {t('answerCta.secondary')}
-            </a>
+            </ManagedAnchor>
           </div>
         </div>
       </section>

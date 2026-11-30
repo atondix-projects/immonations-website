@@ -1,4 +1,5 @@
 'use client'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, X } from 'lucide-react'
@@ -46,7 +47,7 @@ function TourFrame({ url, labels }: { url: string; labels: TourOverlayLabels }) 
           <p className="max-w-[52ch] text-sm leading-relaxed text-pretty text-neutral-400">
             {labels.failedText}
           </p>
-          <a
+          <ManagedAnchor
             href={url}
             target="_blank"
             rel="noopener noreferrer"
@@ -54,7 +55,7 @@ function TourFrame({ url, labels }: { url: string; labels: TourOverlayLabels }) 
           >
             {labels.failedLinkLabel}
             <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
+          </ManagedAnchor>
         </div>
       ) : (
         <>
