@@ -16,58 +16,10 @@
     "references": "References",
     "guide": "Guide & News",
     "buy": "Buying",
-    "resources": "Resources",
     "faq": "FAQ",
     "downloads": "Downloads",
     "careers": "Careers",
-    "referrers": "Referrers",
-    "mega": {
-      "forSellers": "For sellers",
-      "forBuyers": "For buyers",
-      "ownerPath": "Owners",
-      "buyerPath": "Buyers",
-      "proofPath": "Trust & process",
-      "knowledgePath": "Guides & documents",
-      "companyPath": "Company & contact",
-      "valuation": "Property valuation",
-      "valuationDesc": "Free, non-binding, with a written result.",
-      "selling": "Selling your property",
-      "sellingDesc": "An actively managed sale through to the notary.",
-      "virtualTour": "Virtual viewing",
-      "virtualTourDesc": "360° tours: view digitally, buy seriously.",
-      "floorPlans": "Floor plans & living area",
-      "floorPlansDesc": "Lender-ready plans, surveyed by our in-house engineer.",
-      "references": "Reference properties",
-      "referencesDesc": "29 selected properties from our region.",
-      "buying": "Buy a property",
-      "buyingDesc": "Current listings from the region.",
-      "financing": "Financing",
-      "financingDesc": "Construction financing with our partner Dr. Klein.",
-      "searchRequest": "Search request",
-      "searchRequestDesc": "Tell us what you are looking for.",
-      "trustProof": "Reviews & proof",
-      "trustProofDesc": "Google, Trustpilot, and real sale stories.",
-      "faqDesc": "Costs, timelines, process — answered briefly.",
-      "guideDesc": "Real-estate knowledge and market updates.",
-      "downloadsDesc": "Checklists and documents for owners.",
-      "careersDesc": "Employment or independent sales partnership.",
-      "referrersDesc": "Recommend and benefit.",
-      "contactDesc": "Phone, email, or an initial consultation.",
-      "highlightKicker": "For sellers only",
-      "highlightTitle": "Virtual viewing",
-      "highlightTagline": "View the property online before visiting.",
-      "highlightBody": "A 360° tour can be prepared for every property we sell. Buyers can view the rooms online before an in-person viewing.",
-      "highlightCta": "View the tour",
-      "servicesFooter": "Property valuation, sales and buying advice from our team in Zirndorf.",
-      "servicesFooterCta": "View all services",
-      "resourcesKicker": "Direct",
-      "resourcesTitle": "Answers & documents",
-      "resourcesTagline": "Answers, checklists and downloads.",
-      "resourcesBody": "FAQ, checklists, and contact routes for owners, buyers, candidates, and referrers.",
-      "resourcesCta": "Open FAQ",
-      "resourcesFooter": "Guides, downloads and contact.",
-      "resourcesFooterCta": "View downloads"
-    }
+    "referrers": "Referrers"
   },
   "AboutPage": {
     "metadata": {
@@ -621,7 +573,6 @@
     "property": "About the property"
   },
   "ContactForm": {
-    "prototypeLabel": "Contact form",
     "eyebrow": "Direct contact",
     "title": "What would you like to discuss?",
     "text": "Your message is sent securely to the Immonation team.",
@@ -1986,8 +1937,6 @@
   "Audience": {
     "sellerCta": "Start your free valuation",
     "sellerCtaShort": "Free valuation",
-    "buyerCta": "Find a property",
-    "iAmA": "I am a",
     "seller": "Seller",
     "buyer": "Buyer"
   },
@@ -2275,18 +2224,13 @@
       ]
     },
     "valuation": {
-      "formTitle": "Start your valuation",
-      "prototypeLabel": "Direct online valuation",
       "entryTitle": "Your free valuation in four steps",
       "localOnly": "Free and without obligation. Only location, property type and your contact details are required — everything else can stay blank.",
-      "plzLabel": "Postal code of the property",
-      "plzPlaceholder": "e.g. 90513",
       "typeLabel": "Property type",
       "types": ["House", "Apartment", "Multi-family house", "Plot"],
       "submit": "Start your free valuation",
       "success": "The complete enquiry was confirmed.",
-      "privacyNote": "Transfer only after consent. Prefer a call instead of a form?",
-      "callbackLink": "Request a callback"
+      "privacyNote": "Transfer only after consent. Prefer a call instead of a form?"
     },
     "servicesOverview": {
       "eyebrow": "Services",
@@ -2368,8 +2312,6 @@
           "label": "property sales per year"
         }
       ],
-      "demoLabel": "Property presentation · From plot to completed home",
-      "demoNote": "The video shows how a plot of land becomes a completed real-estate project step by step.",
       "videoFallback": "Your browser cannot play this property video.",
       "cta": "Start selling with a 360° tour"
     },
@@ -2378,15 +2320,11 @@
       "title": "Selected voices from real sales",
       "lead": "Immonation maintains a profile on 10 review platforms — more than 300 reviews in total. The slideshow presents personal video testimonials from verifiable sales.",
       "ratingSuffix": "out of 5",
-      "referenceLink": "View the sales reference",
-      "reviewSource": "Google · {rating} out of 5 stars",
       "carouselLabel": "Selected video testimonials",
       "previousReview": "Previous testimonial",
       "nextReview": "Next testimonial",
       "reviewSlide": "Testimonial",
       "videoLabel": "Personal video interview",
-      "expandReview": "Expand Google review",
-      "closeReview": "Close Google review",
       "selectionNote": "Each view connects the personal video interview to the matching sales story — including its story image, context, and result.",
       "guideLink": "How to tell real reviews from fakes",
       "headline": {
@@ -2554,9 +2492,7 @@
       "title": "Sold before the listing goes online",
       "text": "Short property videos on TikTok, Instagram and YouTube, plus a network that already knows who is looking. Many properties sell this way without a public listing.",
       "cta": "See videos and results",
-      "viewsLabel": "views",
       "watchOn": "Watch on {platform}",
-      "metricsNote": "View counts as reported by each platform, partly rounded, as of {date}.",
       "clipNote": "Our three most-watched property videos, playable right here. View counts as reported by each platform, partly rounded, as of {date}."
     },
     "companyGroup": {
@@ -2628,9 +2564,7 @@
       "searchPlaceholder": "Location, postcode, or property ID",
       "filters": "Filters",
       "search": "Search",
-      "ctaAll": "All listings",
       "ctaSearch": "Create a search request",
-      "newBadge": "New",
       "exposeLink": "Property details",
       "photoAlt": "Property photo",
       "references": {
@@ -3929,8 +3863,6 @@
       "eyebrow": "Related",
       "title": "How this connects to selling and valuation",
       "text": "Standard land value, property type, and valuation belong together. These pages take the next steps further.",
-      "sellHouse": "Sell a house",
-      "sellLand": "Sell land",
       "valuation": "Property valuation",
       "faq": "FAQ"
     },
@@ -4157,7 +4089,6 @@
       "expand": "Expand magazine",
       "collapse": "Collapse magazine",
       "firstPage": "Cover",
-      "lastPage": "Back cover",
       "pageProgress": "Page {page} of {total}",
       "spreadProgress": "Pages {from}-{to} of {total}",
       "pageAlt": "{title}, page {page}"
@@ -4189,9 +4120,6 @@
     "videoLabel": "Example of a digital property presentation by Immonation",
     "videoFallback": "Your browser cannot play the presentation video.",
     "tourTitle": "View the 360° tour: detached house in Hagenbüchach",
-    "tourPageEyebrow": "Interactive example",
-    "tourPageTitle": "Walk through the property yourself.",
-    "tourPageText": "This published Ogulo tour shows how buyers can explore rooms, sightlines, and routes independently. It is not a linear video: you control the perspective and pace.",
     "tourConsentNote": "The tour is only loaded from {provider} once you click. Data is transferred to the provider.",
     "tourOpenLabel": "Open the tour at {provider}",
     "tourOpenOverlayLabel": "Open the 360° tour",
@@ -4659,106 +4587,6 @@
       "secondary": "Talk to us"
     }
   },
-  "RecruitingPage": {
-    "metadata": {
-      "title": "Become a real-estate agent",
-      "description": "Work with Immonation as a real-estate agent or independent sales partner in the Nuremberg metropolitan region: role, collaboration, and application."
-    },
-    "eyebrow": "Agent career",
-    "title": "Broker property — with structure behind you.",
-    "lede": "You bring sales ability, regional proximity, and responsibility for clients. Immonation provides the brand, administration, documents, and a professional marketing structure.",
-    "answer": "The agent partnership is for people who want to win owners, understand property, and lead sales personally. We discuss the framework, responsibilities, and compensation transparently during an introductory conversation.",
-    "heroCta": "Request an introduction",
-    "benefits": {
-      "eyebrow": "Collaboration",
-      "title": "Focus on advice and sales",
-      "items": [
-        {
-          "title": "Clear role",
-          "text": "You focus on acquisition, owner advice, and the personal sales process."
-        },
-        {
-          "title": "Ordered documents",
-          "text": "Administration, brand material, and marketing records are prepared in a structured team process."
-        },
-        {
-          "title": "Shared marketing",
-          "text": "Photography, video, 360° presentation, and distribution work as one coordinated process."
-        },
-        {
-          "title": "Regional proximity",
-          "text": "You work across the metropolitan region with an accessible team and short coordination routes."
-        }
-      ]
-    },
-    "profile": {
-      "eyebrow": "Your profile",
-      "title": "What fits Immonation",
-      "text": "Property experience is helpful. Reliability and readiness to learn matter most.",
-      "items": [
-        {
-          "title": "Sales ability with judgment",
-          "text": "You can lead conversations, listen, and prepare decisions without unnecessary pressure."
-        },
-        {
-          "title": "Independent organization",
-          "text": "You keep commitments, document work clearly, and manage several sales processes responsibly."
-        },
-        {
-          "title": "Regional roots",
-          "text": "You know the people, routes, and property in the region or actively build that network."
-        },
-        {
-          "title": "Digital openness",
-          "text": "You use media and processes to improve advice, not to replace personal contact."
-        }
-      ]
-    },
-    "steps": {
-      "title": "How we get to know each other",
-      "items": [
-        {
-          "title": "Introduce yourself",
-          "text": "Send us your background, region, and view of a good working relationship."
-        },
-        {
-          "title": "Align expectations",
-          "text": "We discuss role, working style, support, compensation model, and realistic next steps."
-        },
-        {
-          "title": "Decide together",
-          "text": "If values and expectations fit, we agree the concrete start and necessary foundations."
-        }
-      ]
-    },
-    "faq": {
-      "title": "Questions about the agent partnership",
-      "items": [
-        {
-          "question": "Do I need prior estate-agency experience?",
-          "answer": "Property or sales experience is useful. Advisory ability, reliability, and willingness to learn the property and process thoroughly are decisive."
-        },
-        {
-          "question": "Is the role employed or self-employed?",
-          "answer": "This page primarily describes the independent sales partnership. Other career paths are covered on the general careers page."
-        },
-        {
-          "question": "How does compensation work?",
-          "answer": "The specific model depends on the role and collaboration and is explained transparently before any decision."
-        },
-        {
-          "question": "Which area would I cover?",
-          "answer": "The focus is Zirndorf, Nuremberg, Fürth, Erlangen, and the metropolitan region. A sensible territory is agreed together."
-        }
-      ]
-    },
-    "cta": {
-      "title": "Does your working style fit ours?",
-      "text": "Tell us briefly where you are and how you approach real-estate sales. We will get back to you for an open introductory conversation.",
-      "primary": "Get in touch",
-      "secondary": "All career paths"
-    }
-  },
   "KnowledgeHub": {
     "metadata": {
       "title": "Property guides & knowledge",
@@ -4913,36 +4741,6 @@
       "newer": "Newer post"
     }
   },
-  "ReferenceDetailPage": {
-    "eyebrow": "Sales reference",
-    "back": "Back to references",
-    "metrics": {
-      "requests": "Enquiries",
-      "viewings": "Viewings",
-      "weeks": "Weeks on market"
-    },
-    "caseEyebrow": "Starting point · strategy · result",
-    "caseTitle": "A sale told with clarity.",
-    "challenge": "Challenge",
-    "approach": "Our approach",
-    "result": "Result",
-    "review": {
-      "eyebrow": "Client review for this reference",
-      "title": "What the owner says about working with us",
-      "source": "{rating} out of 5 stars on Google",
-      "screenshotLabel": "Original review",
-      "screenshotNote": "This Google review belongs to this specific sales reference.",
-      "guideLink": "How to tell real reviews from fakes"
-    },
-    "prototypeNote": "The figures come from the supplied and approved reference material.",
-    "allReferences": "View all references",
-    "cta": {
-      "title": "What could your property achieve?",
-      "text": "A strong sales strategy starts with a realistic understanding of the property, location, and audience.",
-      "primary": "Start free valuation",
-      "secondary": "View the sales process"
-    }
-  },
   "PropertyDetailPage": {
     "relatedEyebrow": "Related local reference",
     "relatedTitle": "Related local reference",
@@ -5043,7 +4841,6 @@
     "viewingTitle": "See it for yourself.",
     "viewingText": "Tell us a little about your search. We will confirm availability, answer your questions, and arrange a suitable viewing.",
     "requestViewing": "Request a viewing",
-    "askQuestion": "Ask about this property",
     "call": "Call our team",
     "contactName": "Your Immonation team",
     "contactLocation": "Local property expertise · Zirndorf",
@@ -6136,11 +5933,9 @@
     "propertyGreeting": "Could this be your next home?",
     "propertyHelp": "Ask about its highlights, the key details or arranging a viewing.",
     "propertyContext": "Your questions about this property",
-    "pageContext": "Selling, valuing or finding your next home",
     "thinkingSlow": "Just a moment, I’m still on it …",
     "placeholder": "What would you like to know?",
     "propertyPlaceholder": "Ask about this property …",
-    "inputHint": "Enter to send",
     "answerNote": "AI answers can contain mistakes.",
     "callbackOpen": "Request a callback",
     "callback": {

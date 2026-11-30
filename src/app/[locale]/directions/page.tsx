@@ -41,7 +41,10 @@ export default async function DirectionsPage({ params }: { params: Promise<{ loc
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
   const copy = await getManagedTree('inline_directions', locale, COPY[locale])
-  const hourRows = await getManagedOfficeRows(locale, [{ days: copy.weekdays, time: '09:00–18:00' }, { days: copy.saturday, time: '10:30–14:00' }])
+  const hourRows = await getManagedOfficeRows(locale, [
+    { days: copy.weekdays, time: '09:00–18:00' },
+    { days: copy.saturday, time: '10:30–14:00' },
+  ])
   const url = `${SITE.url}/${locale}${locale === 'de' ? '/anfahrt' : '/directions'}`
   const icons = [Car, Bus, Bike, Route]
   return (
@@ -97,7 +100,12 @@ export default async function DirectionsPage({ params }: { params: Promise<{ loc
               <Clock className="text-brand-700 size-5" aria-hidden="true" />
               <h2 className="mt-5 font-serif text-2xl font-semibold">{copy.hours}</h2>
               <dl className="mt-3 space-y-2">
-                {hourRows.map(row => <div key={row.days} className="flex justify-between gap-6"><dt>{row.days}</dt><dd className="tabular-nums">{row.time}</dd></div>)}
+                {hourRows.map((row) => (
+                  <div key={row.days} className="flex justify-between gap-6">
+                    <dt>{row.days}</dt>
+                    <dd className="tabular-nums">{row.time}</dd>
+                  </div>
+                ))}
               </dl>
               <p className="text-muted-foreground mt-4 text-sm leading-relaxed">
                 {copy.appointment}

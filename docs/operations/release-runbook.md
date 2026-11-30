@@ -24,7 +24,7 @@ Zeile `[config] NAME: …` ins Log, und `/api/health` meldet `configComplete: fa
 
 | Variable | Pflicht | Wert / Herkunft |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | ja | `https://www.immonationgmbh.de` — ohne Schrägstrich am Ende. Steuert Canonical, Sitemap und OG-Bilder. **Muss schon beim Build gesetzt sein** (`NEXT_PUBLIC_*` wird eingebacken). |
+| `NEXT_PUBLIC_SITE_URL` | ja | Adresse, unter der der Container gerade erreichbar ist, ohne Schrägstrich am Ende. Nur zur Laufzeit gelesen: Herkunft der Logos in Bestätigungsmails und eine der zwei zulässigen Chat-Origins (die andere ist immer `https://www.immonationgmbh.de`). Canonical, Sitemap und OG-Bilder kommen fest aus `SITE.url` (`src/lib/seo/site.ts`); kein Rebuild nötig. Auf Staging `https://immonationgmbh.sites.atondix.de`, nach dem Domainwechsel `https://www.immonationgmbh.de` (Abschnitt 7). |
 | `ONOFFICE_API_TOKEN`, `ONOFFICE_API_SECRET` | ja | onOffice → Extras → Einstellungen → API-User. Ohne sie antwortet jedes Formular mit 503. |
 | `ALTCHA_HMAC_SECRET` | ja | `openssl rand -hex 32`, einmal erzeugen und behalten. |
 | `LEAD_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD` (`_FROM`) | ja | Postfach `anfrage@immonations.de` bei Host Europe (Abschnitt 1a). Port 587 (STARTTLS); 465 ist am Hetzner-Server ausgehend gesperrt. |
@@ -95,12 +95,38 @@ Der Container lauscht auf Port 3000. Der Proxy davor muss:
 3. `Host` bzw. `X-Forwarded-Host` korrekt setzen — die Formulare vergleichen `Origin` mit dem Host.
 4. HTTP → HTTPS und `immonationgmbh.de` → `www.immonationgmbh.de` per 301 umleiten.
 
+Stand 2026-11-29 (Server geprüft): Port 3000 hängt nur an `127.0.0.1:32794` und ist von außen nicht
+erreichbar (Punkt 2 erfüllt). Punkt 1 ist **nicht** erfüllt: Der von der Cockpit-Deploy-Agent
+(`apps/deploy-agent/src/ingress-config.ts`) erzeugte Caddy-Block in
+`/var/lib/atondix-sites/caddy/sites.caddy` setzt kein `header_up X-Real-IP {remote_host}`; Caddy
+reicht einen vom Client gesendeten `X-Real-IP` dann unverändert durch. `sites.caddy` nicht von Hand
+ändern (wird bei jedem Deployment neu geschrieben), sondern den Generator anpassen. Punkte 3 und 4
+übernimmt Caddy (Host-Durchreichung, automatisches HTTPS); die Umleitung apex → `www` macht die
+App (`next.config.ts`). Beides erst nach der DNS-Umstellung prüfbar.
+
 Erst wenn 1 und 2 stimmen: `TRUST_PROXY=true`. Dann gilt das Limit von 5 Formularen je
 Besucher und 10 Minuten; vorher teilen sich alle Besucher 60 je Formular und 10 Minuten.
 
 Prüfen von außen (nicht vom Server selbst): `curl -sI --max-time 5 http://<Server-IP>:3000/` muss
 mit Zeitüberschreitung oder „Connection refused“ scheitern. Über `https://…:3000` scheitert der
 Aufruf immer (kein TLS auf dem Port) und beweist deshalb nichts.
+
+### Komprimierung am Rand-Proxy
+
+Text-Antworten (HTML, JS, CSS, JSON) komprimiert der gemeinsame Caddy mit `encode zstd gzip`;
+den Seitenblock erzeugt der Cockpit-deploy-agent (`apps/deploy-agent/src/ingress-config.ts`).
+Die App setzt dafür `compress: false` in `next.config.ts`, denn Caddy überspringt Antworten,
+die schon kodiert sind. Reihenfolge beim Einführen:
+
+1. Generator-Änderung in Dickpit mergen und ausrollen.
+2. Prüfen: `curl -s -o /dev/null -w '%{size_download}
+' -H 'Accept-Encoding: gzip' <URL>/de` und
+   `curl -sI -H 'Accept-Encoding: zstd' <URL>/de | grep -i content-encoding` → `zstd`.
+3. Erst dann den App-Branch mit `compress: false` mergen und neu deployen; danach Schritt 2
+   wiederholen. Ohne Schritt 1 gingen Seiten unkomprimiert raus.
+
+Safari bekommt gzip (kein zstd). Brotli bräuchte ein eigenes Caddy-Image (`xcaddy` +
+`caddy-brotli`) und einen Neustart aller Kundenseiten — bewusst zurückgestellt.
 
 ## 3. Server-Logs: höchstens 14 Tage
 
@@ -112,6 +138,22 @@ Die Datenschutzerklärung sagt: Server-Protokolle (IP, Zeitpunkt, Seite) werden 
   auf `journald` umstellen und in `/etc/systemd/journald.conf` `MaxRetentionSec=14day` setzen,
   oder `json-file` mit `max-size`/`max-file` so klein wählen, dass 14 Tage nie überschritten
   werden, und das stichprobenartig prüfen.
+
+**Eingerichtet 2026-11-29** (Hetzner-Host, gemeinsamer Rand-Proxy `infra_caddy_1`, Caddy 2.9.1; ein
+nginx davor gibt es nicht):
+
+- `/home/immo/immonations/infra/Caddyfile.prod` (kein Git-Repo; Sicherung
+  `Caddyfile.prod.bak-20261129-logs`): globales `log default` schreibt nach
+  `/data/logs/caddy.log` (Volume `infra_caddy_data`), rollt ab 1 MiB (~täglich), Sicherungen
+  13 Tage, höchstens 10 Dateien. Caddy-Zugriffslogs sind nicht aktiviert; es fallen nur
+  Fehlerzeilen mit `remote_ip` an. Datei **immer in place** schreiben (`cat neu > Caddyfile.prod`),
+  sonst sieht der Container über den Einzeldatei-Bind-Mount die alte Fassung.
+- Caddy 2.9 ignoriert unbekannte Optionen ohne Fehler (`roll_interval` wird stillschweigend
+  verworfen; prüfen mit `caddy adapt … | grep writer`). Deshalb erzwingt
+  `caddy-log-retention.timer` (täglich 03:30, Skript `/usr/local/sbin/caddy-log-retention`) die
+  Grenze auch für die aktive Datei und das Docker-json-Log des Containers.
+- Alte json-Logs bis 2026-09-27 am selben Tag geleert (Freigabe Projektinhaber).
+- Website-Container: json-file 20 MB × 3; die App schreibt keine Besucher-IPs ins Log (geprüft).
 
 Fehlerzeilen der Formulare enthalten keine Provider-Antworten. Nach erfolgreicher Anlage
 in onOffice protokolliert die App die zufällige Referenz und den Status je Kanal.
@@ -127,7 +169,7 @@ Abrechnung wird separat festgelegt.
 
 | Was | Wie | Wer reagiert |
 |---|---|---|
-| Erreichbarkeit | Uptime-Monitor (z. B. UptimeRobot, Hetzner-Monitoring) auf `https://www.immonationgmbh.de/api/health`, Intervall 5 min, Alarm bei 2 Fehlschlägen | technischer Betreuer (atondix) |
+| Erreichbarkeit | Uptime-Monitor im Cockpit-Monitoring auf `https://www.immonationgmbh.de/api/health`, Intervall 5 min, Alarm bei 2 Fehlschlägen | technischer Betreuer (atondix) |
 | Konfiguration | Derselbe Monitor mit Schlüsselwort-Prüfung auf `"configComplete":true` | technischer Betreuer |
 | Container | Docker-`HEALTHCHECK` (im `Dockerfile`) markiert den Container `unhealthy`; der Site-Service bzw. `restart: unless-stopped` startet neu | automatisch |
 | Formularfehler | Log-Zeilen `Lead failed`, `Lead rejected` und Ereignisse `website_lead` mit Status `failed` | technischer Betreuer, bei onOffice-Störung Rückmeldung an Immonation |
@@ -160,7 +202,9 @@ Für ein Formular-Backend mit wenigen Anfragen am Tag reichen Log und Uptime-Mon
 
 1. CI auf `main` grün (Lint, Format, Typen, Contract-Tests, Build, Playwright).
 2. Abschnitte 1–3 auf dem Host erledigt.
-3. Deployment im Cockpit; SHA notieren.
+3. Deployment im Cockpit; SHA notieren. Nach der DNS-Umstellung (A **und** AAAA auf den neuen
+   Server: 88.99.210.22 / 2a01:4f8:10a:3b1b::2) und sobald das Zertifikat für `www` ausgestellt ist:
+   `NEXT_PUBLIC_SITE_URL=https://www.immonationgmbh.de` setzen und neu starten (Abschnitt 1).
 4. `node scripts/smoke-test.mjs https://www.immonationgmbh.de` — alle Prüfungen grün.
    Gegen die Demo schlägt die Seitenprüfung absichtlich fehl: Sie sendet `X-Robots-Tag: noindex`.
 5. Je Formular eine **markierte Testanfrage** („TEST – bitte löschen“) senden: Kontakt,

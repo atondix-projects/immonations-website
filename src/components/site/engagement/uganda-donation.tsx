@@ -121,7 +121,7 @@ export async function UgandaDonation({ locale }: { locale: Locale }) {
               <figure>
                 {/* Plain <ManagedPlainImage>: static project photography, no LCP role, and the
                     record already carries intrinsic dimensions for the CLS reserve. */}
-                { }
+                {}
                 <ManagedPlainImage
                   src={image.src}
                   alt={image.alt[locale]}

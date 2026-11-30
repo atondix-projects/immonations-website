@@ -75,7 +75,8 @@ export async function handleChat(request: Request, deps: Dependencies = {}) {
   const env = deps.env ?? process.env
   const limits = deps.limits ?? quota
   const fetcher = deps.fetcher ?? fetch
-  if (!sameSiteOrigin(request, env.NEXT_PUBLIC_SITE_URL || SITE.url)) return chatFailure('blocked')
+  // The deployment URL (staging until the DNS switch) and the canonical domain are both valid.
+  if (!sameSiteOrigin(request, env.NEXT_PUBLIC_SITE_URL, SITE.url)) return chatFailure('blocked')
   if (env.CHAT_ENABLED === 'false' || !env.OPENROUTER_API_KEY?.trim())
     return chatFailure('unavailable')
   if (

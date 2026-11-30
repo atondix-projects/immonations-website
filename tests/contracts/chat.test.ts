@@ -109,6 +109,7 @@ describe('chat request boundaries and quotas', () => {
       },
     })
     expect(sameSiteOrigin(req, 'https://site.example')).toBe(false)
+    expect(sameSiteOrigin(req, 'https://site.example', undefined, 'not a url')).toBe(false)
     expect(visitorKey(req, false)).toBe('shared')
     expect(visitorKey(req, true)).toBe('127.0.0.1')
     expect(
@@ -117,6 +118,22 @@ describe('chat request boundaries and quotas', () => {
         true,
       ),
     ).toBe('shared')
+  })
+  it('accepts the staging origin and the canonical domain from one deployment', async () => {
+    // One container serves the demo host before and the main domain after the DNS switch, while
+    // NEXT_PUBLIC_SITE_URL still names the demo host.
+    const staging = { ...env, NEXT_PUBLIC_SITE_URL: 'https://immonationgmbh.sites.atondix.de' }
+    const blocked = async (origin: string) =>
+      (
+        await handleChat(request(body, origin), {
+          env: staging,
+          fetcher: async () => completion({}),
+        })
+      ).status === 403
+    expect(await blocked('https://immonationgmbh.sites.atondix.de')).toBe(false)
+    expect(await blocked('https://www.immonationgmbh.de')).toBe(false)
+    expect(await blocked('https://immonationgmbh.de')).toBe(true)
+    expect(await blocked('https://evil.example')).toBe(true)
   })
   it('bounds visitor and global calls with deterministic window resets', () => {
     const quota = new ChatQuota()

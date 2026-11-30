@@ -97,7 +97,9 @@ export function managedTree<T>(
       if (href && typeof href === 'object' && 'href' in href)
         return safeManagedUrl(href.href) ?? value
       if (/^(?:\/(?!\/)|https?:|mailto:|tel:|#)/.test(value)) return value
-      return typeof replacement === 'string' ? `${value.match(/^\s*/)?.[0] ?? ''}${replacement.trim()}${value.match(/\s*$/)?.[0] ?? ''}` : value
+      return typeof replacement === 'string'
+        ? `${value.match(/^\s*/)?.[0] ?? ''}${replacement.trim()}${value.match(/\s*$/)?.[0] ?? ''}`
+        : value
     }
     if (typeof value === 'number')
       return typeof field?.number === 'number' && Number.isFinite(field.number)

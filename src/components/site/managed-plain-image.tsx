@@ -6,7 +6,7 @@ import { useManagedMedia } from './managed-content-provider'
 export function ManagedPlainImage(props: ComponentProps<'img'>) {
   const media = useManagedMedia(typeof props.src === 'string' ? props.src : undefined, props.alt)
   // Arbitrary HTML images retain their dimensions and loading behaviour.
-   
+
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img

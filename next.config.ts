@@ -95,6 +95,10 @@ const OLD_SITE_PAGES = [
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  // The shared Caddy edge compresses (encode zstd gzip). Next's own gzip would win, because
+  // Caddy skips responses that are already encoded. Merge only after the edge encodes —
+  // otherwise text responses go out uncompressed (runbook § 2).
+  compress: false,
   // Das Verkaufshandbuch hängt an der Handbuch-Bestätigung und liegt bewusst nicht in public/.
   outputFileTracingIncludes: {
     '/*': ['./content/blog/**/*'],
@@ -152,6 +156,8 @@ const nextConfig: NextConfig = {
     ]
   },
   images: {
+    // 50 only for the hero poster, which sits under a 3 px blur; everything else stays at 75.
+    qualities: [50, 75],
     remotePatterns: [
       { protocol: 'https', hostname: 'cockpit.atondix.de', pathname: '/api/content-assets/**' },
       {

@@ -1,36 +1,77 @@
 # Outstanding work
 
-Last audited: 2026-11-20 (spam hardening, privacy policy rewrite, open client decisions taken by
+Last audited: 2026-11-29 (release approved; before that 2026-11-20: spam hardening, privacy policy rewrite, open client decisions taken by
 the project owner's mandate of 2026-11-20: "Kundenentscheidungen selbst treffen").
 
 This is the only active project TODO. Add new work here only after confirming that it is not
 already implemented. Source records under `docs/source-material/` may describe historical gaps or
 publication gates; they are evidence, not parallel backlogs.
 
-## Nächster Abnahmetermin und Release (Stand 2026-11-21)
+## Release (Stand 2026-11-29)
+
+**Website abgenommen, Release freigegeben** (Projektinhaber 2026-11-29). Offen sind nur noch
+Einrichtung des Produktionsbetriebs und der Domainwechsel.
+
+Vorab geprüft 2026-11-29:
+- CI auf `main` (`a2064d2`) grün.
+- `node scripts/smoke-test.mjs` gegen Staging: Health (`configComplete=true`), Sprachweiche,
+  Sitemap (314 URLs), ALTCHA, Origin-Prüfung, llms.txt ok. Die Seitenprüfungen scheitern nur am
+  hostgebundenen `X-Robots-Tag` der Demo (`next.config.ts`); auf `www.immonationgmbh.de` entfällt er.
+- Canonical auf Staging zeigt bereits `https://www.immonationgmbh.de/…` (`NEXT_PUBLIC_SITE_URL` korrekt eingebacken).
+- Alle 33 Zeilen in `docs/seo/weiterleitungen-altseite.csv` und alle 16 URLs der aktuellen
+  Altseiten-Sitemap landen auf Staging am erwarteten Ziel (301, 410 bzw. 308→301 bei Schrägstrich).
+- DNS heute: `immonationgmbh.de` A 88.198.22.168; `www` A 88.198.22.168 + 136.243.5.208 **und AAAA
+  2a01:4f8:130:3181::2** (alter Host); Nameserver `ns1–3.resellerinterface.de`. Beim Umschalten
+  auch den AAAA-Eintrag auf `2a01:4f8:10a:3b1b::2` (neuer Server) ändern, sonst landen IPv6-Besucher auf der Altseite.
+
+Server geprüft 2026-11-29 (AtondixSSH, nur lesend):
+- Alle Pflichtvariablen gesetzt, `LEAD_SMTP_PORT=587`, `LEAD_AUDIT_MAIL_TO` eigene Atondix-Adresse,
+  `/api/health` meldet `configComplete=true`.
+- Port 3000 nur an `127.0.0.1` gebunden, von außen nicht erreichbar.
+- Container-Log der App enthält keine Besucher-IPs. Der 16-MB-Test gilt weiter: gleicher Caddy-Rand
+  und gleicher Generator wie Staging; nach dem Umzug einmal auf `www` wiederholen.
+- Chat akzeptiert jetzt Staging- und Hauptdomain gleichzeitig (vorher wäre er auf `www` mit 403
+  blockiert worden, solange `NEXT_PUBLIC_SITE_URL` die Demo nennt).
+
+- [ ] **`X-Real-IP` im Cockpit-Generator setzen** (`apps/deploy-agent/src/ingress-config.ts`:
+  `header_up X-Real-IP {remote_host}`), danach `TRUST_PROXY=true`. Bis dahin gilt das gemeinsame
+  Limit (akzeptierter Rückfall). Freigegeben 2026-11-29, aber **nicht vom Server aus umsetzbar**:
+  Der laufende `customer-panel-deploy-agent` stammt nicht aus `/home/cockpit/Dickpit` (Node 22.23.5
+  im Container, Dockerfile im Checkout pinnt 22.23.4, Build-Label `/workspace/cockpit`; der
+  Checkout hat 17 nicht committete Dateien). Änderung im Dickpit-Quellrepo machen und über den
+  üblichen Cockpit-Weg ausrollen; danach `sites.caddy` neu erzeugen lassen, Header prüfen,
+  `TRUST_PROXY=true` setzen.
+- [x] **14-Tage-Frist für Server-Logs am gemeinsamen Caddy** (2026-11-29): Datei-Log mit
+  Größenrotation, 13 Tage Sicherungen, täglicher Timer `caddy-log-retention`, alte json-Logs
+  geleert. Details Runbook § 3. Erfüllt zugleich „Rotate the server/proxy access logs" unten.
+- [x] OpenRouter-Ausgabenlimit gesetzt; `ar@atondix.de` als getrenntes Audit-Postfach bestätigt
+  (Projektinhaber 2026-11-29).
+- [ ] Uptime-Monitor im Cockpit-Monitoring auf `https://www.immonationgmbh.de/api/health`
+  (Schlüsselwort `"configComplete":true`, 5 min, Alarm nach 2 Fehlschlägen) — richtet der
+  Projektinhaber ein (2026-11-29). Bis zur DNS-Umstellung zeigt `www` noch auf die Altseite.
+- [ ] Nach der DNS-Umstellung `NEXT_PUBLIC_SITE_URL=https://www.immonationgmbh.de` setzen (Runbook § 7).
 
 ### Beim Abnahmetermin auf Staging
 
-- [ ] Startseite und zentrale Wege gemeinsam abnehmen (DE/EN, Mobil und Desktop). Ein Live-Angebot
+- [x] Startseite und zentrale Wege gemeinsam abnehmen (DE/EN, Mobil und Desktop). Ein Live-Angebot
   aus onOffice in der Übersicht öffnen und Details, Bilder und Anfrageweg prüfen.
 - [x] Website-Anfragen demonstrieren (Testanfragen abgeschlossen, Projektinhaber 2026-11-26). Kontaktformular, Ablage in onOffice und Atondix-Audit-Mail
   wurden mit markierten Testdaten bereits geprüft. Beim Termin das Routing erklären und gemeinsam
   festlegen, welche weiteren Formulartypen vor dem Release einzeln getestet werden. Die öffentliche
   Staging-Seite benachrichtigt Immonations bei regulären Anfragen. Für Tests ohne diese Mail
   eine isolierte Instanz mit freigegebenen Testempfängern verwenden.
-- [ ] Bei der Bewertung die interne onOffice-Notiz und das Bewertungs-PDF unter „Dateien“ zeigen.
+- [x] Bei der Bewertung die interne onOffice-Notiz und das Bewertungs-PDF unter „Dateien“ zeigen.
   Für die Immonations-Mail anhand einer Testanfrage prüfen, dass die Formulardaten vollständig sind.
-- [ ] KI-Assistent und Rückruf in DE/EN vorführen. Der Rückruf übermittelt die Formulardaten.
-  Festlegen, wer Rückrufe übernimmt und wer die Qualität der KI-Antworten betreut.
+- [x] KI-Assistent und Rückruf in DE/EN vorführen (mit der Abnahme 2026-11-29).
+- [ ] Festlegen, wer Rückrufe übernimmt und wer die Qualität der KI-Antworten betreut.
 - [x] Handbuch-PDF vom Kunden erhalten (2026-11-27). Liegt als
   `content/handbook/immonation-handbuch-verkauf.pdf` (Quelle `assets/`) und hängt an der
   Eingangsbestätigung (Host-Europe-Postfach, nicht onOffice).
-- [ ] Restkorrekturen aus der Abnahme aufnehmen und die abschließende Freigabe für den
-  späteren Release terminieren.
+- [x] Abschließende Freigabe erteilt (2026-11-29).
 
 ### Zwischen Abnahme und Release
 
-- [ ] Abnahmekorrekturen auf Staging nachprüfen. Jeden relevanten Formularweg einschließlich
+- [x] Abnahmekorrekturen auf Staging nachprüfen (mit der Abnahme 2026-11-29). Jeden relevanten Formularweg einschließlich
   Bewertung, Suchauftrag, Handbuch, Downloads, Tippgeber und KI-Rückruf mit markierten Daten
   prüfen. Vor einem Versand an Immonations den Test mit dem Team abstimmen.
 - [x] Handbuch-Anhang auf Staging geprüft (2026-11-27): Handbuch-Anfrage WEB-70SZSPE0 kam mit
@@ -229,7 +270,7 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   lawyer-reviewed — the owner accepts that. Operational promises the text now makes:
   - [x] **Hetzner and onOffice AVV** — both in place (project owner, 2026-11-20), matching the
     privacy text that both process on our behalf.
-  - [ ] **Rotate the server/proxy access logs at ≤ 14 days** on the production host — the text
+  - [x] **Rotate the server/proxy access logs at ≤ 14 days** (2026-11-29, runbook § 3) on the production host — the text
     promises it.
   - [ ] **Apply the retention rule in onOffice** (delete enquiries without contract three years
     after the year of last contact; applications after six months).

@@ -18,7 +18,9 @@ test('exports the existing bilingual public content without executing customer i
   expect(summary.articles).toBeGreaterThanOrEqual(6)
   const transfer = JSON.parse(await readFile(path.join(directory, 'transfer.json'), 'utf8'))
   expect(transfer.format).toBe('atondix.site-content.v1')
-  const normalized = process.env.COCKPIT_VALIDATED_SNAPSHOT ? JSON.parse(await readFile(process.env.COCKPIT_VALIDATED_SNAPSHOT, 'utf8')) : transfer
+  const normalized = process.env.COCKPIT_VALIDATED_SNAPSHOT
+    ? JSON.parse(await readFile(process.env.COCKPIT_VALIDATED_SNAPSHOT, 'utf8'))
+    : transfer
   const snapshot = parseManagedSnapshot(normalized)
   expect(snapshot).not.toBeNull()
   expect(managedMessages(snapshot, 'de', deMessages)).toEqual(deMessages)

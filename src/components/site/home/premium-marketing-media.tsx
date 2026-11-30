@@ -39,12 +39,13 @@ const VISUALIZATION_MEDIA: Record<VisualizationExample['id'], { src: string; pos
 }
 
 /**
- * Das Präsentationsvideo; das Poster ist der erste Frame der Datei. Web-Transkodierung
- * auf 1280×720 (2026-11-20, 25 → 5 MB). Die Tonspur ist reine Instrumentalmusik ohne
- * Sprache, deshalb gibt es keine Untertitelspur.
+ * Das Präsentationsvideo ist dieselbe Aufnahme wie die Schwabach-Visualisierung (Quelle
+ * `assets/KI Visualisierungen/…/Schwabach Wolkersdorf`), deshalb teilen beide eine Datei
+ * und der Browser lädt sie nur einmal. Das Poster ist der erste Frame. Die Quelle hat eine
+ * stumme Tonspur ohne Sprache, deshalb gibt es keine Untertitelspur.
  */
 const PRESENTATION_MEDIA = {
-  src: '/immonation-presentation-video.mp4',
+  src: VISUALIZATION_MEDIA.property.src,
   poster: '/videos/immonation-presentation-poster.webp',
   width: 1280,
   height: 720,

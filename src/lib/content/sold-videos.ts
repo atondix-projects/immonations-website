@@ -1,7 +1,7 @@
 /**
  * Kurze, tonlose Verkaufs-Clips ("Verkauft"-Videos inkl. Ortschaft).
  * Alle Dateien liegen im 9:16-Hochformat, dauern 4–5 s und haben keine Tonspur.
- * Die tatsächlichen Pixelmaße unterscheiden sich (576×1024 bzw. 1080×1920) —
+ * Die tatsächlichen Pixelmaße unterscheiden sich (576×1024 bzw. 720×1280) —
  * sie werden pro Eintrag geführt, damit das <video>-Element korrekt reserviert.
  */
 
@@ -38,8 +38,8 @@ const SOLD_VIDEOS: readonly SoldVideo[] = [
     type: 'etw',
     video: '/videos/sold/erlangen-etw.mp4',
     poster: '/images/sold/erlangen-etw.webp',
-    width: 1080,
-    height: 1920,
+    width: 720,
+    height: 1280,
   },
   {
     id: 'fuerth-etw',
@@ -48,8 +48,8 @@ const SOLD_VIDEOS: readonly SoldVideo[] = [
     type: 'etw',
     video: '/videos/sold/fuerth-etw.mp4',
     poster: '/images/sold/fuerth-etw.webp',
-    width: 1080,
-    height: 1920,
+    width: 720,
+    height: 1280,
   },
   {
     id: 'zirndorf-etw',
@@ -58,8 +58,8 @@ const SOLD_VIDEOS: readonly SoldVideo[] = [
     type: 'etw',
     video: '/videos/sold/zirndorf-etw.mp4',
     poster: '/images/sold/zirndorf-etw.webp',
-    width: 1080,
-    height: 1920,
+    width: 720,
+    height: 1280,
   },
   {
     id: 'nuernberg-dhh',
@@ -68,8 +68,8 @@ const SOLD_VIDEOS: readonly SoldVideo[] = [
     type: 'dhh',
     video: '/videos/sold/nuernberg-dhh.mp4',
     poster: '/images/sold/nuernberg-dhh.webp',
-    width: 1080,
-    height: 1920,
+    width: 720,
+    height: 1280,
   },
   {
     id: 'hagenbuechach-efh',
@@ -77,8 +77,8 @@ const SOLD_VIDEOS: readonly SoldVideo[] = [
     type: 'efh',
     video: '/videos/sold/hagenbuechach-efh.mp4',
     poster: '/images/sold/hagenbuechach-efh.webp',
-    width: 1080,
-    height: 1920,
+    width: 720,
+    height: 1280,
   },
   {
     id: 'herzogenaurach-etw',
@@ -95,8 +95,8 @@ const SOLD_VIDEOS: readonly SoldVideo[] = [
     type: 'etw',
     video: '/videos/sold/schwabach-etw.mp4',
     poster: '/images/sold/schwabach-etw.webp',
-    width: 1080,
-    height: 1920,
+    width: 720,
+    height: 1280,
   },
   {
     id: 'forchheim-townhouse',
@@ -162,8 +162,8 @@ const SOLD_VIDEOS: readonly SoldVideo[] = [
     type: 'commercialLand',
     video: '/videos/sold/zirndorf-gewerbegrundstueck.mp4',
     poster: '/images/sold/zirndorf-gewerbegrundstueck.webp',
-    width: 1080,
-    height: 1920,
+    width: 720,
+    height: 1280,
   },
   {
     id: 'forchheim-etw',

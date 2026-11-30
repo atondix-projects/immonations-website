@@ -4,8 +4,11 @@ import { ManagedVideo, ManagedSource } from '@/components/site/managed-video'
 import Image from '@/components/site/managed-image'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { cn } from '@/lib/utils'
+import { prefersLessData } from '@/lib/media/prefers-less-data'
 
 const POSTER_SRC = '/videos/home/hero-film-poster.webp'
+/** The poster sits under a 3 px blur, so q50 is indistinguishable and ~25 % lighter (LCP). */
+const POSTER_QUALITY = 50
 const FILM_SOURCES = [
   { src: '/videos/home/hero-film.webm', type: 'video/webm' },
   { src: '/videos/home/hero-film.mp4', type: 'video/mp4' },
@@ -21,8 +24,6 @@ const VISIBLE_THRESHOLD = 0.05
  */
 const FILM_START_DELAY_MS = 1500
 
-type SaveDataNavigator = Navigator & { connection?: { saveData?: boolean } }
-
 function subscribeToPageLoad(notify: () => void) {
   if (document.readyState === 'complete') return () => {}
   window.addEventListener('load', notify, { once: true })
@@ -33,13 +34,6 @@ const isPageLoaded = () => document.readyState === 'complete'
 
 /** Save-Data is a per-session setting: read once, no change event worth following. */
 const subscribeToNothing = () => () => {}
-
-function prefersLessData() {
-  const { connection } = navigator as SaveDataNavigator
-  return (
-    connection?.saveData === true || window.matchMedia('(prefers-reduced-data: reduce)').matches
-  )
-}
 
 /**
  * Autoplay can be refused (Low Power Mode, browser policy). That is not an error state:
@@ -164,7 +158,15 @@ export function HeroFilm({
       aria-hidden="true"
     >
       <div className="absolute -inset-4 blur-[3px]">
-        <Image src={POSTER_SRC} alt="" fill preload sizes={sizes} className={FOCUS_CLASS} />
+        <Image
+          src={POSTER_SRC}
+          alt=""
+          fill
+          preload
+          sizes={sizes}
+          quality={POSTER_QUALITY}
+          className={FOCUS_CLASS}
+        />
         {showFilm ? <FilmVideo /> : null}
       </div>
       <div className={cn('pointer-events-none absolute inset-0', scrimClassName)} />

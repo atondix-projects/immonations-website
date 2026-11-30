@@ -270,10 +270,30 @@ export async function exportCockpitContent(output: string) {
         if (entry.values[key] && typeof entry.values[key] === 'object')
           entry.values[key] = (entry.values[key] as Record<string, unknown>).de
   }
-  const officeHours = Object.fromEntries(['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map((day, index) => [day, index === 6 ? { closed: true, open: '', close: '' } : { closed: false, open: index === 5 ? '10:30' : '09:00', close: index === 5 ? '14:00' : '18:00' }]))
-add('office_hours', 'Unternehmen · Bürozeiten', [field('hours', 'Öffnungszeiten', 'hours', { required: true })], [{ id: 'office', status: 'published', values: { hours: officeHours } }])
-const officeCollection = schema.collections.find(collection => collection.id === 'office_hours')!; officeCollection.kind = 'singleton'; officeCollection.maxEntries = 1
-tree('navigation', 'Navigation · Desktop', getNavigation('de'), getNavigation('en'))
+  const officeHours = Object.fromEntries(
+    ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map((day, index) => [
+      day,
+      index === 6
+        ? { closed: true, open: '', close: '' }
+        : {
+            closed: false,
+            open: index === 5 ? '10:30' : '09:00',
+            close: index === 5 ? '14:00' : '18:00',
+          },
+    ]),
+  )
+  add(
+    'office_hours',
+    'Unternehmen · Bürozeiten',
+    [field('hours', 'Öffnungszeiten', 'hours', { required: true })],
+    [{ id: 'office', status: 'published', values: { hours: officeHours } }],
+  )
+  const officeCollection = schema.collections.find(
+    (collection) => collection.id === 'office_hours',
+  )!
+  officeCollection.kind = 'singleton'
+  officeCollection.maxEntries = 1
+  tree('navigation', 'Navigation · Desktop', getNavigation('de'), getNavigation('en'))
   tree(
     'mobile_navigation',
     'Navigation · Mobil',

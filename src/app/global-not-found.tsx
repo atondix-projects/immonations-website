@@ -41,7 +41,7 @@ export default function GlobalNotFound() {
         <main className="flex flex-1 items-center py-16 sm:py-24">
           <div className="mx-auto w-full max-w-[880px] px-5 sm:px-7">
             <Link href="/de" className="inline-block">
-              { }
+              {}
               <ManagedPlainImage
                 src="/brand/immonation-logo.svg"
                 alt="Immonation GmbH"

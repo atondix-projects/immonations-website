@@ -175,7 +175,7 @@ export async function TsvZirndorf({ locale, children }: { locale: Locale; childr
               <figure>
                 {/* Plain <ManagedPlainImage>: statisches Kartenmaterial ohne LCP-Rolle, und der
                     Datensatz trägt die echten Maße für die CLS-Reserve. */}
-                { }
+                {}
                 <ManagedPlainImage
                   src={image.src}
                   alt={image.alt[locale]}

@@ -144,7 +144,6 @@ function createMdxComponents({
        reflowing the article once a lazy image decodes. The paragraph that follows
        an image carries the caption as normal emphasised prose. */
     img: ({ src, alt, ...rest }: React.ImgHTMLAttributes<HTMLImageElement>) => (
-       
       <ManagedPlainImage
         {...rest}
         {...imageDimensions(typeof src === 'string' ? src : undefined)}

@@ -5,6 +5,7 @@ import Image from '@/components/site/managed-image'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import type { SoldVideo } from '@/lib/content/sold-videos'
+import { prefersLessData } from '@/lib/media/prefers-less-data'
 
 /**
  * Fester Versatz zwischen zwei Kacheln in Sekunden. Kachel `index` startet bei
@@ -46,8 +47,9 @@ export function SoldVideoTile({
     if (!video) return
 
     // Wer Bewegung reduziert, bekommt ausschließlich das Standbild.
+    // Mit Save-Data ebenso: die Clips sind Zierde, das Standbild trägt den Inhalt.
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (reducedMotion.matches) return
+    if (reducedMotion.matches || prefersLessData()) return
 
     // `preload="none"` heißt: die Dauer steht erst nach den Metadaten fest.
     // Erst dann lässt sich der Versatz auf die Clip-Länge beziehen.
