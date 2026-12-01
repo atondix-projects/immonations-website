@@ -25,33 +25,49 @@ test('mobile menu sheet is complete, scrollable, dismissible and navigates', asy
   const drawer = page.locator('[data-slot="sheet-content"]')
   await expect(drawer).toBeVisible()
   const menuNav = drawer.getByRole('navigation', { name: 'Menü' })
-  await expect(menuNav.getByRole('button', { name: /Immonation/ })).toBeVisible()
+  await expect(menuNav.getByRole('link', { name: 'Start', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
+  const seller = menuNav.getByRole('button', { name: /Ich will verkaufen/ })
+  const buyer = menuNav.getByRole('button', { name: /Ich will kaufen/ })
+  const valuation = menuNav.getByRole('link', { name: /Was ist meine Immobilie wert/ })
+  await expect(menuNav.getByRole('button', { name: 'Immonation' })).toBeVisible()
   await expect(drawer.getByText('Kundenbereich')).toHaveCount(0)
-  // Level 2: a group opens, Escape steps back before it closes the sheet.
-  // Level 1 previews what each group holds instead of a bare item count.
+  await expect(drawer.getByRole('link', { name: 'Kontakt' })).toBeVisible()
+  await expect(drawer.getByRole('link', { name: 'Termin anfragen' })).toBeVisible()
+  await expect(drawer.getByRole('link', { name: /^Anrufen/ })).toHaveAttribute('href', /^tel:/)
   await expect(
-    menuNav.getByRole('button', { name: /Bewertung · Ablauf · Objektarten/ }),
-  ).toBeVisible()
-  await menuNav.getByRole('button', { name: /Ich will verkaufen/ }).click()
-  await expect(menuNav.getByRole('link', { name: /Was ist meine Immobilie wert/ })).toBeVisible()
-  // Level 2 is a featured card plus labelled sections, not one long list.
-  await expect(menuNav.getByRole('region', { name: 'Nach Objektart verkaufen' })).toBeVisible()
+    drawer.getByRole('group', { name: 'Sprache' }).getByRole('button', { name: 'DE' }),
+  ).toHaveAttribute('aria-pressed', 'true')
+
+  await expect(seller).toHaveAttribute('aria-expanded', 'false')
+  await expect(valuation).toBeHidden()
+  await seller.focus()
+  await page.keyboard.press('Enter')
+  await expect(seller).toHaveAttribute('aria-expanded', 'true')
+  await expect(seller).toBeFocused()
+  await expect(valuation).toBeVisible()
   await expect(
     menuNav
       .getByRole('region', { name: 'Nach Objektart verkaufen' })
       .getByRole('link', { name: 'Mehrfamilienhaus verkaufen' }),
   ).toBeVisible()
   await expect(menuNav.getByRole('region', { name: 'Leistungen' })).toBeVisible()
-  await page.keyboard.press('Escape')
-  await expect(drawer).toBeVisible()
-  await expect(menuNav.getByRole('button', { name: /Ich will kaufen/ })).toBeVisible()
+  await buyer.click()
+  await expect(buyer).toHaveAttribute('aria-expanded', 'true')
+  await expect(seller).toHaveAttribute('aria-expanded', 'false')
+  await expect(valuation).toBeHidden()
   await page.keyboard.press('Escape')
   await expect(drawer).toBeHidden()
+  await expect(menuButton).toBeFocused()
 
   await menuButton.click()
-  await menuNav.getByRole('button', { name: /Ich will verkaufen/ }).click()
-  await drawer.getByRole('link', { name: /Was ist meine Immobilie wert/ }).click()
+  await expect(buyer).toHaveAttribute('aria-expanded', 'false')
+  await seller.click()
+  await valuation.click()
   await expect(page).toHaveURL(/\/de\/bewertung$/)
+  await expect(drawer).toBeHidden()
 })
 
 test('locale switching follows the translated route identity', async ({ page }) => {

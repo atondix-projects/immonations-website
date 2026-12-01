@@ -5,7 +5,9 @@ import Image from '@/components/site/managed-image'
 import { useReducedMotion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { KleeblattSealLink } from '@/components/site/kleeblatt/kleeblatt-seal-link'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 import { Link } from '@/i18n/navigation'
+import { PROVENEXPERT_SEAL } from '@/lib/content/review-portals'
 
 type SealId =
   | 'immowelt-business-partner-2026'
@@ -94,6 +96,7 @@ type AwardItem = { id: string; alt: string }
 export function HeroSealStrip() {
   const t = useTranslations('Home')
   const kleeblattT = useTranslations('KleeblattSeal')
+  const provenexpertT = useTranslations('ReviewsPage.seals.provenexpert')
   const reduceMotion = useReducedMotion() ?? false
   const scrollerRef = useRef<HTMLDivElement>(null)
   const altById = new Map((t.raw('awards.items') as AwardItem[]).map((item) => [item.id, item.alt]))
@@ -204,6 +207,35 @@ export function HeroSealStrip() {
                 </Link>
               </li>
             )
+            if (seal.id === 'google-rating') {
+              return [
+                item,
+                <li
+                  key={`${copy}-provenexpert`}
+                  className="shrink-0 pr-8 md:pr-10"
+                  aria-hidden={repeat}
+                >
+                  <ManagedAnchor
+                    href={PROVENEXPERT_SEAL.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={repeat ? -1 : undefined}
+                    draggable={false}
+                    className="focus-visible:ring-brand-200 block transition-opacity duration-200 hover:opacity-80 focus-visible:ring-2 focus-visible:outline-none"
+                  >
+                    <Image
+                      src={PROVENEXPERT_SEAL.src}
+                      alt={repeat ? '' : provenexpertT('alt')}
+                      width={PROVENEXPERT_SEAL.width}
+                      height={PROVENEXPERT_SEAL.height}
+                      unoptimized
+                      draggable={false}
+                      className="h-16 w-auto select-none md:h-[72px]"
+                    />
+                  </ManagedAnchor>
+                </li>,
+              ]
+            }
             if (seal.id !== KLEEBLATT_AFTER) return [item]
             // Kleeblatt Förderer direkt nach dem Capital-Siegel: etwas kleiner als die anderen,
             // in Originalfarbe (nicht aus `hero-grey`), extern im neuen Tab (Kundenvorgabe).

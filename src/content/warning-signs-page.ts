@@ -41,8 +41,8 @@ const COPY: Record<'de' | 'en', WarningSignsPageCopy> = {
   de: {
     metaTitle: 'Warnsignale beim Immobilienverkauf – 9 Makler-Maschen erkennen | Immonation',
     pattern: {
-      title: 'Nach dem gleichen Muster – fast immer in vier Schritten',
-      text: 'Es geht selten um ein einzelnes schwarzes Schaf, sondern um ein wiederkehrendes Vorgehen. Wer es einmal kennt, erkennt es sofort wieder.',
+      title: 'Wie ein zu hoher Startpreis den Verkauf verzögern kann',
+      text: 'Wenn ein Angebot lange online bleibt, entstehen schnell Fragen zum Preis. So kann sich ein schlecht vorbereiteter Verkauf entwickeln.',
       steps: [
         {
           term: 'Auftrag gewinnen',
@@ -64,8 +64,8 @@ const COPY: Record<'de' | 'en', WarningSignsPageCopy> = {
       link: { label: 'Kostenlose Bewertung', href: '/property-valuation' },
     },
     statements: {
-      title: 'Neun Aussagen – und was wirklich dahintersteckt',
-      text: 'Kein einzelner Satz ist ein Beweis – aber die Häufung dieser Aussagen ist ein deutliches Warnsignal. Zu jeder: die Masche dahinter und Ihr konkretes Risiko.',
+      title: 'Neun Aussagen, bei denen sich Nachfragen lohnen',
+      text: 'Fragen Sie nach, bevor Sie unterschreiben. Die Beispiele zeigen, welche Informationen Ihnen fehlen könnten und was das für Ihren Verkauf bedeutet.',
       columns: {
         sign: 'Warnsignal',
         statement: 'Der Satz',
@@ -141,8 +141,8 @@ const COPY: Record<'de' | 'en', WarningSignsPageCopy> = {
       ],
     },
     damages: {
-      title: 'Die vier Schäden, die kaum jemand vorher sieht',
-      text: 'Nicht die Provision ist das eigentliche Problem. Es sind die stillen Kosten, die entstehen, wenn eine Immobilie falsch vermarktet wird.',
+      title: 'Was ein langer Verkaufsprozess kosten kann',
+      text: 'Wenn sich der Verkauf verzögert, laufen Zinsen und andere Kosten weiter. Bei mehreren Preissenkungen kann sich auch Ihre Verhandlungsposition verändern.',
       items: [
         {
           term: 'Die Immobilie verbrennt im Netz',
@@ -164,7 +164,7 @@ const COPY: Record<'de' | 'en', WarningSignsPageCopy> = {
     },
     comparison: {
       title: 'Woran Sie einen seriösen Partner erkennen',
-      text: 'Kein erhobener Zeigefinger – nur der klare Unterschied zwischen Behaupten und Belegen.',
+      text: 'Fragen Sie, wie der Preis zustande kommt und welche Unterlagen vor dem Inserat geprüft werden.',
       columns: { dubious: 'Unseriöses Muster', immonation: 'So arbeitet Immonation' },
       rows: [
         {
@@ -177,7 +177,7 @@ const COPY: Record<'de' | 'en', WarningSignsPageCopy> = {
         },
         {
           dubious: 'Wunschpreis zum Auftraggewinnen, danach die Preis-Salami',
-          immonation: 'Bankgeprüfter, marktnaher Preis – hergeleitet, nicht geraten',
+          immonation: 'Ein Angebotspreis, den wir anhand vergleichbarer Verkäufe erklären',
         },
         {
           dubious: 'Breit in alle Portale – keine Rücksicht auf Diskretion',
@@ -210,8 +210,8 @@ const COPY: Record<'de' | 'en', WarningSignsPageCopy> = {
   en: {
     metaTitle: 'Warning signs when selling property – spot 9 estate agent tricks | Immonation',
     pattern: {
-      title: 'The same pattern – almost always in four steps',
-      text: 'It is rarely about a single black sheep, but about a recurring approach. Once you know it, you will recognise it straight away.',
+      title: 'How a high asking price can delay a sale',
+      text: 'When a listing sits on the market, buyers may start to question the price. Here’s how a poorly prepared sale can unfold.',
       steps: [
         {
           term: 'Win the mandate',
@@ -343,7 +343,7 @@ const COPY: Record<'de' | 'en', WarningSignsPageCopy> = {
         },
         {
           dubious: 'A wish price to win the mandate, followed by salami-slice pricing',
-          immonation: 'A bank-checked, market-based price – derived, not guessed',
+          immonation: 'An asking price we explain using comparable sales',
         },
         {
           dubious: 'Listed broadly on every portal – no regard for discretion',

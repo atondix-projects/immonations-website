@@ -1298,10 +1298,7 @@ function defaultNarrative(seed: ReferenceSeed): ReferenceNarrative {
       de: 'Ziel war eine klare Darstellung der Immobilie für passende Interessenten aus der Region.',
       en: 'The aim was a clear presentation of the property for suitable buyers from the region.',
     },
-    approach: {
-      de: 'Wir haben die Immobilie strukturiert aufbereitet, die Zielgruppe regional angesprochen und Besichtigungen qualifiziert gesteuert.',
-      en: 'We prepared the property in a structured way, addressed the regional audience, and managed qualified viewings.',
-    },
+    approach: { de: '', en: '' },
     outcome: { de: 'Erfolgreich vermittelt.', en: 'Successfully sold.' },
   }
 }

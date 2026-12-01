@@ -14,21 +14,21 @@ const LOCAL_SALE_COPY: Partial<
   'house-nuernberg': {
     de: {
       localText:
-        'Einen einheitlichen Nürnberger Hausmarkt gibt es nicht. In Erlenstegen, den Gärten hinter der Veste oder St. Johannis liegt der Quadratmeterpreis fast doppelt so hoch wie in Gibitzenhof, Sandreuth oder Werderau. Gesucht werden vor allem Familienhäuser: Unsere Suchkunden fragen nach Einfamilienhäusern im Nürnberger Osten und Süden, nach Doppelhaushälften im Nordwesten, nach Häusern im Knoblauchsland und nach Siedlungshäusern mit Garten – bis hin zur Stadtvilla in gewachsener Lage. Den Preis bestimmen deshalb Stadtteil, Grundstück und Energiestandard stärker als jeder Durchschnitt. Wir ordnen Ihr Haus quartiersgenau ein und sprechen zuerst die Suchkunden an, die genau diese Lage wollen.',
+        'In unserem Preisatlas liegen die Quadratmeterpreise für Häuser in Erlenstegen, den Gärten hinter der Veste und St. Johannis deutlich über den Werten in Gibitzenhof, Sandreuth und Werderau. In unseren Suchprofilen finden sich zum Beispiel Familien, die ein Einfamilienhaus im Nürnberger Osten oder Süden suchen, und Käufer, die eine Doppelhaushälfte im Nordwesten suchen. Für die Bewertung Ihres Hauses schauen wir auf vergleichbare Verkäufe, das Grundstück und den energetischen Zustand.',
     },
     en: {
       localText:
-        'There is no single Nuremberg housing market. In Erlenstegen, the Gärten hinter der Veste or St. Johannis the price per square metre is almost twice as high as in Gibitzenhof, Sandreuth or Werderau. Demand centres on family homes: our buyers are looking for detached houses in the east and south of the city, semi-detached houses in the north-west, homes in the Knoblauchsland and estate houses with gardens – up to a town villa in an established area. District, plot and energy standard therefore shape the price more than any average. We place your house precisely within its district and approach the buyers who want exactly that location first.',
+        'In our price atlas, houses in Erlenstegen, Gärten hinter der Veste and St. Johannis sold for more per square metre than those in Gibitzenhof, Sandreuth and Werderau. Some of the buyers registered with us want a detached family home in the east or south of Nuremberg. Others are looking for a semi-detached house in the north-west. When we value your house, we look at comparable sales, the plot and the home’s energy performance.',
     },
   },
   'apartment-nuernberg': {
     de: {
       localText:
-        'Für Wohnungen ist Nürnberg ein Markt der Mikrolagen. Die Spitze bilden Erlenstegen, St. Johannis und die Gärten hinter der Veste; am unteren Ende stehen Muggenhof, Werderau und Rangierbahnhof. Genauso breit ist die Nachfrage: Singles suchen das erste Apartment oder die Zweizimmerwohnung mit Balkon, Paare den Altbau in St. Johannis oder Maxfeld, Ruheständler barrierearme Wohnungen in Mögeldorf oder St. Jobst, Kapitalanleger vermietete Zweizimmerwohnungen im Westen. Für den Verkaufspreis zählen deshalb Stadtteil, Baujahr, Etage und Hausgeld – und vollständige WEG-Unterlagen, damit die Finanzierung des Käufers ohne Rückfragen durchläuft.',
+        'In unserem Preisatlas liegen die Werte für Eigentumswohnungen in Erlenstegen, St. Johannis und den Gärten hinter der Veste über denen in Muggenhof, Werderau und Rangierbahnhof. Auch die Suchprofile unterscheiden sich: Manche Käufer suchen einen Altbau in St. Johannis oder Maxfeld, andere eine vermietete Zweizimmerwohnung im Nürnberger Westen. Legen Sie für den Verkauf das aktuelle Hausgeld und die Unterlagen der Eigentümergemeinschaft bereit. Das hilft Käufern, laufende Kosten und geplante Arbeiten einzuschätzen.',
     },
     en: {
       localText:
-        'For flats, Nuremberg is a market of micro-locations. Erlenstegen, St. Johannis and the Gärten hinter der Veste lead the way; Muggenhof, Werderau and Rangierbahnhof sit at the lower end. Demand is just as broad: singles look for a first apartment or a two-room flat with a balcony, couples for period flats in St. Johannis or Maxfeld, retirees for step-free flats in Mögeldorf or St. Jobst, and investors for let two-room flats in the west. District, year of construction, floor and service charge therefore drive the sale price – together with complete owners’ association documents, so that the buyer’s financing goes through without queries.',
+        'In our price atlas, flats in Erlenstegen, St. Johannis and Gärten hinter der Veste sold for more per square metre than those in Muggenhof, Werderau and Rangierbahnhof. Some registered buyers want a period flat in St. Johannis or Maxfeld. Others are looking for a two-room flat with a tenant in the west of Nuremberg. Have the current service charge and owners’ association paperwork ready so buyers can check running costs and any planned work.',
     },
   },
   'land-nuernberg': {
@@ -108,7 +108,7 @@ const LOCAL_SALE_COPY: Partial<
     },
     en: {
       localText:
-        'Zirndorf is our home base – we know its locations first-hand. Established neighbourhoods and family-oriented areas shape the housing market; Pinderpark, Alte Veste and the centre are the most expensive, while Anwanden, Lind and Banderbach are somewhat more affordable. Its proximity to Fürth and Nuremberg brings buyers from across the region, such as young families looking for a terraced house in Weiherhof, Wintersdorf or Bronnamberg. We have sold detached and terraced houses in Zirndorf and support you with short distances from the first conversation to the notary appointment.',
+        'Zirndorf is our home base – we know its locations first-hand. Established neighbourhoods and family-oriented areas shape the housing market; Pinderpark, Alte Veste and the centre are the most expensive, while Anwanden, Lind and Banderbach are somewhat more affordable. Its proximity to Fürth and Nuremberg brings buyers from across the region, such as young families looking for a terraced house in Weiherhof, Wintersdorf or Bronnamberg. We’ve sold detached and terraced houses in Zirndorf. You can meet us at our office here to talk through your sale.',
     },
   },
   'apartment-zirndorf': {

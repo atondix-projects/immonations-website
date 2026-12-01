@@ -785,7 +785,7 @@
     "hero": {
       "eyebrow": "Kostenlos & unverbindlich",
       "title": "Was ist Ihre Immobilie wert?",
-      "lede": "Fundierte Wertermittlung auf Basis aktueller Verkaufsdaten aus Ihrer Nachbarschaft — vor Ort geprüft, schriftlich dokumentiert und ohne Verpflichtung."
+      "lede": "Wir sehen uns Ihre Immobilie vor Ort an und vergleichen sie mit dokumentierten Verkäufen in der Region. Unsere Einschätzung erhalten Sie schriftlich."
     },
     "answer": "Die Immobilienbewertung der Immonation GmbH ist kostenlos und unverbindlich. Wir ermitteln den realistischen Marktwert Ihrer Immobilie in Zirndorf, Nürnberg, Fürth, Erlangen und Umgebung — auf Basis aktueller Transaktionen, eigener Vermittlungen und einer Einschätzung vor Ort, nicht allein per Algorithmus.",
     "features": {
@@ -1258,7 +1258,7 @@
           "Auf der Social-Media-Seite und der Startseite zeigen wir Beiträge unserer eigenen Kanäle bei TikTok, Instagram und YouTube. Die Vorschaubilder erscheinen direkt auf unserer Website. Erst wenn Sie ein Video ausdrücklich starten, werden Ihre IP-Adresse sowie Browser- und Geräteinformationen an den jeweiligen Anbieter übertragen. Dieser kann dann Informationen auf Ihrem Endgerät speichern oder auslesen. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie mit dem Start eines Videos oder über „Alle Videos aktivieren“ erteilen. Sie können die Einwilligung jederzeit für die Zukunft widerrufen, indem Sie die gespeicherte Auswahl in Ihrem Browser löschen.",
           "Anbieter sind TikTok Technology Limited (Irland), Meta Platforms Ireland Limited (Instagram) und Google Ireland Limited (YouTube). Eine Übermittlung in Drittländer, insbesondere in die USA und im Fall von TikTok auch nach China, ist dabei nicht ausgeschlossen. YouTube-Videos nutzen den erweiterten Datenschutzmodus. Es gelten die Datenschutzhinweise der Anbieter: TikTok (https://www.tiktok.com/legal/privacy-policy), Instagram (https://privacycenter.instagram.com/policy) und Google (https://policies.google.com/privacy).",
           "Auf der Finanzierungsseite zeigen wir Module unseres Finanzierungspartners Dr. Klein Privatkunden AG, Hansestraße 14, 23558 Lübeck: Bauzinschart, Bauzinsrechner, Hauskreditrechner und ein Online-Banner. Die Module werden erst geladen, wenn Sie sie einzeln freigeben oder über „Alle erlauben“ in das Laden externer Medien einwilligen. Vor Ihrer Einwilligung werden keine Daten an Dr. Klein übertragen. Danach erhält Dr. Klein Ihre IP-Adresse sowie Browser- und Geräteinformationen und kann Informationen auf Ihrem Endgerät speichern oder auslesen. Angaben, die Sie in einen Rechner eingeben, verarbeitet Dr. Klein innerhalb des Moduls. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie jederzeit für die Zukunft widerrufen können, indem Sie die gespeicherte Auswahl in Ihrem Browser löschen. Es gilt die Datenschutzerklärung von Dr. Klein (https://www.drklein.de/datenschutz.html).",
-          "Im Fußbereich jeder Seite und auf der Bewertungsseite zeigen wir das Bewertungssiegel von ProvenExpert, einem Dienst der Expert Systems AG, Quedlinburger Straße 1, 10589 Berlin. Das Siegelbild wird direkt von images.provenexpert.com geladen, damit es den aktuellen Bewertungsstand zeigt. Dabei werden Ihre IP-Adresse sowie Browser- und Geräteinformationen an ProvenExpert übertragen. Rechtsgrundlage ist unser berechtigtes Interesse an einer aktuellen, unabhängigen Darstellung unserer Kundenbewertungen (Art. 6 Abs. 1 lit. f DSGVO). Es gilt die Datenschutzerklärung von ProvenExpert (https://www.provenexpert.com/de-de/datenschutzbestimmungen/).",
+          "Auf der Startseite, auf der Bewertungsseite und im Fußbereich jeder Seite zeigen wir das Bewertungssiegel von ProvenExpert, einem Dienst der Expert Systems AG, Quedlinburger Straße 1, 10589 Berlin. Das Siegelbild wird direkt von images.provenexpert.com geladen, damit es den aktuellen Bewertungsstand zeigt. Dabei werden Ihre IP-Adresse sowie Browser- und Geräteinformationen an ProvenExpert übertragen. Rechtsgrundlage ist unser berechtigtes Interesse an einer aktuellen, unabhängigen Darstellung unserer Kundenbewertungen (Art. 6 Abs. 1 lit. f DSGVO). Es gilt die Datenschutzerklärung von ProvenExpert (https://www.provenexpert.com/de-de/datenschutzbestimmungen/).",
           "Die Fotos unserer Immobilienangebote werden direkt vom Bildserver unserer Kundenverwaltung bei der onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen, geladen (image.onoffice.de). Dabei werden Ihre IP-Adresse sowie Browser- und Geräteinformationen an onOffice übertragen. onOffice ist für uns als Auftragsverarbeiter tätig (Art. 28 DSGVO). Rechtsgrundlage ist unser berechtigtes Interesse an einer aktuellen Darstellung unserer Angebote (Art. 6 Abs. 1 lit. f DSGVO).",
           "Der 360°-Rundgang wird ebenfalls erst nach Klick geladen. Links zu Google, Trustpilot, Instagram, TikTok und Facebook führen zu externen Anbietern mit eigenen Datenschutzbestimmungen.",
           "Die Google-Bewertungen, die Gesamtbewertung und die Anzahl der Bewertungen stammen aus unserem Unternehmensprofil bei Google. Wir halten diese Angaben auf unserer Website aktuell. Dabei werden keine Daten von Websitebesuchern an Google übermittelt. Profilbilder von Rezensenten können direkt von Google geladen werden; dabei wird Ihre IP-Adresse an Google übertragen. Für Profilbilder und Ziellinks gilt die Datenschutzerklärung von Google (https://policies.google.com/privacy)."
@@ -1945,8 +1945,8 @@
     "hero": {
       "seller": {
         "eyebrow": "Zirndorf · Nürnberg · Fürth · Erlangen",
-        "title": "Immobilienmakler in Nürnberg – Ihr Verkauf, aktiv gesteuert statt nur inseriert.",
-        "subtitle": "Als Immobilienmakler in Nürnberg begleiten wir Ihren Verkauf persönlich – von der Bewertung bis zum Notartermin.",
+        "title": "Ihr Immobilienmakler für den Verkauf in Nürnberg und Umgebung",
+        "subtitle": "Wir bewerten Ihre Immobilie vor Ort, bereiten den Verkauf vor und begleiten Sie bis zum Notartermin.",
         "ctaPrimary": "Kostenlose Bewertung starten",
         "ctaSecondary": "Verkaufsprozess ansehen"
       },
@@ -4450,8 +4450,8 @@
       "description": "Haus, Wohnung, Grundstück oder Mehrfamilienhaus verkaufen: fundierte Bewertung, klare Strategie und Premium-Vermarktung in der Region Nürnberg."
     },
     "eyebrow": "Für Eigentümer",
-    "title": "Immobilie verkaufen — vorbereitet statt nur inseriert.",
-    "lede": "Jede Objektart stellt andere Fragen an Bewertung, Unterlagen, Zielgruppe und Vermarktung. Wählen Sie den passenden Verkaufsweg und erfahren Sie, worauf es konkret ankommt.",
+    "title": "Immobilie verkaufen in Nürnberg und Umgebung",
+    "lede": "Beim Hausverkauf zählen Grundstück und Zustand. Bei einer Eigentumswohnung kommen Unterlagen der Eigentümergemeinschaft hinzu. Wählen Sie Ihre Objektart und erfahren Sie, was Sie für den Verkauf vorbereiten können.",
     "answer": "Ein guter Immobilienverkauf beginnt mit einer realistischen Bewertung und einem Plan. Immonation koordiniert Vorbereitung, Präsentation, Interessentenprüfung und Abschluss mit einem festen Ansprechpartner in Zirndorf, Nürnberg, Fürth und Erlangen.",
     "processLink": "Den vollständigen Verkaufsprozess ansehen",
     "guides": {
@@ -4532,8 +4532,8 @@
       "description": "Lokale Immobilienberatung und Immobilienverkauf in Zirndorf, Nürnberg, Fürth, Erlangen und Schwabach — persönlich und objektbezogen."
     },
     "eyebrow": "Unsere Region",
-    "title": "Lokale Marktkenntnis beginnt im Quartier.",
-    "lede": "Ein Stadtname erklärt noch keinen Immobilienwert. Wir betrachten Mikrolage, Objektart, Zustand und aktuelle Zielgruppe und leiten daraus eine belastbare Verkaufsstrategie ab.",
+    "title": "Immobilien verkaufen in Nürnberg und den Nachbarstädten",
+    "lede": "Wählen Sie Ihre Stadt für einen Überblick über lokale Kaufpreise, Suchprofile und Verkaufsbeispiele. Für die Bewertung Ihrer Immobilie schauen wir uns auch die Straße, den Zustand und vergleichbare Verkäufe an.",
     "answer": "Immonation begleitet Eigentümer in Zirndorf, Nürnberg, Fürth, Erlangen und Schwabach mit persönlicher Bewertung und professioneller Vermarktung. Die Regionsseiten liefern eine dauerhafte Orientierung — ohne erfundene oder veraltete Preisangaben.",
     "link": "Region ansehen",
     "stats": {
@@ -5578,8 +5578,8 @@
     "areaServed": "Metropolregion Nürnberg",
     "hero": {
       "eyebrow": "Virtuelle Besichtigung",
-      "title": "Weniger Besichtigungen. Dafür die richtigen.",
-      "lede": "Mit einem 360°-Rundgang gehen Interessenten zuerst digital durch Ihre Immobilie. Wer danach einen Termin anfragt, kennt Raumaufteilung, Licht und Wege – und kommt mit Kaufabsicht statt aus Neugier."
+      "title": "Virtuelle 360°-Besichtigung Ihrer Immobilie",
+      "lede": "Im 360°-Rundgang sehen Interessenten vorab, wie die Räume zusammenhängen und wie viel Licht hereinkommt. Danach können sie besser entscheiden, ob sie die Immobilie vor Ort besichtigen möchten."
     },
     "answer": "Eine virtuelle Besichtigung ist ein 360°-Rundgang, in dem sich Interessenten am Bildschirm Raum für Raum selbst durch Ihre Immobilie bewegen. Bei Immonation entsteht er bei der Objektaufnahme, wird erst nach Ihrer Freigabe veröffentlicht und passend zur Vermarktung offen oder nach einer konkreten Anfrage bereitgestellt. Zugriffe und Betrachtungsdauer fließen in die Käuferprüfung ein – vor Ort treffen Sie besser vorbereitete Interessenten.",
     "answerCta": {
@@ -5746,11 +5746,11 @@
       }
     },
     "metaTitle": "{type} verkaufen {city} – Preise, Käufer, Ablauf",
-    "metaDescriptionPrices": "{type} verkaufen in {city}: {plural} erzielen je nach Stadtteil {low}–{high} €/m², im Median der Stadtteile {median} €/m². Werte aus beurkundeten Abschlüssen{buyers, select, yes {, aktive Suchkunden} other {}}, fester Ansprechpartner.",
+    "metaDescriptionPrices": "{type} verkaufen in {city}: Preisatlas für {plural} mit {low}–{high} €/m² und einem Median der Stadtteilwerte von {median} €/m². Bewertung vor Ort{buyers, select, yes { und aktive Suchprofile} other {}}.",
     "metaDescriptionEstimate": "{type} verkaufen in {city}. {source} schätzt im Stadtdurchschnitt {estimate} €/m² für {plural}. Wir bewerten Ihre Immobilie vor Ort.",
     "metaDescriptionLand": "Grundstück verkaufen in {city}: Bodenrichtwerte von {min}–{max} €/m², Baurecht und Erschließung richtig einordnen – mit Bewertung vor Ort und festem Ansprechpartner.",
     "metaDescriptionPlain": "{type} verkaufen in {city}: realistische Preiseinschätzung, gezielte Vermarktung und ein fester Ansprechpartner bis zum Notartermin.",
-    "answerPrices": "{plural} in {city} erzielen 2026 je nach Stadtteil rund {low} bis {high} €/m², im Median der Stadtteile {median} €/m². Die Werte stammen aus beurkundeten Abschlüssen. Immonation bewertet {your} vor Ort, vermarktet gezielt und begleitet Sie bis zum Notartermin.",
+    "answerPrices": "Für {plural} in {city} zeigt unser Preisatlas je nach Stadtteil rund {low} bis {high} €/m². Der Median der Stadtteilwerte liegt bei {median} €/m². Die Zahlen beruhen auf beurkundeten Verkäufen aus unserer Auswertung. Für {your} erstellen wir nach einem Vor-Ort-Termin eine eigene Einschätzung.",
     "answerEstimate": "{source} schätzt den durchschnittlichen Kaufpreis für {plural} in {city} auf {estimate} €/m². Immonation bewertet {your} vor Ort und begleitet Sie von der Vermarktung bis zum Notartermin.",
     "answerLand": "Bauland in {city} liegt bei Bodenrichtwerten von rund {min} bis {max} €/m² (Quelle: {source}). Was Ihr Grundstück tatsächlich erzielt, hängt von Zuschnitt, Baurecht und Erschließung ab – das klären wir vor Ort und vermarkten Ihr Grundstück an geprüfte Käufer.",
     "answerPlain": "Was {your} in {city} erzielt, hängt von Lage, Zustand und Nachfrage ab. Immonation bewertet vor Ort, vermarktet gezielt und begleitet Sie bis zum Notartermin.",

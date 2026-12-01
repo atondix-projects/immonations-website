@@ -785,7 +785,7 @@
     "hero": {
       "eyebrow": "Free & non-binding",
       "title": "What is your property worth?",
-      "lede": "A well-founded valuation based on current sales data from your neighborhood — verified on site, documented in writing, and with no obligation."
+      "lede": "We visit your property and compare it with documented sales in the area. You’ll receive our assessment in writing."
     },
     "answer": "The Immonation GmbH property valuation is free and non-binding. We determine the realistic market value of your property in Zirndorf, Nuremberg, Fürth, Erlangen, and the surrounding region — based on current transactions, our own brokered sales, and an on-site assessment, not an algorithm alone.",
     "features": {
@@ -1261,7 +1261,7 @@
           "On the social media page and the home page we show posts from our own TikTok, Instagram and YouTube channels. Preview images appear directly on our website. Your IP address and browser and device information are sent to the relevant provider only when you explicitly start a video. The provider may then store or read information on your device. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), which you give by starting a video or selecting “Enable all videos”. You can withdraw it at any time with effect for the future by clearing the stored choice in your browser.",
           "The providers are TikTok Technology Limited (Ireland), Meta Platforms Ireland Limited (Instagram) and Google Ireland Limited (YouTube). Transfers to third countries, in particular the United States and, in TikTok’s case, also China, cannot be ruled out. YouTube videos use privacy-enhanced mode. The providers’ privacy notices apply: TikTok (https://www.tiktok.com/legal/privacy-policy), Instagram (https://privacycenter.instagram.com/policy) and Google (https://policies.google.com/privacy).",
           "On the financing page we show modules from our financing partner Dr. Klein Privatkunden AG, Hansestraße 14, 23558 Lübeck, Germany: a mortgage-rate chart, a mortgage calculator, a home-loan calculator and an online banner. The modules load only after you release them individually or consent to loading external media via “Allow all”. No data is sent to Dr. Klein before you consent. After loading, Dr. Klein receives your IP address and browser and device information and may store or read information on your device. Any details you enter into a calculator are processed by Dr. Klein within the module. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), which you can withdraw at any time with effect for the future by deleting the stored choice in your browser. Dr. Klein’s privacy policy applies (https://www.drklein.de/datenschutz.html).",
-          "In the footer of every page and on the reviews page we show the review seal of ProvenExpert, a service of Expert Systems AG, Quedlinburger Straße 1, 10589 Berlin, Germany. The seal image loads directly from images.provenexpert.com so that it shows the current review status. In the process, your IP address and browser and device information are transmitted to ProvenExpert. The legal basis is our legitimate interest in an up-to-date, independent presentation of our customer reviews (Art. 6(1)(f) GDPR). ProvenExpert's privacy policy applies (https://www.provenexpert.com/en-us/privacy-policy/).",
+          "On the homepage, on the reviews page and in the footer of every page we show the review seal of ProvenExpert, a service of Expert Systems AG, Quedlinburger Straße 1, 10589 Berlin, Germany. The seal image loads directly from images.provenexpert.com so that it shows the current review status. In the process, your IP address and browser and device information are transmitted to ProvenExpert. The legal basis is our legitimate interest in an up-to-date, independent presentation of our customer reviews (Art. 6(1)(f) GDPR). ProvenExpert's privacy policy applies (https://www.provenexpert.com/en-us/privacy-policy/).",
           "The photos of our property listings load directly from the image server of our customer management system at onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen, Germany (image.onoffice.de). In the process, your IP address and browser and device information are transmitted to onOffice. onOffice acts as our processor (Art. 28 GDPR). The legal basis is our legitimate interest in presenting our listings up to date (Art. 6(1)(f) GDPR).",
           "The 360° tour is likewise loaded only after a click. Links to Google, Trustpilot, Instagram, TikTok and Facebook lead to external providers with their own privacy policies.",
           "The Google reviews, overall rating and number of reviews come from our own business profile on Google. We keep this information up to date on our website. No data of website visitors is sent to Google in the process. Reviewers' profile pictures may be loaded directly from Google; in that case your IP address is transmitted to Google. Google's privacy policy applies to profile pictures and target links (https://policies.google.com/privacy)."
@@ -1948,8 +1948,8 @@
     "hero": {
       "seller": {
         "eyebrow": "Zirndorf · Nuremberg · Fürth · Erlangen",
-        "title": "Real estate agent in Nuremberg – your sale, actively managed instead of just listed.",
-        "subtitle": "As a real estate agent in Nuremberg, we guide your sale personally – from the valuation to the notary appointment.",
+        "title": "Sell your property with a Nuremberg estate agent",
+        "subtitle": "We value your property on site, prepare it for sale and stay with you until the contract is signed at the notary’s office.",
         "ctaPrimary": "Start your free valuation",
         "ctaSecondary": "View the sales process"
       },
@@ -4444,8 +4444,8 @@
       "description": "Sell a house, apartment, land, or apartment building with sound valuation, clear strategy, and premium marketing in the Nuremberg region."
     },
     "eyebrow": "For owners",
-    "title": "Sell a property — prepared, not merely listed.",
-    "lede": "Every property type raises different questions about valuation, records, buyers, and marketing. Choose the appropriate sales path and learn what matters in practice.",
+    "title": "Sell a property in and around Nuremberg",
+    "lede": "For a house sale, start with the plot and the condition of the building. For a flat, you’ll also need paperwork from the owners’ association. Choose your property type to see what you can prepare before putting it on the market.",
     "answer": "A strong property sale starts with a realistic valuation and a plan. Immonation coordinates preparation, presentation, buyer review, and completion with one dedicated contact across Zirndorf, Nuremberg, Fürth, and Erlangen.",
     "processLink": "See the complete sales process",
     "guides": {
@@ -4526,8 +4526,8 @@
       "description": "Local property advice and sales in Zirndorf, Nuremberg, Fürth, Erlangen, and Schwabach — personal and property-specific."
     },
     "eyebrow": "Our region",
-    "title": "Local market knowledge starts with the neighborhood.",
-    "lede": "A city name alone does not explain property value. We consider micro-location, property type, condition, and current buyer group and turn them into a reliable sales strategy.",
+    "title": "Selling property in Nuremberg and nearby cities",
+    "lede": "Choose a city to see local sale prices, what buyers are looking for and examples of properties we’ve sold. When we value your property, we look at the street, its condition and comparable sales.",
     "answer": "Immonation supports owners in Zirndorf, Nuremberg, Fürth, Erlangen, and Schwabach with personal valuation and professional marketing. These location pages provide durable orientation without invented or outdated price claims.",
     "link": "View location",
     "stats": {
@@ -5572,8 +5572,8 @@
     "areaServed": "Nuremberg metropolitan region",
     "hero": {
       "eyebrow": "Virtual viewing",
-      "title": "Fewer viewings. The right ones.",
-      "lede": "With a 360° tour, buyers walk through your property online first. Whoever then asks for an appointment already knows the layout, light and flow – and comes with the intent to buy rather than out of curiosity."
+      "title": "A 360° virtual viewing of your property",
+      "lede": "A 360° tour shows buyers how the rooms connect and where the light comes in. They can look around online before deciding whether to book a viewing."
     },
     "answer": "A virtual viewing is a 360° tour in which buyers move through your property room by room on screen, at their own pace. At Immonation it is captured during the property survey, published only after your approval, and made available either openly or after a specific enquiry, depending on the campaign. Views and viewing time feed into buyer screening – so the people you meet on site are better prepared.",
     "answerCta": {
@@ -5740,11 +5740,11 @@
       }
     },
     "metaTitle": "Sell a {type} in {city} – prices, buyers, process",
-    "metaDescriptionPrices": "Selling a {type} in {city}: {plural} achieve €{low}–{high}/m² depending on the district, with a district median of €{median}/m². Figures from notarised sales{buyers, select, yes {, active buyers} other {}}, one dedicated contact.",
+    "metaDescriptionPrices": "Selling a {type} in {city}? Our price atlas shows €{low}–€{high}/m² for {plural}, with a median district figure of €{median}/m². On-site valuation{buyers, select, yes { and active buyer profiles} other {}}.",
     "metaDescriptionEstimate": "Selling a {type} in {city}? {source} estimates a citywide average of €{estimate}/m². Get an on-site valuation of your property.",
     "metaDescriptionLand": "Selling land in {city}: standard land values of €{min}–{max}/m², building rights and utilities assessed properly – with an on-site valuation and one dedicated contact.",
     "metaDescriptionPlain": "Selling a {type} in {city}: a realistic price assessment, targeted marketing and one dedicated contact up to the notary appointment.",
-    "answerPrices": "{plural} in {city} achieve around €{low} to €{high} per m² in 2026, depending on the district, with a district median of €{median} per m². The figures come from notarised sales. Immonation values {your} on site, markets it in a targeted way and supports you up to the notary appointment.",
+    "answerPrices": "Our price atlas puts {plural} in {city} at roughly €{low} to €{high} per m², depending on the district. The median of the district figures is €{median} per m². These figures come from the completed, notarised sales in our sample. We’ll visit {your} to assess what it could sell for.",
     "answerEstimate": "{plural} in {city} cost an estimated €{estimate} per square metre on average, according to {source}. Immonation values {your} on site and supports you from marketing through to the notary appointment.",
     "answerLand": "Building land in {city} has standard land values of around €{min} to €{max} per m² (source: {source}). What your plot actually achieves depends on its shape, building rights and utilities – we clarify this on site and market your plot to vetted buyers.",
     "answerPlain": "What {your} in {city} achieves depends on location, condition and demand. Immonation values it on site, markets it in a targeted way and supports you up to the notary appointment.",

@@ -30,6 +30,7 @@ export type GuideBlock =
   | { kind: 'quote'; text: string; context: string }
   | { kind: 'notice'; label: string; text: string }
   | { kind: 'link'; label: string; href: GuideHref }
+  | { kind: 'external-link'; label: string; href: `https://${string}` }
 
 export type GuideSection = {
   /** Anker für das Inhaltsverzeichnis — stabil halten, sonst brechen Deeplinks. */
