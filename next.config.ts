@@ -2,6 +2,7 @@ import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
+const PREVIEW_HOST = { type: 'host', value: 'immonationgmbh\\.sites\\.atondix\\.de' } as const
 
 /**
  * Umgezogene Seiten. `redirects()` greift vor dem next-intl-Proxy, daher stehen hier die
@@ -144,8 +145,8 @@ const nextConfig: NextConfig = {
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       {
-        source: '/:path*',
-        has: [{ type: 'host' as const, value: 'immonationgmbh.sites.atondix.de' }],
+        source: '/api/atondix/revalidate',
+        has: [PREVIEW_HOST],
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
     ]
@@ -159,9 +160,16 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
       {
-        source: '/:path*',
-        has: [{ type: 'host', value: 'immonationgmbh\\.sites\\.atondix\\.de' }],
-        destination: 'https://www.immonationgmbh.de/:path*',
+        source: '/api/atondix/preview',
+        has: [PREVIEW_HOST],
+        destination: 'https://www.immonationgmbh.de/api/atondix/preview',
+        permanent: false,
+      },
+      {
+        // Cockpit's signed revalidation callback may still use the old hostname.
+        source: '/:path((?!api/atondix/revalidate$).*)',
+        has: [PREVIEW_HOST],
+        destination: 'https://www.immonationgmbh.de/:path',
         statusCode: 301,
       },
       ...[
