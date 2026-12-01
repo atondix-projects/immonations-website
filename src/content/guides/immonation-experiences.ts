@@ -2,10 +2,8 @@ import { REAL_REVIEWS_POST_SLUG } from '@/lib/content/blog'
 import type { GuideDefinition } from './types'
 
 /**
- * Bewertungszahlen wie in der Kundenvorlage (Entscheidung 2026-09-23: 4,9 / 230,
- * über 300 auf 10 Portalen). `/reviews` liest die Google-Zahlen live bzw. aus dem
- * Fallback in `google-reviews.ts`; ein Contract-Test prüft, dass beide Stellen
- * denselben Fallback nennen, damit die Seiten nicht unbemerkt auseinanderlaufen.
+ * Der Google-Wert entspricht dem zuletzt geprüften Stand. Ein Contract-Test hält
+ * den Ratgeber und den Fallback der Bewertungsseite auf demselben Stand.
  */
 export const IMMONATION_EXPERIENCES: GuideDefinition = {
   id: 'immonation-experiences',
