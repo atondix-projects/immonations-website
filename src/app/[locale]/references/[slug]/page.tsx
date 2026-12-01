@@ -86,6 +86,9 @@ export default async function ReferenceDetailPage({
   const copy = await getManagedTree('inline_reference_labels', locale, COPY[locale])
   const { reference, route } = await pageRecord(slug)
   const story = storyForReference(reference.id)
+  const startingPoint = reference.narrative.startingPoint[locale]
+  const summary = reference.summary?.[locale].trim()
+  const approach = reference.narrative.approach[locale].trim()
   const references = await listAllReferences()
   const index = references.findIndex((candidate) => candidate.id === reference.id)
   const previous = index > 0 ? references[index - 1] : undefined
@@ -134,7 +137,7 @@ export default async function ReferenceDetailPage({
             </p>
           </div>
           <p className="max-w-[62ch] text-lg leading-[1.7] text-pretty lg:justify-self-end">
-            {(reference.summary ?? reference.narrative.startingPoint)[locale]}
+            {summary || startingPoint}
           </p>
         </div>
         <ReferenceDetailGallery reference={reference} locale={locale} />
@@ -167,14 +170,16 @@ export default async function ReferenceDetailPage({
 
       <section className="py-16 md:py-24">
         <div className="mx-auto grid w-full max-w-[1080px] gap-12 px-6 md:grid-cols-2 lg:px-10">
-          <div>
-            <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em]">
-              {copy.startingPoint}
-            </h2>
-            <p className="text-muted-foreground mt-5 text-[17px] leading-[1.75] text-pretty">
-              {reference.narrative.startingPoint[locale]}
-            </p>
-          </div>
+          {summary && startingPoint.trim() && summary !== startingPoint.trim() ? (
+            <div>
+              <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em]">
+                {copy.startingPoint}
+              </h2>
+              <p className="text-muted-foreground mt-5 text-[17px] leading-[1.75] text-pretty">
+                {startingPoint}
+              </p>
+            </div>
+          ) : null}
           <div>
             <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em]">
               {copy.challenge}
@@ -183,14 +188,16 @@ export default async function ReferenceDetailPage({
               {reference.narrative.challenge[locale]}
             </p>
           </div>
-          <div>
-            <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em]">
-              {copy.approach}
-            </h2>
-            <p className="text-muted-foreground mt-5 text-[17px] leading-[1.75] text-pretty">
-              {reference.narrative.approach[locale]}
-            </p>
-          </div>
+          {approach ? (
+            <div>
+              <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em]">
+                {copy.approach}
+              </h2>
+              <p className="text-muted-foreground mt-5 text-[17px] leading-[1.75] text-pretty">
+                {approach}
+              </p>
+            </div>
+          ) : null}
           <div className="border-border border-y py-7">
             <h2 className="font-serif text-2xl font-semibold">{copy.result}</h2>
             <p className="mt-3 text-lg font-semibold">{reference.narrative.outcome[locale]}</p>

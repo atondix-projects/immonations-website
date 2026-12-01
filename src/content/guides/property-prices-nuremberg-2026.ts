@@ -19,11 +19,11 @@ export const PROPERTY_PRICES_NUREMBERG_2026: GuideDefinition = {
   copy: {
     de: {
       shortTitle: 'Immobilienpreise Nürnberg 2026',
-      title: 'Immobilienpreise Nürnberg 2026 – was Käufer und Verkäufer jetzt zahlen',
+      title: 'Immobilienpreise in Nürnberg 2026 nach Stadtteil',
       metaTitle: 'Immobilienpreise Nürnberg 2026 – €/m² nach Stadtteil | Immonation',
       metaDescription:
         'Immobilienpreise Nürnberg 2026: Quadratmeterpreise nach Stadtteil und Objektart – auf Basis beurkundeter Abschlüsse der Immonation.',
-      lede: 'Was kostet der Quadratmeter in Nürnberg 2026? Diese Einordnung verbindet unsere tatsächlich beurkundeten Abschlüsse mit dem Immonation-Preisatlas – getrennt nach Stadtteil und Objektart und mit dem nötigen Blick auf die Mikrolage statt auf einen stadtweiten Mittelwert.',
+      lede: 'Der Immonation-Preisatlas vergleicht Kaufpreise für Nürnberger Eigentumswohnungen nach Stadtteil. Die Daten stammen aus beurkundeten Verkäufen. Stand der Auswertung ist September 2026.',
       teaser: '€/m² nach Stadtteil und Objektart',
       sections: [
         {
@@ -32,7 +32,7 @@ export const PROPERTY_PRICES_NUREMBERG_2026: GuideDefinition = {
           blocks: [
             {
               kind: 'paragraph',
-              text: 'Eigentumswohnungen in Nürnberg bewegen sich 2026 je nach Lage grob zwischen rund 2.290 und 5.980 €/m². Die Spanne zeigt, wie stark die Mikrolage entscheidet:',
+              text: 'In unserem Preisatlas liegen Nürnberger Eigentumswohnungen zwischen rund 2.290 und 5.980 €/m². Die Tabelle zeigt Stadtteile am oberen und unteren Ende der Auswertung. Achten Sie beim Vergleich auch auf Baujahr und Zustand.',
             },
             {
               kind: 'price-extract',
@@ -56,11 +56,16 @@ export const PROPERTY_PRICES_NUREMBERG_2026: GuideDefinition = {
         },
         {
           id: 'preisentwicklung',
-          heading: 'Preisentwicklung und Nachfrage 2026',
+          heading: 'Was der amtliche Marktbericht zeigt',
           blocks: [
             {
               kind: 'paragraph',
-              text: 'Nach der Zinswende hat sich der Markt spürbar stabilisiert. Gefragt sind vor allem energieeffiziente, gut dokumentierte Objekte; sanierungsbedürftige Immobilien werden mit klaren Preisabschlägen gehandelt. Die Metropolregion bleibt durch Arbeitgeber, Hochschulen und Zuzug nachfragestark – die Preise hängen dabei stärker von Lage und Zustand ab als von einem allgemeinen Trend.',
+              text: 'Laut Nürnberger Gutachterausschuss verteuerten sich Bestandswohnungen im Stadtgebiet 2025 um 4 % gegenüber dem Vorjahr. Bei freistehenden Einfamilienhäusern meldet der Ausschuss für denselben Zeitraum einen Rückgang um 3 %. Diese amtlichen Zahlen beziehen sich auf das Stadtgebiet und ergänzen die Verkaufsbeispiele aus unserem Preisatlas.',
+            },
+            {
+              kind: 'external-link',
+              label: 'Stadt Nürnberg: Grundstücksmarktbericht 2025',
+              href: 'https://www.nuernberg.de/internet/stadtportal/grundstuecksmarkt.html',
             },
           ],
         },
@@ -97,14 +102,14 @@ export const PROPERTY_PRICES_NUREMBERG_2026: GuideDefinition = {
             'Je nach Lage grob zwischen rund 2.290 und 5.980 €/m². In Toplagen wie Erlenstegen oder St. Johannis liegt das Niveau deutlich höher als in einfacheren Lagen.',
         },
         {
-          question: 'Steigen die Immobilienpreise in Nürnberg 2026?',
+          question: 'Wie haben sich die Immobilienpreise in Nürnberg zuletzt entwickelt?',
           answer:
-            'Der Markt ist stabilisiert. Gut sanierte, energieeffiziente Objekte in gefragten Lagen sind wertstabil bis steigend, sanierungsbedürftige Objekte werden mit Abschlägen gehandelt.',
+            'Der amtliche Grundstücksmarktbericht 2025 weist für Nürnberger Bestandswohnungen ein Plus von 4 % gegenüber 2024 aus. Bei freistehenden Einfamilienhäusern gingen die Preise im selben Zeitraum um 3 % zurück.',
         },
         {
           question: 'Woher stammen diese Daten?',
           answer:
-            'Aus tatsächlich beurkundeten Abschlüssen der Immonation sowie ergänzender Marktrecherche für die Metropolregion.',
+            'Die Stadtteiltabelle beruht auf beurkundeten Verkäufen aus dem Immonation-Preisatlas. Für die Entwicklung im gesamten Stadtgebiet zitieren wir den Grundstücksmarktbericht des Nürnberger Gutachterausschusses.',
         },
         {
           question: 'Wie finde ich den Preis für meinen Stadtteil?',
@@ -124,11 +129,11 @@ export const PROPERTY_PRICES_NUREMBERG_2026: GuideDefinition = {
     },
     en: {
       shortTitle: 'Property prices Nuremberg 2026',
-      title: 'Property prices in Nuremberg 2026 – what buyers and sellers are paying now',
+      title: 'Nuremberg property prices by district in 2026',
       metaTitle: 'Property prices Nuremberg 2026 – €/m² by district | Immonation',
       metaDescription:
         'Property prices in Nuremberg 2026: prices per square metre by district and property type – based on sales notarised through Immonation.',
-      lede: 'What does a square metre cost in Nuremberg in 2026? This overview combines our actually notarised sales with the Immonation price atlas – broken down by district and property type, and focused on the micro-location rather than a city-wide average.',
+      lede: 'The Immonation price atlas compares sale prices for flats across Nuremberg’s districts. The figures come from notarised sales in our September 2026 sample.',
       teaser: '€/m² by district and property type',
       sections: [
         {
@@ -137,7 +142,7 @@ export const PROPERTY_PRICES_NUREMBERG_2026: GuideDefinition = {
           blocks: [
             {
               kind: 'paragraph',
-              text: 'In 2026, flats in Nuremberg range roughly between about €2,290 and €5,980 per m², depending on location. The range shows how much the micro-location matters:',
+              text: 'In our price atlas, flats in Nuremberg range from roughly €2,290 to €5,980 per m². The table shows districts at the upper and lower ends of our sample. Compare the age and condition of the properties as well.',
             },
             {
               kind: 'price-extract',
@@ -160,11 +165,16 @@ export const PROPERTY_PRICES_NUREMBERG_2026: GuideDefinition = {
         },
         {
           id: 'preisentwicklung',
-          heading: 'Price trends and demand in 2026',
+          heading: 'What the city’s market report found',
           blocks: [
             {
               kind: 'paragraph',
-              text: 'Since the interest-rate turnaround, the market has noticeably stabilised. Energy-efficient, well-documented properties are in particular demand; properties in need of renovation trade at clear discounts. Employers, universities and people moving in keep demand in the metropolitan region strong – prices depend more on location and condition than on a general trend.',
+              text: 'Nuremberg’s appraisal committee reports that prices for existing flats in the city rose by 4% in 2025 compared with the previous year. Detached single-family homes fell by 3% over the same period. Those city-wide figures give context to the individual sales in our price atlas.',
+            },
+            {
+              kind: 'external-link',
+              label: 'City of Nuremberg: 2025 property market report (German)',
+              href: 'https://www.nuernberg.de/internet/stadtportal/grundstuecksmarkt.html',
             },
           ],
         },
@@ -201,14 +211,14 @@ export const PROPERTY_PRICES_NUREMBERG_2026: GuideDefinition = {
             'Depending on location, roughly between about €2,290 and €5,980 per m². In top locations such as Erlenstegen or St. Johannis, prices are considerably higher than in simpler areas.',
         },
         {
-          question: 'Are property prices in Nuremberg rising in 2026?',
+          question: 'How have property prices in Nuremberg changed recently?',
           answer:
-            'The market has stabilised. Well-renovated, energy-efficient properties in popular locations are holding or gaining value; properties in need of renovation trade at a discount.',
+            'Nuremberg’s official 2025 property market report shows a 4% rise for existing flats compared with 2024. Prices for detached single-family homes fell by 3% over the same period.',
         },
         {
           question: 'Where does this data come from?',
           answer:
-            'From sales actually notarised through Immonation, supplemented by market research for the metropolitan region.',
+            'The district table uses notarised sales from the Immonation price atlas. The city-wide trends come from the property market report by Nuremberg’s appraisal committee.',
         },
         {
           question: 'How do I find the price for my district?',

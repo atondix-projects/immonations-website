@@ -50,6 +50,10 @@ Server geprüft 2026-11-29 (AtondixSSH, nur lesend):
   (Schlüsselwort `"configComplete":true`, 5 min, Alarm nach 2 Fehlschlägen) — richtet der
   Projektinhaber ein (2026-11-29). Bis zur DNS-Umstellung zeigt `www` noch auf die Altseite.
 - [ ] Nach der DNS-Umstellung `NEXT_PUBLIC_SITE_URL=https://www.immonationgmbh.de` setzen (Runbook § 7).
+- [ ] Nach der Cloudflare-Umstellung in Google Search Console als atondix die Domain-Property
+  `immonationgmbh.de` bestätigen, das produktive `/sitemap.xml` einreichen und „Manuelle Maßnahmen“
+  prüfen. Der Google-TXT-Eintrag für die Root-Domain ist in der Cloudflare-Zone bereits hinterlegt
+  (2026-11-30).
 
 ### Beim Abnahmetermin auf Staging
 

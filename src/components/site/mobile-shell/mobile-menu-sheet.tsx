@@ -1,45 +1,31 @@
 'use client'
-import { useManagedTree } from '@/components/site/managed-content-provider'
-import { ManagedAnchor } from '@/components/site/managed-anchor'
 
-import {
-  Building2,
-  CalendarCheck,
-  ChevronLeft,
-  ChevronRight,
-  Home,
-  Key,
-  LibraryBig,
-  Mail,
-  Phone,
-  X,
-  type LucideIcon,
-} from 'lucide-react'
+import { ChevronDown, X } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { useId, useState } from 'react'
 import { useLocaleSwitch } from '@/components/site/locale-switcher'
-import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
+import { useManagedTree } from '@/components/site/managed-content-provider'
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+} from '@/components/ui/sheet'
 import { getMobileNavigation, type MobileNavigationGroup } from '@/content/mobile-navigation'
 import type { NavigationHref } from '@/content/navigation'
 import { Link, usePathname } from '@/i18n/navigation'
 import { routing, type Locale } from '@/i18n/routing'
 import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
-import { useSwipe } from '@/lib/use-swipe'
 import { cn } from '@/lib/utils'
-import { FeaturedLink, MENU_FOCUS as FOCUS, MenuSection } from './mobile-menu-sections'
+import { MENU_FOCUS, MenuItemLink, MenuSection } from './mobile-menu-sections'
 
-const GROUP_ICONS: Record<string, LucideIcon> = {
-  sell: Home,
-  buy: Key,
-  knowledge: LibraryBig,
-  company: Building2,
-}
+const TOP_ROW =
+  'flex min-h-13 w-full items-center justify-between gap-3 px-1 py-2 text-left text-xl leading-tight active:bg-muted'
 
-const PANEL =
-  'absolute inset-0 flex flex-col overflow-y-auto overscroll-contain px-5 transition-[transform,translate,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:duration-150'
-
-/** True when a nav link points at the visitor's page (hash links are shortcuts, never "current"). */
+/** Hash links are shortcuts, so only links to the page itself can be current. */
 function isCurrent(href: NavigationHref, pathname: string, params: Record<string, unknown>) {
   if (typeof href === 'string') return href === pathname
   if (href.hash || href.pathname !== pathname) return false
@@ -49,20 +35,6 @@ function isCurrent(href: NavigationHref, pathname: string, params: Record<string
   )
 }
 
-const isScrolled = (panel: HTMLElement | null) => (panel?.scrollTop ?? 0) > 4
-
-/** Every destination a group shows on mobile: its featured card plus all section links. */
-const groupLinks = (group: MobileNavigationGroup) => [
-  ...(group.featured ? [group.featured] : []),
-  ...group.sections.flatMap((section) => section.links),
-]
-
-/**
- * Drawer from the right (opened by the header's menu button) with a two-level, app-style
- * navigation stack. Level 1 lists the four groups with
- * a one-line preview; level 2 opens one group as a featured card plus short labelled sections
- * (see `src/content/mobile-navigation.ts`), so no group reads as one long undifferentiated list.
- */
 export function MobileMenuSheet({
   open,
   onOpenChange,
@@ -72,264 +44,176 @@ export function MobileMenuSheet({
 }) {
   const locale = useLocale() as Locale
   const t = useTranslations('MobileShell')
+  const tNav = useTranslations('Nav')
   const pathname = usePathname()
-  const params = useParams() as Record<string, unknown>
+  const params = useParams()
   const groups = useManagedTree('mobile_navigation', locale, getMobileNavigation(locale))
   const [activeId, setActiveId] = useState<string | null>(null)
-  // A hairline under the title row once the visible level has scrolled beneath it.
-  const [scrolled, setScrolled] = useState(false)
-  const rowRefs = useRef<Record<string, HTMLButtonElement | null>>({})
-  const backRef = useRef<HTMLButtonElement | null>(null)
-  const listRef = useRef<HTMLDivElement | null>(null)
-  const detailRef = useRef<HTMLDivElement | null>(null)
-  const lastOpened = useRef<string | null>(null)
-  const active = groups.find((group) => group.id === activeId) ?? null
   const close = () => onOpenChange(false)
   const current = (href: NavigationHref) => isCurrent(href, pathname, params)
-
-  const push = (id: string) => {
-    lastOpened.current = id
-    // The level-2 panel is reused across groups; start each one at the top.
-    if (detailRef.current) detailRef.current.scrollTop = 0
-    setScrolled(false)
-    setActiveId(id)
-  }
-  const back = () => {
-    setScrolled(isScrolled(listRef.current))
-    setActiveId(null)
-  }
-
-  // Focus follows the visible level so keyboard and screen-reader users never sit in the hidden one.
-  useEffect(() => {
-    if (activeId) backRef.current?.focus({ preventScroll: true })
-    else if (lastOpened.current) rowRefs.current[lastOpened.current]?.focus({ preventScroll: true })
-  }, [activeId])
-
-  const swipe = useSwipe({ onPrev: back, onNext: () => undefined })
 
   return (
     <Sheet
       open={open}
-      onOpenChange={(next, details) => {
-        // Escape pops one level before it closes the sheet.
-        if (!next && activeId && details.reason === 'escape-key') {
-          details.cancel()
-          back()
-          return
-        }
-        onOpenChange(next)
-      }}
+      onOpenChange={onOpenChange}
       onOpenChangeComplete={(isOpen) => {
-        if (!isOpen) {
-          lastOpened.current = null
-          setScrolled(false)
-          setActiveId(null)
-        }
+        if (!isOpen) setActiveId(null)
       }}
     >
       <SheetContent
         data-mobile-menu
         side="right"
         showCloseButton={false}
-        className="gap-0 p-0 duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-[side=right]:w-[min(26rem,100%)] data-[side=right]:data-ending-style:translate-x-full data-[side=right]:data-starting-style:translate-x-full motion-reduce:data-[side=right]:data-ending-style:translate-x-0 motion-reduce:data-[side=right]:data-starting-style:translate-x-0"
+        className="gap-0 border-0 duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-[side=right]:w-11/12 data-[side=right]:data-ending-style:translate-x-full data-[side=right]:data-starting-style:translate-x-full motion-reduce:transition-none"
       >
-        {/* Title row at the header's height, so the close button sits where the menu button was. */}
-        <div
-          className={cn(
-            'shrink-0 border-b transition-colors duration-200',
-            scrolled ? 'border-border/70' : 'border-transparent',
-          )}
-        >
-          <div className="relative flex h-[68px] items-center pr-2 pl-5">
-            {active ? (
-              <button
-                ref={backRef}
-                type="button"
-                onClick={back}
-                aria-label={t('back')}
-                className={cn(
-                  'text-brand-700 -ml-3 flex h-11 items-center gap-0.5 pr-3 pl-1 text-base font-medium active:opacity-60',
-                  FOCUS,
-                )}
-              >
-                <ChevronLeft className="size-6" aria-hidden />
-                {t('menu')}
-              </button>
-            ) : null}
-            <SheetTitle className={cn('flex-1 text-lg font-semibold', active && 'sr-only')}>
-              {t('menu')}
-            </SheetTitle>
-            {active ? (
-              <p
-                aria-hidden
-                className="pointer-events-none absolute inset-x-24 truncate text-center text-base font-semibold"
-              >
-                {active.label}
-              </p>
-            ) : null}
-            <SheetDescription className="sr-only">{t('menuDescription')}</SheetDescription>
-            <button
-              type="button"
-              onClick={close}
-              aria-label={t('close')}
-              className={cn(
-                'ml-auto grid size-11 shrink-0 place-items-center text-neutral-700 active:scale-95',
-                FOCUS,
-              )}
-            >
-              <X className="size-5" aria-hidden />
-            </button>
+        <div className="flex h-[68px] shrink-0 items-center justify-end px-5">
+          <SheetTitle className="sr-only">{t('menu')}</SheetTitle>
+          <SheetDescription className="sr-only">{t('menuDescription')}</SheetDescription>
+          <SheetClose
+            aria-label={t('close')}
+            className={cn('active:bg-muted grid size-11 place-items-center', MENU_FOCUS)}
+          >
+            <X className="size-6" aria-hidden />
+          </SheetClose>
+        </div>
+
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-5">
+          <nav aria-label={t('menu')}>
+            <ul>
+              <li>
+                <Link
+                  href="/"
+                  onClick={close}
+                  aria-current={current('/') ? 'page' : undefined}
+                  className={cn(TOP_ROW, MENU_FOCUS, current('/') && 'text-brand-700')}
+                >
+                  {tNav('home')}
+                </Link>
+              </li>
+              {groups.map((group) => (
+                <MobileMenuGroup
+                  key={group.id}
+                  group={group}
+                  expanded={activeId === group.id}
+                  onToggle={() => setActiveId(activeId === group.id ? null : group.id)}
+                  isCurrent={current}
+                  currentLabel={t('currentPage')}
+                  onNavigate={close}
+                />
+              ))}
+            </ul>
+          </nav>
+          <div className="border-border mt-4 border-t pt-2">
+            <QuickActions onNavigate={close} />
+            <LocaleOptions />
           </div>
         </div>
-        <nav aria-label={t('menu')} className="relative flex-1 overflow-hidden">
-          {/* Level 1 */}
-          <div
-            ref={listRef}
-            inert={active ? true : undefined}
-            onScroll={(event) => setScrolled(isScrolled(event.currentTarget))}
-            className={cn(
-              PANEL,
-              'pt-1',
-              active && '-translate-x-[18%] opacity-0 motion-reduce:translate-x-0',
-            )}
-          >
-            <ul className="border-border/70 bg-card divide-border/70 divide-y overflow-hidden rounded-2xl border">
-              {groups.map((group) => {
-                const Icon = GROUP_ICONS[group.id] ?? Home
-                const hasCurrent = groupLinks(group).some((item) => current(item.href))
-                return (
-                  <li key={group.id}>
-                    <button
-                      ref={(node) => {
-                        rowRefs.current[group.id] = node
-                      }}
-                      type="button"
-                      data-group={group.id}
-                      onClick={() => push(group.id)}
-                      className={cn(
-                        'active:bg-muted flex min-h-16 w-full items-center gap-3.5 px-4 text-left transition-colors',
-                        FOCUS,
-                      )}
-                    >
-                      <span className="text-brand-700 grid size-10 shrink-0 place-items-center rounded-xl bg-neutral-100">
-                        <Icon className="size-5" aria-hidden />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-base leading-tight font-semibold">
-                          {group.label}
-                        </span>
-                        <span className="text-muted-foreground mt-0.5 block text-[13px] leading-tight">
-                          {group.summary}
-                        </span>
-                      </span>
-                      {hasCurrent ? (
-                        <>
-                          <span
-                            data-current-dot
-                            aria-hidden
-                            className="bg-brand-700 size-2 shrink-0 rounded-full"
-                          />
-                          <span className="sr-only">{t('currentPage')}</span>
-                        </>
-                      ) : null}
-                      <ChevronRight className="size-5 shrink-0 text-neutral-400" aria-hidden />
-                    </button>
-                  </li>
-                )
-              })}
-            </ul>
-            {/* Shortcuts and language sit at the sheet's foot, clear of the navigation. */}
-            <div className="mt-auto pt-4">
-              <QuickActions onNavigate={close} />
-              <LocaleSegment />
-            </div>
-          </div>
-
-          {/* Level 2 */}
-          <div
-            ref={detailRef}
-            inert={active ? undefined : true}
-            onScroll={(event) => setScrolled(isScrolled(event.currentTarget))}
-            onPointerDown={swipe.handlers.onPointerDown}
-            onPointerUp={swipe.handlers.onPointerUp}
-            onPointerCancel={swipe.handlers.onPointerCancel}
-            onClickCapture={swipe.handlers.onClickCapture}
-            className={cn(
-              PANEL,
-              swipe.className,
-              'bg-popover',
-              active
-                ? 'translate-x-0 opacity-100'
-                : 'translate-x-full motion-reduce:translate-x-0 motion-reduce:opacity-0',
-            )}
-          >
-            {active ? (
-              <div className="pt-1 pb-3">
-                {active.featured ? (
-                  <FeaturedLink
-                    item={active.featured}
-                    current={current(active.featured.href)}
-                    currentLabel={t('currentPage')}
-                    onNavigate={close}
-                  />
-                ) : null}
-                {active.sections.map((section) => (
-                  <MenuSection
-                    key={section.id}
-                    section={section}
-                    isCurrent={current}
-                    currentLabel={t('currentPage')}
-                    onNavigate={close}
-                  />
-                ))}
-              </div>
-            ) : null}
-          </div>
-        </nav>
-        <div className="pb-safe-bottom shrink-0 pb-3" />
+        <div className="pb-safe-bottom shrink-0" />
       </SheetContent>
     </Sheet>
   )
 }
 
-function QuickActions({ onNavigate }: { onNavigate: () => void }) {
-  const SITE = useManagedTree('site', 'de', SITE_FALLBACK)
+function MobileMenuGroup({
+  group,
+  expanded,
+  onToggle,
+  isCurrent,
+  currentLabel,
+  onNavigate,
+}: {
+  group: MobileNavigationGroup
+  expanded: boolean
+  onToggle: () => void
+  isCurrent: (href: NavigationHref) => boolean
+  currentLabel: string
+  onNavigate: () => void
+}) {
+  const contentId = useId()
+  const hasCurrent =
+    (group.featured && isCurrent(group.featured.href)) ||
+    group.sections.some((section) => section.links.some((item) => isCurrent(item.href)))
 
-  const t = useTranslations('MobileShell')
-  const tile =
-    'border-border/70 bg-card active:bg-muted flex min-h-16 flex-col items-center justify-center gap-1 rounded-2xl border px-1 text-[13px] font-medium transition-colors'
   return (
-    <div className="grid grid-cols-3 gap-2.5">
-      <Link href="/contact" onClick={onNavigate} className={cn(tile, FOCUS)}>
-        <Mail className="text-brand-700 size-5" aria-hidden />
+    <li>
+      <button
+        type="button"
+        aria-expanded={expanded}
+        aria-controls={contentId}
+        onClick={onToggle}
+        className={cn(TOP_ROW, MENU_FOCUS, hasCurrent && 'text-brand-700')}
+      >
+        <span>
+          {group.label}
+          {hasCurrent ? <span className="sr-only"> ({currentLabel})</span> : null}
+        </span>
+        <ChevronDown
+          aria-hidden
+          className={cn(
+            'size-4 shrink-0 transition-transform motion-reduce:transition-none',
+            expanded && 'rotate-180',
+          )}
+        />
+      </button>
+      <div id={contentId} hidden={!expanded}>
+        {expanded ? (
+          <div className="border-border mb-3 border-l pl-3">
+            {group.featured ? (
+              <MenuItemLink
+                item={group.featured}
+                current={isCurrent(group.featured.href)}
+                onNavigate={onNavigate}
+                featured
+              />
+            ) : null}
+            {group.sections.map((section) => (
+              <MenuSection
+                key={section.id}
+                section={section}
+                isCurrent={isCurrent}
+                onNavigate={onNavigate}
+              />
+            ))}
+          </div>
+        ) : null}
+      </div>
+    </li>
+  )
+}
+
+function QuickActions({ onNavigate }: { onNavigate: () => void }) {
+  const site = useManagedTree('site', 'de', SITE_FALLBACK)
+  const t = useTranslations('MobileShell')
+  const actionClass = cn(
+    'inline-flex min-h-11 items-center px-1 py-2 text-sm text-muted-foreground hover:text-brand-700',
+    MENU_FOCUS,
+  )
+
+  return (
+    <div className="flex flex-wrap gap-x-3">
+      <Link href="/contact" onClick={onNavigate} className={actionClass}>
         {t('quickContact')}
       </Link>
-      <Link href="/appointment" onClick={onNavigate} className={cn(tile, FOCUS)}>
-        <CalendarCheck className="text-brand-700 size-5" aria-hidden />
+      <Link href="/appointment" onClick={onNavigate} className={actionClass}>
         {t('quickAppointment')}
       </Link>
       <ManagedAnchor
-        href={`tel:${SITE.contact.phone.replace(/\s/g, '')}`}
-        aria-label={t('callLabel', { phone: SITE.contact.phoneDisplay })}
-        className={cn(tile, FOCUS)}
+        href={`tel:${site.contact.phone.replace(/\s/g, '')}`}
+        aria-label={t('callLabel', { phone: site.contact.phoneDisplay })}
+        className={actionClass}
       >
-        <Phone className="text-brand-700 size-5" aria-hidden />
         {t('call')}
       </ManagedAnchor>
     </div>
   )
 }
 
-/** DE / EN segmented control. */
-function LocaleSegment() {
+function LocaleOptions() {
   const t = useTranslations('MobileShell')
   const { locale, isPending, switchTo } = useLocaleSwitch()
+
   return (
-    <div
-      role="group"
-      aria-label={t('language')}
-      className="mt-4 mb-3 grid grid-cols-2 gap-1 rounded-xl bg-neutral-100 p-1"
-    >
+    <div role="group" aria-label={t('language')} className="flex gap-1">
       {routing.locales.map((code) => (
         <button
           key={code}
@@ -339,11 +223,11 @@ function LocaleSegment() {
           lang={code}
           onClick={() => switchTo(code)}
           className={cn(
-            'min-h-11 rounded-lg text-sm font-semibold tracking-wider uppercase transition-colors',
+            'min-h-11 min-w-11 text-sm uppercase',
             code === locale
-              ? 'text-foreground bg-white shadow-sm'
-              : 'text-muted-foreground active:bg-white/60',
-            FOCUS,
+              ? 'text-brand-700 font-semibold underline underline-offset-4'
+              : 'text-muted-foreground hover:text-brand-700',
+            MENU_FOCUS,
           )}
         >
           {code}

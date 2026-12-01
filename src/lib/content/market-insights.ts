@@ -404,45 +404,45 @@ const MARKET_DATA_COPY: Record<Locale, MarketDataCopy> = {
     },
     hero: {
       eyebrow: 'Immobilienpreise Metropolregion',
-      title: 'Was Immobilien in der Region wirklich kosten',
-      lede: 'Fast alle Preise im Netz sind Angebotspreise – also das, was jemand gern hätte. Wir zeigen etwas anderes: Preise aus tatsächlich beurkundeten Abschlüssen unserer eigenen Vermittlung. Das ist der Unterschied zwischen dem, was gefordert wird, und dem, was bezahlt wird.',
+      title: 'Kaufpreise aus unseren Verkäufen in der Region Nürnberg',
+      lede: 'Hier finden Sie Kaufpreise aus beurkundeten Verkäufen, die Immonation vermittelt hat. Die Tabellen zeigen, was Käufer für ausgewählte Häuser und Wohnungen in Nürnberg und der Region tatsächlich bezahlt haben.',
     },
     overview: {
-      badge: 'Trendübersicht – bewusst nicht alle Verkäufe',
-      title: 'Was Sie hier sehen – und was nicht',
+      badge: 'Datengrundlage',
+      title: 'Welche Verkäufe in der Auswertung stecken',
       paragraphs: [
-        'Diese Seite ist keine Verkaufsbilanz, sondern eine Marktübersicht. Wir zeigen aus jedem Jahr Ausschnitte unserer Abschlüsse, damit Entwicklungen sichtbar werden – nicht jede einzelne Transaktion. Eine vollständige Liste wäre unübersichtlich und würde die Trends eher verdecken als zeigen.',
+        'Die Tabellen enthalten eine Auswahl unserer Verkäufe pro Jahr. Wie viele Objekte in einer Preisspanne liegen und welche Häuser oder Wohnungen verkauft wurden, kann sich von Jahr zu Jahr unterscheiden. Die Spannen sind deshalb eine Orientierung für den Vergleich.',
         'Grundlage: Reihen- und Einfamilienhäuser aus den Jahren 2024–2026 sowie Eigentumswohnungen aus 2023–2026, jeweils aus unserer eigenen Vermittlung in der Metropolregion Nürnberg.',
       ],
     },
     trend: {
-      title: 'Der Trend 2026 in drei Sätzen',
+      title: 'Was die Zahlen für 2026 zeigen',
       cards: [
         {
-          tag: text('Auseinander statt aufwärts', 'Widening rather than rising'),
-          title: text('Der Markt spreizt sich', 'The market is spreading out'),
-          text: text(
-            'Es gibt nicht mehr „den“ Preis. Innerhalb derselben Stadt und desselben Jahres liegen zwischen dem günstigsten und teuersten Haus regelmäßig 200.000 € und mehr. Entscheidend ist längst nicht mehr nur die Adresse.',
-            'There is no single “market price” anymore. Within the same city and year, the gap between the least and most expensive house is regularly €200,000 or more. The address is no longer the only decisive factor.',
-          ),
-        },
-        {
-          tag: text('Energie ist der neue Preisfaktor', 'Energy is the new price factor'),
-          title: text('Zustand schlägt Lage', 'Condition beats location'),
-          text: text(
-            'Seit dem Gebäudeenergiegesetz rechnet jeder Käufer die Heizung in seine Monatsrate ein. Ein energetisch gutes Haus erreicht das obere Ende seiner Spanne – ein sanierungsbedürftiges das untere, in derselben Straße.',
-            'Since the Building Energy Act, every buyer factors the heating system into their monthly cost. An energy-efficient house reaches the top of its range; one needing refurbishment reaches the bottom, even on the same street.',
-          ),
-        },
-        {
-          tag: text('Umland holt auf', 'The surrounding area is catching up'),
+          tag: text('Preisspannen', 'Price ranges'),
           title: text(
-            'Zirndorf mit der stärksten Bewegung',
-            'Zirndorf shows the strongest movement',
+            'Große Unterschiede innerhalb einer Stadt',
+            'Wide price ranges within the same city',
           ),
           text: text(
-            'Plus 25,3 % beim Hauspreisniveau seit 2024 – deutlich mehr als in den Großstädten. Wer hier vor drei Jahren verkauft hat, hatte einen anderen Markt vor sich.',
-            'House price levels are up 25.3% since 2024 — well above the larger cities. Anyone who sold here three years ago faced a different market.',
+            'In unserer Auswahl liegen zwischen den niedrigsten und höchsten Hauspreisen einer Stadt im selben Jahr teilweise 200.000 € oder mehr. Für den Vergleich sollten Sie auch auf die Hausart, die Grundstücksgröße und den Zustand achten.',
+            'In some cities, the highest and lowest house prices in our sample were €200,000 or more apart in the same year. Compare the type of house, plot size and condition as well as the location.',
+          ),
+        },
+        {
+          tag: text('Energie und Zustand', 'Energy and condition'),
+          title: text('Sanierungsbedarf in die Kosten einrechnen', 'Budget for renovation'),
+          text: text(
+            'Wer zwei Häuser vergleicht, sollte neben dem Kaufpreis auch Heizkosten und mögliche Sanierungen berücksichtigen. Angaben zur Heizung und der Energieausweis helfen, die laufenden Kosten besser einzuschätzen.',
+            'When comparing two houses, budget for heating and any renovation work as well as the sale price. The energy certificate and details of the heating system can help you estimate running costs.',
+          ),
+        },
+        {
+          tag: text('Zirndorf', 'Zirndorf'),
+          title: text('Stärkster Anstieg in dieser Auswertung', 'Largest rise in this sample'),
+          text: text(
+            'In Zirndorf liegt der Mittelwert der Preisspannen für Reihen- und Einfamilienhäuser in unserer Auswertung 2026 um 25,3 % höher als 2024. Die Veränderung beschreibt die ausgewählten Verkäufe.',
+            'In Zirndorf, the average of the price-range midpoints for terraced and detached houses in our sample was 25.3% higher in 2026 than in 2024.',
           ),
         },
       ],
@@ -478,15 +478,15 @@ const MARKET_DATA_COPY: Record<Locale, MarketDataCopy> = {
     },
     source: 'basierend auf Vermittlungsdaten der Immonation',
     factors: {
-      title: 'Woran der Bestpreis 2026 wirklich hängt',
-      lede: 'Die Korridore oben sind die wichtigste Erkenntnis dieser Seite. Zwei Häuser in derselben Straße können 200.000 € auseinanderliegen. Das sind die Faktoren, die darüber entscheiden – wir sehen sie in jedem einzelnen Verkauf.',
+      title: 'Was den Kaufpreis beeinflusst',
+      lede: 'Für die Bewertung eines Hauses lohnt sich ein Blick auf Heizung, Grundstück, Grundriss und Unterlagen. Damit lässt sich besser einordnen, welche Verkäufe aus der Tabelle zum eigenen Haus passen.',
       cards: [
         {
           tag: text('Neuwertige Objekte', 'Modern properties'),
           title: text('Energieeffizienz gewinnt', 'Energy efficiency wins'),
           text: text(
-            'Seit dem Gebäudeenergiegesetz ist die Heizung die erste Frage jedes Käufers. Wärmepumpe, gute Dämmung, niedrige Nebenkosten – das rechnet der Käufer direkt in seine monatliche Belastung ein und bezahlt es. Neuwertige Häuser erreichen deshalb regelmäßig das obere Ende ihres Korridors, oft ohne lange Verhandlung.',
-            'Since the Building Energy Act, the heating system is every buyer’s first question. A heat pump, good insulation, and low running costs are priced into the monthly burden. Modern homes therefore regularly reach the top of their range, often without lengthy negotiation.',
+            'Heizung und Dämmung wirken sich auf die laufenden Kosten aus. Legen Sie den Energieausweis bereit und dokumentieren Sie, wann Heizung, Fenster oder Dämmung erneuert wurden.',
+            'Heating and insulation affect running costs. Have the energy certificate ready and record when the heating system, windows or insulation were last replaced.',
           ),
         },
         {
@@ -501,8 +501,8 @@ const MARKET_DATA_COPY: Record<Locale, MarketDataCopy> = {
           tag: text('Grundstück', 'Plot'),
           title: text('Der stille Wertträger', 'The quiet value driver'),
           text: text(
-            'Bei Häusern macht der Bodenwert häufig 30 bis 50 % des Kaufpreises aus. Zwei baugleiche Häuser mit 400 und 800 m² Grund sind zwei verschiedene Produkte – besonders, wenn Teilung oder Anbau möglich wären.',
-            'For houses, land value often accounts for 30 to 50% of the purchase price. Two identical houses on 400 and 800 m² plots are two different products — especially when subdivision or an extension could be possible.',
+            'Auch bei baugleichen Häusern kann der Grundstückswert unterschiedlich ausfallen. Neben der Fläche zählen der Zuschnitt und die Frage, ob ein Anbau oder eine Teilung zulässig wäre.',
+            'Even when two houses are built to the same plan, their plots can have different values. Consider the size and shape of the land and whether planning rules allow an extension or subdivision.',
           ),
         },
         {
@@ -665,45 +665,45 @@ const MARKET_DATA_COPY: Record<Locale, MarketDataCopy> = {
     },
     hero: {
       eyebrow: 'Property prices in the region',
-      title: 'What properties really cost in the region',
-      lede: 'Almost every price online is an asking price — what someone would like to receive. We show something else: prices from actually notarised sales handled by our team. That is the difference between what is requested and what is paid.',
+      title: 'Sale prices from Immonation’s work in the Nuremberg region',
+      lede: 'These tables show what buyers paid for selected houses and flats in Nuremberg and the surrounding area. Every figure comes from a notarised sale arranged by Immonation.',
     },
     overview: {
-      badge: 'Trend overview — deliberately not every sale',
-      title: 'What you see here — and what you do not',
+      badge: 'About the data',
+      title: 'Which sales are in the sample?',
       paragraphs: [
-        'This is not a sales balance sheet but a market overview. We show selected closings from each year so developments become visible — not every individual transaction. A complete list would be unwieldy and would hide the trends rather than clarify them.',
+        'We include a selection of our sales from each year. The number and mix of properties can vary from year to year, so use the ranges as a starting point for comparison.',
         'Basis: terraced and detached houses from 2024–2026 and apartments from 2023–2026, all from our own brokerage work in the Nuremberg metropolitan region.',
       ],
     },
     trend: {
-      title: 'The 2026 trend in three sentences',
+      title: 'What the 2026 figures show',
       cards: [
         {
-          tag: text('Auseinander statt aufwärts', 'Widening rather than rising'),
-          title: text('Der Markt spreizt sich', 'The market is spreading out'),
-          text: text(
-            'Es gibt nicht mehr „den“ Preis. Innerhalb derselben Stadt und desselben Jahres liegen zwischen dem günstigsten und teuersten Haus regelmäßig 200.000 € und mehr. Entscheidend ist längst nicht mehr nur die Adresse.',
-            'There is no single “market price” anymore. Within the same city and year, the gap between the least and most expensive house is regularly €200,000 or more. The address is no longer the only decisive factor.',
-          ),
-        },
-        {
-          tag: text('Energie ist der neue Preisfaktor', 'Energy is the new price factor'),
-          title: text('Zustand schlägt Lage', 'Condition beats location'),
-          text: text(
-            'Seit dem Gebäudeenergiegesetz rechnet jeder Käufer die Heizung in seine Monatsrate ein. Ein energetisch gutes Haus erreicht das obere Ende seiner Spanne – ein sanierungsbedürftiges das untere, in derselben Straße.',
-            'Since the Building Energy Act, every buyer factors the heating system into their monthly cost. An energy-efficient house reaches the top of its range; one needing refurbishment reaches the bottom, even on the same street.',
-          ),
-        },
-        {
-          tag: text('Umland holt auf', 'The surrounding area is catching up'),
+          tag: text('Preisspannen', 'Price ranges'),
           title: text(
-            'Zirndorf mit der stärksten Bewegung',
-            'Zirndorf shows the strongest movement',
+            'Große Unterschiede innerhalb einer Stadt',
+            'Wide price ranges within the same city',
           ),
           text: text(
-            'Plus 25,3 % beim Hauspreisniveau seit 2024 – deutlich mehr als in den Großstädten. Wer hier vor drei Jahren verkauft hat, hatte einen anderen Markt vor sich.',
-            'House price levels are up 25.3% since 2024 — well above the larger cities. Anyone who sold here three years ago faced a different market.',
+            'In unserer Auswahl liegen zwischen den niedrigsten und höchsten Hauspreisen einer Stadt im selben Jahr teilweise 200.000 € oder mehr. Für den Vergleich sollten Sie auch auf die Hausart, die Grundstücksgröße und den Zustand achten.',
+            'In some cities, the highest and lowest house prices in our sample were €200,000 or more apart in the same year. Compare the type of house, plot size and condition as well as the location.',
+          ),
+        },
+        {
+          tag: text('Energie und Zustand', 'Energy and condition'),
+          title: text('Sanierungsbedarf in die Kosten einrechnen', 'Budget for renovation'),
+          text: text(
+            'Wer zwei Häuser vergleicht, sollte neben dem Kaufpreis auch Heizkosten und mögliche Sanierungen berücksichtigen. Angaben zur Heizung und der Energieausweis helfen, die laufenden Kosten besser einzuschätzen.',
+            'When comparing two houses, budget for heating and any renovation work as well as the sale price. The energy certificate and details of the heating system can help you estimate running costs.',
+          ),
+        },
+        {
+          tag: text('Zirndorf', 'Zirndorf'),
+          title: text('Stärkster Anstieg in dieser Auswertung', 'Largest rise in this sample'),
+          text: text(
+            'In Zirndorf liegt der Mittelwert der Preisspannen für Reihen- und Einfamilienhäuser in unserer Auswertung 2026 um 25,3 % höher als 2024. Die Veränderung beschreibt die ausgewählten Verkäufe.',
+            'In Zirndorf, the average of the price-range midpoints for terraced and detached houses in our sample was 25.3% higher in 2026 than in 2024.',
           ),
         },
       ],
@@ -739,15 +739,15 @@ const MARKET_DATA_COPY: Record<Locale, MarketDataCopy> = {
     },
     source: 'based on Immonation brokerage data',
     factors: {
-      title: 'What really determines the best price in 2026',
-      lede: 'The ranges above are the most important insight on this page. Two houses on the same street can differ by €200,000. These are the factors that decide where a sale lands — we see them in every closing.',
+      title: 'What affects the sale price?',
+      lede: 'Look at the heating system, plot, layout and paperwork when comparing your house with the sales in the table. These details help you decide which properties make useful comparisons.',
       cards: [
         {
           tag: text('Neuwertige Objekte', 'Modern properties'),
           title: text('Energieeffizienz gewinnt', 'Energy efficiency wins'),
           text: text(
-            'Seit dem Gebäudeenergiegesetz ist die Heizung die erste Frage jedes Käufers. Wärmepumpe, gute Dämmung, niedrige Nebenkosten – das rechnet der Käufer direkt in seine monatliche Belastung ein und bezahlt es. Neuwertige Häuser erreichen deshalb regelmäßig das obere Ende ihres Korridors, oft ohne lange Verhandlung.',
-            'Since the Building Energy Act, the heating system is every buyer’s first question. A heat pump, good insulation, and low running costs are priced into the monthly burden. Modern homes therefore regularly reach the top of their range, often without lengthy negotiation.',
+            'Heizung und Dämmung wirken sich auf die laufenden Kosten aus. Legen Sie den Energieausweis bereit und dokumentieren Sie, wann Heizung, Fenster oder Dämmung erneuert wurden.',
+            'Heating and insulation affect running costs. Have the energy certificate ready and record when the heating system, windows or insulation were last replaced.',
           ),
         },
         {
@@ -762,8 +762,8 @@ const MARKET_DATA_COPY: Record<Locale, MarketDataCopy> = {
           tag: text('Grundstück', 'Plot'),
           title: text('Der stille Wertträger', 'The quiet value driver'),
           text: text(
-            'Bei Häusern macht der Bodenwert häufig 30 bis 50 % des Kaufpreises aus. Zwei baugleiche Häuser mit 400 und 800 m² Grund sind zwei verschiedene Produkte – besonders, wenn Teilung oder Anbau möglich wären.',
-            'For houses, land value often accounts for 30 to 50% of the purchase price. Two identical houses on 400 and 800 m² plots are two different products — especially when subdivision or an extension could be possible.',
+            'Auch bei baugleichen Häusern kann der Grundstückswert unterschiedlich ausfallen. Neben der Fläche zählen der Zuschnitt und die Frage, ob ein Anbau oder eine Teilung zulässig wäre.',
+            'Even when two houses are built to the same plan, their plots can have different values. Consider the size and shape of the land and whether planning rules allow an extension or subdivision.',
           ),
         },
         {
@@ -1105,7 +1105,7 @@ export const MARKET_OVERVIEW_COPY: Record<
     hero: {
       eyebrow: 'Property market',
       title: 'Purchase prices in the metropolitan region',
-      lede: 'Average purchase prices per m² — a first orientation based on regional market data.',
+      lede: 'Compare city-level price figures per square metre for houses and flats across the region.',
     },
     answer:
       'The square-metre prices below provide a first frame of reference for apartments and houses in the region. They do not replace a personal valuation: location, condition, fittings, year built, land, floor, and demand determine where an individual property sits.',

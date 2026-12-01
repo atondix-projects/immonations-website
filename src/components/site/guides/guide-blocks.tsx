@@ -4,10 +4,13 @@ import type { GuideBlock, GuideLocale } from '@/lib/content/cockpit/guides'
 import { cn } from '@/lib/utils'
 import { getPriceAtlasGroup } from '@/lib/content/price-atlas'
 import { RecordList } from '@/components/site/content/record-list'
+import { ManagedAnchor } from '@/components/site/managed-anchor'
 
 const PARAGRAPH = 'text-[17px] leading-[1.75] text-pretty text-neutral-700'
 const EYEBROW = 'text-[11px] font-semibold tracking-[0.18em] uppercase text-brand-700'
 const ROW_TITLE = 'text-[17px] leading-[1.5] font-semibold text-neutral-900'
+const GUIDE_LINK =
+  'text-brand-700 border-brand-700/30 hover:border-brand-700 tap-area inline-flex w-fit items-center gap-2 border-b pb-1 text-sm font-semibold transition-colors'
 
 function formatRange(low: number, high: number, locale: GuideLocale) {
   const format = new Intl.NumberFormat(locale === 'de' ? 'de-DE' : 'en-GB')
@@ -129,13 +132,17 @@ export function GuideBlockView({
       )
     case 'link':
       return (
-        <Link
-          href={block.href}
-          className="text-brand-700 border-brand-700/30 hover:border-brand-700 tap-area inline-flex w-fit items-center gap-2 border-b pb-1 text-sm font-semibold transition-colors"
-        >
+        <Link href={block.href} className={GUIDE_LINK}>
           {block.label}
           <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
+      )
+    case 'external-link':
+      return (
+        <ManagedAnchor href={block.href} className={GUIDE_LINK}>
+          {block.label}
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </ManagedAnchor>
       )
   }
 }

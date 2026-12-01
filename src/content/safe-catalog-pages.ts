@@ -233,7 +233,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
     ...define(
       {
         title: 'Kostenloses Erstgespräch anfragen',
-        lede: 'In 15 Minuten wissen Sie, wo Sie stehen: Wir ordnen Ihre Situation ein, geben eine erste Preisorientierung und sagen Ihnen ehrlich, welcher nächste Schritt sinnvoll ist. Kostenlos, unverbindlich und ohne Verkaufsdruck.',
+        lede: 'Im kostenlosen Erstgespräch nehmen wir uns etwa 15 Minuten für Ihre Fragen. Wir besprechen Ihre Immobilie, geben Ihnen eine erste Preisorientierung und klären, was Sie für den nächsten Schritt brauchen.',
         answer: '',
         description:
           'Fragen Sie Ihr kostenloses Erstgespräch mit Immonation an: 15 Minuten, vor Ort in Zirndorf, telefonisch oder per Video. Wir melden uns zeitnah mit einem Terminvorschlag.',
@@ -264,7 +264,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
       },
       {
         title: 'Request a free initial consultation',
-        lede: 'In 15 minutes you will know where you stand: we assess your situation, give you a first indication of price and tell you honestly which next step makes sense. Free of charge, non-binding and without sales pressure.',
+        lede: 'In a free call of about 15 minutes, we’ll discuss your property, give you an initial idea of price and talk through what you’ll need for the next step.',
         answer: '',
         description:
           'Request your free initial consultation with Immonation: 15 minutes, on site in Zirndorf, by phone or by video. We get back to you promptly with a suggested time.',
@@ -492,14 +492,14 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
     },
   ),
   // Seite 11 · Warnsignale beim Immobilienverkauf (Kundenvorlage 07.10.2026): H1, Einleitung,
-  // Meta-Description und die 14 FAQ wörtlich. Meta-Titel und Abschnitte (Masche, Warnsätze,
+  // Meta-Description und die 14 FAQ stehen hier. Meta-Titel und Abschnitte (Masche, Warnsätze,
   // Folgeschäden, Vergleich, Zahlen) liegen in `warning-signs-page.ts`; `answer` bleibt leer,
   // damit die Einleitung nur einmal unter der H1 steht.
   'warning-signs': define(
     {
       eyebrow: GUIDE_EYEBROW.de,
       title: 'Warnsignale beim Immobilienverkauf',
-      lede: 'Manche Makler-Sätze klingen im ersten Moment gut. Dahinter steckt oft eine Masche – und die kostet Sie am Ende bares Geld. Hier lesen Sie, worauf Sie achten sollten. Ehrlich, ohne Namen zu nennen: Es geht um Muster, nicht um einzelne Firmen.',
+      lede: 'Ein Makler nennt einen hohen Startpreis oder sagt, er habe schon einen Käufer? Fragen Sie vor der Unterschrift nach vergleichbaren Verkäufen, dem Suchprofil und den Vertragsbedingungen. Neun Beispiele zeigen, welche Antworten Ihnen bei der Entscheidung helfen.',
       answer: '',
       description:
         'Phantom-Käufer, Lockpreis, Unterschrifts-Druck: Diese 9 Makler-Sätze sollten Eigentümer aufhorchen lassen. Woran Sie einen seriösen Immobilienmakler in Nürnberg erkennen.',
@@ -549,7 +549,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         {
           question: 'Wie lange sollte die Vermarktung einer Immobilie dauern?',
           answer:
-            'Bei realistischem Preis und guter Vorbereitung finden marktgängige Objekte in der Metropolregion Nürnberg meist innerhalb weniger Wochen einen Käufer. Zieht sich die Vermarktung über viele Monate mit wiederholten Preissenkungen, war der Preis oder die Aufbereitung zu Beginn meist nicht stimmig.',
+            'Die Dauer hängt von Lage, Zustand, Preis und Nachfrage ab. Bleiben Anfragen über mehrere Wochen aus, prüfen Sie mit dem Makler, wie viele Menschen das Inserat gesehen haben und wie der Preis im Vergleich zu ähnlichen Objekten liegt.',
         },
         {
           question: 'Ich habe einen Maklervertrag unterschrieben – kann ich widerrufen?',
@@ -559,7 +559,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         {
           question: 'Wie hoch ist eine übliche Maklerprovision?',
           answer:
-            'In Bayern ist eine Provision von 3,57 % inkl. MwSt. pro Seite üblich; seit der Reform von 2020 teilen sich Verkäufer und Käufer die Kosten in der Regel. Entscheidend ist, dass die Höhe transparent im Vertrag steht und die Leistung dahinter nachvollziehbar ist.',
+            'Die Höhe der Provision steht im Maklervertrag. Beim Kauf einer Wohnung oder eines Einfamilienhauses durch Verbraucher regeln §§ 656b bis 656d BGB, wann beide Seiten in gleicher Höhe zahlen und unter welchen Bedingungen Maklerkosten weitergegeben werden dürfen.',
         },
         {
           question: 'Welche Unterlagen braucht ein Makler vor dem Verkaufsstart?',
@@ -569,12 +569,12 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         {
           question: 'Wie läuft ein diskreter Immobilienverkauf ab?',
           answer:
-            'Beim diskreten Verkauf wird die Immobilie nicht öffentlich in den Portalen inseriert, sondern gezielt einem vorqualifizierten Interessentenkreis angeboten. So erfahren Nachbarn, Kollegen oder Bekannte nichts vom Verkauf – sinnvoll bei Trennung, Erbschaft oder aus persönlichen Gründen.',
+            'Beim diskreten Verkauf erhält eine ausgewählte Gruppe von Interessenten das Exposé. Legen Sie vorher fest, wer die Adresse, Fotos und Unterlagen sehen darf und wann der Makler diese Angaben freigibt.',
         },
         {
           question: 'Woran erkenne ich, dass ein Makler wirklich Käufer hat?',
           answer:
-            'Nicht an groß klingenden Zahlen, sondern an nachweisbaren, notariell beurkundeten Verkäufen der letzten Monate. Fragen Sie nach belegbaren Referenzen und aktuellen Abschlüssen – sie zeigen die Erfahrung eines Maklers.',
+            'Bitten Sie um ein anonymisiertes Suchprofil mit Budget, gewünschter Lage und Objektart. Fragen Sie auch, wann der Käufer sein Interesse zuletzt bestätigt hat. Abgeschlossene Referenzen zeigen die Erfahrung des Maklers bei ähnlichen Objekten.',
         },
       ],
       ctaSecondary: {
@@ -585,7 +585,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
     {
       eyebrow: GUIDE_EYEBROW.en,
       title: 'Warning signs when selling property',
-      lede: 'Some things estate agents say sound good at first. Behind them there is often a trick – and in the end it costs you real money. Here you can read what to look out for. Honestly and without naming names: this is about patterns, not individual companies.',
+      lede: 'If an estate agent suggests a high asking price or says they already have a buyer, ask for comparable sales, the buyer’s requirements and the terms of the agreement. These nine examples show what to ask before you sign.',
       answer: '',
       description:
         'Phantom buyers, bait prices, pressure to sign: these 9 estate agent sentences should make owners sit up. How to recognise a reputable estate agent in Nuremberg.',
@@ -635,7 +635,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         {
           question: 'How long should it take to market a property?',
           answer:
-            'With a realistic price and good preparation, marketable properties in the Nuremberg metropolitan region usually find a buyer within a few weeks. If marketing drags on for many months with repeated price cuts, the price or the presentation was usually not right at the start.',
+            'Timing depends on location, condition, price and demand. If you’ve had no enquiries for several weeks, ask your agent how many people have seen the listing and how its price compares with similar properties.',
         },
         {
           question: 'I have signed an agency agreement – can I withdraw from it?',
@@ -645,7 +645,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         {
           question: 'How high is a typical estate agent commission?',
           answer:
-            'In Bavaria, a commission of 3.57% including VAT per side is customary; since the 2020 reform, seller and buyer generally share the costs. What matters is that the amount is stated transparently in the contract and that the service behind it is clear.',
+            'The agency agreement sets the fee. When a consumer buys a flat or a single-family home, sections 656b to 656d of the German Civil Code govern when both sides owe the same amount and when one side can pass on part of the fee.',
         },
         {
           question: 'Which documents does an agent need before the sale starts?',
@@ -655,12 +655,12 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
         {
           question: 'How does a discreet property sale work?',
           answer:
-            'In a discreet sale, the property is not advertised publicly on the portals but offered specifically to a pre-qualified group of prospects. That way neighbours, colleagues or acquaintances learn nothing about the sale – useful in a separation, an inheritance or for personal reasons.',
+            'In a discreet sale, the agent shares the brochure with a selected group of buyers. Agree in advance who can see the address, photos and documents, and when the agent will release those details.',
         },
         {
           question: 'How can I tell whether an agent really has buyers?',
           answer:
-            'Look for verifiable, notarised sales in recent months, not impressive-sounding numbers. Ask for references that can be proven and for recent completions – they show an agent’s experience.',
+            'Ask to see an anonymised buyer profile that gives the budget, location and type of property. Ask when the buyer last confirmed their interest. Past sales show how much experience the agent has with similar properties.',
         },
       ],
       ctaSecondary: {
@@ -673,7 +673,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
     {
       eyebrow: GUIDE_EYEBROW.de,
       title: 'Ratgeber für besondere Verkaufssituationen',
-      lede: 'Zwölf konkrete Einstiege zeigen, wie sich Wertbasis, Entscheidungsbefugnis, Zeitplan, Unterlagen und Diskretion je nach Anlass verändern.',
+      lede: 'Wenn Sie eine Immobilie geerbt haben, ist oft zuerst zu klären, wer dem Verkauf zustimmen muss. Bei einer vermieteten Wohnung rücken die Mietunterlagen in den Vordergrund. Wählen Sie den Ratgeber, der zu Ihrer Situation passt.',
       answer:
         'Der Anlass bestimmt den Ablauf: Bei einer Erbengemeinschaft muss zuerst Entscheidungsfähigkeit entstehen, bei Zeitdruck das verfügbare Handlungsfenster und bei vermieteten oder gewerblichen Objekten die wirtschaftliche Dokumentation.',
       sectionTitles: [
@@ -739,7 +739,7 @@ export const SAFE_CATALOG_OVERRIDES: Partial<Record<CatalogPageId, PageDefinitio
     {
       eyebrow: GUIDE_EYEBROW.en,
       title: 'Guides for specific selling situations',
-      lede: 'Twelve focused guides explain how valuation basis, authority, timing, documents, and discretion change with the situation.',
+      lede: 'If you’ve inherited a property, start by checking who needs to agree to the sale. For a flat with tenants, gather the tenancy documents early. Choose the guide that fits your situation.',
       answer:
         'The reason for selling shapes the process: co-heirs need decision-making clarity, urgent cases need a realistic time window, and tenanted or commercial property needs sound financial documentation.',
       sectionTitles: [

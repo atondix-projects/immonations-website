@@ -3,6 +3,7 @@ import type { AbstractIntlMessages } from 'next-intl'
 /** Only translations read by client islands belong in the serialized provider payload. */
 export const CLIENT_MESSAGE_PATHS = [
   'Site',
+  'Nav.home',
   'Audience',
   'CookieConsent',
   'MobileShell',
@@ -22,6 +23,7 @@ export const CLIENT_MESSAGE_PATHS = [
   'Home.valuation',
   'Home.awards.items',
   'KleeblattSeal.alt',
+  'ReviewsPage.seals.provenexpert.alt',
   'Footer.backToTop',
   'PropertyDetailPage.gallery',
   'PropertySearch.ui',
