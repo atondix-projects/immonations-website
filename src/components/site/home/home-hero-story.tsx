@@ -145,7 +145,7 @@ export function HomeHeroStory() {
 
           {/* Above the film, which fills the hero behind this column. */}
           <div className="relative z-10 flex min-w-0 flex-col gap-10">
-            <div className="flex flex-col gap-5">
+            <div className="@container flex flex-col gap-5">
               <div className="flex items-center gap-2.5">
                 {/* Gleiches CI-Element wie vor den Sektions-Eyebrows — ein Marker sitewide. */}
                 <motion.span
@@ -167,7 +167,7 @@ export function HomeHeroStory() {
                 id={titleId}
                 title={t('seller.title')}
                 reduceMotion={reduceMotion}
-                className="text-[length:clamp(min(2.1rem,9.4vw),min(3.8vw,6.2svh),3.75rem)] leading-[1.08]"
+                className="text-[length:clamp(1.375rem,min(8cqi,6.2svh),3.75rem)] leading-[1.08]"
               />
               <motion.p
                 className="max-w-[48ch] text-[17px] leading-[1.55] text-white lg:text-neutral-300 xl:text-lg"
