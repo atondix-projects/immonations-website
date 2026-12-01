@@ -51,6 +51,7 @@ export type TestimonialReviews = {
   live: boolean
   rating: number
   reviewCount: number
+  ratingLive: boolean
 }
 
 /**
@@ -395,13 +396,14 @@ export async function listTestimonialReviews(): Promise<TestimonialReviews> {
     return item ? [item] : []
   })
   const reviews = mergeReviews(live, [...CURATED_GOOGLE_REVIEWS, ...fromPublicTestimonials()])
-  const { rating, reviewCount } = toRatingSummary(snapshot)
+  const { rating, reviewCount, live: ratingLive } = toRatingSummary(snapshot)
 
   return {
     reviews,
     live: live.length > 0,
     rating,
     reviewCount,
+    ratingLive,
   }
 }
 

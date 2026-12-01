@@ -5,13 +5,12 @@ import deMessages from '../../messages/de.json'
 import enMessages from '../../messages/en.json'
 import { GUIDES } from '@/content/guides'
 import { getNavigation } from '@/content/navigation'
-import { PUBLISHED_GOOGLE_RATING, PUBLISHED_GOOGLE_REVIEW_COUNT } from '@/lib/content/google-rating'
+import {
+  formatGoogleCheckedAt,
+  PUBLISHED_GOOGLE_RATING,
+  PUBLISHED_GOOGLE_REVIEW_COUNT,
+} from '@/lib/content/google-rating'
 
-/**
- * Die veröffentlichte Google-Kennzahl stand als 230 und als 230 nebeneinander im Repo
- * (FAQ und Marktberichte gegen Startseite, Ratgeber und `llms`-Dateien). Der Projektinhaber
- * hat am 2026-09-23 die 230 bestätigt; dieser Test hält jede sichtbare Angabe daran fest.
- */
 const COUNT_PATTERNS = [
   /(\d{3})\s*Google-Bewertungen/g,
   /(\d{3})\s*Google reviews/g,
@@ -33,6 +32,10 @@ function sourceFiles() {
     ['messages/en.json', JSON.stringify(enMessages)],
     ['src/content/faqs/entries.ts', read('src/content/faqs/entries.ts')],
     ['src/lib/content/market-insights.ts', read('src/lib/content/market-insights.ts')],
+    ['src/content/awards-page.ts', read('src/content/awards-page.ts')],
+    ['src/content/warning-signs-page.ts', read('src/content/warning-signs-page.ts')],
+    ['German review article', read('content/blog/de/echte-bewertungen-immobilienmakler.mdx')],
+    ['English review article', read('content/blog/en/real-google-reviews-real-estate-agents.mdx')],
     ['public/llms.txt', read('public/llms.txt')],
     ['public/llms-full.txt', read('public/llms-full.txt')],
     ['guides', JSON.stringify(GUIDES)],
@@ -41,9 +44,11 @@ function sourceFiles() {
 }
 
 describe('published Google rating', () => {
-  it('is the figure the owner confirmed on 2026-09-23', () => {
+  it('matches the public profile checked on 2026-12-01', () => {
     expect(PUBLISHED_GOOGLE_RATING).toBe(4.9)
-    expect(PUBLISHED_GOOGLE_REVIEW_COUNT).toBe(230)
+    expect(PUBLISHED_GOOGLE_REVIEW_COUNT).toBe(245)
+    expect(formatGoogleCheckedAt('de')).toBe('Dezember 2026')
+    expect(formatGoogleCheckedAt('en')).toBe('December 2026')
   })
 
   it.each(sourceFiles())('names no other review count in %s', (_label, text) => {

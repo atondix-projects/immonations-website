@@ -2,7 +2,8 @@
 
 Stand 2026-11-20. Gilt für die Produktion auf `www.immonationgmbh.de` (Hetzner, ein
 Container aus dem `Dockerfile`, Deployment über den Site-Service im Cockpit-Kundenpanel).
-Die Demo `immonationgmbh.sites.atondix.de` läuft auf demselben Weg.
+Die bisherige Demo `immonationgmbh.sites.atondix.de` leitet öffentliche Seiten per 301
+auf die Hauptdomain um.
 
 Vollständige Anfragen liegen in onOffice. Die E-Mail an Immonations enthält die
 Formulardaten. atondix erhält die onOffice-Datensatznummer, die kurze Website-Anfragenummer
@@ -206,7 +207,7 @@ Für ein Formular-Backend mit wenigen Anfragen am Tag reichen Log und Uptime-Mon
    Server: 88.99.210.22 / 2a01:4f8:10a:3b1b::2) und sobald das Zertifikat für `www` ausgestellt ist:
    `NEXT_PUBLIC_SITE_URL=https://www.immonationgmbh.de` setzen und neu starten (Abschnitt 1).
 4. `node scripts/smoke-test.mjs https://www.immonationgmbh.de` — alle Prüfungen grün.
-   Gegen die Demo schlägt die Seitenprüfung absichtlich fehl: Sie sendet `X-Robots-Tag: noindex`.
+   Gegen die bisherige Demo den HTTP-Status 301 und das Ziel auf der Hauptdomain prüfen.
 5. Je Formular eine **markierte Testanfrage** („TEST – bitte löschen“) senden: Kontakt,
    Erstgespräch, Bewertung, Suchauftrag, Neubau, Handbuch, Downloads, Tippgeber, KI-Assistent
    („Rückruf anfordern“, Kennzeichnung `KI-ASSISTENT`). Eingang in

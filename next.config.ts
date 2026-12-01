@@ -2,6 +2,7 @@ import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
+const PREVIEW_HOST = { type: 'host', value: 'immonationgmbh\\.sites\\.atondix\\.de' } as const
 
 /**
  * Umgezogene Seiten. `redirects()` greift vor dem next-intl-Proxy, daher stehen hier die
@@ -93,6 +94,15 @@ const OLD_SITE_PAGES = [
   { source: '/cookie-einstellungen', destination: '/de/datenschutz' },
 ] as const
 
+// Kurzadressen aus dem Kundenfeedback, inklusive der bisher erzeugten Sprachvarianten.
+const REQUESTED_SHORTCUTS = [
+  { source: '/immobilienbewertung', destination: '/de/bewertung' },
+  { source: '/ueber-uns', destination: '/de/ueber' },
+  { source: '/immobilie-verkaufen', destination: '/de/verkaufen' },
+  { source: '/leistungen', destination: '/de#leistungen' },
+  { source: '/team', destination: '/de/ueber' },
+] as const
+
 const nextConfig: NextConfig = {
   output: 'standalone',
   // The shared Caddy edge compresses (encode zstd gzip). Next's own gzip would win, because
@@ -135,8 +145,8 @@ const nextConfig: NextConfig = {
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       {
-        source: '/:path*',
-        has: [{ type: 'host' as const, value: 'immonationgmbh.sites.atondix.de' }],
+        source: '/api/atondix/revalidate',
+        has: [PREVIEW_HOST],
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
     ]
@@ -149,7 +159,28 @@ const nextConfig: NextConfig = {
         destination: 'https://www.immonationgmbh.de/:path*',
         statusCode: 301,
       },
-      ...[...MOVED_PAGES, ...OLD_SITE_PAGES].map((entry) => ({
+      {
+        source: '/api/atondix/preview',
+        has: [PREVIEW_HOST],
+        destination: 'https://www.immonationgmbh.de/api/atondix/preview',
+        permanent: false,
+      },
+      {
+        // Cockpit's signed revalidation callback may still use the old hostname.
+        source: '/:path((?!api/atondix/revalidate$).*)',
+        has: [PREVIEW_HOST],
+        destination: 'https://www.immonationgmbh.de/:path',
+        statusCode: 301,
+      },
+      ...[
+        ...MOVED_PAGES,
+        ...OLD_SITE_PAGES,
+        ...REQUESTED_SHORTCUTS,
+        ...REQUESTED_SHORTCUTS.map(({ source, destination }) => ({
+          source: '/de' + source,
+          destination,
+        })),
+      ].map((entry) => ({
         ...entry,
         statusCode: 301 as const,
       })),

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { createServer } from 'node:net'
 import { once } from 'node:events'
-import { get } from 'node:http'
+import { request } from 'node:http'
 import { writeFile } from 'node:fs/promises'
 
 const socket = createServer()
@@ -109,40 +109,66 @@ try {
     ['/unternehmen', '/de/gruppe'],
     ['/immobilienpreise-nuernberg-furth-erlangen', '/de/preisatlas'],
     ['/partner', '/de/ueber'],
+    ['/immobilienbewertung', '/de/bewertung'],
+    ['/ueber-uns', '/de/ueber'],
+    ['/immobilie-verkaufen', '/de/verkaufen'],
+    ['/leistungen', '/de#leistungen'],
+    ['/team', '/de/ueber'],
+    ['/de/immobilienbewertung', '/de/bewertung'],
     ['/de/nische/erbfall', '/de/erbimmobilie-verkaufen'],
   ]) {
     const response = await fetch(`${origin}${pathname}`, { redirect: 'manual' })
     assert.equal(response.status, 301, pathname)
-    assert.equal(new URL(response.headers.get('location'), origin).pathname, target)
+    const destination = new URL(response.headers.get('location'), origin)
+    assert.equal(destination.pathname + destination.hash, target)
     checks.push({ pathname, status: response.status, target })
   }
-  for (const host of [
-    'immonationgmbh.sites.atondix.de',
-    'www.immonationgmbh.de',
-    'immonationgmbh.de',
-  ]) {
-    // Node's fetch discards a custom Host header; node:http sends the host under test.
-    const response = await new Promise((resolve, reject) => {
-      get(
-        `${origin}/de?source=seo-check`,
-        { headers: { Host: host }, timeout: 30000 },
+  // Node's fetch discards a custom Host header; node:http sends the host under test.
+  const withHost = (host, pathname, options = {}) =>
+    new Promise((resolve, reject) => {
+      const req = request(
+        `${origin}${pathname}`,
+        { headers: { Host: host }, timeout: 30000, ...options },
         (response) => {
           response.resume()
           resolve(response)
         },
       ).on('error', reject)
+      req.end(options.method === 'POST' ? '{}' : undefined)
     })
+  for (const host of [
+    'immonationgmbh.sites.atondix.de',
+    'www.immonationgmbh.de',
+    'immonationgmbh.de',
+  ]) {
+    const response = await withHost(host, '/de/angebote?source=seo-check')
     const robots = response.headers['x-robots-tag'] ?? null
-    if (host === 'immonationgmbh.de') {
+    if (host !== 'www.immonationgmbh.de') {
       assert.equal(response.statusCode, 301, host)
-      assert.equal(response.headers.location, 'https://www.immonationgmbh.de/de?source=seo-check')
+      assert.equal(
+        response.headers.location,
+        'https://www.immonationgmbh.de/de/angebote?source=seo-check',
+      )
     } else {
       assert.equal(response.statusCode, 200, host)
       assert.doesNotMatch(response.headers.link ?? '', /hreflang=/i, host)
     }
-    assert.equal(robots, host.endsWith('.sites.atondix.de') ? 'noindex, nofollow' : null, host)
+    assert.equal(robots, null, host)
     checks.push({ host, xRobotsTag: robots, status: response.statusCode })
   }
+  const previewHost = 'immonationgmbh.sites.atondix.de'
+  const rootRedirect = await withHost(previewHost, '/')
+  assert.equal(rootRedirect.statusCode, 301)
+  assert.equal(new URL(rootRedirect.headers.location).href, 'https://www.immonationgmbh.de/')
+  const previewLogin = await withHost(previewHost, '/api/atondix/preview?token=test')
+  assert.equal(previewLogin.statusCode, 307)
+  assert.equal(
+    previewLogin.headers.location,
+    'https://www.immonationgmbh.de/api/atondix/preview?token=test',
+  )
+  const callback = await withHost(previewHost, '/api/atondix/revalidate', { method: 'POST' })
+  assert.equal(callback.statusCode, 401, 'Unsigned Cockpit callback must stay protected')
+  assert.equal(callback.headers['x-robots-tag'], 'noindex, nofollow')
   await writeFile(
     'docs/seo-2026/http-verification.json',
     JSON.stringify({ checkedAt: new Date().toISOString(), checks }, null, 2) + '\n',

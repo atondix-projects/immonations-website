@@ -19,6 +19,7 @@ import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import { REAL_REVIEWS_POST_SLUG } from '@/lib/content/blog'
 import {
+  formatGoogleCheckedAt,
   formatGoogleRating,
   formatReviewDate,
   getGoogleRatingSummary,
@@ -74,7 +75,13 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
   const t = await getTranslations('ReviewsPage')
   const tHome = await getTranslations('Home.reviews')
   const referencesT = await getTranslations('ReferencesPage')
-  const { reviews, live, rating, reviewCount } = await listTestimonialReviews()
+  const { reviews, live, rating, reviewCount, ratingLive } = await listTestimonialReviews()
+  const portalDates = [
+    ratingLive
+      ? tHome('googleLive')
+      : tHome('googleAsOf', { date: formatGoogleCheckedAt(language) }),
+    tHome('otherPortalsAsOf'),
+  ].join(' · ')
   const faq = t.raw('faq.items') as FaqItem[]
   const ratingLabel = formatGoogleRating(rating, language)
   const headline: Headline = {
@@ -163,7 +170,7 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
           </div>
           <div className="text-muted-foreground mt-4 flex flex-wrap items-start justify-between gap-x-10 gap-y-2 text-xs leading-relaxed">
             <p className="max-w-3xl text-pretty">{tHome('portalNote')}</p>
-            <p className="whitespace-nowrap">{tHome('asOf')}</p>
+            <p>{portalDates}</p>
           </div>
           <GuideLink id="immonation-experiences" className="mt-6" />
         </div>

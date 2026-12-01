@@ -1961,7 +1961,7 @@
         "ctaSecondary": "Create a search request"
       },
       "sealsLabel": "Awards and seals",
-      "googleSealAlt": "Google rating of 4.9 out of 5 stars from 230 reviews",
+      "googleSealAlt": "Google rating of 4.9 out of 5 stars from 245 reviews, as of December 2026",
       "ratingLabel": "reviews across 10 platforms",
       "ratingValue": "300+",
       "imageAlt": "Property marketing by Immonation GmbH",
@@ -2358,7 +2358,9 @@
       "verifiedProfile": "Verified profile on Maklersieger",
       "sealAlt": "“Verified agent” seal issued by maklersieger.de for Immonation GmbH",
       "sealNote": "Independently verified agent profile. The seal is embedded as a local copy — no external tracking.",
-      "asOf": "As of September 2026",
+      "otherPortalsAsOf": "Other platforms as of September 2026",
+      "googleAsOf": "Google as of {date}",
+      "googleLive": "Google live data",
       "portals": [
         {
           "id": "google",

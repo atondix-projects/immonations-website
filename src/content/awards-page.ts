@@ -115,7 +115,7 @@ const COPY: Record<'de' | 'en', AwardsPageCopy> = {
       items: [
         'Sie sind ein unabhängiger Nachweis, kein Eigenlob.',
         'Prüfungen wie beim Capital Makler-Kompass sehen sich Exposés, Verträge und Abläufe an – genau das, was Ihren Verkauf ausmacht.',
-        'Kombiniert mit 230 Google-Bewertungen und beurkundeten Verkäufen ergibt sich ein vollständiges Bild.',
+        'Kombiniert mit 245 Google-Bewertungen und beurkundeten Verkäufen ergibt sich ein vollständiges Bild.',
       ],
     },
     proof: { title: 'Nachweise', linkLabel: 'Nachweis ansehen' },
@@ -190,7 +190,7 @@ const COPY: Record<'de' | 'en', AwardsPageCopy> = {
       items: [
         'They are independent proof, not self-praise.',
         'Assessments such as the Capital Makler-Kompass look at listings, contracts and processes – exactly what makes up your sale.',
-        'Combined with 230 Google reviews and notarised sales, they give you the complete picture.',
+        'Combined with 245 Google reviews and notarised sales, they give you the complete picture.',
       ],
     },
     proof: { title: 'Proof', linkLabel: 'View proof' },
