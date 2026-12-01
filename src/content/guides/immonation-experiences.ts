@@ -34,7 +34,7 @@ export const IMMONATION_EXPERIENCES: GuideDefinition = {
           blocks: [
             {
               kind: 'paragraph',
-              text: 'Die Immonation ist auf zehn Bewertungsportalen mit einem eigenen Profil vertreten – zusammen über 300 Bewertungen. Bei Google liegt die Bewertung bei 4,9 von 5 aus 230 Bewertungen, auf fünf Portalen erreicht die Immonation die Bestnote 5,0.',
+              text: 'Die Immonation ist auf zehn Bewertungsportalen mit einem eigenen Profil vertreten – zusammen über 300 Bewertungen. Bei Google liegt die Bewertung bei 4,9 von 5 aus 245 Bewertungen, auf fünf Portalen erreicht die Immonation die Bestnote 5,0.',
             },
             { kind: 'link', label: 'Alle Bewertungsportale im Überblick', href: '/reviews' },
           ],
@@ -112,7 +112,7 @@ export const IMMONATION_EXPERIENCES: GuideDefinition = {
         {
           question: 'Wie viele Bewertungen hat die Immonation?',
           answer:
-            'Über 300 Bewertungen auf zehn Portalen; bei Google 4,9 von 5 aus 230 Bewertungen.',
+            'Über 300 Bewertungen auf zehn Portalen; bei Google 4,9 von 5 aus 245 Bewertungen.',
         },
         {
           question: 'Sind die Bewertungen echt?',
@@ -154,7 +154,7 @@ export const IMMONATION_EXPERIENCES: GuideDefinition = {
           blocks: [
             {
               kind: 'paragraph',
-              text: 'Immonation has its own profile on ten review portals – with more than 300 reviews in total. On Google the rating is 4.9 out of 5 from 230 reviews, and on five portals Immonation achieves the top score of 5.0.',
+              text: 'Immonation has its own profile on ten review portals – with more than 300 reviews in total. On Google the rating is 4.9 out of 5 from 245 reviews, and on five portals Immonation achieves the top score of 5.0.',
             },
             { kind: 'link', label: 'All review portals at a glance', href: '/reviews' },
           ],
@@ -231,7 +231,7 @@ export const IMMONATION_EXPERIENCES: GuideDefinition = {
       faq: [
         {
           question: 'How many reviews does Immonation have?',
-          answer: 'More than 300 reviews on ten portals; on Google, 4.9 out of 5 from 230 reviews.',
+          answer: 'More than 300 reviews on ten portals; on Google, 4.9 out of 5 from 245 reviews.',
         },
         {
           question: 'Are the reviews genuine?',

@@ -174,15 +174,34 @@ test('Forchheim local pages are linked from the other cities', async ({ page }) 
   )
 })
 
+test('the requested short URLs redirect permanently to the published content', async ({
+  request,
+}) => {
+  for (const [source, target] of [
+    ['/immobilienbewertung', '/de/bewertung'],
+    ['/ueber-uns', '/de/ueber'],
+    ['/immobilie-verkaufen', '/de/verkaufen'],
+    ['/leistungen', '/de#leistungen'],
+    ['/team', '/de/ueber'],
+  ] as const) {
+    for (const path of [source, `/de${source}`]) {
+      const response = await request.get(path, { maxRedirects: 0 })
+      expect(response.status(), path).toBe(301)
+      const destination = new URL(response.headers().location ?? '', 'http://localhost')
+      expect(destination.pathname + destination.hash, path).toBe(target)
+    }
+  }
+})
+
 test('the Google figures render from one source, never as raw placeholders', async ({ page }) => {
   // Die Kennzahl steht als Platzhalter in `messages` und wird serverseitig aus
   // `getGoogleRatingSummary()` gefüllt. Geprüft wird der sichtbare Text, nicht das HTML:
   // next-intl serialisiert die Rohtexte zusätzlich für Client-Komponenten.
   for (const [path, figure] of [
-    ['/de', '230 Google-Bewertungen'],
-    ['/en', '230 Google reviews'],
-    ['/de/ueber', '230 Google-Bewertungen'],
-    ['/de/bewertungen', '4,9'],
+    ['/de', '245 Google-Bewertungen'],
+    ['/en', '245 Google reviews'],
+    ['/de/ueber', '245 Google-Bewertungen'],
+    ['/de/bewertungen', 'Google: Stand Dezember 2026'],
   ] as const) {
     await page.goto(path)
     const text = await page.locator('body').innerText()

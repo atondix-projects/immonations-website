@@ -13,7 +13,11 @@ import {
   type TestimonialId,
   type TestimonialStory,
 } from '@/lib/content/testimonials'
-import { formatGoogleRating, getGoogleRatingSummary } from '@/lib/content/google-reviews'
+import {
+  formatGoogleCheckedAt,
+  formatGoogleRating,
+  getGoogleRatingSummary,
+} from '@/lib/content/google-reviews'
 import { AnimatedNumber } from '@/components/site/animated-number'
 import { ReviewRotator, type TestimonialVideoSlide } from './review-rotator'
 import { RatingStars, ScoreboardGrid, ScoreboardTile } from './review-scoreboard-motion'
@@ -59,6 +63,12 @@ export async function Reviews({ compact = false }: { compact?: boolean }) {
   const locale = await getLocale()
   const language = locale === 'en' ? 'en' : 'de'
   const googleRating = await getGoogleRatingSummary()
+  const portalDates = [
+    googleRating.live
+      ? t('googleLive')
+      : t('googleAsOf', { date: formatGoogleCheckedAt(language) }),
+    t('otherPortalsAsOf'),
+  ].join(' · ')
   const headline: Headline = {
     ...(t.raw('headline') as Headline),
     rating: formatGoogleRating(googleRating.rating, language),
@@ -279,12 +289,12 @@ export async function Reviews({ compact = false }: { compact?: boolean }) {
                 </Link>
                 <GuideLink id="immonation-experiences" />
               </div>
-              <p className="text-muted-foreground text-xs whitespace-nowrap">{t('asOf')}</p>
+              <p className="text-muted-foreground text-xs">{portalDates}</p>
             </div>
           ) : (
             <div className="text-muted-foreground mt-4 flex flex-wrap items-start justify-between gap-x-10 gap-y-2 text-xs leading-relaxed">
               <p className="max-w-3xl text-pretty">{t('portalNote')}</p>
-              <p className="whitespace-nowrap">{t('asOf')}</p>
+              <p>{portalDates}</p>
             </div>
           )}
         </div>

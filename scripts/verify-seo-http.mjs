@@ -109,11 +109,18 @@ try {
     ['/unternehmen', '/de/gruppe'],
     ['/immobilienpreise-nuernberg-furth-erlangen', '/de/preisatlas'],
     ['/partner', '/de/ueber'],
+    ['/immobilienbewertung', '/de/bewertung'],
+    ['/ueber-uns', '/de/ueber'],
+    ['/immobilie-verkaufen', '/de/verkaufen'],
+    ['/leistungen', '/de#leistungen'],
+    ['/team', '/de/ueber'],
+    ['/de/immobilienbewertung', '/de/bewertung'],
     ['/de/nische/erbfall', '/de/erbimmobilie-verkaufen'],
   ]) {
     const response = await fetch(`${origin}${pathname}`, { redirect: 'manual' })
     assert.equal(response.status, 301, pathname)
-    assert.equal(new URL(response.headers.get('location'), origin).pathname, target)
+    const destination = new URL(response.headers.get('location'), origin)
+    assert.equal(destination.pathname + destination.hash, target)
     checks.push({ pathname, status: response.status, target })
   }
   for (const host of [
@@ -133,7 +140,7 @@ try {
       ).on('error', reject)
     })
     const robots = response.headers['x-robots-tag'] ?? null
-    if (host === 'immonationgmbh.de') {
+    if (host !== 'www.immonationgmbh.de') {
       assert.equal(response.statusCode, 301, host)
       assert.equal(response.headers.location, 'https://www.immonationgmbh.de/de?source=seo-check')
     } else {

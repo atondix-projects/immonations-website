@@ -1958,7 +1958,7 @@
         "ctaSecondary": "Suchauftrag anlegen"
       },
       "sealsLabel": "Auszeichnungen und Siegel",
-      "googleSealAlt": "Google-Bewertung 4,9 von 5 Sternen aus 230 Bewertungen",
+      "googleSealAlt": "Google-Bewertung 4,9 von 5 Sternen aus 245 Bewertungen, Stand Dezember 2026",
       "ratingLabel": "Bewertungen auf 10 Plattformen",
       "ratingValue": "300+",
       "imageAlt": "Immobilienvermarktung der Immonation GmbH",
@@ -2364,7 +2364,9 @@
       "verifiedProfile": "Verifiziertes Profil bei Maklersieger",
       "sealAlt": "Siegel „Verifizierter Makler“ von maklersieger.de für die Immonation GmbH",
       "sealNote": "Unabhängig geprüftes Maklerprofil. Das Siegel ist als lokale Kopie eingebunden — kein externes Tracking.",
-      "asOf": "Stand: September 2026",
+      "otherPortalsAsOf": "Übrige Portale: Stand September 2026",
+      "googleAsOf": "Google: Stand {date}",
+      "googleLive": "Google: live",
       "portals": [
         {
           "id": "google",

@@ -151,12 +151,10 @@ export const CLAIM_REGISTRY: Record<ClaimId, Provenance> = {
     owner: 'content',
     state: 'verified',
     source: 'Google Business Profile',
-    checkedAt: '2026-09-23',
+    sourceUrl: 'https://www.google.com/maps?cid=3199252424447906498',
+    checkedAt: '2026-12-01',
     expiresAt: '2026-12-31',
-    note:
-      '4,9 von 5 aus 230 Bewertungen — vom Projektinhaber am 2026-10-23 als die zu ' +
-      'veröffentlichende Zahl bestätigt; zuvor standen 223 und 230 nebeneinander (230 gilt) im Repo. ' +
-      'Sobald die Google-Business-Profile-API Werte liefert, ersetzt der Live-Wert die Angabe.',
+    note: '4,9 von 5 aus 245 Rezensionen, im öffentlichen Google-Profil geprüft. Die API hat Vorrang, sobald Live-Werte vorliegen.',
   },
   'trust:buyer-network': {
     owner: 'management',

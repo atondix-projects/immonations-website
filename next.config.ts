@@ -93,6 +93,15 @@ const OLD_SITE_PAGES = [
   { source: '/cookie-einstellungen', destination: '/de/datenschutz' },
 ] as const
 
+// Kurzadressen aus dem Kundenfeedback, inklusive der bisher erzeugten Sprachvarianten.
+const REQUESTED_SHORTCUTS = [
+  { source: '/immobilienbewertung', destination: '/de/bewertung' },
+  { source: '/ueber-uns', destination: '/de/ueber' },
+  { source: '/immobilie-verkaufen', destination: '/de/verkaufen' },
+  { source: '/leistungen', destination: '/de#leistungen' },
+  { source: '/team', destination: '/de/ueber' },
+] as const
+
 const nextConfig: NextConfig = {
   output: 'standalone',
   // The shared Caddy edge compresses (encode zstd gzip). Next's own gzip would win, because
@@ -149,7 +158,21 @@ const nextConfig: NextConfig = {
         destination: 'https://www.immonationgmbh.de/:path*',
         statusCode: 301,
       },
-      ...[...MOVED_PAGES, ...OLD_SITE_PAGES].map((entry) => ({
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'immonationgmbh\\.sites\\.atondix\\.de' }],
+        destination: 'https://www.immonationgmbh.de/:path*',
+        statusCode: 301,
+      },
+      ...[
+        ...MOVED_PAGES,
+        ...OLD_SITE_PAGES,
+        ...REQUESTED_SHORTCUTS,
+        ...REQUESTED_SHORTCUTS.map(({ source, destination }) => ({
+          source: '/de' + source,
+          destination,
+        })),
+      ].map((entry) => ({
         ...entry,
         statusCode: 301 as const,
       })),

@@ -193,7 +193,7 @@ export function HeroSealStrip() {
                   className="focus-visible:ring-brand-200 block transition-opacity duration-200 hover:opacity-80 focus-visible:ring-2 focus-visible:outline-none"
                 >
                   <Image
-                    src={`/images/awards/hero-grey/${seal.id}.webp`}
+                    src={`/images/awards/hero-grey/${seal.id === 'google-rating' ? 'google-rating-2026-12' : seal.id}.webp`}
                     alt={repeat ? '' : altFor(seal.alt)}
                     width={seal.width}
                     height={seal.height}
