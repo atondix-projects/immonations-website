@@ -57,7 +57,7 @@ export function CookieNotice() {
   return (
     <aside
       data-cookie-notice
-      className="border-border bg-neutral-0 mb-safe-bottom fixed right-4 bottom-4 z-40 max-h-[85dvh] w-[min(390px,calc(100vw-2rem))] overflow-auto border p-5 shadow-[0_20px_55px_-35px_rgba(38,36,0,0.65)] lg:mb-0 [[data-consent-saved]_&]:hidden"
+      className="border-border bg-neutral-0 mb-safe-bottom fixed right-4 bottom-4 z-40 max-h-[85dvh] w-[min(390px,calc(100vw-2rem))] overflow-auto border p-5 shadow-[0_20px_55px_-35px_rgba(38,36,34,0.65)] lg:mb-0 [[data-consent-saved]_&]:hidden"
       aria-label={t('label')}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && settings) closeSettings()
