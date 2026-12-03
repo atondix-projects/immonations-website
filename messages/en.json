@@ -705,10 +705,17 @@
   "CookieConsent": {
     "label": "Cookie notice",
     "title": "Privacy, explained clearly.",
-    "text": "Necessary functions keep this website usable. \"Allow all\" additionally loads external media directly — social media videos from TikTok, Instagram and YouTube, the 360° tour, and the Dr. Klein financing calculators. Data is transmitted to the respective provider in the process.",
+    "text": "Choose whether we can measure how this website is used and whether external media load automatically.",
     "accept": "Allow all",
     "necessary": "Necessary only",
-    "note": "Your choice is stored locally in this browser. Without consent, external media stay disabled and can be enabled individually — videos then start only on click."
+    "settings": "Privacy settings",
+    "statistics": "Statistics",
+    "statisticsHelp": "Helps us understand which pages and ways to get in touch people use.",
+    "media": "External media",
+    "mediaHelp": "Loads social media videos, the 360° tour and financing calculators. Data is sent to the relevant providers.",
+    "save": "Save choices",
+    "cancel": "Close",
+    "note": "Your choices are saved in this browser. You can change them at any time under ‘Privacy settings’ at the bottom of the website."
   },
   "VideoDialog": {
     "play": "Play video",
@@ -1251,8 +1258,14 @@
       {
         "heading": "Cookies, device storage and consent",
         "paragraphs": [
-          "We do not use any analytics, statistics or advertising services, and no cookies for such purposes.",
-          "Your choice in the notice on external media is saved on your device so that the notice does not reappear on every visit. Necessary settings for features you request, such as the website tour or unlocked downloads, also remain on your device. This information is not sent to us and can be deleted at any time in your browser settings (Section 25(2) No. 2 TDDDG)."
+          "Your choices for statistics and external media are stored locally on your device. You can change them at any time with effect for the future under ‘Privacy settings’ in the website footer. Necessary settings for features you request, such as the website tour or unlocked downloads, also remain on your device (Section 25(2) No. 2 TDDDG)."
+        ]
+      },
+      {
+        "heading": "Website statistics with Umami",
+        "paragraphs": [
+          "With your consent we use self-hosted Umami software on our Hetzner hosting infrastructure to measure how our website is used. We collect pages viewed, the referring domain, selected campaign labels, successful form actions, and clicks on telephone and email links. We use no statistics cookies. Form contents, contact details and chat transcripts are excluded from these statistics.",
+          "During transmission the system processes your IP address and browser identification to group page views into a visit. Plain IP addresses are not stored in the statistics. Raw analytics data is deleted within 90 days. The legal basis is your consent under Article 6(1)(a) GDPR and, where your device is accessed, Section 25(1) TDDDG. You can withdraw consent at any time with effect for the future under ‘Privacy settings’ in the website footer."
         ]
       },
       {

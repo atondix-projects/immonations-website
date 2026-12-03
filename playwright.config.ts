@@ -48,6 +48,10 @@ export default defineConfig({
           timeout: 120_000,
           stdout: 'pipe',
           stderr: 'pipe',
+          env: {
+            ANALYTICS_ENABLED: 'true',
+            ANALYTICS_ORIGIN: 'http://localhost:3100',
+          },
         },
         // Mocked onOffice CRM plus a second server wired to it, for specs that need a
         // live property route. The main server stays unconfigured (see PDF-K-02).

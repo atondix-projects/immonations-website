@@ -103,8 +103,9 @@ function MenuHighlight({
         <Icon aria-hidden="true" className="text-brand-700 size-5" strokeWidth={1.75} />
         <span
           className={cn(
-            'block font-serif leading-none font-semibold text-neutral-900',
+            'block font-serif font-semibold text-neutral-900',
             compact ? 'mt-4 text-xl' : 'mt-5 text-[22px]',
+            'leading-none',
           )}
         >
           {item.label}

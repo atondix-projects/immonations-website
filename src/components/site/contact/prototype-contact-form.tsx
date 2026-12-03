@@ -13,6 +13,7 @@ import { CONTACT_TOPIC_KEYS, isContactTopic, type ContactTopic } from '@/lib/for
 import { thankYouHref, thankYouKindForContactTopic } from '@/lib/forms/thank-you-kinds'
 import { useSpamGuard } from '@/lib/forms/use-spam-guard'
 import { collectLeadSource } from '@/lib/leads/lead-source'
+import { trackLead } from '@/lib/analytics/client'
 
 const FIELD =
   'border-input focus:border-brand-700 min-h-12 w-full border bg-white px-4 text-base font-normal outline-none'
@@ -90,6 +91,7 @@ export function PrototypeContactForm() {
           }),
         }).catch(() => null)
         if (response?.ok) {
+          trackLead(response, 'contact')
           router.push(thankYouHref(thankYouKindForContactTopic(fields.get('topic')), locale))
         } else {
           setStatus('error')

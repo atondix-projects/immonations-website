@@ -73,7 +73,7 @@ export function isRateLimited(request: Request, scope: string, max = RATE_LIMIT_
 }
 
 /** Reads the raw body up to `maxBytes`; `null` when it is missing, too large or too slow. */
-async function readBody(
+export async function readBody(
   request: Request,
   maxBytes: number,
   timeoutMs: number,

@@ -377,7 +377,10 @@ for (const path of METADATA_SAMPLE) {
     const alternates = await page
       .locator('link[rel="alternate"][hreflang]')
       .evaluateAll((links) => links.map((link) => link.getAttribute('href')))
-    const html = await page.content()
+    const metadata = await page.locator('head').innerHTML()
+    const structuredData = await page
+      .locator('script[type="application/ld+json"]')
+      .allTextContents()
 
     expect(canonical).toMatch(/^https:\/\/www\.immonationgmbh\.de\//)
     expect(openGraphUrl).toBe(canonical)
@@ -386,7 +389,9 @@ for (const path of METADATA_SAMPLE) {
     expect(alternates.every((href) => href?.startsWith('https://www.immonationgmbh.de/'))).toBe(
       true,
     )
-    expect(html).not.toMatch(/localhost|127\.0\.0\.1|vercel\.app/i)
+    expect([metadata, ...structuredData].join('\n')).not.toMatch(
+      /localhost|127\.0\.0\.1|vercel\.app/i,
+    )
 
     const imageResponse = await page.request.get(new URL(openGraphImage!).pathname)
     expect(imageResponse.ok()).toBe(true)
