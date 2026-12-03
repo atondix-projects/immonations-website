@@ -705,10 +705,17 @@
   "CookieConsent": {
     "label": "Cookie-Hinweis",
     "title": "Ihre Privatsphäre, klar erklärt.",
-    "text": "Notwendige Funktionen halten diese Website nutzbar. Mit „Alle erlauben“ werden zusätzlich externe Medien direkt geladen — Social-Media-Videos von TikTok, Instagram und YouTube, der 360°-Rundgang sowie die Finanzierungsrechner von Dr. Klein. Dabei werden Daten an den jeweiligen Anbieter übertragen.",
+    "text": "Sie entscheiden, ob wir die Nutzung dieser Website auswerten dürfen und ob externe Medien automatisch geladen werden.",
     "accept": "Alle erlauben",
     "necessary": "Nur notwendige",
-    "note": "Ihre Auswahl wird lokal in diesem Browser gespeichert. Ohne Einwilligung bleiben externe Medien deaktiviert und lassen sich einzeln zuschalten — Videos starten dann erst auf Klick."
+    "settings": "Datenschutzeinstellungen",
+    "statistics": "Statistik",
+    "statisticsHelp": "Hilft uns zu verstehen, welche Seiten und Kontaktwege genutzt werden.",
+    "media": "Externe Medien",
+    "mediaHelp": "Lädt Social-Media-Videos, den 360°-Rundgang und Finanzierungsrechner. Dabei werden Daten an die jeweiligen Anbieter übertragen.",
+    "save": "Auswahl speichern",
+    "cancel": "Schließen",
+    "note": "Ihre Auswahl wird in diesem Browser gespeichert. Sie können sie jederzeit unten auf der Website unter „Datenschutzeinstellungen“ ändern."
   },
   "VideoDialog": {
     "play": "Video abspielen",
@@ -1248,8 +1255,14 @@
       {
         "heading": "Cookies, Gerätespeicherung und Einwilligung",
         "paragraphs": [
-          "Wir setzen keine Analyse-, Statistik- oder Werbedienste ein und keine Cookies zu solchen Zwecken.",
-          "Ihre Auswahl im Hinweis zu externen Medien wird auf Ihrem Gerät gespeichert, damit der Hinweis nicht bei jedem Besuch erneut erscheint. Auch notwendige Einstellungen für gewünschte Funktionen wie die Website-Tour oder freigeschaltete Downloads bleiben auf Ihrem Gerät. Diese Angaben werden nicht an uns übermittelt und lassen sich jederzeit über die Einstellungen Ihres Browsers löschen (§ 25 Abs. 2 Nr. 2 TDDDG)."
+          "Ihre Auswahl für Statistik und externe Medien wird lokal auf Ihrem Gerät gespeichert. Sie können sie jederzeit mit Wirkung für die Zukunft unter „Datenschutzeinstellungen“ im Fußbereich dieser Website ändern. Auch notwendige Einstellungen für gewünschte Funktionen wie die Website-Tour oder freigeschaltete Downloads bleiben auf Ihrem Gerät (§ 25 Abs. 2 Nr. 2 TDDDG)."
+        ]
+      },
+      {
+        "heading": "Reichweitenmessung mit Umami",
+        "paragraphs": [
+          "Mit Ihrer Einwilligung messen wir die Nutzung unserer Website mit der selbst gehosteten Software Umami auf unserer Hosting-Infrastruktur bei Hetzner. Wir erfassen aufgerufene Seiten, die Herkunftswebsite als Domain, ausgewählte Kampagnenkennungen, erfolgreiche Formularaktionen sowie Klicks auf Telefon- und E-Mail-Links. Wir verwenden dafür keine Statistik-Cookies. Formularinhalte, Kontaktdaten und Chatverläufe werden in dieser Auswertung nicht erfasst.",
+          "Bei der Übertragung verarbeitet das System Ihre IP-Adresse und Browserkennung technisch, um Aufrufe einem Besuch zuzuordnen. In der Statistik werden keine IP-Adressen im Klartext gespeichert. Die Rohdaten der Reichweitenmessung werden nach spätestens 90 Tagen gelöscht. Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und, soweit auf Ihre Endeinrichtung zugegriffen wird, § 25 Abs. 1 TDDDG. Die Einwilligung können Sie jederzeit im Fußbereich unter „Datenschutzeinstellungen“ für die Zukunft widerrufen."
         ]
       },
       {

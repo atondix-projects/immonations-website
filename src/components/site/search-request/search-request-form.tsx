@@ -18,6 +18,7 @@ import {
 import { thankYouHref } from '@/lib/forms/thank-you-kinds'
 import { useSpamGuard } from '@/lib/forms/use-spam-guard'
 import { collectLeadSource } from '@/lib/leads/lead-source'
+import { trackLead } from '@/lib/analytics/client'
 import { useRouter } from '@/i18n/navigation'
 
 type Status = 'idle' | 'submitting' | 'incomplete' | 'error'
@@ -82,6 +83,7 @@ export function SearchRequestForm() {
           }),
         }).catch(() => null)
         if (response?.ok) {
+          trackLead(response, 'search_request')
           router.push(thankYouHref('search-request', locale))
         } else {
           setStatus('error')

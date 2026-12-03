@@ -1,56 +1,70 @@
 export type ConsentChoice = 'all' | 'necessary'
+type ConsentRecord = 'all:yes' | 'all:no' | 'necessary:yes' | 'necessary:no'
 
-const STORAGE_KEY = 'immonation.consent.v1'
-
+const LEGACY_KEY = 'immonation.consent.v1'
+const CONSENT_KEY = 'immonation.consent.v2'
 const listeners = new Set<() => void>()
-
-/**
- * Rückfallebene, wenn `localStorage` blockiert ist (Private Mode, Browser-Regel):
- * Die Auswahl gilt dann nur für die laufende Sitzung.
- */
-let sessionChoice: ConsentChoice | null = null
-
-function isConsentChoice(value: string | null): value is ConsentChoice {
-  return value === 'all' || value === 'necessary'
-}
+let sessionRecord: ConsentRecord | null = null
 
 export function subscribeToConsent(onStoreChange: () => void): () => void {
   listeners.add(onStoreChange)
-  // Hält parallele Tabs derselben Website synchron.
   window.addEventListener('storage', onStoreChange)
-
   return () => {
     listeners.delete(onStoreChange)
     window.removeEventListener('storage', onStoreChange)
   }
 }
 
-export function getConsentSnapshot(): ConsentChoice | null {
+function getConsentRecord() {
+  if (sessionRecord) return sessionRecord
   try {
-    const stored = window.localStorage.getItem(STORAGE_KEY)
-    if (isConsentChoice(stored)) return stored
+    const value = window.localStorage.getItem(CONSENT_KEY)
+    if (
+      value === 'all:yes' ||
+      value === 'all:no' ||
+      value === 'necessary:yes' ||
+      value === 'necessary:no'
+    )
+      return value
   } catch {
-    // Storage nicht verfügbar — auf die Sitzungsauswahl zurückfallen.
+    // When storage is unavailable, the choice applies to this page session.
   }
-  return sessionChoice
+  return null
 }
 
-/**
- * Serverseitig ist die Auswahl unbekannt. Bewusst `null`, damit nie
- * eingebetteter Drittanbieter-Inhalt vorgerendert wird.
- */
+export function getConsentSnapshot(): ConsentChoice | null {
+  const record = getConsentRecord()
+  if (record) return record.startsWith('all:') ? 'all' : 'necessary'
+  try {
+    const legacy = window.localStorage.getItem(LEGACY_KEY)
+    return legacy === 'all' || legacy === 'necessary' ? legacy : null
+  } catch {
+    return null
+  }
+}
+
 export function getServerConsentSnapshot(): ConsentChoice | null {
   return null
 }
 
-export function storeConsentChoice(choice: ConsentChoice): void {
-  sessionChoice = choice
+export function getStatisticsConsent(): boolean | null {
+  const record = getConsentRecord()
+  return record === null ? null : record.endsWith(':yes')
+}
 
+export function getServerStatisticsConsent() {
+  return null
+}
+
+export function storeConsentChoice(choice: ConsentChoice, statistics: boolean): void {
+  const record: ConsentRecord = `${choice}:${statistics ? 'yes' : 'no'}`
   try {
-    window.localStorage.setItem(STORAGE_KEY, choice)
+    window.localStorage.setItem(CONSENT_KEY, record)
+    sessionRecord = null
   } catch {
-    // Ohne Storage bleibt die Auswahl in `sessionChoice` erhalten.
+    sessionRecord = record
   }
-
   listeners.forEach((listener) => listener())
 }
+
+export const consentPrepaintScript = `try{if(/^(all|necessary):(yes|no)$/.test(localStorage.getItem('${CONSENT_KEY}')||''))document.documentElement.setAttribute('data-consent-saved','')}catch{}`

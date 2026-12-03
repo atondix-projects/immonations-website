@@ -8,6 +8,7 @@ import { useRouter } from '@/i18n/navigation'
 import { thankYouHref } from '@/lib/forms/thank-you-kinds'
 import { useSpamGuard } from '@/lib/forms/use-spam-guard'
 import { collectLeadSource } from '@/lib/leads/lead-source'
+import { trackLead } from '@/lib/analytics/client'
 import { cn } from '@/lib/utils'
 import { resolveLocation } from '@/lib/valuation/location'
 import { propertyHighlights } from '@/lib/valuation/highlights'
@@ -152,6 +153,7 @@ export function ValuationWizard() {
       return
     }
     // Der Button bleibt bis zur Navigation gesperrt — kein Doppel-Lead.
+    trackLead(response, 'valuation')
     router.push(thankYouHref('valuation', locale))
   }
 

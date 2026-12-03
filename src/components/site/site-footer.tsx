@@ -1,5 +1,6 @@
 import { getManagedTree } from '@/lib/content/cockpit/server'
 import { ManagedAnchor } from '@/components/site/managed-anchor'
+import { PrivacySettingsButton } from '@/components/site/consent/privacy-settings-button'
 import Image from '@/components/site/managed-image'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
@@ -270,6 +271,7 @@ export async function SiteFooter() {
             >
               {t('privacy')}
             </Link>
+            <PrivacySettingsButton className="text-sm text-neutral-400 transition-colors hover:text-white focus-visible:underline max-lg:inline-flex max-lg:min-h-11 max-lg:items-center" />
             <Link
               href="/terms"
               className="text-sm text-neutral-400 transition-colors hover:text-white max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"

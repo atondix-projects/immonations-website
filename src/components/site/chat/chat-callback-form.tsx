@@ -11,6 +11,7 @@ import { Link } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
 import { useSpamGuard } from '@/lib/forms/use-spam-guard'
 import { collectLeadSource } from '@/lib/leads/lead-source'
+import { trackLead } from '@/lib/analytics/client'
 
 type Status = 'idle' | 'submitting' | 'sent' | 'error' | 'limited'
 
@@ -64,8 +65,10 @@ export function ChatCallbackForm({ onBack }: { onBack: () => void }) {
         source: collectLeadSource(),
       }),
     }).catch(() => null)
-    if (response?.ok) setStatus('sent')
-    else setStatus(response?.status === 429 ? 'limited' : 'error')
+    if (response?.ok) {
+      trackLead(response, 'callback')
+      setStatus('sent')
+    } else setStatus(response?.status === 429 ? 'limited' : 'error')
   }
 
   if (status === 'sent') {

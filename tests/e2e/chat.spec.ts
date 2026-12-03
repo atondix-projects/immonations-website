@@ -150,7 +150,7 @@ for (const locale of ['de', 'en'] as const) {
 test('assistant displays rate limit and permits a clean retry without duplicate user turns', async ({
   page,
 }) => {
-  await page.addInitScript(() => localStorage.setItem('immonation.consent.v1', 'necessary'))
+  await page.addInitScript(() => localStorage.setItem('immonation.consent.v2', 'necessary:no'))
   let calls = 0
   await page.route('**/api/chat', async (route) => {
     calls++
@@ -176,7 +176,7 @@ for (const reduced of [false, true]) {
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.emulateMedia({ reducedMotion: reduced ? 'reduce' : 'no-preference' })
-    await page.addInitScript(() => localStorage.setItem('immonation.consent.v1', 'necessary'))
+    await page.addInitScript(() => localStorage.setItem('immonation.consent.v2', 'necessary:no'))
     let release: () => void = () => {}
     const gate = new Promise<void>((resolve) => {
       release = resolve
@@ -235,7 +235,7 @@ for (const reduced of [false, true]) {
 test('callback request inside the assistant sends only the form, never the conversation', async ({
   page,
 }) => {
-  await page.addInitScript(() => localStorage.setItem('immonation.consent.v1', 'necessary'))
+  await page.addInitScript(() => localStorage.setItem('immonation.consent.v2', 'necessary:no'))
   await page.route('**/api/chat', (route) =>
     route.fulfill({ json: { ok: true, answer: 'Unser Team ruft gern zurück.', sources: [] } }),
   )

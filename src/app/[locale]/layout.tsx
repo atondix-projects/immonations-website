@@ -17,6 +17,8 @@ import { SiteHeader } from '@/components/site/site-header'
 import { MainNavStatic } from '@/components/site/main-nav-static'
 import { SiteFooter } from '@/components/site/site-footer'
 import { CookieNotice } from '@/components/site/consent/cookie-notice'
+import { Analytics } from '@/components/site/analytics'
+import { consentPrepaintScript } from '@/lib/consent/store'
 import { DesktopCornerDock } from '@/components/site/corner-dock/desktop-corner-dock'
 import { MobileDockGate } from '@/components/site/mobile-shell/mobile-dock-gate'
 import { SamePageScroll } from '@/components/site/same-page-scroll'
@@ -75,7 +77,9 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
   const messages = getClientMessages(await getMessages({ locale }))
-  const managed = (await getManagedState()).snapshot
+  const { snapshot: managed, preview } = await getManagedState()
+  const analyticsOrigin =
+    !preview && process.env.ANALYTICS_ENABLED === 'true' ? process.env.ANALYTICS_ORIGIN : undefined
   const clientContent = managed
     ? {
         collections: Object.fromEntries(
@@ -91,6 +95,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
+      data-analytics-origin={analyticsOrigin}
       data-scroll-behavior="smooth"
       className={`${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
@@ -110,13 +115,7 @@ export default async function LocaleLayout({
           type="font/woff2"
           crossOrigin="anonymous"
         />
-        <script
-          id="consent-prepaint"
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{var c=localStorage.getItem('immonation.consent.v1');if(c==='all'||c==='necessary')document.documentElement.setAttribute('data-consent-saved','')}catch(e){}",
-          }}
-        />
+        <script id="consent-prepaint" dangerouslySetInnerHTML={{ __html: consentPrepaintScript }} />
       </head>
       <body className="bg-background text-foreground flex min-h-full flex-col [&:has([data-mobile-menu])_[data-slot=sheet-overlay]]:backdrop-filter-none">
         <NextIntlClientProvider messages={messages}>
@@ -132,6 +131,7 @@ export default async function LocaleLayout({
             </ManagedAnchor>
             {/* Fixed UI must not wait for the long page body to finish parsing. */}
             <CookieNotice />
+            {analyticsOrigin && <Analytics />}
             <SamePageScroll />
             <SiteHeader navFallback={<MainNavStatic />} />
             <main
