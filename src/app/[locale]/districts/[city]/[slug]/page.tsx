@@ -170,13 +170,16 @@ export async function generateMetadata({
   const content = getDistrictContext(city, slug, locale)
   const routeRecord = getRouteById(`district:${city}:${slug}`)
   if (!routeRecord) notFound()
+  const noindex = isRouteNoindex(routeRecord, locale)
   return buildMetadata({
     locale,
     path: routeRecord.internal,
     localizedPaths: routeRecord.paths,
     title: content.title,
     description: content.description,
-    noindex: isRouteNoindex(routeRecord),
+    availableLocales:
+      routeRecord.indexableLocales && (noindex ? [locale] : routeRecord.indexableLocales),
+    noindex,
   })
 }
 

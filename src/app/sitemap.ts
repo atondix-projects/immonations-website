@@ -53,12 +53,14 @@ function allLocales(path: (locale: LocaleKey) => string): LocalizedPaths {
 function catalogEntries() {
   // No `lastModified`: the catalog carries no edit dates, and stamping every page with the
   // request time teaches crawlers to ignore lastmod for the whole sitemap.
-  return listIndexableRoutes().flatMap((routeRecord) =>
-    localizedEntries(routeRecord.paths, {
+  return listIndexableRoutes().flatMap((routeRecord) => {
+    const locales = routeRecord.indexableLocales ?? LOCALES
+    const paths = Object.fromEntries(locales.map((locale) => [locale, routeRecord.paths[locale]]))
+    return localizedEntries(paths, {
       changeFrequency: routeRecord.changefreq,
       priority: routeRecord.priority,
-    }),
-  )
+    })
+  })
 }
 
 async function postEntries() {

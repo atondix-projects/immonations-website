@@ -12,7 +12,7 @@ function publicUrl(locale: (typeof locales)[number], path: string) {
   return `/${locale}${path}`.replace(/\/$/, '') || `/${locale}`
 }
 
-test('every published catalog URL is canonical, indexable, bilingual and in the sitemap', async ({
+test('every published catalog URL is canonical and indexable with matching sitemap alternates', async ({
   request,
 }) => {
   test.setTimeout(180_000)
@@ -20,7 +20,7 @@ test('every published catalog URL is canonical, indexable, bilingual and in the 
   expect(sitemapResponse.ok()).toBe(true)
   const sitemap = await sitemapResponse.text()
   const checks = listIndexableRoutes().flatMap((routeRecord) =>
-    locales.map((locale) => ({ routeRecord, locale })),
+    (routeRecord.indexableLocales ?? locales).map((locale) => ({ routeRecord, locale })),
   )
 
   for (let offset = 0; offset < checks.length; offset += 12) {
@@ -51,10 +51,18 @@ test('every published catalog URL is canonical, indexable, bilingual and in the 
           renderedDocument.match(/<footer[^>]*data-site-footer/g),
           `${path} should have one global footer`,
         ).toHaveLength(1)
+        const counterpartIndexable =
+          !routeRecord.indexableLocales || routeRecord.indexableLocales.includes(counterpart)
         expect(
           html.includes(`hrefLang="${counterpart}" href="${SITE.url}${counterpartPath}"`),
-          `${path} should link to ${counterpart}`,
-        ).toBe(true)
+          `${path} should advertise only indexable translations`,
+        ).toBe(counterpartIndexable)
+        if (!counterpartIndexable) {
+          expect(sitemap).not.toContain(`${SITE.url}${counterpartPath}`)
+          const excluded = await request.get(counterpartPath)
+          expect(excluded.status()).toBe(200)
+          expect(await excluded.text()).toMatch(/<meta[^>]+name="robots"[^>]+noindex/i)
+        }
         expect(
           sitemap.includes(`${SITE.url}${path}`),
           `${path} should be represented in sitemap alternates`,
@@ -73,7 +81,7 @@ test('PDF-T-04 gives every indexable route a localized, unique meta description'
   for (const routeRecord of listIndexableRoutes()) {
     const localizedDescriptions: Partial<Record<(typeof locales)[number], string>> = {}
 
-    for (const locale of locales) {
+    for (const locale of routeRecord.indexableLocales ?? locales) {
       const path = publicUrl(locale, routeRecord.paths[locale])
       const response = await request.get(path)
       expect(response.status(), `${path} should resolve`).toBe(200)
@@ -92,10 +100,12 @@ test('PDF-T-04 gives every indexable route a localized, unique meta description'
       localizedDescriptions[locale] = description
     }
 
-    expect(
-      localizedDescriptions.de,
-      `${routeRecord.id} should not reuse German copy as its English description`,
-    ).not.toBe(localizedDescriptions.en)
+    if (localizedDescriptions.de && localizedDescriptions.en) {
+      expect(
+        localizedDescriptions.de,
+        `${routeRecord.id} should not reuse German copy as its English description`,
+      ).not.toBe(localizedDescriptions.en)
+    }
   }
 })
 
