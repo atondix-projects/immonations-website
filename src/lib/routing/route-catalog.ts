@@ -396,7 +396,7 @@ const LOCAL_SALE_ROUTES: RouteRecord[] = LOCAL_SALE_PAGES.map((page) =>
   ),
 )
 
-// These German district pages have local sales evidence from the Immonation price atlas.
+// These German district pages have local sales evidence or their own sourced valuation copy.
 const PUBLISHED_DISTRICTS_DE = new Set([
   'district:nuernberg:gleisshammer',
   'district:nuernberg:werderau',
@@ -407,6 +407,9 @@ const PUBLISHED_DISTRICTS_DE = new Set([
   'district:fuerth:suedstadt',
   'district:fuerth:altstadt',
   'district:fuerth:vach',
+  'district:nuernberg:boxdorf',
+  'district:nuernberg:st-jobst',
+  'district:schwabach:wolkersdorf',
 ])
 
 const DYNAMIC_ROUTES: RouteRecord[] = [

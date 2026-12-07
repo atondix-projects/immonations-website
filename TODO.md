@@ -630,9 +630,10 @@ person can close. Run `python scripts/content-governance-report.py` for the curr
     four trust figures and the two founder figures are `management` / `provisional`, expiring
     2027-04-30. `tests/contracts/provenance.test.ts` pins that.
 - [x] Validate local city/district content; noindex or consolidate thin/duplicated pages.
-  The 103 district pages were already `noindex` and stay so. The five city hub pages remain
-  indexed by decision — only their per-city context and focuses are hand-written, so they are
-  recorded as `provisional` under `locations:city-hubs` rather than pulled from the index.
+  The 103 district pages originally used `noindex`. Twelve German district pages were then
+  approved for indexing, nine with price-atlas figures and three with sourced valuation copy.
+  The five city hub pages remain indexed. Their hand-written local sections and focus areas
+  are recorded as `provisional` under `locations:city-hubs`.
   `isRouteNoindex()` is now the single path from the route catalog to the robots tag; the
   district route and the generic catalog route previously branched on different fields.
   - [x] **Write real local content** for the five city hubs (2026-09-23). Sections and FAQs are

@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation'
 import { DistrictBuyerProfiles } from '@/components/site/buyer-search/district-buyer-profiles'
 import { JsonLd } from '@/components/site/json-ld'
 import { CatalogPage } from '@/components/site/templates/catalog-page'
+import { DISTRICT_VALUATIONS } from '@/content/locations/district-valuations'
 import { routing } from '@/i18n/routing'
 import {
   DISTRICT_CITY_NAMES as CITY_NAMES,
@@ -24,6 +25,9 @@ function hasDistrict(city: CitySlug, slug: string) {
 }
 
 function getDistrictContext(city: CitySlug, slug: string, locale: 'de' | 'en') {
+  const valuation = DISTRICT_VALUATIONS[`${city}:${slug}`]
+  if (locale === 'de' && valuation) return valuation
+
   const districts = DISTRICTS[city] as readonly string[]
   const index = districts.indexOf(slug)
   const previous = districts[(index - 1 + districts.length) % districts.length]
@@ -228,7 +232,22 @@ export default async function DistrictPage({
         lede={content.lede}
         answer={content.answer}
         sections={content.sections}
-        extra={<DistrictBuyerProfiles locale={locale} city={city} slug={slug} />}
+        extra={
+          <>
+            {'source' in content && (
+              <p className="text-muted-foreground mx-auto max-w-[1240px] px-6 pb-12 text-sm lg:px-10">
+                Quelle{' '}
+                <a
+                  className="text-brand-700 underline underline-offset-4"
+                  href={content.source.url}
+                >
+                  {content.source.label}
+                </a>
+              </p>
+            )}
+            <DistrictBuyerProfiles locale={locale} city={city} slug={slug} />
+          </>
+        }
         faq={content.faq}
         cta={{
           title:
