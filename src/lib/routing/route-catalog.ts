@@ -18,6 +18,7 @@ export type RouteRecord = {
   phase: RoutePhase
   status: RouteStatus
   indexing: IndexingState
+  indexableLocales?: readonly CatalogLocale[]
   contentStatus: ContentStatus
   priority: number
   changefreq: 'weekly' | 'monthly' | 'yearly'
@@ -395,6 +396,19 @@ const LOCAL_SALE_ROUTES: RouteRecord[] = LOCAL_SALE_PAGES.map((page) =>
   ),
 )
 
+// These German district pages have local sales evidence from the Immonation price atlas.
+const PUBLISHED_DISTRICTS_DE = new Set([
+  'district:nuernberg:gleisshammer',
+  'district:nuernberg:werderau',
+  'district:nuernberg:hasenbuck',
+  'district:nuernberg:dutzendteich',
+  'district:nuernberg:schafhof',
+  'district:nuernberg:zerzabelshof',
+  'district:fuerth:suedstadt',
+  'district:fuerth:altstadt',
+  'district:fuerth:vach',
+])
+
 const DYNAMIC_ROUTES: RouteRecord[] = [
   ...PROPERTY_TYPES.map(([de, en]) =>
     dynamicRoute(`property-type:${de}`, '/sell/[slug]', { slug: de }, { en: { slug: en } }, 1, 0.8),
@@ -413,17 +427,21 @@ const DYNAMIC_ROUTES: RouteRecord[] = [
     dynamicRoute(`city:${city}`, '/locations/[slug]', { slug: city }, {}, 3, 0.8),
   ),
   ...Object.entries(DISTRICTS).flatMap(([city, districts]) =>
-    districts.map((slug) =>
-      dynamicRoute(
-        `district:${city}:${slug}`,
+    districts.map((slug) => {
+      const id = `district:${city}:${slug}`
+      const published = PUBLISHED_DISTRICTS_DE.has(id)
+      const record = dynamicRoute(
+        id,
         '/districts/[city]/[slug]',
         { city, slug },
         {},
         3,
         0.7,
-        'phased',
-      ),
-    ),
+        published ? 'published' : 'phased',
+      )
+      if (published) record.indexableLocales = ['de']
+      return record
+    }),
   ),
   ...TESTIMONIALS.map((slug) =>
     dynamicRoute(`testimonial:${slug}`, '/testimonials/[slug]', { slug }, {}, 4, 0.6),
@@ -537,11 +555,11 @@ export function getMovedSituationTarget(slug: string): keyof typeof PATHNAMES | 
     ?.target
 }
 
-export function listIndexableRoutes() {
+export function listIndexableRoutes(locale?: CatalogLocale) {
   return ROUTE_CATALOG.filter(
     (routeRecord) =>
       routeRecord.status === 'published' &&
-      routeRecord.indexing === 'index' &&
+      !isRouteNoindex(routeRecord, locale) &&
       !CANONICAL_TARGETS[routeRecord.id],
   )
 }
@@ -555,6 +573,14 @@ export function listIndexableRoutes() {
  * generic catalog-page route previously branched on different fields (`indexing` vs
  * `status`), which agreed only by accident of the data.
  */
-export function isRouteNoindex(routeRecord: Pick<RouteRecord, 'indexing'>) {
-  return routeRecord.indexing !== 'index'
+export function isRouteNoindex(
+  routeRecord: Pick<RouteRecord, 'indexing' | 'indexableLocales'>,
+  locale?: CatalogLocale,
+) {
+  return (
+    routeRecord.indexing !== 'index' ||
+    Boolean(
+      locale && routeRecord.indexableLocales && !routeRecord.indexableLocales.includes(locale),
+    )
+  )
 }

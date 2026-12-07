@@ -19,7 +19,7 @@ export default async function HtmlSitemapPage({ params }: { params: Promise<{ lo
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
 
-  const groups = groupBy(listIndexableRoutes(), (routeRecord) => routeRecord.phase)
+  const groups = groupBy(listIndexableRoutes(locale), (routeRecord) => routeRecord.phase)
   const labels =
     locale === 'de'
       ? {
