@@ -67,7 +67,7 @@ export const STATIC_ROUTES: StaticRouteDefinition[] = [
   route('careers', '/careers', 1, 'published', 0.5, 'monthly'),
   route('partners', '/partners', 1, 'published', 0.5, 'monthly'),
   route('contact', '/contact', 1, 'published', 0.7, 'yearly'),
-  route('imprint', '/imprint', 1, 'published', 0.3, 'yearly'),
+  route('imprint', '/imprint', 1, 'noindex', 0, 'yearly'),
   route('privacy', '/privacy', 1, 'published', 0.3, 'yearly'),
   route('terms', '/terms', 1, 'published', 0.3, 'yearly'),
   route('withdrawal', '/withdrawal', 1, 'published', 0.3, 'yearly'),

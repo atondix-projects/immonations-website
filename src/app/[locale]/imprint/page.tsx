@@ -3,8 +3,8 @@ import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
+import { getRouteById, isRouteNoindex } from '@/lib/routing/route-catalog'
 import { buildMetadata } from '@/lib/seo/metadata'
-import { localizePath } from '@/lib/seo/routes'
 import { LegalPage } from '@/components/site/templates/legal-page'
 
 export const dynamic = 'force-dynamic'
@@ -20,17 +20,18 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
+  const route = getRouteById('imprint')
+  if (!route) notFound()
   const t = await getTranslations({ locale, namespace: 'LegalImprint' })
 
   return buildMetadata({
     locale,
-    path: '/imprint',
+    path: route.internal,
     title: t('metadata.title'),
     description: t('metadata.description'),
-    localizedPaths: {
-      de: localizePath('/imprint', 'de'),
-      en: localizePath('/imprint', 'en'),
-    },
+    localizedPaths: route.paths,
+    noindex: isRouteNoindex(route, locale),
+    followLinks: true,
   })
 }
 

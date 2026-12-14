@@ -109,6 +109,26 @@ test('PDF-T-04 gives every indexable route a localized, unique meta description'
   }
 })
 
+test('both imprint pages are reachable through their local footer and excluded from search', async ({
+  request,
+}) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+
+  for (const [locale, path] of [
+    ['de', '/de/impressum'],
+    ['en', '/en/imprint'],
+  ] as const) {
+    const response = await request.get(path)
+    expect(response.status()).toBe(200)
+    expect(await response.text()).toMatch(/<meta name="robots" content="noindex, follow"/)
+    expect(sitemap).not.toContain(`${SITE.url}${path}`)
+
+    const home = await (await request.get(`/${locale}`)).text()
+    const footer = home.match(/<footer[^>]*data-site-footer[\s\S]*?<\/footer>/)?.[0]
+    expect(footer).toContain(`href="${path}"`)
+  }
+})
+
 test('reserved, noindex, and unknown dynamic routes obey publication rules', async ({
   request,
 }) => {
