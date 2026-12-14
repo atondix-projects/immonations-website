@@ -1,4 +1,5 @@
 import type { CatalogSection } from '@/components/site/templates/catalog-page'
+import { REFERENCE_STORIES_ANCHOR } from '@/lib/content/reference-stories'
 
 type DistrictValuation = {
   title: string
@@ -84,6 +85,67 @@ export const DISTRICT_VALUATIONS: Readonly<Record<string, DistrictValuation>> = 
         question: 'Gibt es eigene Preiswerte für St. Jobst im Preisatlas?',
         answer:
           'Im Immonation-Preisatlas gibt es für St. Jobst keine eigene Preisspanne. Wir wählen für Ihre Wohnung passende Vergleichsobjekte anhand von Lage, Gebäude und Ausstattung.',
+      },
+    ],
+  },
+  'nuernberg:st-johannis': {
+    title: 'Immobilienpreise in Nürnberg-St. Johannis',
+    description:
+      'Quadratmeterpreise für Wohnungen und Häuser in St. Johannis, ein dokumentierter Altbauverkauf und Hinweise zur Bewertung Ihrer Eigentumswohnung.',
+    lede: 'Rund 98 Prozent der Wohnungen im statistischen Bezirk St. Johannis lagen Ende 2024 in Gebäuden mit drei oder mehr Wohnungen. Wenn Sie eine Eigentumswohnung verkaufen, beeinflussen auch der Zustand des Hauses und geplante Arbeiten der Eigentümergemeinschaft den Preis.',
+    answer:
+      'Der Immonation-Preisatlas zeigt getrennte Preisspannen für Eigentumswohnungen und Häuser in St. Johannis. Für eine konkrete Wohnung kommt es unter anderem auf Etage, Ausrichtung, Zustand und die absehbaren Kosten im Gebäude an.',
+    source: {
+      label: 'Stadt Nürnberg, Bezirksdatenblatt St. Johannis 2024',
+      url: 'https://www.nuernberg.de/imperia/md/statistik/dokumente/bezirksdatenblatt/nbg/2024/07-st-johannis.pdf',
+    },
+    sections: [
+      {
+        title: 'Eine Altbauwohnung einordnen',
+        text: 'Gut ein Drittel der Wohnungen im statistischen Bezirk liegt laut Stadt in Gebäuden aus der Zeit bis 1948. Beim Vergleich zweier Altbauwohnungen hilft es, die Sanierung der Wohnung vom Zustand des gesamten Hauses zu trennen. Prüfen Sie etwa, welche Arbeiten an Fenstern, Leitungen und Heizung dokumentiert sind.',
+      },
+      {
+        title: 'Verkaufsbeispiel aus St. Johannis',
+        text: 'Immonation hat eine sanierte, denkmalgeschützte Altbauwohnung mit 87 m² in St. Johannis vermittelt. Die Kundengeschichte zeigt, wie wir die Sanierung und den Charakter der Wohnung in der Vermarktung dargestellt haben.',
+        href: { pathname: '/references', hash: REFERENCE_STORIES_ANCHOR },
+      },
+    ],
+    faq: [
+      {
+        question: 'Welche Unterlagen helfen beim Verkauf einer Eigentumswohnung in St. Johannis?',
+        answer:
+          'Für eine erste Einordnung helfen Grundriss, Wohnflächenberechnung, Teilungserklärung sowie Wirtschaftsplan und Beschlusssammlung der Eigentümergemeinschaft. Für eine sanierte Wohnung sind auch Rechnungen oder Nachweise über größere Arbeiten hilfreich.',
+      },
+    ],
+  },
+  'zirndorf:weiherhof': {
+    title: 'Immobilienpreise in Zirndorf-Weiherhof',
+    description:
+      'Quadratmeterpreise für Häuser und Wohnungen in Weiherhof, eine lokale Verkaufsreferenz und Hinweise zur Bewertung von Garten, Terrasse und Grundstück.',
+    lede: 'Die Stadt Zirndorf beschreibt, wie Weiherhof durch den Bau von Reihenhäusern und freistehenden Häusern gewachsen ist. Für einen Verkauf lohnt es sich, die passende Objektart zuerst einzugrenzen. Der Preisatlas weist Häuser und Eigentumswohnungen in Weiherhof getrennt aus.',
+    answer:
+      'Bei Häusern vergleichen wir unter anderem Grundstück, Haustyp und Zustand. Bei Gartenwohnungen prüfen wir zusätzlich, wie der Außenbereich erreichbar und nutzbar ist und welche Rechte sich aus den Unterlagen der Eigentümergemeinschaft ergeben.',
+    source: {
+      label: 'Stadt Zirndorf, Ortsteil Weiherhof',
+      url: 'https://www.zirndorf.de/unsere-stadt/stadtteile',
+    },
+    sections: [
+      {
+        title: 'Ein Reihenhaus in Weiherhof verkaufen',
+        text: 'Bei ähnlicher Wohnfläche können sich Reihenmittel- und Reihenendhäuser beispielsweise durch den Gartenzugang, die Belichtung und den Grundstückszuschnitt unterscheiden. Ein Lageplan und eine Aufstellung der Modernisierungen helfen, geeignete Vergleichsobjekte zu finden.',
+      },
+      {
+        title: 'Verkaufsbeispiel einer Gartenwohnung in Weiherhof',
+        text: 'Bei einer vermittelten Gartenwohnung in Weiherhof standen Terrasse und privater Außenbereich im Mittelpunkt. Die Referenz zeigt, wie Immonation den Übergang von der Wohnung in den Garten bei der Präsentation sichtbar gemacht hat.',
+        href: { pathname: '/references/[slug]', params: { slug: 'zirndorf-gartenwohnung' } },
+      },
+    ],
+    faq: [
+      {
+        question:
+          'Was sollte ich bei einer Wohnung mit Garten in Weiherhof vor dem Verkauf klären?',
+        answer:
+          'Prüfen Sie, wie Terrasse und Garten in der Teilungserklärung und im Aufteilungsplan beschrieben sind. Halten Sie auch Wohnflächenberechnung, Hausgeld und aktuelle Unterlagen der Eigentümergemeinschaft bereit.',
       },
     ],
   },

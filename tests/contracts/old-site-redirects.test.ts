@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { LOCAL_SALE_PAGES, PUBLISHED_LOCAL_SALES } from '@/content/local-sales'
 import { getRouteByPath, listIndexableRoutes } from '@/lib/routing/route-catalog'
 import nextConfig from '../../next.config'
 
@@ -22,9 +23,11 @@ const OLD_SITE_ROWS = readMapping().filter(
 
 describe('old-site redirects contract', async () => {
   const redirects = (await nextConfig.redirects?.()) ?? []
+  const localSaleSources = new Set(LOCAL_SALE_PAGES.map(({ slugs }) => `/${slugs.de}`))
   const oldSiteRedirects = redirects.filter(
     (entry) =>
       !entry.has?.some((condition) => condition.type === 'host') &&
+      !localSaleSources.has(entry.source) &&
       !/^\/(de|en)\//.test(entry.source),
   )
   const indexableIds = new Set(listIndexableRoutes().map((route) => route.id))
@@ -49,6 +52,19 @@ describe('old-site redirects contract', async () => {
         `${row.source} is ${row.status}`,
       ).not.toContain(row.source)
     }
+  })
+
+  it('permanently redirects exactly the published German seller aliases', () => {
+    const sellerAliases = redirects.filter(
+      (entry) => !entry.has && localSaleSources.has(entry.source),
+    )
+    expect(sellerAliases).toEqual(
+      LOCAL_SALE_PAGES.filter(({ id }) => PUBLISHED_LOCAL_SALES.includes(id)).map(({ slugs }) => ({
+        source: `/${slugs.de}`,
+        destination: `/de/${slugs.de}`,
+        statusCode: 301,
+      })),
+    )
   })
 
   it('only redirects old addresses that the list documents', () => {

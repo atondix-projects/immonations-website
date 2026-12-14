@@ -452,6 +452,7 @@
     "directions": {
       "eyebrow": "Directions",
       "title": "How to reach us",
+      "localAreaLink": "Real estate agent in Zirndorf",
       "intro": "Zirndorf sits just west of Fürth with good connections in every direction. By car, on the Rangaubahn regional line, or by bike, you reach us quickly from across the Nuremberg metropolitan region.",
       "modes": [
         {
@@ -4583,6 +4584,7 @@
     "serviceType": "Property sale and valuation",
     "contentEyebrow": "Locally informed",
     "contentTitle": "Selling property in {city}",
+    "nurembergPriceGuide": "Nuremberg property prices in 2026",
     "faqTitle": "Property questions for {city}",
     "references": {
       "eyebrow": "Local sales references",

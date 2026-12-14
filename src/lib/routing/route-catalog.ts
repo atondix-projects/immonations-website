@@ -1,9 +1,11 @@
 import { PATHNAMES } from '@/i18n/pathnames'
-import { LOCAL_SALE_PAGES, type LocalSalePage } from '@/content/local-sales'
+import { LOCAL_SALE_PAGES, PUBLISHED_LOCAL_SALES } from '@/content/local-sales'
 import { JOBS } from '@/lib/content/jobs'
 import { THANK_YOU_KIND_KEYS, THANK_YOU_KINDS } from '@/lib/forms/thank-you-kinds'
 import { REFERENCE_IDS } from '@/lib/content/reference-ids'
 import { REFERENCES_WITHOUT_CASE_TEXT } from '@/lib/content/reference-indexing'
+
+export { PUBLISHED_LOCAL_SALES } from '@/content/local-sales'
 
 export type CatalogLocale = 'de' | 'en'
 type RoutePhase = 1 | 2 | 3 | 4
@@ -355,33 +357,6 @@ function staticRecord(definition: StaticRouteDefinition): RouteRecord {
   }
 }
 
-/**
- * Lokale Verkaufsseiten, die freigegeben sind. Alle übrigen bleiben `phased` (noindex, nicht
- * in der Sitemap). `tests/contracts/local-sales.test.ts` lässt nur Seiten zu, die die
- * Veröffentlichungsschranke in `localSaleReadiness` bestehen.
- */
-export const PUBLISHED_LOCAL_SALES: readonly LocalSalePage['id'][] = [
-  // Freigegeben 2026-09-22 (Texte geprüft). Grundstück Forchheim folgt 2026-11-17 mit der
-  // Bodenrichtwertliste des Gutachterausschusses Landkreis Forchheim (Stichtag 01.01.2026).
-  'house-nuernberg',
-  'apartment-nuernberg',
-  'land-nuernberg',
-  'house-fuerth',
-  'apartment-fuerth',
-  'land-fuerth',
-  'house-erlangen',
-  'apartment-erlangen',
-  'land-erlangen',
-  'house-zirndorf',
-  'apartment-zirndorf',
-  'land-zirndorf',
-  'house-forchheim',
-  'apartment-forchheim',
-  'land-forchheim',
-  'house-schwabach',
-  'apartment-schwabach',
-]
-
 /** Lokale Verkaufsseiten als feste Einträge — ihre Pfade stehen einzeln in `PATHNAMES`. */
 const LOCAL_SALE_ROUTES: RouteRecord[] = LOCAL_SALE_PAGES.map((page) =>
   staticRecord(
@@ -409,6 +384,8 @@ const PUBLISHED_DISTRICTS_DE = new Set([
   'district:fuerth:vach',
   'district:nuernberg:boxdorf',
   'district:nuernberg:st-jobst',
+  'district:nuernberg:st-johannis',
+  'district:zirndorf:weiherhof',
   'district:schwabach:wolkersdorf',
 ])
 

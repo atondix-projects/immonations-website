@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
+import { LOCAL_SALE_PAGES, PUBLISHED_LOCAL_SALES } from './src/content/local-sales'
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 const PREVIEW_HOST = { type: 'host', value: 'immonationgmbh\\.sites\\.atondix\\.de' } as const
@@ -174,6 +175,13 @@ const nextConfig: NextConfig = {
       },
       ...[
         ...MOVED_PAGES,
+        // Unprefixed German seller URLs should resolve to their published canonical pages.
+        ...LOCAL_SALE_PAGES.filter(({ id }) => PUBLISHED_LOCAL_SALES.includes(id)).map(
+          ({ slugs }) => ({
+            source: `/${slugs.de}`,
+            destination: `/de/${slugs.de}`,
+          }),
+        ),
         ...OLD_SITE_PAGES,
         ...REQUESTED_SHORTCUTS,
         ...REQUESTED_SHORTCUTS.map(({ source, destination }) => ({

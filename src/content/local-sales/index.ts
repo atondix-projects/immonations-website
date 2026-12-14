@@ -85,6 +85,33 @@ export const LOCAL_SALE_PAGES: readonly LocalSalePage[] = LOCAL_SALE_CITIES.flat
 )
 
 /**
+ * Lokale Verkaufsseiten, die freigegeben sind. Alle übrigen bleiben `phased` (noindex, nicht
+ * in der Sitemap). `tests/contracts/local-sales.test.ts` lässt nur Seiten zu, die die
+ * Veröffentlichungsschranke in `localSaleReadiness` bestehen.
+ */
+export const PUBLISHED_LOCAL_SALES: readonly LocalSalePage['id'][] = [
+  // Freigegeben 2026-09-22 (Texte geprüft). Grundstück Forchheim folgt 2026-11-17 mit der
+  // Bodenrichtwertliste des Gutachterausschusses Landkreis Forchheim (Stichtag 01.01.2026).
+  'house-nuernberg',
+  'apartment-nuernberg',
+  'land-nuernberg',
+  'house-fuerth',
+  'apartment-fuerth',
+  'land-fuerth',
+  'house-erlangen',
+  'apartment-erlangen',
+  'land-erlangen',
+  'house-zirndorf',
+  'apartment-zirndorf',
+  'land-zirndorf',
+  'house-forchheim',
+  'apartment-forchheim',
+  'land-forchheim',
+  'house-schwabach',
+  'apartment-schwabach',
+]
+
+/**
  * Seite zum Routenparameter. next-intl schreibt `/en/sell-house-nuremberg` intern auf den
  * Schlüssel `/haus-verkaufen-nuernberg` um, deshalb ist der Parameter in beiden Sprachen der
  * deutsche Slug.

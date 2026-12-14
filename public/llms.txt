@@ -20,6 +20,9 @@
 - [Immobilienpreise und Trends](https://www.immonationgmbh.de/de/marktdaten) · [Property prices and trends](https://www.immonationgmbh.de/en/market-data)
 - [Immobilienmarkt Übersicht](https://www.immonationgmbh.de/de/markt) · [Property market overview](https://www.immonationgmbh.de/en/property-market)
 - [Städte und Stadtteile](https://www.immonationgmbh.de/de/staedte) · [Cities and districts](https://www.immonationgmbh.de/en/cities)
+- [Immobilienmakler in Zirndorf](https://www.immonationgmbh.de/de/stadt/zirndorf) · [Real estate agent in Zirndorf](https://www.immonationgmbh.de/en/city/zirndorf)
+- [Immobilienpreise in Zirndorf-Weiherhof](https://www.immonationgmbh.de/de/stadtteil/zirndorf/weiherhof)
+- [Immobilienpreise in Nürnberg-St. Johannis](https://www.immonationgmbh.de/de/stadtteil/nuernberg/st-johannis)
 - [Bodenrichtwert](https://www.immonationgmbh.de/de/bodenrichtwert) · [Standard land value](https://www.immonationgmbh.de/en/land-value)
 - [Ratgeber und News](https://www.immonationgmbh.de/de/news) · [Guides and news](https://www.immonationgmbh.de/en/news)
 - [Downloads](https://www.immonationgmbh.de/de/downloads) · [Downloads EN](https://www.immonationgmbh.de/en/downloads)
@@ -108,7 +111,7 @@
 
 Der Referenz-Hub umfasst 31 archivierte Referenzobjekte aus 13 Orten. Jede Referenz ist nach Stadt, Objektart und Merkmal eingeordnet und besitzt drei optimierte Bilder, bilinguale Detailinhalte sowie eine getrennte Kennzeichnung gegenüber aktuellen Angeboten. Exakte Straßenadressen, nicht freigegebene Kennzahlen und ungeklärte Ergebnisvarianten werden nicht veröffentlicht.
 
-`/seo` ist nicht indexierbar. Die 103 Stadtteilpfade sind technisch vorbereitet, bleiben aber bis zur Prüfung individueller lokaler Fakten auf `noindex` und außerhalb der Sitemaps. Alle veröffentlichten Seiten besitzen kanonische URLs, reziproke Sprachalternativen und strukturierte Daten.
+`/seo` ist nicht indexierbar. Die Sitemap führt die freigegebenen deutschen Stadtteilseiten. Weitere Stadtteilseiten und ihre englischen Fassungen stehen auf `noindex`. Indexierbare Seiten haben kanonische URLs und strukturierte Daten. Wenn beide Sprachfassungen indexierbar sind, verweisen sie gegenseitig aufeinander.
 
 ## Auszeichnungen
 
