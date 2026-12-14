@@ -110,6 +110,10 @@ const nextConfig: NextConfig = {
   // Caddy skips responses that are already encoded. Merge only after the edge encodes —
   // otherwise text responses go out uncompressed (runbook § 2).
   compress: false,
+  // Ships ES2022 class static blocks; webpack leaves node_modules syntax alone unless listed
+  // here. Unlowered, they break parsing on iOS < 16.4 and the site never hydrates there
+  // (`browserslist` in package.json sets the target).
+  transpilePackages: ['intl-messageformat'],
   // Das Verkaufshandbuch hängt an der Handbuch-Bestätigung und liegt bewusst nicht in public/.
   outputFileTracingIncludes: {
     '/*': ['./content/blog/**/*'],
