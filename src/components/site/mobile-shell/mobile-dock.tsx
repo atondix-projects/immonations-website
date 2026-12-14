@@ -54,7 +54,8 @@ const BUBBLE = cn(
  *
  * - The booking pill ("Erstgespräch buchen") appears once the first screen and the hero's own
  *   CTA have scrolled away, ducks out while the visitor scrolls down and returns on the way
- *   up. It never shows on pages that are themselves the booking or an equivalent form.
+ *   up. It never shows on pages that are themselves the booking or an equivalent form, nor
+ *   while any page form is on screen — a tap meant for a field would navigate away.
  * - The help button fans out what the desktop dock offers on touch: Immo-KI, the website
  *   tour (on the assistant's start screen), plus call and back to top.
  *
@@ -110,6 +111,14 @@ export function MobileDock() {
     return () => window.removeEventListener(OPEN_CHAT_EVENT, onOpenChat)
   }, [])
 
+  // A submit scrolling into the corner closes an open fan-out, which would lie over it.
+  // Adjusted while rendering (not in an effect), so the menu never paints over the submit.
+  const [lastOverAction, setLastOverAction] = useState(scroll.overAction)
+  if (scroll.overAction !== lastOverAction) {
+    setLastOverAction(scroll.overAction)
+    if (scroll.overAction) setMenuPath(null)
+  }
+
   // An open fan-out closes on a tap elsewhere or Escape, like any popover.
   useEffect(() => {
     if (!menuOpen) return
@@ -143,6 +152,7 @@ export function MobileDock() {
     scroll.pastHero &&
     !scroll.scrollingDown &&
     !menuOpen &&
+    !scroll.formInView &&
     !PILL_SUPPRESSED.has(pathname)
   const itemState = menuOpen && !dockHidden ? ITEM_SHOWN : ITEM_HIDDEN
 

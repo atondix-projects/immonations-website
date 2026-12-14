@@ -4,12 +4,14 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
+import { useIsHydrated } from '@/components/site/consent/use-consent'
 import { useRouter } from '@/i18n/navigation'
 import { thankYouHref } from '@/lib/forms/thank-you-kinds'
 import { useSpamGuard } from '@/lib/forms/use-spam-guard'
 import { collectLeadSource } from '@/lib/leads/lead-source'
 import { trackLead } from '@/lib/analytics/client'
 import { cn } from '@/lib/utils'
+import { clearDraft, readDraft, writeDraft } from '@/lib/valuation/draft'
 import { resolveLocation } from '@/lib/valuation/location'
 import { propertyHighlights } from '@/lib/valuation/highlights'
 import { readSeed } from '@/lib/valuation/seed'
@@ -59,20 +61,58 @@ function focusField(form: HTMLFormElement | null, fieldId: string) {
     null
   if (!target) return
   target.focus({ preventScroll: true })
-  target.scrollIntoView({ block: 'center', behavior: 'smooth' })
+  // Eine Kachel- oder Chipgruppe: das 1-px-Radio zu zentrieren ließe die Fehlermeldung unten
+  // am Rand stehen — die ganze Gruppe kommt ins Bild.
+  const isChoice = target instanceof HTMLInputElement && target.type === 'radio'
+  const scrollTarget = (isChoice && target.closest('fieldset')) || target
+  scrollTarget.scrollIntoView({ block: 'center', behavior: 'smooth' })
 }
 
-/** Holt das Spam-Token und sendet — wirft nie, `null` heißt: nicht angekommen. */
-async function sendValuation(body: () => Promise<Record<string, unknown>>) {
+/**
+ * Eine hängende Mobilverbindung (WLAN→LTE) hielte den Button sonst eine Minute und länger
+ * auf „wird gesendet“. Nicht `AbortSignal.timeout`: erst ab iOS 16.
+ */
+const SUBMIT_TIMEOUT_MS = 20_000
+
+/**
+ * Sendet die Anfrage — wirft nie, `null` heißt: nicht angekommen. Ohne Spam-Token geht gar
+ * nichts raus: der Server lehnte sicher ab, und der Versuch zählte gegen sein Limit.
+ */
+async function sendValuation(
+  altcha: Promise<unknown>,
+  body: (altcha: unknown) => Record<string, unknown>,
+) {
+  const controller = new AbortController()
+  let timer: ReturnType<typeof setTimeout> | undefined
   try {
+    const token = await altcha
+    if (!token) return null
+    const payload = JSON.stringify(body(token))
+    timer = setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS)
     return await fetch('/api/valuation', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(await body()),
+      body: payload,
+      signal: controller.signal,
     })
   } catch {
     return null
+  } finally {
+    clearTimeout(timer)
   }
+}
+
+/** Der späteste Schritt, dessen Vorgänger alle gültig sind — ein Zwischenstand springt nie weiter. */
+function reachableStep(
+  step: number,
+  propertyType: PropertyTypeId | null,
+  answers: Answers,
+): number {
+  for (let index = 0; index < step; index += 1) {
+    const id = WIZARD_STEP_IDS[index]
+    if (!id || hasErrors(validateStep(id, propertyType, answers))) return index
+  }
+  return step
 }
 
 export function ValuationWizard() {
@@ -81,6 +121,8 @@ export function ValuationWizard() {
   const router = useRouter()
   const spamGuard = useSpamGuard()
   const searchParams = useSearchParams()
+  // Vor der Hydration würde ein Tap das Formular nativ (GET) absenden und alles verwerfen.
+  const isHydrated = useIsHydrated()
 
   // Vorbelegung aus dem Preisatlas — ungeprüfte Eingabe, `readSeed` filtert.
   const [seed] = useState(() => readSeed(searchParams))
@@ -94,6 +136,8 @@ export function ValuationWizard() {
   const headingRef = useRef<HTMLHeadingElement>(null)
   const formRef = useRef<HTMLFormElement>(null)
   const hasMounted = useRef(false)
+  const skipStepFocus = useRef(false)
+  const draftRestored = useRef(false)
 
   const stepId = WIZARD_STEP_IDS[step] ?? 'location'
   const stepFields = useMemo(
@@ -105,10 +149,44 @@ export function ValuationWizard() {
     [propertyType, answers],
   )
 
-  // Fokus beim Schrittwechsel auf die Überschrift — sonst bleibt er am Button.
+  // Zwischenstand nach Wischgeste/Zurück wiederherstellen. Eine Vorbelegung aus dem
+  // Preisatlas ist ein neuer Anlauf und gewinnt — danach verschwindet sie aus der URL, sonst
+  // gewönne sie nach jedem Zurück erneut und der Fortschritt wäre weg.
+  useEffect(() => {
+    if (draftRestored.current) return
+    draftRestored.current = true
+    const hasSeed = seed.propertyType !== null || Object.keys(seed.answers).length > 0
+    if (hasSeed) {
+      window.history.replaceState(null, '', window.location.pathname)
+      return
+    }
+    const draft = readDraft(RESULT_STEP)
+    if (!draft) return
+    // Schon vor der Hydration eine andere Stadt gewählt: ein neuer Anlauf, kein Zurück.
+    const liveCity = formRef.current?.querySelector<HTMLSelectElement>('#vw-atlasCity')?.value
+    if (liveCity && liveCity !== draft.answers.atlasCity) return
+    const restoredStep = reachableStep(draft.step, draft.propertyType, draft.answers)
+    // Ohne Seed beginnt die Strecke bei 0; nur ein echter Sprung löst den Fokus-Effekt aus.
+    if (restoredStep > 0) skipStepFocus.current = true
+    // sessionStorage gibt es erst im Browser: ein Initialwert daraus bräche die Hydration.
+    setPropertyType(draft.propertyType)
+    setAnswers(draft.answers)
+    setStep(restoredStep)
+  }, [seed])
+
+  useEffect(() => {
+    if (draftRestored.current) writeDraft({ step, propertyType, answers })
+  }, [step, propertyType, answers])
+
+  // Fokus beim Schrittwechsel auf die Überschrift — sonst bleibt er am Button. Nicht beim
+  // ersten Rendern und nicht beim Wiederherstellen: da hat niemand „Weiter“ gedrückt.
   useEffect(() => {
     if (!hasMounted.current) {
       hasMounted.current = true
+      return
+    }
+    if (skipStepFocus.current) {
+      skipStepFocus.current = false
       return
     }
     headingRef.current?.focus({ preventScroll: true })
@@ -155,13 +233,13 @@ export function ValuationWizard() {
     if (!propertyType || submittingRef.current) return
     submittingRef.current = true
     setSubmissionStatus('submitting')
-    const response = await sendValuation(async () => ({
+    const response = await sendValuation(spamGuard.token(), (altcha) => ({
       locale,
       propertyType,
       answers,
       source: collectLeadSource(),
       website: '',
-      altcha: await spamGuard.token(),
+      altcha,
     }))
     submittingRef.current = false
     if (!response?.ok) {
@@ -169,6 +247,7 @@ export function ValuationWizard() {
       return
     }
     // Der Button bleibt bis zur Navigation gesperrt — kein Doppel-Lead.
+    clearDraft()
     trackLead(response, 'valuation')
     router.push(thankYouHref('valuation', locale))
   }
@@ -303,14 +382,14 @@ export function ValuationWizard() {
           type="button"
           onClick={goBack}
           disabled={step === 0}
-          className="inline-flex min-h-11 items-center gap-2 self-start px-2 text-sm font-semibold text-neutral-700 disabled:pointer-events-none disabled:opacity-0 max-sm:disabled:hidden"
+          className="inline-flex min-h-11 items-center gap-2 px-2 text-sm font-semibold text-neutral-700 disabled:pointer-events-none disabled:opacity-0 max-sm:self-start max-sm:disabled:hidden"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           {t('back')}
         </button>
         <button
           type="submit"
-          disabled={submissionStatus === 'submitting'}
+          disabled={!isHydrated || submissionStatus === 'submitting'}
           className="bg-brand-700 hover:bg-brand-800 inline-flex min-h-12 items-center justify-between gap-3 px-6 text-left text-sm font-semibold text-white transition-colors active:translate-y-px disabled:cursor-wait disabled:opacity-70 max-sm:w-full"
         >
           {submissionStatus === 'submitting'

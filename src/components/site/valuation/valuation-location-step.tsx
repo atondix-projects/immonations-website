@@ -1,6 +1,6 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { fieldsForStep } from '@/lib/valuation/steps'
 import { OTHER_CITY, listAtlasCities, listDistricts } from '@/lib/valuation/location'
@@ -32,11 +32,26 @@ export function ValuationLocationStep({ answers, errors, onChange }: Props) {
   const isOther = city === OTHER_CITY
   const districts = listDistricts(city)
   const otherFields = fieldsForStep('location', null, answers)
+  const citySelect = useRef<HTMLSelectElement>(null)
+  const districtSelect = useRef<HTMLSelectElement>(null)
+
+  // Wer bei direktem Aufruf schon vor der Hydration eine Stadt wählt, sieht sie zwar im
+  // Feld, React kennt sie aber nicht — beim nächsten Rendern spränge sie zurück.
+  useEffect(() => {
+    const pickedCity = citySelect.current?.value ?? ''
+    if (!pickedCity || pickedCity === city) return
+    onChange('atlasCity', pickedCity)
+    const pickedDistrict = districtSelect.current?.value ?? ''
+    if (listDistricts(pickedCity).includes(pickedDistrict)) onChange('district', pickedDistrict)
+    // Nur beim Mount: danach ist das Feld gesteuert.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   return (
     <div className="grid gap-6 sm:grid-cols-2">
       <SelectField id="vw-atlasCity" label={t('location.city')} error={errors.atlasCity}>
         <select
+          ref={citySelect}
           id="vw-atlasCity"
           value={city}
           aria-invalid={errors.atlasCity ? true : undefined}
@@ -60,6 +75,7 @@ export function ValuationLocationStep({ answers, errors, onChange }: Props) {
       {isOther ? null : (
         <SelectField id="vw-district" label={t('location.district')} error={errors.district}>
           <select
+            ref={districtSelect}
             id="vw-district"
             value={textAnswer(answers, 'district')}
             disabled={!city}

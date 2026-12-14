@@ -10,10 +10,11 @@ import {
 } from '@/lib/consent/store'
 import { useConsentChoice, useIsHydrated } from '@/components/site/consent/use-consent'
 
+// Until hydration the buttons cannot act yet: show it, so an early tap is not a silent no-op.
 const primary =
-  'bg-brand-700 hover:bg-brand-800 min-h-11 flex-1 px-3 text-sm font-semibold text-white'
+  'bg-brand-700 hover:bg-brand-800 min-h-11 flex-1 px-3 text-sm font-semibold text-white disabled:cursor-wait disabled:opacity-60'
 const secondary =
-  'border-border min-h-11 flex-1 border px-3 text-sm font-semibold hover:bg-neutral-50'
+  'border-border min-h-11 flex-1 border px-3 text-sm font-semibold hover:bg-neutral-50 disabled:cursor-wait disabled:opacity-60'
 
 export function CookieNotice() {
   const t = useTranslations('CookieConsent')
@@ -144,7 +145,7 @@ export function CookieNotice() {
           <button
             type="button"
             disabled={!isHydrated}
-            className="mt-1 min-h-11 text-sm font-semibold underline underline-offset-4"
+            className="mt-1 min-h-11 text-sm font-semibold underline underline-offset-4 disabled:cursor-wait disabled:opacity-60"
             onClick={(event) => {
               opener.current = event.currentTarget
               setSettings({ media: media === 'all', statistics: false })

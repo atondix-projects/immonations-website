@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { pageFormInView } from '@/lib/form-in-view'
 
 /** Share of the viewport height to scroll before the booking pill may appear (hero CTA gone). */
 const PAST_HERO_RATIO = 0.6
@@ -32,6 +33,8 @@ export type DockScroll = {
   atFooter: boolean
   /** A primary action (submit button, hero CTA) reaches into the dock's corner. */
   overAction: boolean
+  /** A page form is on screen: the booking pill would lie over its fields. */
+  formInView: boolean
 }
 
 const INITIAL: DockScroll = {
@@ -40,6 +43,7 @@ const INITIAL: DockScroll = {
   canScrollUp: false,
   atFooter: false,
   overAction: false,
+  formInView: false,
 }
 
 /** True when a visible primary action overlaps the bottom-right corner the dock occupies. */
@@ -81,13 +85,15 @@ export function useDockScroll(): DockScroll {
       const pastHero = y > window.innerHeight * PAST_HERO_RATIO
       const canScrollUp = y > BACK_TO_TOP_MIN
       const overAction = actionInCorner()
+      const formInView = pageFormInView()
       setState((current) =>
         current.pastHero === pastHero &&
         current.scrollingDown === down &&
         current.canScrollUp === canScrollUp &&
-        current.overAction === overAction
+        current.overAction === overAction &&
+        current.formInView === formInView
           ? current
-          : { ...current, pastHero, scrollingDown: down, canScrollUp, overAction },
+          : { ...current, pastHero, scrollingDown: down, canScrollUp, overAction, formInView },
       )
     }
     read()
