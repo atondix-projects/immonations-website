@@ -137,7 +137,13 @@ export function ValuationField({ field, value, error, onChange }: ValuationField
                   onChange={() => onChange(option)}
                   className="peer sr-only"
                 />
-                <span className={cn(CHIP_CLASS, selected ? CHIP_SELECTED : CHIP_IDLE)}>
+                <span
+                  className={cn(
+                    CHIP_CLASS,
+                    selected ? CHIP_SELECTED : CHIP_IDLE,
+                    !selected && error && 'border-destructive',
+                  )}
+                >
                   {t(`options.${field.optionSet}.${option}`)}
                 </span>
               </label>

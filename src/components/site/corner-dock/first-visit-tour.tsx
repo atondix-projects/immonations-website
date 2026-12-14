@@ -28,6 +28,7 @@ import {
   writeOfferRecord,
   writeOfferSession,
 } from '@/lib/site-tour/offer-policy'
+import { pageFormInView } from '@/lib/form-in-view'
 import { cn } from '@/lib/utils'
 import { TourVideo } from './tour-video'
 
@@ -62,11 +63,16 @@ function readSessionStart() {
   return now
 }
 
-/** Never interrupt someone who is typing, chatting or watching something. */
+/**
+ * Never interrupt someone who is typing, chatting, watching something or filling in a form.
+ * A form on screen counts even without focus: between wizard steps the focus sits on the
+ * step heading, and the card would open over the next step's choices.
+ */
 function isVisitorBusy() {
   const active = document.activeElement
   if (active instanceof HTMLElement && active.closest('input, textarea, select, [contenteditable]'))
     return true
+  if (pageFormInView()) return true
   return Boolean(document.querySelector('dialog[open]'))
 }
 
@@ -120,7 +126,21 @@ export function FirstVisitTour({
     if (changed && !openRef.current) countEvents(1)
   }, [pathname, updateSignals])
 
+  /**
+   * An open card steps aside when the visitor scrolls back to a form: it sits where the
+   * form's fields and submit are, and would take their taps. Not a dismissal — it does not
+   * count towards the block. Left open while the visitor is using the card itself.
+   */
+  const stepAsideForForm = useCallback(() => {
+    if (!openRef.current || !pageFormInView()) return
+    const card = document.getElementById(cardId)
+    if (card?.contains(document.activeElement) || document.querySelector('dialog[open]')) return
+    openRef.current = false
+    onClose(false)
+  }, [cardId, onClose])
+
   useMotionValueEvent(scrollY, 'change', (latest) => {
+    stepAsideForForm()
     if (retired) return
     updateSignals(recordScroll(signals.current, latest, Date.now(), window.innerHeight))
   })
@@ -148,6 +168,8 @@ export function FirstVisitTour({
   useEffect(() => {
     if (retired) return
     const interval = window.setInterval(() => {
+      // Client navigation to a form page brings a form into view without any scroll.
+      stepAsideForForm()
       if (document.hidden || isVisitorBusy()) return
       const now = Date.now()
       const record = readOfferRecord()
@@ -171,7 +193,7 @@ export function FirstVisitTour({
       onOpen()
     }, CHECK_INTERVAL_MS)
     return () => window.clearInterval(interval)
-  }, [retired, sessionStart, onOpen, pathname])
+  }, [retired, sessionStart, onOpen, pathname, stepAsideForForm])
 
   /** ✕ or Escape: counts towards the block (see the offer policy). */
   const dismiss = useCallback(
