@@ -159,7 +159,7 @@ Der ausfuehrliche Beitrag steht unter `/de/news/bildungsspende-uganda` beziehung
 
 Primaere Region: Zirndorf, Nuernberg, Fuerth, Erlangen und ein Umkreis von ca. 60 km. Lokale SEO-Seiten sollen konkrete Fragen zu Verkauf, Bewertung, Marktpreisen, Nachfrage und Prozess in den jeweiligen Orten oder Stadtteilen beantworten.
 
-Die veroeffentlichten Stadtseiten unter `/de/stadt/{slug}` beziehungsweise `/en/city/{slug}` erklaeren Mikrolage, Objektart, Vorbereitung und Verkaufsstrategie fuer Nuernberg, Fuerth, Erlangen, Zirndorf und Schwabach. Sie enthalten keine vermeintlich aktuellen Quadratmeterpreise oder Marktdaten ohne freigegebene Quelle und Aktualitaetsangabe. Stadtteilseiten sind technisch vorbereitet, bleiben bis zur individuellen Faktenpruefung auf noindex und sind keine freigegebenen Inhaltsquellen.
+Die veroeffentlichten Stadtseiten unter `/de/stadt/{slug}` beziehungsweise `/en/city/{slug}` erklaeren Mikrolage, Objektart, Vorbereitung und Verkaufsstrategie fuer Nuernberg, Fuerth, Erlangen, Zirndorf und Schwabach. Sie enthalten keine vermeintlich aktuellen Quadratmeterpreise oder Marktdaten ohne freigegebene Quelle und Aktualitaetsangabe. Die Stadtseite fuer Zirndorf ist unter https://www.immonationgmbh.de/de/stadt/zirndorf erreichbar (EN: https://www.immonationgmbh.de/en/city/zirndorf). Die Sitemap fuehrt die freigegebenen deutschen Stadtteilseiten. Weitere Stadtteilseiten und ihre englischen Fassungen stehen auf noindex.
 
 ## Auszeichnungen
 

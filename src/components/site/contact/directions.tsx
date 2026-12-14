@@ -1,6 +1,7 @@
 import { Bike, Car, TrainFront } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
+import { Link } from '@/i18n/navigation'
 
 type DirectionRoute = { from: string; meta: string; text: string }
 
@@ -34,9 +35,17 @@ export async function Directions() {
             {t('title')}
           </h2>
         </div>
-        <p className="text-muted-foreground max-w-[68ch] text-[16px] leading-[1.75] text-pretty">
-          {t('intro')}
-        </p>
+        <div>
+          <p className="text-muted-foreground max-w-[68ch] text-[16px] leading-[1.75] text-pretty">
+            {t('intro')}
+          </p>
+          <Link
+            href={{ pathname: '/locations/[slug]', params: { slug: 'zirndorf' } }}
+            className="text-brand-700 mt-2 inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+          >
+            {t('localAreaLink')}
+          </Link>
+        </div>
       </div>
 
       <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8 lg:gap-12">

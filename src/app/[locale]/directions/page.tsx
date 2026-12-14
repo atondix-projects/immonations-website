@@ -5,12 +5,13 @@ import { ManagedAnchor } from '@/components/site/managed-anchor'
 import type { Metadata } from 'next'
 import { Bike, Bus, Car, Clock, MapPin, Phone, Route } from 'lucide-react'
 import { hasLocale } from 'next-intl'
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { JsonLd } from '@/components/site/json-ld'
 import { CtaBand } from '@/components/site/templates/cta-band'
 import { FaqSection } from '@/components/site/templates/faq-section'
 import { PageHero } from '@/components/site/templates/page-hero'
+import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import { breadcrumbList, faqPage, localBusiness } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
@@ -40,6 +41,7 @@ export default async function DirectionsPage({ params }: { params: Promise<{ loc
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
+  const t = await getTranslations({ locale, namespace: 'ContactPage.directions' })
   const copy = await getManagedTree('inline_directions', locale, COPY[locale])
   const hourRows = await getManagedOfficeRows(locale, [
     { days: copy.weekdays, time: '09:00–18:00' },
@@ -95,6 +97,14 @@ export default async function DirectionsPage({ params }: { params: Promise<{ loc
               >
                 {copy.route}
               </ManagedAnchor>
+              <p>
+                <Link
+                  href={{ pathname: '/locations/[slug]', params: { slug: 'zirndorf' } }}
+                  className="text-brand-700 inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+                >
+                  {t('localAreaLink')}
+                </Link>
+              </p>
             </div>
             <div className="bg-background p-7">
               <Clock className="text-brand-700 size-5" aria-hidden="true" />
