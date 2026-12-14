@@ -178,7 +178,7 @@ export function PropertySearch({
                 onChange={(event) =>
                   setFilter({ ...filter, radius: Number(event.target.value) || undefined })
                 }
-                className={FIELD}
+                className={cn(FIELD, 'select-chevron pr-10')}
               >
                 <option value="">{filter.place ? t('radiusOnly') : t('radiusHint')}</option>
                 {RADIUS_KM.map((km) => (
@@ -201,7 +201,7 @@ export function PropertySearch({
                 onChange={(event) =>
                   setFilter({ ...filter, type: event.target.value ? [event.target.value] : [] })
                 }
-                className={FIELD}
+                className={cn(FIELD, 'select-chevron pr-10')}
               >
                 <option value="">{t('any')}</option>
                 {typeValue === MULTIPLE ? (
@@ -367,7 +367,7 @@ export function PropertySearch({
               <select
                 value={filter.sort}
                 onChange={(event) => setFilter({ ...filter, sort: event.target.value as SortKey })}
-                className={cn(FIELD, 'w-auto font-normal')}
+                className={cn(FIELD, 'select-chevron w-auto pr-10 font-normal')}
               >
                 {SORT_KEYS.map((key) => (
                   <option key={key} value={key}>

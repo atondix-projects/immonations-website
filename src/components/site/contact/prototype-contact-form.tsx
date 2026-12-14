@@ -14,6 +14,7 @@ import { thankYouHref, thankYouKindForContactTopic } from '@/lib/forms/thank-you
 import { useSpamGuard } from '@/lib/forms/use-spam-guard'
 import { collectLeadSource } from '@/lib/leads/lead-source'
 import { trackLead } from '@/lib/analytics/client'
+import { cn } from '@/lib/utils'
 
 const FIELD =
   'border-input focus:border-brand-700 min-h-12 w-full border bg-white px-4 text-base font-normal outline-none'
@@ -137,7 +138,12 @@ export function PrototypeContactForm() {
           <div className="grid gap-5">
             <label className="flex flex-col gap-2 text-sm font-semibold">
               {t('topic')}
-              <select ref={topicRef} name="topic" onChange={resetStatus} className={FIELD}>
+              <select
+                ref={topicRef}
+                name="topic"
+                onChange={resetStatus}
+                className={cn(FIELD, 'select-chevron pr-11')}
+              >
                 {CONTACT_TOPIC_KEYS.map((topic) => (
                   <option key={topic} value={topic}>
                     {t(`topics.${topic}`)}

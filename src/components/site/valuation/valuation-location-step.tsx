@@ -16,7 +16,7 @@ import { ValuationField } from './valuation-field'
  */
 
 const SELECT_CLASS =
-  'border-input bg-neutral-0 focus:border-brand-700 min-h-12 w-full border px-4 text-base outline-none disabled:cursor-not-allowed disabled:bg-neutral-50 disabled:text-neutral-500 aria-[invalid=true]:border-destructive'
+  'select-chevron border-input bg-neutral-0 focus:border-brand-700 min-h-12 w-full border px-4 pr-11 text-base outline-none disabled:cursor-not-allowed disabled:bg-neutral-50 disabled:text-neutral-500 aria-[invalid=true]:border-destructive'
 
 const CITIES = listAtlasCities()
 

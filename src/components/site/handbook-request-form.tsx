@@ -88,7 +88,7 @@ export function HandbookRequestForm() {
             name="situation"
             required
             defaultValue=""
-            className="border-input focus:border-brand-700 focus:ring-brand-500/20 min-h-12 border bg-white px-4 text-base outline-none focus:ring-[3px]"
+            className="border-input focus:border-brand-700 focus:ring-brand-500/20 select-chevron min-h-12 border bg-white px-4 pr-11 text-base outline-none focus:ring-[3px]"
           >
             <option value="" disabled>
               {t('situationPlaceholder')}
