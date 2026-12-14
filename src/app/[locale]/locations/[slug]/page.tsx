@@ -14,6 +14,7 @@ import { HandoverPolaroidWall } from '@/components/site/handover/handover-polaro
 import { TestimonialSpotlight } from '@/components/site/testimonial-spotlight'
 import { LocalSaleLinks } from '@/components/site/local-sales/local-sale-links'
 import { ReferenceContextSection } from '@/components/site/references/reference-context-section'
+import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import { getLocation, listAllLocations } from '@/lib/content/cockpit/locations'
 import { listLocalizedReferences, listReferencesByCity } from '@/lib/content/cockpit/references'
@@ -159,6 +160,14 @@ export default async function LocationPage({
             <h2 className="mt-3 font-serif text-3xl font-semibold tracking-[-0.02em] text-balance">
               {t('contentTitle', { city: location.name })}
             </h2>
+            {location.slug === 'nuernberg' && (
+              <Link
+                href="/property-prices-nuremberg-2026"
+                className="text-brand-700 mt-3 inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+              >
+                {t('nurembergPriceGuide')}
+              </Link>
+            )}
           </div>
           <div className="divide-border divide-y border-y">
             {location.sections.map((section) => (

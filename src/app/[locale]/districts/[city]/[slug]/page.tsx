@@ -26,8 +26,6 @@ function hasDistrict(city: CitySlug, slug: string) {
 
 function getDistrictContext(city: CitySlug, slug: string, locale: 'de' | 'en') {
   const valuation = DISTRICT_VALUATIONS[`${city}:${slug}`]
-  if (locale === 'de' && valuation) return valuation
-
   const districts = DISTRICTS[city] as readonly string[]
   const index = districts.indexOf(slug)
   const previous = districts[(index - 1 + districts.length) % districts.length]
@@ -40,6 +38,11 @@ function getDistrictContext(city: CitySlug, slug: string, locale: 'de' | 'en') {
     currency: 'EUR',
     maximumFractionDigits: 0,
   })
+  const priceSections = districtPriceSections(priceEntries, locale, district, formatPrice)
+
+  if (locale === 'de' && valuation) {
+    return { ...valuation, sections: [...valuation.sections, ...priceSections] }
+  }
 
   if (locale === 'de') {
     return {
@@ -60,7 +63,7 @@ function getDistrictContext(city: CitySlug, slug: string, locale: 'de' | 'en') {
           title: 'Vom Lagewert zur Verkaufsstrategie',
           text: `Für ${district} verbinden wir Bewertung, vollständige Unterlagen, Zielgruppenansprache und einen abgestimmten Vermarktungsstart. Allgemeine Quadratmeterpreise bleiben dabei nur ein Ausgangspunkt.`,
         },
-        ...districtPriceSections(priceEntries, 'de', district, formatPrice),
+        ...priceSections,
       ],
       faq: [
         {
@@ -98,7 +101,7 @@ function getDistrictContext(city: CitySlug, slug: string, locale: 'de' | 'en') {
         title: 'From location context to sales strategy',
         text: `For ${district}, valuation, complete documents, target audiences, and launch timing are coordinated. General square-metre figures remain only a starting point.`,
       },
-      ...districtPriceSections(priceEntries, 'en', district, formatPrice),
+      ...priceSections,
     ],
     faq: [
       {

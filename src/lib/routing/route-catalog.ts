@@ -384,6 +384,8 @@ const PUBLISHED_DISTRICTS_DE = new Set([
   'district:fuerth:vach',
   'district:nuernberg:boxdorf',
   'district:nuernberg:st-jobst',
+  'district:nuernberg:st-johannis',
+  'district:zirndorf:weiherhof',
   'district:schwabach:wolkersdorf',
 ])
 

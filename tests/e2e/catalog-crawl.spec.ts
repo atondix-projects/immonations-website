@@ -166,3 +166,50 @@ test('the Zirndorf seller redirect is permanent and preserves attribution', asyn
   expect(response.headers().location).toBe('/de/haus-verkaufen-zirndorf?utm_source=seo-check')
   expect((await request.get('/en/sell-house-zirndorf')).status()).toBe(200)
 })
+
+test('links the Nuremberg city page to the localized property price guide', async ({ request }) => {
+  for (const [city, guide] of [
+    ['/de/stadt/nuernberg', '/de/immobilienpreise-nuernberg-2026'],
+    ['/en/city/nuernberg', '/en/property-prices-nuremberg-2026'],
+  ] as const) {
+    const response = await request.get(city)
+    expect(response.status(), city).toBe(200)
+    const html = (await response.text()).replace(/<script[\s\S]*?<\/script>/g, '')
+    expect(html, city).toContain(`href="${guide}"`)
+  }
+})
+
+test('publishes the two sourced German district pages and keeps English drafts out of the index', async ({
+  request,
+}) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  for (const [slug, heading, reference, source] of [
+    [
+      'nuernberg/st-johannis',
+      'Preisspannen in St. Johannis',
+      '/de/referenzen#kundengeschichten',
+      '07-st-johannis.pdf',
+    ],
+    [
+      'zirndorf/weiherhof',
+      'Preisspannen in Weiherhof',
+      '/de/referenzen/zirndorf-gartenwohnung',
+      'www.zirndorf.de/unsere-stadt/stadtteile',
+    ],
+  ] as const) {
+    const german = `/de/stadtteil/${slug}`
+    const english = `/en/district/${slug}`
+    const published = await request.get(german)
+    expect(published.status(), german).toBe(200)
+    const html = (await published.text()).replace(/<script[\s\S]*?<\/script>/g, '')
+    expect(html, german).toContain(heading)
+    expect(html, german).toContain(`href="${reference}"`)
+    expect(html, german).toContain(source)
+    expect(html, german).not.toMatch(/<meta[^>]+name="robots"[^>]+noindex/i)
+    expect(sitemap).toContain(`${SITE.url}${german}`)
+    const draft = await request.get(english)
+    expect(draft.status(), english).toBe(200)
+    expect(await draft.text(), english).toMatch(/<meta[^>]+name="robots"[^>]+noindex/i)
+    expect(sitemap).not.toContain(`${SITE.url}${english}`)
+  }
+})
