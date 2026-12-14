@@ -98,6 +98,12 @@ test('homepage valuation entry links to the one valuation flow', async ({ page }
 
   // Die Startseite fragt nichts ab — sie verlinkt nur auf /bewertung.
   await expect(valuationEntry.locator('input')).toHaveCount(0)
+  // Die vier Schritt-Kacheln sehen wie Schaltflächen aus — also müssen sie auch tippbar sein.
+  const stepTiles = valuationEntry.locator('ol a')
+  await expect(stepTiles).toHaveCount(4)
+  for (const tile of await stepTiles.all()) {
+    await expect(tile).toHaveAttribute('href', '/de/bewertung')
+  }
   await valuationEntry.getByRole('link', { name: /Bewertung starten/ }).click()
 
   await expect(page).toHaveURL(/\/de\/bewertung$/)

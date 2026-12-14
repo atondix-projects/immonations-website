@@ -9,6 +9,7 @@ import { FormSection } from '@/components/site/forms/form-section'
 import { Link } from '@/i18n/navigation'
 import { useSpamGuard } from '@/lib/forms/use-spam-guard'
 import { collectLeadSource } from '@/lib/leads/lead-source'
+import { cn } from '@/lib/utils'
 
 type SubmissionState = 'idle' | 'pending' | 'success' | 'error'
 
@@ -134,7 +135,7 @@ export function ReferrerIntake() {
                 required
                 defaultValue=""
                 disabled={isPending}
-                className={fieldClassName}
+                className={cn(fieldClassName, 'select-chevron pr-11')}
               >
                 <option value="" disabled>
                   {t('propertyTypePlaceholder')}
@@ -174,7 +175,7 @@ export function ReferrerIntake() {
                 required
                 defaultValue=""
                 disabled={isPending}
-                className={fieldClassName}
+                className={cn(fieldClassName, 'select-chevron pr-11')}
               >
                 <option value="" disabled>
                   {t('timelinePlaceholder')}

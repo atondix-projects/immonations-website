@@ -28,14 +28,20 @@ export function ValuationEntryBar({ className }: { className?: string }) {
 
       <ol className="mt-4 grid grid-cols-2 gap-2 @min-[33rem]:grid-cols-4">
         {WIZARD_STEP_IDS.map((id, index) => (
-          <li
-            key={id}
-            className="flex min-h-11 items-center gap-2 border border-white/15 bg-white/[0.05] px-3 text-sm font-semibold"
-          >
-            <span className="text-brand-200 font-mono text-[11px] tabular-nums" aria-hidden="true">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            {t(`stepNames.${id}`)}
+          <li key={id} className="flex">
+            {/* Every tile opens the flow at its start: the wizard only reaches a step once the ones before it are valid. */}
+            <Link
+              href="/property-valuation"
+              className="flex min-h-11 w-full items-center gap-2 border border-white/15 bg-white/[0.05] px-3 text-sm font-semibold transition-colors hover:border-white/35 hover:bg-white/[0.12] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:translate-y-px active:bg-white/[0.16] contrast-more:border-white/60"
+            >
+              <span
+                className="text-brand-200 font-mono text-[11px] tabular-nums"
+                aria-hidden="true"
+              >
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              {t(`stepNames.${id}`)}
+            </Link>
           </li>
         ))}
       </ol>

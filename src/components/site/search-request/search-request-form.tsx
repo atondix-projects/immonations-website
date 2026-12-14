@@ -19,6 +19,7 @@ import { thankYouHref } from '@/lib/forms/thank-you-kinds'
 import { useSpamGuard } from '@/lib/forms/use-spam-guard'
 import { collectLeadSource } from '@/lib/leads/lead-source'
 import { trackLead } from '@/lib/analytics/client'
+import { cn } from '@/lib/utils'
 import { useRouter } from '@/i18n/navigation'
 
 type Status = 'idle' | 'submitting' | 'incomplete' | 'error'
@@ -203,7 +204,12 @@ export function SearchRequestForm() {
         </div>
         <label className="mt-5 flex flex-col gap-2 text-sm font-semibold">
           {t('financing.label')}
-          <select name="financing" required defaultValue="open" className={INPUT}>
+          <select
+            name="financing"
+            required
+            defaultValue="open"
+            className={cn(INPUT, 'select-chevron pr-11')}
+          >
             {SEARCH_FINANCING_KEYS.map((key) => (
               <option key={key} value={key}>
                 {t(`financing.options.${key}`)}

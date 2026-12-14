@@ -194,7 +194,12 @@ export function ApplicationForm({
           <div className="grid gap-7">
             <label className={LABEL}>
               {t('position')} *
-              <select name="position" required defaultValue={defaultPosition} className={FIELD}>
+              <select
+                name="position"
+                required
+                defaultValue={defaultPosition}
+                className={cn(FIELD, 'select-chevron pr-11')}
+              >
                 {positions.map((option) => (
                   <option key={option.value} value={option.value}>
                     {option.label}
@@ -235,7 +240,12 @@ export function ApplicationForm({
               ) : null}
               <label className={cn(LABEL, 'mt-4 max-w-xs')}>
                 {t('start.noticePeriod')} *
-                <select name="noticePeriod" required defaultValue="" className={FIELD}>
+                <select
+                  name="noticePeriod"
+                  required
+                  defaultValue=""
+                  className={cn(FIELD, 'select-chevron pr-11')}
+                >
                   <option value="" disabled>
                     {t('choose')}
                   </option>
@@ -283,7 +293,12 @@ export function ApplicationForm({
 
             <label className={cn(LABEL, 'max-w-md')}>
               {t('experience.legend')} *
-              <select name="experience" required defaultValue="" className={FIELD}>
+              <select
+                name="experience"
+                required
+                defaultValue=""
+                className={cn(FIELD, 'select-chevron pr-11')}
+              >
                 <option value="" disabled>
                   {t('choose')}
                 </option>
@@ -368,7 +383,11 @@ export function ApplicationForm({
 
             <label className={cn(LABEL, 'max-w-md')}>
               {t('referral.legend')}
-              <select name="referralSource" defaultValue="" className={FIELD}>
+              <select
+                name="referralSource"
+                defaultValue=""
+                className={cn(FIELD, 'select-chevron pr-11')}
+              >
                 <option value="">{t('referral.none')}</option>
                 {REFERRAL_SOURCES.map((key) => (
                   <option key={key} value={key}>
