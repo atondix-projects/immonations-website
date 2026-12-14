@@ -57,16 +57,22 @@ export function CookieNotice() {
   return (
     <aside
       data-cookie-notice
-      className="border-border bg-neutral-0 mb-safe-bottom fixed right-4 bottom-4 z-40 max-h-[85dvh] w-[min(390px,calc(100vw-2rem))] overflow-auto border p-5 shadow-[0_20px_55px_-35px_rgba(38,36,34,0.65)] lg:mb-0 [[data-consent-saved]_&]:hidden"
+      className="border-border bg-neutral-0 mb-safe-bottom fixed right-3 bottom-3 z-40 max-h-[85dvh] w-[min(390px,calc(100vw-1.5rem))] overflow-auto overscroll-contain border p-4 shadow-[0_20px_55px_-35px_rgba(38,36,34,0.65)] sm:right-4 sm:bottom-4 sm:w-[min(390px,calc(100vw-2rem))] sm:p-5 lg:mb-0 [[data-consent-saved]_&]:hidden"
       aria-label={t('label')}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && settings) closeSettings()
       }}
     >
-      <h2 ref={heading} tabIndex={-1} className="text-foreground font-serif text-xl leading-tight">
+      <h2
+        ref={heading}
+        tabIndex={-1}
+        className="text-foreground font-serif text-lg leading-tight sm:text-xl"
+      >
         {settings ? t('settings') : t('title')}
       </h2>
-      <p className="text-muted-foreground mt-3 text-sm leading-relaxed">{t('text')}</p>
+      <p className="text-muted-foreground mt-2 text-sm leading-normal sm:mt-3 sm:leading-relaxed">
+        {t('text')}
+      </p>
       {settings ? (
         <div className="mt-4 space-y-3">
           <label className="flex items-start gap-3 text-sm">
@@ -117,7 +123,7 @@ export function CookieNotice() {
         </div>
       ) : (
         <>
-          <div className="mt-4 flex gap-2">
+          <div className="mt-3 flex gap-2 sm:mt-4">
             <button
               type="button"
               disabled={!isHydrated}
@@ -148,7 +154,9 @@ export function CookieNotice() {
           </button>
         </>
       )}
-      <p className="text-muted-foreground mt-2 text-xs leading-relaxed">{t('note')}</p>
+      <p className="text-muted-foreground mt-1 text-xs leading-snug sm:mt-2 sm:leading-relaxed">
+        {t('note')}
+      </p>
     </aside>
   )
 }
