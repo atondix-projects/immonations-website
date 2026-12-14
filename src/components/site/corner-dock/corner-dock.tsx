@@ -155,8 +155,22 @@ export function CornerDock() {
         )}
       </button>
 
-      {/* Padding instead of margin: the pointer never crosses a gap that would end the hover. */}
-      <div id={menuId} className="absolute right-0 bottom-full flex flex-col items-end gap-3 pb-3">
+      {/* Padding instead of margin: the pointer never crosses a gap that would end the hover.
+          Folded, the column takes no taps: on touch screens (iPad) there is no hover to reveal
+          it, and the invisible box would swallow taps meant for the page underneath. */}
+      <div
+        id={menuId}
+        className={cn(
+          'absolute right-0 bottom-full flex flex-col items-end gap-3 pb-3',
+          menuOpen
+            ? 'pointer-events-auto'
+            : cn(
+                'pointer-events-none',
+                revealOnHover &&
+                  'group-hover:pointer-events-auto group-has-[:focus-visible]:pointer-events-auto',
+              ),
+        )}
+      >
         {scrolled ? (
           <button
             type="button"

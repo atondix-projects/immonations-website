@@ -46,13 +46,33 @@ import { ValuationTypePicker } from './valuation-type-picker'
 
 const RESULT_STEP = WIZARD_STEP_IDS.length - 1
 
-/** Setzt den Fokus auf das erste fehlerhafte Feld — auch bei Radiogruppen. */
-function focusField(fieldId: string) {
+/**
+ * Setzt den Fokus auf das erste fehlerhafte Feld — auch bei Radiogruppen und den
+ * Namensfeldern (`ContactIdentityFields` vergibt `name="salutation"` usw. ohne `vw-`-Präfix).
+ * Auf dem Handy steht der Weiter-Button unten; ohne Scroll sähe man die Fehler nicht.
+ */
+function focusField(form: HTMLFormElement | null, fieldId: string) {
   const selector = `vw-${fieldId}`
   const target =
-    document.getElementById(selector) ?? document.querySelector<HTMLElement>(`[name="${selector}"]`)
-  target?.focus()
-  target?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    document.getElementById(selector) ??
+    form?.querySelector<HTMLElement>(`[name="${selector}"], [name="${fieldId}"]`) ??
+    null
+  if (!target) return
+  target.focus({ preventScroll: true })
+  target.scrollIntoView({ block: 'center', behavior: 'smooth' })
+}
+
+/** Holt das Spam-Token und sendet — wirft nie, `null` heißt: nicht angekommen. */
+async function sendValuation(body: () => Promise<Record<string, unknown>>) {
+  try {
+    return await fetch('/api/valuation', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(await body()),
+    })
+  } catch {
+    return null
+  }
 }
 
 export function ValuationWizard() {
@@ -72,6 +92,7 @@ export function ValuationWizard() {
   const [submissionStatus, setSubmissionStatus] = useState<'idle' | 'submitting' | 'error'>('idle')
   const submittingRef = useRef(false)
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const formRef = useRef<HTMLFormElement>(null)
   const hasMounted = useRef(false)
 
   const stepId = WIZARD_STEP_IDS[step] ?? 'location'
@@ -121,7 +142,7 @@ export function ValuationWizard() {
     if (hasErrors(found)) {
       setErrors(found)
       const firstInvalid = Object.keys(found)[0]
-      if (firstInvalid) focusField(firstInvalid)
+      if (firstInvalid) focusField(formRef.current, firstInvalid)
       return
     }
 
@@ -134,19 +155,14 @@ export function ValuationWizard() {
     if (!propertyType || submittingRef.current) return
     submittingRef.current = true
     setSubmissionStatus('submitting')
-    const altcha = await spamGuard.token()
-    const response = await fetch('/api/valuation', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        locale,
-        propertyType,
-        answers,
-        source: collectLeadSource(),
-        website: '',
-        altcha,
-      }),
-    }).catch(() => null)
+    const response = await sendValuation(async () => ({
+      locale,
+      propertyType,
+      answers,
+      source: collectLeadSource(),
+      website: '',
+      altcha: await spamGuard.token(),
+    }))
     submittingRef.current = false
     if (!response?.ok) {
       setSubmissionStatus('error')
@@ -159,6 +175,7 @@ export function ValuationWizard() {
 
   return (
     <form
+      ref={formRef}
       noValidate
       className="border-border bg-neutral-0 flex min-h-[580px] flex-col border p-5 sm:p-7"
       onFocus={spamGuard.prime}
@@ -279,12 +296,14 @@ export function ValuationWizard() {
         ) : null}
       </div>
 
-      <div className="mt-8 flex items-center justify-between gap-4 border-t border-neutral-200 pt-5">
+      {/* Schmal: Absenden volle Breite, Zurück darunter — sonst bricht „Kostenlose
+          Einschätzung anfordern“ dreizeilig um. */}
+      <div className="mt-8 flex flex-col-reverse gap-2 border-t border-neutral-200 pt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <button
           type="button"
           onClick={goBack}
           disabled={step === 0}
-          className="inline-flex min-h-11 items-center gap-2 px-2 text-sm font-semibold text-neutral-700 disabled:pointer-events-none disabled:opacity-0"
+          className="inline-flex min-h-11 items-center gap-2 self-start px-2 text-sm font-semibold text-neutral-700 disabled:pointer-events-none disabled:opacity-0 max-sm:disabled:hidden"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           {t('back')}
@@ -292,7 +311,7 @@ export function ValuationWizard() {
         <button
           type="submit"
           disabled={submissionStatus === 'submitting'}
-          className="bg-brand-700 hover:bg-brand-800 inline-flex min-h-12 items-center gap-2 px-6 text-sm font-semibold text-white transition-colors active:translate-y-px disabled:cursor-wait disabled:opacity-70"
+          className="bg-brand-700 hover:bg-brand-800 inline-flex min-h-12 items-center justify-between gap-3 px-6 text-left text-sm font-semibold text-white transition-colors active:translate-y-px disabled:cursor-wait disabled:opacity-70 max-sm:w-full"
         >
           {submissionStatus === 'submitting'
             ? t('submitting')
@@ -301,7 +320,7 @@ export function ValuationWizard() {
               : step === RESULT_STEP - 1
                 ? t('toContact')
                 : t('next')}
-          <ArrowRight className="size-4" aria-hidden="true" />
+          <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
         </button>
       </div>
     </form>

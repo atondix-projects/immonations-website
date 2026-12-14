@@ -42,8 +42,10 @@ export function ValuationEntryBar({ className }: { className?: string }) {
 
       <div className="mt-4 flex flex-col-reverse gap-3 @min-[33rem]:flex-row @min-[33rem]:items-center @min-[33rem]:justify-between @min-[33rem]:gap-6">
         <p className="text-[11px] leading-relaxed text-neutral-400">{homeT('localOnly')}</p>
+        {/* `data-dock-clear`: the mobile dock steps aside while this sits in its corner. */}
         <Link
           href="/property-valuation"
+          data-dock-clear
           className="bg-brand-600 hover:bg-brand-700 inline-flex min-h-11 shrink-0 items-center justify-between gap-3 px-5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:translate-y-px"
         >
           {homeT('submit')}

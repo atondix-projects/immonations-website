@@ -40,7 +40,7 @@ const SHADOW = 'shadow-[0_14px_34px_-16px_rgba(38,36,34,0.65)]'
 const ITEM =
   'origin-bottom-right transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none'
 const ITEM_HIDDEN = 'invisible translate-y-3 scale-90 opacity-0'
-const ITEM_SHOWN = 'visible translate-y-0 scale-100 opacity-100'
+const ITEM_SHOWN = 'pointer-events-auto visible translate-y-0 scale-100 opacity-100'
 const BUBBLE = cn(
   'flex min-h-12 items-center gap-2.5 rounded-2xl rounded-br-sm py-2.5 pr-4 pl-3.5 text-sm font-semibold whitespace-nowrap',
   SHADOW,
@@ -58,8 +58,13 @@ const BUBBLE = cn(
  * - The help button fans out what the desktop dock offers on touch: Immo-KI, the website
  *   tour (on the assistant's start screen), plus call and back to top.
  *
- * Everything steps aside at the footer and while the keyboard is up. The assistant (and the
+ * Everything steps aside at the footer, while the keyboard is up and while a primary action
+ * (a form's submit button, the hero CTA) passes through the corner. The assistant (and the
  * tour video with it) downloads on the first tap, never with the page.
+ *
+ * Only what is visible takes taps. Both wrappers are `pointer-events-none`: the hidden pill
+ * and the folded fan-out still take up layout, and an invisible box in this corner would
+ * swallow taps meant for the page underneath — on a phone, mostly a right-aligned submit.
  */
 export function MobileDock() {
   const SITE = useManagedTree('site', 'de', SITE_FALLBACK)
@@ -132,10 +137,14 @@ export function MobileDock() {
 
   // The cookie notice sits in the same corner: until it is answered, the dock stays away.
   const ready = isHydrated && choice !== null
-  const dockHidden = !ready || keyboardOpen || (scroll.atFooter && !menuOpen)
+  const dockHidden = !ready || keyboardOpen || ((scroll.atFooter || scroll.overAction) && !menuOpen)
   const pillShown =
-    scroll.pastHero && !scroll.scrollingDown && !menuOpen && !PILL_SUPPRESSED.has(pathname)
-  const itemState = menuOpen ? ITEM_SHOWN : ITEM_HIDDEN
+    !dockHidden &&
+    scroll.pastHero &&
+    !scroll.scrollingDown &&
+    !menuOpen &&
+    !PILL_SUPPRESSED.has(pathname)
+  const itemState = menuOpen && !dockHidden ? ITEM_SHOWN : ITEM_HIDDEN
 
   return (
     <>
@@ -145,9 +154,9 @@ export function MobileDock() {
         aria-hidden={dockHidden || undefined}
         inert={dockHidden || undefined}
         className={cn(
-          'mb-safe-bottom fixed right-4 bottom-4 z-30 flex items-end gap-2.5 transition-[translate,opacity]',
+          'mb-safe-bottom pointer-events-none fixed right-4 bottom-4 z-30 flex items-end gap-2.5 transition-[translate,opacity]',
           EASE,
-          dockHidden && 'pointer-events-none translate-y-24 opacity-0',
+          dockHidden && 'translate-y-24 opacity-0',
         )}
       >
         <Link
@@ -161,7 +170,7 @@ export function MobileDock() {
             SHADOW,
             FOCUS,
             EASE,
-            !pillShown && 'pointer-events-none translate-x-6 opacity-0',
+            pillShown ? 'pointer-events-auto' : 'translate-x-6 opacity-0',
           )}
         >
           <CalendarCheck className="size-5" aria-hidden />
@@ -182,6 +191,7 @@ export function MobileDock() {
               'bg-neutral-0 text-brand-700 grid size-12 place-items-center rounded-full border border-neutral-300 transition-transform duration-100 ease-out active:scale-90 motion-reduce:transition-none',
               SHADOW,
               FOCUS,
+              !dockHidden && 'pointer-events-auto',
             )}
           >
             {menuOpen ? (
