@@ -117,7 +117,7 @@ test('both imprint pages are reachable through their local footer and excluded f
   for (const [locale, path] of [
     ['de', '/de/impressum'],
     ['en', '/en/imprint'],
-  ]) {
+  ] as const) {
     const response = await request.get(path)
     expect(response.status()).toBe(200)
     expect(await response.text()).toMatch(/<meta name="robots" content="noindex, follow"/)
