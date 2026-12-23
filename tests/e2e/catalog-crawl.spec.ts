@@ -8,6 +8,44 @@ const locales = ['de', 'en'] as const
 // dieselbe Ausnahme wie `brandMentions: 2` in `tests/contracts/metadata-titles.test.ts`.
 const BRAND_MENTIONS: Readonly<Record<string, number>> = { '/group': 2 }
 
+test('links the founder from related content and shares the person ID in both languages', async ({
+  request,
+}) => {
+  for (const [profile, sources] of [
+    [
+      '/de/ueber/erman-karabacak',
+      [
+        '/de/engagement',
+        '/de/news/sponsoring-tsv-zirndorf-leichtathletik',
+        '/de/news/bildungsspende-uganda',
+      ],
+    ],
+    [
+      '/en/about/erman-karabacak',
+      [
+        '/en/engagement',
+        '/en/news/tsv-zirndorf-athletics-sponsorship',
+        '/en/news/uganda-education-donation',
+      ],
+    ],
+  ] as const) {
+    const response = await request.get(profile)
+    expect(response.status(), profile).toBe(200)
+    const html = await response.text()
+    const personId = SITE.url + '/de/ueber/erman-karabacak#person'
+    expect(html, profile).toContain('"founder":{"@id":"' + personId + '"}')
+    expect(html, profile).toContain('"mainEntity":{"@id":"' + personId + '"}')
+    expect(html, profile).toContain('"@type":"Person","@id":"' + personId + '"')
+
+    for (const source of sources) {
+      const article = await request.get(source)
+      expect(article.status(), source).toBe(200)
+      const html = (await article.text()).replace(/<script\b[\s\S]*?<\/script>/gi, '')
+      expect(html, source).toContain('href="' + profile + '"')
+    }
+  }
+})
+
 function publicUrl(locale: (typeof locales)[number], path: string) {
   return `/${locale}${path}`.replace(/\/$/, '') || `/${locale}`
 }

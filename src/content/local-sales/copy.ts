@@ -183,9 +183,19 @@ const LOCAL_SALE_COPY: Partial<
         'The location of a flat in Schwabach shapes everyday journeys, whether it is in the old town or in Limbach. At a viewing, buyers also want to see how the layout and fittings suit them. For a Schwabach flat we sold, the photos showed how the kitchen, dining area and living space fitted together in an open-plan room. When valuing a flat, we also look at its condition, the shared parts of the building, service charges and any planned work.',
     },
   },
+  'land-schwabach': {
+    de: {
+      localText:
+        'Für ein Grundstück in Schwabach ermitteln wir zuerst, zu welcher amtlichen Bodenrichtwertzone das Flurstück gehört. Der Gutachterausschuss der Stadt verweist für den Stichtag 1. Januar 2026 auf den BayernAtlas. Bei einem Grundstück mit Altbestand kommt es für den Verkauf darauf an, ob ein Käufer das Gebäude weiternutzen oder neu bauen möchte. Bringen Sie zum ersten Gespräch die Flurstücksnummer, einen Lageplan und vorhandene Auskünfte zur Erschließung mit. Damit lässt sich klären, welche Fragen vor der Vermarktung mit dem Bauamt zu prüfen sind.',
+    },
+    en: {
+      localText:
+        'For a plot in Schwabach, we first establish which official land-value zone the parcel falls in. The city’s valuation committee directs owners to the BayernAtlas for the values at 1 January 2026. If the plot has an existing building, we consider whether a buyer could keep using it or would want to rebuild. Bring the parcel number, a site plan and any available information about utilities or access to the first meeting so we can identify what to check with the planning authority before marketing.',
+    },
+  },
 }
 
-/** Freigegebener lokaler Text einer Seite, oder `null`, solange keiner vorliegt. Nur serverseitig. */
+/** Lokaler Text einer Seite. Die Freigabe zur Indexierung liegt separat im Routen-Katalog. */
 export function getLocalSaleCopy(
   id: LocalSalePage['id'],
 ): Record<LocalSaleLocale, LocalSaleCopy> | null {
