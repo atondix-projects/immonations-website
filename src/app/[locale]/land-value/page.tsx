@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { ArrowUpRight } from 'lucide-react'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { getPublishedLocalSaleLinks } from '@/components/site/local-sales/local-sale-links'
 import { notFound } from 'next/navigation'
 import { DataProvenance } from '@/components/site/data-provenance'
 import { JsonLd } from '@/components/site/json-ld'
@@ -73,6 +74,10 @@ export default async function LandValuePage({ params }: { params: Promise<{ loca
   const pageUrl = `${SITE.url}/${locale}${localizePath('/land-value', locale)}`
 
   const copy = getLandValuePageCopy(locale)
+  const localLandSales = await getPublishedLocalSaleLinks(
+    ['land-nuernberg', 'land-fuerth', 'land-zirndorf'],
+    locale,
+  )
 
   return (
     <div className="bg-background">
@@ -172,7 +177,7 @@ export default async function LandValuePage({ params }: { params: Promise<{ loca
               {copy.potential.text}
             </p>
             <ul className="mt-6 flex flex-wrap gap-3">
-              {copy.potential.links.map((link) => (
+              {[...copy.potential.links, ...localLandSales].map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}

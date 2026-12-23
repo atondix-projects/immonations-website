@@ -10,59 +10,77 @@ diesem Bericht, sind laut neuerer Einzelprüfung aber indexiert. Zirndorf und da
 Gründerprofil sind ebenfalls indexiert.
 [Sitemap-Bericht](https://search.google.com/search-console/index?resource_id=sc-domain%3Aimmonationgmbh.de&pages=SITEMAP&sitemap=https%3A%2F%2Fwww.immonationgmbh.de%2Fsitemap.xml)
 
+Erledigte Punkte bezeichnen Änderungen im Release-Branch oder abgeschlossene Prüfungen.
+Live-Abnahme und erneute Google-Abrufe sind separat eingeplant.
+
 ### Batch 1 · Interne Routen, Weiterleitungen und Fehlerseiten
 
-- [ ] Die SEO-Prüfseite unter `/seo`, `/de/seo` und `/en/seo` aus der laufenden Website nehmen.
+- [x] Die SEO-Prüfseite unter `/seo`, `/de/seo` und `/en/seo` aus der laufenden Website nehmen.
   Abnahme mit echtem 404 und ohne Sitemap-Eintrag. Bestehende Cockpit-Inhalts-IDs bleiben reserviert.
-- [ ] Fehlende Stadt- und Objektart-URLs in beiden Sprachen als lesbare 404 bereits im ersten HTML
+- [x] Fehlende Stadt- und Objektart-URLs in beiden Sprachen als lesbare 404 bereits im ersten HTML
   ausliefern. Status 404, `noindex` und kein Canonical zur Startseite prüfen. Die globale
   zweisprachige 404 und gültige Routen mitprüfen.
-- [ ] Die fünf 404-Fälle im Google-Bericht und die alten Exposés mit der Produktion abgleichen.
-  Fehlende interne Ziele reparieren, wenn sie noch verlinkt sind. Fremde Embed-Pfade auf der Website-
-  Domain und tatsächlich entfernte Inhalte dürfen 404 bleiben.
+  [Next.js-Randfall bei dynamischen 404](https://github.com/vercel/next.js/issues/99287)
+- [x] Die fünf 404-Fälle im Google-Bericht und die alten Exposés mit der Produktion abgeglichen.
+  Die Beispiele sind `/$`, `/&`, die abgeschirmte Mail-Vorschau und zwei Embed-Pfade auf der
+  falschen Domain. Acht frühere DE-/EN-Exposé-URLs liefern aktuell 404. Unter den geprüften
+  internen Linkzielen aktiver Sitemap-Seiten war kein defektes Ziel.
 - [ ] Beim nächsten Google-Abruf prüfen, ob das Impressum aus den Suchergebnissen fällt.
   `/de/impressum` und `/en/imprint` bleiben im Footer erreichbar und tragen `noindex, follow`.
   Die Mail-Vorschau bleibt in Produktion 404, die zwölf Formularbestätigungen bleiben bei `noindex`.
 
 ### Batch 2 · Stadtteile und lokale Landingpages
 
-- [ ] Die aus der Katalogreihenfolge abgeleiteten Nachbarschaftsangaben aus den Stadtteiltexten
+- [x] Die aus der Katalogreihenfolge abgeleiteten Nachbarschaftsangaben aus den Stadtteiltexten
   entfernen. Die neun betroffenen indexierbaren Seiten und die englischen Entwürfe mitprüfen.
-- [ ] Zabo und Zerzabelshof zusammenführen. Die alten deutschen und englischen Zabo-Pfade leiten
+- [x] Zabo und Zerzabelshof zusammenführen. Die alten deutschen und englischen Zabo-Pfade leiten
   direkt weiter. Stadtteilkatalog und Suchkundenprofil verwenden Zerzabelshof.
-- [ ] Auf Langwassers Stadtteilseite die vorhandenen Nord- und Süd-Preisspannen je Objektart
+  [Stadt Nürnberg, Quartiersanalyse](https://www.nuernberg.de/imperia/md/seniorenamt/dokumente/fachliche_informationen/05_berichte_zur_quartiersarbeit_sozialraumanalyse_moegeldorf_zabo.pdf#page=8)
+- [x] Auf Langwassers Stadtteilseite die vorhandenen Nord- und Süd-Preisspannen je Objektart
   eindeutig beschriften. Stichproben und Beträge mit dem Preisatlas abgleichen.
+- [x] Passende veröffentlichte Zirndorfer Referenzen verlinken im Ortshinweis auf die Stadtseite.
+  Der Bodenrichtwert-Ratgeber verlinkt in beiden Sprachen auf die Grundstücksseiten für
+  Zirndorf, Nürnberg und Fürth.
 - [ ] Für „immobilienmakler zirndorf“ die Impressionen und Klicks je Zielseite nach dem
   Rollout erneut vergleichen. Ausgangswert bis 21. Dezember sind 11 von 12 Klicks auf
-  Startseiten-URLs und einer auf die Stadtseite. Weitere Direktlinks aus passenden Zirndorfer
-  Referenzen und Artikeln ergänzen, wo sie einer konkreten Frage zur Stadt folgen.
+  Startseiten-URLs und einer auf die Stadtseite. Weitere Direktlinks aus Artikeln ergänzen,
+  wenn sie eine konkrete Frage zur Stadt vertiefen.
 - [ ] Die eingereichten Verkäuferseiten „Wohnung verkaufen Nürnberg“ und „Haus verkaufen Fürth“
-  nach dem nächsten Google-Abruf prüfen. Weitere Verkäuferseiten aus der Gruppe „Gefunden“ nach
-  Bedeutung priorisieren, zuerst die Grundstücksseiten für Zirndorf, Nürnberg und Fürth.
+  nach dem nächsten Google-Abruf prüfen. Danach die drei priorisierten Grundstücksseiten
+  einzeln abgleichen.
 
 ### Batch 3 · Gründerprofil, Marktdaten und Ratgeber
 
-- [ ] Das Gründerprofil aus bestehenden Namensnennungen auf Engagement sowie den TSV- und Uganda-Artikeln
+- [x] Das Gründerprofil auf Engagement sowie den TSV- und Uganda-Artikeln
   in derselben Sprache verlinken. DE und EN verwenden eine gemeinsame `Person`-ID mit eigenen
   `ProfilePage`-URLs. Die Organisation verweist auf dieselbe Gründer-ID.
-- [ ] Auf `/de/marktdaten` Datengrundlage, Stichprobe und Berichtszeitraum so erklären, wie sie belegt
-  sind. Die Unterschiede zum Preisatlas und zu den allgemeinen Marktpreisen am Inhalt deutlich
-  machen. Nach Veröffentlichung den neuen Google-Abruf prüfen.
+- [x] Auf den Marktdaten-Seiten die Fallzahlen aus den Jahrestabellen sichtbar machen und die
+  Stadtteilbeispiele davon abgrenzen. Marktüberblick und Preisatlas als eigene Auswertungen verlinken.
+- [ ] Nach Veröffentlichung den neuen Google-Abruf von `/de/marktdaten` prüfen.
 - [ ] Den Rückgang beim Kaufnebenkosten-Ratgeber eingrenzen. Vom 14. bis 20. Dezember meldet Google
-  24 Impressionen und 0 Klicks, in der Vorwoche 796 Impressionen und 2 Klicks. Die wichtigsten
-  verlorenen Suchanfragen auf andere Zielseiten und ein Rankingproblem prüfen. Erst danach
+  24 Impressionen und 0 Klicks, in der Vorwoche 796 Impressionen und 2 Klicks. Die
+  Durchschnittsposition ging von 6,5 auf 11 zurück. Betroffene Anfragen umfassen
+  „kaufnebenkosten bayern“ und „grunderwerbsteuer bayern“. Für diese im gleichen Zeitraum den
+  Seitenbericht gegenüberstellen, um einen Zielseitenwechsel zu erkennen. Erst danach
   Überschrift, Snippet oder interne Links gezielt ändern.
+  [Wochenvergleich](https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Aimmonationgmbh.de&page=!https%3A%2F%2Fwww.immonationgmbh.de%2Fde%2Fkaufnebenkosten-grunderwerbsteuer&start_date=20261214&end_date=20261220&compare_start_date=20261207&compare_end_date=20261213)
 
 ### Batch 4 · Weitere Freigaben und Nachkontrolle
 
-- [ ] Originale lokale Angaben für Röthelheimpark, Mögeldorf, Maxfeld, Gostenhof und Banderbach
-  ergänzen. Käufernachfrage vor Verwendung mit onOffice abgleichen. Nur fachlich geprüfte
-  deutsche Fassungen freigeben. Englische Entwürfe erst mit eigenständigem lokalem Inhalt öffnen.
+- [x] Die deutschen Entwürfe für Röthelheimpark, Mögeldorf, Maxfeld, Gostenhof und Banderbach
+  um lokale Angaben mit städtischen Quellen ergänzt. Die Preisstichproben kommen aus dem Preisatlas.
+- [ ] Vor Freigabe der fünf Entwürfe die dort angezeigten Suchkundenprofile mit onOffice
+  abgleichen und die Texte fachlich gegenlesen. Englische Entwürfe erst mit lokalem Inhalt öffnen.
+- [x] Den Standorttext für Schwabach Grundstück in DE und EN ergänzt und den amtlichen
+  Stichtag 1. Januar 2026 belegt.
+  [Gutachterausschuss Schwabach](https://www.schwabach.de/de/politik/referate/referat-4-stadtplanung-und-bauwesen/796-bauordnungsamt/799-dienstleistungen-des-bauordnungsamtes/484-gutachterausschuss-stadt-schwabach.html)
 - [ ] Schwabach Grundstück nach belegter Wohnbauland-Spanne mit Quelle, Stichtag und Nutzungsfreigabe
-  ergänzen. Die Freigabe erst nach fachlicher Prüfung setzen.
+  ergänzen. Die städtische Seite bestätigt die kostenlose Einsicht. Eine zur Veröffentlichung
+  freigegebene Spanne liegt noch nicht vor.
 - [ ] Die 97 bekannten Live-URLs mit Status „Gefunden“ nach Verkäufern, Referenzen, Stellen und
-  Ratgebern prüfen. Nach dem Release dieselbe Live-Sitemap mit dem Google-Bericht abgleichen und
-  anfangs nur die wichtigsten URLs einzeln nachprüfen.
+  Ratgebern nachverfolgen. Der Abgleich enthält unter anderem 35 Referenzen und zwölf Stellenanzeigen.
+  Nach dem Release dieselbe Live-Sitemap mit dem Google-Bericht vergleichen und anfangs nur die
+  wichtigsten URLs einzeln nachprüfen.
 - [ ] Nach dem Release alle Sitemap-URLs erneut auf Status, Canonical, hreflang, Robots und interne
   Erreichbarkeit prüfen. Die 14 Produktions-Smoke-Checks laufen ohne Testanfragen.
 - [ ] Organische Einstiegsseiten und Ereignisse aus Umami mit der Search Console für denselben

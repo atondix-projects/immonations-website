@@ -46,6 +46,28 @@ test('links the founder from related content and shares the person ID in both la
   }
 })
 
+test('links the land-value guide to the priority land seller pages', async ({ request }) => {
+  for (const [guide, targets] of [
+    [
+      '/de/bodenrichtwert',
+      [
+        '/de/grundstueck-verkaufen-nuernberg',
+        '/de/grundstueck-verkaufen-fuerth',
+        '/de/grundstueck-verkaufen-zirndorf',
+      ],
+    ],
+    [
+      '/en/land-value',
+      ['/en/sell-land-nuremberg', '/en/sell-land-fuerth', '/en/sell-land-zirndorf'],
+    ],
+  ] as const) {
+    const response = await request.get(guide)
+    expect(response.status(), guide).toBe(200)
+    const html = (await response.text()).replace(/<script\b[\s\S]*?<\/script>/gi, '')
+    for (const target of targets) expect(html, guide).toContain('href="' + target + '"')
+  }
+})
+
 function publicUrl(locale: (typeof locales)[number], path: string) {
   return `/${locale}${path}`.replace(/\/$/, '') || `/${locale}`
 }

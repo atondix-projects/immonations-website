@@ -41,7 +41,7 @@ export const DISTRICT_VALUATIONS: Readonly<Record<string, DistrictValuation>> = 
     title: 'Immobilienpreise in Nürnberg-Mögeldorf',
     description:
       'Preisspannen für Häuser und Eigentumswohnungen in Mögeldorf. Hinweise zur Grundstücks- und Gebäudebewertung und zum Vergleich mit Verkäufen im Stadtteil.',
-    lede: 'Im statistischen Bezirk Mögeldorf lagen Ende 2025 rund 21 Prozent der Wohnungen in Ein- oder Zweifamilienhäusern. Der Preisatlas weist Häuser und Eigentumswohnungen deshalb als getrennte Vergleichsgruppen aus.',
+    lede: 'Im statistischen Bezirk Mögeldorf lagen Ende 2025 rund 21 Prozent der Wohnungen in Ein- oder Zweifamilienhäusern. Im Preisatlas finden Sie getrennte Spannen für Häuser und Eigentumswohnungen.',
     answer:
       'Beim Verkauf eines Hauses in Mögeldorf schauen wir auf Grundstück, Zustand und dokumentierte Wohnfläche. Bei einer Eigentumswohnung berücksichtigen wir zusätzlich Etage, gemeinschaftliche Bauteile und geplante Arbeiten am Gebäude.',
     source: {
