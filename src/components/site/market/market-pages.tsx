@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { getTranslations } from 'next-intl/server'
 import { ImmonationMark } from '@/components/site/brand/immonation-mark'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
@@ -311,9 +312,14 @@ function SectionHeading({
   )
 }
 
-async function MarketGlance({ locale }: { locale: Locale }) {
+async function MarketGlance({
+  locale,
+  glance,
+}: {
+  locale: Locale
+  glance: ReturnType<typeof getMarketDataGlance>
+}) {
   const { charts } = await getMarketDataCopy(locale)
-  const glance = getMarketDataGlance()
   const items = [
     { label: charts.glanceCities, value: String(glance.cityCount) },
     { label: charts.glancePeriod, value: `${glance.firstYear}–${glance.lastYear}` },
@@ -352,6 +358,8 @@ async function MarketGlance({ locale }: { locale: Locale }) {
 
 export async function MarketDataPage({ locale }: { locale: Locale }) {
   const copy = await getMarketDataCopy(locale)
+  const methodology = await getTranslations({ locale, namespace: 'MarketDataMethodology' })
+  const glance = getMarketDataGlance()
   const comparison = getHousingComparison()
   const { labels, charts } = copy
   const pairedFactors = copy.factors.cards.slice(0, 2)
@@ -378,9 +386,32 @@ export async function MarketDataPage({ locale }: { locale: Locale }) {
               {copy.overview.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+              <p>
+                {methodology('sample', {
+                  houses: glance.houseCount,
+                  apartments: glance.apartmentCount,
+                })}
+              </p>
+              <p>
+                {methodology.rich('compare', {
+                  atlas: (label) => (
+                    <Link
+                      href="/price-atlas"
+                      className="text-brand-700 underline underline-offset-4"
+                    >
+                      {label}
+                    </Link>
+                  ),
+                  market: (label) => (
+                    <Link href="/market" className="text-brand-700 underline underline-offset-4">
+                      {label}
+                    </Link>
+                  ),
+                })}
+              </p>
             </div>
           </div>
-          <MarketGlance locale={locale} />
+          <MarketGlance locale={locale} glance={glance} />
         </div>
       </section>
 

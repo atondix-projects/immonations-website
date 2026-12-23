@@ -1341,6 +1341,10 @@ export function getMarketDataGlance() {
     cityCount: cities.size,
     firstYear: Math.min(...years),
     lastYear: Math.max(...years),
+    houseCount: HOUSING_MARKET.flatMap((series) => series.years).reduce(
+      (total, year) => total + year.count,
+      0,
+    ),
     apartmentCount: APARTMENT_MARKET.reduce(
       (sum, city) => sum + getApartmentSummary(city).count,
       0,

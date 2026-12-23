@@ -4746,8 +4746,13 @@
       ]
     }
   },
+  "MarketDataMethodology": {
+    "sample": "Die Jahrestabellen umfassen {houses, number} beurkundete Hausverkäufe und {apartments, number} Wohnungsverkäufe aus der Vermittlung von Immonation. Die Stadtteilbeispiele weiter unten sind ein eigener Ausschnitt und werden hier nicht mitgezählt.",
+    "compare": "Für Preisspannen je Quadratmeter in einzelnen Stadtteilen hilft der <atlas>Preisatlas</atlas>. Im <market>Marktüberblick</market> finden Sie Vergleichswerte je Stadt."
+  },
   "BlogPost": {
     "backToOverview": "Alle Ratgeber",
+    "founderProfile": "Zum Porträt von {name}",
     "videoFallback": "Ihr Browser kann dieses Video nicht abspielen.",
     "toc": {
       "label": "Inhalt",
