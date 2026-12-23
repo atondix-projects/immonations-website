@@ -18,9 +18,11 @@ import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import { getLocation, listAllLocations } from '@/lib/content/cockpit/locations'
 import { listLocalizedReferences, listReferencesByCity } from '@/lib/content/cockpit/references'
+import { isDistrictCity, listCityDistricts } from '@/lib/content/districts'
 import { listSoldVideosByLocation } from '@/lib/content/sold-videos'
 import { listHandoverPolaroidsByLocation } from '@/lib/content/handover-polaroids'
 import { storyForLocation } from '@/lib/content/testimonials'
+import { listIndexableRoutes } from '@/lib/routing/route-catalog'
 import { breadcrumbList, faqPage, itemList, service } from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
@@ -66,6 +68,13 @@ export default async function LocationPage({
   setRequestLocale(locale)
   const location = await getLocation(locale, slug)
   if (!location) notFound()
+
+  const indexableRouteIds = new Set(listIndexableRoutes(locale).map((route) => route.id))
+  const districts = isDistrictCity(slug)
+    ? listCityDistricts(slug, locale).filter(({ slug: district }) =>
+        indexableRouteIds.has(`district:${slug}:${district}`),
+      )
+    : []
 
   const nav = await getTranslations('Nav')
   const t = await getTranslations('LocationDetailPage')
@@ -145,6 +154,31 @@ export default async function LocationPage({
             ))}
           </ul>
           <LocalSaleLinks city={location.slug} locale={locale} className="mt-10" />
+          {districts.length > 0 && (
+            <section
+              aria-labelledby="district-prices"
+              className="border-border mt-10 border-t pt-8"
+            >
+              <h2 id="district-prices" className="font-serif text-2xl font-semibold">
+                {t('districtPricesTitle', { city: location.name })}
+              </h2>
+              <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
+                {districts.map((district) => (
+                  <li key={district.slug}>
+                    <Link
+                      href={{
+                        pathname: '/districts/[city]/[slug]',
+                        params: { city: slug, slug: district.slug },
+                      }}
+                      className="text-brand-700 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
+                    >
+                      {t('districtPriceLink', { district: district.name })}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           {location.slug === 'fuerth' ? (
             <KleeblattSealBox placement="fuerth" className="mt-8" />
           ) : null}
