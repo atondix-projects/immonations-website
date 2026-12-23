@@ -199,6 +199,45 @@ test('links the Nuremberg city page to the localized property price guide', asyn
   }
 })
 
+test('links only indexable district pages from their respective city pages', async ({
+  request,
+}) => {
+  for (const [city, locale] of [
+    ['nuernberg', 'de'],
+    ['fuerth', 'de'],
+    ['erlangen', 'de'],
+    ['zirndorf', 'de'],
+    ['schwabach', 'de'],
+    ['nuernberg', 'en'],
+  ] as const) {
+    const cityPath = locale === 'de' ? `/de/stadt/${city}` : `/en/city/${city}`
+    const prefix = locale === 'de' ? '/de/stadtteil/' : '/en/district/'
+    const response = await request.get(cityPath)
+    expect(response.status(), cityPath).toBe(200)
+    const html = (await response.text()).replace(/<script[\s\S]*?<\/script>/g, '')
+    const actual = [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)]
+      .map(([, href]) => href)
+      .filter((href) => href?.startsWith(prefix))
+    const expected = listIndexableRoutes(locale)
+      .filter((route) => route.id.startsWith(`district:${city}:`))
+      .map((route) => publicUrl(locale, route.paths[locale]))
+
+    expect(actual.sort(), cityPath).toEqual(expected.sort())
+  }
+})
+
+test('links the price atlas to the localised market report', async ({ request }) => {
+  for (const [atlas, report] of [
+    ['/de/preisatlas', '/de/marktdaten'],
+    ['/en/price-atlas', '/en/market-data'],
+  ] as const) {
+    const response = await request.get(atlas)
+    expect(response.status(), atlas).toBe(200)
+    const html = (await response.text()).replace(/<script[\s\S]*?<\/script>/g, '')
+    expect(html, atlas).toContain(`href="${report}"`)
+  }
+})
+
 test('publishes the two sourced German district pages and keeps English drafts out of the index', async ({
   request,
 }) => {

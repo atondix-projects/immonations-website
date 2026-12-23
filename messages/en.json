@@ -4585,6 +4585,8 @@
     "contentEyebrow": "Locally informed",
     "contentTitle": "Selling property in {city}",
     "nurembergPriceGuide": "Nuremberg property prices in 2026",
+    "districtPricesTitle": "Property prices by district in {city}",
+    "districtPriceLink": "Property prices in {district}",
     "faqTitle": "Property questions for {city}",
     "references": {
       "eyebrow": "Local sales references",
@@ -5451,6 +5453,7 @@
     "answer": "The price atlas shows the price band for apartments and houses per square metre across {districts} districts in {cities} cities of the Nuremberg metropolitan region. Each location appears as a range with a median rather than a single average — which keeps the spread within a district visible. What a specific property achieves also depends on layout, condition, specification, floor, and micro-location.",
     "note": "All figures are guide values, not a commitment to an achievable sale price. A reliable assessment starts with a review of the specific property.",
     "source": "based on Immonation brokerage data",
+    "marketDataLink": "Market report with recorded purchase prices",
     "jsonLd": {
       "cityDescription": "District-level square-metre prices for {city} in the Immonation price atlas."
     },

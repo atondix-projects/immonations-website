@@ -4591,6 +4591,8 @@
     "contentEyebrow": "Lokal gedacht",
     "contentTitle": "Immobilienverkauf in {city}",
     "nurembergPriceGuide": "Immobilienpreise in Nürnberg 2026",
+    "districtPricesTitle": "Immobilienpreise in den Stadtteilen von {city}",
+    "districtPriceLink": "Immobilienpreise in {district}",
     "faqTitle": "Häufige Fragen zu Immobilien in {city}",
     "references": {
       "eyebrow": "Lokale Verkaufsreferenzen",
@@ -5457,6 +5459,7 @@
     "answer": "Der Preisatlas zeigt für {districts} Stadtteile in {cities} Städten der Metropolregion Nürnberg, in welchem Preisband sich Eigentumswohnungen und Häuser je Quadratmeter bewegen. Jede Lage erscheint als Spanne mit Median statt als einzelner Durchschnittswert — so bleibt sichtbar, wie weit die Preise innerhalb eines Stadtteils auseinanderliegen. Was eine konkrete Immobilie erzielt, entscheiden zusätzlich Zuschnitt, Zustand, Ausstattung, Etage und Mikrolage.",
     "note": "Alle Werte sind Orientierungswerte und keine Zusage eines erzielbaren Verkaufspreises. Eine belastbare Einschätzung entsteht erst aus der Prüfung des konkreten Objekts.",
     "source": "basierend auf Vermittlungsdaten der Immonation",
+    "marketDataLink": "Marktbericht mit beurkundeten Kaufpreisen",
     "jsonLd": {
       "cityDescription": "Stadtteilbezogene Quadratmeterpreise für {city} im Immonation-Preisatlas."
     },

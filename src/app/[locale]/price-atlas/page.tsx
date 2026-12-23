@@ -132,7 +132,16 @@ export default async function PriceAtlasPage({ params }: { params: Promise<{ loc
             </p>
 
             <DataProvenance source={t('source')} />
-            <GuideLink id="property-prices-nuremberg-2026" className="mt-6" />
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <GuideLink id="property-prices-nuremberg-2026" />
+              <Link
+                href="/market-data"
+                className="text-brand-700 hover:text-brand-800 tap-area inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4"
+              >
+                {t('marketDataLink')}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </section>
 
