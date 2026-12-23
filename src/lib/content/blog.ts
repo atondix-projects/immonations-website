@@ -39,6 +39,21 @@ export type PostFull = PostSummary & {
   legacySlug?: string
 }
 
+const FOUNDER_ARTICLE_SLUGS = new Set([
+  'sponsoring-tsv-zirndorf-leichtathletik',
+  'tsv-zirndorf-athletics-sponsorship',
+  'bildungsspende-uganda',
+  'uganda-education-donation',
+])
+
+/** Cockpit assigns its own translation keys. The legacy slug survives an editorial rename. */
+export function isFounderArticle(post: Pick<PostFull, 'slug' | 'legacySlug'>) {
+  return (
+    FOUNDER_ARTICLE_SLUGS.has(post.slug) ||
+    (post.legacySlug !== undefined && FOUNDER_ARTICLE_SLUGS.has(post.legacySlug))
+  )
+}
+
 /** Existing editorial bylines identify a team; unknown bylines remain named people. */
 export function getPostAuthor(post: Pick<PostFrontmatter, 'author' | 'authorType' | 'authorUrl'>) {
   const authorName = post.author ?? SITE.legalName

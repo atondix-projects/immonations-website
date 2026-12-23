@@ -16,6 +16,7 @@ import {
   getPost,
   getPostAuthor,
   getPostAlternates,
+  isFounderArticle,
   readingTimeMinutes,
   type PostSummary,
 } from '@/lib/content/blog'
@@ -38,8 +39,6 @@ import { listAllReferences } from '@/lib/content/cockpit/references'
 import { FOUNDER } from '@/lib/content/founder'
 
 export const dynamic = 'force-dynamic'
-
-const ARTICLES_ABOUT_FOUNDER = new Set(['sponsoring-tsv-zirndorf', 'bildungsspende-uganda'])
 
 export async function generateMetadata({
   params,
@@ -335,7 +334,7 @@ export default async function BlogPostPage({
                 }}
               />
             )}
-            {post.translationKey && ARTICLES_ABOUT_FOUNDER.has(post.translationKey) && (
+            {isFounderArticle(post) && (
               <p className="mt-8 text-base">
                 <Link
                   href="/about/erman-karabacak"
