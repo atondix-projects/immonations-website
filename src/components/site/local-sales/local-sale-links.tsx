@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server'
 import {
   LOCAL_SALE_CITY_NAMES,
   LOCAL_SALE_PAGES,
+  getLocalSalePage,
   type LocalSaleCity,
   type LocalSaleLocale,
   type LocalSalePage,
@@ -127,6 +128,26 @@ type LinkItem = { key: string; href: ComponentProps<typeof Link>['href']; text: 
 
 function toLinkItem(page: LocalSalePage) {
   return { key: page.id, href: page.internal as StaticPathname }
+}
+
+export async function getPublishedLocalSaleLinks(
+  ids: readonly LocalSalePage['id'][],
+  locale: LocalSaleLocale,
+) {
+  if (ids.length === 0) return []
+  const t = await getTranslations({ locale, namespace: 'LocalSalePage' })
+
+  return ids.flatMap((id) => {
+    const page = getLocalSalePage(id)
+    if (!page || !PUBLISHED_LOCAL_SALES.includes(id)) return []
+
+    return [
+      {
+        href: toLinkItem(page).href,
+        label: t(`types.${page.type}.title`, { city: LOCAL_SALE_CITY_NAMES[page.city][locale] }),
+      },
+    ]
+  })
 }
 
 function LinkList({

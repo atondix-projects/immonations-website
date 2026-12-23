@@ -238,6 +238,44 @@ test('links the price atlas to the localised market report', async ({ request })
   }
 })
 
+test('links relevant references and guides to the local seller pages', async ({ request }) => {
+  const apartment = '/de/wohnung-verkaufen-nuernberg'
+  const house = '/de/haus-verkaufen-fuerth'
+  const cases = [
+    ['/de/referenzen/nuernberg-eigentumswohnung', [apartment]],
+    ['/de/referenzen/nuernberg-neutrograben', [apartment]],
+    ['/de/referenzen/nuernberg-loft', [apartment]],
+    ['/de/referenzen/nuernberg-zuericher-40', [apartment]],
+    ['/de/referenzen/nuernberg-zuericher-52', [apartment]],
+    ['/de/referenzen/fuerth-mehrfamilienhaus', [house]],
+    ['/de/referenzen/oberasbach-einfamilienhaus', [house]],
+    ['/de/referenzen/fuerth-altbauwohnung', []],
+    ['/de/immobilie-verkaufen-checkliste-unterlagen', [apartment, house]],
+    ['/de/ablauf-immobilienverkauf', [apartment, house]],
+    ['/de/immobilienpreise-nuernberg-2026', [apartment]],
+    ['/de/vermietete-wohnung-verkaufen', [apartment]],
+    ['/de/sanierungsbeduerftige-immobilie-verkaufen', [house]],
+    ['/en/references/nuernberg-eigentumswohnung', ['/en/sell-apartment-nuremberg']],
+    ['/en/references/fuerth-mehrfamilienhaus', ['/en/sell-house-fuerth']],
+    ['/en/property-sale-process', ['/en/sell-apartment-nuremberg', '/en/sell-house-fuerth']],
+  ] as const
+
+  for (const [source, expected] of cases) {
+    const response = await request.get(source)
+    expect(response.status(), source).toBe(200)
+    const html = (await response.text()).replace(/<script[\s\S]*?<\/script>/g, '')
+    const matches = [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)]
+      .map(([, href]) => href)
+      .filter((href) =>
+        [apartment, house, '/en/sell-apartment-nuremberg', '/en/sell-house-fuerth'].includes(
+          href ?? '',
+        ),
+      )
+
+    expect(matches.sort(), source).toEqual([...expected].sort())
+  }
+})
+
 test('publishes the two sourced German district pages and keeps English drafts out of the index', async ({
   request,
 }) => {

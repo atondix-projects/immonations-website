@@ -7,10 +7,12 @@ import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { JsonLd } from '@/components/site/json-ld'
+import { getPublishedLocalSaleLinks } from '@/components/site/local-sales/local-sale-links'
 import { ReferenceDetailGallery } from '@/components/site/references/reference-detail-gallery'
 import { RelatedReferenceBlock } from '@/components/site/references/related-reference-block'
 import { CtaBand } from '@/components/site/templates/cta-band'
 import { TestimonialSpotlight } from '@/components/site/testimonial-spotlight'
+import type { LocalSalePage } from '@/content/local-sales'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import {
@@ -18,6 +20,7 @@ import {
   listAllReferences,
   PUBLISH_REFERENCE_METRICS,
 } from '@/lib/content/cockpit/references'
+import type { ReferenceId } from '@/lib/content/reference-ids'
 import { storyForReference } from '@/lib/content/testimonials'
 import { getRouteById, isRouteNoindex } from '@/lib/routing/route-catalog'
 import { breadcrumbList, creativeWork } from '@/lib/seo/jsonld'
@@ -25,6 +28,16 @@ import { buildMetadata } from '@/lib/seo/metadata'
 import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 
 export const dynamic = 'force-dynamic'
+
+const LOCAL_SALE_BY_REFERENCE: Partial<Record<ReferenceId, LocalSalePage['id']>> = {
+  'nuernberg-eigentumswohnung': 'apartment-nuernberg',
+  'nuernberg-neutrograben': 'apartment-nuernberg',
+  'nuernberg-loft': 'apartment-nuernberg',
+  'nuernberg-zuericher-40': 'apartment-nuernberg',
+  'nuernberg-zuericher-52': 'apartment-nuernberg',
+  'fuerth-mehrfamilienhaus': 'house-fuerth',
+  'oberasbach-einfamilienhaus': 'house-fuerth',
+}
 
 /** Exactly one — „1" takes the singular, „1.5" and „4.5" stay plural. */
 function isOne(value: string | undefined) {
@@ -86,6 +99,11 @@ export default async function ReferenceDetailPage({
   const copy = await getManagedTree('inline_reference_labels', locale, COPY[locale])
   const { reference, route } = await pageRecord(slug)
   const story = storyForReference(reference.id)
+  const localSaleId = LOCAL_SALE_BY_REFERENCE[reference.id]
+  const [localSale] =
+    localSaleId && !isRouteNoindex(route, locale)
+      ? await getPublishedLocalSaleLinks([localSaleId], locale)
+      : []
   const startingPoint = reference.narrative.startingPoint[locale]
   const summary = reference.summary?.[locale].trim()
   const approach = reference.narrative.approach[locale].trim()
@@ -201,6 +219,15 @@ export default async function ReferenceDetailPage({
           <div className="border-border border-y py-7">
             <h2 className="font-serif text-2xl font-semibold">{copy.result}</h2>
             <p className="mt-3 text-lg font-semibold">{reference.narrative.outcome[locale]}</p>
+            {localSale && (
+              <Link
+                href={localSale.href}
+                className="text-brand-700 hover:text-brand-800 mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4"
+              >
+                {localSale.label}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            )}
           </div>
         </div>
       </section>
