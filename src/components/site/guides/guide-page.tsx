@@ -3,9 +3,11 @@ import { ManagedAnchor } from '@/components/site/managed-anchor'
 import { ArrowRight } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import { JsonLd } from '@/components/site/json-ld'
+import { getPublishedLocalSaleLinks } from '@/components/site/local-sales/local-sale-links'
 import { CtaBand } from '@/components/site/templates/cta-band'
 import { FaqSection } from '@/components/site/templates/faq-section'
 import { PageHero } from '@/components/site/templates/page-hero'
+import type { LocalSalePage } from '@/content/local-sales'
 import { getGuide, type GuideId, type GuideLocale } from '@/lib/content/cockpit/guides'
 import { Link } from '@/i18n/navigation'
 import { article, breadcrumbList, faqPage } from '@/lib/seo/jsonld'
@@ -14,6 +16,14 @@ import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { GuideBlockView } from './guide-blocks'
 
 const CONTAINER = 'mx-auto w-full max-w-[1320px] px-5 sm:px-7 lg:px-12'
+
+const LOCAL_SALES_BY_GUIDE: Partial<Record<GuideId, readonly LocalSalePage['id'][]>> = {
+  'documents-checklist': ['apartment-nuernberg', 'house-fuerth'],
+  'property-prices-nuremberg-2026': ['apartment-nuernberg'],
+  'sales-process': ['apartment-nuernberg', 'house-fuerth'],
+  'sell-renovation-property': ['house-fuerth'],
+  'sell-rented-apartment': ['apartment-nuernberg'],
+}
 
 function formatDate(iso: string, locale: GuideLocale) {
   return new Intl.DateTimeFormat(locale === 'de' ? 'de-DE' : 'en-GB', {
@@ -35,6 +45,11 @@ export async function GuidePage({ id, locale }: { id: GuideId; locale: GuideLoca
   const copy = guide.copy[locale]
   const t = await getTranslations('GuidePage')
   const pageUrl = `${SITE.url}/${locale}${localizePath(guide.internal, locale)}`
+  const localSales = await getPublishedLocalSaleLinks(LOCAL_SALES_BY_GUIDE[id] ?? [], locale)
+  const related = [
+    ...localSales,
+    ...copy.related.filter((link) => !localSales.some(({ href }) => href === link.href)),
+  ]
 
   return (
     <div className="bg-background">
@@ -120,7 +135,7 @@ export async function GuidePage({ id, locale }: { id: GuideId; locale: GuideLoca
                 {t('related')}
               </p>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {copy.related.map((item) => (
+                {related.map((item) => (
                   <li key={item.label}>
                     <Link
                       href={item.href}
