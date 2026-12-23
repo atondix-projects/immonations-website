@@ -1,5 +1,73 @@
 # Outstanding work
 
+## SEO-Fixliste vom 23. Dezember 2026
+
+Ausgangslage für die Freigabe. Der Live-Crawl bestätigt 312 indexierbare Sitemap-URLs mit HTTP 200,
+passenden Canonicals und Sprachalternativen. Der Google-Sammelbericht vom 18. Dezember enthält nach
+Abgleich mit der heutigen Sitemap 212 indexierte URLs, 97 mit „Gefunden – zurzeit nicht indexiert“
+und `/de/marktdaten` mit „Gecrawlt – zurzeit nicht indexiert“. Weiherhof und St. Johannis fehlten in
+diesem Bericht, sind laut neuerer Einzelprüfung aber indexiert. Zirndorf und das deutsche
+Gründerprofil sind ebenfalls indexiert.
+[Sitemap-Bericht](https://search.google.com/search-console/index?resource_id=sc-domain%3Aimmonationgmbh.de&pages=SITEMAP&sitemap=https%3A%2F%2Fwww.immonationgmbh.de%2Fsitemap.xml)
+
+### Batch 1 · Interne Routen, Weiterleitungen und Fehlerseiten
+
+- [ ] Die SEO-Prüfseite unter `/seo`, `/de/seo` und `/en/seo` aus der laufenden Website nehmen.
+  Abnahme mit echtem 404 und ohne Sitemap-Eintrag. Bestehende Cockpit-Inhalts-IDs bleiben reserviert.
+- [ ] Fehlende Stadt- und Objektart-URLs in beiden Sprachen als lesbare 404 bereits im ersten HTML
+  ausliefern. Status 404, `noindex` und kein Canonical zur Startseite prüfen. Die globale
+  zweisprachige 404 und gültige Routen mitprüfen.
+- [ ] Die fünf 404-Fälle im Google-Bericht und die alten Exposés mit der Produktion abgleichen.
+  Fehlende interne Ziele reparieren, wenn sie noch verlinkt sind. Fremde Embed-Pfade auf der Website-
+  Domain und tatsächlich entfernte Inhalte dürfen 404 bleiben.
+- [ ] Beim nächsten Google-Abruf prüfen, ob das Impressum aus den Suchergebnissen fällt.
+  `/de/impressum` und `/en/imprint` bleiben im Footer erreichbar und tragen `noindex, follow`.
+  Die Mail-Vorschau bleibt in Produktion 404, die zwölf Formularbestätigungen bleiben bei `noindex`.
+
+### Batch 2 · Stadtteile und lokale Landingpages
+
+- [ ] Die aus der Katalogreihenfolge abgeleiteten Nachbarschaftsangaben aus den Stadtteiltexten
+  entfernen. Die neun betroffenen indexierbaren Seiten und die englischen Entwürfe mitprüfen.
+- [ ] Zabo und Zerzabelshof zusammenführen. Die alten deutschen und englischen Zabo-Pfade leiten
+  direkt weiter. Stadtteilkatalog und Suchkundenprofil verwenden Zerzabelshof.
+- [ ] Auf Langwassers Stadtteilseite die vorhandenen Nord- und Süd-Preisspannen je Objektart
+  eindeutig beschriften. Stichproben und Beträge mit dem Preisatlas abgleichen.
+- [ ] Für „immobilienmakler zirndorf“ die Impressionen und Klicks je Zielseite nach dem
+  Rollout erneut vergleichen. Ausgangswert bis 21. Dezember sind 11 von 12 Klicks auf
+  Startseiten-URLs und einer auf die Stadtseite. Weitere Direktlinks aus passenden Zirndorfer
+  Referenzen und Artikeln ergänzen, wo sie einer konkreten Frage zur Stadt folgen.
+- [ ] Die eingereichten Verkäuferseiten „Wohnung verkaufen Nürnberg“ und „Haus verkaufen Fürth“
+  nach dem nächsten Google-Abruf prüfen. Weitere Verkäuferseiten aus der Gruppe „Gefunden“ nach
+  Bedeutung priorisieren, zuerst die Grundstücksseiten für Zirndorf, Nürnberg und Fürth.
+
+### Batch 3 · Gründerprofil, Marktdaten und Ratgeber
+
+- [ ] Das Gründerprofil aus bestehenden Namensnennungen auf Engagement sowie den TSV- und Uganda-Artikeln
+  in derselben Sprache verlinken. DE und EN verwenden eine gemeinsame `Person`-ID mit eigenen
+  `ProfilePage`-URLs. Die Organisation verweist auf dieselbe Gründer-ID.
+- [ ] Auf `/de/marktdaten` Datengrundlage, Stichprobe und Berichtszeitraum so erklären, wie sie belegt
+  sind. Die Unterschiede zum Preisatlas und zu den allgemeinen Marktpreisen am Inhalt deutlich
+  machen. Nach Veröffentlichung den neuen Google-Abruf prüfen.
+- [ ] Den Rückgang beim Kaufnebenkosten-Ratgeber eingrenzen. Vom 14. bis 20. Dezember meldet Google
+  24 Impressionen und 0 Klicks, in der Vorwoche 796 Impressionen und 2 Klicks. Die wichtigsten
+  verlorenen Suchanfragen auf andere Zielseiten und ein Rankingproblem prüfen. Erst danach
+  Überschrift, Snippet oder interne Links gezielt ändern.
+
+### Batch 4 · Weitere Freigaben und Nachkontrolle
+
+- [ ] Originale lokale Angaben für Röthelheimpark, Mögeldorf, Maxfeld, Gostenhof und Banderbach
+  ergänzen. Käufernachfrage vor Verwendung mit onOffice abgleichen. Nur fachlich geprüfte
+  deutsche Fassungen freigeben. Englische Entwürfe erst mit eigenständigem lokalem Inhalt öffnen.
+- [ ] Schwabach Grundstück nach belegter Wohnbauland-Spanne mit Quelle, Stichtag und Nutzungsfreigabe
+  ergänzen. Die Freigabe erst nach fachlicher Prüfung setzen.
+- [ ] Die 97 bekannten Live-URLs mit Status „Gefunden“ nach Verkäufern, Referenzen, Stellen und
+  Ratgebern prüfen. Nach dem Release dieselbe Live-Sitemap mit dem Google-Bericht abgleichen und
+  anfangs nur die wichtigsten URLs einzeln nachprüfen.
+- [ ] Nach dem Release alle Sitemap-URLs erneut auf Status, Canonical, hreflang, Robots und interne
+  Erreichbarkeit prüfen. Die 14 Produktions-Smoke-Checks laufen ohne Testanfragen.
+- [ ] Organische Einstiegsseiten und Ereignisse aus Umami mit der Search Console für denselben
+  Zeitraum abgleichen. Core Web Vitals prüfen, sobald Felddaten vorliegen.
+
 Last audited: 2026-11-29 (release approved; before that 2026-11-20: spam hardening, privacy policy rewrite, open client decisions taken by
 the project owner's mandate of 2026-11-20: "Kundenentscheidungen selbst treffen").
 
