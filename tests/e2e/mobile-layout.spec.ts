@@ -26,8 +26,8 @@ const TOUCH_MIN = 44
 const TOUCH_UNDERSIZED_MIN = 24
 
 const routes = [
-  // The mail preview answers 404 outside the Atondix demo by design (isMailPreviewEnabled).
-  ...STATIC_ROUTES.filter((route) => route.id !== 'mail-preview').map((route) => {
+  // Reserved routes can be absent, such as the SEO overview and the production mail preview.
+  ...STATIC_ROUTES.filter((route) => route.status !== 'reserved').map((route) => {
     const path = localizePath(route.internal, 'de')
     return { id: route.id, url: path === '/' ? '/de' : `/de${path}` }
   }),

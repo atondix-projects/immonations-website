@@ -102,9 +102,12 @@ export async function TsvZirndorf({ locale, children }: { locale: Locale; childr
                 “{TSV_QUOTES.karabacak[locale]}”
               </blockquote>
               <figcaption className="text-muted-foreground mt-4 text-[13px]">
-                <span className="text-foreground font-semibold">
+                <Link
+                  href="/about/erman-karabacak"
+                  className="text-brand-700 hover:text-brand-800 font-semibold underline underline-offset-4"
+                >
                   {TSV_QUOTES.karabacak.speaker}
-                </span>{' '}
+                </Link>{' '}
                 — {TSV_QUOTES.karabacak.role[locale]}
               </figcaption>
             </figure>

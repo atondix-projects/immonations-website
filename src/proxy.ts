@@ -1,7 +1,9 @@
 import createMiddleware from 'next-intl/middleware'
-import type { NextRequest } from 'next/server'
+import { hasLocale } from 'next-intl'
+import { type NextRequest, NextResponse } from 'next/server'
 import { contentFrameAncestors } from '@/lib/content/cockpit/integration-security'
 import { CONTENT_PREVIEW_COOKIE } from '@/lib/content/cockpit/model'
+import { getRouteByPath } from '@/lib/routing/route-catalog'
 import { routing } from './i18n/routing'
 
 /**
@@ -12,7 +14,22 @@ import { routing } from './i18n/routing'
 const proxy = createMiddleware(routing)
 
 export default function contentProxy(request: NextRequest) {
-  const response = proxy(request)
+  let response = proxy(request)
+  // Next sends a client-rendered error shell when notFound() is thrown from these routes.
+  // The catalogs are closed, so missing entries can use the server-rendered global 404.
+  const [locale, ...segments] = request.nextUrl.pathname.split('/').slice(1)
+  const path = '/' + segments.join('/')
+  if (
+    response.ok &&
+    hasLocale(routing.locales, locale) &&
+    /^\/(?:stadt|city|objektart|property-type)\/[^/]+$/.test(path) &&
+    !path.includes('%') &&
+    !getRouteByPath(locale, path)
+  ) {
+    response = NextResponse.rewrite(new URL('/de/_not-found/dynamic/entry', request.url), {
+      status: 404,
+    })
+  }
   response.headers.set(
     'Content-Security-Policy',
     contentFrameAncestors(process.env.PORTAL_PREVIEW_ORIGINS),

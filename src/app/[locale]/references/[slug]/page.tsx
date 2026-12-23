@@ -150,8 +150,20 @@ export default async function ReferenceDetailPage({
             </h1>
             <p className="text-muted-foreground mt-6 inline-flex items-center gap-2 text-base">
               <MapPin className="size-4" aria-hidden="true" />
-              {reference.categoryLabel[locale]} · {reference.city[locale]} ·{' '}
-              {reference.area[locale]}
+              <span>
+                {reference.categoryLabel[locale]} ·{' '}
+                {reference.citySlug === 'zirndorf' && !isRouteNoindex(route, locale) ? (
+                  <Link
+                    href={{ pathname: '/locations/[slug]', params: { slug: 'zirndorf' } }}
+                    className="text-brand-700 hover:text-brand-800 underline underline-offset-4"
+                  >
+                    {reference.city[locale]}
+                  </Link>
+                ) : (
+                  reference.city[locale]
+                )}{' '}
+                · {reference.area[locale]}
+              </span>
             </p>
           </div>
           <p className="max-w-[62ch] text-lg leading-[1.7] text-pretty lg:justify-self-end">

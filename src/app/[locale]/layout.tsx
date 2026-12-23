@@ -55,13 +55,15 @@ export async function generateMetadata({
   if (!hasLocale(routing.locales, locale)) notFound()
   const t = await getTranslations({ locale, namespace: 'Site' })
 
-  return buildMetadata({
+  const metadata = buildMetadata({
     locale,
     path: '/',
     title: t('name'),
     titleTemplate: BRAND_TITLE_TEMPLATE,
     description: t('description'),
   })
+  // Pages set their own canonical and hreflang, including the home page.
+  return { ...metadata, alternates: null }
 }
 
 export default async function LocaleLayout({

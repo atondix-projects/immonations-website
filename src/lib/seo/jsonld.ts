@@ -6,6 +6,8 @@ const ctx = { '@context': 'https://schema.org' as const }
 const organizationId = `${SITE.url}/#organization`
 const websiteId = `${SITE.url}/#website`
 const logoUrl = `${SITE.url}/brand/immonation-logo.svg`
+export const FOUNDER_PROFILE_URL = `${SITE.url}/de/ueber/erman-karabacak`
+export const FOUNDER_PERSON_ID = `${FOUNDER_PROFILE_URL}#person`
 
 function absoluteUrl(url: string | undefined): string | undefined {
   return url ? new URL(url, `${SITE.url}/`).href : undefined
@@ -28,6 +30,7 @@ export function organization(input: {
     vatID: managedSite.vatId,
     url: input.url,
     logo: logoUrl,
+    founder: { '@id': FOUNDER_PERSON_ID },
     address: { '@type': 'PostalAddress', ...managedSite.address },
     telephone: managedSite.contact.phone,
     email: managedSite.contact.email,

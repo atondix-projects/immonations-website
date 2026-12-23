@@ -42,7 +42,7 @@ export async function generateMetadata({
   const { locale, slug } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   const location = await getLocation(locale, slug)
-  if (!location) notFound()
+  if (!location) return {}
 
   return buildMetadata({
     locale,
@@ -61,13 +61,12 @@ export default async function LocationPage({
 }: {
   params: Promise<{ locale: string; slug: string }>
 }) {
-  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
-
   const { locale, slug } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
   const location = await getLocation(locale, slug)
   if (!location) notFound()
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
 
   const indexableRouteIds = new Set(listIndexableRoutes(locale).map((route) => route.id))
   const districts = isDistrictCity(slug)

@@ -13,6 +13,11 @@ const PREVIEW_HOST = { type: 'host', value: 'immonationgmbh\\.sites\\.atondix\\.
  * `tests/contracts/guides.test.ts` (PDF-G-16) prüft das.
  */
 const MOVED_PAGES = [
+  // Zabo ist der Nürnberger Name für Zerzabelshof.
+  { source: '/de/stadtteil/nuernberg/zabo', destination: '/de/stadtteil/nuernberg/zerzabelshof' },
+  { source: '/en/district/nuernberg/zabo', destination: '/en/district/nuernberg/zerzabelshof' },
+  { source: '/de/districts/nuernberg/zabo', destination: '/de/stadtteil/nuernberg/zerzabelshof' },
+  { source: '/en/districts/nuernberg/zabo', destination: '/en/district/nuernberg/zerzabelshof' },
   // „Meine Situation" 01 · Insolvenz
   { source: '/de/nische/insolvenz', destination: '/de/immobilie-verkaufen-insolvenz' },
   { source: '/en/selling-situation/insolvency', destination: '/en/sell-property-insolvency' },

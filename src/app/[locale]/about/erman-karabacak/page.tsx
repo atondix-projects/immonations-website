@@ -22,7 +22,14 @@ import { FOUNDER } from '@/lib/content/founder'
 import { formatGoogleRating, getGoogleRatingSummary } from '@/lib/content/google-reviews'
 import { HOME_INTRO_VIDEO } from '@/lib/content/home-intro-video'
 import { videoObjectFor } from '@/lib/content/video-metadata'
-import { breadcrumbList, faqPage, person, profilePage } from '@/lib/seo/jsonld'
+import {
+  breadcrumbList,
+  faqPage,
+  FOUNDER_PERSON_ID,
+  FOUNDER_PROFILE_URL,
+  person,
+  profilePage,
+} from '@/lib/seo/jsonld'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { localizePath } from '@/lib/seo/routes'
 import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
@@ -78,7 +85,6 @@ export default async function FounderPage({ params }: { params: Promise<{ locale
   const rating = formatGoogleRating(googleRating.rating, locale)
 
   const pageUrl = `${SITE.url}/${locale}${localizePath(PATH, locale)}`
-  const personId = `${pageUrl}#person`
   const videoLd = videoObjectFor(HOME_INTRO_VIDEO.src, {
     locale,
     name: heroT('videoTitle'),
@@ -90,11 +96,16 @@ export default async function FounderPage({ params }: { params: Promise<{ locale
     <div className="bg-background">
       <JsonLd
         data={[
-          profilePage({ locale, url: pageUrl, name: t('metadata.title'), personId }),
-          person({
+          profilePage({
             locale,
             url: pageUrl,
-            id: personId,
+            name: t('metadata.title'),
+            personId: FOUNDER_PERSON_ID,
+          }),
+          person({
+            locale,
+            url: FOUNDER_PROFILE_URL,
+            id: FOUNDER_PERSON_ID,
             name: t('hero.name'),
             givenName: FOUNDER.givenName,
             familyName: FOUNDER.familyName,

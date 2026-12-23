@@ -27,12 +27,12 @@ test('unmatched /de/a/b/c shows the branded bilingual 404', async ({ page }) => 
 for (const { path, title, home } of [
   { path: '/de/gibt-es-nicht', title: DE, home: 'Zur Startseite' },
   { path: '/en/does-not-exist', title: EN, home: 'Go to the home page' },
-  { path: '/de/objektart/gibt-es-nicht', title: DE, home: 'Zur Startseite' },
-  { path: '/en/property-type/does-not-exist', title: EN, home: 'Go to the home page' },
 ]) {
   test(`notFound() at ${path} is localized inside the site shell`, async ({ page }) => {
     const response = await page.goto(path)
     expect(response?.status()).toBe(404)
+    const html = (await response?.text())?.replace(/<script\b[\s\S]*?<\/script>/gi, '') ?? ''
+    expect(html).not.toContain('rel="canonical"')
     await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
     await expect(page.getByText(NEXT_DEFAULT)).toHaveCount(0)
     await expect(page.locator('header').first()).toBeVisible()
@@ -43,3 +43,20 @@ for (const { path, title, home } of [
     expect(robots.every((content) => content?.includes('noindex'))).toBe(true)
   })
 }
+
+test('missing cities and property guides use a real, server-rendered 404', async ({ request }) => {
+  for (const path of [
+    '/de/objektart/gibt-es-nicht',
+    '/en/property-type/does-not-exist',
+    '/de/stadt/gibt-es-nicht',
+    '/en/city/does-not-exist',
+  ]) {
+    const response = await request.get(path, { maxRedirects: 0 })
+    expect(response.status(), path).toBe(404)
+    const html = (await response.text()).replace(/<script\b[\s\S]*?<\/script>/gi, '')
+    expect(html, path).toContain(DE)
+    expect(html, path).toContain(EN)
+    expect(html, path).toMatch(/<meta[^>]+name="robots"[^>]+noindex/)
+    expect(html, path).not.toContain('rel="canonical"')
+  }
+})

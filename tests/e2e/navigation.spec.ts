@@ -1,5 +1,29 @@
 import { expect, test } from '@playwright/test'
 
+test('links consolidated district routes and labels both Langwasser price areas', async ({
+  request,
+}) => {
+  for (const [source, target] of [
+    ['/de/stadtteil/nuernberg/zabo', '/de/stadtteil/nuernberg/zerzabelshof'],
+    ['/en/district/nuernberg/zabo', '/en/district/nuernberg/zerzabelshof'],
+  ] as const) {
+    const alias = await request.get(source + '?utm_source=test', { maxRedirects: 0 })
+    expect(alias.status(), source).toBe(301)
+    expect(alias.headers().location, source).toBe(target + '?utm_source=test')
+    expect((await request.get(target)).status(), target).toBe(200)
+  }
+
+  const district = await request.get('/de/stadtteil/nuernberg/langwasser')
+  const html = await district.text()
+  expect(district.status()).toBe(200)
+  for (const category of ['Eigentumswohnungen', 'Häuser']) {
+    expect(html).toContain(category + ' (Langwasser Nord)')
+    expect(html).toContain(category + ' (Langwasser Süd)')
+  }
+  const comparison = await request.get('/de/stadtteil/nuernberg/dutzendteich')
+  expect(await comparison.text()).not.toContain('Benachbarte Lagen wie Buchenbühl')
+})
+
 test('desktop mega menu supports pointer and keyboard access', async ({ page }) => {
   await page.goto('/de')
   const seller = page.getByRole('button', { name: 'Ich will verkaufen' })

@@ -35,8 +35,11 @@ import { localizePath } from '@/lib/seo/routes'
 import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { externalLinkProps } from '@/lib/links'
 import { listAllReferences } from '@/lib/content/cockpit/references'
+import { FOUNDER } from '@/lib/content/founder'
 
 export const dynamic = 'force-dynamic'
+
+const ARTICLES_ABOUT_FOUNDER = new Set(['sponsoring-tsv-zirndorf', 'bildungsspende-uganda'])
 
 export async function generateMetadata({
   params,
@@ -331,6 +334,16 @@ export default async function BlogPostPage({
                   },
                 }}
               />
+            )}
+            {post.translationKey && ARTICLES_ABOUT_FOUNDER.has(post.translationKey) && (
+              <p className="mt-8 text-base">
+                <Link
+                  href="/about/erman-karabacak"
+                  className="text-brand-700 hover:text-brand-800 font-medium underline underline-offset-4"
+                >
+                  {t('founderProfile', { name: `${FOUNDER.givenName} ${FOUNDER.familyName}` })}
+                </Link>
+              </p>
             )}
             {/* Schlussmarke: das CI-Element als typografisches Endezeichen des
                 Artikels — dekorativ, daher ohne Label. */}

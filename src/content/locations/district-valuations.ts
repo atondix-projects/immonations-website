@@ -12,6 +12,135 @@ type DistrictValuation = {
 }
 
 export const DISTRICT_VALUATIONS: Readonly<Record<string, DistrictValuation>> = {
+  'erlangen:roethelheimpark': {
+    title: 'Immobilienpreise in Erlangen-Röthelheimpark',
+    description:
+      'Preisspannen für Eigentumswohnungen und Häuser im Röthelheimpark. Was beim Vergleich rund um den ehemaligen Exerzierplatz und bei der Bewertung vor Ort zählt.',
+    lede: 'Der ehemalige Exerzierplatz im Röthelheimpark ist nach Angaben der Stadt Erlangen ein Naturschutzgebiet. Beim Vergleich von Immobilien rund um diese Freifläche schauen wir darauf, wohin Wohnräume und Außenflächen ausgerichtet sind und wie der Zugang zum Haus liegt.',
+    answer:
+      'Im Preisatlas sind Eigentumswohnungen und Häuser im Röthelheimpark getrennt ausgewertet. Für eine Wohnung kommen Etage, Balkon und Zustand des Gemeinschaftseigentums hinzu. Bei einem Haus betrachten wir auch Grundstück, Zufahrt und nutzbare Außenflächen.',
+    source: {
+      label: 'Stadt Erlangen, Naturschutzgebiete im Stadtgebiet',
+      url: 'https://erlangen.de/aktuelles/naturschutzgebiete-in-der-stadt',
+    },
+    sections: [
+      {
+        title: 'Wohnungen am ehemaligen Exerzierplatz vergleichen',
+        text: 'Ein Blick ins Grün und der tatsächliche Weg ins Freie sind zwei unterschiedliche Merkmale. Halten Sie für die Besichtigung fest, auf welcher Seite die Wohnung liegt, wie Balkon oder Terrasse erreichbar sind und was davon laut Teilungserklärung zur Wohnung gehört.',
+      },
+    ],
+    faq: [
+      {
+        question: 'Gilt dieselbe Preisspanne für Häuser und Wohnungen im Röthelheimpark?',
+        answer:
+          'Der Preisatlas weist für beide Objektarten eigene Preisspannen aus. Für eine einzelne Immobilie wählen wir Vergleichsverkäufe mit ähnlichem Baualter, ähnlicher Aufteilung und vergleichbarer Lage.',
+      },
+    ],
+  },
+  'nuernberg:moegeldorf': {
+    title: 'Immobilienpreise in Nürnberg-Mögeldorf',
+    description:
+      'Preisspannen für Häuser und Eigentumswohnungen in Mögeldorf. Hinweise zur Grundstücks- und Gebäudebewertung und zum Vergleich mit Verkäufen im Stadtteil.',
+    lede: 'Im statistischen Bezirk Mögeldorf lagen Ende 2025 rund 21 Prozent der Wohnungen in Ein- oder Zweifamilienhäusern. Im Preisatlas finden Sie getrennte Spannen für Häuser und Eigentumswohnungen.',
+    answer:
+      'Beim Verkauf eines Hauses in Mögeldorf schauen wir auf Grundstück, Zustand und dokumentierte Wohnfläche. Bei einer Eigentumswohnung berücksichtigen wir zusätzlich Etage, gemeinschaftliche Bauteile und geplante Arbeiten am Gebäude.',
+    source: {
+      label: 'Stadt Nürnberg, Bezirksdatenblatt Mögeldorf 2025',
+      url: 'https://www.nuernberg.de/imperia/md/statistik/dokumente/bezirksdatenblatt/nbg/92-mogeldorf.pdf',
+    },
+    sections: [
+      {
+        title: 'Ein Reihenendhaus als Vergleich einordnen',
+        text: 'Der Marktdatenbericht enthält einen beurkundeten Verkauf eines Reihenendhauses in Mögeldorf. Für einen Vergleich prüfen wir, ob Grundstückszuschnitt, Gartenzugang und Zustand passen. Ein Reihenmittelhaus oder ein freistehendes Haus kann bei gleicher Wohnfläche anders bewertet werden.',
+        href: '/market-data',
+      },
+    ],
+    faq: [
+      {
+        question: 'Welche Unterlagen helfen beim Hausverkauf in Mögeldorf?',
+        answer:
+          'Beginnen Sie mit Lageplan, Grundriss und Wohnflächenberechnung. Eine Aufstellung der Modernisierungen und genehmigte Pläne für Anbauten erleichtern den Vergleich.',
+      },
+    ],
+  },
+  'nuernberg:maxfeld': {
+    title: 'Immobilienpreise in Nürnberg-Maxfeld',
+    description:
+      'Preisspannen für Häuser und Eigentumswohnungen in Maxfeld. Hinweise zur Bewertung von Altbau, Aufteilung und der Lage am Nürnberger Stadtpark.',
+    lede: 'Der Nürnberger Stadtpark liegt in Maxfeld. Bei Wohnungen in seiner Umgebung prüfen wir, wie Wohnräume und Balkon ausgerichtet sind, auf welcher Etage die Wohnung liegt und welche Wege im Alltag anfallen.',
+    answer:
+      'Der Preisatlas führt eigene Spannen für Maxfelder Häuser und Eigentumswohnungen. Bei einer Wohnung im Altbau betrachten wir die Ausstattung der Wohnung ebenso wie Heizung, Fenster und Sanierungsbedarf des Gebäudes.',
+    source: {
+      label: 'Stadt Nürnberg, Parks und Grünanlagen',
+      url: 'https://www.nuernberg.de/internet/stadtportal/parks.html',
+    },
+    sections: [
+      {
+        title: 'Ein Loft in Maxfeld als Vergleich nutzen',
+        text: 'Im Marktdatenbericht ist ein Loftverkauf aus Maxfeld enthalten. Für eine andere Wohnung prüfen wir unter anderem Raumhöhe, Belichtung und die angesetzte Wohnfläche. Ein konkreter Verkauf hilft vor allem, wenn Grundriss und Gebäude vergleichbar sind.',
+        href: '/market-data',
+      },
+    ],
+    faq: [
+      {
+        question: 'Was zählt bei einer Altbauwohnung in Maxfeld zur Bewertung?',
+        answer:
+          'Neben Einbauzustand und Grundriss helfen die letzten Protokolle der Eigentümergemeinschaft. Daraus geht hervor, welche Arbeiten beschlossen sind und wie die Gemeinschaft sie finanziert.',
+      },
+    ],
+  },
+  'nuernberg:gostenhof': {
+    title: 'Immobilienpreise in Nürnberg-Gostenhof',
+    description:
+      'Preisspannen für Eigentumswohnungen und Häuser in Gostenhof. Welche Unterlagen bei Altbau, Eigentümergemeinschaft und vermieteten Wohnungen helfen.',
+    lede: 'Rund 97 Prozent der Wohnungen im statistischen Bezirk Gostenhof befanden sich laut Stadt Ende 2025 in Gebäuden mit mindestens drei Wohnungen. Beim Verkauf einer Eigentumswohnung lohnt es sich deshalb, den Zustand des gesamten Hauses früh zu klären.',
+    answer:
+      'Der Preisatlas weist Häuser und Eigentumswohnungen in Gostenhof getrennt aus. Handelt es sich um eine vermietete Wohnung, prüfen wir auch den Mietvertrag und welche Einnahmen und Ausgaben dokumentiert sind.',
+    source: {
+      label: 'Stadt Nürnberg, Bezirksdatenblatt Gostenhof 2025',
+      url: 'https://www.nuernberg.de/imperia/md/statistik/dokumente/bezirksdatenblatt/nbg/04-gostenhof.pdf',
+    },
+    sections: [
+      {
+        title: 'Sanierungen im Mehrfamilienhaus einordnen',
+        text: 'In einer modernisierten Wohnung können Küche, Bad und Böden in gutem Zustand sein, während das Haus noch Arbeiten braucht. Fragen Sie vor dem Verkauf nach Beschlüssen zu Dach, Leitungen oder Heizung und legen Sie den aktuellen Wirtschaftsplan dazu.',
+      },
+    ],
+    faq: [
+      {
+        question:
+          'Kann ich den Preis eines Mehrfamilienhauses auf meine Eigentumswohnung übertragen?',
+        answer:
+          'Für eine einzelne Wohnung sind Verkäufe ähnlicher Wohnungen die bessere Vergleichsgrundlage. Beim gesamten Mehrfamilienhaus spielen zusätzlich die Erträge und der Zustand mehrerer Einheiten eine Rolle.',
+      },
+    ],
+  },
+  'zirndorf:banderbach': {
+    title: 'Immobilienpreise in Zirndorf-Banderbach',
+    description:
+      'Preisspannen für Häuser und Eigentumswohnungen in Banderbach. Welche Rolle Ortskern, Grundstückszuschnitt und dokumentierte Umbauten bei der Bewertung spielen.',
+    lede: 'Banderbach hat nach Angaben der Stadt Zirndorf seinen dörflichen Ortskern erhalten. Bei einem Haus im Ortskern klären wir vor dem Verkauf, wie Zufahrt, Garten und mögliche Nebengebäude liegen und welche Nutzung die vorhandenen Unterlagen belegen.',
+    answer:
+      'Unser Preisatlas zeigt für Banderbach getrennte Werte für Häuser und Eigentumswohnungen. Beim einzelnen Haus vergleichen wir Grundstückszuschnitt, genehmigte Wohnfläche und Zustand. Bei einer Wohnung prüfen wir zusätzlich, ob Stellplatz oder Garten zur Einheit gehören.',
+    source: {
+      label: 'Stadt Zirndorf, Ortsteil Banderbach',
+      url: 'https://www.zirndorf.de/unsere-stadt/stadtteile',
+    },
+    sections: [
+      {
+        title: 'Umbauten im Ortskern dokumentieren',
+        text: 'Ein ausgebauter Dachraum oder ein Nebengebäude kann für Käufer wichtig sein. Legen Sie vorhandene Pläne und Genehmigungen bereit, damit sich genehmigte Wohnfläche, Nebenfläche und mögliche Erweiterungen bei der Bewertung auseinanderhalten lassen.',
+      },
+    ],
+    faq: [
+      {
+        question:
+          'Warum unterscheiden sich Häuser mit ähnlicher Wohnfläche in Banderbach im Preis?',
+        answer:
+          'Bei ähnlicher Wohnfläche können der nutzbare Garten, die Zufahrt, der Grundstückszuschnitt und anstehende Modernisierungen unterschiedlich ausfallen. Deshalb betrachten wir Haus und Grundstück vor Ort.',
+      },
+    ],
+  },
   'nuernberg:boxdorf': {
     title: 'Immobilienbewertung in Nürnberg-Boxdorf',
     description:

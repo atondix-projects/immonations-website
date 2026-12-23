@@ -8,6 +8,66 @@ const locales = ['de', 'en'] as const
 // dieselbe Ausnahme wie `brandMentions: 2` in `tests/contracts/metadata-titles.test.ts`.
 const BRAND_MENTIONS: Readonly<Record<string, number>> = { '/group': 2 }
 
+test('links the founder from related content and shares the person ID in both languages', async ({
+  request,
+}) => {
+  for (const [profile, sources] of [
+    [
+      '/de/ueber/erman-karabacak',
+      [
+        '/de/engagement',
+        '/de/news/sponsoring-tsv-zirndorf-leichtathletik',
+        '/de/news/bildungsspende-uganda',
+      ],
+    ],
+    [
+      '/en/about/erman-karabacak',
+      [
+        '/en/engagement',
+        '/en/news/tsv-zirndorf-athletics-sponsorship',
+        '/en/news/uganda-education-donation',
+      ],
+    ],
+  ] as const) {
+    const response = await request.get(profile)
+    expect(response.status(), profile).toBe(200)
+    const html = await response.text()
+    const personId = SITE.url + '/de/ueber/erman-karabacak#person'
+    expect(html, profile).toContain('"founder":{"@id":"' + personId + '"}')
+    expect(html, profile).toContain('"mainEntity":{"@id":"' + personId + '"}')
+    expect(html, profile).toContain('"@type":"Person","@id":"' + personId + '"')
+
+    for (const source of sources) {
+      const article = await request.get(source)
+      expect(article.status(), source).toBe(200)
+      const html = (await article.text()).replace(/<script\b[\s\S]*?<\/script>/gi, '')
+      expect(html, source).toContain('href="' + profile + '"')
+    }
+  }
+})
+
+test('links the land-value guide to the priority land seller pages', async ({ request }) => {
+  for (const [guide, targets] of [
+    [
+      '/de/bodenrichtwert',
+      [
+        '/de/grundstueck-verkaufen-nuernberg',
+        '/de/grundstueck-verkaufen-fuerth',
+        '/de/grundstueck-verkaufen-zirndorf',
+      ],
+    ],
+    [
+      '/en/land-value',
+      ['/en/sell-land-nuremberg', '/en/sell-land-fuerth', '/en/sell-land-zirndorf'],
+    ],
+  ] as const) {
+    const response = await request.get(guide)
+    expect(response.status(), guide).toBe(200)
+    const html = (await response.text()).replace(/<script\b[\s\S]*?<\/script>/gi, '')
+    for (const target of targets) expect(html, guide).toContain('href="' + target + '"')
+  }
+})
+
 function publicUrl(locale: (typeof locales)[number], path: string) {
   return `/${locale}${path}`.replace(/\/$/, '') || `/${locale}`
 }
@@ -136,9 +196,9 @@ test('reserved, noindex, and unknown dynamic routes obey publication rules', asy
   expect(reserved.status()).toBe(404)
 
   const sitemap = await (await request.get('/sitemap.xml')).text()
-  for (const path of ['/de/seo']) {
+  for (const path of ['/seo', '/de/seo', '/en/seo', '/de/mail-vorschau', '/en/mail-preview']) {
     const response = await request.get(path)
-    expect(response.status()).toBe(200)
+    expect(response.status()).toBe(404)
     expect(await response.text()).toMatch(/<meta[^>]+name="robots"[^>]+noindex/i)
     expect(sitemap).not.toContain(`${SITE.url}${path}`)
   }

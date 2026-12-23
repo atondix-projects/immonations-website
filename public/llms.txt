@@ -111,7 +111,7 @@
 
 Der Referenz-Hub umfasst 31 archivierte Referenzobjekte aus 13 Orten. Jede Referenz ist nach Stadt, Objektart und Merkmal eingeordnet und besitzt drei optimierte Bilder, bilinguale Detailinhalte sowie eine getrennte Kennzeichnung gegenüber aktuellen Angeboten. Exakte Straßenadressen, nicht freigegebene Kennzahlen und ungeklärte Ergebnisvarianten werden nicht veröffentlicht.
 
-`/seo` ist nicht indexierbar. Die Sitemap führt die freigegebenen deutschen Stadtteilseiten. Weitere Stadtteilseiten und ihre englischen Fassungen stehen auf `noindex`. Indexierbare Seiten haben kanonische URLs und strukturierte Daten. Wenn beide Sprachfassungen indexierbar sind, verweisen sie gegenseitig aufeinander.
+Die Sitemap führt die freigegebenen deutschen Stadtteilseiten. Weitere Stadtteilseiten und ihre englischen Fassungen stehen auf `noindex`. Indexierbare Seiten haben kanonische URLs und strukturierte Daten. Wenn beide Sprachfassungen indexierbar sind, verweisen sie gegenseitig aufeinander.
 
 ## Auszeichnungen
 

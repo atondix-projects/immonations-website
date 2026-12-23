@@ -8,6 +8,7 @@ import { JsonLd } from '@/components/site/json-ld'
 import { CtaBand } from '@/components/site/templates/cta-band'
 import { FaqSection } from '@/components/site/templates/faq-section'
 import { PageHero } from '@/components/site/templates/page-hero'
+import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import {
   FAQ_CATEGORY_ORDER,
@@ -110,6 +111,16 @@ export default async function FaqHubPage({ params }: { params: Promise<{ locale:
               startIndex={group.startIndex}
               variant="nested"
               className={groupIndex > 0 ? 'border-border border-t' : undefined}
+              footer={
+                group.category === 'buyers' ? (
+                  <Link
+                    href="/purchase-costs"
+                    className="text-brand-700 hover:text-brand-800 mt-5 inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+                  >
+                    {t('purchaseCostsGuide')}
+                  </Link>
+                ) : null
+              }
             />
           ))}
         </div>

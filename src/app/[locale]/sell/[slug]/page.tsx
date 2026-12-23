@@ -55,7 +55,7 @@ export async function generateMetadata({
   const { locale, slug } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   const guide = await getSellerGuide(locale, slug)
-  if (!guide) notFound()
+  if (!guide) return {}
 
   const alternates = getSellerGuideAlternates(guide)
   const localizedPaths = Object.fromEntries(
@@ -82,14 +82,13 @@ export default async function SellerGuidePage({
 }: {
   params: Promise<{ locale: string; slug: string }>
 }) {
-  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
-
   const { locale, slug } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
 
   const guide = await getSellerGuide(locale, slug)
   if (!guide) notFound()
+  const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
 
   const nav = await getTranslations('Nav')
   const t = await getTranslations('SellerGuidePage')
