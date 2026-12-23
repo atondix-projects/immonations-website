@@ -105,7 +105,11 @@ export const NUERNBERG_PROFILES: readonly BuyerProfileRecord[] = [
   {
     id: 'nue-05',
     city: 'nuernberg',
-    districts: [d('moegeldorf', 'Mögeldorf'), d('zabo', 'Zabo'), d('st-jobst', 'St. Jobst')],
+    districts: [
+      d('moegeldorf', 'Mögeldorf'),
+      d('zerzabelshof', 'Zerzabelshof'),
+      d('st-jobst', 'St. Jobst'),
+    ],
     segment: 'retirees',
     propertyType: 'apartment',
     budgetMax: 420_000,

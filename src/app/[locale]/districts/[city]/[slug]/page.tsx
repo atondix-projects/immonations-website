@@ -26,10 +26,6 @@ function hasDistrict(city: CitySlug, slug: string) {
 
 function getDistrictContext(city: CitySlug, slug: string, locale: 'de' | 'en') {
   const valuation = DISTRICT_VALUATIONS[`${city}:${slug}`]
-  const districts = DISTRICTS[city] as readonly string[]
-  const index = districts.indexOf(slug)
-  const previous = districts[(index - 1 + districts.length) % districts.length]
-  const next = districts[(index + 1) % districts.length]
   const district = displayName(slug)
   const cityName = CITY_NAMES[city]
   const priceEntries = findEntriesByDistrictSlug(city, slug)
@@ -53,7 +49,7 @@ function getDistrictContext(city: CitySlug, slug: string, locale: 'de' | 'en') {
       sections: [
         {
           title: `Mikrolage in ${district}`,
-          text: `Wir prüfen die konkrete Straße, das direkte Umfeld und die für Käufer relevanten Wege. Benachbarte Lagen wie ${displayName(previous ?? '')} und ${displayName(next ?? '')} werden nur dann verglichen, wenn Objektart und Lagequalität tatsächlich passen.`,
+          text: 'Für den Vergleich achten wir auf die konkrete Straße, die Wege im Alltag und die Lage des Gebäudes auf dem Grundstück. Wir wählen Verkäufe mit ähnlicher Objektart und vergleichbarem Umfeld.',
         },
         {
           title: 'Objektmerkmale richtig gewichten',
@@ -91,7 +87,7 @@ function getDistrictContext(city: CitySlug, slug: string, locale: 'de' | 'en') {
     sections: [
       {
         title: `Micro-location in ${district}`,
-        text: `We review the specific street, immediate setting, and routes relevant to buyers. Nearby areas such as ${displayName(previous ?? '')} and ${displayName(next ?? '')} are compared only where property type and location quality genuinely match.`,
+        text: 'We look at the street, everyday journeys and how the building sits on the plot. We compare sales of similar properties in comparable settings.',
       },
       {
         title: 'Weighting property characteristics',
@@ -129,6 +125,7 @@ function districtPriceSections(
 ) {
   if (entries.length === 0) return []
 
+  const spansMultipleAreas = new Set(entries.map((entry) => entry.district)).size > 1
   const text = entries
     .map((entry) => {
       const category =
@@ -139,12 +136,13 @@ function districtPriceSections(
           : entry.category === 'apartment'
             ? 'Apartments'
             : 'Houses'
-      const range = `${formatPrice.format(entry.low)}–${formatPrice.format(entry.high)} pro m²`
+      const label = spansMultipleAreas ? `${category} (${entry.district})` : category
+      const range = `${formatPrice.format(entry.low)}–${formatPrice.format(entry.high)}`
       const median = formatPrice.format(entry.median)
 
       return locale === 'de'
-        ? `${category}: ${range}, Median ${median}, ausgewertet aus ${entry.sampleSize} Vermittlungsfällen.`
-        : `${category}: ${range}, median ${median}, evaluated from ${entry.sampleSize} brokerage cases.`
+        ? `${label}: ${range} pro m², Median ${median} pro m², ausgewertet aus ${entry.sampleSize} Vermittlungsfällen.`
+        : `${label}: ${range} per m², median ${median} per m², based on ${entry.sampleSize} brokerage cases.`
     })
     .join(' ')
 

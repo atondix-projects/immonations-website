@@ -225,7 +225,6 @@ export const DISTRICTS = {
     'wetzendorf',
     'woehrd',
     'worzeldorf',
-    'zabo',
     'zerzabelshof',
     'ziegelstein',
     'zollhaus',
