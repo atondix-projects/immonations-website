@@ -8,6 +8,7 @@ import {
 } from '@/lib/content/cockpit/model'
 import { managedMessages } from '@/lib/content/cockpit/messages'
 import { managedPosts } from '@/lib/content/cockpit/blog'
+import { isFounderArticle } from '@/lib/content/blog'
 import { prepareArticleHtml } from '@/lib/content/cockpit/article-html'
 import {
   contentFrameAncestors,
@@ -198,4 +199,29 @@ it('requires valid unique locale slugs and uses customer HTML without compiling 
   })
   value.collections.blog!.entries[0]!.values.slug = { de: '../secret' }
   expect(managedPosts(value, 'de')).toEqual([])
+})
+
+it('keeps the founder link for current and renamed Cockpit articles', () => {
+  const value: ManagedSnapshot = {
+    collections: {
+      blog: {
+        entries: [
+          {
+            id: 'editorial-record-17',
+            values: {
+              slug: { de: 'bildungsspende-uganda', en: 'education-in-uganda' },
+              legacySlug: { en: 'uganda-education-donation' },
+              title: { de: 'Bildungsspende', en: 'Education donation' },
+              description: { de: 'Text', en: 'Text' },
+              body: { de: '<p>Text</p>', en: '<p>Text</p>' },
+              date: '2026-04-28',
+            },
+          },
+        ],
+      },
+    },
+  }
+  expect(managedPosts(value, 'de')?.filter(isFounderArticle)).toHaveLength(1)
+  expect(managedPosts(value, 'en')?.filter(isFounderArticle)).toHaveLength(1)
+  expect(isFounderArticle({ slug: 'anderer-beitrag' })).toBe(false)
 })
