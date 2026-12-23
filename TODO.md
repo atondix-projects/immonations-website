@@ -57,12 +57,14 @@ Live-Abnahme und erneute Google-Abrufe sind separat eingeplant.
 - [x] Auf den Marktdaten-Seiten die Fallzahlen aus den Jahrestabellen sichtbar machen und die
   Stadtteilbeispiele davon abgrenzen. Marktüberblick und Preisatlas als eigene Auswertungen verlinken.
 - [ ] Nach Veröffentlichung den neuen Google-Abruf von `/de/marktdaten` prüfen.
+- [x] Die Käufer-FAQ in beiden Sprachen mit dem ausführlichen Kaufnebenkosten-Ratgeber
+  verbunden. Die öffentliche Stichprobe zeigte die FAQ zu derselben Suchabsicht.
 - [ ] Den Rückgang beim Kaufnebenkosten-Ratgeber eingrenzen. Vom 14. bis 20. Dezember meldet Google
   24 Impressionen und 0 Klicks, in der Vorwoche 796 Impressionen und 2 Klicks. Die
   Durchschnittsposition ging von 6,5 auf 11 zurück. Betroffene Anfragen umfassen
   „kaufnebenkosten bayern“ und „grunderwerbsteuer bayern“. Für diese im gleichen Zeitraum den
-  Seitenbericht gegenüberstellen, um einen Zielseitenwechsel zu erkennen. Erst danach
-  Überschrift, Snippet oder interne Links gezielt ändern.
+  Seitenbericht gegenüberstellen, um einen Zielseitenwechsel zu erkennen. Die Entscheidung
+  über Überschrift und Snippet folgt aus diesem Vergleich.
   [Wochenvergleich](https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Aimmonationgmbh.de&page=!https%3A%2F%2Fwww.immonationgmbh.de%2Fde%2Fkaufnebenkosten-grunderwerbsteuer&start_date=20261214&end_date=20261220&compare_start_date=20261207&compare_end_date=20261213)
 
 ### Batch 4 · Weitere Freigaben und Nachkontrolle
