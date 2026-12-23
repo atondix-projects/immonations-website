@@ -29,10 +29,15 @@ for (const { path, title, home } of [
   { path: '/en/does-not-exist', title: EN, home: 'Go to the home page' },
   { path: '/de/objektart/gibt-es-nicht', title: DE, home: 'Zur Startseite' },
   { path: '/en/property-type/does-not-exist', title: EN, home: 'Go to the home page' },
+  { path: '/de/stadt/gibt-es-nicht', title: DE, home: 'Zur Startseite' },
+  { path: '/en/city/does-not-exist', title: EN, home: 'Go to the home page' },
 ]) {
   test(`notFound() at ${path} is localized inside the site shell`, async ({ page }) => {
     const response = await page.goto(path)
     expect(response?.status()).toBe(404)
+    const html = (await response?.text())?.replace(/<script\b[\s\S]*?<\/script>/gi, '') ?? ''
+    expect(html).toContain(title)
+    expect(html).not.toContain('rel="canonical"')
     await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
     await expect(page.getByText(NEXT_DEFAULT)).toHaveCount(0)
     await expect(page.locator('header').first()).toBeVisible()

@@ -136,9 +136,9 @@ test('reserved, noindex, and unknown dynamic routes obey publication rules', asy
   expect(reserved.status()).toBe(404)
 
   const sitemap = await (await request.get('/sitemap.xml')).text()
-  for (const path of ['/de/seo']) {
+  for (const path of ['/seo', '/de/seo', '/en/seo', '/de/mail-vorschau', '/en/mail-preview']) {
     const response = await request.get(path)
-    expect(response.status()).toBe(200)
+    expect(response.status()).toBe(404)
     expect(await response.text()).toMatch(/<meta[^>]+name="robots"[^>]+noindex/i)
     expect(sitemap).not.toContain(`${SITE.url}${path}`)
   }
