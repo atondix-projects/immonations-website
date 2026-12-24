@@ -322,6 +322,8 @@ test('links relevant references and guides to the local seller pages', async ({ 
     ['/en/references/forchheim-reihenhaus', ['/en/sell-house-forchheim']],
     ['/de/referenzen/schwabach-abenberger', ['/de/wohnung-verkaufen-schwabach']],
     ['/en/references/schwabach-abenberger', ['/en/sell-apartment-schwabach']],
+    ['/de/immobilie-verkaufen-umzug', ['/de/haus-verkaufen-erlangen']],
+    ['/en/sell-property-relocation', ['/en/sell-house-erlangen']],
   ] as const
   const sellerTargets = new Set<string>(cases.flatMap(([, targets]) => [...targets]))
 
