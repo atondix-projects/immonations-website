@@ -40,8 +40,9 @@ keinen Ausschluss durch `noindex`. Der Datenstand liegt vor beiden Releases.
   `/de/impressum` und `/en/imprint` bleiben im Footer erreichbar und tragen `noindex, follow`.
   Am 23. Dezember war das deutsche Impressum laut Einzelprüfung noch indexiert. Der gespeicherte
   Crawl vom 1. Dezember meldete noch „Indexierung zulässig“. Das englische Impressum war
-  nicht indexiert. Die Mail-Vorschau bleibt in Produktion 404, die zwölf Formularbestätigungen
-  bleiben bei `noindex`.
+  nicht indexiert. Am 24. Dezember bestätigte der Google-Live-Test das aktuelle `noindex` für das
+  deutsche Impressum. Der gespeicherte Crawl blieb vom 1. Dezember. Die Mail-Vorschau bleibt in
+  Produktion 404, die zwölf Formularbestätigungen bleiben bei `noindex`.
   [Prüfung DE](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=9BJulgcgiMqSZBpKp-lA-g)
   · [Prüfung EN](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=k4zfSa9p8R2lVZN5i-GJmg)
 
