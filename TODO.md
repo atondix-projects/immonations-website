@@ -16,8 +16,14 @@ Alle 14 Smoke-Checks bestanden. Die frühere Demo-Domain leitet mit HTTP 301 auf
 Die Search Console meldete am 23. Dezember einen erfolgreichen Sitemap-Abruf mit 312 erkannten
 URLs. Der am 24. Dezember geprüfte Sammelbericht hat den Datenstand 21. Dezember. Der Sitemap-Filter
 zeigt 224 indexierte URLs und 94 mit „Gefunden – zurzeit nicht indexiert“. Google meldet dort
-keinen Ausschluss durch `noindex`. Der Datenstand liegt vor beiden Releases.
+keinen Ausschluss durch `noindex`. Der Datenstand liegt vor den Releases vom 23. und 24. Dezember.
 [PR #63](https://github.com/atondix-projects/immonations-website/pull/63)
+
+PR #65 wurde am 24. Dezember 2026 um 09:43 UTC auf Commit `02016f2` bereitgestellt. Live:
+312 Sitemap-URLs und 14 bestandene Smoke-Checks. Die neuen Referenzlinks für Forchheim und
+Schwabach funktionieren in beiden Sprachen in beide Richtungen. Die geprüften Quell- und Zielseiten
+liefern HTTP 200, stehen in der Sitemap und haben einen Canonical auf die eigene URL.
+[PR #65](https://github.com/atondix-projects/immonations-website/pull/65)
 
 ### Batch 1 · Interne Routen, Weiterleitungen und Fehlerseiten
 
@@ -75,7 +81,12 @@ keinen Ausschluss durch `noindex`. Der Datenstand liegt vor beiden Releases.
   [Prüfung Zirndorf](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=6LLCQGuSnEW7Eafca7diYw)
   · [Prüfung Nürnberg](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=WOi6yrXgy4pXXxnyrEMmTg)
   · [Prüfung Fürth](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=8l66uXRCosD7idPtKrJkew)
-- [ ] Die drei Grundstücksseiten nach dem nächsten Google-Crawl erneut prüfen.
+- [x] Die drei Grundstücksseiten am 24. Dezember erneut geprüft. Google hat alle drei nach den
+  Anträgen indexiert. Der letzte Abruf war für Fürth am 23. Dezember und für Zirndorf und Nürnberg
+  am 24. Dezember.
+  [Google-Prüfung Zirndorf](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=k3LFQ55RAGcbtznX_OKbSA)
+  · [Google-Prüfung Nürnberg](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=xLZTsiCwZBtm2QWg2-SMng)
+  · [Google-Prüfung Fürth](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=psuWWFNyu4vqKUxYhsvFiQ)
 
 ### Batch 3 · Gründerprofil, Marktdaten und Ratgeber
 
@@ -95,7 +106,8 @@ keinen Ausschluss durch `noindex`. Der Datenstand liegt vor beiden Releases.
   bestätigte, dass Google die aktuelle URL abrufen und indexieren kann.
   [URL-Prüfung](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=Vr1U9G0pAnl9tlDTLlIqAg)
 - [ ] Beim nächsten Google-Crawl prüfen, ob der gespeicherte Abruf auf den Stand nach
-  Veröffentlichung der neuen Marktdaten-Aufbereitung wechselt.
+  Veröffentlichung der neuen Marktdaten-Aufbereitung wechselt. Am 24. Dezember war die Seite
+  weiterhin indexiert. Der gespeicherte Googlebot-Abruf stand noch auf dem 19. Dezember.
 - [x] Die Käufer-FAQ in beiden Sprachen mit dem ausführlichen Kaufnebenkosten-Ratgeber
   verbunden. Die öffentliche Stichprobe zeigte die FAQ zu derselben Suchabsicht.
 - [x] Den historischen Rückgang beim Kaufnebenkosten-Ratgeber eingegrenzt. Vom 14. bis 20. Dezember
@@ -119,13 +131,18 @@ keinen Ausschluss durch `noindex`. Der Datenstand liegt vor beiden Releases.
   abgleichen und die Texte fachlich gegenlesen. Konkret geht es um `ERL-02` (Röthelheimpark),
   `NUE-05` (Mögeldorf), `NUE-04` (Maxfeld), `NUE-03` (Gostenhof) und `ZIR-03` (Banderbach).
   Diese Website-Codes haben noch keine hinterlegte Zuordnung zu einzelnen onOffice-Datensätzen.
-  Englische Entwürfe erst mit lokalem Inhalt öffnen.
+  Die fünf deutschen Entwürfe lieferten am 24. Dezember HTTP 200 mit `noindex` und fehlten in der
+  Sitemap. Englische Entwürfe erst mit lokalem Inhalt öffnen.
 - [x] Den Standorttext für Schwabach Grundstück in DE und EN ergänzt und den amtlichen
   Stichtag 1. Januar 2026 belegt.
   [Gutachterausschuss Schwabach](https://www.schwabach.de/de/politik/referate/referat-4-stadtplanung-und-bauwesen/796-bauordnungsamt/799-dienstleistungen-des-bauordnungsamtes/484-gutachterausschuss-stadt-schwabach.html)
 - [ ] Schwabach Grundstück nach belegter Wohnbauland-Spanne mit Quelle, Stichtag und Nutzungsfreigabe
-  ergänzen. Die städtische Seite bestätigt die kostenlose Einsicht. Eine zur Veröffentlichung
-  freigegebene Spanne liegt noch nicht vor.
+  ergänzen. Die städtische Seite bestätigt die kostenlose Einsicht. Die Nutzungsbedingungen des
+  BayernAtlas sehen für Nutzungen über den beschriebenen Rahmen hinaus eine Einwilligung vor.
+  Beim Gutachterausschuss die amtliche Wohnbauland-Spanne zum 1. Januar 2026 samt Quellenangabe und
+  Bestätigung zur Veröffentlichung für diese Website anfragen. Bis dahin bleibt die Seite auf
+  `noindex`.
+  [BayernAtlas-Nutzungsbedingungen, Abschnitt 2.2](https://geodaten.bayern.de/bayernatlas/custom/content/bodenrichtwerte/nutzungsbedingungen_bodenrichtwerte.pdf#page=1)
 - [x] Die 94 Beispiele mit Status „Gefunden“ aus dem Bericht vom 21. Dezember auf die aktuelle
   Sitemap abgeglichen. Davon sind 93 weiterhin enthalten, darunter 14 lokale Verkäuferseiten,
   33 Referenzen und zwölf Stellenanzeigen. Das frühere englische Exposé `/en/property/in-587-1885`
@@ -137,21 +154,32 @@ keinen Ausschluss durch `noindex`. Der Datenstand liegt vor beiden Releases.
   leiten live mit jeweils einem Sprung auf indexierbare Ziele unter `/de/`.
   [Google-Bericht zu gecrawlten URLs](https://search.google.com/search-console/index/drilldown?resource_id=sc-domain%3Aimmonationgmbh.de&item_key=CAMYFyAC)
 - [ ] Die erneut gemeldeten lokalen Verkäuferseiten und wichtigen Referenzen mit dem ersten
-  Google-Bericht nach dem Rollout abgleichen. Die Einzelprüfung vom 24. Dezember meldete
-  „Gefunden – zurzeit nicht indexiert“ für die Hausverkaufsseiten in Erlangen und Forchheim und
-  „URL ist Google nicht bekannt“ für die Schwabacher Wohnungsverkaufsseite. Der Live-Crawl
-  bestätigte bei allen drei HTTP 200, den Canonical auf die eigene URL und Indexierbarkeit.
-  [Prüfung Erlangen](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=bGLuxi8dPRpX7hgt_xmg9w)
-  · [Prüfung Forchheim](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=dj3_sYzPdZSFu959fEGHRQ)
-  · [Prüfung Schwabach](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=57niQyDC_wGKyIU0jy9rhQ)
+  Google-Bericht nach dem Rollout abgleichen. Die Einzelprüfung vom 24. Dezember meldete vor den
+  Indexierungsanträgen „Gefunden – zurzeit nicht indexiert“ für die Hausverkaufsseiten in Erlangen
+  und Forchheim sowie für die Wohnungsverkaufsseite in Schwabach. Der Live-Crawl bestätigte bei
+  allen drei HTTP 200, den Canonical auf die eigene URL und Indexierbarkeit.
+  [Prüfung Erlangen](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=HXiDQpPdYENObOrBLPcFUw)
+  · [Prüfung Forchheim](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=rw-kgRKD00sMFmaFMxRbQA)
+  · [Prüfung Schwabach](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=qI6gBVsK5Zk412tZ5RlwGQ)
+- [x] Nach dem Live-Test von PR #65 die drei deutschen Verkäuferseiten in Forchheim, Schwabach
+  und Erlangen am 24. Dezember zur Indexierung eingereicht. Google bestätigte alle drei Anträge
+  und nahm die URLs in die Crawling-Warteschlange auf. Die Aufnahme in den Index wird beim
+  nächsten Abgleich geprüft.
 - [x] Interne Links der drei Verkäuferseiten geprüft. Im Hauptinhalt der deutschen Sitemap-Seiten
   wurden vor dem Nachtrag zehn Quellseiten für Erlangen, zehn für Forchheim und neun für Schwabach
   gefunden. Darunter waren keine Referenzdetailseiten oder redaktionellen Ratgeber.
 - [x] Die veröffentlichten Referenzen zum Forchheimer Reihenhaus und zur Schwabacher
-  Eigentumswohnung mit den passenden Verkaufsseiten verknüpft. Die Links sind in beiden Sprachen
-  im Nachfolge-PR enthalten. Die Erlanger Referenz belegt einen Wohnungsverkauf.
-- [ ] Die neuen Referenzlinks nach ihrer Veröffentlichung live prüfen. Für „Haus verkaufen
-  Erlangen“ einen inhaltlich passenden Ratgeber oder eine konkrete Hausreferenz ergänzen.
+  Eigentumswohnung mit den passenden Verkaufsseiten verknüpft. Alle vier neuen Referenzlinks und
+  die Rücklinks von den Verkaufsseiten wurden nach dem Deployment live bestätigt. Die Erlanger
+  Referenz belegt einen Wohnungsverkauf.
+- [x] Für „Haus verkaufen Erlangen“ einen passenden Ratgeber verknüpft. „Immobilie verkaufen
+  wegen Umzug“ richtet sich auch an Verkäufer in Erlangen und verlinkt im Nachfolge-PR in beiden
+  Sprachen auf die lokale Hausverkaufsseite. Der Playwright-Test prüft beide Links.
+- [ ] Nach Veröffentlichung des Erlanger Ratgeberlinks beide Sprachversionen in Produktion prüfen.
+- [ ] Crawl der beiden neuen Referenzquellen beobachten. Am 24. Dezember war die deutsche
+  Schwabacher Referenz indexiert. Die Forchheimer Reihenhaus-Referenz meldete Google als unbekannt.
+  [Google-Prüfung Referenz Schwabach](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=qRU7SS3nGiUCsLnbo8iMhA)
+  · [Google-Prüfung Referenz Forchheim](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=JFpxqdfLoKcSXmir4zIgKw)
 - [x] Nach PR #63 alle Sitemap-URLs auf Status, Canonical, wechselseitiges hreflang, Robots und
   interne Erreichbarkeit geprüft. Die 14 Produktions-Smoke-Checks liefen ohne Testanfragen.
   Alle 312 Seiten hatten einen H1, eigene Titel und Beschreibungen sowie Social-Metadaten und

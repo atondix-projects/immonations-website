@@ -23,6 +23,7 @@ const LOCAL_SALES_BY_GUIDE: Partial<Record<GuideId, readonly LocalSalePage['id']
   'sales-process': ['apartment-nuernberg', 'house-fuerth'],
   'sell-renovation-property': ['house-fuerth'],
   'sell-rented-apartment': ['apartment-nuernberg'],
+  'sell-when-relocating': ['house-erlangen'],
 }
 
 function formatDate(iso: string, locale: GuideLocale) {
