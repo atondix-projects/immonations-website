@@ -318,7 +318,12 @@ test('links relevant references and guides to the local seller pages', async ({ 
     ['/en/references/nuernberg-eigentumswohnung', ['/en/sell-apartment-nuremberg']],
     ['/en/references/fuerth-mehrfamilienhaus', ['/en/sell-house-fuerth']],
     ['/en/property-sale-process', ['/en/sell-apartment-nuremberg', '/en/sell-house-fuerth']],
+    ['/de/referenzen/forchheim-reihenhaus', ['/de/haus-verkaufen-forchheim']],
+    ['/en/references/forchheim-reihenhaus', ['/en/sell-house-forchheim']],
+    ['/de/referenzen/schwabach-abenberger', ['/de/wohnung-verkaufen-schwabach']],
+    ['/en/references/schwabach-abenberger', ['/en/sell-apartment-schwabach']],
   ] as const
+  const sellerTargets = new Set<string>(cases.flatMap(([, targets]) => [...targets]))
 
   for (const [source, expected] of cases) {
     const response = await request.get(source)
@@ -326,11 +331,7 @@ test('links relevant references and guides to the local seller pages', async ({ 
     const html = (await response.text()).replace(/<script[\s\S]*?<\/script>/g, '')
     const matches = [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)]
       .map(([, href]) => href)
-      .filter((href) =>
-        [apartment, house, '/en/sell-apartment-nuremberg', '/en/sell-house-fuerth'].includes(
-          href ?? '',
-        ),
-      )
+      .filter((href) => href && sellerTargets.has(href))
 
     expect(matches.sort(), source).toEqual([...expected].sort())
   }

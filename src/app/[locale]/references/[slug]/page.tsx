@@ -37,6 +37,8 @@ const LOCAL_SALE_BY_REFERENCE: Partial<Record<ReferenceId, LocalSalePage['id']>>
   'nuernberg-zuericher-52': 'apartment-nuernberg',
   'fuerth-mehrfamilienhaus': 'house-fuerth',
   'oberasbach-einfamilienhaus': 'house-fuerth',
+  'forchheim-reihenhaus': 'house-forchheim',
+  'schwabach-abenberger': 'apartment-schwabach',
 }
 
 /** Exactly one — „1" takes the singular, „1.5" and „4.5" stay plural. */

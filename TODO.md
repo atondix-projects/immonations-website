@@ -10,13 +10,24 @@ diesem Bericht, sind laut neuerer Einzelprüfung aber indexiert. Zirndorf und da
 Gründerprofil sind ebenfalls indexiert.
 [Sitemap-Bericht](https://search.google.com/search-console/index?resource_id=sc-domain%3Aimmonationgmbh.de&pages=SITEMAP&sitemap=https%3A%2F%2Fwww.immonationgmbh.de%2Fsitemap.xml)
 
-Erledigte Punkte bezeichnen Änderungen im Release-Branch oder abgeschlossene Prüfungen.
-Live-Abnahme und erneute Google-Abrufe sind separat eingeplant.
+PR #63 wurde am 23. Dezember 2026 um 17:36 UTC auf dem Commit `9f8bf1b` bereitgestellt.
+Der Produktionscrawl bestätigte 312 Sitemap-URLs und 194 weitere interne Linkziele mit HTTP 200.
+Alle 14 Smoke-Checks bestanden. Die frühere Demo-Domain leitet mit HTTP 301 auf `/de` um.
+Die Search Console meldete am 23. Dezember einen erfolgreichen Sitemap-Abruf mit 312 erkannten
+URLs. Der am 24. Dezember geprüfte Sammelbericht hat den Datenstand 21. Dezember. Der Sitemap-Filter
+zeigt 224 indexierte URLs und 94 mit „Gefunden – zurzeit nicht indexiert“. Google meldet dort
+keinen Ausschluss durch `noindex`. Der Datenstand liegt vor beiden Releases.
+[PR #63](https://github.com/atondix-projects/immonations-website/pull/63)
 
 ### Batch 1 · Interne Routen, Weiterleitungen und Fehlerseiten
 
 - [x] Die SEO-Prüfseite unter `/seo`, `/de/seo` und `/en/seo` aus der laufenden Website nehmen.
-  Abnahme mit echtem 404 und ohne Sitemap-Eintrag. Bestehende Cockpit-Inhalts-IDs bleiben reserviert.
+  `/seo` leitet auf `/de/seo` weiter. Beide lokalisierten URLs liefern 404 und fehlen in der
+  Sitemap. Bestehende Cockpit-Inhalts-IDs bleiben reserviert.
+- [x] Alle fünf domainweiten `noindex`-Beispiele im aktualisierten Google-Bericht einzeln geprüft.
+  Sie gehören zur entfernten SEO-Prüfseite oder zur zurückgestellten Schwabacher Grundstücksseite
+  samt Alias-URLs. Für diese Fälle ist keine Indexfreigabe erforderlich.
+  [Google-Bericht zu noindex](https://search.google.com/search-console/index/drilldown?resource_id=sc-domain%3Aimmonationgmbh.de&item_key=CAMYCCAC)
 - [x] Fehlende Stadt- und Objektart-URLs in beiden Sprachen als lesbare 404 bereits im ersten HTML
   ausliefern. Status 404, `noindex` und kein Canonical zur Startseite prüfen. Die globale
   zweisprachige 404 und gültige Routen mitprüfen.
@@ -27,7 +38,12 @@ Live-Abnahme und erneute Google-Abrufe sind separat eingeplant.
   internen Linkzielen aktiver Sitemap-Seiten war kein defektes Ziel.
 - [ ] Beim nächsten Google-Abruf prüfen, ob das Impressum aus den Suchergebnissen fällt.
   `/de/impressum` und `/en/imprint` bleiben im Footer erreichbar und tragen `noindex, follow`.
-  Die Mail-Vorschau bleibt in Produktion 404, die zwölf Formularbestätigungen bleiben bei `noindex`.
+  Am 23. Dezember war das deutsche Impressum laut Einzelprüfung noch indexiert. Der gespeicherte
+  Crawl vom 1. Dezember meldete noch „Indexierung zulässig“. Das englische Impressum war
+  nicht indexiert. Die Mail-Vorschau bleibt in Produktion 404, die zwölf Formularbestätigungen
+  bleiben bei `noindex`.
+  [Prüfung DE](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=9BJulgcgiMqSZBpKp-lA-g)
+  · [Prüfung EN](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=k4zfSa9p8R2lVZN5i-GJmg)
 
 ### Batch 2 · Stadtteile und lokale Landingpages
 
@@ -43,50 +59,118 @@ Live-Abnahme und erneute Google-Abrufe sind separat eingeplant.
   Zirndorf, Nürnberg und Fürth.
 - [ ] Für „immobilienmakler zirndorf“ die Impressionen und Klicks je Zielseite nach dem
   Rollout erneut vergleichen. Ausgangswert bis 21. Dezember sind 11 von 12 Klicks auf
-  Startseiten-URLs und einer auf die Stadtseite. Weitere Direktlinks aus Artikeln ergänzen,
-  wenn sie eine konkrete Frage zur Stadt vertiefen.
-- [ ] Die eingereichten Verkäuferseiten „Wohnung verkaufen Nürnberg“ und „Haus verkaufen Fürth“
-  nach dem nächsten Google-Abruf prüfen. Danach die drei priorisierten Grundstücksseiten
-  einzeln abgleichen.
+  Startseiten-URLs und einer auf die Stadtseite. Die kanonische Stadtseite war bei der
+  URL-Prüfung am 23. Dezember indexiert. Weitere Direktlinks aus Artikeln ergänzen, wenn sie
+  eine konkrete Frage zur Stadt vertiefen.
+  [Google-Prüfung der Stadtseite](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=CvvHs5Yn6m_HJy2es3undw)
+- [x] „Wohnung verkaufen Nürnberg“ und „Haus verkaufen Fürth“ am 23. Dezember per
+  URL-Prüfung als indexiert bestätigt.
+  [Prüfung Nürnberg](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=lEmTGdsJs05-S0FN0usfiw)
+  · [Prüfung Fürth](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=18MY9bSiFRkojKldFyXzNw)
+- [x] Die drei priorisierten Grundstücksseiten am 23. Dezember einzeln abgeglichen und zur
+  Indexierung eingereicht. Vor der Einreichung meldete Google für Zirndorf und Nürnberg „URL ist
+  Google nicht bekannt“, für Fürth „Gefunden – zurzeit nicht indexiert“. Google bestätigte für
+  alle drei die Aufnahme in die Crawling-Warteschlange.
+  [Prüfung Zirndorf](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=6LLCQGuSnEW7Eafca7diYw)
+  · [Prüfung Nürnberg](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=WOi6yrXgy4pXXxnyrEMmTg)
+  · [Prüfung Fürth](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=8l66uXRCosD7idPtKrJkew)
+- [ ] Die drei Grundstücksseiten nach dem nächsten Google-Crawl erneut prüfen.
 
 ### Batch 3 · Gründerprofil, Marktdaten und Ratgeber
 
 - [x] Das Gründerprofil auf Engagement sowie den TSV- und Uganda-Artikeln
   in derselben Sprache verlinken. DE und EN verwenden eine gemeinsame `Person`-ID mit eigenen
   `ProfilePage`-URLs. Die Organisation verweist auf dieselbe Gründer-ID.
+- [x] Zuordnung im Cockpit korrigiert. Der erste Live-Test fand fehlende Gründerlinks in den vier
+  redaktionell verwalteten Artikeln. Die Zuordnung verwendet jetzt die aktuellen oder früheren
+  Artikelslugs. PR #64 wurde am 23. Dezember um 17:50 UTC auf Commit `c462bac` bereitgestellt.
+  Der Live-Test bestätigte alle vier Artikellinks, beide Engagement-Links und die gemeinsame
+  strukturierte Gründer-ID in beiden Sprachfassungen.
+  [PR #64](https://github.com/atondix-projects/immonations-website/pull/64)
 - [x] Auf den Marktdaten-Seiten die Fallzahlen aus den Jahrestabellen sichtbar machen und die
   Stadtteilbeispiele davon abgrenzen. Marktüberblick und Preisatlas als eigene Auswertungen verlinken.
-- [ ] Nach Veröffentlichung den neuen Google-Abruf von `/de/marktdaten` prüfen.
+- [x] `/de/marktdaten` am 23. Dezember als indexiert bestätigt. Gespeicherter Googlebot-Abruf
+  vom 19. Dezember. Die kanonische URL lautet `/de/marktdaten`. Der Live-Test nach dem Release
+  bestätigte, dass Google die aktuelle URL abrufen und indexieren kann.
+  [URL-Prüfung](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=Vr1U9G0pAnl9tlDTLlIqAg)
+- [ ] Beim nächsten Google-Crawl prüfen, ob der gespeicherte Abruf auf den Stand nach
+  Veröffentlichung der neuen Marktdaten-Aufbereitung wechselt.
 - [x] Die Käufer-FAQ in beiden Sprachen mit dem ausführlichen Kaufnebenkosten-Ratgeber
   verbunden. Die öffentliche Stichprobe zeigte die FAQ zu derselben Suchabsicht.
-- [ ] Den Rückgang beim Kaufnebenkosten-Ratgeber eingrenzen. Vom 14. bis 20. Dezember meldet Google
-  24 Impressionen und 0 Klicks, in der Vorwoche 796 Impressionen und 2 Klicks. Die
-  Durchschnittsposition ging von 6,5 auf 11 zurück. Betroffene Anfragen umfassen
-  „kaufnebenkosten bayern“ und „grunderwerbsteuer bayern“. Für diese im gleichen Zeitraum den
-  Seitenbericht gegenüberstellen, um einen Zielseitenwechsel zu erkennen. Die Entscheidung
-  über Überschrift und Snippet folgt aus diesem Vergleich.
-  [Wochenvergleich](https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Aimmonationgmbh.de&page=!https%3A%2F%2Fwww.immonationgmbh.de%2Fde%2Fkaufnebenkosten-grunderwerbsteuer&start_date=20261214&end_date=20261220&compare_start_date=20261207&compare_end_date=20261213)
+- [x] Den historischen Rückgang beim Kaufnebenkosten-Ratgeber eingegrenzt. Vom 14. bis 20. Dezember
+  meldet Google 24 Impressionen und 0 Klicks, in der Vorwoche 796 Impressionen und 2 Klicks.
+  „Kaufnebenkosten Bayern“ fiel von 104 auf 2 Impressionen und durchschnittlich von Position 8
+  auf 21. „Grunderwerbsteuer Bayern“ fiel von 4 auf 2 Impressionen und von Position 17 auf 30.
+  Für beide exakten Suchanfragen war in beiden Wochen ausschließlich der Kaufnebenkosten-Ratgeber
+  im Seitenbericht sichtbar. Der Rückgang lässt sich für diese Suchanfragen nicht mit einem
+  Wechsel der Landingpage erklären.
+  [Kaufnebenkosten Bayern](https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Aimmonationgmbh.de&breakdown=page&query=!kaufnebenkosten%20bayern&start_date=20261214&end_date=20261220&compare_start_date=20261207&compare_end_date=20261213)
+  · [Grunderwerbsteuer Bayern](https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Aimmonationgmbh.de&breakdown=page&query=!grunderwerbsteuer%20bayern&start_date=20261214&end_date=20261220&compare_start_date=20261207&compare_end_date=20261213)
+- [ ] Die Wirkung des neuen FAQ-Links nach erneutem Crawling prüfen. In der nächsten vollständigen
+  Woche Impressionen und Position der beiden Suchanfragen vergleichen, bevor Titel und Snippet
+  anhand dieser Daten geändert werden.
 
 ### Batch 4 · Weitere Freigaben und Nachkontrolle
 
 - [x] Die deutschen Entwürfe für Röthelheimpark, Mögeldorf, Maxfeld, Gostenhof und Banderbach
   um lokale Angaben mit städtischen Quellen ergänzt. Die Preisstichproben kommen aus dem Preisatlas.
 - [ ] Vor Freigabe der fünf Entwürfe die dort angezeigten Suchkundenprofile mit onOffice
-  abgleichen und die Texte fachlich gegenlesen. Englische Entwürfe erst mit lokalem Inhalt öffnen.
+  abgleichen und die Texte fachlich gegenlesen. Konkret geht es um `ERL-02` (Röthelheimpark),
+  `NUE-05` (Mögeldorf), `NUE-04` (Maxfeld), `NUE-03` (Gostenhof) und `ZIR-03` (Banderbach).
+  Diese Website-Codes haben noch keine hinterlegte Zuordnung zu einzelnen onOffice-Datensätzen.
+  Englische Entwürfe erst mit lokalem Inhalt öffnen.
 - [x] Den Standorttext für Schwabach Grundstück in DE und EN ergänzt und den amtlichen
   Stichtag 1. Januar 2026 belegt.
   [Gutachterausschuss Schwabach](https://www.schwabach.de/de/politik/referate/referat-4-stadtplanung-und-bauwesen/796-bauordnungsamt/799-dienstleistungen-des-bauordnungsamtes/484-gutachterausschuss-stadt-schwabach.html)
 - [ ] Schwabach Grundstück nach belegter Wohnbauland-Spanne mit Quelle, Stichtag und Nutzungsfreigabe
   ergänzen. Die städtische Seite bestätigt die kostenlose Einsicht. Eine zur Veröffentlichung
   freigegebene Spanne liegt noch nicht vor.
-- [ ] Die 97 bekannten Live-URLs mit Status „Gefunden“ nach Verkäufern, Referenzen, Stellen und
-  Ratgebern nachverfolgen. Der Abgleich enthält unter anderem 35 Referenzen und zwölf Stellenanzeigen.
-  Nach dem Release dieselbe Live-Sitemap mit dem Google-Bericht vergleichen und anfangs nur die
-  wichtigsten URLs einzeln nachprüfen.
-- [ ] Nach dem Release alle Sitemap-URLs erneut auf Status, Canonical, hreflang, Robots und interne
-  Erreichbarkeit prüfen. Die 14 Produktions-Smoke-Checks laufen ohne Testanfragen.
-- [ ] Organische Einstiegsseiten und Ereignisse aus Umami mit der Search Console für denselben
-  Zeitraum abgleichen. Core Web Vitals prüfen, sobald Felddaten vorliegen.
+- [x] Die 94 Beispiele mit Status „Gefunden“ aus dem Bericht vom 21. Dezember auf die aktuelle
+  Sitemap abgeglichen. Davon sind 93 weiterhin enthalten, darunter 14 lokale Verkäuferseiten,
+  33 Referenzen und zwölf Stellenanzeigen. Das frühere englische Exposé `/en/property/in-587-1885`
+  fehlt erwartungsgemäß und liefert 404. Unter den Beispielen sind die beiden Verkäuferseiten
+  und St. Johannis, die laut neuerer Einzelprüfung schon indexiert sind.
+  [Google-Bericht der betroffenen URLs](https://search.google.com/search-console/index/drilldown?resource_id=sc-domain%3Aimmonationgmbh.de&item_key=CAESKWh0dHBzOi8vd3d3LmltbW9uYXRpb25nbWJoLmRlL3NpdGVtYXAueG1sGBYgAg)
+- [x] Die 23 domainweiten Fälle „Gecrawlt – zurzeit nicht indexiert“ geprüft. 21 sind Bilder,
+  Untertitel oder andere Assets. Die beiden URLs `/karriere` und `/immobilienverrentung-nuernberg`
+  leiten live mit jeweils einem Sprung auf indexierbare Ziele unter `/de/`.
+  [Google-Bericht zu gecrawlten URLs](https://search.google.com/search-console/index/drilldown?resource_id=sc-domain%3Aimmonationgmbh.de&item_key=CAMYFyAC)
+- [ ] Die erneut gemeldeten lokalen Verkäuferseiten und wichtigen Referenzen mit dem ersten
+  Google-Bericht nach dem Rollout abgleichen. Die Einzelprüfung vom 24. Dezember meldete
+  „Gefunden – zurzeit nicht indexiert“ für die Hausverkaufsseiten in Erlangen und Forchheim und
+  „URL ist Google nicht bekannt“ für die Schwabacher Wohnungsverkaufsseite. Der Live-Crawl
+  bestätigte bei allen drei HTTP 200, den Canonical auf die eigene URL und Indexierbarkeit.
+  [Prüfung Erlangen](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=bGLuxi8dPRpX7hgt_xmg9w)
+  · [Prüfung Forchheim](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=dj3_sYzPdZSFu959fEGHRQ)
+  · [Prüfung Schwabach](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=57niQyDC_wGKyIU0jy9rhQ)
+- [x] Interne Links der drei Verkäuferseiten geprüft. Im Hauptinhalt der deutschen Sitemap-Seiten
+  wurden vor dem Nachtrag zehn Quellseiten für Erlangen, zehn für Forchheim und neun für Schwabach
+  gefunden. Darunter waren keine Referenzdetailseiten oder redaktionellen Ratgeber.
+- [x] Die veröffentlichten Referenzen zum Forchheimer Reihenhaus und zur Schwabacher
+  Eigentumswohnung mit den passenden Verkaufsseiten verknüpft. Die Links sind in beiden Sprachen
+  im Nachfolge-PR enthalten. Die Erlanger Referenz belegt einen Wohnungsverkauf.
+- [ ] Die neuen Referenzlinks nach ihrer Veröffentlichung live prüfen. Für „Haus verkaufen
+  Erlangen“ einen inhaltlich passenden Ratgeber oder eine konkrete Hausreferenz ergänzen.
+- [x] Nach PR #63 alle Sitemap-URLs auf Status, Canonical, wechselseitiges hreflang, Robots und
+  interne Erreichbarkeit geprüft. Die 14 Produktions-Smoke-Checks liefen ohne Testanfragen.
+  Alle 312 Seiten hatten einen H1, eigene Titel und Beschreibungen sowie Social-Metadaten und
+  lesbare strukturierte Daten.
+- [x] Nach PR #64 alle 312 Sitemap-URLs und 228 weitere interne HTML-Linkziele frisch geprüft.
+  Der Crawl fand keine Fehler. Zusätzlich bestanden alle 13 Live-SEO-Playwright-Tests und die
+  14 Produktions-Smoke-Checks.
+- [x] Umami und Search Console für dieselben Wochen abgeglichen (7.–13. und 14.–20. Dezember,
+  Datumsgrenzen in Pacific Time). Google meldet 131 → 103 Klicks und 10.600 → 6.880 Impressionen.
+  Umami erfasste nach Einwilligung 90 → 104 Besuche insgesamt und 26 → 44 Einstiege mit
+  Google-Referrer außerhalb der gekennzeichneten Unternehmensprofil-Kampagne. Die Stadtseite
+  Zirndorf hatte 0 → 2 gemessene Einstiege, der Kaufnebenkosten-Ratgeber in beiden Wochen 0.
+  Je Woche wurde eine Formularbestätigung erfasst, Telefon 0 → 0 und E-Mail-Klicks 0 → 1.
+  Search Console misst Suchklicks, Umami consentbasierte Besuche. Die Zahlen werden deshalb
+  getrennt gelesen und ergeben keine Einwilligungsquote.
+  [Domainweiter Wochenvergleich](https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Aimmonationgmbh.de&start_date=20261214&end_date=20261220&compare_start_date=20261207&compare_end_date=20261213)
+  · [Google zur Zeitzone](https://support.google.com/webmasters/answer/17011259)
+- [ ] Core Web Vitals erneut prüfen, sobald Felddaten vorliegen. Am 23. Dezember lagen laut
+  Search Console für Mobilgeräte und Desktop zu wenige Nutzungsdaten vor.
+  [Core Web Vitals](https://search.google.com/search-console/core-web-vitals?resource_id=sc-domain%3Aimmonationgmbh.de)
 
 Last audited: 2026-11-29 (release approved; before that 2026-11-20: spam hardening, privacy policy rewrite, open client decisions taken by
 the project owner's mandate of 2026-11-20: "Kundenentscheidungen selbst treffen").
