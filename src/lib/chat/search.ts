@@ -15,7 +15,33 @@ const CONCEPTS = [
   ['contact', 'kontakt', 'erreichen', 'email', 'phone', 'telefon'],
   ['valuation', 'bewertung', 'wertermittlung'],
   ['selling', 'verkauf', 'verkaufen', 'sell'],
+  ['flat', 'apartment'],
 ] as const
+
+// Match the wording of published seller titles without constructing any destination URL.
+function queryWords(query: string) {
+  return words(query).flatMap((word) => {
+    switch (word) {
+      case 'hausverkauf':
+      case 'hausverkaufs':
+        return ['haus', 'verkaufen']
+      case 'wohnungsverkauf':
+      case 'wohnungsverkaufs':
+      case 'eigentumswohnungsverkauf':
+        return ['wohnung', 'verkaufen']
+      case 'grundstucksverkauf':
+      case 'grundstuecksverkauf':
+        return ['grundstuck', 'verkaufen']
+      case 'nuernberg':
+        return ['nurnberg']
+      case 'fuerth':
+        return ['furth']
+      default:
+        return [word]
+    }
+  })
+}
+
 export function words(text: string) {
   return [
     ...new Set(
@@ -42,7 +68,7 @@ export function searchDocuments(
   locale: ChatLocale,
   page: string,
 ): ChatDocument[] {
-  const original = words(query)
+  const original = queryWords(query)
   const terms = [
     ...new Set([
       ...original,
@@ -61,7 +87,10 @@ export function searchDocuments(
   const matches = localized
     .filter((doc) => doc !== focus)
     .flatMap((doc) => {
-      const title = words(doc.title).join(' ')
+      const titleWords = words(doc.title)
+      const title = titleWords.join(' ')
+      // A full multi-term title match should outrank scattered mentions in long guides.
+      const fullTitle = titleWords.length >= 3 && titleWords.every((term) => terms.includes(term))
       const ranked = chunks(doc.text)
         .map((text) => {
           const normalized = words(text).join(' ')
@@ -77,9 +106,11 @@ export function searchDocuments(
         })
         .sort((a, b) => b.score - a.score)
       const best = ranked[0]
-      return best?.score ? [{ document: { ...doc, text: best.text }, score: best.score }] : []
+      return best?.score
+        ? [{ document: { ...doc, text: best.text }, score: best.score, fullTitle }]
+        : []
     })
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) => Number(b.fullTitle) - Number(a.fullTitle) || b.score - a.score)
     .map((entry) => entry.document)
   // Current-page evidence cannot be displaced by general SEO results.
   // Keep complete valid property JSON, including descriptions and amenities.
