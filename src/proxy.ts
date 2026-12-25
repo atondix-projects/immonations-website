@@ -12,9 +12,15 @@ import { routing } from './i18n/routing'
  * redirects internal paths to their canonical localized form per locale.
  */
 const proxy = createMiddleware(routing)
+const preferred = {
+  de: createMiddleware({ ...routing, defaultLocale: 'de', localeDetection: false }),
+  en: createMiddleware({ ...routing, defaultLocale: 'en', localeDetection: false }),
+}
 
 export default function contentProxy(request: NextRequest) {
-  let response = proxy(request)
+  const choice = request.cookies.get('NEXT_LOCALE')?.value
+  const handler = hasLocale(routing.locales, choice) ? preferred[choice] : proxy
+  let response = handler(request)
   // Next sends a client-rendered error shell when notFound() is thrown from these routes.
   // The catalogs are closed, so missing entries can use the server-rendered global 404.
   const [locale, ...segments] = request.nextUrl.pathname.split('/').slice(1)

@@ -18,14 +18,25 @@
   tatsächlichen Messhäufigkeit passen. Wiederherstellung der Sicherung in einer
   isolierten Datenbank regelmäßig nachweisen.
 
-### Datenschutzprüfung vom 17. Dezember · Entscheidung offen
+### Datenschutz · Umsetzung vom 25. Dezember 2026
 
-- [ ] Bedingungen für die Auslieferung von ProvenExpert-Siegel und onOffice-Bildern über
-  die eigene Domain prüfen. Bei einem Bildwechsel auch den Zwischenspeicher prüfen.
-- [ ] Vor Änderungen die Freigabe zur Browserspeicherung klären. Tour bei offener Auswahl
-  und nach Ablehnung, Bewertungsentwurf vor der ersten Eingabe und Sprach-Cookie vor
-  der Sprachwahl jeweils separat prüfen. Anschließend die freigegebenen Änderungen in
-  beiden Sprachen testen und die Datenschutzerklärungen abgleichen.
+- [x] [ProvenExpert, Ziffern 3.5 und 4.3–4.7](https://www.provenexpert.com/de-de/nutzungsbedingungen/)
+  geprüft. Profillink ohne externe Bildanfrage, unverändertes Originalsiegel erst nach
+  Freigabe externer Medien im aktualisierten Dialog. Frühere Einwilligungen erweitern
+  den Empfängerkreis nicht automatisch.
+- [x] [onOffice, § 7 und § 9](https://onoffice.com/immobiliensoftware/nutzungsbedingungen/)
+  und [API für veröffentlichte Bilder](https://apidoc.onoffice.de/actions/informationen-abfragen/auf-homepage-veroeffentlichte-objektbilder/)
+  geprüft. Ausschließlich freigegebene Fotos über die eigene Domain ausliefern.
+  Der Server prüft die Veröffentlichung gegen die bis zu 60 Sekunden alte Angebotsliste.
+  Bei veralteten Ersatzdaten liefert er keine Fotos aus. Keine dauerhaften Bildkopien.
+- [x] Tour-Zustand nur im Arbeitsspeicher. Entwurf ab Bearbeitung, ohne Kontaktfelder.
+  Sprachpräferenz nur nach Sprachwechsel und bis zum Ende der Browsersitzung speichern.
+  Datenschutzerklärungen und Medienhinweise in Deutsch und Englisch angepasst.
+- [x] HTTP, HTTPS, www und Hauptdomain auf Zieladresse, Pfade, Parameter und
+  Fehlerseiten geprüft. HTTP ohne www nutzt zwei permanente Weiterleitungen bis
+  zur www-Adresse. Auf der Startseite folgt die sprachabhängige Weiterleitung.
+- [ ] Bei einer Änderung der zentralen Domainverwaltung die HTTP-Weiterleitung
+  für die Hauptdomain direkt auf HTTPS mit www zusammenfassen. Sprachwahl erhalten.
 
 ## SEO-Fixliste vom 23. Dezember 2026
 

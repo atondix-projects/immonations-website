@@ -1,3 +1,4 @@
+import { ProvenExpertSeal } from '@/components/site/reviews/provenexpert-seal'
 import { getManagedTree } from '@/lib/content/cockpit/server'
 import { ManagedAnchor } from '@/components/site/managed-anchor'
 import { PrivacySettingsButton } from '@/components/site/consent/privacy-settings-button'
@@ -111,21 +112,14 @@ export async function SiteFooter() {
                 className="h-16 w-auto object-contain"
               />
               {/* Live von ProvenExpert, damit das Siegel neue Bewertungen selbst nachzieht. */}
-              <ManagedAnchor
+              <a
                 href={PROVENEXPERT_SEAL.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="focus-visible:ring-brand-500 focus-visible:ring-2 focus-visible:outline-none"
               >
-                <Image
-                  src={PROVENEXPERT_SEAL.src}
-                  alt={t('badges.provenexpertAlt')}
-                  width={PROVENEXPERT_SEAL.width}
-                  height={PROVENEXPERT_SEAL.height}
-                  unoptimized
-                  className="h-28 w-auto"
-                />
-              </ManagedAnchor>
+                <ProvenExpertSeal alt={t('badges.provenexpertAlt')} className="h-28 w-auto" />
+              </a>
             </div>
           </div>
 

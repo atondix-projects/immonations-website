@@ -183,7 +183,7 @@ export default async function PropertyPage({
             '@type': 'RealEstateListing',
             name: title,
             url,
-            image: listing.images,
+            image: listing.images.map((image) => new URL(image, url).href),
             description: locale === 'de' ? listing.description : copy('summary', { title }),
             ...(askedPrice
               ? {

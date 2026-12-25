@@ -1,5 +1,6 @@
 export type ConsentChoice = 'all' | 'necessary'
-type ConsentRecord = 'all:yes' | 'all:no' | 'necessary:yes' | 'necessary:no'
+type ConsentRecord =
+  'media:yes' | 'media:no' | 'all:yes' | 'all:no' | 'necessary:yes' | 'necessary:no'
 
 const LEGACY_KEY = 'immonation.consent.v1'
 const CONSENT_KEY = 'immonation.consent.v2'
@@ -20,6 +21,8 @@ function getConsentRecord() {
   try {
     const value = window.localStorage.getItem(CONSENT_KEY)
     if (
+      value === 'media:yes' ||
+      value === 'media:no' ||
       value === 'all:yes' ||
       value === 'all:no' ||
       value === 'necessary:yes' ||
@@ -34,7 +37,7 @@ function getConsentRecord() {
 
 export function getConsentSnapshot(): ConsentChoice | null {
   const record = getConsentRecord()
-  if (record) return record.startsWith('all:') ? 'all' : 'necessary'
+  if (record) return record.startsWith('necessary:') ? 'necessary' : 'all'
   try {
     const legacy = window.localStorage.getItem(LEGACY_KEY)
     return legacy === 'all' || legacy === 'necessary' ? legacy : null
@@ -52,12 +55,17 @@ export function getStatisticsConsent(): boolean | null {
   return record === null ? null : record.endsWith(':yes')
 }
 
+// Older choices did not mention ProvenExpert. A new media opt-in is required for the seal.
+export function getSealConsent(): boolean {
+  return getConsentRecord()?.startsWith('media:') === true
+}
+
 export function getServerStatisticsConsent() {
   return null
 }
 
 export function storeConsentChoice(choice: ConsentChoice, statistics: boolean): void {
-  const record: ConsentRecord = `${choice}:${statistics ? 'yes' : 'no'}`
+  const record: ConsentRecord = `${choice === 'all' ? 'media' : 'necessary'}:${statistics ? 'yes' : 'no'}`
   try {
     window.localStorage.setItem(CONSENT_KEY, record)
     sessionRecord = null
@@ -67,4 +75,4 @@ export function storeConsentChoice(choice: ConsentChoice, statistics: boolean): 
   listeners.forEach((listener) => listener())
 }
 
-export const consentPrepaintScript = `try{if(/^(all|necessary):(yes|no)$/.test(localStorage.getItem('${CONSENT_KEY}')||''))document.documentElement.setAttribute('data-consent-saved','')}catch{}`
+export const consentPrepaintScript = `try{if(/^(media|all|necessary):(yes|no)$/.test(localStorage.getItem('${CONSENT_KEY}')||''))document.documentElement.setAttribute('data-consent-saved','')}catch{}`

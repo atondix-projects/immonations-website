@@ -15,7 +15,17 @@ export function useLocaleSwitch() {
   const [isPending, startTransition] = useTransition()
 
   const switchTo = (target: string) => {
-    if (target === locale) return
+    if (target === locale || (target !== 'de' && target !== 'en')) return
+    // Session preference only on an explicit language choice. URLs remain authoritative.
+    try {
+      document.cookie =
+        'NEXT_LOCALE=' +
+        target +
+        '; Path=/; SameSite=Lax' +
+        (window.location.protocol === 'https:' ? '; Secure' : '')
+    } catch {
+      // Changing the URL also works when cookies are disabled.
+    }
     const currentLocale = locale as CatalogLocale
     const targetLocale = target as CatalogLocale
     const publicPath =

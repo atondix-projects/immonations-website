@@ -706,17 +706,18 @@
   "CookieConsent": {
     "label": "Cookie-Hinweis",
     "title": "Ihre Privatsphäre, klar erklärt.",
-    "text": "Sie entscheiden, ob wir die Nutzung dieser Website auswerten dürfen und ob externe Medien automatisch geladen werden.",
+    "text": "Sie entscheiden, ob wir die Nutzung dieser Website auswerten dürfen und ob externe Medien einschließlich des ProvenExpert-Siegels automatisch geladen werden.",
     "accept": "Alle erlauben",
     "necessary": "Nur notwendige",
     "settings": "Datenschutzeinstellungen",
     "statistics": "Statistik",
     "statisticsHelp": "Hilft uns zu verstehen, welche Seiten und Kontaktwege genutzt werden.",
     "media": "Externe Medien",
-    "mediaHelp": "Lädt Social-Media-Videos, den 360°-Rundgang und Finanzierungsrechner. Dabei werden Daten an die jeweiligen Anbieter übertragen.",
+    "mediaHelp": "Lädt das ProvenExpert-Siegel, Social-Media-Videos, den 360°-Rundgang und Finanzierungsrechner. Dabei erhalten die Anbieter unter anderem Ihre IP-Adresse.",
     "save": "Auswahl speichern",
     "cancel": "Schließen",
-    "note": "Ihre Auswahl wird in diesem Browser gespeichert. Sie können sie jederzeit unten auf der Website unter „Datenschutzeinstellungen“ ändern."
+    "note": "Ihre Auswahl wird in diesem Browser gespeichert. Sie können sie jederzeit unten auf der Website unter „Datenschutzeinstellungen“ ändern.",
+    "reviewProfile": "Bewertungen ansehen"
   },
   "VideoDialog": {
     "play": "Video abspielen",
@@ -1257,7 +1258,10 @@
       {
         "heading": "Cookies, Gerätespeicherung und Einwilligung",
         "paragraphs": [
-          "Ihre Auswahl für Statistik und externe Medien wird lokal auf Ihrem Gerät gespeichert. Sie können sie jederzeit mit Wirkung für die Zukunft unter „Datenschutzeinstellungen“ im Fußbereich dieser Website ändern. Auch notwendige Einstellungen für gewünschte Funktionen wie die Website-Tour oder freigeschaltete Downloads bleiben auf Ihrem Gerät (§ 25 Abs. 2 Nr. 2 TDDDG)."
+          "Ihre Auswahl für Statistik und externe Medien speichern wir in diesem Browser, bis Sie sie ändern oder die Website-Daten löschen. Über „Datenschutzeinstellungen“ im Fußbereich können Sie jede Einwilligung jederzeit für die Zukunft widerrufen. Die Rechtmäßigkeit der vorherigen Verarbeitung bleibt davon unberührt.",
+          "Wenn Sie die Sprache über den Sprachumschalter wechseln, merkt sich das Sitzungscookie NEXT_LOCALE Ihre Auswahl (de oder en) für die Browsersitzung. Der direkte Aufruf einer Sprachversion setzt dieses Cookie nicht. Die Website-Tour merkt sich während des laufenden Seitenbesuchs im Arbeitsspeicher, ob sie angeboten, geschlossen oder gestartet wurde. Nach einem Neuladen beginnt sie von vorn.",
+          "Wenn Sie Angaben zur Immobilienbewertung machen, speichern wir den Bearbeitungsschritt und Ihre Objektangaben im Sitzungsspeicher (sessionStorage) dieses Tabs. So können Sie nach einem Zurückwischen fortfahren. Die Kontaktfelder und Einwilligungen sind ausgenommen. Nach erfolgreichem Versand löschen wir den Entwurf. Er endet ansonsten mit der Sitzung des Tabs.",
+          "Wir verwenden den Gerätespeicher für Ihre Datenschutzauswahl, Ihre ausdrücklich gewählte Sprache, die Fortsetzung der begonnenen Bewertung und freigeschaltete Downloads, soweit dies für die gewünschte Funktion erforderlich ist (§ 25 Abs. 2 Nr. 2 TDDDG)."
         ]
       },
       {
@@ -1273,8 +1277,8 @@
           "Auf der Social-Media-Seite und der Startseite zeigen wir Beiträge unserer eigenen Kanäle bei TikTok, Instagram und YouTube. Die Vorschaubilder erscheinen direkt auf unserer Website. Erst wenn Sie ein Video ausdrücklich starten, werden Ihre IP-Adresse sowie Browser- und Geräteinformationen an den jeweiligen Anbieter übertragen. Dieser kann dann Informationen auf Ihrem Endgerät speichern oder auslesen. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie mit dem Start eines Videos oder über „Alle Videos aktivieren“ erteilen. Sie können die Einwilligung jederzeit für die Zukunft widerrufen, indem Sie die gespeicherte Auswahl in Ihrem Browser löschen.",
           "Anbieter sind TikTok Technology Limited (Irland), Meta Platforms Ireland Limited (Instagram) und Google Ireland Limited (YouTube). Eine Übermittlung in Drittländer, insbesondere in die USA und im Fall von TikTok auch nach China, ist dabei nicht ausgeschlossen. YouTube-Videos nutzen den erweiterten Datenschutzmodus. Es gelten die Datenschutzhinweise der Anbieter: TikTok (https://www.tiktok.com/legal/privacy-policy), Instagram (https://privacycenter.instagram.com/policy) und Google (https://policies.google.com/privacy).",
           "Auf der Finanzierungsseite zeigen wir Module unseres Finanzierungspartners Dr. Klein Privatkunden AG, Hansestraße 14, 23558 Lübeck: Bauzinschart, Bauzinsrechner, Hauskreditrechner und ein Online-Banner. Die Module werden erst geladen, wenn Sie sie einzeln freigeben oder über „Alle erlauben“ in das Laden externer Medien einwilligen. Vor Ihrer Einwilligung werden keine Daten an Dr. Klein übertragen. Danach erhält Dr. Klein Ihre IP-Adresse sowie Browser- und Geräteinformationen und kann Informationen auf Ihrem Endgerät speichern oder auslesen. Angaben, die Sie in einen Rechner eingeben, verarbeitet Dr. Klein innerhalb des Moduls. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie jederzeit für die Zukunft widerrufen können, indem Sie die gespeicherte Auswahl in Ihrem Browser löschen. Es gilt die Datenschutzerklärung von Dr. Klein (https://www.drklein.de/datenschutz.html).",
-          "Auf der Startseite, auf der Bewertungsseite und im Fußbereich jeder Seite zeigen wir das Bewertungssiegel von ProvenExpert, einem Dienst der Expert Systems AG, Quedlinburger Straße 1, 10589 Berlin. Das Siegelbild wird direkt von images.provenexpert.com geladen, damit es den aktuellen Bewertungsstand zeigt. Dabei werden Ihre IP-Adresse sowie Browser- und Geräteinformationen an ProvenExpert übertragen. Rechtsgrundlage ist unser berechtigtes Interesse an einer aktuellen, unabhängigen Darstellung unserer Kundenbewertungen (Art. 6 Abs. 1 lit. f DSGVO). Es gilt die Datenschutzerklärung von ProvenExpert (https://www.provenexpert.com/de-de/datenschutzbestimmungen/).",
-          "Die Fotos unserer Immobilienangebote werden direkt vom Bildserver unserer Kundenverwaltung bei der onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen, geladen (image.onoffice.de). Dabei werden Ihre IP-Adresse sowie Browser- und Geräteinformationen an onOffice übertragen. onOffice ist für uns als Auftragsverarbeiter tätig (Art. 28 DSGVO). Rechtsgrundlage ist unser berechtigtes Interesse an einer aktuellen Darstellung unserer Angebote (Art. 6 Abs. 1 lit. f DSGVO).",
+          "Auf der Startseite, der Seite mit Kundenbewertungen und im Fußbereich verlinken wir unser Profil bei ProvenExpert (Expert Systems AG, Quedlinburger Straße 1, 10589 Berlin). Das aktuelle Siegel laden wir erst nach Ihrer Zustimmung zu externen Medien direkt von images.provenexpert.com. Dann erhält ProvenExpert Ihre IP-Adresse sowie Browser- und Geräteinformationen. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, für einwilligungspflichtige Gerätezugriffe § 25 Abs. 1 TDDDG). Sie können sie in den Datenschutzeinstellungen widerrufen. Ohne Zustimmung bleibt ein Profillink sichtbar. Wenn Sie ihn öffnen, besuchen Sie die Website des Anbieters. Weitere Informationen finden Sie unter https://www.provenexpert.com/de-de/datenschutzbestimmungen/.",
+          "Die Fotos unserer Immobilienangebote liefert Ihnen unser eigener Webserver. Er ruft die für unsere Website freigegebenen Fotos vom Bildserver der onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen, ab. Dabei leitet er Ihre IP-Adresse, Cookies und Browserinformationen nicht an onOffice weiter. Für die Fotos stellt Ihr Browser keine direkte Verbindung zu onOffice her. onOffice ist unser Auftragsverarbeiter (Art. 28 DSGVO). Unser berechtigtes Interesse ist es, aktuelle Immobilienangebote anzuzeigen (Art. 6 Abs. 1 lit. f DSGVO).",
           "Der 360°-Rundgang wird ebenfalls erst nach Klick geladen. Links zu Google, Trustpilot, Instagram, TikTok und Facebook führen zu externen Anbietern mit eigenen Datenschutzbestimmungen.",
           "Die Google-Bewertungen, die Gesamtbewertung und die Anzahl der Bewertungen stammen aus unserem Unternehmensprofil bei Google. Wir halten diese Angaben auf unserer Website aktuell. Dabei werden keine Daten von Websitebesuchern an Google übermittelt. Profilbilder von Rezensenten können direkt von Google geladen werden; dabei wird Ihre IP-Adresse an Google übertragen. Für Profilbilder und Ziellinks gilt die Datenschutzerklärung von Google (https://policies.google.com/privacy)."
         ]
@@ -1297,7 +1301,7 @@
         ]
       }
     ],
-    "note": "Stand: November 2026."
+    "note": "Stand Dezember 2026."
   },
   "LegalTerms": {
     "metadata": {
@@ -3428,7 +3432,7 @@
     },
     "seals": {
       "title": "Geprüfte Makler-Siegel",
-      "intro": "Drei unabhängige Stellen führen ein öffentliches Profil. Die Siegel von Maklersieger und Makler-Siegel.de liegen als lokale Kopie vor. Das ProvenExpert-Siegel kommt live von ProvenExpert, damit es immer den aktuellen Stand zeigt.",
+      "intro": "Drei unabhängige Stellen führen ein öffentliches Profil. Die Siegel von Maklersieger und Makler-Siegel.de liegen als lokale Kopie vor. Das ProvenExpert-Siegel laden wir mit Ihrer Zustimmung zu externen Medien.",
       "note": "Maklersieger prüft das Maklerprofil. Makler-Siegel.de zeichnet geprüfte Immobilienexperten aus. ProvenExpert sammelt Kundenbewertungen in einem eigenen Profil.",
       "maklersieger": {
         "title": "Maklersieger",
@@ -3444,7 +3448,7 @@
       },
       "provenexpert": {
         "title": "ProvenExpert",
-        "text": "Das Siegel kommt direkt von ProvenExpert und aktualisiert sich mit jeder neuen Bewertung. Der Link führt zum Originalprofil.",
+        "text": "Mit Ihrer Zustimmung zu externen Medien zeigt ProvenExpert hier das aktuelle Siegel. Das Originalprofil erreichen Sie jederzeit über den Link.",
         "alt": "Bewertungssiegel von ProvenExpert für die Immonation GmbH",
         "open": "Profil öffnen"
       }

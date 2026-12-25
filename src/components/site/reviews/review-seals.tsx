@@ -1,3 +1,4 @@
+import { ProvenExpertSeal } from '@/components/site/reviews/provenexpert-seal'
 import { ManagedAnchor } from '@/components/site/managed-anchor'
 import Image from '@/components/site/managed-image'
 import { ArrowUpRight } from 'lucide-react'
@@ -91,19 +92,15 @@ export function ReviewSeals({
             </div>
           </ManagedAnchor>
 
-          <ManagedAnchor
+          <a
             href={PROVENEXPERT_SEAL.href}
             target="_blank"
             rel="noopener noreferrer"
             className="bg-background group focus-visible:ring-brand-700 flex flex-col justify-between gap-8 p-6 focus-visible:ring-2 focus-visible:outline-none sm:p-8"
           >
             {/* Live from ProvenExpert, so the seal updates itself as reviews arrive. */}
-            <Image
-              src={PROVENEXPERT_SEAL.src}
+            <ProvenExpertSeal
               alt={provenexpert.alt}
-              width={PROVENEXPERT_SEAL.width}
-              height={PROVENEXPERT_SEAL.height}
-              unoptimized
               className="mx-auto h-[150px] w-auto transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transition-none"
             />
             <div>
@@ -116,7 +113,7 @@ export function ReviewSeals({
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </span>
             </div>
-          </ManagedAnchor>
+          </a>
         </div>
 
         <p className="text-muted-foreground mt-5 max-w-[72ch] text-xs leading-relaxed text-pretty">
