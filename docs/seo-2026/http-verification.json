@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-12T23:54:42.384Z",
+  "checkedAt": "2026-12-25T01:34:19.109Z",
   "checks": [
     {
       "pathname": "/de",
@@ -42,7 +42,27 @@
       "contentType": "application/xml"
     },
     {
+      "pathname": "/llms.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=UTF-8"
+    },
+    {
+      "pathname": "/llms-full.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=UTF-8"
+    },
+    {
       "pathname": "/de/bewertung",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "pathname": "/de/grundstueck-verkaufen-schwabach",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "pathname": "/en/sell-land-schwabach",
       "status": 200,
       "contentType": "text/html; charset=utf-8"
     },
@@ -65,9 +85,49 @@
       "target": "/de/preisatlas"
     },
     {
+      "pathname": "/partner",
+      "status": 301,
+      "target": "/de/ueber"
+    },
+    {
+      "pathname": "/immobilienbewertung",
+      "status": 301,
+      "target": "/de/bewertung"
+    },
+    {
+      "pathname": "/ueber-uns",
+      "status": 301,
+      "target": "/de/ueber"
+    },
+    {
+      "pathname": "/immobilie-verkaufen",
+      "status": 301,
+      "target": "/de/verkaufen"
+    },
+    {
+      "pathname": "/leistungen",
+      "status": 301,
+      "target": "/de#leistungen"
+    },
+    {
+      "pathname": "/team",
+      "status": 301,
+      "target": "/de/ueber"
+    },
+    {
+      "pathname": "/de/immobilienbewertung",
+      "status": 301,
+      "target": "/de/bewertung"
+    },
+    {
+      "pathname": "/de/nische/erbfall",
+      "status": 301,
+      "target": "/de/erbimmobilie-verkaufen"
+    },
+    {
       "host": "immonationgmbh.sites.atondix.de",
-      "xRobotsTag": "noindex, nofollow",
-      "status": 200
+      "xRobotsTag": null,
+      "status": 301
     },
     {
       "host": "www.immonationgmbh.de",
@@ -77,7 +137,7 @@
     {
       "host": "immonationgmbh.de",
       "xRobotsTag": null,
-      "status": 200
+      "status": 301
     }
   ]
 }
