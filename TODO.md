@@ -222,17 +222,54 @@ Die vier Quell- und Zielseiten antworten mit HTTP 200 und sind indexierbar. Die 
   · [Manuelle Maßnahmen](https://search.google.com/search-console/manual-actions?resource_id=sc-domain%3Aimmonationgmbh.de)
   · [Sicherheitsprobleme](https://search.google.com/search-console/security-issues?resource_id=sc-domain%3Aimmonationgmbh.de)
 
-Last audited: 2026-11-29 (release approved; before that 2026-11-20: spam hardening, privacy policy rewrite, open client decisions taken by
-the project owner's mandate of 2026-11-20: "Kundenentscheidungen selbst treffen").
+### Batch 5 · Produktionsprüfung am 25. Dezember 2026
+
+- [x] Google hat die Anträge für den [englischen Umzugsratgeber](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=vp1zSxKQ0xnZ_Y_Cwmx2vA)
+  und die [Forchheimer Reihenhaus-Referenz](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=ryRdkSRYpgu29j_tMZuTHg)
+  bestätigt. Vor dem Antrag war der Ratgeber gefunden, aber ohne Crawl. Die Referenz war unbekannt.
+  Beide antworteten mit HTTP 200, eigenem Canonical und `index, follow`.
+- [x] Neue Abrufe für den [deutschen Umzugsratgeber](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=nMkVkcSXMW9mpOTgF_thbg)
+  und die [Marktdaten](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=coCaEHdZECMPhAK_msTb8w)
+  beantragt und von Google bestätigt. Beide waren indexiert und kanonisch. Die gespeicherten
+  Abrufe stammten weiter vom 8. bzw. 19. Dezember. Die Nachkontrolle in Batch 3 und 4 bleibt offen.
+- [x] Der Sitemap-Bericht steht weiter auf dem 21. Dezember mit 224 indexierten und 94 gefundenen
+  URLs. Kein Ausschluss wegen `noindex` in diesem Bericht. Das [Impressum](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=lmQKTQzL9PqlyuwZ4uwD9w)
+  lag noch im Index mit Abruf vom 1. Dezember. Die Live-Seite hat das gewünschte `noindex, follow`.
+- [x] Die bestehende Montagsprüfung um 9 Uhr umfasst jetzt auch die obigen fünf URLs, Forchheim,
+  den Gründernamen und beide Kaufnebenkosten-Suchanfragen. Sobald vollständig gemeldet, die erste
+  ganze Woche nach dem Rollout (28. Dezember bis 3. Januar) mit 14. bis 20. Dezember vergleichen.
+- [x] [Google-Test für Zirndorf](https://search.google.com/test/rich-results/result?id=2tQ_4Xn85A9xHAViC8-ceA)
+  meldete drei gültige Elemente (Navigationspfade, lokales Unternehmen, Unternehmen).
+  Das optionale Unternehmensbild fehlte. [PR #68](https://github.com/atondix-projects/immonations-website/pull/68)
+  ergänzt das lokalisierte PNG und korrigiert die Überschriftenfolge im Neubauabschnitt.
+- [x] Mobile PageSpeed-Messung mit Lighthouse 13.9 auf der Produktionsdomain vor PR #68.
+  [Startseite](https://pagespeed.web.dev/analysis/https-www-immonationgmbh-de-de/im7v5qy2e97cfdsvh7pmbh?form_factor=mobile)
+  98 Punkte, LCP 2,0 s, TBT 10 ms.
+  [Haus verkaufen Nürnberg](https://pagespeed.web.dev/analysis/https-www-immonationgmbh-de-de-haus-verkaufen-nuernberg/6nack8oa40uug0smrw3pj5?form_factor=mobile)
+  100 Punkte, LCP 1,5 s, TBT 0 ms.
+  [Stadt Nürnberg](https://pagespeed.web.dev/analysis/https-www-immonationgmbh-de-de-stadt-nuernberg/b6t5jb13rmzsl8nwclhc6q?form_factor=mobile)
+  100 Punkte, LCP 1,5 s, TBT 30 ms. Alle drei hatten CLS 0 und SEO 100. In der Search Console
+  fehlen weiter Nutzungsdaten für beide Gerätetypen.
+- [x] Bei der Live-Frage zum Hausverkauf in Erlangen fehlte die passende Seite in den acht
+  Quellen der internen Suche. [PR #69](https://github.com/atondix-projects/immonations-website/pull/69)
+  berücksichtigt zusammengesetzte Wörter und vollständige Titel. Im lokalen Seitenbestand trafen
+  102 Varianten für 34 deutsche und englische Verkäuferseiten die gewünschte erste Zusatzquelle.
+- [x] [Google Maps](https://www.google.com/maps?cid=3199252424447906498) bestätigt Adresse, Telefon,
+  Website und 4,9 Sterne aus 246 Rezensionen. Hinterlegte Sonderzeiten am 25. Dezember geschlossen,
+  am 26. Dezember 10:30–14:00 Uhr und am 31. Dezember 9–14 Uhr. Keine Änderung der Regelöffnungszeiten.
+  [PR #70](https://github.com/atondix-projects/immonations-website/pull/70) aktualisiert die Angabe
+  und bezieht das Bewertungssiegel aus derselben Quelle wie die Kennzahl auf der Startseite.
+- [ ] In [Bing Webmaster Tools](https://www.bing.com/webmasters/home) nach Anmeldung den Status
+  der Domain und der Sitemap prüfen. Am 25. Dezember wurde die Anmeldeseite angezeigt.
 
 This is the only active project TODO. Add new work here only after confirming that it is not
 already implemented. Source records under `docs/source-material/` may describe historical gaps or
 publication gates; they are evidence, not parallel backlogs.
 
-## Release (Stand 2026-11-29)
+## Release (Stand 2026-12-25)
 
-**Website abgenommen, Release freigegeben** (Projektinhaber 2026-11-29). Offen sind nur noch
-Einrichtung des Produktionsbetriebs und der Domainwechsel.
+**Website abgenommen, Release freigegeben** (Projektinhaber 2026-11-29). Die Hauptdomain ist
+umgestellt. Die folgenden Staging- und DNS-Angaben dokumentieren den Zustand vor der Umstellung.
 
 Vorab geprüft 2026-11-29:
 - CI auf `main` (`a2064d2`) grün.
@@ -255,22 +292,18 @@ Server geprüft 2026-11-29 (AtondixSSH, nur lesend):
 - Chat akzeptiert jetzt Staging- und Hauptdomain gleichzeitig (vorher wäre er auf `www` mit 403
   blockiert worden, solange `NEXT_PUBLIC_SITE_URL` die Demo nennt).
 
-- [ ] **`X-Real-IP` im Cockpit-Generator setzen** (`apps/deploy-agent/src/ingress-config.ts`:
-  `header_up X-Real-IP {remote_host}`), danach `TRUST_PROXY=true`. Bis dahin gilt das gemeinsame
-  Limit (akzeptierter Rückfall). Freigegeben 2026-11-29, aber **nicht vom Server aus umsetzbar**:
-  Der laufende `customer-panel-deploy-agent` stammt nicht aus `/home/cockpit/Dickpit` (Node 22.23.5
-  im Container, Dockerfile im Checkout pinnt 22.23.4, Build-Label `/workspace/cockpit`; der
-  Checkout hat 17 nicht committete Dateien). Änderung im Dickpit-Quellrepo machen und über den
-  üblichen Cockpit-Weg ausrollen; danach `sites.caddy` neu erzeugen lassen, Header prüfen,
-  `TRUST_PROXY=true` setzen.
+- [x] Die beiden Caddy-Blöcke für die Produktionsdomain überschreiben `X-Real-IP` mit
+  `{remote_host}`. Container-Port 3000 ist nur an Loopback gebunden. `TRUST_PROXY` und
+  `CHAT_TRUST_PROXY` sind aktiv. Geprüft am 25. Dezember im laufenden System.
 - [x] **14-Tage-Frist für Server-Logs am gemeinsamen Caddy** (2026-11-29): Datei-Log mit
   Größenrotation, 13 Tage Sicherungen, täglicher Timer `caddy-log-retention`, alte json-Logs
   geleert. Details Runbook § 3. Erfüllt zugleich „Rotate the server/proxy access logs" unten.
 - [x] OpenRouter-Ausgabenlimit gesetzt; `ar@atondix.de` als getrenntes Audit-Postfach bestätigt
   (Projektinhaber 2026-11-29).
-- [ ] Uptime-Monitor im Cockpit-Monitoring auf `https://www.immonationgmbh.de/api/health`
-  (Schlüsselwort `"configComplete":true`, 5 min, Alarm nach 2 Fehlschlägen) — richtet der
-  Projektinhaber ein (2026-11-29). Bis zur DNS-Umstellung zeigt `www` noch auf die Altseite.
+- [x] In Cockpit sind beide Prüfungen aktiv und gesund. Der Erreichbarkeitsmonitor prüft alle
+  fünf Minuten mit Schwelle zwei. Der verwaltete Website-Monitor prüft jede Minute zusätzlich
+  `"configComplete":true` mit Schwelle drei und zugewiesenem Betreuer. Auch Docker meldet
+  `healthy`. Die Zustellung eines echten Alarms wurde nicht ausgelöst.
 - [x] Nach der DNS-Umstellung `NEXT_PUBLIC_SITE_URL=https://www.immonationgmbh.de` im
   Produktionscontainer verifiziert (24. Dezember, Runbook § 7).
 - [x] Die Domain-Property `immonationgmbh.de` in Google Search Console bestätigt. Die produktive
@@ -290,7 +323,8 @@ Server geprüft 2026-11-29 (AtondixSSH, nur lesend):
 - [x] Bei der Bewertung die interne onOffice-Notiz und das Bewertungs-PDF unter „Dateien“ zeigen.
   Für die Immonations-Mail anhand einer Testanfrage prüfen, dass die Formulardaten vollständig sind.
 - [x] KI-Assistent und Rückruf in DE/EN vorführen (mit der Abnahme 2026-11-29).
-- [ ] Festlegen, wer Rückrufe übernimmt und wer die Qualität der KI-Antworten betreut.
+- [x] Rückrufe und Verantwortung für die Antwortqualität laut Entscheidung vom 27. November
+  im Abschnitt P2 geklärt.
 - [x] Handbuch-PDF vom Kunden erhalten (2026-11-27). Liegt als
   `content/handbook/immonation-handbuch-verkauf.pdf` (Quelle `assets/`) und hängt an der
   Eingangsbestätigung (Host-Europe-Postfach, nicht onOffice).
@@ -311,9 +345,9 @@ Server geprüft 2026-11-29 (AtondixSSH, nur lesend):
 - [x] **Mailversand auf Staging geprüft** (2026-11-27): Kontaktanfragen an Gmail und Outlook,
   Bestätigung, Team-Mail und Atondix-Hinweis kommen im Posteingang an (Logo, Absender
   anfrage@, Antwort an info@). Port 587 (STARTTLS), weil Hetzner 465 sperrt.
-- [ ] Produktion: Mail-Variablen inkl. `LEAD_SMTP_PORT=587` beim Einrichten des
-  Produktionsservers übernehmen. DMARC auf `p=quarantine` nur mit Berichtsadresse sinnvoll
-  (bewusst ohne `rua`, siehe Runbook § 1a).
+- [x] Produktionscontainer am 25. Dezember geprüft. SMTP-Variablen einschließlich Port 587,
+  Bestätigungsabsender und getrennte Team- und Audit-Ziele sind gesetzt. Die lokale
+  Serverkonfiguration bestand die SMTP-Anmeldung mit STARTTLS ohne Versand.
 - [x] **info@ leitet an `mails.immonation@gmail.com` weiter** (gesehen im KIS 2026-11-27). Damit
   landen alle Website-Anfragen auch bei Google. Mit dem Kunden klären und in der
   Datenschutzprüfung berücksichtigen. Geklärt (Projektinhaber 2026-11-27).
@@ -321,13 +355,12 @@ Server geprüft 2026-11-29 (AtondixSSH, nur lesend):
   ergänzt (Projektinhaber 2026-11-26, Prüfziffer gültig).
 - [x] Externe Datenschutzprüfung zum Mailversand über Host Europe, zum Atondix-Referenzprotokoll und seiner
   Aufbewahrung, zum Kundendatenfluss in onOffice und zum Handbuchversand abschließen. Abgeschlossen (Projektinhaber 2026-11-27).
-- [ ] Produktionsumgebung nach [Runbook](docs/operations/release-runbook.md) einrichten:
-  onOffice, Mailversand über Host Europe (Runbook § 1a) mit getrennter Atondix-Audit-Adresse, OpenRouter
-  mit Ausgabenlimit, ALTCHA, Reverse-Proxy, Log-Aufbewahrung, Monitoring und Rollback.
-  Abrechnungsprotokoll und zuständige Person für laufende Kontrollen festlegen.
-- [ ] Nach Freigabe die Hauptdomain umschalten und Healthcheck, Angebotsdaten, Formulare, Mail
-  und Chat erneut prüfen. HTTPS, alte Weiterleitungen, Indexierung, Sitemap, Search Console,
-  Bing und die PageSpeed-Nachmessung auf der Produktionsdomain prüfen.
+- [x] Produktionskonfiguration, Proxy, ALTCHA und Monitoring laut [Runbook](docs/operations/release-runbook.md)
+  geprüft. Der Timer für die Log-Aufbewahrung ist aktiv. Rollback in Abschnitt 6 dokumentiert.
+- [x] Auf der Hauptdomain bestanden am 25. Dezember alle 14 Smoke-Checks und 13 SEO-Tests.
+  Der Assistent antwortete unter `/api/chat` mit HTTP 200. Angebotsabgleich siehe unten.
+- [ ] Die Zuständigkeit für den laufenden Abrechnungsabgleich bestätigen und den Durchlauf
+  vom Formular bis zum Posteingang mit freigegebenen Testzielen nachweisen.
 
 Google-Bewertungen per API und die Schwabacher Grundstücksseite bleiben Folgepunkte. Bis zur
 API-Freigabe bleiben die kuratierten Bewertungen sichtbar. Die Grundstücksseite bleibt bis zu
@@ -446,12 +479,12 @@ Deployment und sendet ohnehin für *jede* Seite den Header `X-Robots-Tag: noinde
   ab Limbach. [Immowelt](https://www.immowelt.de/immobilienpreise/bayern/schwabach-91126/ad08de7634)
   · [VGN](https://www.vgn.de/netz-fahrplaene/aushangfahrplaene/?dm=de%3A09565%3A4410)
 - [ ] **TASK-18 Schwabach · Grundstück** bleibt auf `noindex` und außerhalb der Sitemap, bis eine
-  belegte und veröffentlichbare Bodenrichtwert-Spanne mit Stichtag sowie ein lokaler Text
-  vorliegen. Geprüft 2026-11-20: Der Gutachterausschuss Schwabach veröffentlicht die Werte zum
+  belegte und veröffentlichbare Bodenrichtwert-Spanne vorliegt. Der lokale Text ist fertig.
+  Geprüft 2026-11-20: Der Gutachterausschuss Schwabach veröffentlicht die Werte zum
   01.01.2026 nur als Karte im BayernAtlas (über 120 Zonen), nicht als Liste wie Forchheim;
   Portalwerte (miete-aktuell.de u. a.) sind keine amtlichen Richtwerte und werden nicht
-  übernommen. Nächster Schritt: Wohnbau-Zonen im BayernAtlas ablesen (Stadtmitte bis Ortsteile),
-  Nutzungsbedingungen beachten, dann Spanne + Text wie bei `land-forchheim` eintragen. Die bisher auf `/bodenrichtwert` gezeigten 300–650 €/m² waren in der
+  übernommen. Anfrage zur Veröffentlichung siehe Batch 4.
+  Die bisher auf `/bodenrichtwert` gezeigten 300–650 €/m² waren in der
   Kundenvorlage ausdrücklich als Platzhalter markiert und wurden in DE/EN entfernt.
   [Kundenvorlage](docs/source-material/customer-files/documents/bodenrichtwert-d707188c.md)
   · [Gutachterausschuss Schwabach](https://www.schwabach.de/de/bauordnungsamt/dienstleistungen-des-bauordnungsamts/484-gutachterausschuss-stadt-schwabach.html)
@@ -468,9 +501,8 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
 - [x] Checked apex and `www` on production on 2026-12-24. The listed archive cases return 301:
   `/neubauprojekt-brunn` → `/de#neubau`, `/partner` and `/unsere-partner` → `/de/ueber`.
   The production sitemap is submitted and processed in Google Search Console.
-- [ ] Check official rich-results eligibility and Bing submission. Local checks from
-  `docs/seo-2026/local-seo-prelaunch.md`: confirm GBP data and holiday hours. Add the office Place ID
-  to the directions link once verified. Repository policy forbids deploy keys. Configure an
+- [ ] Add the office Place ID to the directions link once verified. The Maps CID and public
+  business data were verified in Batch 5. Repository policy forbids deploy keys. Configure an
   organization-approved GitHub authentication method for future unattended deploys. Publication
   evidence for eight videos remains necessary before restoring their VideoObject markup.
 
@@ -671,12 +703,9 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
 
 ### Production data and conversions
 
-- [ ] **onOffice inventory — connected on staging.** `/angebote` · `/properties`, the
-  detail pages `/objekt/[slug]`, the sitemap and the assistant read published, unsold estates
-  live from onOffice (`src/lib/onoffice/provider.ts`), with available/reserved status and
-  empty, error and not-configured states. No sample listings remain in the code. Open: review
-  listings with the client on staging and verify the same feed on the production domain after
-  configuring the production environment.
+- [x] **onOffice inventory on production.** On 25 December the provider returned nine published
+  listings with photos. Both live catalogues included all nine slugs. The XML sitemap contained
+  the corresponding 18 localized property URLs with no missing or extra records.
 - [ ] **Lead operations for every form.** All six forms now post to server routes that validate,
   check origin, rate-limit and write an onOffice address record (`/api/contact`,
   `/api/valuation`, `/api/search-request`, `/api/referrals`, `/api/handbook`, `/api/downloads`;
@@ -699,7 +728,9 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   2026-11-17 (request 6-1069000042352, Google quotes 7–10 business days); refresh token and OAuth
   client are in `.env.local`. After approval: fetch `GOOGLE_BUSINESS_ACCOUNT_ID`, verify the first
   real payload, set all five `GOOGLE_BUSINESS_*` vars on the production host. Until then the
-  curated reviews and 4,9/230 render — expected. The Cloud project hangs on a personal account;
+  curated reviews remain visible. On 25 December OAuth worked, but the accounts endpoint
+  returned HTTP 429 (`RESOURCE_EXHAUSTED`). Check the account API quota and request status
+  before configuring production. The Cloud project hangs on a personal account;
   consider adding an Immonation owner.
 - [x] Connect the contact form and download gate to approved destinations (2026-10-27). Contact
   posts to onOffice; the download gate now asks for privacy consent and unlocks only after
@@ -733,13 +764,15 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   Orte/Stadtteile, Budget, Fläche, Zimmer, Nutzung, Finanzierung → one note line each); the
   Immonation team turns each `SUCHAUFTRAG` lead into an onOffice Suchprofil in its normal lead
   handling, with no promised turnaround (the site says "zeitnah"); no automatic match emails at
-  launch (they would need a double opt-in). Still open, blocked on onOffice access: create the
-  Suchprofil via API instead of by hand once the account's search-criteria fields are known.
+  launch (they would need a double opt-in). The [field inventory](https://apidoc.onoffice.de/actions/informationen-abfragen/suchkriterienfelder/)
+  on 25 December confirmed 13 criteria for category, living area, rooms, price and radius.
+  There is no field for the website profile code, financing or a district list. Agree how to
+  preserve multi-district requests before automating profile creation. Keep the manual process.
   Without `ONOFFICE_*` configured the endpoint answers 503 and the form shows its error state.
 - [x] Referrer flow moved from Resend to onOffice (2026-10-27): `/api/referrals` files a
   `TIPPGEBER` lead; no confirmation email is sent any more, and the success text and FAQ say so.
   Endpoint tests cover validation, origin checks, honeypot, provider failure and success.
-- [ ] **Rate limiting in production.** The limiter in `src/lib/forms/request-guard.ts` is
+- [x] **Rate limiting in production.** The limiter in `src/lib/forms/request-guard.ts` is
   in-memory and scoped to one server process — **accepted 2026-11-20**: the site runs as one
   container, and a restart costing a bot one fresh ten-minute window is harmless next to ALTCHA.
   - [x] Locally cap the map at 10,000 entries, replace raw IPs with keyed hashes and purge expired
@@ -751,17 +784,13 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
     scope also has one bucket for all visitors (12 × the per-visitor limit: 60 form submissions,
     360 challenges per 10 min), which also is the only limit while the proxy is untrusted.
     Production logs an error if `ALTCHA_HMAC_SECRET` is missing. Tests in `spam-guard.test.ts`.
-  - [ ] **On the production host:** set `ALTCHA_HMAC_SECRET` (`openssl rand -hex 32`); confirm the
-    Cockpit reverse proxy overwrites `X-Real-IP` with the client address and that port 3000 is
-    not reachable from outside; then set `TRUST_PROXY=true` and redeploy.
+  - [x] **Production host checked on 25 December.** ALTCHA secret configured, trusted
+    proxy settings enabled, both Caddy blocks overwrite the header, app port bound to loopback.
 - [x] Booking promises removed (2026-10-27, no Calendly). Every "Erstgespräch buchen" / "Book …"
   now reads "anfragen" / "Request …", and `/termin` no longer promises an online slot picker —
   it promises a prompt ("zeitnah") reply with a suggested time.
-- [x] **Analytics — decided 2026-11-20: launch without any tracking.** No analytics or pixel is
-  loaded (checked 2026-11-17), and `LegalPrivacy` now says so. Post-launch option, not a blocker:
-  a cookieless, self-hosted counter (e.g. Umami or Plausible CE on the same Hetzner host) — that
-  needs a measurement plan, a privacy-text section and, if it stores anything on the device, a
-  consent category with a withdrawal test.
+- [x] **Analytics.** The site launched without tracking. The December comparison in Batch 4
+  uses consent-based visits from the self-hosted Umami instance.
 
 ### Release engineering
 
@@ -805,9 +834,9 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
     (met 2026-11-18/19: 87 / 96 / 100). Media: posters load eagerly only above the fold, every
     film loads on visibility and never under reduced motion or Save-Data (as on the homepage),
     new images go through `next/image`; no CDN at launch — the single Hetzner host serves
-    everything. Remaining: check on the production host that `/_next/static` and `/videos` are
-    sent with long-lived `Cache-Control`, re-measure on the production domain after the move, and
-    confirm in Search Console's CWV report after 28 days.
+    everything. On 25 December a JS chunk had a one-year immutable cache policy. The home film
+    and a social image had a one-day cache lifetime and seven-day stale-while-revalidate window.
+    Production lab scores are in Batch 5. Field metrics remain pending.
   - [x] **Startseitenfilm erst bei Sichtbarkeit laden** (2026-11-19). Das Poster lädt weiter
     sofort, der Film reagiert nach der bisherigen Startverzögerung auf Sichtbarkeit. Die bisherige
     Startseite forderte den Film auch außerhalb des Viewports an. Im lokalen Chromium-A/B mit den
@@ -818,8 +847,7 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
     out with `Cache-Control: public, max-age=86400, stale-while-revalidate=604800` (hashed covers
     and fonts stay `immutable`), so repeat visits stop re-requesting media. The presentation film
     behind the Premium-Vermarktung dialog was a 25.4 MB 1080p copy of a 16-second clip; it is now
-    a 1280×720 H.264 transcode of 4.9 MB with no visible difference. Remaining: the
-    production-host and Search Console checks above.
+    a 1280×720 H.264 transcode of 4.9 MB with no visible difference.
 - [ ] Complete security/privacy review of the API and third parties, then add production logging,
   error tracking, uptime checks, alert ownership, backups/rollback, and incident procedures.
   - [x] Form handlers enforce the 64 KiB body limit while reading the request, with a five-second
@@ -838,12 +866,10 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
     submissions are now logged (kind and error text, no contact data);
     `node scripts/smoke-test.mjs <origin>` checks a deployment read-only. Error tracking via a
     third-party service is deliberately not added (another processor for a low-volume site).
-  - [ ] **On the production host** (runbook §§ 1–4): set the variables, proxy overwrites
-    `X-Real-IP` and blocks port 3000, logs rotate at 14 days, uptime monitor on `/api/health`
-    with a named owner, OpenRouter spending cap.
-- [ ] Configure the production domain/environment, run a deployment smoke test, and obtain explicit
-  content, legal, privacy, security, and launch approval before replacing the existing site.
-  Sequence and smoke test: `docs/operations/release-runbook.md` § 7.
+  - [x] Host configuration and monitoring verified in the Release section. The owner
+    confirmed the OpenRouter spending cap on 29 November.
+- [x] Production domain and environment configured. Approval recorded on 29 November.
+  Production smoke tests passed on 25 December.
 
 ## P1 — content and operational follow-through
 
@@ -1025,9 +1051,10 @@ with `JobPosting` JSON-LD; copy in `CareersPage`, records in `src/lib/content/jo
   und die Weiterleitung an Gmail nimmt bis 50 MB an. Der Proxy der Demo lässt 16 MB durch: Ein
   16-MB-POST auf `/api/application` endet mit 403 aus der Origin-Prüfung der App, nicht mit 413.
   Das Limit von 15 MB bleibt.
-- [ ] Bei der Einrichtung der Produktion denselben 16-MB-Test gegen den Produktionsproxy
-  wiederholen. Danach eine Testbewerbung mit mehreren PDFs an einen freigegebenen Empfänger
-  schicken.
+- [x] Am 25. Dezember den 16-MiB-POST auf `/api/application` mit ungültiger Herkunft
+  wiederholt. Die App antwortete mit 403 und `blocked`. Die Anfrage enthielt keine
+  Bewerberdaten. Der Test belegt die Reaktion auf die angegebene Größe bis zur Origin-Prüfung.
+- [ ] Testbewerbung mit mehreren PDFs an einen freigegebenen Testempfänger abschließen.
 - Decided 2026-10-22 by the user: no Ansprechpartner block. (The „no upload form" part of
   that decision was superseded by the client on 2026-11-22, see above.) „Zertifizierte Wohnflächen" (Bauzeichner)
   stays as the client wrote it. The old „Freie Vertriebspartner / 20 %
