@@ -211,6 +211,27 @@ describe('public evidence and answer boundaries', () => {
       'english',
     ])
   })
+  it.each([
+    ['de', 'Wo finde ich Informationen zum Hausverkauf in Erlangen?', 'Haus verkaufen in Erlangen'],
+    ['de', 'Wohnungsverkauf in Schwabach', 'Wohnung verkaufen in Schwabach'],
+    ['de', 'Grundstücksverkauf in Nuernberg', 'Grundstück verkaufen in Nürnberg'],
+    ['de', 'Hausverkauf Fuerth', 'Haus verkaufen in Fürth'],
+    ['en', 'I want to sell my apartment in Schwabach', 'Selling a flat in Schwabach'],
+  ] as const)('prioritizes the matching local guide for %s / %s', (locale, query, title) => {
+    const focus = docs.find((doc) => doc.locale === locale)!
+    const distractors = Array.from({ length: 10 }, (_, index) => ({
+      id: 'guide-' + index,
+      locale,
+      title: 'Informationen zum Hausverkauf und Wohnungsverkauf / Selling an apartment',
+      text: 'Erlangen Schwabach Nürnberg Fürth Haus Wohnung verkaufen Grundstück',
+      url: '/' + locale + '/guide-' + index,
+    }))
+    const target = { id: 'local', locale, title, text: title, url: '/' + locale + '/local' }
+    const results = searchDocuments([...docs, ...distractors, target], query, locale, focus.url)
+    expect(results.slice(0, 2).map((doc) => doc.id)).toEqual([focus.id, target.id])
+    expect(results.every((doc) => doc.locale === locale)).toBe(true)
+    expect(results).toHaveLength(8)
+  })
   it('blocks unknown citations, credentials, HTML, links and truncated answers', () => {
     const answer = { known: true, answer: 'Unser Team hilft Ihnen.', sourceIds: ['home'] }
     expect(validateAnswer(answer, docs, [])?.sources[0]?.url).toBe('/de')
