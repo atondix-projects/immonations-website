@@ -34,6 +34,10 @@ Zeile `[config] NAME: …` ins Log, und `/api/health` meldet `configComplete: fa
 | `LEAD_CONFIRMATION_FROM` | ja | Absender der Eingangsbestätigung an Besucher, z. B. `Immonation <anfrage@immonations.de>`. Gleiches Postfach wie `LEAD_SMTP_FROM` (Abschnitt 1a). Leer = keine Bestätigung. |
 | `OPENROUTER_API_KEY` | ja, solange `/ki` online ist | Zusätzlich im OpenRouter-Dashboard ein **Ausgabenlimit** setzen. |
 | `TRUST_PROXY` | ja, nach Prüfung | `true` erst, wenn Abschnitt 2 erfüllt ist. |
+| `ANALYTICS_ENABLED` | ja | `true` für die Statistik nach Zustimmung, `false` für eine bewusste Pause. |
+| `ANALYTICS_ORIGIN` | bei aktiver Statistik | Muss exakt der öffentlichen Website-Adresse entsprechen, ohne Pfad oder abschließenden Schrägstrich. |
+| `ANALYTICS_UMAMI_URL`, `ANALYTICS_UMAMI_WEBSITE_ID` | bei aktiver Statistik | Interne HTTP(S)-Adresse ohne Pfad oder Zugangsdaten und UUID der richtigen Umami-Website. |
+| `ANALYTICS_TRUST_CADDY`, `ANALYTICS_IP_KEY` | bei aktiver Statistik | Proxy-Vertrauen ausdrücklich setzen. Nur bei geprüftem, privatem App-Port auf `true` stellen. Dann ist ein separater geheimer Schlüssel erforderlich. |
 | `GOOGLE_BUSINESS_*` | nein | Erst nach Freigabe der Business-Profile-API; bis dahin kuratierte Bewertungen. |
 
 Secrets nur im Site-Service hinterlegen, nie im Repository oder in Tickets.
@@ -161,10 +165,40 @@ Auf Staging übernimmt der Dienst `immonation-staging-lead-audit` die erlaubten 
 aus den Docker-Logs in `/var/lib/immonation-staging-lead-audit/events.sqlite3`. Die Datenbank
 enthält Referenz, Kanal, Status und UTC-Kalendertag. Der Kanal `visitor` (Eingangsbestätigung,
 zusätzlich `throttled` und `no-address`) wird nicht abgerechnet und nicht übernommen. `accepted` bedeutet SMTP-Annahme, `failed`
-einen Versandfehler und `disabled` fehlende Versandkonfiguration. Die Aufbewahrung für die
+einen Versandfehler und `disabled` fehlende Versandkonfiguration. `shared` kennzeichnet die
+bewusst unterdrückte zweite Nachricht bei identischen Team- und Abrechnungsadressen.
+Für die Zustellung zählt dann der Status des Abrechnungskanals. Die Aufbewahrung für die
 Abrechnung wird separat festgelegt.
 
 ## 4. Überwachung und Alarm
+
+Der private Betrieb prüft alle fünf Minuten die öffentliche Konfiguration aus Amsterdam
+und Wien, die Zustellung der letzten zehn Minuten und den tatsächlichen Dateneingang
+in Umami. Nur zwei gültige, erfolgreiche Standorte ergeben einen vollständigen Erfolg.
+Bei einer unvollständigen Messung zuerst das verfügbare Ergebnis und den nächsten Lauf
+prüfen. Bei zwei negativen Antworten die Website und ihre Konfiguration prüfen.
+Fehlende Prüfdaten eines Kanals dürfen die übrigen Prüfungen nicht blockieren.
+
+Bei `Lead attachment failed` zuerst die gespeicherte Anfrage in onOffice prüfen.
+Die PDF-Erstellung kann unabhängig von der Annahme der Anfrage fehlschlagen.
+Bei `failed` oder `disabled` den betroffenen Mailkanal und seine Konfiguration prüfen.
+Die Überwachung erhält nur Zähler, keine Formulardaten oder Anfragekennungen.
+
+### Statistik prüfen und pausieren
+
+Der Browser sendet nach Zustimmung an `/api/analytics`. Ein HTTP 204 allein bestätigt
+keine Speicherung. Auch verworfene Ereignisse erhalten diese Antwort. Ein gesunder
+Dashboard-Prozess bestätigt ebenfalls keinen Dateneingang. Deshalb das Alter des
+letzten echten Seitenaufrufs der Produktionswebsite prüfen. Ab 24 Stunden ohne Aufruf
+die Besucherzahlen und die Einwilligung berücksichtigen, ab 48 Stunden die gesamte
+Kette von der Website bis zur Datenbank untersuchen. Wenig Traffic allein belegt
+keinen Ausfall. Keine Testanfragen oder künstlichen Besuche in Produktion erzeugen.
+
+Für eine Pause `ANALYTICS_ENABLED=false` setzen und über Cockpit neu bereitstellen.
+Zur Wiederaufnahme die Zuordnung zur Produktionswebsite prüfen, aktivieren und nach
+dem Deployment zuerst `configComplete`, danach den nächsten echten Eingang prüfen.
+Die Umami-Datenbank bleibt während der Pause in Betrieb. Interne Adressen, Betrieb,
+Auswertung, Sicherung und Wiederanlauf stehen im privaten Betriebsrepository.
 
 | Was | Wie | Wer reagiert |
 |---|---|---|

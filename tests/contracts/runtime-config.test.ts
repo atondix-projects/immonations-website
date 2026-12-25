@@ -3,6 +3,7 @@ import { GET } from '@/app/api/health/route'
 import { checkProductionConfig } from '@/lib/ops/runtime-config'
 
 const COMPLETE = {
+  ANALYTICS_ENABLED: 'false',
   NEXT_PUBLIC_SITE_URL: 'https://www.immonationgmbh.de',
   ONOFFICE_API_TOKEN: 'token',
   ONOFFICE_API_SECRET: 'secret',
@@ -17,6 +18,16 @@ const COMPLETE = {
   TRUST_PROXY: 'true',
 }
 
+const MEASURING = {
+  ...COMPLETE,
+  ANALYTICS_ENABLED: 'true',
+  ANALYTICS_ORIGIN: COMPLETE.NEXT_PUBLIC_SITE_URL,
+  ANALYTICS_UMAMI_URL: 'http://collector:3000',
+  ANALYTICS_UMAMI_WEBSITE_ID: 'dcd22e5e-8484-481a-b1a7-19d31322d271',
+  ANALYTICS_TRUST_CADDY: 'true',
+  ANALYTICS_IP_KEY: 'test-only',
+}
+
 const names = (env: Record<string, string | undefined>) =>
   checkProductionConfig(env).map((issue) => `${issue.severity}:${issue.name}`)
 
@@ -25,6 +36,28 @@ describe('production configuration check', () => {
 
   it('accepts a complete production environment', () => {
     expect(names(COMPLETE)).toEqual([])
+    expect(names(MEASURING)).toEqual([])
+    expect(names({ ...MEASURING, ANALYTICS_TRUST_CADDY: 'false', ANALYTICS_IP_KEY: '' })).toEqual(
+      [],
+    )
+  })
+
+  it.each([
+    ['ANALYTICS_ENABLED', undefined],
+    ['ANALYTICS_ENABLED', 'yes'],
+    ['ANALYTICS_ORIGIN', 'https://other.example'],
+    ['ANALYTICS_ORIGIN', ''],
+    ['ANALYTICS_UMAMI_URL', 'not-an-origin'],
+    ['ANALYTICS_UMAMI_URL', 'https://collector.example/api/send'],
+    ['ANALYTICS_UMAMI_URL', 'https://user@collector.example'],
+    ['ANALYTICS_UMAMI_WEBSITE_ID', 'invalid'],
+    ['ANALYTICS_TRUST_CADDY', ''],
+    ['ANALYTICS_IP_KEY', '   '],
+  ] as const)('reports an invalid %s without exposing settings', async (key, value) => {
+    expect(names({ ...MEASURING, [key]: value })).toEqual(['error:' + key])
+    for (const [name, setting] of Object.entries(MEASURING)) vi.stubEnv(name, setting)
+    vi.stubEnv(key, value)
+    expect(await GET().json()).toEqual({ ok: true, configComplete: false })
   })
 
   it('names every missing secret and rejects a local or slashed site URL', () => {

@@ -24,7 +24,7 @@ type LeadChannels = {
 export type LeadConfirmation = { readonly kind: ConfirmationKind }
 
 type MailChannel = 'immonation' | 'atondix'
-type MailResult = 'accepted' | 'failed' | 'disabled'
+type MailResult = 'accepted' | 'failed' | 'disabled' | 'shared'
 
 const REQUEST_NUMBER_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'
 
@@ -85,11 +85,13 @@ export async function deliverLead(
   audit(reference, 'received', 'open')
   const teamTo = leadMailRecipient()
   const auditTo = leadAuditMailRecipient()
-  const distinctTeamTo = teamTo.toLowerCase() === auditTo?.toLowerCase() ? undefined : teamTo
+  const sharedMailbox = teamTo.toLowerCase() === auditTo?.toLowerCase()
   await Promise.all([
-    notify(channels.mailer, 'immonation', distinctTeamTo, reference, (to) =>
-      buildTeamLeadMail(to, lead, teamMailDetails),
-    ),
+    sharedMailbox
+      ? audit(reference, 'immonation', 'shared')
+      : notify(channels.mailer, 'immonation', teamTo, reference, (to) =>
+          buildTeamLeadMail(to, lead, teamMailDetails),
+        ),
     notify(channels.mailer, 'atondix', auditTo, reference, (to) =>
       buildLeadNotice({ to, recordId, requestNumber }),
     ),

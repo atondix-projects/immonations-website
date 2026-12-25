@@ -1,5 +1,32 @@
 # Outstanding work
 
+## Analytics und Betrieb · 25. Dezember 2026
+
+- [x] Betriebsdateien mit der Produktion verglichen. Die Website prüft die Messkonfiguration
+  und unterscheidet deaktivierten Versand von einem gemeinsam genutzten Postfach.
+  Siehe [Betriebsanleitung](docs/operations/release-runbook.md#4-überwachung-und-alarm).
+- [ ] Am **2. Januar 2027 ab 14:58 Uhr MEZ** die ersten 30 Tage seit Aktivierung am
+  3. Dezember um 14:58 Uhr auswerten. Umami-Besuche, Einstiegsseiten, Quellen,
+  Kampagnen, Formulararten und Kontaktklicks mit aggregierten onOffice-Anfragen und
+  organischen Klicks der Search Console vergleichen. Für den Vergleich mit Tagesdaten
+  nur gemeinsame vollständige Tage ausweisen, abweichende Zeitzonen und nachlaufende
+  Daten kennzeichnen. Anteil der Besuche mit bestätigter Anfrage und absolute Zahlen
+  angeben. Ergebnisse intern halten.
+- [ ] In Cockpit einen kundenspezifischen Export mit serverseitiger Berechtigungsprüfung,
+  Ablauf der Downloads und Tests zur Mandantentrennung planen.
+- [ ] Nach zwei Wochen prüfen, ob die Warnschwellen von 24 und 48 Stunden zur
+  tatsächlichen Messhäufigkeit passen. Wiederherstellung der Sicherung in einer
+  isolierten Datenbank regelmäßig nachweisen.
+
+### Datenschutzprüfung vom 17. Dezember · Entscheidung offen
+
+- [ ] Bedingungen für die Auslieferung von ProvenExpert-Siegel und onOffice-Bildern über
+  die eigene Domain prüfen. Bei einem Bildwechsel auch den Zwischenspeicher prüfen.
+- [ ] Vor Änderungen die Freigabe zur Browserspeicherung klären. Tour bei offener Auswahl
+  und nach Ablehnung, Bewertungsentwurf vor der ersten Eingabe und Sprach-Cookie vor
+  der Sprachwahl jeweils separat prüfen. Anschließend die freigegebenen Änderungen in
+  beiden Sprachen testen und die Datenschutzerklärungen abgleichen.
+
 ## SEO-Fixliste vom 23. Dezember 2026
 
 Ausgangslage für die Freigabe. Der Live-Crawl bestätigt 312 indexierbare Sitemap-URLs mit HTTP 200,

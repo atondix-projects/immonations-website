@@ -53,6 +53,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+**/recovery.private.json
+**/operator-credentials.json
+/ops/analytics/backups/
+/ops/analytics/recovery-state/
 !.env.example
 
 # editors
