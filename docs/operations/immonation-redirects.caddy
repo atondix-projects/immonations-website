@@ -1,0 +1,40 @@
+# Cockpit detects both public hosts in this import and leaves them to Caddy.
+# Keep the preview hostname in the generated sites.caddy.
+(immonation_redirect) {
+	@{args[0]}_query {
+		path /{args[0]} /{args[0]}/
+		expression `{http.request.uri.query} != ""`
+	}
+	@{args[0]}_plain path /{args[0]} /{args[0]}/
+	redir @{args[0]}_query "https://www.immonationgmbh.de{args[1]}?{query}{args[2]}" 301
+	redir @{args[0]}_plain "https://www.immonationgmbh.de{args[1]}{args[2]}" 301
+}
+
+(immonation_legacy) {
+	import immonation_redirect cookie-einstellungen /de/datenschutz ""
+	import immonation_redirect kontakt /de/kontakt ""
+	import immonation_redirect neubauprojekt-brunn /de "#neubau"
+	import immonation_redirect verkaufte-objekte /de/verkauft ""
+}
+
+http://immonationgmbh.de, http://www.immonationgmbh.de {
+	route {
+		import immonation_legacy
+		redir https://www.immonationgmbh.de{uri} 308
+	}
+}
+
+immonationgmbh.de, www.immonationgmbh.de {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	}
+	route {
+		import immonation_legacy
+		reverse_proxy atondix-immonationgmbh:3000 {
+			header_up X-Real-IP {remote_host}
+		}
+	}
+}

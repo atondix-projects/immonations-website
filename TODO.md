@@ -32,11 +32,11 @@
 - [x] Tour-Zustand nur im Arbeitsspeicher. Entwurf ab Bearbeitung, ohne Kontaktfelder.
   Sprachpräferenz nur nach Sprachwechsel und bis zum Ende der Browsersitzung speichern.
   Datenschutzerklärungen und Medienhinweise in Deutsch und Englisch angepasst.
-- [x] HTTP, HTTPS, www und Hauptdomain auf Zieladresse, Pfade, Parameter und
-  Fehlerseiten geprüft. HTTP ohne www nutzt zwei permanente Weiterleitungen bis
-  zur www-Adresse. Auf der Startseite folgt die sprachabhängige Weiterleitung.
-- [ ] Bei einer Änderung der zentralen Domainverwaltung die HTTP-Weiterleitung
-  für die Hauptdomain direkt auf HTTPS mit www zusammenfassen. Sprachwahl erhalten.
+- [x] HTTP ohne www direkt auf HTTPS mit www leiten. Die Sprachwahl auf der
+  Startseite bleibt erhalten. Die vier alten Adressen für Cookie-Einstellungen,
+  Kontakt, Neubauprojekt Brunn und verkaufte Objekte führen direkt zum Ziel.
+  [Proxy-Regeln](docs/operations/immonation-redirects.caddy) und Live-Test
+  mit `node scripts/check-redirects.mjs` beim Domainwechsel mitnehmen.
 
 ## SEO-Fixliste vom 23. Dezember 2026
 

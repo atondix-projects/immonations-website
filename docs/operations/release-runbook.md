@@ -98,12 +98,34 @@ Der Container lauscht auf Port 3000. Der Proxy davor muss:
    Traefik/Caddy setzen den Header ebenfalls nur, wenn er nicht vom Client übernommen wird — prüfen.
 2. **Port 3000 nicht öffentlich erreichbar** machen (nur im Docker-Netz oder an `127.0.0.1` gebunden).
 3. `Host` bzw. `X-Forwarded-Host` korrekt setzen — die Formulare vergleichen `Origin` mit dem Host.
-4. HTTP → HTTPS und `immonationgmbh.de` → `www.immonationgmbh.de` per 301 umleiten.
+4. HTTP direkt auf HTTPS mit www leiten (308). HTTPS ohne www wechselt per 301 auf www.
 
 Am 25. Dezember 2026 war Container-Port 3000 nur an `127.0.0.1:32794` gebunden.
-Die generierten Blöcke für die Hauptdomain und `www` in `/etc/caddy/dickpit/sites.caddy`
-im Proxy-Container setzen beide `header_up X-Real-IP {remote_host}`. Änderungen am Generator
-im Cockpit-Repository vornehmen. Das nächste Deployment überschreibt lokale Änderungen an der Datei.
+Die App ist über den stabilen Containernamen `atondix-immonationgmbh:3000`
+erreichbar. Bei einem Wechsel des Namens oder des internen Ports auch die
+Proxy-Datei anpassen. Komprimierung, Sicherheitsheader und das Überschreiben
+von `X-Real-IP` mit der Adresse der Gegenstelle beibehalten.
+
+### Direkte Weiterleitungen
+
+[immonation-redirects.caddy](immonation-redirects.caddy) separat neben der generierten
+`/etc/caddy/dickpit/sites.caddy` im Proxy-Container bereitstellen. Der Deploy-Agent
+erkennt die beiden öffentlichen Hosts in der eigenen Datei und lässt sie bei der
+Synchronisierung aus dem generierten Block heraus. Die Vorschau bleibt in Cockpit.
+Das App-Deployment installiert diese Datei nicht. Bei einem Umzug die Datei in
+die neue Proxy-Konfiguration übernehmen und den Upstream prüfen.
+
+Die Sprachwahl für `/` bleibt bei der App. Die vier Altpfade mit und ohne Schrägstrich
+führen direkt zum endgültigen Ziel. Bei Änderungen die Zieladressen mit `next.config.ts`
+und der [Weiterleitungsliste](../seo/weiterleitungen-altseite.csv) abgleichen.
+
+Vor der Umstellung beide Dateien sichern. Beim ersten Einrichten oder Entfernen die
+Cockpit-Domains synchronisieren, damit beide Hosts genau einmal für HTTPS definiert
+sind. Vor dem Reload die vollständige Konfiguration mit `caddy validate` prüfen.
+Mit `caddy reload` aktivieren und `node scripts/check-redirects.mjs` gegen die
+Live-Domain ausführen. Für einen Rollback die vorherige Zuordnung der beiden Hosts
+wiederherstellen und die Konfiguration erneut validieren und laden. Die bisherigen
+Weiterleitungen der App bleiben als Rückfallebene bestehen.
 
 Nur bei erfüllten Punkten 1 und 2 dürfen `TRUST_PROXY` und `CHAT_TRUST_PROXY` aktiv sein.
 Beide waren am Prüftag aktiv. Pro Formular gelten fünf Anfragen je Besucher und 60 Anfragen
