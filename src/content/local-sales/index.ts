@@ -109,6 +109,7 @@ export const PUBLISHED_LOCAL_SALES: readonly LocalSalePage['id'][] = [
   'land-forchheim',
   'house-schwabach',
   'apartment-schwabach',
+  'land-schwabach',
 ]
 
 /**

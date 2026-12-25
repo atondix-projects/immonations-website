@@ -5778,6 +5778,7 @@
     "metaDescriptionPlain": "{type} verkaufen in {city}: realistische Preiseinschätzung, gezielte Vermarktung und ein fester Ansprechpartner bis zum Notartermin.",
     "answerPrices": "Für {plural} in {city} zeigt unser Preisatlas je nach Stadtteil rund {low} bis {high} €/m². Der Median der Stadtteilwerte liegt bei {median} €/m². Die Zahlen beruhen auf beurkundeten Verkäufen aus unserer Auswertung. Für {your} erstellen wir nach einem Vor-Ort-Termin eine eigene Einschätzung.",
     "answerEstimate": "{source} schätzt den durchschnittlichen Kaufpreis für {plural} in {city} auf {estimate} €/m². Immonation bewertet {your} vor Ort und begleitet Sie von der Vermarktung bis zum Notartermin.",
+    "answerZone": "Zum Verkauf Ihres Grundstücks in {city} prüfen wir, was sich auf dem Grundstück bauen lässt. Als erste Orientierung dient der Bodenrichtwert der jeweiligen Zone. Auch die Zufahrt, die Erschließung und ein vorhandenes Gebäude beeinflussen den Verkaufspreis.",
     "answerLand": "Bauland in {city} liegt bei Bodenrichtwerten von rund {min} bis {max} €/m² (Quelle: {source}). Was Ihr Grundstück tatsächlich erzielt, hängt von Zuschnitt, Baurecht und Erschließung ab – das klären wir vor Ort und vermarkten Ihr Grundstück an geprüfte Käufer.",
     "answerPlain": "Was {your} in {city} erzielt, hängt von Lage, Zustand und Nachfrage ab. Immonation bewertet vor Ort, vermarktet gezielt und begleitet Sie bis zum Notartermin.",
     "prices": {
@@ -5793,6 +5794,8 @@
       "estimateSource": "Stand {date}, laut <link>{source}</link>.",
       "landRange": "Bodenrichtwerte in {city}: {min}–{max} €/m²",
       "landSource": "Quelle: {source}. Bodenrichtwerte sind amtliche Orientierungswerte je Richtwertgebiet, keine Preiszusage.",
+      "landZone": "Suchen Sie die Adresse im BayernAtlas und wählen Sie in der Bodenrichtwertkarte die Zone aus, in der Ihr Grundstück liegt. Der Wert zum {date} bezieht sich auf ein typisches Grundstück in dieser Zone. Vergleichen Sie die dort angegebene Nutzung und den Erschließungszustand mit Ihrem Flurstück.",
+      "landZoneSource": "Stadt {city} – Anleitung zur Bodenrichtwertauskunft im BayernAtlas",
       "landNoData": "Für {city} liegt uns keine belastbare Bodenrichtwert-Spanne vor. Den Wert für Ihre Adresse schlagen wir im Erstgespräch bei BORIS Bayern nach.",
       "atlasLink": "Alle Stadtteile im Preisatlas",
       "landLink": "Bodenrichtwerte erklärt",
@@ -5838,6 +5841,7 @@
         "qApartment": "Was kostet eine Wohnung in {city}?",
         "aPrices": "Je nach Stadtteil rund {low} bis {high} €/m², im Median der Stadtteile {median} €/m² (Preisatlas, beurkundete Abschlüsse). Den Wert Ihrer Immobilie ermitteln wir kostenlos vor Ort.",
         "aEstimate": "{source} schätzt den Durchschnitt für {plural} in {city} auf {estimate} €/m². Den Wert Ihrer Immobilie ermitteln wir kostenlos vor Ort.",
+        "aZone": "Eine erste Orientierung erhalten Sie, wenn Sie den Bodenrichtwert Ihrer Zone zum {date} mit der Grundstücksfläche in Quadratmetern multiplizieren. Wie viel ein Käufer zahlt, hängt zum Beispiel davon ab, welche Bebauung zulässig ist und welche Erschließungskosten noch anfallen.",
         "aLand": "Die Bodenrichtwerte in {city} liegen bei rund {min} bis {max} €/m². Der erzielbare Preis hängt zusätzlich von Zuschnitt, Baurecht und Erschließung ab.",
         "aPlain": "Das hängt von Lage, Zustand und Nachfrage ab. Den Wert ermitteln wir kostenlos vor Ort."
       },

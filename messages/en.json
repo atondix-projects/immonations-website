@@ -5772,6 +5772,7 @@
     "metaDescriptionPlain": "Selling a {type} in {city}: a realistic price assessment, targeted marketing and one dedicated contact up to the notary appointment.",
     "answerPrices": "Our price atlas puts {plural} in {city} at roughly €{low} to €{high} per m², depending on the district. The median of the district figures is €{median} per m². These figures come from the completed, notarised sales in our sample. We’ll visit {your} to assess what it could sell for.",
     "answerEstimate": "{plural} in {city} cost an estimated €{estimate} per square metre on average, according to {source}. Immonation values {your} on site and supports you from marketing through to the notary appointment.",
+    "answerZone": "When you sell land in {city}, we first check what can be built on the plot. The standard land value for its zone gives a starting point. Access, utility connections and existing buildings also affect the sale price.",
     "answerLand": "Building land in {city} has standard land values of around €{min} to €{max} per m² (source: {source}). What your plot actually achieves depends on its shape, building rights and utilities – we clarify this on site and market your plot to vetted buyers.",
     "answerPlain": "What {your} in {city} achieves depends on location, condition and demand. Immonation values it on site, markets it in a targeted way and supports you up to the notary appointment.",
     "prices": {
@@ -5787,6 +5788,8 @@
       "estimateSource": "Estimate as of {date} from <link>{source}</link>.",
       "landRange": "Standard land values in {city}: €{min}–{max}/m²",
       "landSource": "Source: {source}. Standard land values are official guide values per zone, not a price promise.",
+      "landZone": "Search for the address in the BayernAtlas and select the zone containing your plot on the standard land value map. The value as of {date} refers to a typical plot in that zone. Compare the stated use and the availability of utilities and access with your own plot.",
+      "landZoneSource": "City of {city} – how to find standard land values in the BayernAtlas (in German)",
       "landNoData": "We have no reliable standard land value range for {city}. We look up the value for your address on BORIS Bayern during the initial consultation.",
       "atlasLink": "All districts in the price atlas",
       "landLink": "Standard land values explained",
@@ -5832,6 +5835,7 @@
         "qApartment": "What does a flat in {city} cost?",
         "aPrices": "Depending on the district, around €{low} to €{high} per m², with a district median of €{median} per m² (price atlas, notarised sales). We determine the value of your property on site free of charge.",
         "aEstimate": "For a {type} in {city}, {source} estimates an average of €{estimate}/m². We value your property on site free of charge.",
+        "aZone": "For a first estimate, multiply the standard land value for your zone as of {date} by the plot area in square metres. What a buyer will pay also depends on what they can build and how much they still need to spend on access and utilities.",
         "aLand": "Standard land values in {city} are around €{min} to €{max} per m². The achievable price also depends on the plot’s shape, building rights and utilities.",
         "aPlain": "That depends on location, condition and demand. We determine the value on site free of charge."
       },

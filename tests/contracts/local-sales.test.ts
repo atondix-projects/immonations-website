@@ -134,7 +134,24 @@ describe('local sale pages (Runde 3, B2)', () => {
         missing: ['price-atlas'],
       })
     }
-    expect(readiness('land-schwabach').missing).toContain('land-value')
+    const page = getLocalSalePage('land-schwabach')!
+    expect(PUBLISHED_LOCAL_SALES).toContain(page.id)
+    for (const locale of LOCALES) {
+      const data = buildLocalSaleData(page, locale, [
+        ...LAND_ROWS,
+        { city: 'Schwabach', min: 300, max: 650, source: 'placeholder' },
+      ])
+      expect(data.landValue).toBeNull()
+      expect(data.cityEstimate).toBeNull()
+      expect(data.landLookup).toEqual({
+        asOf: '2026-01-01',
+        sourceUrl: expect.stringContaining('www.schwabach.de/'),
+      })
+      expect(localSaleReadiness({ ...data, landLookup: null }).missing).toContain('land-value')
+      expect(
+        localSaleReadiness({ ...data, page: getLocalSalePage('land-fuerth')! }).missing,
+      ).toContain('land-value')
+    }
     expect(enMessages.LandValuePage.values.rows.map((row) => row.city)).not.toContain('Schwabach')
   })
 

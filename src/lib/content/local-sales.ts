@@ -42,6 +42,8 @@ export type LocalSaleData = {
   cityEstimate: CityPriceEstimate | null
   /** Bodenrichtwert-Spanne der Stadt (nur Grundstücke), sofern vorhanden. */
   landValue: LandValueRow | null
+  /** Amtlicher Zugang zu zonenbezogenen Werten ohne stadtweite Spanne. */
+  landLookup: { asOf: string; sourceUrl: string } | null
   /** Eigene Verkäufe dieser Objektart in der Stadt; sonst die nächsten in der Region. */
   references: { items: readonly ReferenceRecord[]; nearby: boolean }
   soldClips: readonly SoldVideo[]
@@ -149,7 +151,17 @@ export function buildLocalSaleData(
     atlas,
     cityEstimate,
     landValue:
-      page.type === 'land' ? (landValueRows.find((row) => row.city === cityNameDe) ?? null) : null,
+      page.type === 'land' && page.id !== 'land-schwabach'
+        ? (landValueRows.find((row) => row.city === cityNameDe) ?? null)
+        : null,
+    landLookup:
+      page.id === 'land-schwabach'
+        ? {
+            asOf: '2026-01-01',
+            sourceUrl:
+              'https://www.schwabach.de/de/bauordnungsamt/dienstleistungen-des-bauordnungsamts/484-gutachterausschuss-stadt-schwabach.html',
+          }
+        : null,
     references,
     soldClips: listSoldVideos().filter(
       (clip) => clip.town === cityNameDe && CLIP_TYPES[page.type].includes(clip.type),
@@ -168,15 +180,18 @@ export type LocalSaleReadiness = { ready: boolean; missing: readonly string[] }
  * Beleg (eigener Verkauf, Verkauft-Clip oder Suchprofil in genau dieser Stadt) hat.
  *
  * Grundstücke (Entscheidung 2026-09-22): Der lokale Beleg entfällt — für Bauland gibt es
- * kaum eigene Verkäufe oder Suchprofile. Die Bodenrichtwert-Spanne bleibt Pflicht, weil die
- * Seite ohne sie keinen Preisteil hätte.
+ * kaum eigene Verkäufe oder Suchprofile. In Schwabach führt der Preisteil zur amtlichen
+ * Auskunft für die jeweilige Bodenrichtwertzone.
  */
 export function localSaleReadiness(data: LocalSaleData): LocalSaleReadiness {
   const missing: string[] = []
 
   const hasPrices =
     data.page.type === 'land'
-      ? data.landValue !== null
+      ? data.landValue !== null ||
+        (data.page.id === 'land-schwabach' &&
+          !!data.landLookup?.sourceUrl &&
+          !!data.landLookup.asOf)
       : data.atlas.entries.length > 0 || data.cityEstimate !== null
   if (!hasPrices) missing.push(data.page.type === 'land' ? 'land-value' : 'price-atlas')
 

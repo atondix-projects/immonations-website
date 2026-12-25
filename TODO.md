@@ -37,8 +37,8 @@ Die vier Quell- und Zielseiten antworten mit HTTP 200 und sind indexierbar. Die 
   `/seo` leitet auf `/de/seo` weiter. Beide lokalisierten URLs liefern 404 und fehlen in der
   Sitemap. Bestehende Cockpit-Inhalts-IDs bleiben reserviert.
 - [x] Alle fünf domainweiten `noindex`-Beispiele im aktualisierten Google-Bericht einzeln geprüft.
-  Sie gehören zur entfernten SEO-Prüfseite oder zur zurückgestellten Schwabacher Grundstücksseite
-  samt Alias-URLs. Für diese Fälle ist keine Indexfreigabe erforderlich.
+  Sie gehören zur entfernten SEO-Prüfseite oder zur damals zurückgestellten Schwabacher Grundstücksseite
+  samt Alias-URLs. Die kanonischen Grundstücksseiten sind seit Batch 6 freigegeben.
   [Google-Bericht zu noindex](https://search.google.com/search-console/index/drilldown?resource_id=sc-domain%3Aimmonationgmbh.de&item_key=CAMYCCAC)
 - [x] Fehlende Stadt- und Objektart-URLs in beiden Sprachen als lesbare 404 bereits im ersten HTML
   ausliefern. Status 404, `noindex` und kein Canonical zur Startseite prüfen. Die globale
@@ -142,12 +142,7 @@ Die vier Quell- und Zielseiten antworten mit HTTP 200 und sind indexierbar. Die 
 - [x] Den Standorttext für Schwabach Grundstück in DE und EN ergänzt und den amtlichen
   Stichtag 1. Januar 2026 belegt.
   [Gutachterausschuss Schwabach](https://www.schwabach.de/de/politik/referate/referat-4-stadtplanung-und-bauwesen/796-bauordnungsamt/799-dienstleistungen-des-bauordnungsamtes/484-gutachterausschuss-stadt-schwabach.html)
-- [ ] Schwabach Grundstück nach belegter Wohnbauland-Spanne mit Quelle, Stichtag und Nutzungsfreigabe
-  ergänzen. Die städtische Seite bestätigt die kostenlose Einsicht. Die Nutzungsbedingungen des
-  BayernAtlas sehen für Nutzungen über den beschriebenen Rahmen hinaus eine Einwilligung vor.
-  Beim Gutachterausschuss die amtliche Wohnbauland-Spanne zum 1. Januar 2026 samt Quellenangabe und
-  Bestätigung zur Veröffentlichung für diese Website anfragen. Bis dahin bleibt die Seite auf
-  `noindex`.
+- [x] Schwabach Grundstück mit den bestätigten Bestandsangaben freigeben. Siehe Batch 6.
   [BayernAtlas-Nutzungsbedingungen, Abschnitt 2.2](https://geodaten.bayern.de/bayernatlas/custom/content/bodenrichtwerte/nutzungsbedingungen_bodenrichtwerte.pdf#page=1)
 - [x] Die 94 Beispiele mit Status „Gefunden“ aus dem Bericht vom 21. Dezember auf die aktuelle
   Sitemap abgeglichen. Davon sind 93 weiterhin enthalten, darunter 14 lokale Verkäuferseiten,
@@ -266,6 +261,14 @@ This is the only active project TODO. Add new work here only after confirming th
 already implemented. Source records under `docs/source-material/` may describe historical gaps or
 publication gates; they are evidence, not parallel backlogs.
 
+### Batch 6 · Schwabach am 25. Dezember 2026
+
+- [x] Immonation hat die vorhandenen Angaben bestätigt. Die Grundstücksseiten in DE und EN
+  verwenden den Stichtag 1. Januar 2026 und verlinken die städtische Anleitung zum BayernAtlas.
+  Keine Anfrage an die Stadt. Keine Übernahme der alten Platzhalter in die Preisauskunft.
+- [x] Beide Seiten für die Sitemap und die internen Links freigeben. Tests für die Quelle,
+  kanonischen URLs, Indexierbarkeit und den Ausschluss alter Platzhalter ergänzen.
+
 ## Release (Stand 2026-12-25)
 
 **Website abgenommen, Release freigegeben** (Projektinhaber 2026-11-29). Die Hauptdomain ist
@@ -362,9 +365,7 @@ Server geprüft 2026-11-29 (AtondixSSH, nur lesend):
 - [ ] Die Zuständigkeit für den laufenden Abrechnungsabgleich bestätigen und den Durchlauf
   vom Formular bis zum Posteingang mit freigegebenen Testzielen nachweisen.
 
-Google-Bewertungen per API und die Schwabacher Grundstücksseite bleiben Folgepunkte. Bis zur
-API-Freigabe bleiben die kuratierten Bewertungen sichtbar. Die Grundstücksseite bleibt bis zu
-belegten Bodenrichtwerten von der Indexierung ausgeschlossen.
+Bis zur API-Freigabe bleiben die kuratierten Google-Bewertungen sichtbar.
 
 Current baseline (2026-09-23): format check, lint, typecheck, all 285 unit/contract tests
 (30 files), the production build (481 static pages) and the full Playwright suite (84 tests) pass,
@@ -478,12 +479,7 @@ Deployment und sendet ohnehin für *jede* Seite den Header `X-Robots-Tag: noinde
   Die lokalen Texte stützen sich auf eigene Suchprofile und die Verkaufsreferenz sowie die S2
   ab Limbach. [Immowelt](https://www.immowelt.de/immobilienpreise/bayern/schwabach-91126/ad08de7634)
   · [VGN](https://www.vgn.de/netz-fahrplaene/aushangfahrplaene/?dm=de%3A09565%3A4410)
-- [ ] **TASK-18 Schwabach · Grundstück** bleibt auf `noindex` und außerhalb der Sitemap, bis eine
-  belegte und veröffentlichbare Bodenrichtwert-Spanne vorliegt. Der lokale Text ist fertig.
-  Geprüft 2026-11-20: Der Gutachterausschuss Schwabach veröffentlicht die Werte zum
-  01.01.2026 nur als Karte im BayernAtlas (über 120 Zonen), nicht als Liste wie Forchheim;
-  Portalwerte (miete-aktuell.de u. a.) sind keine amtlichen Richtwerte und werden nicht
-  übernommen. Anfrage zur Veröffentlichung siehe Batch 4.
+- [x] **TASK-18 Schwabach · Grundstück** mit zonenbezogener Auskunft veröffentlicht (Batch 6).
   Die bisher auf `/bodenrichtwert` gezeigten 300–650 €/m² waren in der
   Kundenvorlage ausdrücklich als Platzhalter markiert und wurden in DE/EN entfernt.
   [Kundenvorlage](docs/source-material/customer-files/documents/bodenrichtwert-d707188c.md)
@@ -933,9 +929,8 @@ person can close. Run `python scripts/content-governance-report.py` for the curr
     byline (owner, 2026-09-23); the governance report now only flags a missing author.
 - [x] Reconcile the source asset manifest with `assets/media-library/`. The governance report
   checks every curated destination; all 104 are present on this checkout.
-  - [ ] **Archive the library durably.** `assets/` is gitignored, so a fresh clone has the
-    manifest but not the files and `scripts/verify-ek-source-assets.py` cannot reproduce the
-    hash check. Choosing that location is an open decision.
+  - [x] Archived all 104 verified files, manifest and verification script on a second local disk
+    in `EK-Quellen-2026-12-25.zip`. This is a local copy.
 
 ## Client change rounds 3–5 + 7 guide pages (received 2026-09-21)
 
