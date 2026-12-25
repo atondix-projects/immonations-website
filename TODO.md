@@ -304,6 +304,21 @@ publication gates; they are evidence, not parallel backlogs.
   auszeichnen. Die Überschriftenfolge über den gesamten indexierbaren Katalog prüfen.
   Aus dem Bodenrichtwert-Ratgeber direkt auf alle sechs freigegebenen Grundstücksseiten verlinken.
 
+### Batch 8 · Immobilienmakler Zirndorf am 25. Dezember 2026
+
+- [x] Die vier Ortsnamen auf der Startseite verlinken direkt auf die lokalisierten Stadtseiten.
+  Zirndorf ist zusätzlich über die Büroadresse im Footer und die erste Menüebene auf Mobilgeräten
+  erreichbar. Die Zirndorfer Stadtseite hat einen eigenen Titel und H1 in beiden Sprachen.
+- [x] Das [Google-Unternehmensprofil](https://www.google.com/maps?cid=3199252424447906498)
+  zeigt die Immonation GmbH, Nürnberger Str. 18 in Zirndorf, als Immobilienmakler.
+  Das Website-Ziel ist die Hauptdomain mit Weiterleitung auf `/de` und wurde nur geprüft.
+- [ ] Die exakte Suchanfrage „immobilienmakler zirndorf“ nach dem nächsten Google-Abruf je
+  Gerät auswerten. Vorherige Woche vom 17. bis 23. Dezember, Google Web Deutschland.
+  [Mobil](https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Aimmonationgmbh.de&start_date=20261217&end_date=20261223&time_granularity=DAY&breakdown=page&query=!immobilienmakler%20zirndorf&country=deu&device=MOBILE&metrics=CLICKS%2CIMPRESSIONS%2CCTR%2CPOSITION) lag `/de` bei 7 Impressionen auf Ø Position 2,0 und
+  `/de/stadt/zirndorf` bei 2 Impressionen auf 24,5. Beide URLs erhielten 0 Klicks.
+  [Am Computer](https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Aimmonationgmbh.de&start_date=20261217&end_date=20261223&time_granularity=DAY&breakdown=page&query=!immobilienmakler%20zirndorf&country=deu&device=DESKTOP&metrics=CLICKS%2CIMPRESSIONS%2CCTR%2CPOSITION) waren es 62 Impressionen auf 1,6 und 1 Klick
+  gegenüber 22 Impressionen auf 19,9 und 0 Klicks. Die Gesamtklicks der Domain mitbeobachten.
+
 ## Release (Stand 2026-12-25)
 
 **Website abgenommen, Release freigegeben** (Projektinhaber 2026-11-29). Die Hauptdomain ist

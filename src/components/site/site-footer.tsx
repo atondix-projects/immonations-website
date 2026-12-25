@@ -24,6 +24,7 @@ export async function SiteFooter() {
   const t = await getTranslations('Footer')
   const tSite = await getTranslations('Site')
   const tOffice = await getTranslations('ContactPage.office')
+  const tDirections = await getTranslations('ContactPage.directions')
   const locale = await getLocale()
   const year = new Date().getFullYear()
 
@@ -56,6 +57,12 @@ export async function SiteFooter() {
               <span>
                 {SITE.address.postalCode} {SITE.address.addressLocality}
               </span>
+              <Link
+                href={{ pathname: '/locations/[slug]', params: { slug: 'zirndorf' } }}
+                className="inline-flex min-h-11 items-center self-start underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                {tDirections('localAreaLink')}
+              </Link>
               <ManagedAnchor
                 href={`tel:${SITE.contact.phone.replace(/\s/g, '')}`}
                 className="hover:text-white focus-visible:underline max-lg:flex max-lg:min-h-11 max-lg:items-center"

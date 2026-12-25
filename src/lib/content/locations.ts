@@ -128,6 +128,9 @@ function createLocation(locale: Locale, slug: keyof typeof cityFacts): LocationG
   const localized = city[locale]
   const isGerman = locale === 'de'
   const hubCopy = getLocationHubCopy(slug, locale)
+  const agentTitle = isGerman
+    ? `Immobilienmakler für ${city.name}`
+    : `Real-estate agent for ${city.name}`
 
   return {
     locale,
@@ -138,17 +141,21 @@ function createLocation(locale: Locale, slug: keyof typeof cityFacts): LocationG
         ? isGerman
           ? 'Immobilien in Nürnberg: Stadtteile & Verkauf'
           : 'Property in Nuremberg: districts & selling'
-        : isGerman
-          ? `Immobilienmakler für ${city.name}`
-          : `Real-estate agent for ${city.name}`,
+        : slug === 'zirndorf'
+          ? isGerman
+            ? 'Immobilienmakler Zirndorf'
+            : 'Real estate agent in Zirndorf'
+          : agentTitle,
     metaTitle:
       slug === 'nuernberg'
         ? isGerman
           ? 'Nürnberg: Stadtteile, Immobilienmarkt & Verkauf'
           : 'Nuremberg: districts, property market & selling'
-        : isGerman
-          ? `Immobilienmakler für ${city.name}`
-          : `Real-estate agent for ${city.name}`,
+        : slug === 'zirndorf'
+          ? isGerman
+            ? 'Immobilienmakler Zirndorf – Bewertung & Verkauf'
+            : 'Zirndorf real estate agent – Valuation & sales'
+          : agentTitle,
     description: isGerman
       ? `Immobilienverkauf und Immobilienbewertung in ${city.name}: lokal eingeordnet, professionell vermarktet und persönlich begleitet.`
       : `Property sales and valuation in ${city.name}: locally assessed, professionally marketed, and personally guided.`,

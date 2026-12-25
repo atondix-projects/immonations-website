@@ -240,6 +240,42 @@ test('reserved, noindex, and unknown dynamic routes obey publication rules', asy
   }
 })
 
+test('links all hero cities and the office in server HTML and names the Zirndorf service', async ({
+  request,
+}) => {
+  for (const [locale, segment, heading, title] of [
+    [
+      'de',
+      'stadt',
+      'Immobilienmakler Zirndorf',
+      'Immobilienmakler Zirndorf – Bewertung &amp; Verkauf',
+    ],
+    [
+      'en',
+      'city',
+      'Real estate agent in Zirndorf',
+      'Zirndorf real estate agent – Valuation &amp; sales',
+    ],
+  ] as const) {
+    const home = (await (await request.get('/' + locale)).text()).replace(
+      /<script[\s\S]*?<\/script>/g,
+      '',
+    )
+    const hero = home.match(/<section[^>]*data-home-hero-story[\s\S]*?<\/section>/)?.[0]
+    for (const city of ['zirndorf', 'nuernberg', 'fuerth', 'erlangen']) {
+      expect(hero).toContain(`href="/${locale}/${segment}/${city}"`)
+    }
+    const office = `/${locale}/${segment}/zirndorf`
+    expect(home.match(/<footer[^>]*data-site-footer[\s\S]*?<\/footer>/)?.[0]).toContain(
+      `href="${office}"`,
+    )
+    const html = await (await request.get(office)).text()
+    expect(html).toContain(`<title>${title} · Immonation</title>`)
+    expect(html.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1]).toBe(heading)
+    expect(html).toContain(`"name":"${heading}"`)
+  }
+})
+
 test('contact and directions link to the Zirndorf city page in each language', async ({
   request,
 }) => {
@@ -251,7 +287,9 @@ test('contact and directions link to the Zirndorf city page in each language', a
   ] as const) {
     const response = await request.get(path)
     expect(response.status(), path).toBe(200)
-    const html = (await response.text()).replace(/<script[\s\S]*?<\/script>/g, '')
+    const html = (await response.text())
+      .replace(/<script[\s\S]*?<\/script>/g, '')
+      .split('<footer')[0]
     expect(html, path).toContain(`href="${cityPath}">${label}</a>`)
   }
 })

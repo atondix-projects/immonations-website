@@ -94,6 +94,47 @@ test('mobile menu sheet is complete, scrollable, dismissible and navigates', asy
   await expect(drawer).toBeHidden()
 })
 
+test('mobile hero and menu lead directly to the local office in both languages', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const [home, office, label, nuremberg] of [
+    ['/de', '/de/stadt/zirndorf', 'Standort Zirndorf', 'Nürnberg'],
+    ['/en', '/en/city/zirndorf', 'Zirndorf office', 'Nuremberg'],
+  ] as const) {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(home)
+    const hero = page.locator('[data-home-hero-story]')
+    for (const [name, slug] of [
+      ['Zirndorf', 'zirndorf'],
+      [nuremberg, 'nuernberg'],
+      ['Fürth', 'fuerth'],
+      ['Erlangen', 'erlangen'],
+    ] as const) {
+      const city = hero.getByRole('link', { name, exact: true })
+      await expect(city).toHaveAttribute('href', office.replace('zirndorf', slug))
+      await expect(city).toBeInViewport()
+      const size = await city.evaluate((link) => Math.min(link.clientHeight, link.clientWidth))
+      expect(size).toBeGreaterThanOrEqual(44)
+    }
+    await page.setViewportSize({ width: 320, height: 640 })
+    await expect(hero.getByRole('link', { name: 'Erlangen', exact: true })).toBeInViewport()
+    const menuButton = page.locator('[data-mobile-menu-trigger]')
+    const menu = page.locator('[data-mobile-menu]')
+    const link = menu.getByRole('link', { name: label, exact: true })
+    await menuButton.click()
+    await expect(link).toHaveAttribute('href', office)
+    await expect(link).toBeInViewport()
+    await link.click()
+    await expect(page).toHaveURL(new RegExp(office + '$'))
+    await expect(menu).toBeHidden()
+    await menuButton.click()
+    await expect(link).toHaveAttribute('aria-current', 'page')
+    await page.keyboard.press('Escape')
+    await expect(menu).toBeHidden()
+  }
+})
+
 test('locale switching follows the translated route identity', async ({ page }) => {
   await page.goto('/de/objektart/haus')
   await page.getByRole('button', { name: 'Switch to English' }).click()

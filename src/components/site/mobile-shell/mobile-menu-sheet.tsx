@@ -24,6 +24,7 @@ import { MENU_FOCUS, MenuItemLink, MenuSection } from './mobile-menu-sections'
 
 const TOP_ROW =
   'flex min-h-13 w-full items-center justify-between gap-3 px-1 py-2 text-left text-xl leading-tight active:bg-muted'
+const OFFICE_HREF = { pathname: '/locations/[slug]', params: { slug: 'zirndorf' } } as const
 
 /** Hash links are shortcuts, so only links to the page itself can be current. */
 function isCurrent(href: NavigationHref, pathname: string, params: Record<string, unknown>) {
@@ -88,6 +89,16 @@ export function MobileMenuSheet({
                   className={cn(TOP_ROW, MENU_FOCUS, current('/') && 'text-brand-700')}
                 >
                   {tNav('home')}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={OFFICE_HREF}
+                  onClick={close}
+                  aria-current={current(OFFICE_HREF) ? 'page' : undefined}
+                  className={cn(TOP_ROW, MENU_FOCUS, current(OFFICE_HREF) && 'text-brand-700')}
+                >
+                  {t('office')}
                 </Link>
               </li>
               {groups.map((group) => (
