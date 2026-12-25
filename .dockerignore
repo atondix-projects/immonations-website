@@ -18,6 +18,9 @@ customer-files
 **/__pycache__
 *.py[cod]
 .env*
+ops
+**/recovery.private.json
+**/operator-credentials.json
 !.env.example
 npm-debug.log*
 yarn-debug.log*

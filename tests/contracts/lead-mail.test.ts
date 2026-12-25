@@ -294,6 +294,10 @@ describe('lead delivery', () => {
     expect(sent).toHaveLength(1)
     expect(sent[0]).toMatchObject({ to: 'audit@example.test', subject: 'Neue Website-Anfrage' })
     expect(sent[0]?.text).not.toContain('customer@example.test')
+    const reference = vi.mocked(target.submitLead).mock.calls[0]?.[0].reference
+    expect(console.info).toHaveBeenCalledWith(
+      JSON.stringify({ event: 'website_lead', reference, channel: 'immonation', status: 'shared' }),
+    )
   })
 
   it('records missing SMTP and continues to accept inquiries in onOffice', async () => {
