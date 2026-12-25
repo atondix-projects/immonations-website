@@ -16,6 +16,7 @@ import { CtaBand } from '@/components/site/templates/cta-band'
 import { FaqSection, type FaqItem } from '@/components/site/templates/faq-section'
 import { PageHero } from '@/components/site/templates/page-hero'
 import { BORIS_BAYERN_URL, getLandValuePageCopy } from '@/content/land-value-page'
+import { LOCAL_SALE_PAGES } from '@/content/local-sales'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import { DATA_AS_OF } from '@/lib/content/provenance'
@@ -75,7 +76,7 @@ export default async function LandValuePage({ params }: { params: Promise<{ loca
 
   const copy = getLandValuePageCopy(locale)
   const localLandSales = await getPublishedLocalSaleLinks(
-    ['land-nuernberg', 'land-fuerth', 'land-zirndorf'],
+    LOCAL_SALE_PAGES.filter((page) => page.type === 'land').map((page) => page.id),
     locale,
   )
 

@@ -285,6 +285,25 @@ publication gates; they are evidence, not parallel backlogs.
 - [ ] Beim nächsten Crawl die Aufnahme beider Grundstücksseiten und die von Google gewählten
   Canonicals nachprüfen. Beide URLs sind Teil der laufenden Montagsprüfung.
 
+### Batch 7 · Live-Nachprüfung am 25. Dezember 2026
+
+- [x] [PR #72](https://github.com/atondix-projects/immonations-website/pull/72) um 01:48 UTC
+  auf `790e3d1` veröffentlicht. 314 Sitemap-URLs und 226 zusätzliche interne Ziele waren erreichbar.
+  Alle Sitemap-Seiten hatten eigene Titel, Beschreibungen, passende Canonicals und einen H1.
+  Je zehn Seiten verlinkten die neuen Grundstücksseiten. Die 192 weiteren Ziele mit noindex
+  waren die beiden Impressumsseiten und 190 Stadtteilfassungen. 34 Filter- und Kontaktvarianten
+  verwiesen per Canonical auf die Grundseite. Alle 14 Smoke- und 13 Live-Katalogtests bestanden.
+- [x] [Rich-Results-Test Zirndorf](https://search.google.com/test/rich-results/result?id=fsEY_ySUCwrvLjghMNYuzg)
+  bestätigt drei gültige Elemente. Die Warnung zum Bild ist behoben. Die
+  [Stadtseite](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=DHFA8uVgkr29Sf_yKHEVLA) und der
+  [englische Umzugsratgeber](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=T5oZKDunbzLeV3M_HCqUxg)
+  sind nach Abruf am 25. Dezember indexiert, jeweils mit eigenem Canonical.
+  [Forchheim Reihenhaus](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=uAzQ_QM9Ub3YGrfxYEodjg)
+  ist inzwischen gefunden und noch nicht indexiert.
+- [x] Die Jahresgruppen auf beiden Marktdaten-Seiten als H3 unter dem Stadtteilabschnitt
+  auszeichnen. Die Überschriftenfolge über den gesamten indexierbaren Katalog prüfen.
+  Aus dem Bodenrichtwert-Ratgeber direkt auf alle sechs freigegebenen Grundstücksseiten verlinken.
+
 ## Release (Stand 2026-12-25)
 
 **Website abgenommen, Release freigegeben** (Projektinhaber 2026-11-29). Die Hauptdomain ist
