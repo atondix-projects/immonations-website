@@ -28,6 +28,34 @@ afterEach(() => {
   vi.useRealTimers()
 })
 describe('published content and private preview', () => {
+  it('updates the old imported rating without replacing edited copy or unrelated figures', () => {
+    const fallback = { title: 'Bei Google 4,9 von 5 aus 246 Bewertungen' }
+    expect(
+      managedTree(snapshot('Bei Google 4,9 von 5 aus 245 Bewertungen'), 'page', 'de', fallback),
+    ).toEqual(fallback)
+    for (const title of ['4,9 von 5 aus 250 Bewertungen', 'Archiv mit 245 Bewertungen', '245 m²']) {
+      expect(managedTree(snapshot(title), 'page', 'de', fallback)).toEqual({ title })
+    }
+    const blog = {
+      slug: 'review',
+      legacySlug: 'real-google-reviews-real-estate-agents',
+      title: 'Reviews',
+      description: '4.9 stars from 245 Google reviews',
+      date: '2026-12-01',
+      body: '<p>245 Google reviews</p>',
+      faqQuestions: ['How many?'],
+      faqAnswers: ['245 Google reviews'],
+    }
+    const posts = managedPosts(
+      { collections: { blog: { entries: [{ id: 'review', values: blog }] } } },
+      'en',
+    )
+    expect(posts?.[0]).toMatchObject({
+      description: '4.9 stars from 246 Google reviews',
+      body: blog.body,
+      faqs: [{ question: 'How many?', answer: '246 Google reviews' }],
+    })
+  })
   function config() {
     vi.stubEnv('CONTENT_API_URL', 'https://cockpit.atondix.de/api/collect/content')
     vi.stubEnv('CONTENT_API_TOKEN', 'published-token')

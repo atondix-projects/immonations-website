@@ -1976,7 +1976,9 @@
         "ctaSecondary": "Create a search request"
       },
       "sealsLabel": "Awards and seals",
-      "googleSealAlt": "Google rating of 4.9 out of 5 stars from 245 reviews, as of December 2026",
+      "googleSealLabel": "Google rating of {rating} out of 5 stars from {count} reviews, {asOf}",
+      "googleSealSource": "Google",
+      "googleSealCount": "{count} reviews",
       "ratingLabel": "reviews across 10 platforms",
       "ratingValue": "300+",
       "imageAlt": "Property marketing by Immonation GmbH",

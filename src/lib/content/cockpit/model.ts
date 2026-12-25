@@ -1,3 +1,5 @@
+import { refreshImportedGoogleCount } from '../google-rating'
+
 export type ManagedEntry = { id: string; values: Record<string, unknown> }
 export type ManagedSnapshot = {
   collections: Record<string, { entries: ManagedEntry[] }>
@@ -97,6 +99,14 @@ export function managedTree<T>(
       if (href && typeof href === 'object' && 'href' in href)
         return safeManagedUrl(href.href) ?? value
       if (/^(?:\/(?!\/)|https?:|mailto:|tel:|#)/.test(value)) return value
+      // Only supersede the imported default if the review count is the sole difference.
+      if (
+        typeof replacement === 'string' &&
+        replacement !== value &&
+        value.includes('Google') &&
+        refreshImportedGoogleCount(replacement.trim()) === value.trim()
+      )
+        return value
       return typeof replacement === 'string'
         ? `${value.match(/^\s*/)?.[0] ?? ''}${replacement.trim()}${value.match(/\s*$/)?.[0] ?? ''}`
         : value

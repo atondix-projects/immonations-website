@@ -44,9 +44,9 @@ function sourceFiles() {
 }
 
 describe('published Google rating', () => {
-  it('matches the public profile checked on 2026-12-01', () => {
+  it('matches the public profile checked on 2026-12-25', () => {
     expect(PUBLISHED_GOOGLE_RATING).toBe(4.9)
-    expect(PUBLISHED_GOOGLE_REVIEW_COUNT).toBe(245)
+    expect(PUBLISHED_GOOGLE_REVIEW_COUNT).toBe(246)
     expect(formatGoogleCheckedAt('de')).toBe('Dezember 2026')
     expect(formatGoogleCheckedAt('en')).toBe('December 2026')
   })

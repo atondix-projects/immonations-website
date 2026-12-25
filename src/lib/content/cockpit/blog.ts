@@ -1,5 +1,6 @@
 import type { PostFull, PostSummary } from '@/lib/content/blog'
 import type { Locale } from '@/i18n/routing'
+import { refreshImportedGoogleCount } from '../google-rating'
 import { localized, type ManagedSnapshot } from './model'
 
 export function managedPosts(snapshot: ManagedSnapshot | null, locale: Locale): PostFull[] | null {
@@ -30,6 +31,12 @@ export function managedPosts(snapshot: ManagedSnapshot | null, locale: Locale): 
       )
         return []
       used.add(slug)
+      // Keep imported HTML intact for the legacy body hash check in getPost().
+      const reviewArticle = [
+        'echte-bewertungen-immobilienmakler',
+        'real-google-reviews-real-estate-agents',
+      ].includes(String(read('legacySlug') ?? slug))
+      const copy = (text: string) => (reviewArticle ? refreshImportedGoogleCount(text) : text)
       const cover = read('cover'),
         fallbackCover = read('coverUrl')
       const coverUrl =
@@ -38,7 +45,7 @@ export function managedPosts(snapshot: ManagedSnapshot | null, locale: Locale): 
         ? (read('faqQuestions') as unknown[]).flatMap((question, index) => {
             const answer = (read('faqAnswers') as unknown[] | undefined)?.[index]
             return typeof question === 'string' && typeof answer === 'string'
-              ? [{ question, answer }]
+              ? [{ question, answer: copy(answer) }]
               : []
           })
         : []
@@ -47,7 +54,7 @@ export function managedPosts(snapshot: ManagedSnapshot | null, locale: Locale): 
           slug,
           locale,
           title,
-          description,
+          description: copy(description),
           date,
           body,
           bodyFormat: 'html',

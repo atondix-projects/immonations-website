@@ -1,5 +1,6 @@
 import 'server-only'
 import { FAQ_CATEGORY_ORDER, FAQ_ENTRIES } from '@/content/faqs/entries'
+import { refreshImportedGoogleCount } from '../google-rating'
 import {
   listFaqsByCategory as group,
   selectFaqsForPage as select,
@@ -19,10 +20,16 @@ async function entries(): Promise<FaqEntryDef[]> {
   return collection.entries.flatMap((entry) => {
     const value = entry.values
     if (!FAQ_CATEGORY_ORDER.includes(value.category as FaqEntryDef['category'])) return []
-    const copy = (locale: string) => ({
-      question: localized(value.question, locale),
-      answer: localized(value.answer, locale),
-    })
+    const copy = (locale: string) => {
+      const answer = localized(value.answer, locale)
+      return {
+        question: localized(value.question, locale),
+        answer:
+          entry.id === 'why-immonation' && typeof answer === 'string'
+            ? refreshImportedGoogleCount(answer)
+            : answer,
+      }
+    }
     const de = copy('de'),
       en = copy('en')
     if (
