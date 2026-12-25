@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { SITE } from './site'
+import { companyImageUrl, SITE } from './site'
 import { routing } from '@/i18n/routing'
 import { localizePath } from '@/lib/seo/routes'
 
@@ -84,7 +84,7 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
 
   const canonical = `${SITE.url}${localePath(locale)}`
   const ogLocale = OG_LOCALES[locale as keyof typeof OG_LOCALES] ?? 'de_DE'
-  const ogImage = new URL(image ?? `/${locale}/opengraph-image`, SITE.url).href
+  const ogImage = image == null ? companyImageUrl(locale) : new URL(image, SITE.url).href
 
   const languages: Record<string, string> = {}
   for (const loc of availableLocales) {

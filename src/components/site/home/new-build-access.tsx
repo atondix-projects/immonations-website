@@ -88,7 +88,7 @@ export async function NewBuildAccess() {
         </div>
 
         <div className="mt-16 md:mt-24">
-          <SectionHeader eyebrow={t('types.eyebrow')} title={t('types.title')} />
+          <SectionHeader as="h3" eyebrow={t('types.eyebrow')} title={t('types.title')} />
           <ul className="-mt-4 grid gap-5 md:-mt-8 md:grid-cols-3">
             {unitTypes.map((unit, index) => (
               <li

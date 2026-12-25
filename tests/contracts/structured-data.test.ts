@@ -55,6 +55,10 @@ describe('structured data identity and search eligibility', () => {
     expect(reviews).not.toHaveProperty('aggregateRating')
     expect(site.inLanguage).toEqual(SITE.locales)
     expect(company.logo).toBe(`${SITE.url}/brand/immonation-logo.svg`)
+    for (const entity of [company, office, reviews]) {
+      expect(entity.image).toBe(`${SITE.url}/de/opengraph-image`)
+    }
+    expect(organization({ ...identity, locale: 'en' }).image).toBe(`${SITE.url}/en/opengraph-image`)
     expect(company.sameAs).toContain(SITE.googleMapsUrl)
     expect(office.hasMap).toBe(SITE.googleMapsUrl)
     expect(office.sameAs).toContain(SITE.googleMapsUrl)

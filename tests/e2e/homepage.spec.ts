@@ -83,6 +83,14 @@ for (const locale of ['de', 'en'] as const) {
 
     expect(chapterOrder).toEqual(HOME_CHAPTERS)
 
+    const headings = await page
+      .locator('#neubau :is(h2,h3,h4)')
+      .evaluateAll((nodes) => nodes.map((node) => Number(node.tagName.slice(1))))
+    expect(headings[0]).toBe(2)
+    for (const [index, level] of headings.entries()) {
+      if (index > 0) expect(level).toBeLessThanOrEqual(headings[index - 1]! + 1)
+    }
+
     for (const anchor of CLIENT_TOPIC_ANCHORS) {
       await expect(page.locator(`#${anchor}`), `#${anchor} should remain addressable`).toHaveCount(
         1,
