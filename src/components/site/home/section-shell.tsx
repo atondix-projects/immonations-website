@@ -13,10 +13,12 @@ export const SECTION_LINK =
 type LinkHref = ComponentProps<typeof Link>['href']
 
 export function SectionHeader({
+  as: Heading = 'h2',
   eyebrow,
   title,
   link,
 }: {
+  as?: 'h2' | 'h3'
   eyebrow?: string
   title: string
   link?: { label: string; href: LinkHref }
@@ -31,7 +33,7 @@ export function SectionHeader({
             <span className={EYEBROW}>{eyebrow}</span>
           </span>
         ) : null}
-        <h2 className={`${SECTION_TITLE} max-w-[26ch] text-balance`}>{title}</h2>
+        <Heading className={`${SECTION_TITLE} max-w-[26ch] text-balance`}>{title}</Heading>
       </div>
       {link ? (
         <Link href={link.href} className={SECTION_LINK}>

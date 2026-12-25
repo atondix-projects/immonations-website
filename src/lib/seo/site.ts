@@ -32,3 +32,7 @@ export const SITE = {
     addressCountry: 'DE',
   },
 } as const
+
+export function companyImageUrl(locale: string) {
+  return `${SITE.url}/${locale}/opengraph-image`
+}

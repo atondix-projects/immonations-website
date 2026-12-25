@@ -1,4 +1,4 @@
-import { SITE } from './site'
+import { companyImageUrl, SITE } from './site'
 
 type Thing = Record<string, unknown>
 
@@ -30,6 +30,7 @@ export function organization(input: {
     vatID: managedSite.vatId,
     url: input.url,
     logo: logoUrl,
+    image: companyImageUrl(input.locale),
     founder: { '@id': FOUNDER_PERSON_ID },
     address: { '@type': 'PostalAddress', ...managedSite.address },
     telephone: managedSite.contact.phone,
@@ -367,6 +368,7 @@ export function localBusiness(input: {
     name: input.name,
     legalName: managedSite.legalName,
     logo: logoUrl,
+    image: companyImageUrl(input.locale),
     address: { '@type': 'PostalAddress', ...input.address },
     geo: input.geo ? { '@type': 'GeoCoordinates', ...input.geo } : undefined,
     telephone: input.telephone ?? managedSite.contact.phone,
@@ -404,6 +406,7 @@ export function realEstateAgent(input: {
     url: SITE.url,
     mainEntityOfPage: { '@type': 'WebPage', '@id': input.url },
     logo: logoUrl,
+    image: companyImageUrl(input.locale),
     description: input.description,
     address: { '@type': 'PostalAddress', ...SITE.address },
     telephone: SITE.contact.phone,
