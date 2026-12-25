@@ -2,7 +2,10 @@
 
 import { lazy, Suspense, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import { motion, useMotionValue } from 'motion/react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
+import { LOCAL_SALE_CITY_NAMES } from '@/content/local-sales'
+import { Link } from '@/i18n/navigation'
+import type { Locale } from '@/i18n/routing'
 import { ImmonationMark } from '@/components/site/brand/immonation-mark'
 import { ValuationEntryBar } from '@/components/site/valuation/valuation-entry-bar'
 import { useMediaQuery } from '@/lib/use-media-query'
@@ -20,6 +23,26 @@ const HeroScrollHouse = lazy(() =>
 )
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
+const HERO_CITIES = ['zirndorf', 'nuernberg', 'fuerth', 'erlangen'] as const
+
+function HeroCities({ text }: { text: string }) {
+  const locale = useLocale() as Locale
+  // Match by name so an edited or reordered Cockpit label never points to another city.
+  return text.split('·').map((part, index) => {
+    const name = part.trim()
+    const slug = HERO_CITIES.find((city) => LOCAL_SALE_CITY_NAMES[city][locale] === name)
+    if (!slug) return <span key={index}>{name}</span>
+    return (
+      <Link
+        key={index}
+        href={{ pathname: '/locations/[slug]', params: { slug } }}
+        className="inline-flex min-h-11 min-w-11 items-center underline decoration-current/40 underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        {name}
+      </Link>
+    )
+  })
+}
 // Capped by the height left under the header, so short screens keep air above and below.
 const HOUSE_CLASS = 'mx-auto w-full max-w-[min(72svh,calc((100svh-12rem)*1.09))]'
 // From lg: a 4:5 box for the house, as wide as the column, capped so its height fits under
@@ -157,10 +180,10 @@ export function HomeHeroStory({ googleSeal }: { googleSeal: GoogleSeal }) {
                   <ImmonationMark className="h-6" />
                 </motion.span>
                 <motion.span
-                  className="lg:text-brand-200 text-[13px] font-semibold tracking-[0.14em] text-white uppercase"
+                  className="lg:text-brand-200 grid min-w-0 grid-cols-2 items-center justify-items-start gap-x-4 text-[12px] font-semibold tracking-[0.08em] text-white uppercase @min-[20rem]:flex @min-[20rem]:flex-wrap @min-[20rem]:gap-x-3 @min-[20rem]:text-[11px] @min-[20rem]:tracking-[0.04em] @min-[26rem]:gap-x-5 @min-[26rem]:text-[13px] @min-[26rem]:tracking-[0.12em]"
                   {...getRise(reduceMotion, STAGE_DELAYS.eyebrow)}
                 >
-                  {t('seller.eyebrow')}
+                  <HeroCities text={t('seller.eyebrow')} />
                 </motion.span>
               </div>
               <RevealTitle

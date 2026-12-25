@@ -7,6 +7,8 @@ import {
   type ManagedSnapshot,
 } from '@/lib/content/cockpit/model'
 import { managedMessages } from '@/lib/content/cockpit/messages'
+import * as cockpit from '@/lib/content/cockpit/server'
+import { getLocation } from '@/lib/content/cockpit/locations'
 import { managedPosts } from '@/lib/content/cockpit/blog'
 import { isFounderArticle } from '@/lib/content/blog'
 import { prepareArticleHtml } from '@/lib/content/cockpit/article-html'
@@ -28,6 +30,45 @@ afterEach(() => {
   vi.useRealTimers()
 })
 describe('published content and private preview', () => {
+  it('updates the old Zirndorf headings without replacing editorial changes', async () => {
+    const managed = vi.spyOn(cockpit, 'getManagedTree')
+    try {
+      for (const [locale, previous, title, metaTitle] of [
+        [
+          'de',
+          'Immobilienmakler für Zirndorf',
+          'Immobilienmakler Zirndorf',
+          'Immobilienmakler Zirndorf – Bewertung & Verkauf',
+        ],
+        [
+          'en',
+          'Real-estate agent for Zirndorf',
+          'Real estate agent in Zirndorf',
+          'Zirndorf real estate agent – Valuation & sales',
+        ],
+      ] as const) {
+        managed.mockResolvedValueOnce({ title: previous, metaTitle: previous, lede: 'Edit' })
+        expect(await getLocation(locale, 'zirndorf')).toMatchObject({
+          title,
+          metaTitle,
+          lede: 'Edit',
+        })
+        managed.mockResolvedValueOnce({ title: 'Edited title', metaTitle: previous })
+        expect(await getLocation(locale, 'zirndorf')).toMatchObject({
+          title: 'Edited title',
+          metaTitle,
+        })
+        managed.mockResolvedValueOnce({ title: previous, metaTitle: 'Edited metadata' })
+        expect(await getLocation(locale, 'zirndorf')).toMatchObject({
+          title,
+          metaTitle: 'Edited metadata',
+        })
+      }
+    } finally {
+      managed.mockRestore()
+    }
+  })
+
   it('updates the old imported rating without replacing edited copy or unrelated figures', () => {
     const fallback = { title: 'Bei Google 4,9 von 5 aus 246 Bewertungen' }
     expect(
