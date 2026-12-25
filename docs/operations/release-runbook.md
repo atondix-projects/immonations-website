@@ -1,6 +1,6 @@
 # Release- und Betriebs-Runbook
 
-Stand 2026-11-20. Gilt für die Produktion auf `www.immonationgmbh.de` (Hetzner, ein
+Betrieb geprüft am 25. Dezember 2026. Gilt für die Produktion auf `www.immonationgmbh.de` (Hetzner, ein
 Container aus dem `Dockerfile`, Deployment über den Site-Service im Cockpit-Kundenpanel).
 Die bisherige Demo `immonationgmbh.sites.atondix.de` leitet öffentliche Seiten per 301
 auf die Hauptdomain um.
@@ -96,17 +96,14 @@ Der Container lauscht auf Port 3000. Der Proxy davor muss:
 3. `Host` bzw. `X-Forwarded-Host` korrekt setzen — die Formulare vergleichen `Origin` mit dem Host.
 4. HTTP → HTTPS und `immonationgmbh.de` → `www.immonationgmbh.de` per 301 umleiten.
 
-Stand 2026-11-29 (Server geprüft): Port 3000 hängt nur an `127.0.0.1:32794` und ist von außen nicht
-erreichbar (Punkt 2 erfüllt). Punkt 1 ist **nicht** erfüllt: Der von der Cockpit-Deploy-Agent
-(`apps/deploy-agent/src/ingress-config.ts`) erzeugte Caddy-Block in
-`/var/lib/atondix-sites/caddy/sites.caddy` setzt kein `header_up X-Real-IP {remote_host}`; Caddy
-reicht einen vom Client gesendeten `X-Real-IP` dann unverändert durch. `sites.caddy` nicht von Hand
-ändern (wird bei jedem Deployment neu geschrieben), sondern den Generator anpassen. Punkte 3 und 4
-übernimmt Caddy (Host-Durchreichung, automatisches HTTPS); die Umleitung apex → `www` macht die
-App (`next.config.ts`). Beides erst nach der DNS-Umstellung prüfbar.
+Am 25. Dezember 2026 war Container-Port 3000 nur an `127.0.0.1:32794` gebunden.
+Die generierten Blöcke für die Hauptdomain und `www` in `/etc/caddy/dickpit/sites.caddy`
+im Proxy-Container setzen beide `header_up X-Real-IP {remote_host}`. Änderungen am Generator
+im Cockpit-Repository vornehmen. Das nächste Deployment überschreibt lokale Änderungen an der Datei.
 
-Erst wenn 1 und 2 stimmen: `TRUST_PROXY=true`. Dann gilt das Limit von 5 Formularen je
-Besucher und 10 Minuten; vorher teilen sich alle Besucher 60 je Formular und 10 Minuten.
+Nur bei erfüllten Punkten 1 und 2 dürfen `TRUST_PROXY` und `CHAT_TRUST_PROXY` aktiv sein.
+Beide waren am Prüftag aktiv. Pro Formular gelten fünf Anfragen je Besucher und 60 Anfragen
+insgesamt in zehn Minuten. Ohne vertrauenswürdigen Proxy gilt nur das gemeinsame Limit.
 
 Prüfen von außen (nicht vom Server selbst): `curl -sI --max-time 5 http://<Server-IP>:3000/` muss
 mit Zeitüberschreitung oder „Connection refused“ scheitern. Über `https://…:3000` scheitert der
@@ -114,8 +111,9 @@ Aufruf immer (kein TLS auf dem Port) und beweist deshalb nichts.
 
 ### Komprimierung am Rand-Proxy
 
-Text-Antworten (HTML, JS, CSS, JSON) komprimiert der gemeinsame Caddy mit `encode zstd gzip`;
-den Seitenblock erzeugt der Cockpit-deploy-agent (`apps/deploy-agent/src/ingress-config.ts`).
+Am 25. Dezember 2026 lieferte `/de` je nach Anfrage sowohl `zstd` als auch `gzip`.
+Text-Antworten (HTML, JS, CSS, JSON) komprimiert der gemeinsame Caddy mit `encode zstd gzip`.
+Den Seitenblock erzeugt der Cockpit-deploy-agent (`apps/deploy-agent/src/ingress-config.ts`).
 Die App setzt dafür `compress: false` in `next.config.ts`, denn Caddy überspringt Antworten,
 die schon kodiert sind. Reihenfolge beim Einführen:
 
@@ -171,8 +169,8 @@ Abrechnung wird separat festgelegt.
 | Was | Wie | Wer reagiert |
 |---|---|---|
 | Erreichbarkeit | Uptime-Monitor im Cockpit-Monitoring auf `https://www.immonationgmbh.de/api/health`, Intervall 5 min, Alarm bei 2 Fehlschlägen | technischer Betreuer (atondix) |
-| Konfiguration | Derselbe Monitor mit Schlüsselwort-Prüfung auf `"configComplete":true` | technischer Betreuer |
-| Container | Docker-`HEALTHCHECK` (im `Dockerfile`) markiert den Container `unhealthy`; der Site-Service bzw. `restart: unless-stopped` startet neu | automatisch |
+| Konfiguration | Separater verwalteter Website-Monitor auf derselben URL prüft `"configComplete":true` jede Minute. Vorfall nach drei Fehlschlägen. | in Cockpit zugewiesener Betreuer |
+| Container | Docker-`HEALTHCHECK` meldet `unhealthy`. Bei anhaltendem Fehler Logs prüfen und über Cockpit wiederherstellen. | technischer Betreuer |
 | Formularfehler | Log-Zeilen `Lead failed`, `Lead rejected` und Ereignisse `website_lead` mit Status `failed` | technischer Betreuer, bei onOffice-Störung Rückmeldung an Immonation |
 | KI-Kosten | Ausgabenlimit und E-Mail-Warnung im OpenRouter-Dashboard | technischer Betreuer |
 
@@ -214,7 +212,8 @@ Für ein Formular-Backend mit wenigen Anfragen am Tag reichen Log und Uptime-Mon
    onOffice **und** in den freigegebenen Postfächern prüfen, danach die Testdatensätze in
    onOffice archivieren. Versandtests an das Immonations-Postfach vorab mit dem Team abstimmen.
 6. KI-Assistent auf `/de/ki` mit einer Frage testen.
-7. Search Console und Bing Webmaster: Sitemap einreichen, Domain-Umzug melden.
+7. In Search Console und Bing Webmaster Tools die Sitemap und den letzten Abruf prüfen.
+   Einen Adresswechsel nur bei einem tatsächlichen Domainwechsel melden.
 8. Weiterleitungen der Altseite stichprobenartig prüfen (`docs/seo/weiterleitungen-altseite.csv`).
 
 ## 8. Störung und Datenpanne
