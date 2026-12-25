@@ -1,0 +1,21 @@
+# Site-specific Caddy import. Keep separate from Cockpit's generated sites.caddy.
+http://immonationgmbh.de {
+	redir https://www.immonationgmbh.de{uri} 308
+}
+
+# Exact legacy paths, both spellings. Append the raw query before the fragment.
+(immonation_legacy) {
+	http://immonationgmbh.de/{args[0]}, http://immonationgmbh.de/{args[0]}/,
+	http://www.immonationgmbh.de/{args[0]}, http://www.immonationgmbh.de/{args[0]}/,
+	https://immonationgmbh.de/{args[0]}, https://immonationgmbh.de/{args[0]}/,
+	https://www.immonationgmbh.de/{args[0]}, https://www.immonationgmbh.de/{args[0]}/ {
+		@withQuery expression `{http.request.uri.query} != ""`
+		redir @withQuery "https://www.immonationgmbh.de{args[1]}?{query}{args[2]}" 301
+		redir "https://www.immonationgmbh.de{args[1]}{args[2]}" 301
+	}
+}
+
+import immonation_legacy cookie-einstellungen /de/datenschutz ""
+import immonation_legacy kontakt /de/kontakt ""
+import immonation_legacy neubauprojekt-brunn /de "#neubau"
+import immonation_legacy verkaufte-objekte /de/verkauft ""

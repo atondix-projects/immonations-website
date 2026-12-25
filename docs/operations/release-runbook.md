@@ -98,12 +98,28 @@ Der Container lauscht auf Port 3000. Der Proxy davor muss:
    Traefik/Caddy setzen den Header ebenfalls nur, wenn er nicht vom Client übernommen wird — prüfen.
 2. **Port 3000 nicht öffentlich erreichbar** machen (nur im Docker-Netz oder an `127.0.0.1` gebunden).
 3. `Host` bzw. `X-Forwarded-Host` korrekt setzen — die Formulare vergleichen `Origin` mit dem Host.
-4. HTTP → HTTPS und `immonationgmbh.de` → `www.immonationgmbh.de` per 301 umleiten.
+4. HTTP direkt auf HTTPS mit www leiten (308). HTTPS ohne www wechselt per 301 auf www.
 
 Am 25. Dezember 2026 war Container-Port 3000 nur an `127.0.0.1:32794` gebunden.
 Die generierten Blöcke für die Hauptdomain und `www` in `/etc/caddy/dickpit/sites.caddy`
 im Proxy-Container setzen beide `header_up X-Real-IP {remote_host}`. Änderungen am Generator
 im Cockpit-Repository vornehmen. Das nächste Deployment überschreibt lokale Änderungen an der Datei.
+
+### Direkte Weiterleitungen
+
+[immonation-redirects.caddy](immonation-redirects.caddy) separat im selben importierten
+Verzeichnis wie `sites.caddy` bereitstellen. Die Datei gehört zum Proxy und wird beim
+App-Deployment nicht installiert. Beim Umzug die Datei zusammen mit den Domainblöcken
+übernehmen. Die Regeln gelten ausschließlich für die beiden öffentlichen Immonation-Hosts.
+Die Sprachwahl für `/` bleibt bei der App. Die vier Altpfade mit und ohne Schrägstrich
+führen direkt zum endgültigen Ziel. Bei Änderungen die Zieladressen mit `next.config.ts`
+und der [Weiterleitungsliste](../seo/weiterleitungen-altseite.csv) abgleichen.
+
+Vor dem Reload die vollständige Caddy-Konfiguration mit `caddy validate` prüfen.
+Mit `caddy reload` aktivieren und `node scripts/check-redirects.mjs` gegen die
+Live-Domain ausführen. Für einen Rollback die vorherige Fassung wiederherstellen
+oder bei Erstinstallation die Datei aus dem Import nehmen, erneut validieren und
+neu laden. Die bisherigen Weiterleitungen der App bleiben als Rückfallebene bestehen.
 
 Nur bei erfüllten Punkten 1 und 2 dürfen `TRUST_PROXY` und `CHAT_TRUST_PROXY` aktiv sein.
 Beide waren am Prüftag aktiv. Pro Formular gelten fünf Anfragen je Besucher und 60 Anfragen
