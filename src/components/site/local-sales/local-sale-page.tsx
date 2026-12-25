@@ -93,6 +93,16 @@ export async function LocalSalePage({
     median: n(data.atlas.median),
   }
   const estimate = data.cityEstimate
+  const lookup = data.landLookup
+  const lookupVars = lookup
+    ? {
+        ...vars,
+        date: new Intl.DateTimeFormat(locale === 'de' ? 'de-DE' : 'en-GB', {
+          dateStyle: 'long',
+          timeZone: 'UTC',
+        }).format(new Date(lookup.asOf)),
+      }
+    : null
   const estimateVars = estimate
     ? { ...vars, estimate: n(estimate.perSquareMetre), source: estimate.source }
     : null
@@ -109,7 +119,9 @@ export async function LocalSalePage({
     page.type === 'land'
       ? landVars
         ? t('answerLand', landVars)
-        : t('answerPlain', vars)
+        : lookupVars
+          ? t('answerZone', lookupVars)
+          : t('answerPlain', vars)
       : data.atlas.entries.length
         ? t('answerPrices', priceVars)
         : estimateVars
@@ -125,7 +137,9 @@ export async function LocalSalePage({
         page.type === 'land'
           ? landVars
             ? t('faq.price.aLand', landVars)
-            : t('faq.price.aPlain', vars)
+            : lookupVars
+              ? t('faq.price.aZone', lookupVars)
+              : t('faq.price.aPlain', vars)
           : data.atlas.entries.length
             ? t('faq.price.aPrices', priceVars)
             : estimateVars
@@ -191,10 +205,24 @@ export async function LocalSalePage({
           {page.type === 'land' ? (
             <>
               <p className={TEXT}>
-                {landVars ? t('prices.landRange', landVars) : t('prices.landNoData', vars)}
+                {landVars
+                  ? t('prices.landRange', landVars)
+                  : lookupVars
+                    ? t('prices.landZone', lookupVars)
+                    : t('prices.landNoData', vars)}
               </p>
               {landVars ? (
                 <p className="text-muted-foreground text-sm">{t('prices.landSource', landVars)}</p>
+              ) : lookup ? (
+                <p className="text-muted-foreground text-sm">
+                  <ManagedAnchor
+                    href={lookup.sourceUrl}
+                    {...externalLinkProps(lookup.sourceUrl)}
+                    className="underline underline-offset-2"
+                  >
+                    {t('prices.landZoneSource', vars)}
+                  </ManagedAnchor>
+                </p>
               ) : null}
               <Link href="/land-value" className={LINK}>
                 {t('prices.landLink')}

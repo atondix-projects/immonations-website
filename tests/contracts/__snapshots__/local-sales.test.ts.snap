@@ -18,7 +18,7 @@ exports[`local sale pages (Runde 3, B2) > records what each page still needs bef
   "land-forchheim": "ready",
   "land-fuerth": "ready",
   "land-nuernberg": "ready",
-  "land-schwabach": "land-value",
+  "land-schwabach": "ready",
   "land-zirndorf": "ready",
 }
 `;

@@ -52,6 +52,8 @@ try {
     '/llms.txt',
     '/llms-full.txt',
     '/de/bewertung',
+    '/de/grundstueck-verkaufen-schwabach',
+    '/en/sell-land-schwabach',
   ]) {
     const response = await fetch(`${origin}${pathname}`, {
       redirect: 'manual',
@@ -82,8 +84,17 @@ try {
           assert(paths.has(path), `Missing sitemap page: ${path}`)
         }
         for (const path of ['/de/grundstueck-verkaufen-schwabach', '/en/sell-land-schwabach']) {
-          assert(!paths.has(path), `Unexpected sitemap page: ${path}`)
+          assert(paths.has(path), `Missing sitemap page: ${path}`)
         }
+      }
+      if (pathname.endsWith('-schwabach')) {
+        assert(body.includes(`rel="canonical" href="https://www.immonationgmbh.de${pathname}"`))
+        assert.doesNotMatch(body, /<meta[^>]+noindex/i)
+        assert.match(
+          body,
+          /href="https:\/\/www\.schwabach\.de\/[^"]+gutachterausschuss-stadt-schwabach\.html"/,
+        )
+        assert.match(body, /BayernAtlas/)
       }
       if (pathname === '/robots.txt')
         assert(body.includes('Sitemap: https://www.immonationgmbh.de/sitemap.xml'))
