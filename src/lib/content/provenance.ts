@@ -152,9 +152,9 @@ export const CLAIM_REGISTRY: Record<ClaimId, Provenance> = {
     state: 'verified',
     source: 'Google Business Profile',
     sourceUrl: 'https://www.google.com/maps?cid=3199252424447906498',
-    checkedAt: '2026-12-01',
-    expiresAt: '2026-12-31',
-    note: '4,9 von 5 aus 245 Rezensionen, im öffentlichen Google-Profil geprüft. Die API hat Vorrang, sobald Live-Werte vorliegen.',
+    checkedAt: '2026-12-25',
+    expiresAt: '2027-01-24',
+    note: '4,9 von 5 aus 246 Rezensionen, im öffentlichen Google-Profil geprüft. Die API hat Vorrang, sobald Live-Werte vorliegen.',
   },
   'trust:buyer-network': {
     owner: 'management',

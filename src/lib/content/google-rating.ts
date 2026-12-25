@@ -8,7 +8,7 @@
 import { CLAIM_REGISTRY } from './provenance'
 
 export const PUBLISHED_GOOGLE_RATING = 4.9
-export const PUBLISHED_GOOGLE_REVIEW_COUNT = 245
+export const PUBLISHED_GOOGLE_REVIEW_COUNT = 246
 
 /** Prüfdatum der veröffentlichten Kennzahl — Grundlage jeder „Stand …"-Angabe. */
 export const PUBLISHED_GOOGLE_CHECKED_AT = CLAIM_REGISTRY['trust:google-rating'].checkedAt ?? ''

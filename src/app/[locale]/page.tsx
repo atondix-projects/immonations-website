@@ -12,6 +12,11 @@ import { JsonLd } from '@/components/site/json-ld'
 import { HOME_INTRO_VIDEO } from '@/lib/content/home-intro-video'
 import { videoObjectFor } from '@/lib/content/video-metadata'
 import { HomeHeroStory } from '@/components/site/home/home-hero-story'
+import {
+  formatGoogleCheckedAt,
+  formatGoogleRating,
+  getGoogleRatingSummary,
+} from '@/lib/content/google-reviews'
 import { Awards } from '@/components/site/home/awards'
 import { TrustProof } from '@/components/site/home/trust-proof'
 import { ServicesOverview } from '@/components/site/home/services-overview'
@@ -98,7 +103,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const referencesT = await getTranslations('ReferencesPage')
   const handoverT = await getTranslations('HandoverPolaroids')
   const processSteps = t.raw('process.steps') as SalesProcessStep[]
-  const referenceItems = await listLocalizedReferences(locale)
+  const [referenceItems, google] = await Promise.all([
+    listLocalizedReferences(locale),
+    getGoogleRatingSummary(),
+  ])
+  const googleSeal = {
+    rating: formatGoogleRating(google.rating, locale),
+    count: google.reviewCount,
+    asOf: google.live
+      ? t('proof.googleLive')
+      : t('proof.googleAsOf', { date: formatGoogleCheckedAt(locale) }),
+  }
   const references = HOME_REFERENCE_IDS.flatMap((id) => {
     const reference = referenceItems.find((item) => item.id === id)
     return reference ? [reference] : []
@@ -134,7 +149,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       />
 
       <HomeChapter id="hero">
-        <HomeHeroStory />
+        <HomeHeroStory googleSeal={googleSeal} />
       </HomeChapter>
 
       <HomeChapter id="proof">

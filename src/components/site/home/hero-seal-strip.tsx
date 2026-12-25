@@ -19,7 +19,7 @@ type SealId =
 
 /**
  * Wo der Alt-Text herkommt: `award` verweist auf `Home.awards.items`, `google` auf
- * `Home.hero.googleSealAlt`, `duplicate` bleibt leer — das zweite immowelt-Siegel
+ * `Home.hero.googleSealLabel`, `duplicate` bleibt leer — das zweite immowelt-Siegel
  * wiederholt nur das erste.
  */
 type SealAlt = { award: string } | 'google' | 'duplicate'
@@ -93,7 +93,9 @@ const RESUME_DELAY_MS = 2500
 
 type AwardItem = { id: string; alt: string }
 
-export function HeroSealStrip() {
+export type GoogleSeal = { rating: string; count: number; asOf: string }
+
+export function HeroSealStrip({ googleSeal }: { googleSeal: GoogleSeal }) {
   const t = useTranslations('Home')
   const kleeblattT = useTranslations('KleeblattSeal')
   const provenexpertT = useTranslations('ReviewsPage.seals.provenexpert')
@@ -102,7 +104,7 @@ export function HeroSealStrip() {
   const altById = new Map((t.raw('awards.items') as AwardItem[]).map((item) => [item.id, item.alt]))
   const altFor = (alt: SealAlt) => {
     if (alt === 'duplicate') return ''
-    if (alt === 'google') return t('hero.googleSealAlt')
+    if (alt === 'google') return t('hero.googleSealLabel', googleSeal)
     return altById.get(alt.award) ?? ''
   }
 
@@ -195,15 +197,34 @@ export function HeroSealStrip() {
                   draggable={false}
                   className="focus-visible:ring-brand-200 block transition-opacity duration-200 hover:opacity-80 focus-visible:ring-2 focus-visible:outline-none"
                 >
-                  <Image
-                    src={`/images/awards/hero-grey/${seal.id === 'google-rating' ? 'google-rating-2026-12' : seal.id}.webp`}
-                    alt={repeat ? '' : altFor(seal.alt)}
-                    width={seal.width}
-                    height={seal.height}
-                    sizes="96px"
-                    draggable={false}
-                    className="h-16 w-auto select-none md:h-[72px]"
-                  />
+                  {seal.id === 'google-rating' ? (
+                    <span
+                      role="img"
+                      aria-label={altFor(seal.alt)}
+                      className="flex aspect-[376/440] h-16 flex-col items-center justify-between border border-neutral-300 bg-white text-center leading-none text-neutral-900 select-none md:h-[72px]"
+                    >
+                      <span className="w-full bg-neutral-600 py-1 text-[8px] font-bold tracking-widest text-white uppercase">
+                        {t('hero.googleSealSource')}
+                      </span>
+                      <span className="text-xl font-bold tracking-tight">{googleSeal.rating}</span>
+                      <span className="text-[7px] font-semibold">
+                        {t('hero.googleSealCount', { count: googleSeal.count })}
+                      </span>
+                      <span className="w-full border-t border-neutral-300 py-1 text-[6px]">
+                        {googleSeal.asOf}
+                      </span>
+                    </span>
+                  ) : (
+                    <Image
+                      src={`/images/awards/hero-grey/${seal.id}.webp`}
+                      alt={repeat ? '' : altFor(seal.alt)}
+                      width={seal.width}
+                      height={seal.height}
+                      sizes="96px"
+                      draggable={false}
+                      className="h-16 w-auto select-none md:h-[72px]"
+                    />
+                  )}
                 </Link>
               </li>
             )

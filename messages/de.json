@@ -1973,7 +1973,9 @@
         "ctaSecondary": "Suchauftrag anlegen"
       },
       "sealsLabel": "Auszeichnungen und Siegel",
-      "googleSealAlt": "Google-Bewertung 4,9 von 5 Sternen aus 245 Bewertungen, Stand Dezember 2026",
+      "googleSealLabel": "Google-Bewertung {rating} von 5 Sternen aus {count} Bewertungen, {asOf}",
+      "googleSealSource": "Google",
+      "googleSealCount": "{count} Stimmen",
       "ratingLabel": "Bewertungen auf 10 Plattformen",
       "ratingValue": "300+",
       "imageAlt": "Immobilienvermarktung der Immonation GmbH",

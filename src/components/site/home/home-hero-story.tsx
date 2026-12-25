@@ -10,7 +10,7 @@ import { DESKTOP_QUERY } from '@/lib/viewport'
 import { HeroFilm } from './hero-film'
 import { HeroHouse } from './hero-house'
 import { HeroScrollHint } from './hero-scroll-hint'
-import { HeroSealStrip } from './hero-seal-strip'
+import { HeroSealStrip, type GoogleSeal } from './hero-seal-strip'
 import type { HeroPhase } from './hero-phase'
 import { EASE, RevealTitle, STAGE_DELAYS, getRise } from './hero-motion'
 
@@ -70,7 +70,7 @@ function getReducedMotionPreference() {
  * The silent property film, softly blurred and darkened, is the ground the whole hero
  * plays on (no house below `lg`).
  */
-export function HomeHeroStory() {
+export function HomeHeroStory({ googleSeal }: { googleSeal: GoogleSeal }) {
   const t = useTranslations('Home.hero')
   const titleId = useId()
   const sectionRef = useRef<HTMLElement>(null)
@@ -185,7 +185,7 @@ export function HomeHeroStory() {
               <ValuationEntryBar className="max-lg:bg-surface-dark/90" />
             </motion.div>
             <motion.div className="max-w-[600px]" {...getRise(reduceMotion, STAGE_DELAYS.rating)}>
-              <HeroSealStrip />
+              <HeroSealStrip googleSeal={googleSeal} />
             </motion.div>
           </div>
         </div>
