@@ -13,7 +13,7 @@ Gründerprofil sind ebenfalls indexiert.
 PR #63 wurde am 23. Dezember 2026 um 17:36 UTC auf dem Commit `9f8bf1b` bereitgestellt.
 Der Produktionscrawl bestätigte 312 Sitemap-URLs und 194 weitere interne Linkziele mit HTTP 200.
 Alle 14 Smoke-Checks bestanden. Die frühere Demo-Domain leitet mit HTTP 301 auf `/de` um.
-Die Search Console meldete am 23. Dezember einen erfolgreichen Sitemap-Abruf mit 312 erkannten
+Die Search Console meldete am 24. Dezember einen erfolgreichen Sitemap-Abruf mit 312 erkannten
 URLs. Der am 24. Dezember geprüfte Sammelbericht hat den Datenstand 21. Dezember. Der Sitemap-Filter
 zeigt 224 indexierte URLs und 94 mit „Gefunden – zurzeit nicht indexiert“. Google meldet dort
 keinen Ausschluss durch `noindex`. Der Datenstand liegt vor den Releases vom 23. und 24. Dezember.
@@ -24,6 +24,12 @@ PR #65 wurde am 24. Dezember 2026 um 09:43 UTC auf Commit `02016f2` bereitgestel
 Schwabach funktionieren in beiden Sprachen in beide Richtungen. Die geprüften Quell- und Zielseiten
 liefern HTTP 200, stehen in der Sitemap und haben einen Canonical auf die eigene URL.
 [PR #65](https://github.com/atondix-projects/immonations-website/pull/65)
+
+PR #66 wurde am 24. Dezember 2026 um 14:51 UTC auf Commit `c09fbd1` bereitgestellt.
+Beide Umzugsratgeber verlinken im Hauptinhalt auf „Haus verkaufen Erlangen“ in ihrer Sprache.
+Die vier Quell- und Zielseiten antworten mit HTTP 200 und sind indexierbar. Die Sitemap enthält
+312 URLs. Alle 14 Produktions-Smoke-Checks bestanden.
+[PR #66](https://github.com/atondix-projects/immonations-website/pull/66)
 
 ### Batch 1 · Interne Routen, Weiterleitungen und Fehlerseiten
 
@@ -154,17 +160,18 @@ liefern HTTP 200, stehen in der Sitemap und haben einen Canonical auf die eigene
   leiten live mit jeweils einem Sprung auf indexierbare Ziele unter `/de/`.
   [Google-Bericht zu gecrawlten URLs](https://search.google.com/search-console/index/drilldown?resource_id=sc-domain%3Aimmonationgmbh.de&item_key=CAMYFyAC)
 - [ ] Die erneut gemeldeten lokalen Verkäuferseiten und wichtigen Referenzen mit dem ersten
-  Google-Bericht nach dem Rollout abgleichen. Die Einzelprüfung vom 24. Dezember meldete vor den
-  Indexierungsanträgen „Gefunden – zurzeit nicht indexiert“ für die Hausverkaufsseiten in Erlangen
-  und Forchheim sowie für die Wohnungsverkaufsseite in Schwabach. Der Live-Crawl bestätigte bei
-  allen drei HTTP 200, den Canonical auf die eigene URL und Indexierbarkeit.
-  [Prüfung Erlangen](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=HXiDQpPdYENObOrBLPcFUw)
-  · [Prüfung Forchheim](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=rw-kgRKD00sMFmaFMxRbQA)
-  · [Prüfung Schwabach](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=qI6gBVsK5Zk412tZ5RlwGQ)
+  Google-Bericht nach dem Rollout abgleichen. Der am 24. Dezember nochmals geprüfte Sammelbericht
+  steht weiter auf dem 21. Dezember. Die drei priorisierten Verkäuferseiten sind laut neuerer
+  Einzelprüfung bereits indexiert.
 - [x] Nach dem Live-Test von PR #65 die drei deutschen Verkäuferseiten in Forchheim, Schwabach
   und Erlangen am 24. Dezember zur Indexierung eingereicht. Google bestätigte alle drei Anträge
-  und nahm die URLs in die Crawling-Warteschlange auf. Die Aufnahme in den Index wird beim
-  nächsten Abgleich geprüft.
+  und nahm die URLs in die Crawling-Warteschlange auf.
+- [x] Nach PR #66 die Aufnahme aller drei Verkäuferseiten in den Google-Index bestätigt. Google
+  wählte jeweils die geprüfte `/de/`-URL als Canonical und meldete für alle drei einen gespeicherten
+  Abruf vom 24. Dezember.
+  [Prüfung Erlangen](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=R0aWN0c8tLti26h8hfAKhQ)
+  · [Prüfung Forchheim](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=ot4HwKsa2z10oZbUlMGuvA)
+  · [Prüfung Schwabach](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=CUnXw32QshPEaHpU4dXqxg)
 - [x] Interne Links der drei Verkäuferseiten geprüft. Im Hauptinhalt der deutschen Sitemap-Seiten
   wurden vor dem Nachtrag zehn Quellseiten für Erlangen, zehn für Forchheim und neun für Schwabach
   gefunden. Darunter waren keine Referenzdetailseiten oder redaktionellen Ratgeber.
@@ -172,14 +179,21 @@ liefern HTTP 200, stehen in der Sitemap und haben einen Canonical auf die eigene
   Eigentumswohnung mit den passenden Verkaufsseiten verknüpft. Alle vier neuen Referenzlinks und
   die Rücklinks von den Verkaufsseiten wurden nach dem Deployment live bestätigt. Die Erlanger
   Referenz belegt einen Wohnungsverkauf.
-- [x] Für „Haus verkaufen Erlangen“ einen passenden Ratgeber verknüpft. „Immobilie verkaufen
-  wegen Umzug“ richtet sich auch an Verkäufer in Erlangen und verlinkt im Nachfolge-PR in beiden
-  Sprachen auf die lokale Hausverkaufsseite. Der Playwright-Test prüft beide Links.
-- [ ] Nach Veröffentlichung des Erlanger Ratgeberlinks beide Sprachversionen in Produktion prüfen.
+- [x] Für „Haus verkaufen Erlangen“ den Ratgeber „Immobilie verkaufen wegen Umzug“ verknüpft.
+  Der Playwright-Test prüft beide Sprachen. Nach Veröffentlichung von PR #66 wurden die konkreten
+  Linkziele im gerenderten Produktions-HTML bestätigt.
+- [ ] Nach dem nächsten Crawl beide Ratgeberfassungen erneut prüfen. Der deutsche Umzugsratgeber
+  ist indexiert, sein gespeicherter Crawl stammt vom 8. Dezember. Die englische Version meldete
+  Google am 24. Dezember als unbekannt. Sie ist live indexierbar, in der XML-Sitemap enthalten und
+  aus der englischen Verkaufsübersicht und HTML-Sitemap verlinkt. Die Sprachalternativen stimmen.
+  [Google-Prüfung Ratgeber DE](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=cKhy8fDOaV_yvMDJgS34dQ)
+  · [Google-Prüfung Ratgeber EN](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=sAbRQmcWKpOxgI3SGQHX3w)
 - [ ] Crawl der beiden neuen Referenzquellen beobachten. Am 24. Dezember war die deutsche
-  Schwabacher Referenz indexiert. Die Forchheimer Reihenhaus-Referenz meldete Google als unbekannt.
+  Schwabacher Referenz indexiert. Die Forchheimer Reihenhaus-Referenz meldete Google auch bei der
+  Nachprüfung als unbekannt. Die Referenzen-Übersicht, die Hausverkaufsseite und die HTML-Sitemap
+  verlinken bereits auf diese Referenz.
   [Google-Prüfung Referenz Schwabach](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=qRU7SS3nGiUCsLnbo8iMhA)
-  · [Google-Prüfung Referenz Forchheim](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=JFpxqdfLoKcSXmir4zIgKw)
+  · [Google-Prüfung Referenz Forchheim](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=ovoo0g_SUPPpl2FwzcLrqg)
 - [x] Nach PR #63 alle Sitemap-URLs auf Status, Canonical, wechselseitiges hreflang, Robots und
   interne Erreichbarkeit geprüft. Die 14 Produktions-Smoke-Checks liefen ohne Testanfragen.
   Alle 312 Seiten hatten einen H1, eigene Titel und Beschreibungen sowie Social-Metadaten und
@@ -197,9 +211,16 @@ liefern HTTP 200, stehen in der Sitemap und haben einen Canonical auf die eigene
   getrennt gelesen und ergeben keine Einwilligungsquote.
   [Domainweiter Wochenvergleich](https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Aimmonationgmbh.de&start_date=20261214&end_date=20261220&compare_start_date=20261207&compare_end_date=20261213)
   · [Google zur Zeitzone](https://support.google.com/webmasters/answer/17011259)
-- [ ] Core Web Vitals erneut prüfen, sobald Felddaten vorliegen. Am 23. Dezember lagen laut
+- [ ] Core Web Vitals erneut prüfen, sobald Felddaten vorliegen. Am 24. Dezember lagen laut
   Search Console für Mobilgeräte und Desktop zu wenige Nutzungsdaten vor.
   [Core Web Vitals](https://search.google.com/search-console/core-web-vitals?resource_id=sc-domain%3Aimmonationgmbh.de)
+- [x] Die HTTPS-, Maßnahmen- und Sicherheitsberichte am 24. Dezember geprüft. Google meldet in
+  diesen Berichten keine Nicht-HTTPS-Beispiele, keine manuellen Maßnahmen und keine
+  Sicherheitsprobleme. Die HTTP- und HTTPS-Varianten von Apex und `www` leiten live auf
+  `https://www.immonationgmbh.de/de` weiter.
+  [HTTPS-Bericht](https://search.google.com/search-console/https?resource_id=sc-domain%3Aimmonationgmbh.de)
+  · [Manuelle Maßnahmen](https://search.google.com/search-console/manual-actions?resource_id=sc-domain%3Aimmonationgmbh.de)
+  · [Sicherheitsprobleme](https://search.google.com/search-console/security-issues?resource_id=sc-domain%3Aimmonationgmbh.de)
 
 Last audited: 2026-11-29 (release approved; before that 2026-11-20: spam hardening, privacy policy rewrite, open client decisions taken by
 the project owner's mandate of 2026-11-20: "Kundenentscheidungen selbst treffen").
@@ -250,11 +271,12 @@ Server geprüft 2026-11-29 (AtondixSSH, nur lesend):
 - [ ] Uptime-Monitor im Cockpit-Monitoring auf `https://www.immonationgmbh.de/api/health`
   (Schlüsselwort `"configComplete":true`, 5 min, Alarm nach 2 Fehlschlägen) — richtet der
   Projektinhaber ein (2026-11-29). Bis zur DNS-Umstellung zeigt `www` noch auf die Altseite.
-- [ ] Nach der DNS-Umstellung `NEXT_PUBLIC_SITE_URL=https://www.immonationgmbh.de` setzen (Runbook § 7).
-- [ ] Nach der Cloudflare-Umstellung in Google Search Console als atondix die Domain-Property
-  `immonationgmbh.de` bestätigen, das produktive `/sitemap.xml` einreichen und „Manuelle Maßnahmen“
-  prüfen. Der Google-TXT-Eintrag für die Root-Domain ist in der Cloudflare-Zone bereits hinterlegt
-  (2026-11-30).
+- [x] Nach der DNS-Umstellung `NEXT_PUBLIC_SITE_URL=https://www.immonationgmbh.de` im
+  Produktionscontainer verifiziert (24. Dezember, Runbook § 7).
+- [x] Die Domain-Property `immonationgmbh.de` in Google Search Console bestätigt. Die produktive
+  Sitemap wurde am 2. Dezember eingereicht und am 24. Dezember erfolgreich mit 312 erkannten
+  URLs gelesen. Der Bericht „Manuelle Maßnahmen“ meldete am 24. Dezember keine Probleme.
+  [Sitemaps in Search Console](https://search.google.com/search-console/sitemaps?resource_id=sc-domain%3Aimmonationgmbh.de)
 
 ### Beim Abnahmetermin auf Staging
 
@@ -443,7 +465,14 @@ Performance-Fortsetzung 2026-11-14: Exakte Font-Dateien gezielt priorisiert und 
 Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorhandenen Inhalts abgeschlossen; 426 Tests, Build (521 Seiten/Endpunkte), 276-URL-HTTP-Korpus, strenger Link-/HTML-Audit und 16 HTTP-Prüfungen bestanden. Mietverwaltung ist auf Nutzerentscheidung kein SEO-Ziel; entfernte Endpunkte liefern 410. Aktuelle Abnahmegrenzen und Releasebelege: [Initial-Launch SEO](docs/seo-2026/LAUNCH-RESULT.md).
 
 - [x] Commit, push, merge and deploy the initial-launch SEO changes to the customer demo. PR #19 merged; code d2fe32b deployed through the existing site service; CI (404 tests + 235 browser tests) and all 276 live canonical URLs verified. Demo stays noindex; unrelated local work preserved. See [release evidence](docs/seo-2026/LAUNCH-RESULT.md).
-- [ ] At the later main-domain launch, validate apex/WWW redirects, archive mappings (all decided and built 2026-11-17: `/neubauprojekt-brunn` → `/de#neubau`, `/partner` and `/unsere-partner` → `/de/ueber`; no row in `docs/seo/weiterleitungen-altseite.csv` is `OFFEN` any more), official rich-results eligibility and Search Console/Bing submission. Local checks from `docs/seo-2026/local-seo-prelaunch.md`: confirm GBP data and holiday hours; add the office Place ID to the directions link only once verified. Repository policy forbids deploy keys; configure an organization-approved GitHub authentication method for future unattended deploys. Publication evidence for eight videos remains necessary before restoring their VideoObject markup.
+- [x] Checked apex and `www` on production on 2026-12-24. The listed archive cases return 301:
+  `/neubauprojekt-brunn` → `/de#neubau`, `/partner` and `/unsere-partner` → `/de/ueber`.
+  The production sitemap is submitted and processed in Google Search Console.
+- [ ] Check official rich-results eligibility and Bing submission. Local checks from
+  `docs/seo-2026/local-seo-prelaunch.md`: confirm GBP data and holiday hours. Add the office Place ID
+  to the directions link once verified. Repository policy forbids deploy keys. Configure an
+  organization-approved GitHub authentication method for future unattended deploys. Publication
+  evidence for eight videos remains necessary before restoring their VideoObject markup.
 
 ### Business, content, rights, and legal
 
@@ -607,11 +636,9 @@ Fortsetzung 2026-11-13: Zielkeyword-Recherche und gezielte Optimierung des vorha
   with a fetch. Two open product decisions recorded there: only property videos are listed (the
   highest-reach Instagram posts are the TSV sponsorship reel and a partner post), and follower or
   subscriber counts are deliberately not published (Instagram 477, TikTok 874, YouTube 5).
-- [ ] **Fix the YouTube icon on the live site.** `immonationgmbh.de` links its YouTube social icon
-  to a single video (`watch?v=6YEjaovRBFk`) that no longer resolves (re-checked 2026-11-17). The
-  channel is `https://www.youtube.com/@immonationgmbh4352` — recorded in `SITE.socials.youtube`,
-  so this site is already correct. The live site is the old site and is not in this repository:
-  fix it in that site's CMS, or it goes away when this site replaces it.
+- [x] **Verify the live YouTube channel link.** On 2026-12-24 both `/de/social` and `/en/social`
+  linked to `https://www.youtube.com/@immonationgmbh4352`. The old single-video target
+  `watch?v=6YEjaovRBFk` was absent from the checked home and social pages.
 - [x] Dr. Klein relationship, wording and linking confirmed as currently published (owner,
   2026-11-17).
 - [x] Employee versus independent-agent model, vacancies and referral terms stay as published on
