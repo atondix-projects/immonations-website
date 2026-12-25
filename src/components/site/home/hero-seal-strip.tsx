@@ -1,11 +1,11 @@
 'use client'
 
+import { ProvenExpertSeal } from '@/components/site/reviews/provenexpert-seal'
 import { useEffect, useRef } from 'react'
 import Image from '@/components/site/managed-image'
 import { useReducedMotion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { KleeblattSealLink } from '@/components/site/kleeblatt/kleeblatt-seal-link'
-import { ManagedAnchor } from '@/components/site/managed-anchor'
 import { Link } from '@/i18n/navigation'
 import { PROVENEXPERT_SEAL } from '@/lib/content/review-portals'
 
@@ -236,7 +236,7 @@ export function HeroSealStrip({ googleSeal }: { googleSeal: GoogleSeal }) {
                   className="shrink-0 pr-8 md:pr-10"
                   aria-hidden={repeat}
                 >
-                  <ManagedAnchor
+                  <a
                     href={PROVENEXPERT_SEAL.href}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -244,16 +244,11 @@ export function HeroSealStrip({ googleSeal }: { googleSeal: GoogleSeal }) {
                     draggable={false}
                     className="focus-visible:ring-brand-200 block transition-opacity duration-200 hover:opacity-80 focus-visible:ring-2 focus-visible:outline-none"
                   >
-                    <Image
-                      src={PROVENEXPERT_SEAL.src}
+                    <ProvenExpertSeal
                       alt={repeat ? '' : provenexpertT('alt')}
-                      width={PROVENEXPERT_SEAL.width}
-                      height={PROVENEXPERT_SEAL.height}
-                      unoptimized
-                      draggable={false}
                       className="h-16 w-auto select-none md:h-[72px]"
                     />
-                  </ManagedAnchor>
+                  </a>
                 </li>,
               ]
             }

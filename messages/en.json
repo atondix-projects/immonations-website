@@ -706,17 +706,18 @@
   "CookieConsent": {
     "label": "Cookie notice",
     "title": "Privacy, explained clearly.",
-    "text": "Choose whether we can measure how this website is used and whether external media load automatically.",
+    "text": "You decide whether we may measure how you use this website and automatically load external media, including the ProvenExpert seal.",
     "accept": "Allow all",
     "necessary": "Necessary only",
     "settings": "Privacy settings",
     "statistics": "Statistics",
     "statisticsHelp": "Helps us understand which pages and ways to get in touch people use.",
     "media": "External media",
-    "mediaHelp": "Loads social media videos, the 360° tour and financing calculators. Data is sent to the relevant providers.",
+    "mediaHelp": "Loads the ProvenExpert seal, social media videos, the 360° tour and financing calculators. These providers receive data including your IP address.",
     "save": "Save choices",
     "cancel": "Close",
-    "note": "Your choices are saved in this browser. You can change them at any time under ‘Privacy settings’ at the bottom of the website."
+    "note": "Your choices are saved in this browser. You can change them at any time under ‘Privacy settings’ at the bottom of the website.",
+    "reviewProfile": "Read reviews"
   },
   "VideoDialog": {
     "play": "Play video",
@@ -1260,7 +1261,10 @@
       {
         "heading": "Cookies, device storage and consent",
         "paragraphs": [
-          "Your choices for statistics and external media are stored locally on your device. You can change them at any time with effect for the future under ‘Privacy settings’ in the website footer. Necessary settings for features you request, such as the website tour or unlocked downloads, also remain on your device (Section 25(2) No. 2 TDDDG)."
+          "We save your choices for statistics and external media in this browser until you change them or clear the site data. You can withdraw either consent at any time using “Privacy settings” in the footer. Withdrawal does not affect the lawfulness of processing before you withdrew consent.",
+          "When you use the language switcher, the NEXT_LOCALE session cookie remembers your choice (de or en) for the browser session. Opening a language version directly does not set this cookie. The website tour keeps track of whether it was offered, closed or started in memory during the current visit. Reloading the page resets this information.",
+          "When you enter details for a property valuation, we save your current step and property details in the session storage (sessionStorage) of this tab. This lets you resume if you swipe back. We exclude contact fields and consent choices. We delete the draft after successful submission. Otherwise it expires with the tab session.",
+          "We use device storage for your privacy choices, the language you explicitly select, resuming a valuation you started and unlocking downloads where necessary to provide the requested function (section 25(2) no. 2 TDDDG)."
         ]
       },
       {
@@ -1276,8 +1280,8 @@
           "On the social media page and the home page we show posts from our own TikTok, Instagram and YouTube channels. Preview images appear directly on our website. Your IP address and browser and device information are sent to the relevant provider only when you explicitly start a video. The provider may then store or read information on your device. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), which you give by starting a video or selecting “Enable all videos”. You can withdraw it at any time with effect for the future by clearing the stored choice in your browser.",
           "The providers are TikTok Technology Limited (Ireland), Meta Platforms Ireland Limited (Instagram) and Google Ireland Limited (YouTube). Transfers to third countries, in particular the United States and, in TikTok’s case, also China, cannot be ruled out. YouTube videos use privacy-enhanced mode. The providers’ privacy notices apply: TikTok (https://www.tiktok.com/legal/privacy-policy), Instagram (https://privacycenter.instagram.com/policy) and Google (https://policies.google.com/privacy).",
           "On the financing page we show modules from our financing partner Dr. Klein Privatkunden AG, Hansestraße 14, 23558 Lübeck, Germany: a mortgage-rate chart, a mortgage calculator, a home-loan calculator and an online banner. The modules load only after you release them individually or consent to loading external media via “Allow all”. No data is sent to Dr. Klein before you consent. After loading, Dr. Klein receives your IP address and browser and device information and may store or read information on your device. Any details you enter into a calculator are processed by Dr. Klein within the module. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), which you can withdraw at any time with effect for the future by deleting the stored choice in your browser. Dr. Klein’s privacy policy applies (https://www.drklein.de/datenschutz.html).",
-          "On the homepage, on the reviews page and in the footer of every page we show the review seal of ProvenExpert, a service of Expert Systems AG, Quedlinburger Straße 1, 10589 Berlin, Germany. The seal image loads directly from images.provenexpert.com so that it shows the current review status. In the process, your IP address and browser and device information are transmitted to ProvenExpert. The legal basis is our legitimate interest in an up-to-date, independent presentation of our customer reviews (Art. 6(1)(f) GDPR). ProvenExpert's privacy policy applies (https://www.provenexpert.com/en-us/privacy-policy/).",
-          "The photos of our property listings load directly from the image server of our customer management system at onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen, Germany (image.onoffice.de). In the process, your IP address and browser and device information are transmitted to onOffice. onOffice acts as our processor (Art. 28 GDPR). The legal basis is our legitimate interest in presenting our listings up to date (Art. 6(1)(f) GDPR).",
+          "Our homepage, reviews page and footer link to our profile on ProvenExpert (Expert Systems AG, Quedlinburger Straße 1, 10589 Berlin, Germany). Only after you consent to external media do we load the current seal directly from images.provenexpert.com. ProvenExpert then receives your IP address and information about your browser and device. We rely on your consent under Article 6(1)(a) GDPR and, for device access requiring consent, section 25(1) TDDDG. You can withdraw consent in Privacy settings. Without consent you can still follow the profile link to visit the provider’s website. See https://www.provenexpert.com/de-de/datenschutzbestimmungen/ for more information.",
+          "Our own web server delivers the photos of our property listings to your browser. It retrieves photos approved for our website from the image server of onOffice GmbH, Charlottenburger Allee 5, 52068 Aachen, Germany. It does not forward your IP address, cookies or browser information to onOffice. Your browser does not connect directly to onOffice for these photos. onOffice acts as our processor under Article 28 GDPR. We have a legitimate interest in displaying up-to-date listings under Article 6(1)(f) GDPR.",
           "The 360° tour is likewise loaded only after a click. Links to Google, Trustpilot, Instagram, TikTok and Facebook lead to external providers with their own privacy policies.",
           "The Google reviews, overall rating and number of reviews come from our own business profile on Google. We keep this information up to date on our website. No data of website visitors is sent to Google in the process. Reviewers' profile pictures may be loaded directly from Google; in that case your IP address is transmitted to Google. Google's privacy policy applies to profile pictures and target links (https://policies.google.com/privacy)."
         ]
@@ -1300,7 +1304,7 @@
         ]
       }
     ],
-    "note": "Last updated: November 2026."
+    "note": "Last updated December 2026."
   },
   "LegalTerms": {
     "metadata": {
@@ -3422,7 +3426,7 @@
     },
     "seals": {
       "title": "Verified agent seals",
-      "intro": "Three independent bodies maintain a public profile. The Maklersieger and Makler-Siegel.de seals are held as local copies. The ProvenExpert seal loads live from ProvenExpert, so it always shows the current state.",
+      "intro": "Three independent providers maintain public profiles. We host the Maklersieger and Makler-Siegel.de seals locally. The ProvenExpert seal loads with your consent to external media.",
       "note": "Maklersieger verifies the agent profile. Makler-Siegel.de certifies vetted property experts. ProvenExpert collects customer reviews in a profile of its own.",
       "maklersieger": {
         "title": "Maklersieger",
@@ -3438,7 +3442,7 @@
       },
       "provenexpert": {
         "title": "ProvenExpert",
-        "text": "The seal comes straight from ProvenExpert and updates itself with every new review. The link opens the original profile.",
+        "text": "If you agree to external media, ProvenExpert displays its current seal here. The link to the original profile is always available.",
         "alt": "ProvenExpert review seal for Immonation GmbH",
         "open": "Open profile"
       }

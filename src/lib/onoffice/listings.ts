@@ -4,6 +4,7 @@ import { unstable_rethrow } from 'next/navigation'
 import { cache } from 'react'
 import { createEstateListingStore } from '@/lib/onoffice/estate-listing-store'
 import type { EstateListingsResult } from '@/lib/onoffice/estate-listing-store'
+import { publicListings, servePhoto } from './photos'
 import { createOnOfficeProvider } from '@/lib/onoffice/provider'
 
 export type { EstateListingsResult } from '@/lib/onoffice/estate-listing-store'
@@ -23,7 +24,11 @@ const loadFromStore = createEstateListingStore({
  * result, short outages fall back to the last successful list, and a failure is reported as
  * `error` — never disguised as "no listings".
  */
-export const loadEstateListings = cache(loadFromStore)
+export const loadEstateListings = cache(async () => publicListings(await loadFromStore()))
+
+export function getListingPhoto(request: Request) {
+  return servePhoto(request, loadFromStore)
+}
 
 class ListingsUnavailableError extends Error {}
 
@@ -34,9 +39,9 @@ const loadCachedListings = unstable_cache(
     // again instead of reusing "unavailable" for five minutes.
     if (result.status === 'error')
       throw new ListingsUnavailableError('onOffice listings unavailable')
-    return result
+    return publicListings(result)
   },
-  ['onoffice-estate-listings'],
+  ['onoffice-estate-listings-local-photos'],
   { revalidate: STATIC_LISTINGS_REVALIDATE_SECONDS },
 )
 

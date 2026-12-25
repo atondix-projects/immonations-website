@@ -12,7 +12,7 @@
  * - **Reset**: a visitor who has not been on the site for `ABSENCE_RESET_MS` counts as new,
  *   which also lifts the block.
  *
- * Pure functions over plain records; the storage helpers below wrap them for the browser.
+ * Pure functions over plain records; state lives only in this page.
  */
 
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -118,90 +118,25 @@ export function recordSeen(record: TourOfferRecord | null, now: number): TourOff
   return live && { ...live, lastSeenAt: now }
 }
 
-/* Browser storage. Every access is guarded: with storage blocked (private mode, site data
-   off) the tour simply behaves as for a new visitor. */
+// Keep this state only in the current page runtime, including client-side navigation.
+// Neither media nor statistics consent authorizes tracking the tour across visits.
+let currentRecord: TourOfferRecord | null = null
+let currentSession = EMPTY_SESSION
 
-const RECORD_KEY = 'immonation:site-tour'
-/** Pre-policy flag ("offered once, ever"); dropped — such a visitor is treated as new. */
-const LEGACY_KEY = 'immonation:site-tour-offered'
-const SESSION_KEY = 'immonation:site-tour-session'
-
-const isStamp = (field: unknown) => field === null || typeof field === 'number'
-
-/** Accepts the current shape and the earlier one (no dismissal count, no last-seen time). */
-function parseRecord(value: unknown): TourOfferRecord | null {
-  if (!value || typeof value !== 'object') return null
-  const raw = value as Record<string, unknown>
-  if (
-    typeof raw.offers !== 'number' ||
-    typeof raw.lastOfferedAt !== 'number' ||
-    !isStamp(raw.watchedAt) ||
-    !isStamp(raw.dismissedAt)
-  ) {
-    return null
-  }
-  const watchedAt = raw.watchedAt as number | null
-  const dismissedAt = raw.dismissedAt as number | null
-  const dismissals =
-    typeof raw.dismissals === 'number' ? raw.dismissals : dismissedAt !== null ? 1 : 0
-  const lastSeenAt =
-    typeof raw.lastSeenAt === 'number'
-      ? raw.lastSeenAt
-      : Math.max(raw.lastOfferedAt, watchedAt ?? 0, dismissedAt ?? 0)
-  return {
-    offers: raw.offers,
-    lastOfferedAt: raw.lastOfferedAt,
-    watchedAt,
-    dismissals,
-    dismissedAt,
-    lastSeenAt,
-  }
-}
-
-export function readOfferRecord(): TourOfferRecord | null {
-  try {
-    window.localStorage.removeItem(LEGACY_KEY)
-    const raw = window.localStorage.getItem(RECORD_KEY)
-    return raw ? parseRecord(JSON.parse(raw)) : null
-  } catch {
-    // Unreadable storage or a malformed value: start fresh.
-  }
-  return null
+export function readOfferRecord() {
+  return currentRecord
 }
 
 export function writeOfferRecord(record: TourOfferRecord | null) {
-  try {
-    if (record) window.localStorage.setItem(RECORD_KEY, JSON.stringify(record))
-    else window.localStorage.removeItem(RECORD_KEY)
-  } catch {
-    // Storage blocked: the tour may offer itself again next time.
-  }
+  currentRecord = record
 }
 
-export function readOfferSession(): TourOfferSession {
-  try {
-    const parsed: unknown = JSON.parse(window.sessionStorage.getItem(SESSION_KEY) ?? 'null')
-    if (parsed && typeof parsed === 'object') {
-      const session = parsed as Record<string, unknown>
-      if (
-        (session.offeredAt === null || typeof session.offeredAt === 'number') &&
-        typeof session.eventsSinceOffer === 'number'
-      ) {
-        return { offeredAt: session.offeredAt, eventsSinceOffer: session.eventsSinceOffer }
-      }
-    }
-  } catch {
-    // Fall through to an empty session.
-  }
-  return EMPTY_SESSION
+export function readOfferSession() {
+  return currentSession
 }
 
 export function writeOfferSession(session: TourOfferSession) {
-  try {
-    window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(session))
-  } catch {
-    // Without storage the session is only as long as this page.
-  }
+  currentSession = session
 }
 
 /** Starting the tour anywhere counts: called by the video tile itself. */

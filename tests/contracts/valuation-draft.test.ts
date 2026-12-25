@@ -63,8 +63,15 @@ describe('valuation draft', () => {
     expect(readDraft(3)).toBeNull()
   })
 
+  it('never creates a draft for blank or contact-only answers', () => {
+    for (const answers of [{}, { atlasCity: '', district: ' ' }, { email: 'test@example.org' }]) {
+      writeDraft({ step: 0, propertyType: null, answers })
+      expect(window.sessionStorage.getItem(KEY)).toBeNull()
+    }
+  })
+
   it('clears after a successful submit and survives missing storage', () => {
-    writeDraft({ step: 1, propertyType: null, answers: {} })
+    writeDraft({ step: 1, propertyType: 'house', answers: {} })
     clearDraft()
     expect(readDraft(3)).toBeNull()
 
@@ -73,7 +80,7 @@ describe('valuation draft', () => {
         throw new Error('blocked')
       },
     })
-    expect(() => writeDraft({ step: 1, propertyType: null, answers: {} })).not.toThrow()
+    expect(() => writeDraft({ step: 1, propertyType: 'house', answers: {} })).not.toThrow()
     expect(readDraft(3)).toBeNull()
     expect(() => clearDraft()).not.toThrow()
   })

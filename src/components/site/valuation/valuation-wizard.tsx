@@ -138,6 +138,7 @@ export function ValuationWizard() {
   const hasMounted = useRef(false)
   const skipStepFocus = useRef(false)
   const draftRestored = useRef(false)
+  const edited = useRef(false)
 
   const stepId = WIZARD_STEP_IDS[step] ?? 'location'
   const stepFields = useMemo(
@@ -175,7 +176,7 @@ export function ValuationWizard() {
   }, [seed])
 
   useEffect(() => {
-    if (draftRestored.current) writeDraft({ step, propertyType, answers })
+    if (edited.current && !submittingRef.current) writeDraft({ step, propertyType, answers })
   }, [step, propertyType, answers])
 
   // Fokus beim Schrittwechsel auf die Überschrift — sonst bleibt er am Button. Nicht beim
@@ -194,6 +195,7 @@ export function ValuationWizard() {
   }, [step])
 
   const update = useCallback((fieldId: string, value: AnswerValue) => {
+    edited.current = true
     setAnswers((current) => ({ ...current, [fieldId]: value }))
     // Ein korrigiertes Feld verliert seinen Fehler sofort — nicht erst beim Weiter.
     setErrors((current) => {
@@ -203,6 +205,7 @@ export function ValuationWizard() {
   }, [])
 
   function selectType(id: PropertyTypeId) {
+    edited.current = true
     setPropertyType(id)
     setErrors((current) =>
       Object.fromEntries(Object.entries(current).filter(([key]) => key !== 'propertyType')),
@@ -247,6 +250,7 @@ export function ValuationWizard() {
       return
     }
     // Der Button bleibt bis zur Navigation gesperrt — kein Doppel-Lead.
+    edited.current = false
     clearDraft()
     trackLead(response, 'valuation')
     router.push(thankYouHref('valuation', locale))

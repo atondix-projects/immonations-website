@@ -32,8 +32,7 @@ import { pageFormInView } from '@/lib/form-in-view'
 import { cn } from '@/lib/utils'
 import { TourVideo } from './tour-video'
 
-/** Start of the tab session, so time on the site survives full page loads. */
-const SESSION_START_STORAGE_KEY = 'immonation:session-start'
+let pageStart: number | undefined
 const CHECK_INTERVAL_MS = 2_000
 
 /** No unasked offer can follow (watched, or offered often enough): stop listening. */
@@ -52,15 +51,8 @@ function countEvents(count: number) {
 }
 
 function readSessionStart() {
-  const now = Date.now()
-  try {
-    const stored = Number(window.sessionStorage.getItem(SESSION_START_STORAGE_KEY))
-    if (Number.isFinite(stored) && stored > 0 && stored <= now) return stored
-    window.sessionStorage.setItem(SESSION_START_STORAGE_KEY, String(now))
-  } catch {
-    // Without storage the clock starts with this page.
-  }
-  return now
+  pageStart ??= Date.now()
+  return pageStart
 }
 
 /**
@@ -98,7 +90,6 @@ export function FirstVisitTour({
   const pathname = usePathname()
   const cardId = useId()
   const titleId = useId()
-  // `CornerDock` mounts only after hydration, so storage can be read during the first render.
   const [retired, setRetired] = useState(readRetired)
   const [sessionStart] = useState(readSessionStart)
   const signals = useRef(INITIAL_TRIGGER_STATE)

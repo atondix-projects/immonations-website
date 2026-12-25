@@ -60,6 +60,15 @@ export function writeDraft(draft: ValuationDraft): void {
   const answers = Object.fromEntries(
     Object.entries(draft.answers).filter(([key]) => !NEVER_STORED.has(key)),
   )
+  if (
+    !draft.propertyType &&
+    !Object.values(answers).some((value) =>
+      typeof value === 'string' ? value.trim() : value?.length,
+    )
+  ) {
+    clearDraft()
+    return
+  }
   try {
     window.sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ ...draft, answers }))
   } catch {
