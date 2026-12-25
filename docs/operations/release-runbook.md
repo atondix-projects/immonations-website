@@ -183,8 +183,9 @@ Für ein Formular-Backend mit wenigen Anfragen am Tag reichen Log und Uptime-Mon
 - **Code**: GitHub `atondix-projects/immonations-website`, Branch `main`. Jeder Release ist ein
   Merge-Commit; seine SHA notieren (Abschnitt 7).
 - **Medien**: Alles, was ausgeliefert wird, liegt unter `public/` im Repository. Die
-  Originalbibliothek `assets/` ist nicht im Repository — dauerhafte Ablage ist ein offener
-  Punkt in `TODO.md`.
+  Originalbibliothek `assets/` liegt außerhalb des Repositorys. Das lokale Archiv
+  `EK-Quellen-2026-12-25.zip` auf einem zweiten Laufwerk enthält die 104 geprüften
+  Quelldateien, das Manifest und das Prüfskript.
 - **Secrets**: Kopie der Umgebungsvariablen im Passwortmanager des Betreuers, nicht auf dem Server allein.
 - **Anfragen**: liegen in onOffice und werden dort gesichert. Das Staging-Referenzprotokoll
   bleibt beim Austausch des Website-Containers auf dem Host erhalten.

@@ -254,8 +254,13 @@ Die vier Quell- und Zielseiten antworten mit HTTP 200 und sind indexierbar. Die 
   am 26. Dezember 10:30–14:00 Uhr und am 31. Dezember 9–14 Uhr. Keine Änderung der Regelöffnungszeiten.
   [PR #70](https://github.com/atondix-projects/immonations-website/pull/70) aktualisiert die Angabe
   und bezieht das Bewertungssiegel aus derselben Quelle wie die Kennzahl auf der Startseite.
-- [ ] In [Bing Webmaster Tools](https://www.bing.com/webmasters/home) nach Anmeldung den Status
-  der Domain und der Sitemap prüfen. Am 25. Dezember wurde die Anmeldeseite angezeigt.
+- [x] [Bing](https://www.bing.com/webmasters/sitemaps?siteUrl=https://www.immonationgmbh.de/)
+  hat die Sitemap am 24. Dezember erfolgreich mit 312 URLs abgerufen. Der Site Explorer meldete
+  am 25. Dezember für die Domain 306 indexierte URLs, 0 Fehler, 72 Warnungen und 27 Ausschlüsse.
+  Der Filter für `noindex` hatte keine Treffer. Diese Zählung umfasst auch alte Pfade und Hosts.
+  Neun alte Pfade, darunter `/unsere-partner`, `/impressum` und `/team`, leiten live mit 301 in
+  einem Schritt auf erreichbare Ziele. Das alte Exposé `/de/objekt/in-389-1301` liefert 404 und
+  gehört zu keinem der neun aktiven Angebote. Kein passendes Ersatzziel belegt.
 
 This is the only active project TODO. Add new work here only after confirming that it is not
 already implemented. Source records under `docs/source-material/` may describe historical gaps or
@@ -268,6 +273,17 @@ publication gates; they are evidence, not parallel backlogs.
   Keine Anfrage an die Stadt. Keine Übernahme der alten Platzhalter in die Preisauskunft.
 - [x] Beide Seiten für die Sitemap und die internen Links freigeben. Tests für die Quelle,
   kanonischen URLs, Indexierbarkeit und den Ausschluss alter Platzhalter ergänzen.
+- [x] Je vier direkte Links pro Sprache im Produktionsbuild geprüft, von der Stadtseite,
+  den beiden weiteren Verkäuferseiten in Schwabach und der Fürther Grundstücksseite.
+  Der interne Chat findet bei 108 Suchvarianten die jeweils richtige der 36 Verkäuferseiten.
+- [x] Google-Status vor dem Deployment am 25. Dezember einzeln geprüft.
+  [Wohnung Schwabach](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=KHXeLIVqUA2av2SZr5Y3Dg)
+  ist indexiert. [Grundstück DE](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=PVBZAAFzS0p1mNZenGWUDg)
+  war durch das bisherige `noindex` vom 3. Dezember ausgeschlossen.
+  [Grundstück EN](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Aimmonationgmbh.de&id=Z3yRZClQBARLX1G9YvlWcg)
+  war Google noch unbekannt.
+- [ ] Beim nächsten Crawl die Aufnahme beider Grundstücksseiten und die von Google gewählten
+  Canonicals nachprüfen. Beide URLs sind Teil der laufenden Montagsprüfung.
 
 ## Release (Stand 2026-12-25)
 
