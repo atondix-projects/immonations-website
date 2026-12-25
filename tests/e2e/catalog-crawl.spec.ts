@@ -46,7 +46,7 @@ test('links the founder from related content and shares the person ID in both la
   }
 })
 
-test('links the land-value guide to the priority land seller pages', async ({ request }) => {
+test('links the land-value guide to all six land seller pages', async ({ request }) => {
   for (const [guide, targets] of [
     [
       '/de/bodenrichtwert',
@@ -54,11 +54,21 @@ test('links the land-value guide to the priority land seller pages', async ({ re
         '/de/grundstueck-verkaufen-nuernberg',
         '/de/grundstueck-verkaufen-fuerth',
         '/de/grundstueck-verkaufen-zirndorf',
+        '/de/grundstueck-verkaufen-erlangen',
+        '/de/grundstueck-verkaufen-forchheim',
+        '/de/grundstueck-verkaufen-schwabach',
       ],
     ],
     [
       '/en/land-value',
-      ['/en/sell-land-nuremberg', '/en/sell-land-fuerth', '/en/sell-land-zirndorf'],
+      [
+        '/en/sell-land-nuremberg',
+        '/en/sell-land-fuerth',
+        '/en/sell-land-zirndorf',
+        '/en/sell-land-erlangen',
+        '/en/sell-land-forchheim',
+        '/en/sell-land-schwabach',
+      ],
     ],
   ] as const) {
     const response = await request.get(guide)
@@ -107,6 +117,15 @@ test('every published catalog URL is canonical and indexable with matching sitem
           `${path} <title> should name the brand exactly once: ${documentTitle}`,
         ).toHaveLength(BRAND_MENTIONS[routeRecord.internal] ?? 1)
         const renderedDocument = html.replace(/<script[\s\S]*?<\/script>/g, '')
+        const headings = [...renderedDocument.matchAll(/<h([1-6])\b/gi)].map((match) =>
+          Number(match[1]),
+        )
+        for (const [index, level] of headings.entries()) {
+          const previous = headings[index - 1]
+          if (previous && level > previous + 1) {
+            throw new Error(`${path} skips a heading level from h${previous} to h${level}`)
+          }
+        }
         expect(
           renderedDocument.match(/<footer[^>]*data-site-footer/g),
           `${path} should have one global footer`,

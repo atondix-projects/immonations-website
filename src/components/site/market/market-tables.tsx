@@ -108,9 +108,9 @@ export function DistrictTable({
     <div data-market-table="district" className={className}>
       {years.map((year) => (
         <section key={year} aria-label={`${labels.salePrice} ${year}`}>
-          <h4 className="text-brand-700 pt-6 pb-2 text-[13px] font-semibold tabular-nums">
+          <h3 className="text-brand-700 pt-6 pb-2 text-[13px] font-semibold tabular-nums">
             {year}
-          </h4>
+          </h3>
           <ul className="border-t border-neutral-900/80">
             {rows
               .filter((row) => row.year === year)
