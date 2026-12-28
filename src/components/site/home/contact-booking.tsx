@@ -7,7 +7,13 @@ import { SITE as SITE_FALLBACK } from '@/lib/seo/site'
 import { cn } from '@/lib/utils'
 import { CONTAINER, EYEBROW, SECTION_TITLE } from './section-shell'
 
-export async function ContactBooking({ embedded = false }: { embedded?: boolean }) {
+export async function ContactBooking({
+  embedded = false,
+  introduction,
+}: {
+  embedded?: boolean
+  introduction?: { title: string; text: string }
+}) {
   const SITE = await getManagedTree('site', 'de', SITE_FALLBACK)
 
   const t = await getTranslations('Home.contactBooking')
@@ -34,9 +40,11 @@ export async function ContactBooking({ embedded = false }: { embedded?: boolean 
       <div className="flex flex-col gap-8">
         <div className="flex flex-col gap-3.5">
           <span className={EYEBROW}>{t('eyebrow')}</span>
-          <h2 className={`${SECTION_TITLE} text-balance`}>{t('title')}</h2>
+          <h2 className={`${SECTION_TITLE} text-balance`}>{introduction?.title ?? t('title')}</h2>
         </div>
-        <p className="text-muted-foreground max-w-[60ch] text-[17px] leading-[1.6]">{t('text')}</p>
+        <p className="text-muted-foreground max-w-[60ch] text-[17px] leading-[1.6]">
+          {introduction?.text ?? t('text')}
+        </p>
         <div className="flex flex-col gap-5">
           {contactRows.map((row) => (
             <div key={row.label} className="flex items-start gap-4">

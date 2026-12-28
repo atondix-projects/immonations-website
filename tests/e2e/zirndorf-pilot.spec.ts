@@ -31,6 +31,23 @@ for (const locale of ['de', 'en'] as const) {
         name: de ? 'Anfahrt zum Zirndorfer Büro' : 'Directions to our Zirndorf office',
       }),
     ).toHaveAttribute('href', de ? '/de/anfahrt' : '/en/directions')
+    for (const heading of de
+      ? [
+          'So läuft Ihr Immobilienverkauf in Zirndorf ab',
+          'So präsentieren wir Ihre Immobilie in Zirndorf',
+          'Erstgespräch im Zirndorfer Büro',
+        ]
+      : [
+          'How to sell your property in Zirndorf',
+          'How we market your property in Zirndorf',
+          'Book a consultation at our Zirndorf office',
+        ]) {
+      await expect(page.getByRole('heading', { level: 2, name: heading })).toBeVisible()
+    }
+    const process = page.getByTestId('sales-process-carousel')
+    const secondStep = process.getByRole('tab').nth(1)
+    await secondStep.click()
+    await expect(secondStep).toHaveAttribute('aria-selected', 'true')
     const featured = page.locator('section').filter({
       has: page.getByRole('heading', {
         level: 2,

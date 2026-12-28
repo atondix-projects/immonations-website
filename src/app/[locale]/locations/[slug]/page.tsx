@@ -4,6 +4,9 @@ import { Check } from 'lucide-react'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
+import { ContactBooking } from '@/components/site/home/contact-booking'
+import { PremiumMarketing } from '@/components/site/home/premium-marketing'
+import { ZirndorfSalesProcess } from '@/components/site/locations/zirndorf-sales-process'
 import { JsonLd } from '@/components/site/json-ld'
 import { KleeblattSealBox } from '@/components/site/kleeblatt/kleeblatt-seal-box'
 import { CtaBand } from '@/components/site/templates/cta-band'
@@ -282,6 +285,18 @@ export default async function LocationPage({
         typeFilterLabel={t('references.typeFilterLabel')}
       />
 
+      {isZirndorf && (
+        <>
+          <ZirndorfSalesProcess />
+          <PremiumMarketing
+            introduction={{
+              title: t('zirndorfPilot.marketingTitle'),
+              lede: t('zirndorfPilot.marketingLede'),
+            }}
+          />
+        </>
+      )}
+
       {/* Verkauft-Clips aus genau dieser Ortschaft */}
       <SoldVideoReel
         items={soldVideos}
@@ -304,12 +319,21 @@ export default async function LocationPage({
       {storyId ? <TestimonialSpotlight id={storyId} /> : null}
 
       <FaqSection title={t('faqTitle', { city: location.name })} items={location.faq} />
-      <CtaBand
-        title={t('cta.title', { city: location.name })}
-        text={t('cta.text', { city: location.name })}
-        primary={{ label: t('cta.primary'), href: '/property-valuation' }}
-        secondary={{ label: t('cta.secondary'), href: '/contact' }}
-      />
+      {isZirndorf ? (
+        <ContactBooking
+          introduction={{
+            title: t('zirndorfPilot.bookingTitle'),
+            text: t('zirndorfPilot.bookingText'),
+          }}
+        />
+      ) : (
+        <CtaBand
+          title={t('cta.title', { city: location.name })}
+          text={t('cta.text', { city: location.name })}
+          primary={{ label: t('cta.primary'), href: '/property-valuation' }}
+          secondary={{ label: t('cta.secondary'), href: '/contact' }}
+        />
+      )}
     </article>
   )
 }

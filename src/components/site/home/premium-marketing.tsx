@@ -11,8 +11,10 @@ import {
 
 export async function PremiumMarketing({
   showNetworkProof = false,
+  introduction,
 }: {
   showNetworkProof?: boolean
+  introduction?: { title: string; lede: string }
 }) {
   const t = await getTranslations('PremiumMarketing')
   const tVideo = await getTranslations('VideoDialog')
@@ -30,10 +32,10 @@ export async function PremiumMarketing({
             {t('eyebrow')}
           </p>
           <h2 className="mt-4 font-serif text-4xl leading-[1.04] font-semibold tracking-[-0.025em] text-balance md:text-[54px]">
-            {t('title')}
+            {introduction?.title ?? t('title')}
           </h2>
           <p className="mx-auto mt-5 max-w-[70ch] text-lg leading-[1.65] text-pretty text-neutral-600">
-            {t('lede')}
+            {introduction?.lede ?? t('lede')}
           </p>
           {showNetworkProof ? (
             <div className="mx-auto mt-7 flex w-fit max-w-full items-center gap-4 bg-white px-5 py-4 text-left shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)]">
