@@ -4586,6 +4586,38 @@
     }
   },
   "LocationDetailPage": {
+    "localSales": {
+      "contact": "Request a consultation for {city}",
+      "references": "Property sales in {city}",
+      "backlink": "Explore our {city} area page",
+      "processTitle": "How to sell your property in {city}",
+      "marketingTitle": "How we market your property in {city}",
+      "bookingTitle": "Discuss your property in {city}",
+      "fuerth": {
+        "lede": "Thinking of selling in Fürth? We value your property in person. A period apartment in Südstadt calls for different considerations from an apartment building with tenants.",
+        "processLede": "At the first appointment in Fürth, we review the available documents and identify likely buyers. For rented properties, we account for existing tenancies when planning the sale.",
+        "marketingLede": "Photography can highlight the character of a period home in Fürth. For apartment buildings, clear floor plans and tenancy information help buyers understand the property.",
+        "bookingText": "Tell us about your property in Fürth. We can explain which documents will help with an initial valuation."
+      },
+      "erlangen": {
+        "lede": "If you’re selling in Erlangen, we’ll value your property in person. For an urban apartment, we consider the layout and transport links. For a house, we also review the plot and condition.",
+        "processLede": "We discuss which buyers are most likely to value the setting and features of your property. That informs our price recommendation and how we plan viewings.",
+        "marketingLede": "Photos and floor plans show how the rooms in an Erlangen apartment can be used. A virtual tour can help buyers from farther afield get their bearings.",
+        "bookingText": "We’ll discuss your property in Erlangen, your timeline and the next steps toward a valuation."
+      },
+      "schwabach": {
+        "lede": "Selling a house, apartment or plot in Schwabach? We visit the property and consider its immediate surroundings, condition and likely buyers.",
+        "processLede": "At the Schwabach appointment, we identify the documents needed for your property type. Apartments may require information about the common areas, while plots call for a review of development potential.",
+        "marketingLede": "Photos and floor plans explain the layout of a Schwabach home. For a plot, we focus on the setting, shape and documented development possibilities.",
+        "bookingText": "We’ll discuss what to review before valuing or selling your property in Schwabach."
+      },
+      "nuernberg": {
+        "lede": "In Nuremberg, a property’s value depends heavily on its district and immediate surroundings. Explore local sales and see how we assess an apartment in Rennweg or a house elsewhere in the city.",
+        "processLede": "We start with the property’s immediate setting in Nuremberg. Along with its layout, condition and available documents, it informs the price assessment and preparation for sale.",
+        "marketingLede": "An apartment in Rennweg and an end-of-terrace home in Zerzabelshof appeal to buyers for different reasons. We show them the layout, outdoor space and features relevant to each property.",
+        "bookingText": "We’ll discuss your Nuremberg district, the property’s condition and how to get ready for a sale."
+      }
+    },
     "zirndorfPilot": {
       "lede": "Selling a house, apartment or plot in Zirndorf? Our local team values your property in person and guides you from marketing through to the notary appointment. You can arrange an initial consultation at our Zirndorf office.",
       "contact": "Ask about selling in Zirndorf",

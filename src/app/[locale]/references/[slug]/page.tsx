@@ -12,7 +12,7 @@ import { ReferenceDetailGallery } from '@/components/site/references/reference-d
 import { RelatedReferenceBlock } from '@/components/site/references/related-reference-block'
 import { CtaBand } from '@/components/site/templates/cta-band'
 import { TestimonialSpotlight } from '@/components/site/testimonial-spotlight'
-import { ZIRNDORF_FEATURED_REFERENCES } from '@/content/locations/zirndorf-references'
+import { featuredLocationReferences } from '@/content/locations/featured-references'
 import type { LocalSalePage } from '@/content/local-sales'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
@@ -102,12 +102,19 @@ export default async function ReferenceDetailPage({
   const copy = await getManagedTree('inline_reference_labels', locale, COPY[locale])
   const { reference, route } = await pageRecord(slug)
   const story = storyForReference(reference.id)
-  const isZirndorfReference = reference.citySlug === 'zirndorf' && !isRouteNoindex(route, locale)
-  const featuredInZirndorf =
-    isZirndorfReference && ZIRNDORF_FEATURED_REFERENCES.includes(reference.id)
-  const zirndorfLinkLabel = featuredInZirndorf
-    ? (await getTranslations('LocationDetailPage'))('zirndorfPilot.backlink')
-    : null
+  const cityRoute = getRouteById(`city:${reference.citySlug}`)
+  const featuredInCity =
+    cityRoute &&
+    !isRouteNoindex(cityRoute, locale) &&
+    !isRouteNoindex(route, locale) &&
+    featuredLocationReferences(reference.citySlug).includes(reference.id)
+  const cityTranslations = featuredInCity ? await getTranslations('LocationDetailPage') : null
+  const cityLinkLabel =
+    reference.citySlug === 'zirndorf'
+      ? cityTranslations?.('zirndorfPilot.backlink')
+      : cityTranslations?.('localSales.backlink', { city: reference.city[locale] })
+  const showZirndorfBreadcrumbLink =
+    reference.citySlug === 'zirndorf' && !isRouteNoindex(route, locale) && !featuredInCity
   const localSaleId = LOCAL_SALE_BY_REFERENCE[reference.id]
   const [localSale] =
     localSaleId && !isRouteNoindex(route, locale)
@@ -161,7 +168,7 @@ export default async function ReferenceDetailPage({
               <MapPin className="size-4" aria-hidden="true" />
               <span>
                 {reference.categoryLabel[locale]} ·{' '}
-                {isZirndorfReference && !featuredInZirndorf ? (
+                {showZirndorfBreadcrumbLink ? (
                   <Link
                     href={{ pathname: '/locations/[slug]', params: { slug: 'zirndorf' } }}
                     className="text-brand-700 hover:text-brand-800 underline underline-offset-4"
@@ -240,12 +247,12 @@ export default async function ReferenceDetailPage({
           <div className="border-border border-y py-7">
             <h2 className="font-serif text-2xl font-semibold">{copy.result}</h2>
             <p className="mt-3 text-lg font-semibold">{reference.narrative.outcome[locale]}</p>
-            {zirndorfLinkLabel && (
+            {cityLinkLabel && (
               <Link
-                href={{ pathname: '/locations/[slug]', params: { slug: 'zirndorf' } }}
+                href={{ pathname: '/locations/[slug]', params: { slug: reference.citySlug } }}
                 className="text-brand-700 hover:text-brand-800 mt-4 flex min-h-11 w-fit items-center gap-2 text-sm font-semibold underline underline-offset-4"
               >
-                {zirndorfLinkLabel}
+                {cityLinkLabel}
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             )}
