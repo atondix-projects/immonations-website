@@ -85,7 +85,7 @@ export default async function LocationPage({
   const nav = await getTranslations('Nav')
   const t = await getTranslations('LocationDetailPage')
   const isZirndorf = slug === 'zirndorf'
-  const city = { city: location.name }
+  const city = { city: slug === 'nuernberg' && locale === 'en' ? 'Nuremberg' : location.name }
   const sales = isZirndorf
     ? {
         lede: t('zirndorfPilot.lede'),
