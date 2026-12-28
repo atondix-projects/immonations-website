@@ -6,7 +6,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { ContactBooking } from '@/components/site/home/contact-booking'
 import { PremiumMarketing } from '@/components/site/home/premium-marketing'
-import { ZirndorfSalesProcess } from '@/components/site/locations/zirndorf-sales-process'
+import { LocalSalesProcess } from '@/components/site/locations/local-sales-process'
 import { JsonLd } from '@/components/site/json-ld'
 import { KleeblattSealBox } from '@/components/site/kleeblatt/kleeblatt-seal-box'
 import { CtaBand } from '@/components/site/templates/cta-band'
@@ -17,7 +17,10 @@ import { HandoverPolaroidWall } from '@/components/site/handover/handover-polaro
 import { TestimonialSpotlight } from '@/components/site/testimonial-spotlight'
 import { LocalSaleLinks } from '@/components/site/local-sales/local-sale-links'
 import { ReferenceContextSection } from '@/components/site/references/reference-context-section'
-import { ZIRNDORF_FEATURED_REFERENCES } from '@/content/locations/zirndorf-references'
+import {
+  featuredLocationReferences,
+  isLocationWithSalesContent,
+} from '@/content/locations/featured-references'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import { getLocation, listAllLocations } from '@/lib/content/cockpit/locations'
@@ -82,6 +85,32 @@ export default async function LocationPage({
   const nav = await getTranslations('Nav')
   const t = await getTranslations('LocationDetailPage')
   const isZirndorf = slug === 'zirndorf'
+  const city = { city: location.name }
+  const sales = isZirndorf
+    ? {
+        lede: t('zirndorfPilot.lede'),
+        contact: t('zirndorfPilot.contact'),
+        references: t('zirndorfPilot.references'),
+        processTitle: t('zirndorfPilot.processTitle'),
+        processLede: t('zirndorfPilot.processLede'),
+        marketingTitle: t('zirndorfPilot.marketingTitle'),
+        marketingLede: t('zirndorfPilot.marketingLede'),
+        bookingTitle: t('zirndorfPilot.bookingTitle'),
+        bookingText: t('zirndorfPilot.bookingText'),
+      }
+    : isLocationWithSalesContent(slug)
+      ? {
+          lede: t(`localSales.${slug}.lede`),
+          contact: t('localSales.contact', city),
+          references: t('localSales.references', city),
+          processTitle: t('localSales.processTitle', city),
+          processLede: t(`localSales.${slug}.processLede`),
+          marketingTitle: t('localSales.marketingTitle', city),
+          marketingLede: t(`localSales.${slug}.marketingLede`),
+          bookingTitle: t('localSales.bookingTitle', city),
+          bookingText: t(`localSales.${slug}.bookingText`),
+        }
+      : null
   const soldT = await getTranslations('SoldVideos')
   const soldVideos = listSoldVideosByLocation(slug)
   const handoverT = await getTranslations('HandoverPolaroids')
@@ -90,12 +119,10 @@ export default async function LocationPage({
   const referenceItems = (await listLocalizedReferences(locale)).filter((item) =>
     referenceRecords.some((record) => record.id === item.id),
   )
-  const featuredReferences = isZirndorf
-    ? ZIRNDORF_FEATURED_REFERENCES.flatMap((id) => {
-        const item = referenceItems.find((reference) => reference.id === id)
-        return item && indexableRouteIds.has(`reference:${id}`) ? [item] : []
-      })
-    : []
+  const featuredReferences = featuredLocationReferences(slug).flatMap((id) => {
+    const item = referenceItems.find((reference) => reference.id === id)
+    return item && indexableRouteIds.has(`reference:${id}`) ? [item] : []
+  })
   // Verkaufsgeschichte aus genau dieser Stadt; zu Fürth liegt bisher keine
   // freigegebene vor, dort bleibt die Sektion aus. Schwabach zeigt Sandra
   // Börschlein, Zirndorf Markus Burkhardt.
@@ -138,36 +165,39 @@ export default async function LocationPage({
       <PageHero
         eyebrow={t('eyebrow')}
         title={location.title}
-        lede={isZirndorf ? t('zirndorfPilot.lede') : location.lede}
+        lede={sales?.lede ?? location.lede}
         actions={{
           primary: { label: t('cta.primary'), href: '/property-valuation' },
           secondary: {
-            label: isZirndorf ? t('zirndorfPilot.contact') : t('cta.secondary'),
+            label: sales?.contact ?? t('cta.secondary'),
             href: '/contact',
           },
         }}
       />
 
-      {isZirndorf && (
+      {sales && (isZirndorf || featuredReferences.length > 0) && (
         <section className="border-border border-t py-10">
           <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
-            <p className="text-muted-foreground text-sm">
-              {SITE.address.streetAddress}, {SITE.address.postalCode} {SITE.address.addressLocality}
-            </p>
-            <Link
-              href="/directions"
-              className="text-brand-700 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
-            >
-              {t('zirndorfPilot.office')}
-            </Link>
+            {isZirndorf && (
+              <>
+                <p className="text-muted-foreground text-sm">
+                  {SITE.address.streetAddress}, {SITE.address.postalCode}{' '}
+                  {SITE.address.addressLocality}
+                </p>
+                <Link
+                  href="/directions"
+                  className="text-brand-700 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
+                >
+                  {t('zirndorfPilot.office')}
+                </Link>
+              </>
+            )}
             {featuredReferences.length > 0 && (
               <>
-                <h2 className="mt-6 font-serif text-2xl font-semibold">
-                  {t('zirndorfPilot.references')}
-                </h2>
-                <ul className="divide-border border-border mt-4 grid divide-y border-y md:grid-cols-3 md:divide-x md:divide-y-0">
+                <h2 className="mt-6 font-serif text-2xl font-semibold">{sales.references}</h2>
+                <ul className="border-border mt-4 grid gap-px border-y bg-neutral-900/10 md:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
                   {featuredReferences.map((item) => (
-                    <li key={item.id}>
+                    <li key={item.id} className="bg-background">
                       <Link
                         href={{ pathname: '/references/[slug]', params: { slug: item.id } }}
                         className="text-brand-700 hover:bg-muted/45 block h-full py-4 md:px-4"
@@ -285,13 +315,17 @@ export default async function LocationPage({
         typeFilterLabel={t('references.typeFilterLabel')}
       />
 
-      {isZirndorf && (
+      {sales && (
         <>
-          <ZirndorfSalesProcess />
+          <LocalSalesProcess
+            title={sales.processTitle}
+            lede={sales.processLede}
+            linkLabel={t('zirndorfPilot.processLink')}
+          />
           <PremiumMarketing
             introduction={{
-              title: t('zirndorfPilot.marketingTitle'),
-              lede: t('zirndorfPilot.marketingLede'),
+              title: sales.marketingTitle,
+              lede: sales.marketingLede,
             }}
           />
         </>
@@ -319,11 +353,11 @@ export default async function LocationPage({
       {storyId ? <TestimonialSpotlight id={storyId} /> : null}
 
       <FaqSection title={t('faqTitle', { city: location.name })} items={location.faq} />
-      {isZirndorf ? (
+      {sales ? (
         <ContactBooking
           introduction={{
-            title: t('zirndorfPilot.bookingTitle'),
-            text: t('zirndorfPilot.bookingText'),
+            title: sales.bookingTitle,
+            text: sales.bookingText,
           }}
         />
       ) : (

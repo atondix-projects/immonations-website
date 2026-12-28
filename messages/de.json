@@ -4592,6 +4592,38 @@
     }
   },
   "LocationDetailPage": {
+    "localSales": {
+      "contact": "Beratung für {city} anfragen",
+      "references": "Verkaufsreferenzen aus {city}",
+      "backlink": "Zur Ortsseite für {city}",
+      "processTitle": "So läuft Ihr Immobilienverkauf in {city} ab",
+      "marketingTitle": "So präsentieren wir Ihre Immobilie in {city}",
+      "bookingTitle": "Erstgespräch für Ihre Immobilie in {city}",
+      "fuerth": {
+        "lede": "Sie möchten eine Immobilie in Fürth verkaufen? Wir bewerten Ihre Wohnung oder Ihr Haus vor Ort. Bei einer Altbauwohnung in der Südstadt spielen andere Merkmale eine Rolle als bei einem Mehrfamilienhaus mit vermieteten Wohnungen.",
+        "processLede": "Wir klären beim ersten Termin in Fürth, welche Unterlagen vorliegen und für wen die Immobilie infrage kommt. Bei vermieteten Objekten berücksichtigen wir die Mietverhältnisse in der Verkaufsplanung.",
+        "marketingLede": "Beim Fürther Altbau helfen Fotos, typische Details sichtbar zu machen. Bei einem Mehrfamilienhaus ergänzen verständliche Grundrisse und Angaben zur Vermietung die Präsentation.",
+        "bookingText": "Wir besprechen Ihr Objekt in Fürth und welche Unterlagen für eine erste Bewertung hilfreich sind."
+      },
+      "erlangen": {
+        "lede": "Wenn Sie eine Immobilie in Erlangen verkaufen möchten, bewerten wir sie vor Ort. Bei einer Stadtwohnung achten wir auf Grundriss und Anbindung, bei einem Haus auch auf Grundstück und Zustand.",
+        "processLede": "Wir klären mit Ihnen, welche Käufer die Lage und Ausstattung ansprechen. Darauf bauen wir die Preisempfehlung und die Planung der Besichtigungen auf.",
+        "marketingLede": "Bei Erlanger Stadtwohnungen zeigen Fotos und Grundrisse, wie sich die Räume nutzen lassen. Eine virtuelle Besichtigung kann Kaufinteressenten von außerhalb die erste Orientierung erleichtern.",
+        "bookingText": "Wir besprechen Ihre Immobilie in Erlangen, Ihren Zeitplan und die nächsten Schritte für die Bewertung."
+      },
+      "schwabach": {
+        "lede": "Sie planen den Verkauf eines Hauses, einer Wohnung oder eines Grundstücks in Schwabach? Wir besichtigen Ihr Objekt und ordnen die konkrete Lage, den Zustand und die möglichen Käufer ein.",
+        "processLede": "Beim Termin in Schwabach schauen wir, welche Unterlagen für Ihre Objektart gebraucht werden. Für Wohnungen sind beispielsweise Angaben zum Gemeinschaftseigentum wichtig, bei Grundstücken die baulichen Möglichkeiten.",
+        "marketingLede": "Bei Schwabacher Wohnimmobilien machen Fotos und Grundrisse die Aufteilung nachvollziehbar. Bei einem Grundstück stehen Lage, Zuschnitt und die belegbaren Bebauungsmöglichkeiten im Vordergrund.",
+        "bookingText": "Wir klären, was bei Ihrer Immobilie in Schwabach für die Bewertung und einen möglichen Verkauf zu prüfen ist."
+      },
+      "nuernberg": {
+        "lede": "In Nürnberg hängt der Verkaufspreis stark vom Stadtteil und vom direkten Umfeld ab. Vergleichen Sie lokale Verkaufsfälle und erfahren Sie, wie wir eine Stadtwohnung am Rennweg oder ein Haus in einer anderen Nürnberger Lage einordnen.",
+        "processLede": "Ausgangspunkt ist die konkrete Lage in Nürnberg. Zusammen mit Grundriss, Zustand und vorhandenen Unterlagen bestimmt sie, wie wir den Preis einordnen und den Verkauf vorbereiten.",
+        "marketingLede": "Ob Stadtwohnung am Rennweg oder Reihenendhaus in Zerzabelshof, wir zeigen die für Käufer wichtigen Unterschiede. Dazu gehören die Raumaufteilung, der Außenbereich und die vorhandene Ausstattung.",
+        "bookingText": "Wir besprechen die Lage im Nürnberger Stadtteil, den Zustand der Immobilie und wie Sie den Verkauf vorbereiten können."
+      }
+    },
     "zirndorfPilot": {
       "lede": "Sie möchten ein Haus, eine Wohnung oder ein Grundstück in Zirndorf verkaufen? Unser Team bewertet Ihre Immobilie vor Ort und begleitet Sie von der Vermarktung bis zum Notartermin. Ein persönliches Erstgespräch ist in unserem Zirndorfer Büro möglich.",
       "contact": "Beratung in Zirndorf anfragen",
