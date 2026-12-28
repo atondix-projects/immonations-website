@@ -4592,6 +4592,13 @@
     }
   },
   "LocationDetailPage": {
+    "zirndorfPilot": {
+      "lede": "Sie möchten ein Haus, eine Wohnung oder ein Grundstück in Zirndorf verkaufen? Unser Team bewertet Ihre Immobilie vor Ort und begleitet Sie von der Vermarktung bis zum Notartermin. Ein persönliches Erstgespräch ist in unserem Zirndorfer Büro möglich.",
+      "contact": "Beratung in Zirndorf anfragen",
+      "office": "Anfahrt zum Zirndorfer Büro",
+      "references": "Verkaufsreferenzen aus Zirndorf",
+      "backlink": "Immobilienmakler in Zirndorf kennenlernen"
+    },
     "hub": "Regionen",
     "eyebrow": "Lokale Immobilienberatung",
     "serviceType": "Immobilienverkauf und Immobilienbewertung",
