@@ -4586,6 +4586,20 @@
     }
   },
   "LocationDetailPage": {
+    "zirndorfPilot": {
+      "lede": "Selling a house, apartment or plot in Zirndorf? Our local team values your property in person and guides you from marketing through to the notary appointment. You can arrange an initial consultation at our Zirndorf office.",
+      "contact": "Ask about selling in Zirndorf",
+      "office": "Directions to our Zirndorf office",
+      "references": "Property sales in Zirndorf",
+      "backlink": "Meet your real estate agent in Zirndorf",
+      "processTitle": "How to sell your property in Zirndorf",
+      "processLede": "At the on-site appointment, we discuss your property’s value and your goals. We then handle the paperwork, marketing and viewings and guide you through to handover.",
+      "processLink": "Request a property valuation",
+      "marketingTitle": "How we market your property in Zirndorf",
+      "marketingLede": "Which visuals and documents will help buyers understand your property? Depending on the home, we use photography, clear floor plans or a virtual tour.",
+      "bookingTitle": "Book a consultation at our Zirndorf office",
+      "bookingText": "Arrange a visit to our office on Nürnberger Straße. We’ll discuss your property and the next steps for your sale."
+    },
     "hub": "Locations",
     "eyebrow": "Local property advice",
     "serviceType": "Property sale and valuation",

@@ -4,6 +4,9 @@ import { Check } from 'lucide-react'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
+import { ContactBooking } from '@/components/site/home/contact-booking'
+import { PremiumMarketing } from '@/components/site/home/premium-marketing'
+import { ZirndorfSalesProcess } from '@/components/site/locations/zirndorf-sales-process'
 import { JsonLd } from '@/components/site/json-ld'
 import { KleeblattSealBox } from '@/components/site/kleeblatt/kleeblatt-seal-box'
 import { CtaBand } from '@/components/site/templates/cta-band'
@@ -14,6 +17,7 @@ import { HandoverPolaroidWall } from '@/components/site/handover/handover-polaro
 import { TestimonialSpotlight } from '@/components/site/testimonial-spotlight'
 import { LocalSaleLinks } from '@/components/site/local-sales/local-sale-links'
 import { ReferenceContextSection } from '@/components/site/references/reference-context-section'
+import { ZIRNDORF_FEATURED_REFERENCES } from '@/content/locations/zirndorf-references'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import { getLocation, listAllLocations } from '@/lib/content/cockpit/locations'
@@ -77,6 +81,7 @@ export default async function LocationPage({
 
   const nav = await getTranslations('Nav')
   const t = await getTranslations('LocationDetailPage')
+  const isZirndorf = slug === 'zirndorf'
   const soldT = await getTranslations('SoldVideos')
   const soldVideos = listSoldVideosByLocation(slug)
   const handoverT = await getTranslations('HandoverPolaroids')
@@ -85,6 +90,12 @@ export default async function LocationPage({
   const referenceItems = (await listLocalizedReferences(locale)).filter((item) =>
     referenceRecords.some((record) => record.id === item.id),
   )
+  const featuredReferences = isZirndorf
+    ? ZIRNDORF_FEATURED_REFERENCES.flatMap((id) => {
+        const item = referenceItems.find((reference) => reference.id === id)
+        return item && indexableRouteIds.has(`reference:${id}`) ? [item] : []
+      })
+    : []
   // Verkaufsgeschichte aus genau dieser Stadt; zu Fürth liegt bisher keine
   // freigegebene vor, dort bleibt die Sektion aus. Schwabach zeigt Sandra
   // Börschlein, Zirndorf Markus Burkhardt.
@@ -127,12 +138,55 @@ export default async function LocationPage({
       <PageHero
         eyebrow={t('eyebrow')}
         title={location.title}
-        lede={location.lede}
+        lede={isZirndorf ? t('zirndorfPilot.lede') : location.lede}
         actions={{
           primary: { label: t('cta.primary'), href: '/property-valuation' },
-          secondary: { label: t('cta.secondary'), href: '/contact' },
+          secondary: {
+            label: isZirndorf ? t('zirndorfPilot.contact') : t('cta.secondary'),
+            href: '/contact',
+          },
         }}
       />
+
+      {isZirndorf && (
+        <section className="border-border border-t py-10">
+          <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
+            <p className="text-muted-foreground text-sm">
+              {SITE.address.streetAddress}, {SITE.address.postalCode} {SITE.address.addressLocality}
+            </p>
+            <Link
+              href="/directions"
+              className="text-brand-700 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
+            >
+              {t('zirndorfPilot.office')}
+            </Link>
+            {featuredReferences.length > 0 && (
+              <>
+                <h2 className="mt-6 font-serif text-2xl font-semibold">
+                  {t('zirndorfPilot.references')}
+                </h2>
+                <ul className="divide-border border-border mt-4 grid divide-y border-y md:grid-cols-3 md:divide-x md:divide-y-0">
+                  {featuredReferences.map((item) => (
+                    <li key={item.id}>
+                      <Link
+                        href={{ pathname: '/references/[slug]', params: { slug: item.id } }}
+                        className="text-brand-700 hover:bg-muted/45 block h-full py-4 md:px-4"
+                      >
+                        <span className="font-semibold underline underline-offset-4">
+                          {item.title}
+                        </span>
+                        <span className="text-muted-foreground mt-1 block text-sm">
+                          {item.area} · {item.feature}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </section>
+      )}
 
       <section className="border-border bg-muted/45 border-y py-10">
         <div className="mx-auto w-full max-w-[1240px] px-6 lg:px-10">
@@ -231,6 +285,18 @@ export default async function LocationPage({
         typeFilterLabel={t('references.typeFilterLabel')}
       />
 
+      {isZirndorf && (
+        <>
+          <ZirndorfSalesProcess />
+          <PremiumMarketing
+            introduction={{
+              title: t('zirndorfPilot.marketingTitle'),
+              lede: t('zirndorfPilot.marketingLede'),
+            }}
+          />
+        </>
+      )}
+
       {/* Verkauft-Clips aus genau dieser Ortschaft */}
       <SoldVideoReel
         items={soldVideos}
@@ -253,12 +319,21 @@ export default async function LocationPage({
       {storyId ? <TestimonialSpotlight id={storyId} /> : null}
 
       <FaqSection title={t('faqTitle', { city: location.name })} items={location.faq} />
-      <CtaBand
-        title={t('cta.title', { city: location.name })}
-        text={t('cta.text', { city: location.name })}
-        primary={{ label: t('cta.primary'), href: '/property-valuation' }}
-        secondary={{ label: t('cta.secondary'), href: '/contact' }}
-      />
+      {isZirndorf ? (
+        <ContactBooking
+          introduction={{
+            title: t('zirndorfPilot.bookingTitle'),
+            text: t('zirndorfPilot.bookingText'),
+          }}
+        />
+      ) : (
+        <CtaBand
+          title={t('cta.title', { city: location.name })}
+          text={t('cta.text', { city: location.name })}
+          primary={{ label: t('cta.primary'), href: '/property-valuation' }}
+          secondary={{ label: t('cta.secondary'), href: '/contact' }}
+        />
+      )}
     </article>
   )
 }
