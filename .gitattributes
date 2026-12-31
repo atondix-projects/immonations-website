@@ -1,6 +1,8 @@
 # Keep formatter output stable across Windows, macOS, and Linux.
 * text=auto eol=lf
 *.mp4 filter=lfs diff=lfs merge=lfs -text
+# The Sites deployment checkout does not hydrate LFS. Ship the tour MP4 as a Git blob.
+/public/videos/home/website-intro.mp4 -filter -diff -merge -text
 # Map assets are served byte for byte (worker compared in tests, glyphs/sprites binary).
 public/maps/** -text
 *.pmtiles filter=lfs diff=lfs merge=lfs -text

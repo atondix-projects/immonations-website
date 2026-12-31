@@ -63,6 +63,19 @@ await check('root redirects to /de', async () => {
   )
 })
 
+await check('website tour MP4 supports byte ranges', async () => {
+  const response = await request('/videos/home/website-intro.mp4', {
+    headers: { Range: 'bytes=0-15' },
+  })
+  if (response.status !== 206) {
+    await response.body?.cancel()
+    throw new Error(`expected status 206, got ${response.status}`)
+  }
+  const bytes = Buffer.from(await response.arrayBuffer())
+  expect(response.headers.get('content-type') === 'video/mp4', 'expected video/mp4')
+  expect(bytes.length === 16 && bytes.toString('ascii', 4, 8) === 'ftyp', 'missing MP4 header')
+})
+
 for (const path of [
   '/de',
   '/en',
